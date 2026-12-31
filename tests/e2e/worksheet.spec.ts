@@ -462,6 +462,54 @@ test("a page that is deleted while its answers are checked is said to be gone, n
   await expect(page).toHaveURL(/\/kid\/homework$/);
 });
 
+test("when checking stops on our side the child is told, and Try again finishes the page", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const result: Extraction = { ...fixture, source: "live" };
+  const half = result.problems.map(() => "ungraded");
+  let error: { code: string; message: string; canRetry: boolean } | null = { code: "provider_unavailable", message: "Something went wrong on our end.", canRetry: true };
+  let retries = 0;
+  await page.route("**/api/extract", (route) => route.fulfill({ status: 200, headers: { "X-Sidekick-Upload-Id": "stopped" }, json: result }));
+  await page.route("**/api/learning/kid/uploads/stopped", (route) => route.fulfill({ status: 200, json: {
+    id: "stopped", state: error ? "failed" : "completed", stage: "analysis", working: false, error, answers: error ? half : result.problems.map(() => "correct"), extraction: result } }));
+  await page.route("**/api/learning/kid/uploads/stopped/retry", (route) => {
+    retries += 1;
+    if (retries === 1) return route.fulfill({ status: 503, json: {} });
+    error = null;
+    return route.fulfill({ status: 200, json: { id: "stopped", state: "pending", working: true } });
+  });
+  for (const key of ["lessons", "games"])
+    await page.route(`**/api/${key}/kid/suggestion?*`, (route) => route.fulfill({ status: 200, json: { enabled: false, state: "none", canRequest: false } }));
+  await readPage(page);
+  const card = page.getByRole("status", { name: "Checking stopped" });
+  await expect(card.getByRole("heading", { name: "We couldn’t check all of your answers." })).toBeVisible();
+  await expect(card).toContainText("That’s on us, not you. Your page is safe.");
+  await card.getByRole("button", { name: "Try again" }).click();
+  await expect(card.getByRole("alert")).toContainText("That didn’t go through.");
+  await card.getByRole("button", { name: "Try again" }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.locator(".problem-tile").first()).toHaveAccessibleName(/Correct$/);
+  await expect(page.getByText("Not checked")).toHaveCount(0);
+
+  // When today's reading is used up, trying again cannot help: no button, and when to come back.
+  error = { code: "daily_usage_limit", message: "Your family has used all of today’s reading.", canRetry: true };
+  await page.goto("/kid/homework?upload=stopped");
+  await expect(card).toContainText("Come back tomorrow to finish it.");
+  await expect(card.getByRole("button")).toHaveCount(0);
+});
+
+test("a page that was read while a parent changed the child's name is found again", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const result: Extraction = { ...fixture, source: "live" };
+  await page.route("**/api/extract", (route) => route.fulfill({ status: 409, json: { error: { code: "profile_changed", message: "Your profile changed." } } }));
+  const record = { id: "found-again", state: "completed", stage: "completed", working: false, error: null, answers: result.problems.map(() => "correct"), extraction: result };
+  await page.route("**/api/learning/kid/uploads/sent/*", (route) => route.fulfill({ status: 200, json: record }));
+  await page.route("**/api/learning/kid/uploads/found-again", (route) => route.fulfill({ status: 200, json: record }));
+  for (const key of ["lessons", "games"])
+    await page.route(`**/api/${key}/kid/suggestion?*`, (route) => route.fulfill({ status: 200, json: { enabled: false, state: "none", canRequest: false } }));
+  await readPage(page);
+  await expect(page.locator(".problem-tile")).toHaveCount(result.problems.length);
+});
+
 type Card = "building" | "ready" | "none";
 // A page that has been read and checked, whose lesson and game are being made. Each card says what it is told to.
 async function pageBeingMade(page: Page) {

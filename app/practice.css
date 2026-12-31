@@ -573,3 +573,10 @@
   .px-confetti { display: none; }
   .px-piece, .px-rider, .px-tap, .px-digit { transition: none; }
 }
+/* the narrowest phones: a table with five columns still fits, and every hole stays big enough to tap */
+@media (max-width: 359px) {
+  .px-table { font-size: 15px; }
+  .px-table th, .px-table td { padding: 2px 3px; border-right-width: 2px; }
+  .px-table .px-hole { min-width: 46px; margin: 1px; }
+  .px-table .px-card { min-width: 44px; font-size: 15px; padding: 4px 3px; }
+}

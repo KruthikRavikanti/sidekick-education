@@ -1,6 +1,10 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+
+// After this long with nothing to show, the child hears so and gets a way on.
+const SLOW_MS = 15_000;
 
 export type GameFrameMessage = {
   type: string;
@@ -23,6 +27,7 @@ export function GameFrame({
   title,
   kit,
   token,
+  what = "game",
   onMessage,
   onStopped,
 }: {
@@ -30,6 +35,8 @@ export function GameFrame({
   title: string;
   kit: string;
   token?: string;
+  // What the child is waiting for, while nothing of it is here yet.
+  what?: "game" | "lesson";
   onMessage?: (message: GameFrameMessage) => void;
   onStopped: (reason: "error" | "stalled" | "left") => void;
 }) {
@@ -39,6 +46,9 @@ export function GameFrame({
   // be loaded, what comes back is a plain message for programs, and a child should never see it.
   const [ready, setReady] = useState(false);
   const heard = useRef(false);
+  const [slow, setSlow] = useState(false);
+  // Another try loads the frame afresh.
+  const [tries, setTries] = useState(0);
   const loads = useRef(0);
   const lastBeat = useRef(0);
   const fitRef = useRef<() => void>(() => undefined);
@@ -65,6 +75,17 @@ export function GameFrame({
         const next = Number(data.height);
         if (Number.isFinite(next))
           setHeight(Math.min(1500, Math.max(320, Math.round(next))));
+        return;
+      }
+      if (data.type === "look") {
+        // After a wrong Check: the line that says why comes into view, and nothing moves when it is there already.
+        const bottom = Number(data.bottom);
+        const top = frame.current?.getBoundingClientRect().top;
+        if (Number.isFinite(bottom) && top !== undefined) {
+          const below = top + Math.min(bottom, 1500) + 12 - window.innerHeight;
+          const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (below > 0) window.scrollBy({ top: below, behavior: still ? "instant" : "smooth" });
+        }
         return;
       }
       if (data.type === "error") {
@@ -115,8 +136,36 @@ export function GameFrame({
     };
   }, [kit, token]);
 
+  useEffect(() => {
+    if (ready) return;
+    setSlow(false);
+    const timer = setTimeout(() => setSlow(true), SLOW_MS);
+    return () => clearTimeout(timer);
+  }, [ready, tries]);
+
   return (
+    <>
+    {!ready && (
+      <div className="game-waiting" role="status">
+        <LoaderCircle className="spinner" size={26} aria-hidden="true" />
+        <p>{slow ? "This is taking a while." : `Getting your ${what} ready…`}</p>
+        {slow && (
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => {
+              loads.current = 0;
+              lastBeat.current = 0;
+              setTries((value) => value + 1);
+            }}
+          >
+            Try again
+          </button>
+        )}
+      </div>
+    )}
     <iframe
+      key={tries}
       ref={frame}
       className="game-frame"
       title={title}
@@ -125,7 +174,8 @@ export function GameFrame({
       referrerPolicy="no-referrer"
       allow=""
       loading="eager"
-      style={{ height, opacity: ready ? 1 : 0 }}
+      style={ready ? { height } : { height, opacity: 0, position: "absolute", pointerEvents: "none" }}
+      aria-hidden={ready ? undefined : true}
       onLoad={() => {
         loads.current += 1;
         lastBeat.current = Date.now();
@@ -134,5 +184,6 @@ export function GameFrame({
         if (loads.current > 1) handlers.current.onStopped("left");
       }}
     />
+    </>
   );
 }

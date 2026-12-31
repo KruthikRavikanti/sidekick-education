@@ -16,17 +16,19 @@ import {
 import type { Extraction } from "@/lib/extraction";
 import { ExtractionResults } from "./extraction-results";
 import { apiFetch, clearCSRF, errorMessage, FriendlyError, serverMessage } from "@/lib/account-api";
-import { ask, forgetReading, pause, readingKey, resumeWork, sendWork, stillWorking, waitForChecks } from "@/lib/send-work";
+import { ask, checkAgain, forgetReading, pause, readingKey, resumeWork, sendWork, stillWorking, waitForChecks } from "@/lib/send-work";
 import { useAccountSession } from "./account-session";
 import type { UploadRecord } from "@/lib/learning-types";
 import {
   isHeifFile,
+  COVERED_TOP,
   normalizeUploadFile,
+  shrinkPhoto,
   PHOTO_ACCEPT,
   WORK_ACCEPT,
 } from "@/lib/upload-files";
 import { GameSuggestion } from "./game-suggestion";
-import { uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
+import { pageSeen, uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
 import { waitForExtras, type Making, type PageExtras } from "@/lib/page-extras";
 import { LessonSuggestion } from "./lesson-suggestion";
 import { PieceFace, PieceShape, useNarrow } from "./puzzle-piece";
@@ -67,6 +69,30 @@ function MakingPiece({ side, ready }: { side: "learn" | "play"; ready: boolean }
   );
 }
 
+/** Checking stopped on our side: what happened, and a way on. When today's reading is used up, trying again has to wait. */
+function CheckingStopped({ stopped, trying, failed, onTry }: { stopped: NonNullable<UploadRecord["error"]>; trying: boolean; failed: boolean; onTry: () => void }) {
+  const later = stopped.code === "daily_usage_limit";
+  return (
+    <section className="lesson-suggestion lesson-suggestion-soon" aria-label="Checking stopped" role="status">
+      <span className="lesson-suggestion-art" aria-hidden="true">
+        <TriangleAlert size={40} strokeWidth={2.2} />
+      </span>
+      <div className="lesson-suggestion-copy">
+        <h2>{later ? "We’ll check the rest tomorrow." : "We couldn’t check all of your answers."}</h2>
+        <p>{later ? "Your family has used all of today’s reading. Your page is safe. Come back tomorrow to finish it." : "That’s on us, not you. Your page is safe."}</p>
+        {!later && stopped.canRetry && (
+          <div className="lesson-suggestion-actions">
+            <button className="button primary" type="button" disabled={trying} onClick={onTry}>
+              {trying ? "Trying again…" : "Try again"}
+            </button>
+          </div>
+        )}
+        {failed && <p role="alert">That didn’t go through. Check your connection and try again.</p>}
+      </div>
+    </section>
+  );
+}
+
 export function WorksheetReader({ initialUploadId, header }: { initialUploadId?: string; header?: ReactNode } = {}) {
   const { session, refresh } = useAccountSession();
   const [file, setFile] = useState<File | null>(null);
@@ -86,6 +112,11 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
   // How far each answer's work got, alongside the verdicts.
   const [work, setWork] = useState<UploadRecord["work"]>();
   const [checking, setChecking] = useState(false);
+  // Why the checking stopped before every answer was through, when it was our side that stopped it.
+  const [stopped, setStopped] = useState<UploadRecord["error"]>(null);
+  const [retry, setRetry] = useState<"asking" | "failed" | null>(null);
+  // How many times this page was taken up again. Its lesson and game are asked for afresh each time.
+  const [round, setRound] = useState(0);
   // While the photo is on screen and Sidekick is working: first the page is read, then every answer is checked.
   const [stage, setStage] = useState<"reading" | "checking">("reading");
   // True once the answers were already checked before the results were shown, so the results screen has nothing to wait for.
@@ -154,12 +185,6 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     setAnswers(undefined);
     setWork(undefined);
     setPhase("upload");
-    if (next.size > limits.maxBytes) {
-      setError(
-        `That file is too large. Choose a file smaller than ${limits.maxBytes / 1024 / 1024} MB.`,
-      );
-      return;
-    }
     if (next.size === 0) {
       setError("That file is empty. Try another photo.");
       return;
@@ -170,6 +195,20 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     } catch (caught) {
       setError(errorMessage(caught));
       return;
+    }
+    if (selected.size > limits.maxBytes) {
+      // A phone's biggest photos are more than can be sent. They are made smaller here first.
+      setFile(selected);
+      setPreparing(true);
+      const smaller = await shrinkPhoto(selected, limits.maxBytes);
+      if (selectionRef.current !== selection) return;
+      setPreparing(false);
+      if (!smaller) {
+        setFile(null);
+        setError(`That file is too large. Choose a file smaller than ${limits.maxBytes / 1024 / 1024} MB.`);
+        return;
+      }
+      selected = smaller;
     }
     setFile(selected);
     const isPDF = selected.type === "application/pdf";
@@ -269,6 +308,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
           return;
         }
         checkedRef.current = !stillWorking(record!);
+        let gaveUp = (checkedRef.current && record?.error) || null;
         setAnswers(Array.isArray(record?.answers) ? record.answers : undefined);
         setWork(Array.isArray(record?.work) ? record.work : undefined);
         if (waitedUpload() === openId) {
@@ -287,12 +327,14 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
             if (checks.answers) setAnswers(checks.answers);
             if (checks.work) setWork(checks.work);
             checkedRef.current = checks.done;
-            const made = await waitForExtras(openId, controller.signal, setMaking);
+            gaveUp = checks.stopped;
+            const made = gaveUp ? null : await waitForExtras(openId, controller.signal, setMaking);
             if (controller.signal.aborted) return;
             setExtras(made);
           }
           showUploadAddress(openId);
         }
+        setStopped(gaveUp);
         setResult(read);
         setUploadId(openId);
         setPhase("results");
@@ -305,6 +347,23 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     return () => controller.abort();
   }, [openId]);
 
+  // Follow a page this tab had already sent, until it is read. It then opens like any page that was read before.
+  async function pickUp(key: string, controller: AbortController) {
+    try {
+      const sent = await resumeWork(key, controller.signal, setPagesRead);
+      forgetReading();
+      if (sent?.id && sent.response.ok && !sent.failed) {
+        showUploadAddress(sent.id, true);
+        setOpenId(sent.id);
+        return;
+      }
+      if (sent?.failed) setError(sent.failed);
+      setPhase("upload");
+    } catch {
+      if (!controller.signal.aborted) setPhase("upload");
+    }
+  }
+
   // The phone closed this page, or it was refreshed, while work was being read. The server went on reading, so the
   // child finds the same screen again and then their page. Nothing is sent a second time.
   useEffect(() => {
@@ -314,20 +373,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     controllerRef.current = controller;
     setStage("reading");
     setPhase("reading");
-    void resumeWork(key, controller.signal, setPagesRead)
-      .then((sent) => {
-        forgetReading();
-        if (sent?.id && sent.response.ok && !sent.failed) {
-          showUploadAddress(sent.id, true);
-          setOpenId(sent.id);
-          return;
-        }
-        if (sent?.failed) setError(sent.failed);
-        setPhase("upload");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setPhase("upload");
-      });
+    void pickUp(key, controller);
     return () => controller.abort();
     // Once, when the page opens.
   }, []);
@@ -357,8 +403,11 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
         const finished =
           (heard && (!look.response.ok || !stillWorking(record!))) ||
           Date.now() - started > 5 * 60_000;
-        if (finished) setChecking(false);
-        else
+        if (finished) {
+          setChecking(false);
+          setStopped((heard && look.response.ok && !stillWorking(record!) && record!.error) || null);
+          if (round) setExtras(null);
+        } else
           timer = setTimeout(
             () => void poll(),
             Date.now() - started < 60_000 ? 2500 : 6000,
@@ -372,10 +421,23 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
       controller.abort();
       if (timer) clearTimeout(timer);
     };
-  }, [phase, uploadId, result]);
+  }, [phase, uploadId, result, round]);
+
+  async function tryAgain() {
+    if (!uploadId || retry === "asking") return;
+    setRetry("asking");
+    const asked = await checkAgain(uploadId, new AbortController().signal).catch(() => false);
+    setRetry(asked ? null : "failed");
+    if (!asked) return;
+    checkedRef.current = false;
+    setStopped(null);
+    setExtras(null);
+    setRound((value) => value + 1);
+  }
 
   // The address names the upload on show, so leaving for its lesson or game and coming back lands here again.
   function showUploadAddress(id: string | null, waiting = false) {
+    if (id && !waiting) pageSeen(id);
     const target = id && waiting ? waitingPage(id) : (uploadPage(id) ?? "/kid/homework");
     if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, "", target);
   }
@@ -397,6 +459,9 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     setAnswers(undefined);
     setWork(undefined);
     setChecking(false);
+    setStopped(null);
+    setRetry(null);
+    setRound(0);
     checkedRef.current = false;
     setStage("reading");
     setMaking(null);
@@ -442,7 +507,13 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
           ["kid_required", "parent_required"].includes(data?.error?.code)) ||
         (response.status === 409 && data?.error?.code === "profile_changed")
       ) {
+        const key = readingKey();
         await refresh(false);
+        // Still on this screen: it is the same child, whose name, grade or picture a parent changed meanwhile. The page
+        // was read all the same, so find it again. Another child never sees it: the server only knows the key for its own.
+        if (controller.signal.aborted || controllerRef.current !== controller) return;
+        if (key) await pickUp(key, controller);
+        else setPhase("upload");
         return;
       }
       // A rejected token does not mean the child changed. Keep the selected
@@ -471,6 +542,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
       clearTimeout(timeout);
       let verdicts: UploadRecord["answers"];
       let progress: UploadRecord["work"];
+      let gaveUp: UploadRecord["error"] = null;
       if (savedId && (data as Extraction).source !== "fixture") {
         setStage("checking");
         try {
@@ -481,6 +553,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
           }
           verdicts = checks.answers;
           progress = checks.work;
+          gaveUp = checks.stopped;
           checkedRef.current = checks.done;
         } catch {
           // A dropped connection while waiting does not lose the page that was read. Cancel is handled just below.
@@ -488,12 +561,15 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
         if (controller.signal.aborted || controllerRef.current !== controller) return;
         // Its lesson and game come next, and the results wait for both, so everything is there at once.
         showUploadAddress(savedId, true);
-        const made = await waitForExtras(savedId, controller.signal, setMaking);
+        const made = gaveUp ? null : await waitForExtras(savedId, controller.signal, setMaking);
         if (controller.signal.aborted || controllerRef.current !== controller) return;
         setExtras(made);
       }
       setAnswers(verdicts);
       setWork(progress);
+      setStopped(gaveUp);
+      setRetry(null);
+      setRound(0);
       setResult(data as Extraction);
       setUploadId(savedId);
       setPhase("results");
@@ -530,13 +606,16 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
               checks={answers?.map((correctness, i) => ({ correctness, work: work?.[i] }))}
               checking={checking}
               next={
-                uploadId ? (
+                stopped && uploadId ? (
+                  <CheckingStopped stopped={stopped} trying={retry === "asking"} failed={retry === "failed"} onTry={() => void tryAgain()} />
+                ) : uploadId ? (
                   <>
-                    <LessonSuggestion key={`lesson:${uploadId}`} uploadId={uploadId} initial={extras?.lesson} />
+                    <LessonSuggestion key={`lesson:${uploadId}:${round}`} uploadId={uploadId} initial={extras?.lesson} />
                     <GameSuggestion
-                      key={`game:${uploadId}`}
+                      key={`game:${uploadId}:${round}`}
                       uploadId={uploadId}
                       initial={extras?.game}
+                      hardToRead={result.problems.filter((item) => item.question.uncertain || !item.question.text).length * 2 >= result.problems.length}
                     />
                   </>
                 ) : undefined
@@ -677,6 +756,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
                           <p>Your preview will be ready in a moment.</p>
                         </div>
                       ) : preview ? (
+                        <span className="worksheet-preview-frame">
                         <img
                           className="worksheet-preview"
                           src={preview}
@@ -689,7 +769,12 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
                             );
                           }}
                         />
+                        {file.type !== "application/pdf" && <span className="worksheet-preview-top" style={{ height: `${COVERED_TOP * 100}%` }} aria-hidden="true" />}
+                        </span>
                       ) : null}
+                      {preview && !preparing && file.type !== "application/pdf" && (
+                        <p className="preview-top-note">We cover the top edge, in case a name is there. Leave a little space above the first problem.</p>
+                      )}
                       <p className="file-caption">
                         {file.name}
                         {pdfPages ? ` · ${pdfPages} ${pdfPages === 1 ? "page" : "pages"}` : ""} ·{" "}

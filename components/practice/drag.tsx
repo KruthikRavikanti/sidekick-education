@@ -13,6 +13,7 @@ type Board = {
   pick: (id: string, label: string) => void;
   drop: (to: string, label: string, point?: { x: number; y: number }) => boolean;
   carried: (move: Omit<Move, "tapped">) => void;
+  hear: (id: string) => void;
   root: React.RefObject<HTMLDivElement | null>;
 };
 const BoardContext = createContext<Board | null>(null);
@@ -69,7 +70,8 @@ export function DragBoard({
     },
     [],
   );
-  const value = useMemo(() => ({ picked, pick, drop, carried, root }), [picked, pick, drop, carried]);
+  const say = useCallback((id: string) => hear.current?.(id), []);
+  const value = useMemo(() => ({ picked, pick, drop, carried, hear: say, root }), [picked, pick, drop, carried, say]);
   return (
     <BoardContext.Provider value={value}>
       <div
@@ -205,8 +207,10 @@ export function Piece({
         }
         // Another piece is picked up, and this one is already in a place: they trade.
         const place = event.currentTarget.closest<HTMLElement>("[data-drop]");
-        if (board.picked && !held && place) board.drop(place.dataset.drop!, place.dataset.label ?? label, { x: event.clientX, y: event.clientY });
-        else board.pick(id, label);
+        if (board.picked && !held && place) {
+          board.hear(id); // the second card of a pair says its words too
+          board.drop(place.dataset.drop!, place.dataset.label ?? label, { x: event.clientX, y: event.clientY });
+        } else board.pick(id, label);
       }}
     >
       {children}

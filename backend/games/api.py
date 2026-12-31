@@ -1,5 +1,5 @@
 """Game routes. They reuse the app's cookie, profile version, parent PIN and CSRF boundary."""
-from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi import APIRouter, BackgroundTasks, Query, Request
 from fastapi.responses import Response
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
@@ -74,8 +74,8 @@ def finish(run_id: str, body: FinishRequest, request: Request):
 
 
 @router.get('/parent/{kid_id}/history')
-def history(kid_id: str, request: Request):
-    return service.history(get_security(request), kid_id, require_parent(request))
+def history(kid_id: str, request: Request, limit: int = Query(50, ge=1, le=2000)):
+    return service.history(get_security(request), kid_id, require_parent(request), limit)
 
 
 @router.get('/review/me')

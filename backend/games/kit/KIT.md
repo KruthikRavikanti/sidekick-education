@@ -98,7 +98,7 @@ Read: `zone.sprites` (in order), `zone.count`, `zone.ids`, `zone.has(spriteOrId)
 
 ```js
 stage.stepper({ id: 'hops', x: 50, y: 60, min: 0, max: 12, value: 0, step: 1, format: (v) => v + ' hops' });  // .value  .set(v)
-stage.keypad({ id: 'total', x: 80, y: 46, prefix: '$', keys: 'decimal' });   // .value (text)  .number  .set(text)   keys: 'fraction' adds "/"
+stage.keypad({ id: 'total', x: 80, y: 46, ask: 'Type the total', prefix: '$', keys: 'decimal' });   // .value (text)  .number  .set(text)   keys: 'fraction' adds "/"
 stage.choice({ id: 'pick', x: 50, y: 60, w: 80, options: ['3', { id: 'b', text: 'four', emoji: '🍎' }] });   // .value  .set(id)
 stage.grid({ id: 'mold', x: 50, y: 40, cols: 4, rows: 3, cell: 10, color: 'orange' });   // paint by tapping or sliding
 //   .count  .isOn(c, r)  .cells()  .rect() -> { cols, rows, c, r } or null  .rowCount(r)  .colCount(c)  .set(cells, true)  .clear(true)
@@ -108,7 +108,8 @@ stage.marker({ id: 'flag', track: 'line', value: 0, emoji: '🚩' });   // .valu
 stage.button({ id: 'pour', text: 'Pour', x: 50, y: 60, onTap(sk, button) { /* ... */ } });   // .taps
 ```
 
-A keypad is 38 units wide and 58 tall. A stepper is about 40 by 14, wider with long text. A choice chip is at least 11 tall.
+Every keypad needs `ask`: what to type, in a few words that start with "Type" ("Type the total"). It stands above the box, so keep it under 8 words, and under 20 letters to fit on one line.
+A keypad is 38 units wide and 60 tall. A stepper is about 40 by 14, wider with long text. A choice chip is at least 11 tall.
 Keep controls clear of each other and of anything a child needs to see.
 
 ### Scenery, text and custom drawing

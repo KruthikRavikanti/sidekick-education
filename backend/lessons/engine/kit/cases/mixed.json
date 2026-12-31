@@ -1,0 +1,6 @@
+{"piece": "mixed", "cases": [
+ {"name": "break open a whole", "params": {"whole": 5, "num": 1, "den": 4, "form": "mixed"}, "ops": [{"op": "open"}], "has": ["4 5 4"]},
+ {"name": "then take three pieces", "params": {"whole": 5, "num": 1, "den": 4, "form": "mixed"}, "ops": [{"op": "open"}, {"op": "take", "n": 3}], "has": ["4 2 4"]},
+ {"name": "nothing broken open reads as before", "params": {"whole": 2, "num": 3, "den": 4, "form": "both"}, "has": ["2 3 4 = 11 4"]},
+ {"name": "no whole left to break", "params": {"whole": 0, "num": 3, "den": 4}, "ops": [{"op": "open"}], "refused": true}
+]}

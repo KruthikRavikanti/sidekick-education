@@ -21,6 +21,7 @@ PROBLEMS = {
     'down': ('Sidekick is not answering', 'The app did not answer for three minutes. Look at the api and web services in Railway: are they online, and what do the newest log lines say?'),
     'disk': ('Sidekick: the disk is more than 80% full', 'When it is full, the app cannot save uploads or answers. See "Disk" in deploy/RUNBOOK.md.'),
     'backup': ('Sidekick: no new backup for a day and a half', "Search the api service's log in Railway for \"backup failed\". See \"Nightly backups\" in deploy/RUNBOOK.md."),
+    'uploads': ('Sidekick: several pages could not be read in the last hour', 'They stopped on our side, not because of the photo. Search the api service\'s log in Railway for "upload paused". Is OpenAI down, or out of credit?'),
     'packages': ('Sidekick uses packages with known security problems', 'The weekly check found some. See "Package check" in deploy/RUNBOOK.md for how to list and update them.'),
 }
 
@@ -75,7 +76,7 @@ def site(address, wait=time.sleep):
         answer = ask(address)
         if answer:
             attention = answer.get('attention', [])
-            return {'down': False, 'disk': 'disk' in attention, 'backup': 'backup' in attention}
+            return {'down': False, **{problem: problem in attention for problem in ('disk', 'backup', 'uploads')}}
     return {'down': True}   # nobody can say how the disk and the backups are
 
 

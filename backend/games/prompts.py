@@ -42,6 +42,9 @@ Correctness: every number, word and fact must be right. Avoid numbers where a kn
 Keep within what the grade is expected to know. What a mistake's message says must be the real reason for that answer:
 work each trap out by hand and check that the slip you name really produces it.
 
+Rounds that grow: by the third round the child does something new, not the same move with bigger numbers. Put the unknown in
+another place, take a help away, ask for one more step, or give a case where the first idea alone falls short.
+
 The last round: none of its variants may reuse the numbers or words of a guided round. It gives no hint, no live test
 and no message that says why an answer is not right. The child thinks it through and commits once.
 
@@ -260,7 +263,8 @@ def pieces_for(subskill, homework=None, limit=12):
 def draft_user(subskill, context=None, homework=None):
     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
     used = {item.get('world') for item in context or [] if item.get('world')}
-    worlds = worlds_for(subskill, homework, avoid=used)
+    # Worlds the child was just in are left out too, unless nothing else fits.
+    worlds = worlds_for(subskill, homework, avoid=used | set((homework or {}).get('worlds') or [])) or worlds_for(subskill, homework, avoid=used)
     if used and not any('same standard' in item['why'] or 'made for this skill' in item['why'] for item in worlds):
         # The world made for this skill was used before and nothing else is close: offer it again, for a new story and another kind of round.
         worlds = ([{**item, 'usedBefore': True} for item in worlds_for(subskill, homework, count=1)] + worlds)[:3]
@@ -279,6 +283,10 @@ def draft_user(subskill, context=None, homework=None):
         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
                             ' problem, and make the last round the same kind of problem with fresh numbers.')
         payload['homework'] = homework_brief(homework)
+        if homework.get('idea'):
+            payload['task'] += (' `idea` is what this child is about to learn. Make it the thing that wins the rounds: a child who has it gets'
+                                ' through, and the usual mistake around it is possible, declared in `mistakes`, and visibly does not work.')
+            payload['idea'] = str(homework['idea'])[:120]
     if context:
         # Games that already exist for the skill. A new build is asked for to get a different one.
         payload['task'] += (' Games for this skill already exist and are listed under `alreadyMade`.'

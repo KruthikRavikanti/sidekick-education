@@ -70,7 +70,7 @@ function orderRound(o) {
       if (two) { stand(stage, 'A', o.A, 4); stand(stage, 'B', o.B, 53); cart(stage, 4, 48, 48); }
       else { stand(stage, o.best, best, 4); stage.sprite({ emoji: '🧑‍🍳', x: 75, y: 11, size: 11 }); }
       stage.label({ text: 'You need ' + o.need + ' ' + best.emoji, x: 28, y: two ? 30 : 25, size: 5, card: true });
-      stage.keypad({ id: 'total', x: 79, y: 49, label: 'Total dollars', prefix: '$' });
+      stage.keypad({ id: 'total', x: 79, y: 49, label: 'Total dollars', ask: 'Type the total', prefix: '$' });
       if (two) return;
       // Guided only: set the price of one and watch it land on every fruit in the order.
       const one = stage.stepper({ id: 'one', x: 27, y: 39, min: 0, max: 12, value: 0, format: (v) => money(v) + ' each' });
@@ -115,7 +115,7 @@ Sidekick.game({
       hints: ['Share the dollars equally. $6 shared by 3 is how much each?', 'Tap + until the check mark shows. Then compare the two prices.'],
       win: '$2 each beats $3 each. The small bag wins this time.' }),
     orderRound({ id: 'big-order', phase: 'guided', A: { count: 3, price: 6, emoji: '🥝' }, best: 'A', need: 7,
-      say: 'A big order! 3 kiwis cost $6, and you need 7. Set the price of one, then type the total.',
+      say: 'A big order! 3 kiwis cost $6. You need 7. First, set the price of one kiwi. Then type the total in the box.',
       hints: ['First find one kiwi: $6 shared by 3.', 'Every kiwi costs the same. 7 kiwis is 7 times the price of one.'],
       win: '7 kiwis at $2 each is $14.' }),
     orderRound(Object.assign({ id: 'on-your-own', phase: 'solo',

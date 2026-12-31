@@ -4,7 +4,7 @@
 .chip{background:var(--sand);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:42px}
 .chip.none{display:none}.chip>b{display:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
 .chip.has>b{display:inline;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
-#chipans{font-style:normal;background:var(--orange);border-radius:8px;padding:0 8px}.chip.fixed #chipans{background:var(--lime)}#chipans,#slipans{white-space:nowrap}
+#chipans{font-style:normal;background:var(--orange);border-radius:8px;padding:0 8px}.chip.fixed #chipans{background:var(--lime)}#chipans,#slipans{white-space:nowrap}.chip.fixed #chipans{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chip em,.slip .q em{font-style:normal;font-family:Nunito,sans-serif;font-weight:800;font-size:.72em;opacity:.8}button.chip{border:0;cursor:pointer;text-align:left}
 .bookpanel.which{left:0;right:auto;background:var(--cream);outline:3px solid var(--sand);width:min(420px,90vw);z-index:41}.which small{letter-spacing:0;font-size:14px}.which b{font-size:17px}
 .bookbtn b{display:inline-grid!important;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--sand);font-size:14px}
@@ -103,7 +103,7 @@
 .glab{font:600 26px Fredoka,sans-serif;color:var(--sun);min-width:30px;min-height:30px;text-align:center}
 .gcells{display:grid;gap:4px;padding:6px;border-radius:14px}.gcells.ring{outline:5px solid var(--lime)}
 .gc{padding:0;border-radius:7px;background:var(--forest2);outline:2px solid #2d7a52;outline-offset:-2px;cursor:default;transition:background .2s}
-.gc.on{background:var(--orange);outline-color:var(--orange)}.gc.dots{border-radius:50%}
+.gc.on{background:var(--orange);outline-color:var(--orange)}.gc.dots{border-radius:50%;background:var(--sand,#f3ecdb);outline-color:transparent}.gc.dots.on{background:var(--orange)}
 
 .wr{display:flex;flex-direction:column;align-items:center;gap:10px;font:600 60px/1.15 Fredoka,sans-serif;color:var(--sand)}.wr.small{font-size:40px}
 .wl{display:flex;align-items:center;gap:.32em;white-space:nowrap}
@@ -163,7 +163,7 @@ svg .litup{stroke:var(--sun);animation-name:litsvg}@keyframes litsvg{0%,100%{str
 .ntile{min-width:58px;height:58px;border-radius:16px;background:var(--cream);font-size:34px;touch-action:none;position:relative;z-index:6;padding:0 10px}
 .ntile.word{font-size:24px;padding:0 16px}.ntile.shake{animation:shake .4s}.ntile.used{opacity:.5}.ntile.now{background:var(--forest);color:var(--sand);display:inline-grid;place-items:center}
 .ntile.used::after{content:attr(data-n);position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:var(--sand);font-size:15px;display:grid;place-items:center}
-.pad{display:grid;grid-template-columns:repeat(6,40px);gap:4px;flex:none}.key{height:36px;border-radius:10px;background:var(--cream);font-size:20px;padding:0}.key.wide{grid-column:span 2;font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(var(--cols,6),40px);gap:4px;flex:none}.key{height:36px;border-radius:10px;background:var(--cream);font-size:20px;padding:0}.key.wide{grid-column:span 2;font-size:15px}.narrow .pad{--cols:6!important}
 
 .slip{position:absolute;z-index:8;left:50%;top:38%;transform:translate(40%,-190%) rotate(4deg) scale(.3);opacity:0;pointer-events:none;background:var(--cream);color:var(--forest);border-radius:20px;padding:22px 34px;display:flex;flex-direction:column;gap:8px;white-space:nowrap;transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .5s}
 .slip small{font-weight:800;letter-spacing:.14em;font-size:14px}.slip .q{font-size:54px;line-height:1.1}.slip .q b{font-weight:600;background:var(--orange);border-radius:14px;padding:0 12px}

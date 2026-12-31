@@ -6,7 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
 import { parentLesson } from "@/lib/parent-links";
 import type { ParentTest, ParentTests } from "@/lib/practice-types";
-import { FormError } from "../account-ui";
+import { FormError, intoView } from "../account-ui";
+import { ShowMore } from "../show-more";
 import { MathText } from "./math";
 import { AnswerRow } from "./results";
 
@@ -136,6 +137,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
 }) {
   const [data, setData] = useState<ParentTests | null>(null);
   const [grade, setGrade] = useState<string | null>(null);
+  const [limit, setLimit] = useState(60);
   // `unit`: the row the message is about. null is the page itself.
   const [error, setError] = useState<{ unit: string | null; text: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -145,11 +147,11 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
 
   const load = useCallback(
     (signal?: AbortSignal) =>
-      api<ParentTests>(`${base}${grade ? `?grade=${encodeURIComponent(grade)}` : ""}`, { signal }).then((next) => {
+      api<ParentTests>(`${base}?limit=${limit}${grade ? `&grade=${encodeURIComponent(grade)}` : ""}`, { signal }).then((next) => {
         if (!signal?.aborted) setData(next);
         return next;
       }),
-    [base, grade],
+    [base, grade, limit],
   );
   useEffect(() => {
     if (test) return;
@@ -216,7 +218,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
       <section className="portal-hero portal-hero-forest">
         <div>
           <h1>Practice tests</h1>
-          <p>Send {name} 10 puzzles on any unit.</p>
+          <p>Send {name} 10 puzzles on any unit.{data.ownGrade ? "" : " Practice tests go up to grade 7 for now."}</p>
         </div>
       </section>
       <section className="px-panel">
@@ -244,7 +246,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
                 </button>
               )}
               {unit.sentTestId && asking === unit.id ? (
-                <div className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
+                <div ref={intoView} className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
                   <p>{name} has already done {unit.answered} of 10. If you take it back, those answers won’t count. Take it back anyway?</p>
                   <div className="form-actions">
                     <button type="button" className="button danger" disabled={busy !== null} onClick={() => void act(unit.id, unit.sentTestId, true)}>
@@ -276,6 +278,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
             ))}
           </ul>
         ) : <p>{name} hasn’t taken a practice test yet.</p>}
+        <ShowMore shown={data.finished.length} total={data.finishedTotal} what="tests" onMore={() => setLimit(limit + 50)} />
       </section>
     </>
   );

@@ -71,7 +71,7 @@
             if (help || on) s += D.rect(71, 40, 27, 14, 'rgba(12,3,8,.8)', 2, 'stroke="' + T.line + '" stroke-width=".4"') + K.txt(84.5, 45.6, r.pow === 2 ? n + ' × ' + n : n + ' × ' + n + ' × ' + n, 4, T.soft) + big(84.5, 51.6, '= ' + need, 5.4, need === r.p ? T.good : T.ink, 'middle'); if (on && left > 0) s += larry(85, 53.6, 0.9, fx.calm ? '' : 'class="k-bob"'); return s;
           },
           point: function () { var v = r.ans - d.n; return !v ? null : r.big ? (v >= 10 ? [88, 115] : v > 0 ? [64, 115] : v <= -10 ? [16, 115] : [40, 115]) : [v > 0 ? 75 : 29, 115]; },
-          miss: function () { var need = Math.pow(d.n, r.pow); return need > r.p ? (d.n >= 40 ? 'That wall is as big as the arena! Only ' + Math.floor(r.p / d.n) + ' rows light up.' : 'Dark spots! That needs ' + need + ', and you have ' + r.p + '.') : (r.p - need) + ' left on the truck. Larry looks sad. Go bigger.'; }
+          miss: function () { var need = Math.pow(d.n, r.pow); return need > r.p ? (d.n >= 40 ? 'That wall is as big as the arena! ' + (function (n) { return n < 1 ? 'Not even one row lights up.' : n === 1 ? 'Only 1 row lights up.' : 'Only ' + n + ' rows light up.'; })(Math.floor(r.p / d.n)) : 'Dark spots! That needs ' + need + ', and you have ' + r.p + '.') : (r.p - need) + ' left on the truck. Larry looks sad. Go bigger.'; }
         }; return H;
       }
     },

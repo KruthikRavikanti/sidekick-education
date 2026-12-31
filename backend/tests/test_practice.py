@@ -1,7 +1,7 @@
 """Practice puzzles: the bank is sound, answers are checked on the server, and a finished set feeds the skill map, one lesson and one game."""
 import json
 from fractions import Fraction
-from itertools import permutations
+from itertools import cycle, permutations
 
 import pytest
 
@@ -425,6 +425,20 @@ def test_not_learned_yet_shows_on_the_map_as_new_to_them_and_still_picks_the_foc
     assert seen['doing']['skills'][0]['status'] == 'new_to_them' and seen['doing']['checkAgainAt'] is None
 
 
+def test_saying_half_are_new_leaves_a_real_gap_open(family, security_context, clock):
+    child, client = family
+    play(client, security_context, begin(client), miss())
+
+    for _ in range(3):
+        clock.advance(DAY)
+        assert client.get('/api/practice/kid/home').json()['card']['kind'] == 'again'
+        turns = cycle(['right', 'new'])
+        play(client, security_context, begin(client), lambda q: next(turns) if q['skill'] == SKILL else 'right')
+    picker(client); unlock(client)
+    skill = skill_on_map(client, child)
+    assert skill['status'] == 'needs_support' and skill['closedGap'] is False and skill['shownDays'] == 0
+
+
 def test_one_miss_is_checked_again_and_brings_the_topic_back_the_next_day(family, security_context, clock):
     child, client = family
     missed = []
@@ -554,6 +568,25 @@ def test_a_child_who_only_said_not_learned_gets_a_problem_worked_from_the_start(
     play(client, security_context, test_id, lambda q: 'new' if q['skill'] == SKILL else 'right')
     brief = next(sent['brief'] for sent in adapter.sent if isinstance(sent, dict))
     assert brief['mode'] == 'from_start' and brief['item']['kid_answer'] == '' and 'has not seen this problem' in brief['practice']
+
+
+def test_asking_twice_about_one_skill_brings_the_next_example(family, security_context, monkeypatch):
+    child, client = family
+    test_id = begin(client)
+    with security_context.db.transaction() as conn:
+        conn.execute("UPDATE practice_tests SET state='finished',result_json=? WHERE id=?", (json.dumps({'lessonSkill': SKILL}), test_id))
+        order = lambda: [item['ref'].rpartition(':start')[2] for item in followup.findings(conn, child['id'], test_id)['items'] if ':start' in item['ref']]
+
+        def had(number, at):
+            conn.execute("INSERT INTO lessons(id,kid_id,practice_test_id,problem_id,subskill_id,title,lesson_json,kit_js,frame_version,message_token,model,prompt_version,voice,report_json,created_at) "
+                         "VALUES(?,?,?,?,?,'t','{}','','1',?,'m','1','','{}',?)", (f'l{at}', child['id'], test_id, f'{test_id}:start{number}', SKILL, f'token{at}', at))
+        assert order() == ['1', '2', '3']
+        had(1, 1)
+        assert order() == ['2', '3', '1']
+        had(2, 2)
+        assert order() == ['3', '1', '2']
+        had(3, 3)
+        assert order() == ['1', '2', '3']
 
 
 def test_a_lesson_is_held_back_when_its_answer_key_disagrees_with_the_bank(family, security_context, lessons_on, monkeypatch, capsys):

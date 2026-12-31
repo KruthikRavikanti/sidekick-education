@@ -190,8 +190,8 @@ branch to `main`; restrict `staging` to its matching branch. The release workflo
 checks the exact commit's successful CI conclusion before packaging it.
 
 GitHub asks the live app every ten minutes whether it is well, and tells the
-founders when it is not: see "Alerts" under Railway below. Failed or stuck jobs,
-error rates, and SMTP/model failures are not watched yet. Caddy request access logs
+founders when it is not: see "Alerts" under Railway below. In Railway's log a line is
+tagged as an error only when a family lost something (`backend/log.py`). Caddy request access logs
 and Uvicorn access logs are disabled to avoid persisting OAuth codes/query
 strings and private work in general-purpose logs. Add redacted monitoring with
 the selected service rather than turning on raw request/body logging.
@@ -282,8 +282,8 @@ SIDEKICK_KIT_DIR=/var/lib/sidekick/restored/kit
 ### Alerts
 
 `.github/workflows/watch.yml` runs `deploy/watch.py` every ten minutes. It opens a GitHub issue, assigned to both founders so
-GitHub emails them, when the app does not answer for three minutes, when the disk is more than 80% full, or when the newest
-backup is a day and a half old. It closes the issue when the problem is gone. GitHub may start a run some minutes late, and
+GitHub emails them, when the app does not answer for three minutes, when the disk is more than 80% full, when the newest
+backup is a day and a half old, or when three pages stopped on our side in an hour. It closes the issue when the problem is gone. GitHub may start a run some minutes late, and
 switches schedules off when the repository had no activity for 60 days (turn it on again under Actions). To see whether the
 emails arrive, run "Watch the app" by hand under Actions with the test box ticked.
 

@@ -1,0 +1,3 @@
+{"piece": "pictures", "cases": [
+ {"name": "four bags of six are all there", "params": {"groups": [{"n": 6}, {"n": 6}, {"n": 6}, {"n": 6}]}, "has": ["6 6 6 6"]}
+]}

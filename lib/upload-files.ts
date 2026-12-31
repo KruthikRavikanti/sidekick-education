@@ -39,6 +39,31 @@ export function normalizeUploadFile(file: File): File {
     : new File([file], file.name, { type, lastModified: file.lastModified });
 }
 
+/** The part of a photo's top that is painted white before anything reads it, to keep a name off the page that is sent to be
+ * read (mask_header in backend/gap/storage.py; the two go together). */
+export const COVERED_TOP = 0.06;
+
+/** A photo that is too many bytes to send, made smaller here in the browser. Null when this browser can't open it. */
+export async function shrinkPhoto(file: File, maxBytes: number): Promise<File | null> {
+  if (!file.type.startsWith("image/")) return null;
+  try {
+    const picture = await createImageBitmap(file);
+    for (const side of [4000, 2600]) {
+      const scale = Math.min(1, side / Math.max(picture.width, picture.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(picture.width * scale);
+      canvas.height = Math.round(picture.height * scale);
+      canvas.getContext("2d")!.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.9));
+      if (blob && blob.size && blob.size <= maxBytes)
+        return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg", lastModified: file.lastModified });
+    }
+  } catch {
+    // This browser can't open the photo. The message about its size stands.
+  }
+  return null;
+}
+
 export function isHeifFile(file: File): boolean {
   return /^image\/hei[cf](?:-sequence)?$/.test(file.type);
 }

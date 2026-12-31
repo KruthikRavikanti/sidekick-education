@@ -8,7 +8,7 @@ KIT.piece('net', {
   width(s) { const b = this.box(s); return Math.round(b.W * b.u + 30 + (s.total ? 110 : 0)); },
   draw(s) { const b = this.box(s), u = b.u, r = (v) => +(10 + v * u).toFixed(1); let h = '', sum = 0;
     b.F.forEach((f, i) => { const col = s.st[i] ? COL(s.st[i]) : C.orange, st = `fill="${col}" stroke="${s.x[i] ? C.cream : C.forest}" stroke-width="${s.x[i] ? 5 : 3}" stroke-linejoin="round" data-part="f${i}" data-tap="faces:${i}" data-k="f${i}"`; let cx, cy; if (f.r) { h += `<rect x="${r(f.r[0])}" y="${r(f.r[1])}" width="${(f.r[2] * u).toFixed(1)}" height="${(f.r[3] * u).toFixed(1)}" ${st}/>`; cx = r(f.r[0] + f.r[2] / 2); cy = r(f.r[1] + f.r[3] / 2); } else if (f.t) { h += `<polygon points="${f.t.map((p) => r(p[0]) + ',' + r(p[1])).join(' ')}" ${st}/>`; cx = r((f.t[0][0] + f.t[1][0] + f.t[2][0]) / 3); cy = r((f.t[0][1] + f.t[1][1] + f.t[2][1]) / 3); } else { h += `<circle cx="${r(f.c[0])}" cy="${r(f.c[1])}" r="${(f.c[2] * u).toFixed(1)}" ${st}/>`; cx = r(f.c[0]); cy = r(f.c[1]); }
-      if (f.a !== null) { sum += f.a; if (s.areas) h += TX(cx, cy + 6, fnum(f.a), 's dk'); } });
+      if (f.a !== null) { sum += f.a; if (s.areas) h += TX(cx, cy + (u >= 24 ? 8 : 6), fnum(f.a), (u >= 24 ? '' : 's ') + 'dk'); } });
     if (s.total && s.kind !== 'cylinder') h += TX(b.W * u + 80, 40, fnum(sum), 'b sun', 'data-part="total"') + TX(b.W * u + 80, 62, 'in all', 'xs');
     return SVG(this.width(s), Math.round(b.H * u + 20), h); },
   ops: { areas(s, a) { s.areas = a.show !== false; }, color(s, a) { if (a.style === 'none') delete s.st[a.face]; else s.st[a.face] = a.style || 'sun'; }, total(s, a) { s.total = a.show !== false; } },

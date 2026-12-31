@@ -7,19 +7,19 @@ import os
 import re
 import secrets
 import sqlite3
-import sys
 from typing import Callable
 
 from starlette.concurrency import run_in_threadpool
 
 from backend.accounts.security import AccountError
+from backend.log import note
 from backend.models import Extraction, ExtractionResponse
 from backend.provider import ExtractionError, model_for
 from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
-from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
-from .upload_status import upload_status
+from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, reading_copy, save_bytes
+from .upload_status import NO_PROBLEMS, OURS_TO_FIX, upload_status
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -56,12 +56,6 @@ def _audit(security, task, reference, outcome, *, confidence=None, revision="", 
     audit_model(security, task, reference, outcome, model=model, prompt_version=PROMPT_VERSION, catalog_revision=revision, confidence=confidence, explanation="Structured decision validated; worksheet content omitted from audit.",kid_id=kid_id)
 
 
-def _log(line):
-    """One short line for the server log: labels and numbers only, never anything from a page. It goes to stderr
-    because scripts that run this code print their result on stdout and read it back."""
-    print(line, file=sys.stderr, flush=True)
-
-
 def fingerprint(problem, context):
     # Student work and printed page numbering do not create fresh question evidence.
     normalized = {"question": problem.get("question"), "choices": problem.get("answer_choices", []), "context": context}
@@ -79,13 +73,14 @@ def fingerprint(problem, context):
 def aggregate_pages(pages, source):
     if len(pages) == 1:
         return {**pages[0], "source": source}
-    worksheet = json.loads(_json(pages[0]["worksheet"]))
+    worked = [page for page in pages if page["problems"]] or pages   # a page without problems says nothing about the subject
+    worksheet = json.loads(_json(worked[0]["worksheet"]))
     worksheet["shared_context"] = []
     worksheet["directions"] = []
     problems = []
-    subjects = {page["worksheet"]["subject"] for page in pages}
+    subjects = {page["worksheet"]["subject"] for page in worked}
     worksheet["subject"] = next(iter(subjects)) if len(subjects) == 1 else "unknown"
-    worksheet["subject_uncertain"] = any(page["worksheet"]["subject_uncertain"] for page in pages) or len(subjects) != 1
+    worksheet["subject_uncertain"] = any(page["worksheet"]["subject_uncertain"] for page in worked) or len(subjects) != 1
     for index, page in enumerate(pages, 1):
         worksheet["directions"].extend(page["worksheet"]["directions"])
         for context in page["worksheet"]["shared_context"]:
@@ -134,11 +129,21 @@ def upload_view(security, kid_id, upload_id, *, expected_session=None, include_a
     return result
 
 
-def list_uploads(security, kid_id, expected_session=None):
+def family_space(connection, security, kid_id):
+    """How full the family's space for pages is, from 0 to 1, or None when it has no limit."""
+    from backend.usage import Limits
+    limit = Limits.from_env(security).storage_bytes
+    used = connection.execute("""SELECT COALESCE(SUM(u.stored_bytes),0) FROM homework_uploads u JOIN kid_profiles k ON k.id=u.kid_id
+        WHERE k.account_id=(SELECT account_id FROM kid_profiles WHERE id=?)""", (kid_id,)).fetchone()[0]
+    return min(1, used / limit) if limit else None
+
+
+def list_uploads(security, kid_id, expected_session=None, limit=100):
     with security.db.transaction() as connection:
         assert_scope(security, connection, kid_id, expected_session)
-        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
-        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]
+        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT ?", (kid_id, limit)).fetchall()
+        total = connection.execute("SELECT COUNT(*) FROM homework_uploads WHERE kid_id=?", (kid_id,)).fetchone()[0]
+        return {"total": total, "space": family_space(connection, security, kid_id), "uploads": [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]}
 
 
 def _existing_upload(connection,kid_id,digest,idempotency_key):
@@ -159,8 +164,23 @@ def _note_request(connection,kid_id,upload_id,digest,key,now):
     connection.execute("INSERT OR IGNORE INTO homework_upload_requests VALUES(?,?,?,?,?)",(kid_id,key or "auto-"+secrets.token_hex(16),upload_id,digest,now))
 
 
+def hand_back(security, kid_id, session, then=None):
+    """Look who has the device before anything about a page goes back to it. When it changed hands meanwhile the reply is
+    refused, so nobody sees another child's page, and `then`, what is left to do for the page, runs all the same."""
+    try:
+        with security.db.transaction() as connection:
+            assert_scope(security, connection, kid_id, session)
+    except AccountError as refused:
+        refused.then = then   # main.account_error_handler runs it once the refusal is sent
+        raise
+
+
 async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extractor: Callable, expected_session=None, adapter=None, source="live", filename=None, idempotency_key=None, prepared_image=None, raise_extraction_errors=False, defer_processing=False):
-    """Validate/store once, then resume checkpoints. Ownership never follows a changed profile."""
+    """Validate/store once, then resume checkpoints. Ownership never follows a changed profile.
+
+    The browser that sent the page is checked here, when the page is accepted. From then on the page is kept and read for
+    the child it belongs to, whoever has the device by then: handing over the phone does not lose the page. It stops only
+    when the page or the child is deleted. So a caller checks the browser again before anything goes back to it."""
     if idempotency_key is not None and (len(idempotency_key) > 120 or not idempotency_key.strip()):
         raise AccountError("invalid_idempotency_key", "Something got mixed up. Please choose your page again.", 400)
     digest = content_hash(data)
@@ -178,9 +198,10 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
             check_upload(connection, security, profile['account_id'])
     if existing_id:
         if defer_processing:
-            return upload_view(security,kid_id,existing_id,expected_session=expected_session)
-        return await resume_upload(security, kid_id, existing_id, extractor=extractor, expected_session=expected_session, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
+            return upload_view(security,kid_id,existing_id,expected_session=None)
+        return await resume_upload(security, kid_id, existing_id, extractor=extractor, expected_session=None, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
     pages = [prepared_image] if prepared_image is not None else await run_in_threadpool(prepare_pages, data, mime)
+    pages = [await run_in_threadpool(reading_copy, page) for page in pages]
     references = []
     try:
         references.append(await run_in_threadpool(save_bytes, security, data))
@@ -189,7 +210,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         upload_id = secrets.token_hex(16)
         now = security.clock.now()
         with security.db.transaction() as connection:
-            profile = assert_scope(security, connection, kid_id, expected_session)
+            profile = assert_scope(security, connection, kid_id)
             existing = _existing_upload(connection,kid_id,digest,idempotency_key)
             if existing:
                 if existing["content_hash"] != digest:
@@ -208,8 +229,8 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         cleanup_references(security, references)
         raise
     if defer_processing:
-        return upload_view(security,kid_id,upload_id,expected_session=expected_session)
-    return await resume_upload(security, kid_id, upload_id, extractor=extractor, expected_session=expected_session, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
+        return upload_view(security,kid_id,upload_id,expected_session=None)
+    return await resume_upload(security, kid_id, upload_id, extractor=extractor, expected_session=None, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
 
 
 async def _extract(extractor, png):
@@ -229,8 +250,6 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
     # Top header masking and metadata stripping apply only to model input, not stored transcription.
     image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
     extracted = await _extract(extractor, image_for_model)
-    if not extracted["problems"]:
-        raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))
@@ -246,9 +265,11 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
 
 @metered_upload
 async def resume_upload(security, kid_id, upload_id, *, extractor, expected_session=None, adapter=None, raise_extraction_errors=False):
-    lease = secrets.token_hex(16)
+    """Read what is not read yet, then check it. `expected_session` is looked at when this starts and before the result is
+    given back, never in between: the work belongs to the child, not to the browser (see persist_ingest)."""
+    lease, asked_by, expected_session = secrets.token_hex(16), expected_session, None
     with security.db.transaction() as connection:
-        row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
+        row = _owned_upload(security, connection, kid_id, upload_id, asked_by)
         if row["stage"] == "deleting":
             raise AccountError("not_found","That page was deleted.",404)
         if row["state"] == "completed":
@@ -265,7 +286,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         account = connection.execute("SELECT email FROM accounts WHERE id=?", (profile["account_id"],)).fetchone()
         private_values = [profile["first_name"], profile["id"], profile["account_id"], account["email"]]
     if completed:
-        return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+        return upload_view(security,kid_id,upload_id,expected_session=asked_by)
     # Fixtures are transcription demonstrations, never fabricated evidence. Unit tests inject adapters.
     if adapter is None:
         adapter = False if source == "fixture" else VisionAdapter(private_values=private_values)
@@ -283,6 +304,17 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             pages = [json.loads(page["extraction_json"]) for page in connection.execute("SELECT extraction_json FROM homework_pages WHERE upload_id=? ORDER BY page_number", (upload_id,))]
+            # A blank back, a cover or a reading passage has no problems, and the other pages count without it. Only when
+            # no page has any is there nothing to show. Then the pages are let go, so another try reads them again.
+            nothing_found = not any(page["problems"] for page in pages)
+            if nothing_found:
+                connection.execute("DELETE FROM homework_pages WHERE upload_id=?", (upload_id,))
+        if nothing_found:
+            if row["mime"] == "application/pdf":
+                raise ExtractionError("no_problems_in_pdf", "We couldn’t find any problems in this PDF. Check that it’s the right one, or take a photo of the page.", 422)
+            raise ExtractionError("no_questions", NO_PROBLEMS, 422)
+        with security.db.transaction() as connection:
+            _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             extraction = aggregate_pages(pages,source)
             connection.execute("UPDATE homework_uploads SET extraction_json=?,stage='analysis',updated_at=? WHERE id=?", (_json(extraction),security.clock.now(),upload_id))
             problems = [dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id,kid_id))]
@@ -290,12 +322,12 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             with security.db.transaction() as connection:
                 _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
                 connection.execute("UPDATE homework_uploads SET state='pending',stage='analysis_pending',lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?", (security.clock.now(),upload_id))
-            return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+            return upload_view(security,kid_id,upload_id,expected_session=asked_by)
         # Marks a teacher made on the paper are not read: Sidekick decides every answer itself.
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
-        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session,grade)
+        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages if page["problems"]],adapter,private_values,expected_session,grade)
         # Checking one problem (is it right, which skill is it, what kind of mistake) does not depend on any other
         # problem, so several are checked at once and each decision is saved as it is made. That is where a long
         # page used to spend most of its time: one problem after another. The loop below then goes through the page
@@ -335,7 +367,8 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                 safe_code = exc.code if isinstance(exc,(ExtractionError,AccountError)) else "processing_failed"
                 connection.execute("UPDATE homework_uploads SET state='failed',error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=? AND lease_token=?", (safe_code,security.clock.now(),upload_id,lease))
                 # Why an upload paused, as labels only: without this line the reason exists nowhere outside the database.
-                _log(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"))
+                note(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"),
+                     "error" if safe_code in OURS_TO_FIX else "info")
         if not exists:
             cleanup_references(security,references)
         if isinstance(exc,AccountError) or not isinstance(exc,Exception) or (raise_extraction_errors and (not exists or not exists["extraction_json"])):
@@ -345,7 +378,15 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             pass
     from backend.lessons import after_upload
     after_upload.start(security,kid_id,upload_id)   # once checked: its lesson and its game, whoever sent the page in
-    return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+    return upload_view(security,kid_id,upload_id,expected_session=asked_by)
+
+
+def take_up_again(security, kid_id, upload_id, session):
+    """Mark a page that stopped as waiting, before the family is told that it is being tried again. Otherwise the next look
+    could still find it stopped, a moment before the work begins."""
+    with security.db.transaction() as connection:
+        _owned_upload(security, connection, kid_id, upload_id, session)
+        connection.execute("UPDATE homework_uploads SET state='pending',error_code=NULL,retry_count=retry_count+1,updated_at=? WHERE id=? AND state='failed' AND stage!='deleting'", (security.clock.now(), upload_id))
 
 
 def release_interrupted(security):
@@ -372,8 +413,10 @@ def _save_decision(security,kid_id,upload_id,lease,problem_id,column,value,expec
         connection.execute(f"UPDATE homework_problems SET {column}=? WHERE id=? AND kid_id=?", (_json(value.model_dump()),problem_id,kid_id))
 
 
-def retrieve_candidates(security,subject,grade,problem,topic=None):
-    """Up to ten subskills to choose from: those under the page's skills first, then keyword matches."""
+def retrieve_candidates(security,subject,grade,problem,topic=None,context=()):
+    """Up to ten subskills to choose from: those under the page's skills first, then keyword matches. A problem that is only two
+    numbers and a sign also brings the skill code would pick for it (facts.py)."""
+    from . import facts
     from .catalog import search_candidates, subskills_of
     if subject not in {"math","ela"}:
         return []
@@ -381,7 +424,11 @@ def retrieve_candidates(security,subject,grade,problem,topic=None):
     topical=[{**item,"page_skill":True} for item in subskills_of(security,subject,list(topic or ()),limit=TOPIC_CANDIDATES)]
     seen={item["id"] for item in topical}
     keyword=[item for item in search_candidates(security,subject,grade,problem.get("question",{}).get("text") or "",limit=10) if item["id"] not in seen]
-    return (topical+keyword)[:10]
+    found=(topical+keyword)[:10]
+    fact=facts.skill_for(problem,context,grade) if subject == "math" else None
+    if fact and fact not in {item["id"] for item in found}:
+        found=found[:9]+subskills_of(security,subject,[fact],limit=1)
+    return found
 
 
 TOPIC_CANDIDATES = 8
@@ -479,19 +526,40 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
 
 
 def _numbers(review: WorkCheck, problem):
-    """Three plain numbers, or None for each that is not one (units aside): the reader's own answer, the child's answer
-    as the page was first read, and the child's answer as the reader sees it on the page now."""
+    """Three plain numbers, each with the word after it if there is one, or (None, None) for each that is not one: the
+    reader's own answer, the child's answer as the page was first read, and the child's answer as the reader sees it on
+    the page now."""
     work = problem.get("student_work", {})
     if work.get("selected_choice", {}).get("text"):
-        return None, None, None
-    number = lambda text: split_quantity(text or "")[0]
-    return number(review.own_answer), number(work.get("final_answer", {}).get("text")), number(review.seen_answer)
+        return (None, None), (None, None), (None, None)
+    return tuple(split_quantity(text or "") for text in (review.own_answer, work.get("final_answer", {}).get("text"), review.seen_answer))
+
+
+# Words that change how much the number before them is worth, or which time it is.
+WORTH = re.compile(r"ones?|tens?|hundreds?|thousands?|millions?|tenths?|hundredths?|thousandths?|half|halves|thirds?|fourths?|quarters?|fifths?|sixths?|eighths?|dozens?|pairs?|%|percent|am|pm")
+
+
+def _numbers_can_decide(own, child) -> bool:
+    """Whether the two numbers may be compared without the words after them. "7 tens" is not "7 hundreds", and 2 feet is
+    24 inches, so with two different words only the reader can tell. A unit the child left off, or added to the same
+    number, changes nothing."""
+    (value, word), (childs_value, childs_word) = own, child
+    if value is None or childs_value is None:
+        return False
+    if word == childs_word:
+        return True
+    if any(WORTH.fullmatch(each or "") for each in (word, childs_word)) or (word and childs_word):
+        return False
+    return childs_word is None or value == childs_value
 
 
 def _in_doubt(problem) -> bool:
-    """Whether the page reader was unsure of the child's answer itself."""
+    """Whether the page reader was unsure of the child's answer itself. An answer that is a drawing (a shaded bar, a circled
+    picture) is kept as a step, so with nothing written and nothing chosen the steps are the answer."""
     work = problem.get("student_work", {})
-    return any(work.get(key, {}).get("uncertain") for key in ("final_answer", "selected_choice"))
+    answers = [work.get(key) or {} for key in ("final_answer", "selected_choice")]
+    drawn = not any(answer.get("text") for answer in answers)
+    return any(answer.get("uncertain") for answer in answers) or drawn and any(step.get("uncertain") for step in work.get("steps") or [])
 
 
 def _asks_for_form(problem, context) -> bool:
@@ -515,7 +583,8 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
     wrong: it is only right or not checked.
 
     When the problem has one right answer and both answers are plain numbers, the numbers decide: a different number is
-    never called right, and the same number is right unless the page asks for one form of it. A problem with many right
+    never called right, and the same number is right unless the page asks for one form of it. Two numbers with different
+    words after them ("7 tens" and "7 hundreds") are left to the reader. A problem with many right
     answers ("a number between 3 and 5") is left to the reader. The child's number is what is on the page: when the first
     reading was unsure, the check's own look at the photo settles it, and when two sure readings disagree and the verdict
     hangs on which one is right, nobody is told anything. The verdict carries a short label of how it was reached, for the log."""
@@ -530,13 +599,13 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
         return unchecked(review.explanation or "The answer could not be read.", "cannot_read")
     verdict, how, doubt = review.verdict, "reading", _in_doubt(problem)
     own, read, seen = _numbers(review, problem)
-    child = seen if doubt and seen is not None else read
-    if review.one_answer and own is not None and child is not None:
-        if own != child and verdict == "correct":
-            if seen == own and not doubt:
+    child = seen if doubt and seen[0] is not None else read
+    if review.one_answer and _numbers_can_decide(own, child):
+        if own[0] != child[0] and verdict == "correct":
+            if seen[0] == own[0] and not doubt:
                 return unchecked("This answer was read two different ways.", "readings_differ")
             verdict, how = "incorrect", "numbers_differ"
-        elif own == child and verdict == "incorrect" and not _asks_for_form(problem, context):
+        elif own[0] == child[0] and verdict == "incorrect" and not _asks_for_form(problem, context):
             verdict, how = "correct", "numbers_match"
     if doubt and verdict == "incorrect":
         return unchecked("This answer was hard to read.", "hard_to_read")
@@ -576,6 +645,7 @@ async def grade_content(problem,context,subject,adapter,picture=None):
 
 
 async def map_content(problem,context,grade,candidates,adapter):
+    from . import facts
     from .config import CONFIG
     if candidates and not problem.get("question",{}).get("uncertain"):
         mapping=await _decide(lambda: adapter.map_problem(problem,grade,candidates,context),MappingDecision(subskill_id=None,confidence=0,explanation="The skill match reply could not be read."))
@@ -584,6 +654,10 @@ async def map_content(problem,context,grade,candidates,adapter):
     mapping=MappingDecision.model_validate(mapping.model_dump() if hasattr(mapping,"model_dump") else mapping)
     if mapping.subskill_id not in {item.get("subskill_id",item.get("id")) for item in candidates} or mapping.confidence < CONFIG.mapping_confidence:
         mapping=MappingDecision(subskill_id=None,confidence=mapping.confidence,explanation="The candidate mapping did not meet the routing threshold.")
+    offered={item.get("subskill_id",item.get("id")):item for item in candidates}
+    fact=facts.skill_for(problem,context,grade)
+    if fact in offered and (mapping.subskill_id is None or facts.about_another_sign(problem,offered[mapping.subskill_id])):
+        mapping=MappingDecision(subskill_id=fact,confidence=1,explanation="The problem is two numbers and a sign, so code picked its skill.")
     return mapping
 
 
@@ -647,9 +721,9 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         grading = await grade_content(safe_problem,safe_context,subject,adapter,picture=(lambda: picture(stored["page_number"])) if picture else None)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
         # How each answer's verdict was reached, as labels only, so "why was this not checked" can be answered from the log.
-        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
+        note(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
-    candidates = retrieve_candidates(security,subject,grade,problem,topic)
+    candidates = retrieve_candidates(security,subject,grade,problem,topic,context)
     revision = candidates[0].get("revision","") if candidates else ""
     if stored["mapping_json"]:
         mapping = MappingDecision.model_validate_json(stored["mapping_json"])

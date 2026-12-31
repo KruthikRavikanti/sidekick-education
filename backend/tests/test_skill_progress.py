@@ -91,6 +91,43 @@ def test_saying_i_have_not_learned_this_is_its_own_state_and_never_a_wrong_answe
     assert after(page('a', 0, right=4, source='practice_test'), page('b', 1, new=1, source='practice_test'))['status'] == 'on_track'
 
 
+def tried(*sets):
+    """Practice sets on later and later days, each (right, wrong, haven't learned) on the skill."""
+    return after(*[page(f's{day}', day, *marks, source='practice_test') for day, marks in enumerate(sets)])
+
+
+def test_a_set_half_said_to_be_new_is_never_on_track_and_closes_no_gap():
+    # The issue's own steps on one skill, a tie, one of three, and the same for a month.
+    for marks in ((2, 0, 2), (1, 0, 1), (2, 0, 1), (4, 0, 2)):
+        assert tried(marks)['status'] == 'new_to_them', marks
+        assert tried(*[marks] * 30)['status'] == 'new_to_them', marks
+    # One of four is mostly right.
+    assert tried((3, 0, 1))['status'] == 'on_track'
+    # A real gap stays open however many such days follow, with no day counted, and nothing new is counted as wrong.
+    state = tried((0, 4, 0), *[(2, 0, 2)] * 10)
+    assert state['status'] == 'needs_support' and state['shown_days'] == 0 and state['incorrect_count'] == 4
+    assert tried((0, 4, 0), (2, 0, 2), (4, 0, 0), (4, 0, 0))['closed_gap'] is True
+    # One wrong among many "haven't learned" is not a slip on something they know. A second set like it is a pattern.
+    assert tried((0, 1, 3))['status'] == 'new_to_them'
+    assert tried((0, 1, 3), (0, 1, 3))['status'] == 'needs_support'
+
+
+def test_a_skill_on_track_comes_off_it_when_the_child_keeps_saying_it_is_new():
+    # Asked once in each set: the first lone tap changes nothing, the second one does, and it stays off.
+    shown, tap, right = [(1, 0, 0), (1, 0, 0)], (0, 0, 1), (1, 0, 0)
+    assert tried(*shown, tap)['status'] == 'on_track'
+    for days in (2, 3, 30):
+        assert tried(*shown, *[tap] * days)['status'] == 'new_to_them'
+        assert tried(*shown, *[tap] * days)['incorrect_count'] == 0
+    # One right answer in between is not enough to forget the first tap. Two are.
+    assert tried(*shown, tap, right, tap)['status'] == 'new_to_them'
+    assert tried(*shown, tap, right, right, tap)['status'] == 'on_track'
+    # More than a lone tap takes it off at once.
+    assert tried((4, 0, 0), (2, 0, 2))['status'] == 'new_to_them'
+    # Two right answers bring it back.
+    assert tried(*shown, tap, tap, right, right)['status'] == 'on_track'
+
+
 # ------------------------------------------------------------------ what clears a gap
 
 def test_right_answers_on_the_same_page_as_the_wrong_ones_do_not_close_the_gap():
@@ -136,11 +173,12 @@ def test_a_closed_gap_opens_again_with_a_pattern_and_not_with_a_slip():
     assert state['status'] == 'needs_support' and state['closed_gap'] is False
 
 
-def test_the_same_homework_question_counts_once_and_a_practice_puzzle_counts_again_on_a_later_day():
+def test_the_same_question_counts_once_a_day_on_a_page_and_in_a_practice_set():
     gap = page('a', 0, right=2, wrong=2)
-    # The same page sent in again on two later days closes nothing.
-    again = [page('a', day, right=4) for day in (1, 2)]
-    assert after(gap, *[[event | dict(group=f'copy{index}') for event in one] for index, one in enumerate(again)])['shown_days'] == 0
+    # A page with the same questions later that day adds nothing. On two later days it closes the gap.
+    same = [[event | dict(group=f'copy{turn}') for event in page('a', 1, right=4)] for turn in (1, 2)]
+    assert after(gap, *same)['shown_days'] == 1
+    assert after(gap, *[[event | dict(group=f'copy{day}') for event in page('a', day, right=4)] for day in (1, 2)])['status'] == 'on_track'
     # The bank has a few sets for each topic, so their puzzles come round again.
     gap = page('a', 0, right=2, wrong=2, source='practice_test')
     again = [[event | dict(group=f'set{day}') for event in page('a', day, right=4, source='practice_test')] for day in (1, 2)]
@@ -254,7 +292,9 @@ def stored(security, child):
 def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(family, security_context):
     child, client = family
     add_upload(security_context, child, ['correct', 'correct', 'incorrect'])  # one slip
-    assert skill(client, child)['status'] == 'check_again' and stored(security_context, child) == 'unassessed'
+    slip = skill(client, child)
+    assert slip['status'] == 'check_again' and stored(security_context, child) == 'unassessed'
+    assert (slip['missed'], slip['gotRight']) == (1, 2)   # the parent is told "missed one" only when it was one
     add_upload(security_context, child, ['incorrect'])  # and again on the next page
     first = skill(client, child)
     assert first['status'] == 'needs_support' and first['basis'] == 'work' and first['closedGap'] is False
@@ -277,6 +317,7 @@ def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(famil
     again = skill(client, child)
     assert again['status'] == 'needs_support' and again['closedGap'] is False
     assert stored(security_context, child) == 'needs_support'
+    assert (again['missed'], again['gotRight']) == (4, 7)
 
 
 def test_games_done_well_on_two_days_move_the_skill_and_a_weak_game_does_not(family, security_context, games_on):

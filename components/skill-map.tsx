@@ -117,7 +117,9 @@ function areaNote(area: Area) {
 function reason(skill: LearningSkill, name: string) {
   const needed = skill.shownDaysNeeded ?? 2;
   if (skill.status === "check_again")
-    return `${name} missed one of these. It could be a slip, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`;
+    return (skill.missed ?? 1) > 1
+      ? `So far, ${name} got ${skill.gotRight ?? 0} of these right and missed ${skill.missed}. The latest miss came on its own, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`
+      : `${name} missed one of these. It could be a slip, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`;
   if (skill.status === "new_to_them")
     return `${name} said “I haven’t learned this yet.” That’s okay. A short lesson or the tip below is a good first step.`;
   if (skill.status === "needs_support") {
@@ -173,6 +175,9 @@ function SkillCard({
       </span>
       <h4>{skill.name}</h4>
       <code>{skill.commonCoreCode}</code>
+      {skill.status === "on_track" && skill.lastShownAt && (
+        <p className="skill-last">Last shown right {testDay(skill.lastShownAt)}</p>
+      )}
       {open && (
         <div className="skill-story">
           {why && (
@@ -436,9 +441,9 @@ export function SkillMap({
                     ? `${plural(matches.length, "skill", "skills")} for “${search}”`
                     : `Closest to “${search}”`}
               </h3>
-              {matches.length === 0 && (
+              {matches.length < 3 && (
                 <>
-                  <p>It may be in another grade, or have another name. These areas are a good place to look:</p>
+                  <p>{matches.length ? "Not what you meant? These areas are a good place to look:" : "It may be in another grade, or have another name. These areas are a good place to look:"}</p>
                   <div className="skill-search-areas">
                     {(found?.areas ?? []).map((area) => (
                       <button

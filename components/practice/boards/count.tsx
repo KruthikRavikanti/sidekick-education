@@ -518,8 +518,10 @@ export const sticks = element<Sticks>({
     const spots = corners(count, closed);
     const stickChange = (by: number) => {
       const next = clamp(count + by, 0, setup.sticks);
-      set({ sticks: next, balls: Math.min(balls, next + 1), closed: false });
-      tell(`${next} sticks.`);
+      // Three sticks or more join up by themselves, so what the child sees is a whole shape.
+      const joined = next >= 3;
+      set({ sticks: next, balls: Math.min(balls, joined ? next : next + 1), closed: joined });
+      tell(`${next} sticks${joined ? ", all joined up" : ""}.`);
     };
     const ballChange = (by: number) => {
       const next = clamp(balls + by, 0, Math.min(setup.balls, spots.length || 1));
@@ -548,9 +550,6 @@ export const sticks = element<Sticks>({
         <div className="px-tray">
           <Piece id="stick" label="Add a stick" className="px-stick" onTap={() => void add("stick")}><i /></Piece>
           {setup.balls ? <Piece id="ball" label="Add a ball" className="px-ball" onTap={() => void add("ball")}><i /></Piece> : null}
-          <button type="button" className="px-small-button" disabled={count < 3 || closed} onClick={() => { set({ ...state, balls: Math.min(balls, count), closed: true }); tell("The ends are joined."); }}>
-            Join the ends
-          </button>
           <button type="button" className="px-small-button" disabled={!count} onClick={() => stickChange(-1)}>Take a stick off</button>
           {setup.balls ? <button type="button" className="px-small-button" disabled={!balls} onClick={() => ballChange(-1)}>Take a ball off</button> : null}
         </div>

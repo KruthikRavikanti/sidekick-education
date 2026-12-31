@@ -66,7 +66,8 @@ type Action =
 
 // Plays the open game from start to finish with real taps and drags on the page, the way a child would.
 // The kit says where the pieces are; nothing reaches into the game to mark it solved.
-async function playToTheEnd(page: Page) {
+/** Plays every round. With `leave`, the child stops at the moment of the last win, without tapping Finish. */
+async function playToTheEnd(page: Page, { leave = false } = {}) {
   const element = page.locator("iframe.game-frame");
   await expect(element).toBeVisible();
   // The frame is locked: scripts only, no same-origin access, no forms, no popups.
@@ -173,6 +174,7 @@ async function playToTheEnd(page: Page) {
         game.evaluate(() => (window as unknown as { __SK: { state: () => { solved: boolean } } }).__SK.state().solved),
       )
       .toBe(true);
+    if (leave && index === rounds.length - 1) break;
     await tap("sk-check");
   }
   return rounds.length;
@@ -286,7 +288,7 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(area).toHaveAttribute("aria-pressed", "true");
   await expect(area).toContainText("1 on track");
   const skill = page.locator(".skill-map-panel .skill-card").first();
-  await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
+  await expect(skill.getByRole("heading", { name: "Know 3/4 is three pieces of 1/4", exact: true })).toBeVisible();
   await expect(skill.getByText("On track", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
   // One wrong answer was only something to check again, and one game done well cleared it. A real gap takes two different days.
@@ -308,7 +310,8 @@ for (const size of [{ width: 390, height: 844 }, { width: 1366, height: 768 }])
     await card.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
     const runId = new URL(page.url()).pathname.split("/").pop()!;
-    await playToTheEnd(page);
+    // On the phone the child leaves as soon as the last round is won. It counts all the same.
+    await playToTheEnd(page, { leave: size.width === 390 });
     await expect
       .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
       .toBe("completed");
@@ -375,7 +378,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(page).toHaveURL(new RegExp(`/kid/games/${secondRun}$`));
 });
 
-test("work with no reliably matched skill shows the reading and no game card", async ({ page, context }) => {
+test("work with no reliably matched skill shows the reading and something else to play, not a game for the page", async ({ page, context }) => {
   await createFamily(context);
   let asked = 0;
   await page.route("**/api/games/kid/suggestion?*", async (route) => {
@@ -397,7 +400,8 @@ test("work with no reliably matched skill shows the reading and no game card", a
   await uploadWork(page, "game-math-work.png");
   await expect(page.getByText("How many 1/4 pieces make 3/4?", { exact: true })).toBeVisible();
   await expect.poll(() => asked).toBeGreaterThan(0);
-  await expect(page.locator(".game-suggestion")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "A game for this skill" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Something to play" }).getByRole("link", { name: "10 puzzles", exact: true })).toBeVisible();
   // Nothing from the removed activity flow is requested or shown.
   await expect(page.getByRole("region", { name: "Suggested learning activity" })).toHaveCount(0);
 });

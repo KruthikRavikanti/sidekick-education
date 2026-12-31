@@ -7,6 +7,7 @@ import json
 import uuid
 
 from backend.accounts.security import AccountError
+from backend.gap.names import shown
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from . import answers as shapes, bank, check, followup
@@ -301,7 +302,7 @@ def my_answers(security, kid_id, test_id, active):
 
 # ------------------------------------------------------------------ the parent
 
-def parent_tests(security, kid_id, active, grade=None):
+def parent_tests(security, kid_id, active, grade=None, limit=60):
     """The Tests page: one grade's units to send, and the child's finished practice tests, newest first."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
@@ -311,8 +312,9 @@ def parent_tests(security, kid_id, active, grade=None):
         if not found:
             raise AccountError('not_found', 'That grade was not found.', 404)
         waiting = {row['unit_id']: row['id'] for row in conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open')", (kid_id,))}
-        finished = conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' ORDER BY finished_at DESC,id LIMIT 60", (kid_id,)).fetchall()
-        return dict(name=kid['first_name'], grade=picked, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=len(waiting), mostWaiting=SENT_WAITING,
+        finished = conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' ORDER BY finished_at DESC,id LIMIT ?", (kid_id, limit)).fetchall()
+        total = conn.execute("SELECT COUNT(*) FROM practice_tests WHERE kid_id=? AND state='finished'", (kid_id,)).fetchone()[0]
+        return dict(name=kid['first_name'], grade=picked, ownGrade=kid['grade'] in bank.GRADES, finishedTotal=total, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=len(waiting), mostWaiting=SENT_WAITING,
                     units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id']), answered=_answered(conn, waiting[unit['id']]) if unit['id'] in waiting else 0) for unit in found['units']],
                     finished=[dict(id=row['id'], title=_title(row, True), score=row['score'], total=SIZE, finishedAt=row['finished_at'], sentByParent=bool(row['sent_by_parent'])) for row in finished])
 
@@ -363,7 +365,7 @@ def parent_test(security, kid_id, test_id, active):
             play = followup.game(conn, test)
             played = conn.execute("SELECT MAX(completed_at) FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed' AND started_at>=?",
                                   (kid_id, play['skillId'], test['finished_at'])).fetchone()[0] if play else None
-            doing = dict(skills=[dict(id=skill, name=bank.skills()[skill]['name'], status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] in ('needs_support', 'check_again', 'new_to_them')],
+            doing = dict(skills=[dict(id=skill, name=shown(skill, bank.skills()[skill]['name']), status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] in ('needs_support', 'check_again', 'new_to_them')],
                          lesson=dict(state=made['state'], id=made['row']['id'] if made['row'] else None, watchedAt=watched) if made else None,
                          game=dict(title=play['title'], playedAt=played) if play else None,
                          checkAgainAt=test['finished_at'] + followup.DAY if states[focus] in ('needs_support', 'check_again') else None)

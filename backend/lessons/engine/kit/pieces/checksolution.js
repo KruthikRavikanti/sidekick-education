@@ -4,8 +4,8 @@ KIT.piece('checksolution', {
   put(t, v) { const val = v < 0 ? '(' + neg(fnum4(v)) + ')' : fnum4(v); return String(t).replace(/(\d)\s*x/g, '$1 × ' + val).replace(/x/g, val).replace(/-/g, '−'); },
   width() { return 620; },
   draw(s) { const P = this; let h = `<g data-part="sentence">${TX(310, 40, s.t.replace(/-/g, '−'), 'b')}</g>`;
-    s.R.forEach((v, i) => { const y = 92 + i * 46, r = HOLDS(s.t, v); h += `<g data-part="r${i}" data-tap="tries:${i}" data-k="r${v}"><rect x="10" y="${y - 30}" width="600" height="40" rx="12" fill="${C.soft}" ${s.x[i] ? `stroke="${C.orange}" stroke-width="4"` : ''}/><text x="24" y="${y - 3}" class="kt l sun">x = ${neg(fnum4(v))}</text><text x="130" y="${y - 3}" class="kt s l">${esc(P.put(r.left, v) + ' ' + r.sign + ' ' + P.put(r.right, v))}</text>${TX(440, y - 3, `${neg(fnum4(r.lv))} ${r.sign} ${neg(fnum4(r.rv))}`, '')}<rect x="530" y="${y - 25}" width="70" height="30" rx="15" fill="${r.ok ? C.lime : C.sand}"/>${TX(565, y - 4, r.ok ? 'true' : 'not true', 's dk')}</g>`; });
-    return SVG(620, 64 + Math.max(1, s.R.length) * 46, h); },
+    s.R.forEach((v, i) => { const y = 102 + i * 58, r = HOLDS(s.t, v); h += `<g data-part="r${i}" data-tap="tries:${i}" data-k="r${v}"><rect x="10" y="${y - 36}" width="600" height="50" rx="14" fill="${C.soft}" ${s.x[i] ? `stroke="${C.orange}" stroke-width="4"` : ''}/><text x="24" y="${y - 1}" class="kt l sun b">x = ${neg(fnum4(v))}</text><text x="138" y="${y - 3}" class="kt l">${esc(P.put(r.left, v) + ' ' + r.sign + ' ' + P.put(r.right, v))}</text>${TX(436, y - 1, `${neg(fnum4(r.lv))} ${r.sign} ${neg(fnum4(r.rv))}`, 'b')}<rect x="510" y="${y - 29}" width="92" height="36" rx="18" fill="${r.ok ? C.lime : C.sand}"/>${TX(556, y - 4, r.ok ? 'true' : 'not true', 'dk')}</g>`; });
+    return SVG(620, 72 + Math.max(1, s.R.length) * 58, h); },
   ops: { try(s, a) { const v = +a.x; need(isFinite(v), 'checksolution.try: give a number for x'); need(s.R.length < 5, 'checksolution.try: five tries at most'); need(s.R.indexOf(v) < 0, 'checksolution.try: that value is already there'); HOLDS(s.t, v); s.R.push(v); }, clear(s) { s.R = []; s.x = {}; } },
   tap: PICK.tap, picked: PICK.picked
 });

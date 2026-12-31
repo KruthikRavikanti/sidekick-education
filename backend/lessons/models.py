@@ -15,6 +15,8 @@ class UploadRef(Strict):
 class TurnResult(Strict):
     type: str = Field(max_length=20, pattern=r'^[a-z]+$')
     tries: int = Field(ge=0, le=200)
+    hints: int = Field(default=0, ge=0, le=200)
+    alone: bool = False   # the new problem at the end, done without the picture
 
 
 class LessonResultBody(Strict):

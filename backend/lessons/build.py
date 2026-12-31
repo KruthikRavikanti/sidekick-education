@@ -96,11 +96,15 @@ def prepare(script, brief):
     if brief['item'].get('check') and brief['item']['check'] not in facts:
         facts.insert(0, brief['item']['check'])
     lesson['facts'] = facts
+    lesson.pop('shape', None)
+    if brief.get('shape'):
+        lesson['shape'] = brief['shape']['name']   # so the next lesson for this child can be told what the last ones were like
     return lesson
 
 
-def check(script, brief):
-    """Returns (lesson, problems). The lesson is the normalised script when there are no problems."""
+def check(script, brief, alone=True):
+    """Returns (lesson, problems). The lesson is the normalised script when there are no problems. `alone`: whether a lesson has to
+    end with a new problem the child does alone."""
     if not isinstance(script, dict) or not isinstance(script.get('parts'), list) or not script['parts']:
         return None, ['the script must be one JSON object with a "parts" list, as the shape in the instructions shows']
     try:
@@ -109,6 +113,7 @@ def check(script, brief):
         errors += checks.intro_errors(lesson)
         errors += checks.structure_errors(lesson)
         errors += checks.shown_errors(lesson)
+        errors += checks.alone_errors(lesson) if alone else []
     except Exception as error:   # a script in the wrong shape can trip the checker anywhere
         return None, [f'the script is not in the shape the instructions show ({type(error).__name__}: {str(error)[:160]})']
     return (lesson if not errors else None), [str(item)[:400] for item in errors][:20]
@@ -195,12 +200,17 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     about = need.of_brief(brief)
     if about:
         brief['need'] = about
+        slips = need.slips_in(brief['item'].get('problem') or '', brief['item'].get('kid_answer') or '', brief['item'].get('answer') or '', brief['item'].get('check') or '')
+        if slips and (shape := need.shape_for(slips[0])):
+            brief['shape'] = shape
         if about['skillId'] != brief['skill']['subskill_id']:
             # The mistake belongs to another skill than the question: its pieces are offered first, beside the question's own.
             ready, _ = coverage.suggest(intake.skill_rows()[about['skillId']])
             pieces = list(dict.fromkeys([*ready, *brief['pieces']['suggested']]))[:6]
             brief['pieces']['suggested'] = {name: catalog.PIECES[name]['what'] for name in pieces}
             kit_md = catalog.kit_md(['write'] + pieces)
+    if found.get('recent'):
+        brief['recent'] = found['recent']
     result.brief = brief
     shown = ['write'] + list(brief['pieces']['suggested'])
 
@@ -311,7 +321,8 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                         continue
                 result.outcome, result.kit_request = 'kit_request', request
                 return result
-            lesson, problems = check(script, brief)
+            # The new problem at the end is asked for twice. A lesson that is right without it is better than no lesson.
+            lesson, problems = check(script, brief, alone=repairs < 2 and not fresh)
             stage, report, verdict, voicing = 'checks', None, None, None
             if lesson:
                 checks.silent_timing(lesson)

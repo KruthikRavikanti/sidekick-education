@@ -1,12 +1,13 @@
 // Deals every game in data/games/shells the way a child gets it, on the first play and on later ones, without a browser, and prints what is not right:
-//   giveaway   the opening example ends on the very sentence of a round of that play, or is the same puzzle
+//   giveaway   the opening example ends on the very sentence of a round of that play, or is the same puzzle, also when it is told in other words
+//              (checked on many more first plays, so on every round the game can deal)
 //   repeat     a later play whose last round is one the child has just had, or with no new puzzle at all
 //   words      a line a child would read with a leftover in it: braces, NaN, a code name, "1 rows", ",,", a long dash
 //   ownFrame   games that do not use the shared deal, so their puzzles never change
 // Used by backend/tests/test_game_deals.py. By hand: node scripts/game-deals.mjs [slug ...]
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const SHELLS = 'backend/games/kit/shells/', GAMES = 'data/games/shells/', SEEDS = [1, 2024, 777777777], PLAYS = [0, 1, 2];
+const SHELLS = 'backend/games/kit/shells/', GAMES = 'data/games/shells/', SEEDS = [1, 2024, 777777777], MANY = Array.from({ length: 8 }, (_, i) => i * 7919 + 5), PLAYS = [0, 1, 2];
 const cache = {}, file = (n) => (cache[n] ??= new vm.Script(readFileSync(SHELLS + n + '.js', 'utf8'), { filename: n + '.js' }));
 const SPARES = JSON.parse(readFileSync(SHELLS + 'spares.json', 'utf8')), problems = [], noExample = {}, sameAgain = [], ownFrame = [];
 const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };   // the same draws as kit.js
@@ -42,6 +43,15 @@ for (const slug of only.length ? only : readdirSync(GAMES).sort()) {
       }
       const now = used.map(face); if (before && now.length) { if (now[last] === before[last]) { if (now.join() === before.join()) { if (!sameAgain.includes(slug)) sameAgain.push(slug); } else bad('repeat', `play ${play + 1} ends on the round of play ${play}`); } } before = now;
     } catch (error) { bad('broken', `play ${play + 1}: ${error.message}`); } } }
+}
+for (const slug of only.length ? only : readdirSync(GAMES).sort()) {   // the example against the rounds, by what each comes down to (`job` in core.js)
+  if (!existsSync(`${GAMES}${slug}/meta.json`)) continue; const { shell } = JSON.parse(readFileSync(`${GAMES}${slug}/meta.json`, 'utf8')), source = readFileSync(`${GAMES}${slug}/game.js`, 'utf8'), told = new Set();
+  for (const seed of MANY) for (const play of PLAYS) { try {
+    const { def } = load(slug, shell, source, seed, play), D = def.job && def.demo && def.demo(0, true), key = D && D.from && def.job(D.from);
+    if (key) def.used.forEach((o, i) => { if (def.job(o) === key) told.add(`round ${i + 1} asks for what the example shows: ${o.ask || key}`); });
+    const jobs = def.job ? def.used.map(def.job) : []; if (jobs.length && play === 0 && jobs.slice(0, -1).includes(jobs[jobs.length - 1])) told.add(`the last round is one the child has just done: ${def.used[jobs.length - 1].ask}`);
+  } catch { /* told above as broken */ } }
+  for (const line of told) problems.push(['giveaway', slug, line]);
 }
 const orphans = Object.keys(SPARES).filter((slug) => !existsSync(`${GAMES}${slug}/game.js`)); for (const slug of orphans) problems.push(['orphan', slug, 'spares.json names a game that is not here']);
 process.stdout.write(JSON.stringify({ problems, noExample, sameAgain, ownFrame }));

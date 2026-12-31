@@ -8,12 +8,12 @@ here and nowhere else.
 import dataclasses
 import os
 import re
-import sys
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
 from pydantic import ValidationError, model_validator
 
+from .log import note
 from .models import Extraction, Problem, StudentWork
 
 OPENAI, CLAUDE = "openai", "claude"
@@ -328,30 +328,39 @@ def repair_reading(page: dict) -> tuple[dict, list[str]]:
 
 STEM = re.compile(r"^(?:question|problem|number|no\.?|#)?\s*(\d+)\s*[.):]*$", re.I)
 PART = re.compile(r"^(?:question|problem|number|no\.?|#)?\s*(\d+)\s*[.):-]*\s*\(?([a-z]|[ivx]{2,4})\s*[.):]*$", re.I)
+# Labels that leave the number out, "(a)", "b." or "Part A", belong to the last plain number above them. So does "14.1" to 14.
+LETTER = re.compile(r"^(?:part\s+)?\(?([a-z]|[ivx]{2,4})\s*[.):]*$", re.I)
+POINT = re.compile(r"^(?:question|problem|number|no\.?|#)?\s*(\d+)\.\d+\s*[.):]*$", re.I)
 
 
 def drop_headings(page: dict) -> int:
     """Take out the entries that are only a heading for their lettered parts ("14. Order each set", then 14a to 14d), so
     a child is never marked on a question that does not exist. The heading's words go to the start of each part.
 
-    An entry is a heading when at least two parts carry its number and it holds no answer of its own: nothing written, or
-    only what was copied from its parts. A numbered problem with its own answer stays, whatever follows it."""
+    An entry is a heading when at least two parts belong to it and it holds nothing of its own: nothing written, or only
+    what was copied from its parts. Anything else a child wrote there keeps it, also when the answer line is empty."""
     written = lambda work: [text for text in ((field["text"] or "").strip() for field in [*work["steps"], work["final_answer"], work["selected_choice"]]) if text]
-    parts = {}
+    label = lambda problem: (problem["label"]["text"] or "").strip()
+    # "1/4, 1/2; 1/3, 2/3", "1 and 3" and "a) 1 b) 3" are several answers in one line.
+    pieces = lambda text: [piece for piece in (re.sub(r"^\(?[a-z][.)]\s*", "", part.strip(), flags=re.I).casefold() for part in re.split(r"[;,\n]|\band\b|(?=(?<!\w)\(?[a-z]\)\s)", text)) if piece]
+    printed = lambda text: re.fullmatch(r"\[.*\]", text, re.S)   # how the reader notes a picture, such as "[three bars drawn]"
+    parts, above = {}, None
     for problem in page["problems"]:
-        found = PART.match((problem["label"]["text"] or "").strip())
-        if found:
+        stem, found = STEM.match(label(problem)), PART.match(label(problem))
+        if stem:
+            above = stem.group(1)
+        elif found:
             parts.setdefault(found.group(1), []).append(problem)
+        elif above and (LETTER.match(label(problem)) or (POINT.match(label(problem)) or [None, None])[1] == above):
+            parts.setdefault(above, []).append(problem)
     kept, dropped = [], 0
     for problem in page["problems"]:
-        found = STEM.match((problem["label"]["text"] or "").strip())
+        found = STEM.match(label(problem))
         mine = parts.get(found.group(1), []) if found else []
         if len(mine) >= 2:
-            theirs = " ".join(text for part in mine for text in written(part["student_work"])).casefold()
-            work = problem["student_work"]
-            own = [text for text in written(work) if not all(piece.strip().casefold() in theirs for piece in re.split(r"[;\n]", text) if piece.strip())]
-            answered = work["final_answer"]["text"] is not None or work["selected_choice"]["text"] is not None
-            if not own or not answered:
+            theirs = {piece for part in mine for text in written(part["student_work"]) for piece in [text.casefold(), *pieces(text)]}
+            own = [text for text in written(problem["student_work"]) if not printed(text) and not all(piece in theirs for piece in pieces(text))]
+            if not own:
                 heading = (problem["question"]["text"] or "").strip()
                 for part in mine:
                     question = (part["question"]["text"] or "").strip()
@@ -366,11 +375,6 @@ def drop_headings(page: dict) -> int:
 
 
 READ_TRIES = 2
-
-
-def _log(line):
-    # To stderr: scripts that run this code print their result on stdout and read it back.
-    print(line, file=sys.stderr, flush=True)
 
 
 async def extract_with_vision(image: bytes) -> Extraction:
@@ -390,12 +394,12 @@ async def extract_with_vision(image: bytes) -> Extraction:
             if headings:
                 made.append("heading_with_parts")
             if made:
-                _log("page reading repaired: " + ",".join(sorted(set(made))))
+                note("page reading repaired: " + ",".join(sorted(set(made))))
             return Extraction.model_validate(page)
         except ValidationError:
-            _log("page reading unusable after repair")
+            note("page reading unusable after repair", "warn")
         except ExtractionError as error:
             if error.code != "invalid_extraction":
                 raise   # a timeout or an outage: the upload pauses and can be retried as a whole
-            _log("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice")
+            note("page reading unusable: asked again" if attempt < READ_TRIES - 1 else "page reading unusable twice", "warn")
     raise unusable

@@ -25,6 +25,11 @@ export interface LearningSkill {
   // Since the work that marked a gap: different days that showed the skill, and how many a gap needs to close.
   shownDays?: number;
   shownDaysNeeded?: number;
+  // Every answer that counted on this skill so far, in uploaded work and practice sets.
+  missed?: number;
+  gotRight?: number;
+  // When it was last shown right, in work, practice or a game done well.
+  lastShownAt?: number | null;
   parentExplanation?: string;
   observedPattern?: string;
   homeTip?: string;
@@ -52,6 +57,8 @@ export interface UploadRecord {
   extraction?: import("./extraction").Extraction | null;
   // Whether each answer was right, in page order: null while the check is still running.
   answers?: ("correct" | "incorrect" | "ungraded" | null)[];
+  // For a parent: one sentence when several misses on the page come from the same mistake.
+  sharedMistake?: string | null;
   // How many of the upload's pages (pageCount) have been read so far.
   pagesRead?: number;
   // How far each answer's work got and which written steps hold up, in page order. null when there is nothing to show.

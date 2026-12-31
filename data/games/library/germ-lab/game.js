@@ -34,7 +34,7 @@ function count(o) {
       stage.label({ text: '🧫 ' + o.base + UP[o.power], x: 30, y: 14, size: 9, card: true });
       stage.label({ text: 'Each split, every germ\nbecomes ' + o.base + '. Splits: ' + o.power, x: 30, y: 32, size: 3.4, card: true });
       const dish = stage.label({ text: o.helped ? '🦠 ' + chain(o.base, o.power).replace(/\d+$/, '?') : '🦠 ?', x: 30, y: 50, size: 3.6, card: true });
-      stage.keypad({ id: 'germs', x: 80, y: 44 });
+      stage.keypad({ id: 'germs', ask: 'Type the germs', x: 80, y: 44 });
       stage.data = { dish };
     },
     check: (stage) => typed(stage) === answer,

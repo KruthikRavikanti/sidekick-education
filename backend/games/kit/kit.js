@@ -458,12 +458,14 @@
   Stage.prototype.keypad = function (o) {
     o = o || {}; var st = this, box = h('div', 'sk-widget sk-keypad');
     box.style.setProperty('--x', o.x || 50); box.style.setProperty('--y', o.y || 0);
+    // what to do with it, always on the screen: the game's own short line, or a plain one
+    var line = plain(o.ask || (/^type\b/i.test(o.label || '') ? o.label : 'Type your answer')); box.appendChild(h('small', '', line));
     var out = h('output'); box.appendChild(out);
     var extra = o.keys === 'fraction' ? '/' : o.keys === 'decimal' ? '.' : null, sign = !!o.sign, maxLength = o.maxLength || ((extra ? 7 : 5) + (sign ? 1 : 0));
     var api = { id: o.id || this._auto('keypad'), el: box, value: '',
       get number() { return parseNumber(api.value); },
       set: function (text, silent) { api.value = String(text).slice(0, maxLength); out.textContent = api.value ? (o.prefix || '') + api.value.replace('-', '\u2212') + (o.suffix || '') : ''; if (!silent) st.changed(); return api; } };
-    out.setAttribute('data-empty', (o.prefix || '') + '?' + (o.suffix || ''));
+    out.setAttribute('data-empty', (o.prefix ? o.prefix + ' ' : '') + 'Type here' + (o.suffix || ''));
     // `sign: true` adds a plus/minus key, so answers below zero can be keyed in
     var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', extra || (sign ? '-' : ''), '0', '⌫']; if (sign && extra) keys.push('-');
     keys.forEach(function (key) {
@@ -684,8 +686,11 @@
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
     }
+    // The reason can be below the edge of a small screen. The page brings it up, once it has been laid out.
+    var back = this.back; requestAnimationFrame(function () { requestAnimationFrame(function () { var box = back.getBoundingClientRect(); if (box.height) post('look', { bottom: Math.ceil(box.bottom) }); }); });
     // the world's turn to react to a check that did not win
     if (typeof round.onMiss === 'function') { try { round.onMiss(stage, this.sk, { attempts: record.attempts, mistake: tag }); } catch (error) { this.fail(error); } }
+    if (!this.failed && !this.showMe && record.attempts >= SHOW_AFTER) this.offerHow();
   };
   Game.prototype.win = function () {
     var record = this.record, round = this.round, last = this.index === this.rounds.length - 1;
@@ -696,6 +701,8 @@
     this.stage.burst(50, this.stage.H / 2, ['⭐', '✨', '🎉']);
     this.event('solved', { index: this.index, attempts: record.attempts, hints: record.hints });
     if (typeof round.onWin === 'function') { try { round.onWin(this.stage, this.sk); } catch (error) { this.fail(error); } }
+    // The win counts from this moment, also for a child who leaves without pressing Finish. The app keeps the first result it gets.
+    if (last && !this.failed) post('finish', { result: this.result() });
   };
   Game.prototype.hint = function () {
     if (this.teaching) { this.teaching.end(); return; }
@@ -720,6 +727,54 @@
     this.checkButton.textContent = demo.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.disabled = true; this.hintButton.textContent = 'Skip'; this.hintButton.hidden = false; this.stopButton.hidden = true; this.feedback('', '');
     return T;
   };
+  // Five tries and still stuck: "Show me how" plays the problem step by step, and then it is the child's turn. In a round of practice it is
+  // this very problem. On the last round it is the one before, so the round that counts is never given away. Games with a painted world
+  // teach sooner, in their own way (look.js), and set `showMe` themselves.
+  var SHOW_AFTER = 5;
+  Game.prototype.offerHow = function () {
+    var game = this, demo = this.round, can = function (r) { return r && r.phase !== 'solo' && (typeof r.solution === 'function' || Array.isArray(r.solution)); };
+    for (var i = this.index; !can(demo) && i > 0; i--) demo = this.rounds[i - 1];
+    if (!can(demo)) return;
+    this.showMe = function () { game.showHow(demo); };
+    this.hintButton.textContent = '🎬 Show me how'; this.hintButton.hidden = false;
+  };
+  Game.prototype.showHow = function (demo) {
+    var game = this, home = this.round, T = this.lesson(demo, { back: 'Your turn!', keepHint: true, hintLabel: '🎬 Show me how', onEnd: function () { game.checkButton.hidden = !!home.autoCheck; } }); if (!T) return;
+    var stage = T.stage, plan = [], hints = (demo.hints || []).map(String), hand = h('div', 'sk-hand', '👆'), cover = h('div', 'sk-cover');
+    hand.setAttribute('aria-hidden', 'true'); this.wrap.appendChild(cover); this.wrap.appendChild(hand);
+    stage.timers.push(function () { hand.remove(); cover.remove(); });   // Skip, or anything else that takes the stage away
+    var wait = function (ms, fn) { var t = setTimeout(function () { if (game.teaching !== T || game.failed) return; try { fn(); } catch (error) { game.fail(error); } }, ms / (SHOW.speed || 1)); stage.timers.push(function () { clearTimeout(t); }); };
+    var reading = function (text) { return Math.max(1800, 900 + String(text).split(/\s+/).length * 330); };
+    var to = function (x, y, ms) { var r = game.wrap.getBoundingClientRect(); hand.style.transition = reduced || !ms ? 'none' : 'left ' + ms + 'ms ease-in-out, top ' + ms + 'ms ease-in-out'; hand.style.left = (x - r.left) + 'px'; hand.style.top = (y - r.top) + 'px'; hand.style.opacity = 1; };
+    var send = function (el, type, x, y) { el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, button: 0, clientX: x, clientY: y })); };
+    // the same taps and drags a child makes, one after another
+    var press = function (list, j, then) {
+      var a = list[j]; if (!a) { then(); return; } var next = function (ms) { wait(ms, function () { press(list, j + 1, then); }); }, quick = j > 1 && list.length > 4;
+      if (a.type === 'wait') { next(a.ms); return; }
+      var from = a.type === 'click' ? a.at : a.from; to(from.x, from.y, quick ? 120 : 420);
+      wait(quick ? 140 : 460, function () {
+        var el = (document.elementsFromPoint(from.x, from.y) || []).filter(function (e) { return e !== cover && e !== hand && game.wrap.contains(e); })[0]; if (!el) { next(0); return; }
+        send(el, 'pointerdown', from.x, from.y);
+        if (a.type === 'click') { send(el, 'pointerup', from.x, from.y); el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: from.x, clientY: from.y })); next(quick ? 110 : 380); return; }
+        var n = 0, N = 14, glide = function () { n += 1; var f = n / N, x = from.x + (a.to.x - from.x) * f, y = from.y + (a.to.y - from.y) * f; to(x, y, 0); send(el, 'pointermove', x, y); if (n < N) wait(40, glide); else { send(el, 'pointerup', a.to.x, a.to.y); next(420); } }; glide();
+      });
+    };
+    var step = function (q) {
+      if (q >= plan.length) { finish(); return; }
+      var go = function () { press(lowLevel(game, plan[q]), 0, function () { step(q + 1); }); };
+      // the hints are what a grown-up would say here: the first one before the first move, the others on the way
+      var at = hints.map(function (line, k) { return Math.floor(k * plan.length / hints.length); }).indexOf(q);
+      if (at >= 0) { game.feedback(hints[at], 'tip'); wait(reading(hints[at]) * 0.7, go); } else go();
+    };
+    var finish = function () {
+      hand.style.opacity = 0;
+      wait(500, function () { var res = demo.check(stage, game.sk); T.ok = res === true || !!(res && res.ok === true); stage.lock(); if (T.ok) stage.burst(50, stage.H / 2, ['⭐', '✨', '🎉']); game.feedback(demo.win || 'That is how it goes!', 'good'); game.checkButton.hidden = false; T.finish('Now you try!'); });
+    };
+    this.checkButton.hidden = !!demo.autoCheck;
+    this.feedback('Watch this one, step by step.', 'tip');
+    wait(1500, function () { var steps = typeof demo.solution === 'function' ? demo.solution(stage, game.sk) : demo.solution; plan = Array.isArray(steps) ? steps : []; step(0); });
+  };
+  var SHOW = { speed: 1 };
   Game.prototype.result = function () {
     var solo = null; this.records.forEach(function (r) { if (r && r.phase === 'solo') solo = r; });
     var tags = function (list) { return list.slice(0, 6).map(function (tag) { return String(tag).slice(0, 60); }); };
@@ -826,6 +881,7 @@
     mistakeMatches: function (j) { var g = current, m = (g.round.mistakes || [])[j]; return !!(m && typeof m.when === 'function' && m.when(g.stage, g.sk)); },
     plan: function (step) { return lowLevel(current, step); },
     game: function () { return current; },
+    show: SHOW,
     act: function (step) { return lowLevel(current, step); },
     randomStep: function (seed) { return randomStep(current, rng(seed)); },
     layout: function () {

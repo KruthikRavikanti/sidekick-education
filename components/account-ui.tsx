@@ -142,6 +142,11 @@ export function AccountShell({
   );
 }
 
+/** What a tap just opened, a question or a form, comes onto the screen by itself: `ref={intoView}`. */
+export function intoView(element: HTMLElement | null) {
+  element?.scrollIntoView({ block: "nearest" });
+}
+
 export function FormError({ message }: { message: string | null }) {
   // Only a sentence is ever shown, whatever a caller hands over.
   return message && typeof message === "string" ? (

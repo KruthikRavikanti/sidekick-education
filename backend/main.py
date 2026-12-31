@@ -19,10 +19,12 @@ from fastapi.responses import JSONResponse, Response
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pillow_heif import register_heif_opener
 from pydantic import ValidationError
+from starlette.background import BackgroundTask
 from starlette.datastructures import UploadFile
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from . import log
 from .models import Extraction, ExtractionResponse
 from .provider import ExtractionError, extract_with_vision
 
@@ -37,7 +39,8 @@ from .gap.uploads import router as homework_router
 from .games.api import router as games_router
 from .lessons.api import router as lessons_router
 from .practice.api import router as practice_router
-from .gap.homework import persist_ingest, resume_upload
+from .gap.upload_status import NO_PROBLEMS
+from .gap.homework import hand_back, persist_ingest, resume_upload
 from .gap.storage import OPENING, max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
@@ -46,7 +49,9 @@ MAX_PIXELS = 25_000_000
 # A photo above this is halved on the way in, so it needs no more memory than the photos below it. Half of it is still
 # about as much as the reader looks at.
 FULL_SIZE_PIXELS = 24_000_000
-Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+# A JPEG can be opened at half its size, so a phone's 48 and 50 megapixel photos fit too.
+JPEG_PIXELS = 51_000_000
+Image.MAX_IMAGE_PIXELS = JPEG_PIXELS
 register_heif_opener(thumbnails=False, depth_images=False, aux_images=False, decode_threads=2)
 MIME_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP",
                 "image/heic": "HEIF", "image/heif": "HEIF",
@@ -111,6 +116,8 @@ async def lifespan(_app):
     tiny question first (backend/claude.py), and the lesson smoke check, if asked for, runs after it
     (backend/lessons/smoke.py). None of it holds up the server."""
     from . import claude, provider
+    if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
+        log.serve()
     print(provider.describe(), flush=True)
     try:   # whether a lesson can build a piece the kit lacks: the setting, the gate's tools, and where pieces are kept
         from .lessons.config import LessonSettings
@@ -171,7 +178,7 @@ async def lifespan(_app):
                 after_upload.release_lessons(security)
                 tasks.append(asyncio.create_task(after_upload.tend(security)))
     except Exception as error:   # it must never stop the server
-        print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)
+        log.note(f"looking after uploads and lessons: could not start ({type(error).__name__})", "error")
     try:   # a copy of the families' data every night, kept away from this server's disk (backend/offsite.py)
         if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
             from . import offsite
@@ -180,12 +187,13 @@ async def lifespan(_app):
             if storage:
                 tasks.append(asyncio.create_task(offsite.nightly(get_security(SimpleNamespace(app=_app)), storage)))
     except Exception as error:   # it must never stop the server
-        print(f"nightly backups: could not start ({type(error).__name__})", flush=True)
+        log.note(f"nightly backups: could not start ({type(error).__name__})", "error")
     yield
     for task in tasks:
         task.cancel()
 
 
+log.calm_uvicorn()
 app = FastAPI(title="Sidekick", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.include_router(accounts_router)
 app.include_router(google_router)
@@ -204,7 +212,10 @@ app.add_middleware(CORSMiddleware,
 
 @app.exception_handler(AccountError)
 async def account_error_handler(request, exc):
-    return error_reply(request, exc.code, exc.message, exc.status)
+    reply = error_reply(request, exc.code, exc.message, exc.status)
+    if getattr(exc, "then", None):   # a page that was accepted is still read when its reply is refused (gap/homework.hand_back)
+        reply.background = BackgroundTask(exc.then)
+    return reply
 
 
 @app.exception_handler(ExtractionError)
@@ -232,7 +243,8 @@ TOO_BIG_TO_OPEN = "This photo is too big to open. Take a screenshot of it, and u
 
 
 def _check_size(image):
-    if image.width * image.height > MAX_PIXELS:
+    # A JPEG is opened at half its size when it is large, so a 48 megapixel one fits in memory. A PNG, WebP or HEIC can't be.
+    if image.width * image.height > (JPEG_PIXELS if image.format in {"JPEG", "MPO"} else MAX_PIXELS):
         raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400)
     if min(image.size) < 64:
         raise ExtractionError("invalid_image", "This picture is too small to read. Choose a bigger one.", 400)
@@ -249,7 +261,10 @@ def prepare_image(data: bytes, mime: str) -> bytes:
         with OPENING, warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(data)) as image:
-                if image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
+                # "MPO" is a JPEG with a second picture behind the photo (some phones add depth or brightness). The first one is the photo.
+                if image.format == "MPO" and mime == "image/jpeg":
+                    image.seek(0)
+                elif image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
                     raise ValueError
                 _check_size(image)
                 image.verify()
@@ -294,14 +309,18 @@ async def health():
 
 
 DISK_NEARLY_FULL = .8
+FAILED_UPLOADS = 3   # pages that stopped on our side in the last hour and are still stopped
 
 
 def needs_attention(security):
     """What the founders should be told about although the app still works (deploy/watch.py asks every few minutes). Only
     labels: anyone can read this page."""
     from . import offsite
-    disk = shutil.disk_usage(security.db.path.parent)
-    return ['disk'] * (disk.used > DISK_NEARLY_FULL * disk.total) + ['backup'] * offsite.is_late(security.clock.now())
+    from .gap.upload_status import OURS_TO_FIX
+    disk, now = shutil.disk_usage(security.db.path.parent), security.clock.now()
+    with security.db.transaction() as conn:
+        failed = conn.execute(f"SELECT COUNT(*) FROM homework_uploads WHERE state='failed' AND updated_at>? AND error_code IN ({','.join('?' * len(OURS_TO_FIX))})", (now - 3600, *OURS_TO_FIX)).fetchone()[0]
+    return ['disk'] * (disk.used > DISK_NEARLY_FULL * disk.total) + ['backup'] * offsite.is_late(now) + ['uploads'] * (failed >= FAILED_UPLOADS)
 
 
 @app.get('/api/ready')
@@ -344,6 +363,7 @@ async def image_preview(request: Request):
 @app.post("/api/extract", response_model=ExtractionResponse)
 async def extract(request: Request, background_tasks: BackgroundTasks):
     kid_id, session_version = require_kid_context(request)
+    active = require_session(request)
     if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):
         raise ExtractionError("invalid_upload", "Choose one photo and try again.", 400)
     async with request.form(max_files=1, max_fields=0, max_part_size=max_upload_bytes()) as form:
@@ -355,38 +375,36 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
         if mime not in MIME_FORMATS and mime != "application/pdf":
             raise ExtractionError("unsupported_file", "Choose a JPG, PNG, WebP, HEIC, or HEIF photo of your worksheet.", 415)
         data = await upload.read(max_upload_bytes() + 1)
-        image = await run_in_threadpool(prepare_image, data, mime) if mime != "application/pdf" else None
         source = "fixture" if fixture_mode() else "live"
-        active = require_session(request)
         extractor = (lambda _image: extract_fixture(data)) if source == "fixture" else extract_with_vision
         try:
             stored = await persist_ingest(get_security(request), kid_id, data, mime,
-                extractor=extractor, expected_session=active, prepared_image=image,
-                adapter=False, source=source,
+                extractor=extractor, expected_session=active, adapter=False, source=source,
                 idempotency_key=request.headers.get("Idempotency-Key"), raise_extraction_errors=True)
         except ExtractionError as exc:
             if exc.code == "no_questions":
-                raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422) from None
+                raise ExtractionError("unreadable_page", NO_PROBLEMS, 422) from None
             raise
         result = stored.get("extraction")
         if not result or not result.get("problems"):
-            raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
+            raise ExtractionError("unreadable_page", NO_PROBLEMS, 422)
         response = ExtractionResponse.model_validate(result)
-        assert_kid_context(request, kid_id, session_version)
+        security = get_security(request)
         analysis_adapter = getattr(request.app.state, "gap_adapter", None)
+        finish = None
         if source == "live" and analysis_adapter is not False and stored["state"] != "completed":
-            async def finish_analysis():
+            async def finish():
                 try:
-                    await resume_upload(get_security(request), kid_id, stored["id"], extractor=extractor,
-                        expected_session=active, adapter=analysis_adapter)
+                    await resume_upload(security, kid_id, stored["id"], extractor=extractor, adapter=analysis_adapter)
                 except Exception:
                     # The pipeline records a redacted failure checkpoint. Parent/child
                     # retries resume it; no worksheet or provider payload enters logs.
                     pass
             from .processing import processing_mode, enqueue_upload
-            security = get_security(request)
             if processing_mode(security) == 'worker':
-                enqueue_upload(security, kid_id, stored['id'], expected_session=active, retry=True)
-            else:
-                background_tasks.add_task(finish_analysis)
+                enqueue_upload(security, kid_id, stored['id'], retry=True)
+                finish = None
+        hand_back(security, kid_id, active, finish)
+        if finish:
+            background_tasks.add_task(finish)
         return JSONResponse(response.model_dump(), headers={"Cache-Control": "no-store", "X-Sidekick-Upload-Id": stored["id"]})

@@ -43,7 +43,7 @@ export async function startNextGame(signal?: AbortSignal) {
 type LessonItem = LessonPractice["items"][number];
 
 // The row of games and lessons on the child's home screen. It says which game or lesson, never how a skill is going.
-export function KeepPracticing() {
+export function KeepPracticing({ onNext }: { onNext?: (ready: boolean) => void }) {
   const [practice, setPractice] = useState<GamePractice | null>(null);
   const [lessons, setLessons] = useState<LessonPractice | null>(null);
   const [starting, setStarting] = useState<string | null>(null);
@@ -57,7 +57,9 @@ export function KeepPracticing() {
     // The home screen works without this row, so a failed load just leaves that part out.
     void loadPractice(request.signal)
       .then((result) => {
-        if (!request.signal.aborted) setPractice(result);
+        if (request.signal.aborted) return;
+        setPractice(result);
+        onNext?.(result.next !== false);
       })
       .catch(() => undefined);
     void loadLessons(request.signal)

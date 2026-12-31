@@ -27,6 +27,16 @@ export function pageWords(text: string): string {
   return text.replace(/\s*\[unreadable\]\s*/gi, " … ").replace(/\s+([.,;:?!])/g, "$1").trim();
 }
 
+/** Whether the first problem on the page may have been under the strip that is covered before anything reads it: it could not
+ * be read, or the numbers start at 2, 3 or 4. The photo is never blamed for something that was covered. */
+export function topMayBeCovered(result: Extraction): boolean {
+  const first = result.problems[0];
+  if (result.source !== "live" || !first) return false;
+  const number = Number(/^\D*(\d+)/.exec(first.label.text ?? "")?.[1] ?? 1);
+  return first.question.text === null || first.question.uncertain || (number > 1 && number < 5);
+}
+const TOP_COVERED = "Is a problem missing at the top? We cover the top edge of a photo before we read it, in case a name is there. Take it again with a little space above problem 1.";
+
 function Transcription({
   value,
   fallback = "We couldn’t read this part",
@@ -166,8 +176,11 @@ function WorkProgress({ reached, kid = false }: { reached: WorkReached; kid?: bo
   );
 }
 
-/** Whether the child's answer itself was hard to read. Such an answer is never marked wrong. */
-const answerInDoubt = (work: Problem["student_work"]) => work.final_answer.uncertain || work.selected_choice.uncertain;
+/** Whether the child's answer itself was hard to read. Such an answer is never marked wrong. With nothing written and nothing
+ * chosen the answer is a drawing, which is kept as a step (the same rule as _in_doubt in backend/gap/homework.py). */
+const answerInDoubt = (work: Problem["student_work"]) =>
+  work.final_answer.uncertain || work.selected_choice.uncertain ||
+  (!work.final_answer.text && !work.selected_choice.text && work.steps.some((step) => step.uncertain));
 
 const HARD_TO_READ = { key: "unclear", label: "Hard to read", icon: null };
 
@@ -626,6 +639,7 @@ function KidResults({
           </div>
           <p className="kid-results-tile-hint">Tap a number to see what we read.</p>
         </div>
+        {topMayBeCovered(result) && <p className="kid-results-top-note">{TOP_COVERED}</p>}
         {unreferencedContexts.map((context) => <ContextCard key={context.id} context={context} />)}
         <div className="problem-tile-grid" role="group" aria-label="Problems on your page">
           {order.map((i) => result.problems[i]).map((problem, position) => { const i = order[position]; return (
@@ -722,6 +736,7 @@ export function ExtractionResults({
           {result.problems.length} {result.problems.length === 1 ? "problem" : "problems"}
           {unclear > 0 && ` · ${unclear} hard to read`}
         </p>
+        {topMayBeCovered(result) && <p>{TOP_COVERED}</p>}
         {worksheet.directions.length > 0 && (
           <div className="directions">
             <p className="eyebrow">Directions</p>

@@ -79,6 +79,7 @@
         if (o.fix) { if (!Array.isArray(o.at) || o.at.length !== o.n - 1) bad('needs `at` with ' + (o.n - 1) + ' chalk lines'); return { kind: 'fix', shape: shape, n: o.n, at: o.at }; }
         return { kind: 'cut', shape: shape, n: o.n };
       },
+      job: function (r) { return r.kind === 'cut' || r.kind === 'fix' ? r.shape + r.n : JSON.stringify(r); },   // sliding wrong lines and slicing end in the same shares
       data: function (G) { var r = G.r; return r.kind === 'fix' ? { cuts: r.at.map(function (v) { return ['v', v]; }) } : r.kind === 'feed' ? { cuts: [], fed: -1 } : r.kind === 'whole' ? { p: [r.n, r.n, r.n, r.n].slice(0, r.start) } : r.kind === 'size' ? (r.want === 'both' ? { a: r.than, b: r.than } : { n: r.than }) : r.kind === 'two' ? { a: 1, b: 1 } : r.kind === 'grow' ? { w: r.piece } : { cuts: [] }; },
       say: function (G) { return { cut: 'Swipe across the melon to slice it!', fix: 'Slide the chalk line to a fair place!', feed: 'Slice the melon, then tap a share to feed Momo!', size: 'Press more shares or fewer, then weigh one!', whole: 'Drag the slices onto the plate!', two: 'Slide the chalk line on each melon, then chop!', grow: 'Pull the melon longer!' }[G.r.kind]; },
       ask: function (G) {

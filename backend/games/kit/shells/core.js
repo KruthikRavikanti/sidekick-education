@@ -177,7 +177,7 @@
   var ALONG = /^(why|win|say|hint|hints|tag|teach|teachMe|trap)$/, face = function (o) { return JSON.stringify(Object.keys(o).filter(function (k) { return !ALONG.test(k); }).sort().map(function (k) { return [k, o[k]]; })); };
   function alike(kinds, a, b) { for (var k = 0; k < kinds.length; k++) { var n = kinds[k](a); if (n != null && n === kinds[k](b)) return k; } return -1; }
   // the puzzles in `pool` that are like `me`, the closest first. `not`: puzzles that must not be shown
-  function near(kinds, me, pool, not) { var no = (not || []).map(face), out = kinds.map(function () { return []; }); pool.forEach(function (o) { var k = no.indexOf(face(o)) < 0 ? alike(kinds, me, o) : -1; if (k >= 0) out[k].push(o); }); return [].concat.apply([], out); }
+  function near(kinds, me, pool, not, job) { var no = (not || []).map(face), done = job ? (not || []).map(job) : [], out = kinds.map(function () { return []; }); pool.forEach(function (o) { var k = no.indexOf(face(o)) < 0 && (!job || done.indexOf(job(o)) < 0) ? alike(kinds, me, o) : -1; if (k >= 0) out[k].push(o); }); return [].concat.apply([], out); }
   function draw(seed) { var a = (seed >>> 0) + 0x6D2B79F5 >>> 0, t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }   // the kit's first pick for a seed
   // a puzzle written for the last round, told in the middle of a game: "Last ride! Which tower ..." is "Which tower ..." there. Null when it still speaks of the end
   function midway(o) {
@@ -185,12 +185,15 @@
       if (typeof o[k] !== 'string') return; var t = o[k].replace(/^(?:Last (?:one: |ride! )|Closing time\. |The big finale! )/, '').replace(/^Last ([a-z]+)(?: of the (?:day|night)| on the shelf)?/, 'Next $1').replace(/\b([Oo])ne last\b/g, '$1ne more')
         .replace(/\b([Tt])he (?:last|final) (one|two|three|song|dance|jump|track|star|train|scene|order|copy)\b/g, '$1he next $2'); if (t !== o[k]) out[k] = t.charAt(0).toUpperCase() + t.slice(1); if (/^(?:last|final)\b|\b(?:the|one) (?:last|final)\b|finale/i.test(t)) late = true; }); return late ? null : out;
   }
-  function deal(spec, kinds) {
+  // `job` names what a puzzle comes down to, so the last round is not one the child has just done, told in other words
+  function deal(spec, kinds, job) {
+    job = job || face;
     var all = spec.rounds, last = all.length - 1, end = all[last], alt = Array.isArray(end.alt) && end.alt.length ? end.alt : [end], mine = all.slice(0, last), init = root.__SK_INIT || {}, n = Math.max(0, Math.floor(+init.play) || 0), moved = [];
     var has = all.concat(alt).map(face), extra = (spec.spares || root.__SK_SPARES || []).filter(function (o) { return has.indexOf(face(o)) < 0; });
-    var at = Math.floor((n && init.first != null ? draw(+init.first) : S.rand ? S.rand() : 0) * alt.length) % alt.length, order = alt.map(function (o, i) { return alt[(at + i) % alt.length]; });
+    var at = Math.floor((n && init.first != null ? draw(+init.first) : S.rand ? S.rand() : 0) * alt.length) % alt.length, order = alt.map(function (o, i) { return alt[(at + i) % alt.length]; }), done = mine.map(job), again = function (o) { return done.indexOf(job(o)) >= 0; };
+    order = order.filter(function (o) { return !again(o); }).concat(order.filter(again));   // one the child has just done comes up last of all
     // the puzzle for the opening example is set aside first, so it is not the one at the end, and it comes up last of all in later plays
-    var ex = extra.length ? null : near(kinds, all[0], order.slice(1), mine)[0] || (order.length > 1 && near(kinds, all[0], order.slice(0, 1), mine)[0]) || null;
+    var ex = extra.length ? null : near(kinds, all[0], order.slice(1), mine, job)[0] || (order.length > 1 && near(kinds, all[0], order.slice(0, 1), mine, job)[0]) || null;
     if (ex) order = order.filter(function (o) { return o !== ex; }).concat([ex]);
     order = order.filter(function (o, i) { return order.map(face).indexOf(face(o)) === i; });   // the same puzzle twice is one puzzle
     var solo = order[n % order.length], rest = order.slice(n % order.length + 1).concat(order.slice(0, n % order.length));
@@ -205,14 +208,14 @@
       });
       if (!moved.length && last > 1) { var any = rest.filter(fits)[0]; if (any) put(any, last - 1); }
     }
-    return { rounds: mine.concat([solo]), extra: extra, spare: extra.concat(moved, rest), kinds: kinds };
+    return { rounds: mine.concat([solo]), extra: extra, spare: extra.concat(moved, rest), kinds: kinds, job: job };
   }
   // the round a lesson plays in round i: like the child's, and either done already or not in this play at all. A round that would end on the very
   // sentence of one still to come is passed over. `make(o, true)` builds one to be shown, `make(o)` a round for the child. `first`: the example that opens the game.
   // With nothing to show there is no example (null), because the answer to a later round is worse than none. After two misses it is the child's own round.
   function sister(T, i, first, make) {
     var now = T.rounds, pool = first ? T.spare : now.slice(0, i).reverse().concat(T.spare), ahead = null, D = null, from = null, second = null;
-    (first ? T.extra : []).concat(near(T.kinds, now[i], pool, now.slice(i))).some(function (o) {   // `extra` was written to go before round 1
+    var ahead0 = now.slice(i).map(T.job); (first ? T.extra : []).concat(near(T.kinds, now[i], pool, now.slice(i), T.job)).filter(function (o) { return ahead0.indexOf(T.job(o)) < 0; }).some(function (o) {   // `extra` was written to go before round 1
       var P = make(o, true); ahead = ahead || now.slice(i).map(function (q) { return make(q.hint || q.hints ? q : Object.assign({ hint: '?' }, q)).win; });
       if (ahead.indexOf(P.win) < 0) { D = P; from = o; return true; }
       if (!second && !/\d/.test(P.win || '')) second = [P, o];   // the same general words, and no number in them: only if there is nothing else
@@ -226,9 +229,12 @@
     var total = rounds.length, last = total - 1, tally = [], memo0 = { kind: 0, wins: 0 }, end = rounds[last];
     if (Array.isArray(end.alt)) end.alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1), spec); });
     var sig = function (o) { try { var r = cfg.read(o, 'a lesson', spec), k = cfg.like ? cfg.like(r, o) : r.kind || r.mode || r.type; return [typeof k === 'string' || typeof k === 'number' ? k + '|' : '', Object.keys(o).filter(function (q) { return !/^(why|win|say|hint|hints|ask|tag|teach|teachMe|trap)$/.test(q); }).sort().join()]; } catch (e) { return null; } };
+    // what a puzzle comes down to, whatever its words and its trap are: "Cut me 5/4 of a meter" twice is one puzzle. A shell names it itself (`cfg.job`)
+    // when two kinds of round end in the same move
+    var job = function (o) { if (o == null) return null; try { var r = cfg.read(o, 'a lesson', spec); return cfg.job ? String(cfg.job(r, o)) : JSON.stringify(Object.keys(r).filter(function (k) { return k !== 'trap'; }).sort().map(function (k) { return [k, r[k]]; })); } catch (e) { return face(o); } };
     var kinds = [function (o) { var q = sig(o); return q && q.join(''); }, function (o) { var q = sig(o); return q && q[0] || null; }];   // the same kind with the same keys, then the same kind
     // `example`: a game (or a world) that brings its own puzzle for the lesson. Then the rounds are played as they are
-    var T = spec.example ? { rounds: rounds.slice(0, last).concat([Array.isArray(end.alt) && end.alt.length ? end.alt[0] : end]), extra: [], spare: [spec.example], kinds: kinds } : deal(spec, kinds);
+    var T = spec.example ? { rounds: rounds.slice(0, last).concat([Array.isArray(end.alt) && end.alt.length ? end.alt[0] : end]), extra: [], spare: [spec.example], kinds: kinds, job: job } : deal(spec, kinds, job);
     if (!spec.example) { spec.rounds = T.rounds.slice(0, last).concat([end]); rounds = spec.rounds; }
     var PICKS = themed(spec[cfg.pickKey || 'picks'], cfg.picks), val = function (v, G) { return typeof v === 'function' ? v(G) : v; };
     // one round. `demo` is the same kind of round for "Let's do one together": full help, nothing it does is counted, and what the world keeps stays as it was
@@ -334,7 +340,7 @@
       if (spec.example) { D0 = make(spec.example, true); D0.same = false; D0.from = spec.example; } else D0 = sister(T, i, easy, make);
       if (D0) D0.lines = D0.from.teachMe || D0.lines || spec.teachMe || null; return D0;
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made, used: T.rounds };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made, used: T.rounds, job: job };
   }
   // ---- lesson helpers, for shells that teach an idea before the game
   // watch(X, caps): the play step of round 1 becomes a short picture lesson. There is one caption per picture; a fixed

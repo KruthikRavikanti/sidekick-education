@@ -84,3 +84,20 @@ async def test_storage_limit_rejects_before_provider_and_cleans_temporary_files(
         await persist_ingest(security_context, child['id'], png('blue'), 'image/png', extractor=None, defer_processing=True)
     assert error.value.code == 'storage_usage_limit'
     assert set(private_root(security_context).iterdir()) == before
+
+
+def test_a_parent_sees_how_full_the_space_is_and_every_upload_can_be_reached(security_context, parent_client, monkeypatch):
+    from backend.tests.account_helpers import unlock
+    children = [create_child(parent_client, name=name).json() for name in ('Alex', 'Maya')]
+    with security_context.db.transaction() as conn:
+        for number in range(7):
+            now = security_context.clock.now() + number
+            conn.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,file_ref,mime,pages_json,source,state,stage,created_at,updated_at,stored_bytes) VALUES(?,?,?,'opaque','image/png','[]','fixture','completed','completed',?,?,?)",
+                         (f'u{number}', children[number == 6]['id'], f'h{number}', now, now, 120 * 1024))
+    unlock(parent_client)
+    look = lambda **query: parent_client.get(f"/api/learning/parent/{children[0]['id']}/uploads", params=query).json()
+    assert look()['space'] is None and look()['total'] == 6   # no limit here
+    monkeypatch.setenv('SIDEKICK_STORAGE_MB_PER_FAMILY', '1')
+    few = look(limit=2)
+    assert [item['id'] for item in few['uploads']] == ['u5', 'u4'] and few['total'] == 6
+    assert .8 < few['space'] < .83   # both children's pages count

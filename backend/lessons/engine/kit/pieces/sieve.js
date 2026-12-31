@@ -1,6 +1,6 @@
 KIT.piece('sieve', {
   spec: { what: 'A number chart that lights up multiples by itself: every multiple of a number, the numbers two lists share, and the primes.', use: 'Multiples and skip counting, common multiples and the least common multiple, prime and composite numbers, the sieve for finding primes.', params: { to: 'last number: 30 to 120, in tens (default 100)' }, ops: { multiples: 'of, style: sun | lime | orange (default sun); a number in two lists shows both colours', cross: 'of: cross out the multiples of this number that are bigger than it', primes: 'show: ring every prime', facts: 'show: write the numbers the first two lists share, and the smallest', clear: '' }, taps: 'numbers (in a tap turn use "value")', parts: 'n<number>, facts', sample: { params: { to: 60 }, ops: [{ op: 'multiples', of: 4 }, { op: 'multiples', of: 6, style: 'lime' }, { op: 'facts' }, { op: 'clear' }, { op: 'cross', of: 2 }, { op: 'cross', of: 3 }, { op: 'primes' }] }, group: 'Operations', version: 1 },
-  init(p) { return { to: lim(Math.round((p.to || 100) / 10) * 10, 30, 120), sets: [], cr: [], pr: false, fx: false, x: {} }; },
+  init(p) { return { to: fits(Math.round((p.to || 100) / 10) * 10, 30, 120, 'sieve: to'), sets: [], cr: [], pr: false, fx: false, x: {} }; },
   width() { return 488; },
   draw(s) { const rows = s.to / 10; let h = '';
     rng(s.to).forEach((i) => { const n = i + 1, x = 4 + (i % 10) * 48, y = 4 + Math.floor(i / 10) * 28, hit = s.sets.filter((q) => n % q.of === 0), gone = s.cr.some((k) => n > k && n % k === 0);

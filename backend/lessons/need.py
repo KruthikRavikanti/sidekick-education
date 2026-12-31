@@ -16,7 +16,8 @@ _SWAP = re.compile(r'^(added|subtracted|multiplied|divided)\b.*?\b(?:instead of|
 _USED = {'added': 'not adding', 'subtracted': 'not taking away', 'multiplied': 'not multiplying', 'divided': 'not dividing'}
 _NEEDED = {'adding': 'Adding', 'subtracting': 'Taking away', 'multiplying': 'Multiplying', 'dividing': 'Dividing'}
 # Sharing out ("how much does each one get?"), as against finding how many groups ("how many bags of 5?").
-_SHARING = re.compile(r'\b(shar(e|es|ed|ing)|equally|split|evenly|among|how (much|many)\b[^.?!]*\beach)\b', re.I)
+# "Split between 4 friends" and "split into 4 equal parts" share out. "Split into 3 foot pieces" asks how many fit.
+_SHARING = re.compile(r'\b(shar(e|es|ed|ing)|equally|evenly|among|split\b(?=[^.?!]*\bbetween\b|\s+(up\s+)?into\s+\w+\s+equal\b|\s+\w+\s+ways\b)|how (much|many)\b[^.?!]*\beach)\b', re.I)
 
 # The rest by the slip's name. Each says what to do, never what the child did badly.
 _LABELS = {
@@ -45,11 +46,36 @@ _LABELS = {
     'bigger_denominator': 'More pieces means smaller pieces', 'smaller_numerator': 'Which fraction is bigger',
     'perimeter_instead': 'The space inside, not the edge', 'added_two_sides': 'Area: multiply the sides',
     'area_instead': 'The edge around, not the space inside',
+    'smaller_fraction_first': 'Break open a whole when you need pieces',
     'smaller_from_larger': 'Trade a ten when you need more ones', 'tens_not_reduced': 'After a trade, one less ten',
     'no_carry': 'Carry the ten', 'wrote_both_digits': 'Carry the ten', 'wrote_each_product': 'Carry the ten',
     'one_group_off': 'Counting every group', 'place_value_dropped': 'The tens digit means tens',
     'left_an_amount_out': 'Use every number in the problem',
 }
+
+
+# How the lesson is built, picked by the kind of mistake, so two lessons on two kinds of mistake do not feel the same. Each goes to
+# the writer as {name, how}. The parts of a lesson stay as they are; this says what happens in them.
+SHAPES = {
+    'does it fit': "The child's answer can't be right, and the picture can show it. In the first turn put their answer on the main piece beside the problem's own numbers and let them compare: is it big enough, is it too big? Everything after that finds the answer that does fit.",
+    'blocks and paper': 'The trade happens on the picture and in the written working at the same moment. Keep the written sum beside the picture all lesson (column at left, or a write line). The child makes the trade with their own hands at least once (an adjust turn on blocks or mixed, or a tap).',
+    'what is the story asking': 'The working is fine and the choice of what to do is not. In the first turn the child picks the picture that matches the story, before any sign is named. The sign comes after the picture, and the sum itself stays short.',
+    'use every number': 'A number or a step of the problem was left out. In the first turn the child finds every number the story needs. Each step of the plan then uses one of them, and the picture shows which are still waiting.',
+    'fix one fact': 'The method is right and one fact is off. Build that fact from one the child is sure of: one group more, one group fewer, or a double. Everything they already do right gets one short line.',
+}
+_SHAPE_OF = {
+    'does it fit': {'added_tops_and_bottoms', 'subtracted_tops_and_bottoms', 'bigger_denominator', 'smaller_numerator', 'longer_is_bigger', 'shorter_is_bigger', 'lined_up_on_the_right', 'perimeter_instead', 'area_instead', 'added_two_sides', 'added_the_sides', 'did_not_halve', 'percent_as_whole_number', 'took_the_percent_away'},
+    'blocks and paper': {'smaller_from_larger', 'tens_not_reduced', 'no_carry', 'wrote_both_digits', 'wrote_each_product', 'smaller_fraction_first', 'place_value_dropped'},
+    'use every number': {'left_an_amount_out', 'two_sides_only', 'did_not_share_out'},
+    'fix one fact': {'one_group_off'},
+}
+
+
+def shape_for(slip):
+    """The shape a lesson on this mistake takes, as {name, how}, or None when code has no reason to pick one. `slip` is (name, words)."""
+    name, words = slip
+    picked = 'what is the story asking' if _SWAP.match(words) else next((shape for shape, slips in _SHAPE_OF.items() if name in slips), None)
+    return {'name': picked, 'how': SHAPES[picked]} if picked else None
 
 
 def label_for(slip, problem=''):
@@ -70,6 +96,20 @@ def label_for(slip, problem=''):
     return f'{first}, {_USED[used]}'
 
 
+def shared_words(slip, problem=''):
+    """What to tell a parent when this mistake shows up in several problems, or None when code has no words for it.
+    Two problems share a mistake when these words are the same. `slip` is (name, words)."""
+    name, words = slip
+    label = label_for(slip, problem)
+    if not label:
+        return None
+    if name in _LABELS or name == 'two_sides_only':
+        return f'The same thing came up in {{count}} problems: {label[0].lower()}{label[1:]}.'
+    if 'where the problem needs' in words:
+        return 'The math is right in {count} of these. Picking what to do is the tricky part.'
+    return 'The math is right in {count} of these, but with a different sign than the one on the page.'
+
+
 _COVERS = {'dividing': r'divid|division|quotient|shar(e|ing)|four operations', 'multiplying': r'multipl|product|equal.groups|times as many|four operations'}
 
 
@@ -84,7 +124,8 @@ def skill_for(row, slip, problem='', check=''):
         return own
     sign = '÷' if swap[2] == 'dividing' else '×'
     amount = r'(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)'
-    found = re.search(amount + r'\s*' + ('[÷]' if sign == '÷' else '[×x*]') + r'\s*' + amount, re.split('[=≈]', check)[0])
+    # "8 / 5" with spaces is a division, "8/5" is one number
+    found = re.search(amount + r'\s*' + (r'(?:÷|(?<=\s)/(?=\s))' if sign == '÷' else '[×x*]') + r'\s*' + amount, re.split('[=≈]', check)[0])
     if not found:
         return own
     a, b = found.groups()

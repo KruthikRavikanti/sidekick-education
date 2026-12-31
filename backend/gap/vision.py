@@ -3,6 +3,7 @@ import asyncio
 import base64
 import json
 import re
+import time
 from typing import TypeVar
 
 import httpx
@@ -125,6 +126,23 @@ def _strict_schema(schema):
     return schema
 
 
+TRIES = 3   # as many as the Claude path (backend/claude.py)
+
+
+def _wait_before_again(response, body, attempt):
+    """How many seconds to wait before asking again after this reply, or None when asking again cannot help: the request
+    itself was turned down, or the account has no credit left. `response` is None when the line dropped."""
+    if response is None:
+        return 1.0 + 2 * attempt
+    if not (response.status_code in (408, 409, 429) or response.status_code >= 500) or b"insufficient_quota" in body:
+        return None
+    try:
+        asked = float(response.headers.get("retry-after") or 0)
+    except ValueError:
+        asked = 0.0
+    return min(asked, 20.0) or 1.0 + 2 * attempt
+
+
 async def structured_call(response_model: type[T], *, task: str, system: str, user, images: list[bytes] | None = None, settings=None, gate=None) -> T:
     """One transport for extraction, mapping, grading, generation and verification.
 
@@ -156,29 +174,40 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
     from backend.provider import refuses_tier, service_tier, tier_refused
     if service_tier():
         payload["service_tier"] = service_tier()
-    chunks = None
-    try:
-        while chunks is None:
+    # One busy moment is no reason to stop a page, so a reply of "too busy", an error on their side or a dropped line is
+    # asked again after a short wait, outside the gate so the other calls go on. It counts once toward the family's day.
+    chunks, attempt, started = None, 0, time.monotonic()
+    while chunks is None:
+        wait, answered = None, None
+        try:
             async with (gate or _CONCURRENCY):
                 async with httpx.AsyncClient(timeout=settings.timeout, follow_redirects=False) as client:
                     async with client.stream("POST", f"{settings.base_url}/chat/completions", json=payload, headers={"Authorization": f"Bearer {settings.api_key}"}) as response:
+                        answered = response.status_code
                         if response.status_code >= 400:
-                            if "service_tier" in payload and refuses_tier(response.status_code, await response.aread()):
+                            refusal = await response.aread()
+                            if "service_tier" in payload and refuses_tier(response.status_code, refusal):
                                 # OpenAI turned Fast mode down: ask again at the standard speed, and stop asking for it.
                                 tier_refused(f"status {response.status_code}")
                                 payload.pop("service_tier")
                                 continue
-                            raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503 if response.status_code == 429 or response.status_code >= 500 else 502)
-                        received = bytearray()
-                        async for chunk in response.aiter_bytes():
-                            received.extend(chunk)
-                            if len(received) > 2 * 1024 * 1024:
-                                raise ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
-                        chunks = received
-    except httpx.TimeoutException:
-        raise ExtractionError("provider_timeout", "That took too long. Please try again.", 504) from None
-    except httpx.RequestError:
-        raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503) from None
+                            wait = _wait_before_again(response, refusal, attempt)
+                        else:
+                            received = bytearray()
+                            async for chunk in response.aiter_bytes():
+                                received.extend(chunk)
+                                if len(received) > 2 * 1024 * 1024:
+                                    raise ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
+                            chunks = received
+        except httpx.TimeoutException:
+            raise ExtractionError("provider_timeout", "That took too long. Please try again.", 504) from None
+        except httpx.RequestError:
+            answered, wait = 503, _wait_before_again(None, b"", attempt)
+        if chunks is None:
+            attempt += 1
+            if wait is None or attempt >= TRIES or time.monotonic() - started > settings.timeout:
+                raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503 if answered == 429 or answered >= 500 else 502)
+            await asyncio.sleep(wait)
     try:
         body = json.loads(chunks)
         choice = body["choices"][0]
@@ -196,7 +225,6 @@ async def tier_check():
     It is the same kind of call as reading a page (a picture and a fixed-shape reply), so it proves OpenAI takes Fast
     mode for it, and the log says which tier OpenAI actually used. Never a key, never a family's page.
     """
-    import time
     from backend.claude import _check_picture
     from backend.provider import VisionSettings, refuses_tier, service_tier, tier_refused
     tier = service_tier()

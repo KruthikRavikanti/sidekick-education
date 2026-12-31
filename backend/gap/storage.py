@@ -113,6 +113,20 @@ def check_picture(png, long_side=1600):
         return output.getvalue()
 
 
+READING_EDGE = 2576   # the most any of the readers looks at along the long side (IMAGE_EDGE in backend/claude.py)
+
+
+def reading_copy(png):
+    """The copy of a page that is kept for reading, beside the file as it was sent. A phone photo as a full-size PNG is about
+    six times as big as the photo itself, and no reader looks at more than this."""
+    with OPENING, Image.open(io.BytesIO(png)) as image:
+        image = image.convert("RGB")
+        image.thumbnail((READING_EDGE, READING_EDGE), Image.Resampling.LANCZOS)
+        output = io.BytesIO()
+        image.save(output, format="JPEG", quality=90)
+    return min(png, output.getvalue(), key=len)
+
+
 def prepare_pages(data: bytes, mime: str):
     if not data:
         raise ExtractionError("empty_file", "Choose a photo or PDF of the work.", 400)

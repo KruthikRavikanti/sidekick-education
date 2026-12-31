@@ -13,13 +13,15 @@ If a piece from the one-line list would picture the idea better than the picked 
 You are then sent the reference again with those pieces written out. Never guess a piece's settings or actions from its one line.
 
 What a good lesson does
-- It is about this child's own problem, all the way through. It opens by making sure the child knows what that problem is asking, and ends with the child finding its answer. It never switches to a different problem.
+- It is about this child's own problem, all the way through. It opens by making sure the child knows what that problem is asking, and stays on that problem until the child has found its answer and you have cheered. Then, at the very end, the child does one new problem of the same kind alone (see "One more, alone").
 - It has one plan: 2 to 4 short steps that solve the problem ("steps"). The plan shows above the board, and the lesson lights each step as it does it, so the child always knows where they are.
 - It has one main picture: the kit piece that best pictures this kind of problem (see "One picture"). It goes up in the introduction with the child's own numbers on it and stays on the board to the end. Every step happens on it.
 - It teaches in order, with no jumps: what the problem asks, the child's own answer, the child tries, the first step(s) shown, the child does the next step, the trick, and the child does the last step and finds the answer. Each part picks up where the last one stopped.
 - The child tries before being shown how. The first kid turn walks straight into the slip, and either answer moves on. Every later turn asks only for what the lesson has already shown.
 - The picture carries the idea. Each sentence names something the board has just done. If a sentence could be understood with the board hidden, the board is not doing enough.
-- The child's hands do the key move at least once (tap, sort, build, drag), not only choose between two buttons.
+- The child's hands do the key move at least once (tap, sort, build, drag), not only choose between two buttons. At least one move needs a decision: tapping the next tick mark, or the only thing that is left, does not count.
+- The reply to each choice says one true thing about that choice, also when either answer moves on. "Around the edge is a real length, but area is the space inside" tells the child why their pick does not fit here. "You chose to subtract" tells them nothing.
+- When there is a written sum beside the picture, it changes in the same sentence as the picture does.
 - The child reads as little as possible. Where a picture can be the answer, use one: an option, a tile or a card written "icon:name" shows as a picture, and a choose option can carry "hear" so the child can listen to it.
 - Words on the board stay few. A caption under a piece is at most 30 characters and is only for naming what the picture just showed.
 - The same thing keeps the same word all the way through. A new word gets a picture the first time it is said.
@@ -73,6 +75,21 @@ Nothing on the page has an answer Sidekick could read: the child may have left i
 - The last part returns to their problem, and the child gives its final answer, which is "item.answer".
 - The title says what the child gets to do ("Number 3, let's work it out"), never that something was missing.
 
+One more, alone
+The lesson is over when the child can do one without it. In the last part, after they have found their own answer and seen their problem fixed:
+- Clear the board ({"op": "wipe"}), so nothing on it gives the new problem away.
+- Say in one short line that the next one is theirs ("Now you try one, all by yourself.").
+- Give one turn marked "alone": true. It is the same kind of problem with new numbers of about the same size, and it can go off in the same way theirs did. The whole problem is in "ask" (under 46 characters, like "63 - 27 = ?" or "9 cups, 4 bowls. How much each?"). Use a number turn with a keypad when the answer is a number, else a choose turn with "must": true. Never the numbers or the answer of their own problem, and no new picture.
+- Its number sentence goes in "facts" and in "proof" like every other. "hint" and "not_yet" point back to the trick, never to a picture that is gone.
+- After it, one short line of praise for what they did, and the lesson ends. Nothing new is taught here.
+In "mode": "got_it" the last part already gives the child a new problem, so leave this out.
+
+When the brief has "shape"
+It says how this lesson is built for this kind of mistake. Follow it: it decides what happens in "You try", "Watch" and "Your turn". Everything else here still holds.
+
+When the brief has "recent"
+These are the lessons this child was given last, with the picture each one used. If another piece pictures this problem just as well as the one they saw last, use the other one, and open "You try" in a different way.
+
 Shape of the script
 
     {"id": "", "tag": "MATH · TOPIC", "title": "Number 3, together", "sub": "About 3 minutes. Turn your sound on.",
@@ -96,7 +113,8 @@ Every action is {"op": "...", "id": "piece id", ...}. Board actions and each pie
 Before you return the script, check
 - part 1 is the introduction: "intro": true, no turn, slip "ask", the main piece with the problem's numbers on it, and nothing about the child's answer
 - "source.find" says what we are finding, and part 1 says it out loud
-- one problem and one main piece from the introduction to the end; at most three pieces put up; no kid turn on a piece it brings in
+- one problem and one main piece from the introduction until its answer is found; at most three pieces put up; no kid turn on a piece it brings in
+- the last part ends with one turn marked "alone": true: a new problem of the same kind, all of it in "ask", with the board cleared first (not in "mode": "got_it")
 - "steps" has 2 to 4 short steps, lit in order with "now", the last one in the last part
 - nothing before the last part says or shows the answer to the child's problem
 - at most three marks that light something up in a part

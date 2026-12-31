@@ -334,6 +334,7 @@ export const tap_all = element<Taps>({
         <button
           key={card.id}
           type="button"
+          data-piece={card.id}
           className={`px-card px-tap${on.includes(card.id) ? " px-on" : ""}`}
           aria-pressed={on.includes(card.id)}
           aria-label={cardLabel(card)}

@@ -169,6 +169,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
       ],
     },
     answers: ["incorrect", "correct", "ungraded", "incorrect"],
+    sharedMistake: "The math is right in 2 of these. Picking what to do is the tricky part.",
     problems: [
       { id: "a", grading: { correctness: "incorrect", source: "model", explanation: "Only the large bow was taken away.", work: reading("5 3/8", ["ok", "off"], "some", "Took away the large bow but not the small bow.") } },
       { id: "b", grading: { correctness: "correct", source: "deterministic", explanation: "Checked against the exact required response and representation.", work: reading("3/4", ["ok"], "finished", null) } },
@@ -176,7 +177,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
       { id: "d", grading: { correctness: "incorrect", source: "model", explanation: "The smaller group is circled.", work: reading("The group of 8", [], "none", "Circled the smaller group.") } },
     ],
   };
-  await page.route(`**${base}`, (route) =>
+  await page.route(`**${base}?*`, (route) =>
     route.request().method() === "GET"
       ? route.fulfill({ status: 200, json: { uploads: [{ id: record.id, state: record.state, stage: record.stage, createdAt: record.createdAt, pageCount: 1, title: "Made-up page" }] } })
       : route.continue(),
@@ -186,6 +187,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
   await page.getByRole("button", { name: "View work", exact: true }).click();
   const cards = page.locator(".homework-details .problem-card");
   await expect(cards).toHaveCount(4);
+  await expect(page.locator(".homework-details").getByText("The math is right in 2 of these. Picking what to do is the tricky part.", { exact: true })).toBeVisible();
   // Not correct, decided by working the problem out: the step that goes off is named, with how far the work got.
   await expect(cards.nth(0).getByText("Not correct", { exact: true })).toBeVisible();
   await expect(cards.nth(0).getByRole("img", { name: "This step works", exact: true })).toHaveCount(1);

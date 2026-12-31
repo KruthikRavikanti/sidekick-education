@@ -37,6 +37,17 @@ async function uploadWork(page: Page, pageName: string) {
   return uploadId;
 }
 
+// The last part: the child's own problem, and then the new one they do alone ("Area of a 6 by 4 rectangle").
+async function finishLesson(lesson: Frame) {
+  await lesson.locator('#card button.ntile[data-v="15"]').click({ timeout: 60_000 });
+  await tryAlone(lesson);
+}
+async function tryAlone(lesson: Frame) {
+  await expect(lesson.locator("#card")).toContainText("Area of a 6 by 4 rectangle", { timeout: 60_000 });
+  for (const digit of ["2", "4"]) await lesson.getByRole("button", { name: `Number ${digit}`, exact: true }).click();
+  await lesson.getByRole("button", { name: "Check", exact: true }).click();
+}
+
 test("a lesson from the page shows up by itself, plays in a locked frame, and leads on to what is next", async ({ page, context }) => {
   test.setTimeout(240_000);
   const family = await createFamily(context);
@@ -102,7 +113,7 @@ test("a lesson from the page shows up by itself, plays in a locked frame, and le
   const finished = page.waitForResponse(
     (response) => response.url().endsWith(`/api/lessons/kid/${stored.id}/finish`) && response.request().method() === "POST",
   );
-  await lesson.locator('#card button.ntile[data-v="15"]').click({ timeout: 60_000 });
+  await finishLesson(lesson);
   expect((await finished).status()).toBe(200);
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-end.png", fullPage: true });
   // A game for the same page is approved while the lesson is open.
@@ -132,7 +143,7 @@ test("a lesson from the page shows up by itself, plays in a locked frame, and le
   // From the end again, the game for this page is one tap away.
   await again!.locator("#go").click();
   await again!.locator("#segs .seg").last().click();
-  await again!.locator('#card button.ntile[data-v="15"]').click({ timeout: 60_000 });
+  await finishLesson(again!);
   await again!.getByRole("button", { name: "Keep going", exact: true }).click({ timeout: 30_000 });
   await page.getByRole("button", { name: "Play the game", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
@@ -382,6 +393,7 @@ test("a child who misses three times is shown the answer and the lesson goes on"
   await show.click();
   await expect(lesson.locator("#card")).toContainText("Here it is:");
   await expect(lesson.locator("#card")).toContainText("15");
+  await tryAlone(lesson);
   // The lesson ends in a way that is true: the child stuck with it.
   await expect(lesson.locator("#card")).toContainText("All done! You stuck with it.", { timeout: 60_000 });
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-shown-end.png", fullPage: true });
@@ -431,7 +443,7 @@ test("the parent sees how many lessons are left today", async ({ page, context }
   test.setTimeout(90_000);
   const family = await createFamily(context);
   let today: unknown = { limit: 5, made: 2, left: 3, tomorrow: false };
-  await page.route(`**/api/lessons/parent/${family.kid.id}/history`, (route) => route.fulfill({ status: 200, json: { enabled: true, lessons: [], today } }));
+  await page.route(`**/api/lessons/parent/${family.kid.id}/history*`, (route) => route.fulfill({ status: 200, json: { enabled: true, lessons: [], today } }));
   for (const [state, line] of [
     [today, "3 of 5 new lessons left for your family today."],
     [{ limit: 5, made: 5, left: 0, tomorrow: true }, "5 of 5 lessons made for your family today. Alex’s next one will be ready tomorrow."],

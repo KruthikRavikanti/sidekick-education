@@ -62,6 +62,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
+            with db.transaction() as conn:
+                found['recent'] = library.recent(conn, job['kid_id'])
             if adapter is None:
                 from .writer import ModelLessonAdapter
                 adapter = ModelLessonAdapter(settings)
@@ -83,6 +85,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                                        when_all_right=settings.when_all_right and not test_id, when_unanswered=settings.when_unanswered or bool(test_id))
             for ref in found.get('mismatch') or []:   # the bank's answer and the lesson's own key differ: a person should look at this puzzle
                 log('answer_mismatch', question=question_of(db, ref))
+            if found.get('page_mismatch'):   # how often the page check and the lesson's key differ on homework: a count, nothing from the page
+                log('page_mismatch', problems=found['page_mismatch'])
             # The steps that sent the script back, in order (checks, robot, review, polish, voice): names only, never the reasons.
             outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs,
                        'stages': [str(entry.get('stage', ''))[:12] for entry in result.history][:12]}

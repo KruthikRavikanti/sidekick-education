@@ -1,0 +1,4 @@
+{"piece": "dotplot", "cases": [
+ {"name": "a score between two marks", "params": {"min": 60, "max": 90, "step": 2, "counts": {"75": 1}}, "refused": true},
+ {"name": "a quarter on a line of quarters", "params": {"min": 0, "max": 2, "step": "1/4", "counts": {"3/4": 2}}, "has": ["3/4"]}
+]}

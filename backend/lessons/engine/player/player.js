@@ -314,6 +314,7 @@ function burst() {
 }
 function flySticker() { const a = $('sticker').getBoundingClientRect(), b = $('book').getBoundingClientRect(), s = S.scale || 1; $('sticker').style.setProperty('--fx', Math.round(((b.left + b.width / 2) - (a.left + a.width / 2)) / s) + 'px'); $('sticker').style.setProperty('--fy', Math.round(((b.top + b.height / 2) - (a.top + a.height / 2)) / s) + 'px'); }
 function resetBoard() {
+  openPanel('');
   Object.keys(INST).forEach((id) => INST[id].el.remove()); INST = {};
   $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false); tg($('scene'), 'slipbig', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
@@ -419,8 +420,8 @@ function cardShow(t) {
   requestAnimationFrame(() => fitCard(q, c));
   if (t.type === 'choose') t.options.forEach((o) => { if (o.hear) { const h = btn('hear', '', () => { S.touched = true; sayExtra(o.hear); }, 'Hear it'); h.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3ecdb"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#f3ecdb" stroke-width="2" stroke-linecap="round"/></svg>'; c.appendChild(h); } const b = lab(btn('ans', '', () => choose(o.id)), o.t); b.dataset.o = o.id; c.appendChild(b); });
   if (t.type === 'number') {
-    if (t.tiles) { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = btn('ntile fk', String(v), () => {}); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
-    else { const out = document.createElement('span'); out.className = 'cnt fk'; out.id = 'typed'; out.textContent = '?'; c.appendChild(out); const pad = document.createElement('span'), right = String(t.right), keys = '1234567890' + (t.keys || ''); pad.className = 'pad'; keys.concat(right).split('').filter((d, k, all) => all.indexOf(d) === k).forEach((d) => { const b = btn('key fk' + (d === ' ' ? ' wide' : ''), d === ' ' ? 'Space' : d, () => { S.touched = true; t._typed = ((t._typed || '') + d).slice(0, Math.max(7, right.length)); out.textContent = t._typed; }, d === ' ' ? 'Space' : 'Number ' + d); b.dataset.d = d; pad.appendChild(b); }); /* a right answer is never a key short */ pad.appendChild(btn('key fk wide', 'Clear', () => { t._typed = ''; out.textContent = '?'; })); c.appendChild(pad); c.appendChild(btn('ans dark', 'Check', () => submitNumber(t._typed || ''))); }
+    if (t.tiles) { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = btn('ntile fk', ((t.commas && typeof v === 'number') ? String(v).replace(/^(-?\d+)/, (m) => m.replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : String(v)).replace(/^-(?=\d)/, '−'), () => {}); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
+    else { const out = document.createElement('span'); out.className = 'cnt fk'; out.id = 'typed'; out.textContent = '?'; c.appendChild(out); const pad = document.createElement('span'), right = String(t.right), keys = '1234567890' + (t.keys || ''); pad.className = 'pad'; keys.concat(right).split('').filter((d, k, all) => all.indexOf(d) === k).forEach((d) => { const b = btn('key fk' + (d === ' ' ? ' wide' : ''), d === ' ' ? 'Space' : d, () => { S.touched = true; t._typed = ((t._typed || '') + d).slice(0, Math.max(7, right.length)); out.textContent = t._typed; }, d === ' ' ? 'Space' : 'Number ' + d); b.dataset.d = d; pad.appendChild(b); }); /* a right answer is never a key short */ pad.appendChild(btn('key fk wide', 'Clear', () => { t._typed = ''; out.textContent = '?'; })); const cells = [...pad.children].reduce((n, b) => n + (b.classList.contains('wide') ? 2 : 1), 0); pad.style.setProperty('--cols', Math.max(6, Math.ceil(cells / 2)));   /* a sign or a fraction bar makes the two rows longer, never a third one */ c.appendChild(pad); c.appendChild(btn('ans dark', 'Check', () => submitNumber(t._typed || ''))); }
   }
   if (t.type === 'tap') { const i = INST[t.on]; if (i) i.el.classList.add('tapon'); if (t.count) { const n = document.createElement('span'); n.className = 'cnt fk'; n.id = 'cnt'; n.textContent = countText(t); c.appendChild(n); } else c.appendChild(btn('ans dark', 'Check', checkTap)); }
   if (t.type === 'order') { t._seq = []; const w = document.createElement('span'); w.className = 'tiles2'; t.items.forEach((v, i) => { const b = btn('ntile fk word', '', () => { if (t._seq.indexOf(i) >= 0) return; t._seq.push(i); b.dataset.n = t._seq.length; b.classList.add('used'); S.touched = true; sfx.pop(); if (t._seq.length === t.items.length) submitOrder(t._seq.slice()); }); b.dataset.i = i; lab(b, String(v)); w.appendChild(b); }); c.appendChild(w); }
@@ -439,7 +440,7 @@ const HELP_AFTER = 3, HELP_WAIT = 60000;
 function mustAnswer(t) { return t.type !== 'choose' || !!t.must; }   // a think-first question moves on with any answer
 function offerHelp(t) {
   const c = $('card'); if (S.turn !== t || !mustAnswer(t) || t._shown || c.querySelector('.showme')) return;
-  const b = btn('hint showme', 'Show me', () => { showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
+  const b = btn('hint showme', 'Show me', () => { if (!tappedTwice(t)) showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
   const q = c.querySelector('.q'); if (q && !q.classList.contains('sr') && (q.clientWidth < 104 || c.scrollWidth > c.clientWidth + 4)) c.classList.add('tight');
   fitSort();
 }
@@ -447,7 +448,7 @@ function offerHelp(t) {
 /* Each press of the Hint button helps a little more. First the lesson's own hint, and the board shows where to look (or a few
    answers that do not fit go away). Then one bit of the work is done together. Then the button is Show me. Nothing here counts
    as a miss. t._mark is what is lit and what is faded on a piece; it is put back every time the piece is drawn again. */
-const HELP_SAYS = { point: 'Look at what lights up.', less: 'I took away some that don\u2019t fit.', one: 'I did one. Now you do the rest.', half: 'I got it started. Now you finish it.', over: 'Fresh start. You\u2019ve got this!', tapFirst: 'Tap on the board first. Then press Check.', pickFirst: 'Pick at least one first. Then press Check.', typeFirst: 'Tap the numbers first. Then press Check.' };
+const HELP_SAYS = { sameAmount: 'That is the same amount. Now write it the way the card asks.', point: 'Look at what lights up.', less: 'I took away some that don\u2019t fit.', one: 'I did one. Now you do the rest.', half: 'I got it started. Now you finish it.', over: 'Fresh start. You\u2019ve got this!', tapFirst: 'Tap on the board first. Then press Check.', pickFirst: 'Pick at least one first. Then press Check.', typeFirst: 'Tap the numbers first. Then press Check.' };
 function tell(text) { stopTalking(); setSpeaker('o'); $('cap').textContent = text; }
 const half = (list) => list.slice(0, Math.ceil(list.length / 2)), onCard = (q) => Array.from($('card').querySelectorAll(q)).filter((b) => !b.classList.contains('gone2'));
 const fade = (list) => list.forEach((b) => { b.classList.add('gone2'); b.classList.remove('sel', 'litup'); b.disabled = true; }), light = (list) => { $('card').querySelectorAll('.litup').forEach((b) => b.classList.remove('litup')); list.forEach((b) => b && b.classList.add('litup')); };
@@ -499,8 +500,11 @@ function doOne(t) {
   if (t.type === 'number' && !t.tiles) { t._typed = String(t.right).charAt(0); $('typed').textContent = t._typed; sfx.pop(); return 'half'; }
   fade(wrongs(t).slice(1)); return 'less';
 }
+/* Children tap twice. The second of two quick taps is not another wish for help, or it would show the answer. */
+const TWICE_MS = 800;
+function tappedTwice(t) { const now = performance.now(), twice = !FAST && now - (t._helpedAt || -TWICE_MS) < TWICE_MS; if (!twice) t._helpedAt = now; return twice; }
 function moreHelp(t) {
-  if (S.turn !== t || t._shown) return; S.touched = true;
+  if (S.turn !== t || t._shown || tappedTwice(t)) return; S.touched = true; t._hints = (t._hints || 0) + 1;
   if (!mustAnswer(t)) return sayExtra(t.hint);
   t._help = (t._help || 0) + 1;
   if (t._help === 1) { const did = pointOut(t); if (t.hint && S.L.clips[t.hint]) sayExtra(t.hint); else if (did) tell(HELP_SAYS[did]); }
@@ -522,7 +526,7 @@ function again(t) { if (t.type !== 'order') return; t._seq = []; onCard('.ntile'
 /* The board as it is when a turn begins, so the turn can start over: every piece, whatever the child did to it. */
 function keepStart(t) { t._start = {}; Object.keys(INST).forEach((id) => { t._start[id] = JSON.stringify(INST[id].s); }); }
 function startOver() {
-  const t = S.turn; if (!t || t._shown || !t._start) return; S.touched = true; stopTalking();
+  const t = S.turn; if (!t || t._shown || !t._start) return; openPanel(''); S.touched = true; stopTalking();
   t._mark = null; t._help = 0; t._typed = '';
   Object.keys(t._start).forEach((id) => { const i = INST[id]; if (i) { i.s = JSON.parse(t._start[id]); drawInst(i); } });
   beginTap(t); cardShow(t); layout(); sfx.back(); if (S.prompt && S.L.clips[S.prompt]) sayExtra(S.prompt); else tell(HELP_SAYS.over);   // the question is said again too
@@ -579,10 +583,13 @@ function notStarted(text) { const t = S.turn; S.touched = true; t._empty = (t._e
 function notYet(t) { if (t._shown) return; S.touched = true; t._tries = (t._tries || 0) + 1; flash($('card'), 'shake', 420); sfx.bonk(); sayExtra(t.not_yet); if (t._tries >= HELP_AFTER) offerHelp(t); }
 function done(v) { if (S.resolve) S.resolve(v); }
 function choose(id) { const t = S.turn; if (!t || t.type !== 'choose') return; if (t.must && id !== t.right) return notYet(t); sfx.pop(); done(id); }
+function worth(v) { const m = /^\s*(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)\s*$/.exec(String(v)); if (m) return +m[4] ? Math.round((m[1] ? -1 : 1) * ((+m[2] || 0) + m[3] / m[4]) * 1e6) / 1e6 : null; return String(v).trim() === '' || isNaN(Number(v)) ? null : Math.round(Number(v) * 1e6) / 1e6; }
 function submitNumber(v) {
   const t = S.turn; if (!t || (t.type !== 'number' && t.type !== 'word')) return false;
   if (t.type === 'number' && !t.tiles && String(v).trim() === '') { notStarted(HELP_SAYS.typeFirst); return false; }
   const same = String(v).trim() === String(t.right) || (t.type === 'number' && !t.tiles && String(v).trim() !== '' && Number(v) === Number(t.right));   // typed 0.50 for 0.5
+  // 6/8 for 3/4 is worth the same, so it is no miss: the child only writes it another way
+  if (!same && t.type === 'number' && !t.tiles && worth(v) !== null && worth(v) === worth(t.right)) { t._typed = ''; if ($('typed')) $('typed').textContent = '?'; notStarted(HELP_SAYS.sameAmount); return false; }
   if (!same) { t._typed = ''; if ($('typed')) $('typed').textContent = '?'; notYet(t); return false; }
   if (t.into && INST[t.into.id]) { try { const i = INST[t.into.id]; i.P.fill(i.s, t.into.slot, t.right); drawInst(i); layout(); } catch (e) { fail('turn into: ' + e.message); } }
   sfx.chime(); done(v); return true;
@@ -644,7 +651,7 @@ function applyRight(t) {
 function ask(t, tk) {
   if (tk !== S.token) return Promise.reject(CANCEL);
   return new Promise((res, rej) => {
-    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = t._empty = 0; t._typed = ''; t._shown = false; t._help = 0; t._mark = null; keepStart(t); beginTap(t);
+    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = t._empty = 0; t._typed = ''; t._shown = false; t._help = t._hints = 0; t._helpedAt = undefined; t._mark = null; keepStart(t); beginTap(t);
     S.resolve = (v) => { S.turn = null; S.resolve = S.reject = null; cardHide(); res(v); };
     S.reject = rej; cardShow(t);
     if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) { sayExtra('idle'); const h = $('card').querySelector('.hint'); if (h) h.classList.add('call'); } }, 11000);
@@ -654,7 +661,8 @@ function ask(t, tk) {
 }
 async function doTurn(t, x) {
   const v = await x.ask(t);
-  S.log.push({ type: t.type, tries: t._shown ? Math.max(1, t._tries) : t._tries || 0 }); S.helped = !!t._shown;   // the last turn decides what the end card says
+  const missed = t.type === 'choose' && t.right !== undefined && t.right !== null && String(v) !== String(t.right);   // an opening question goes on whatever is picked
+  S.log.push({ type: t.type, tries: t._shown || missed ? Math.max(1, t._tries || 0) : t._tries || 0, hints: Math.min(t._hints || 0, 200), ...(t.alone ? { alone: true } : {}) }); S.helped = !!t._shown || (!!t.alone && S.helped);   // the end card says "you fixed it" only when the child gave the last answer of their own problem, and the new one after it
   act(t.then);
   await x.wait(450);
   const reply = t.type === 'choose' && t.reply && t.reply[v] ? t.reply[v] : t.after;
@@ -724,8 +732,13 @@ $('snd').addEventListener('click', () => { setMuted($('snd').getAttribute('aria-
 $('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); try { audio.playbackRate = rate(); } catch (e) {} });
 $('skipintro').addEventListener('click', skipIntro);
 $('over').addEventListener('click', startOver);
-$('chip').addEventListener('click', () => { const open = $('which').hidden; $('which').hidden = !open; $('bookpanel').hidden = true; $('chip').setAttribute('aria-expanded', open); });
-$('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('which').hidden = true; $('book').setAttribute('aria-expanded', open); });
+/* The two cards over the board: the problem this is about, and the Trick book. One at a time, and a tap anywhere else puts it
+   away. That tap still does what it was for, so nothing is stopped here. */
+const PANELS = { chip: 'which', book: 'bookpanel' };
+function openPanel(button) { Object.keys(PANELS).forEach((b) => { const on = b === button; $(PANELS[b]).hidden = !on; $(b).setAttribute('aria-expanded', on); }); }
+Object.keys(PANELS).forEach((b) => $(b).addEventListener('click', () => openPanel($(PANELS[b]).hidden ? b : '')));
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest || !e.target.closest('#which,#bookpanel,#chip,#book')) openPanel(''); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const b = Object.keys(PANELS).filter((k) => !$(PANELS[k]).hidden)[0]; if (b) { openPanel(''); $(b).focus(); } });
 let uiLast = performance.now();
 function ui(now) {
   const dt = Math.min(.1, (now - uiLast) / 1000); uiLast = now;

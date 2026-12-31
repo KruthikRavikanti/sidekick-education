@@ -5,10 +5,12 @@ const rng = (n) => Array.from({ length: Math.max(0, n | 0) }, (_, i) => i);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const need = (ok, msg) => { if (!ok) throw new Error(msg); };
 const num = (v) => { if (typeof v === 'number') return v; const m = String(v).match(/^\s*(-?\d+)\s*\/\s*(\d+)\s*$/); return m ? (+m[1]) / (+m[2]) : parseFloat(v); };
-const frac = (t) => { const m = String(t).match(/^(\d+)\/(\d+)$/); return m ? `<span class="fr"><b>${m[1]}</b><b>${m[2]}</b></span>` : esc(t); };
+const frac = (t) => { const m = String(t).match(/^([(−-]{0,2})(\d+)\/(\d+)([,.;:!?)]*)$/); return m ? `${esc(m[1])}<span class="fr"><b>${m[2]}</b><b>${m[3]}</b></span>${esc(m[4])}` : esc(t); };   // a mark after it, like 1/2, stays outside
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten-thousands'];
 const PIECES = {};
 const BK = { ones: 'O', tens: 'T', hundreds: 'H' };
+/* Splits text into sentences. A period after Mr, Mrs, Ms, Dr, St, Mt, Jr, Sr or vs does not end a sentence, and neither does one inside a number (3.5). A closing quote stays with its sentence, and a quote followed by a small letter ("Stop!" she said.) stays whole. */
+const SENTS = (text) => { const s = String(text || ''), out = [], re = /[.!?]+["'\u201d\u2019)]?(?=\s|$)/g; let start = 0, m; while ((m = re.exec(s))) { const end = m.index + m[0].length, word = (s.slice(start, end).match(/(\S+)$/) || [''])[0]; if (/^["'(]?(Mr|Mrs|Ms|Dr|St|Mt|Jr|Sr|vs)\.$/.test(word) || /^\s+[a-z]/.test(s.slice(end))) continue; out.push(s.slice(start, end)); start = end; } if (start < s.length) out.push(s.slice(start)); return out.map((x) => x.trim()).filter(Boolean); };
 const TOK = (line) => String(line).split(/\s+/).filter(Boolean);
 const slotOf = (t, i, li) => { const m = t.match(/^\[(\w*)\]$/); return m ? (m[1] || 'q' + li + '_' + i) : t === '?' ? 'q' + li + '_' + i : null; };
 const bare = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
@@ -30,6 +32,8 @@ const LN = (x1, y1, x2, y2, col, w, more) => `<line x1="${x1}" y1="${y1}" x2="${
 const fnum = (v) => Number.isInteger(+v) ? String(+v) : String(+(+v).toFixed(2));
 const fnum4 = (v) => String(Number((+v).toPrecision(12)));   // a number with no rounding to two places
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+/* A number the kid will see. Outside what the piece can draw it is refused, never swapped for the nearest one that fits: 48 cookies must not turn into 36. (lim is for the layout.) */
+const fits = (v, a, b, what) => { need(v >= a && v <= b, `${what} can be ${a} to ${b} here, and ${v} does not fit: use another piece, or show a smaller part of the problem`); return v; };
 const list = (v) => v === undefined || v === null ? [] : [].concat(v);
 const CARD = (c) => `<span class="scard" data-k="cd${esc(c)}">${/^icon:/.test(c) ? ICO(String(c).slice(5), 34) : frac(c)}</span>`;   // a card can be a picture: "icon:apple"
 /* A picture placed inside an SVG drawing, a label that may be a picture ("icon:apple"), and the usual pick-by-tapping behaviour. */
@@ -58,6 +62,8 @@ const LINEEQ = (m, b) => { const ms = m[0] === 0 ? '' : (m[1] === 1 ? (m[0] === 
 const ROOT = (n) => { if (n === 0) return [0, 1]; let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { k *= i; n /= i * i; } return [k, n]; };
 const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sup = (n) => (n < 0 ? '⁻' : '') + String(Math.abs(n)).split('').map((c) => SUPS[+c]).join('');
+/* Turns runs of raised characters (², ⁻³) in drawn text into a real raised number, so a raised minus sign draws in the board's own font. */
+const SUPIFY = (h) => String(h).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => '<sup class="ksup">' + m.split('').map((c) => (c === '⁻' ? '−' : SUPS.indexOf(c))).join('') + '</sup>');
 /* A base with a raised power, as SVG text. */
 const POW = (x, y, base, exp, cls) => `<text x="${x}" y="${y}" text-anchor="middle" class="kt ${cls || ''}">${esc(base)}<tspan dy="-0.5em" font-size="62%">${esc(exp)}</tspan></text>`;
 /* Algebra text: one term, a sum of terms with proper minus signs, and SVG text that can raise a power or lower a base number. */
@@ -84,19 +90,21 @@ const SORT = {
 };
 /* Organizers: boxes in a row that cards drop into. */
 const ORG = (dflt, arrows) => ({
-  init(p) { const b = p.boxes || dflt; need(b.length >= 2 && b.length <= 5, 'organizer: 2 to 5 boxes'); const s = SORT.state(b, p.cards); s.arrows = arrows && p.arrows !== false; s.st = {}; return s; },
-  width() { return 620; },
-  draw(s) { return '<div class="sm">' + SORT.pool(s) + '<div class="smr">' + s.bins.map((b, i) => (i && s.arrows ? '<span class="sma">→</span>' : '') + `<div class="smb ${s.st[i] || ''}" data-part="bin${i}"><b>${esc(b.label)}</b>${b.cards.map(CARD).join('')}</div>`).join('') + '</div></div>'; },
+  init(p) { const b = p.boxes || dflt; need(b.length >= 2 && b.length <= 5, 'organizer: 2 to 5 boxes'); const s = SORT.state(b, p.cards); s.arrows = arrows && p.arrows !== false; s.st = {}; s.big = !!p.big; return s; },
+  width(s) { return s && s.big && s.bins.length <= 2 ? 480 : 620; },
+  draw(s) { return '<div class="sm' + (s.big ? ' smbig' : '') + (s.big && s.bins.length <= 2 ? ' smb2' : '') + '">' + SORT.pool(s) + '<div class="smr">' + s.bins.map((b, i) => (i && s.arrows ? '<span class="sma">→</span>' : '') + `<div class="smb ${s.st[i] || ''}" data-part="bin${i}"><b>${esc(b.label)}</b>${b.cards.map(CARD).join('')}</div>`).join('') + '</div></div>'; },
   ops: { drop(s, a) { SORT.drop(s, a); }, write(s, a) { need(s.bins[a.bin], 'write: no such box'); s.bins[a.bin].cards.push(String(a.text)); }, color(s, a) { need(s.bins[a.bin], 'color: no such box'); if (a.style === 'none') delete s.st[a.bin]; else s.st[a.bin] = 'sun'; } }
 });
+/* The organizer look, shared by every piece built on ORG (storymap, tchart), so a lesson that uses only one of them still gets it. */
+KIT.css.push(`.sm{width:620px;display:flex;flex-direction:column;gap:10px}.sm .scard{font-size:17px;padding:5px 10px;line-height:1.15}.smr{display:flex;align-items:stretch;gap:4px}.smb{flex:1;min-height:150px;background:var(--forest2);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.smb.sun{outline:4px solid var(--sun);outline-offset:-4px}.smb>b{font:600 19px Fredoka,sans-serif;color:var(--sun)}.sma{align-self:center;color:var(--lime);font:600 26px Fredoka,sans-serif}.smbig.smb2{width:480px}.smbig .scard{font-size:26px;padding:6px 12px}.smbig .smb>b{font-size:25px}.smbig .smb{min-height:120px}`);
 /* Fill-in forms: labelled boxes with blanks, and an optional sentence the piece builds from what is in them. */
 const CAP = (t) => { const x = String(t).trim(); return x.charAt(0).toUpperCase() + x.slice(1); };
 const LOW1 = (t) => { const x = String(t).trim(); return /^I(\b|')/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); };
 const ENDED = (t) => { const x = String(t).trim(); return /[.!?]$/.test(x) ? x : x + '.'; };
 const FORM = (fields, cols, compose, wide) => ({
-  init(p) { const v = {}; fields.forEach((f) => { v[f.k] = p[f.k] === undefined ? '?' : String(p[f.k]); }); return { v, st: {}, out: false, x: {} }; },
-  width() { return wide || 640; },
-  draw(s) { return `<div class="frm" style="width:${wide || 640}px"><div class="frmg" style="grid-template-columns:repeat(${cols},1fr)">` + fields.map((f, i) => { const q = s.v[f.k] === '?'; return `<button class="frmb${s.st[f.k] ? ' frmo' : ''}${q ? ' frmq' : ''}${s.x[i] ? ' kpick' : ''}" data-part="${f.k}" data-k="${f.k}${q ? 'q' : ''}" data-tap="boxes:${i}" ${q ? `data-slot="${f.k}"` : ''}><b>${f.label}</b><span>${q ? '?' : esc(s.v[f.k])}</span></button>`; }).join('') + '</div>' + (compose && s.out ? `<div class="frms" data-part="sentence" data-k="sentence">${esc(compose(s.v))}</div>` : '') + '</div>'; },
+  init(p) { const v = {}; fields.forEach((f) => { v[f.k] = p[f.k] === undefined ? '?' : String(p[f.k]); }); const lb = {}; if (p.labels && typeof p.labels === 'object') fields.forEach((f) => { if (p.labels[f.k] !== undefined) { need(String(p.labels[f.k]).length <= 24, 'labels: keep each box title to 24 letters'); lb[f.k] = String(p.labels[f.k]); } }); return { v, st: {}, out: false, x: {}, big: !!p.big, lb }; },
+  width(s) { return s && s.big ? Math.min(wide || 640, 600) : wide || 640; },
+  draw(s) { return `<div class="frm${s.big ? ' frmbig' : ''}" style="width:${s.big ? Math.min(wide || 640, 600) : wide || 640}px"><div class="frmg" style="grid-template-columns:repeat(${cols},1fr)">` + fields.map((f, i) => { const q = s.v[f.k] === '?'; return `<button class="frmb${s.st[f.k] ? ' frmo' : ''}${q ? ' frmq' : ''}${s.x[i] ? ' kpick' : ''}" data-part="${f.k}" data-k="${f.k}${q ? 'q' : ''}" data-tap="boxes:${i}" ${q ? `data-slot="${f.k}"` : ''}><b>${esc((s.lb && s.lb[f.k]) || f.label)}</b><span>${q ? '?' : esc(s.v[f.k])}</span></button>`; }).join('') + '</div>' + (compose && s.out ? `<div class="frms" data-part="sentence" data-k="sentence">${esc(compose(s.v))}</div>` : '') + '</div>'; },
   ops: Object.assign({ fill(s, a) { need(a.slot in s.v, 'fill: no box called ' + a.slot); s.v[a.slot] = String(a.value); }, empty(s, a) { need(a.slot in s.v, 'empty: no box called ' + a.slot); s.v[a.slot] = '?'; s.out = false; }, color(s, a) { need(a.slot in s.v, 'color: no box called ' + a.slot); if (a.style === 'none') delete s.st[a.slot]; else s.st[a.slot] = 'sun'; } },
     compose ? { join(s, a) { need(a.show === false || Object.keys(s.v).some((k) => s.v[k] !== '?' && s.v[k] !== ''), 'join: fill in a box first'); s.out = a.show !== false; } } : {}),
   fill(s, slot, v) { need(slot in s.v, 'fill: no box called ' + slot); s.v[slot] = String(v); },
@@ -152,7 +160,7 @@ KIT.css.push(`.kt{font:600 20px Fredoka,sans-serif;fill:#f3ecdb}.kt.s{font-size:
 .kslot{display:inline-grid;place-items:center;min-width:54px;min-height:48px;border-radius:12px;outline:3px dashed var(--sun);outline-offset:-3px;color:var(--sun);font:600 26px Fredoka,sans-serif;padding:0 8px}.kslot.f{outline:none;background:var(--sun);color:var(--forest)}
 .kpick{outline:4px solid var(--orange);outline-offset:2px}
 .pool{align-items:center}
-.frm{display:flex;flex-direction:column;gap:12px;align-items:stretch}.frmg{display:grid;gap:8px}.frmb{display:flex;flex-direction:column;gap:4px;align-items:center;min-height:84px;border-radius:16px;padding:8px 10px;background:var(--forest2);color:var(--sand);text-align:center}.frmb b{font:600 16px Fredoka,sans-serif;color:var(--sun)}.frmb span{font:700 18px/1.2 Nunito,sans-serif}.frmb.frmq{outline:3px dashed var(--sun);outline-offset:-3px}.frmb.frmq span{font:600 26px Fredoka,sans-serif;color:var(--sun)}.frmb.frmo{background:var(--sun);color:var(--forest)}.frmb.frmo b,.frmb.frmo span{color:var(--forest)}.frms{font:600 22px/1.3 Fredoka,sans-serif;color:var(--cream);text-align:center}
+.frm{display:flex;flex-direction:column;gap:12px;align-items:stretch}.frmg{display:grid;gap:8px}.frmb{display:flex;flex-direction:column;gap:4px;align-items:center;min-height:84px;border-radius:16px;padding:8px 10px;background:var(--forest2);color:var(--sand);text-align:center}.frmb b{font:600 16px Fredoka,sans-serif;color:var(--sun)}.frmb span{font:700 18px/1.2 Nunito,sans-serif}.frmb.frmq{outline:3px dashed var(--sun);outline-offset:-3px}.frmb.frmq span{font:600 26px Fredoka,sans-serif;color:var(--sun)}.frmb.frmo{background:var(--sun);color:var(--forest)}.frmb.frmo b,.frmb.frmo span{color:var(--forest)}.frms{font:600 22px/1.3 Fredoka,sans-serif;color:var(--cream);text-align:center}.frmbig .frmb{min-height:100px;padding:10px 10px}.frmbig .frmb b{font-size:20px;line-height:1.1}.frmbig .frmb span{font:600 25px/1.15 Fredoka,sans-serif}.frmbig .frmb.frmq span{font-size:32px}.frmbig .frms{font-size:27px}
 .kws{display:flex;flex-wrap:wrap;gap:22px 8px;justify-content:center;padding-top:20px;max-width:640px}.kw{position:relative;background:none;padding:0 4px;border-radius:8px;font:600 26px/1.25 Fredoka,sans-serif;color:var(--cream)}.kw.kwhs{background:var(--sun);color:var(--forest)}.kw.kwho{background:var(--orange);color:var(--forest)}.kw.kwhl{background:var(--lime);color:var(--forest)}.kw.kwx{text-decoration:line-through;opacity:.6}.kw>.ktag{position:absolute;left:50%;top:-20px;transform:translateX(-50%)}.kw.kwup>.ktag{top:-40px}.kws.kwtall{padding-top:40px;row-gap:42px}
 .knd{display:flex;flex-direction:column;gap:12px;align-items:center}.knd .pool{max-width:640px;gap:8px}.knd .pool .scard{font:700 17px/1.2 Nunito,sans-serif;padding:6px 12px;border-radius:12px}.kndr{display:flex;gap:8px;align-items:stretch}.kndb{display:flex;flex-direction:column;gap:4px;align-items:center;min-height:150px;border-radius:16px;padding:8px 6px;background:var(--forest2);color:var(--sand);text-align:center}.kndb>i{font:600 26px/1 Fredoka,sans-serif;font-style:normal;color:var(--orange)}.kndb>b{font:600 18px/1.1 Fredoka,sans-serif;color:var(--sun)}.kndb>small{font:700 14px/1.2 Nunito,sans-serif;color:var(--sand)}.kndb .scard{font:700 15px/1.15 Nunito,sans-serif;padding:4px 8px;text-align:center;border-radius:10px}.kndb.kndo{outline:5px solid var(--sun);outline-offset:-5px}
 .knote{font:600 17px/1.25 Fredoka,sans-serif;color:var(--lime);text-align:center}.kline{font:600 26px/1.3 Fredoka,sans-serif;color:var(--cream);text-align:center}.kline em{font-style:normal;color:var(--sun)}.kstack{display:flex;flex-direction:column;gap:14px;align-items:center}

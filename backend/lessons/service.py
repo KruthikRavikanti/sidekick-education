@@ -11,11 +11,13 @@ import time
 
 from backend.accounts.security import AccountError
 from backend.gap.catalog import get_subskill
+from backend.gap.names import shown
 from backend.gap.service import authorize
 
 from . import earlykey, findings, library, need
 from .config import LessonSettings, model_configured
 from .engine import intake
+from .engine.checks import check_fact
 from .frame import build_document, frame_headers
 
 log = logging.getLogger(__name__)
@@ -81,6 +83,30 @@ def need_for_upload(conn, upload_id, now=None):
     return {**need.describe(rows[item['subskill_id']], slips, item['problem']), 'problemId': item['ref'], 'settled': settled}
 
 
+def shared_mistake(conn, kid_id, upload_id):
+    """One sentence for the parent when two or more misses on a page come from the same mistake, or None.
+
+    A miss counts only when exactly one known mistake gives just what the child wrote, checked against an answer key that
+    code re-worked. Misses that have nothing to do with each other never get a sentence. No model call."""
+    found = findings.page_findings(conn, kid_id, upload_id, ('math',))
+    missed = [item for item in found['items'] if item['ask']] if found else []
+    if len(missed) < 2:
+        return None
+    asked = {item['ref'] for item in missed}
+    findings.apply_key(found, [entry for ref, entry in found['keys'].items() if ref in asked])
+    counts = {}
+    for item in missed:
+        if item.get('hold') and item['ref'] in found['keys']:
+            continue   # its key does not fit the page
+        sure = item.get('check') and check_fact(item['check']) is True and intake.fits(item)
+        slips = need.slips_in(item['problem'], item['kid_answer'], *((item['answer'], item['check']) if sure else ()))
+        words = need.shared_words(slips[0], item['problem']) if len(slips) == 1 else None
+        if words:
+            counts[words] = counts.get(words, 0) + 1
+    words = max(counts, key=counts.get, default=None)
+    return words.format(count=counts[words]) if words and counts[words] > 1 else None
+
+
 def _card(conn, lesson):
     subskill = get_subskill(conn, lesson['subskill_id'])
     script = library.decode(lesson['lesson_json'], {}) or {}
@@ -95,7 +121,7 @@ def _card(conn, lesson):
                 seconds += 8 + float((clips.get(step['turn'].get('after')) or {}).get('d') or 0)
             elif 'wait' in step:
                 seconds += float(step['wait'] or 0) / 1000
-    return dict(id=lesson['id'], title=re.sub(r'\s*—\s*', ', ', lesson['title']), skill=about['label'] if about and about['slip'] else subskill['subskill'] if subskill else None,
+    return dict(id=lesson['id'], title=re.sub(r'\s*—\s*', ', ', lesson['title']), skill=about['label'] if about and about['slip'] else shown(subskill['subskill_id'], subskill['subskill']) if subskill else None,
                 problem=str((script.get('source') or {}).get('label') or '')[:80], minutes=max(1, round(seconds / 60)))
 
 
@@ -274,15 +300,18 @@ def _today(conn, kid_id, account_id, now, settings):
                 tomorrow=left == 0 and any(library.is_waiting(job) for job in held))
 
 
-def history(security, kid_id, active):
+def history(security, kid_id, active, limit=50):
     """A parent's list of the lessons made for one child, newest first, and how each was watched.
 
     A watch is kept only when the child reaches the end of the lesson. `firstTry` counts the child's turns, in their
-    latest watch, that they got on the first try."""
+    latest watch, that they got on the first try, and `hints` how often they asked for one."""
     settings = LessonSettings.from_env()
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
-        rows = conn.execute('SELECT * FROM lessons WHERE kid_id=? ORDER BY created_at DESC LIMIT 50', (kid_id,)).fetchall()
+        rows = conn.execute('SELECT * FROM lessons WHERE kid_id=? ORDER BY created_at DESC,id LIMIT ?', (kid_id, limit)).fetchall()
+        # Of every lesson, not only the ones listed.
+        totals = conn.execute('''SELECT COUNT(*) AS total, COALESCE(SUM(EXISTS(SELECT 1 FROM lesson_views v WHERE v.lesson_id=l.id AND v.kid_id=l.kid_id)),0) AS watched
+            FROM lessons l WHERE l.kid_id=?''', (kid_id,)).fetchone()
         out = []
         for row in rows:
             views = conn.execute('SELECT whole,ms,turns_json,created_at FROM lesson_views WHERE kid_id=? AND lesson_id=? ORDER BY created_at',
@@ -296,8 +325,10 @@ def history(security, kid_id, active):
                             fromRightAnswer=bool((script.get('source') or {}).get('right')), fromUnanswered=bool((script.get('source') or {}).get('open')),
                             watched=len(views), lastWatchedAt=last['created_at'] if last else None,
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
-                            turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0)))
-        return dict(enabled=settings.enabled, lessons=out, today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
+                            turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0),
+                            hints=sum(int(turn.get('hints') or 0) for turn in turns),
+                            alone=next((dict(firstTry=int(turn.get('tries') or 0) == 0 and not turn.get('hints')) for turn in turns if turn.get('alone')), None)))
+        return dict(enabled=settings.enabled, lessons=out, **dict(totals), today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
 
 
 def parent_lesson(security, kid_id, lesson_id, active):

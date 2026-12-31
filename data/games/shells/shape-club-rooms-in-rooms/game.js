@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { kind: "map", rooms: ["quad", "para", "rect", "square"] },
     { kind: "map", rooms: ["quad", "para", "rhomb", "square"] },
     { kind: "map", tree: true, rooms: ["quad", "para", "rect", "rhomb", "square"] },
-    { alt: [{ kind: "map", tree: true, rooms: ["quad", "trap", "para", "rect", "rhomb", "square"] }, { kind: "map", rooms: ["quad", "para", "rect", "square"] }, { kind: "map", rooms: ["quad", "para", "rhomb", "square"] }] }
+    { alt: [{ kind: "map", tree: true, rooms: ["quad", "trap", "para", "rect", "rhomb", "square"] }, { kind: "map", rooms: ["quad", "rhomb", "square"] }, { kind: "map", rooms: ["para", "rhomb", "square"] }] }
   ],
 }));

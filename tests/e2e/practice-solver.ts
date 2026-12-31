@@ -178,7 +178,6 @@ export async function solve(page: Page, q: Question, way: Way = "tap") {
     case "sticks":
       await press("Add a stick", right.sides);
       if (setup.balls) await press("Add a ball", right.corners);
-      if (right.closed) await button("Join the ends").click();
       return;
     case "number_line": {
       const by = marks(right[0], setup.start, setup.step);

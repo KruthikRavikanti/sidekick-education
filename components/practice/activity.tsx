@@ -12,13 +12,26 @@ import { AccountShell } from "../account-ui";
 import { PieceStrip } from "../puzzle-piece";
 import { ELEMENTS } from "./boards";
 import { MathText, Picture, PictureTrouble } from "./math";
-import { canSpeak, cardLine, pop, quiet, setSoundOn, soundOn, speak } from "./sound";
+import { canSpeak, cardLine, cardsWithWords, pop, quiet, setSoundOn, soundOn, speak } from "./sound";
 
 type Open = Extract<PracticePuzzle, { finished: false }>;
 const YOUNG = new Set(["K", "1", "2"]);
+const ASK = "Are you sure? You can try it.";
 const kept = (id: string, position: number) => `sidekick-puzzle:${id}:${position}`;
 /** Set when the tenth puzzle goes in, so the results page can celebrate once. */
 export const celebrate = (id: string) => `sidekick-puzzle-done:${id}`;
+
+/** "Read it to me": the question, and for a child who may not read yet every card with words too, each one marked while it is
+    said. Nothing is picked up, moved or chosen, so this is the way to hear the cards first. */
+function readAloud(question: PracticeQuestion, young: boolean) {
+  const cards = young ? cardsWithWords(question).filter((card) => cardLine(question, card)) : [];
+  speak([question.say, ...cards.map((card) => cardLine(question, card))], (index) => {
+    document.querySelectorAll("[data-saying]").forEach((card) => card.removeAttribute("data-saying"));
+    if (index < 1) return;
+    const id = cards[index - 1];   // in a matching puzzle a piece is "L:c1" or "R:m1", and a bin is a place
+    document.querySelector([`[data-piece="${id}"]`, `[data-piece$=":${id}"]`, `[data-drop="${id}"]`].map((part) => `.px-stage ${part}`).join(","))?.setAttribute("data-saying", "");
+  });
+}
 
 /** Ten pieces that fit together, one for each puzzle. One fills in after every answer, right or wrong: it never says
     how it is going. */
@@ -79,6 +92,15 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
   const inFlight = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const [round, setRound] = useState(0);
+  // In kindergarten to grade 2 this button is the only one that works when a puzzle opens, and a child who can't read it may
+  // tap it by mistake. So it asks once, out loud.
+  const [asking, setAsking] = useState(false);
+  const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!asking || box.current?.open) return;
+    box.current?.showModal();
+    if (soundOn()) speak(ASK);
+  }, [asking]);
 
   const touched = JSON.stringify(state) !== JSON.stringify(first);
   const answer = element && touched ? element.answer(setup, state) : null;
@@ -125,6 +147,8 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
       const next = await api<PracticePuzzle>(`/api/practice/kid/tests/${encodeURIComponent(id)}/answers`, {
         method: "POST",
         body: notLearned ? { position, notLearned: true } : { position, answer },
+        // A connection that hangs is no answer. The child gets the button back, and the same answer sent twice counts once.
+        signal: AbortSignal.timeout(20_000),
       });
       try {
         window.localStorage.removeItem(kept(id, position));
@@ -178,10 +202,19 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
         <button type="button" className="px-next" disabled={!ready || saving} onClick={() => void save()}>
           {position === total ? "Finish" : "Next"}
         </button>
-        <button type="button" className="px-quiet" disabled={saving} onClick={() => void save(true)}>
+        <button type="button" className="px-quiet" disabled={saving} onClick={() => (young ? setAsking(true) : void save(true))}>
           I haven’t learned this yet
         </button>
       </div>
+      {asking ? (
+        <dialog ref={box} className="px-ask" aria-labelledby="px-new-title" onClose={() => { setAsking(false); quiet(); }}>
+          <h2 id="px-new-title">{ASK}</h2>
+          <div>
+            <button type="button" className="button primary" onClick={() => box.current?.close()}>I’ll try it</button>
+            <button type="button" className="button secondary" onClick={() => { box.current?.close(); void save(true); }}>I haven’t learned it</button>
+          </div>
+        </dialog>
+      ) : null}
     </section>
   );
 }
@@ -255,7 +288,7 @@ function ActivityContent({ testId }: { testId: string }) {
             {sound ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}
           </button>
           {voice && open ? (
-            <button type="button" className="px-read" onClick={() => speak(open.question.say)}>Read it to me</button>
+            <button type="button" className="px-read" onClick={() => readAloud(open.question, YOUNG.has(open.grade))}>Read it to me</button>
           ) : null}
         </span>
       </>}

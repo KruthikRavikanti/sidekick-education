@@ -1,4 +1,7 @@
 // Practice puzzles: 10 at a time from the question bank (backend/practice).
+/** The grades the bank has puzzles for. */
+export const PUZZLE_GRADES: readonly string[] = ["K", "1", "2", "3", "4", "5", "6", "7"];
+
 export type CardData = { id: string; text?: string; picture?: string; pictureNote?: string };
 
 /** One question as the browser gets it. The right answer never comes with it. */
@@ -64,6 +67,10 @@ export type PracticeAnswer = {
 export type ParentTests = {
   name: string;
   grade: string;
+  // Whether the child's own grade has practice tests.
+  ownGrade: boolean;
+  // All finished tests, also those not in the list below.
+  finishedTotal: number;
   grades: { key: string; label: string }[];
   waiting: number;
   mostWaiting: number;

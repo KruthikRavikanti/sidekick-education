@@ -430,6 +430,11 @@ def test_every_piece_takes_a_childs_taps_with_something_picked_before(tmp_path):
     assert out['off'] == [] and out['errors'] == [] and out['tried']['groups'] >= 16
 
 
+def test_a_card_over_the_board_goes_away_with_the_next_tap_and_a_double_tap_is_one_hint(tmp_path):
+    html, _ = frame.build_document(checked(), assemble.bundle())
+    assert in_browser('lesson_panels.mjs', open_page(html, tmp_path / 'panels.html')) == []
+
+
 def test_every_press_of_hint_does_something_and_a_turn_can_start_over(tmp_path):
     # The real player, pressed the way a stuck child presses it. SIDEKICK_LESSONS_VERIFY_ALL=1 plays every shipped lesson.
     few = ['area-inside', 'clock-fives', 'main-idea', 'verb-match']
@@ -907,9 +912,32 @@ def upload(security, child, problems=None, *, state='completed'):
                 VALUES(?,?,?,1,?,?,?,?,?,?,?,?,?)""", (key(), upload_id, child['id'], order, str(order + 1),
                 problem_json(question, wrote, status=extra.get('status', 'answered' if wrote else 'blank'), steps=extra.get('steps', ()), unsure=extra.get('unsure', False)),
                 context, key(), int(extra.get('conflict', 0)),
-                json.dumps({'correctness': grade, 'source': 'model', 'confidence': .95, 'explanation': ''}) if grade else None,
+                json.dumps({'correctness': grade, 'source': 'model', 'confidence': .95, 'explanation': '', 'work': extra.get('work')}) if grade else None,
                 json.dumps({'subskill_id': skill, 'confidence': extra.get('match', .95), 'explanation': ''}) if skill else None, now))
     return upload_id
+
+
+@pytest.mark.parametrize('ours,key,held', [
+    ('15', '20', True), ('15 cm', '20', True), ('15 square units', '15', False), ('15', '15 square units', False),
+    ('90 minutes', '1 hour 30 minutes', False), ('90 minutes', '1.5 hours', False), ('1 1/2', '3/2', False), ('5 tens', '50', False),
+    ('it is bigger', '20', False), ('', '20', False)])
+def test_no_lesson_when_its_answer_is_not_the_one_the_page_check_worked_out(family, security_context, ours, key, held):
+    child, _ = family
+    upload_id = upload(security_context, child, [('How much is left?', '7', 'incorrect', SKILL, {'work': {'own_answer': ours, 'one_answer': True}})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    findings.apply_key(found, [{'id': found['items'][0]['ref'], 'answer': key, 'check': f'{key} = {key}'}])
+    assert (found['items'][0]['hold'], found.get('page_mismatch', 0)) == (held, int(held))
+
+
+def test_a_plain_sum_is_compared_with_what_code_works_out_and_many_right_answers_are_left_alone(family, security_context):
+    child, _ = family
+    upload_id = upload(security_context, child, [('3 + 4 = __', '8', 'incorrect', SKILL, {'work': {'own_answer': '9', 'one_answer': True}}),
+                                                 ('Write a number between 3 and 5.', '9', 'incorrect', SKILL, {'work': {'own_answer': '4', 'one_answer': False}})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    findings.apply_key(found, [{'id': item['ref'], 'answer': answer, 'check': check} for item, answer, check in zip(found['items'], ('7', '3.5'), ('3 + 4 = 7', '3 + 0.5 = 3.5'))])
+    assert [item['hold'] for item in found['items']] == [False, False]
 
 
 def test_findings_ask_only_about_readable_incorrect_math_and_carry_no_name(family, security_context):
@@ -1197,6 +1225,33 @@ def test_a_lesson_cut_off_by_a_restart_is_started_again_at_once_a_few_times_at_m
     with security_context.db.transaction() as conn:   # a lesson that stops the server every time does not go on for ever
         assert library.claim_next(conn, clock.now()) is None
         assert conn.execute('SELECT status FROM lesson_jobs').fetchone()[0] == 'failed'
+
+
+def test_a_lesson_an_outage_stopped_is_tried_again_without_anyone_asking(family, security_context, lessons_on, clock, monkeypatch):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    upload_id = upload(security_context, child)
+
+    class NoVoice(ToneVoice):
+        async def speak(self, text, who):
+            raise voice.VoiceError('voice_unavailable', 'down')
+    stand_ins(speaker=NoVoice())
+    ask(client, upload_id)
+
+    def look(speaker=None):
+        return run(jobs.drain(security_context.db, clock, FakeAdapter(), speaker or NoVoice(), FakeRobot()))
+
+    def tries():
+        with security_context.db.transaction() as conn:
+            return tuple(conn.execute('SELECT status,attempts FROM lesson_jobs').fetchone())
+    assert tries() == ('failed', 1) and look() == 0
+    clock.advance(library.RETRY_SECONDS)
+    assert look() == 1 and tries() == ('failed', 2)
+    clock.advance(3600)
+    assert look() == 0   # the next try is later, so an outage of an hour does not use them all up
+    clock.advance(3600)
+    assert look(ToneVoice()) == 1 and tries() == ('done', 3)
+    assert suggestion(client, upload_id)['state'] == 'ready'
 
 
 def test_drain_runs_one_build_at_a_time_and_a_deleted_upload_leaves_nothing(family, security_context, lessons_on, clock):
@@ -1693,7 +1748,9 @@ def test_a_child_with_no_answers_on_their_page_still_gets_a_lesson(family, secur
     assert 'from=unanswered' in capsys.readouterr().out
     # The parent's list says where it came from.
     picker(client); unlock(client)
-    entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
+    history = client.get(f"/api/lessons/parent/{child['id']}/history").json()
+    entry = history['lessons'][0]
+    assert (history['total'], history['watched']) == (1, 0)
     assert entry['fromUnanswered'] is True and entry['fromRightAnswer'] is False
     # Switched off, such a page gets no lesson and no model call, as before.
     monkeypatch.setenv('SIDEKICK_LESSONS_WHEN_UNANSWERED', 'false')
@@ -2032,6 +2089,24 @@ def as_parent(client, child, path):
     return response.json()
 
 
+def test_the_childs_home_leads_back_to_a_page_they_just_sent_in(family, security_context, clock):
+    child, client = family
+    look = lambda: client.get('/api/lessons/kid/own-page').json()['page']
+    assert look() is None
+    page_id = sent_by(security_context, upload(security_context, child, state='processing'), 'kid')
+    assert look() == {'uploadId': page_id, 'state': 'reading'}
+    with security_context.db.transaction() as conn:
+        conn.execute("UPDATE homework_uploads SET state='completed',stage='completed',updated_at=? WHERE id=?", (clock.now(), page_id))
+    assert look() == {'uploadId': page_id, 'state': 'ready'}
+    clock.advance(after_upload.OWN_PAGE_SECONDS + 1)
+    assert look() is None
+    # A grown-up's page has a card of its own, and one that could not be read has nothing to lead to.
+    sent_by(security_context, upload(security_context, child), 'parent')
+    assert look() is None
+    sent_by(security_context, upload(security_context, child, state='failed'), 'kid')
+    assert look() is None
+
+
 def test_a_page_a_grown_up_sent_gets_its_lesson_and_game_from_the_server_once(family, security_context, lessons_on, monkeypatch, clock):
     child, client = family
     monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'worker')
@@ -2299,3 +2374,143 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()
     assert page['state'] == 'failed' and page['working'] is False and page['error']['canRetry'] is True and 'Try again' in page['error']['message']
     assert client.get(f'/api/learning/kid/uploads/{fine}').json()['state'] == 'completed'
+
+
+def test_a_keyword_ends_with_its_word_and_the_picks_name_real_pieces():
+    def first(words):
+        return coverage.suggest({'subject': 'Math', 'subskill': words, 'subskill_id': 'none'})[0][0]
+    assert first('Find the center of the data') != 'coins' and first('Count cents and dollars') == 'coins'
+    assert first('Order rational numbers') != 'doubleline' and first('Write a ratio') == 'doubleline'
+    assert first('Solve 5x - 3 = 2x + 9 for the variable') == 'equation'
+    assert not {piece for picks in coverage.PICKS.values() for piece in picks} - set(coverage.BUILT)
+    assert coverage.PICKS['8.EE.C.7-2'] == ['equation'] and 'countboard' in coverage.PICKS['K.CC.B.5-1']
+
+
+def test_behind_is_allowed_only_as_a_position_word():
+    lesson = checks.normalise(copy.deepcopy(SHIPPED['area-inside']))
+
+    def says(line):
+        changed = copy.deepcopy(lesson)
+        changed['parts'][0]['steps'].append({'say': line})
+        return [error for error in checks.validate(checks.normalise(changed))[0] if 'behind' in error]
+    assert says('The cat hides behind the box.') == [] and says('Now it is behind it.') == []
+    assert says('You are behind.') and says('Behind means at the back.') and says('Nobody is behind on this.')
+
+
+# ------------------------------------------------------------------ one more, alone, and a shape for each kind of mistake
+
+def test_a_lesson_ends_with_one_new_problem_the_child_does_alone():
+    whole = checks.normalise(script())
+    assert checks.alone_errors(whole) == []
+
+    def off(change):
+        lesson = copy.deepcopy(script())
+        change(lesson['parts'][-1]['steps'])
+        return ' '.join(checks.alone_errors(checks.normalise(lesson)))
+    at = next(index for index, step in enumerate(script()['parts'][-1]['steps']) if (step.get('turn') or {}).get('alone'))
+    assert 'one new problem the child does alone' in off(lambda steps: steps.pop(at))
+    assert 'new numbers' in off(lambda steps: steps[at]['turn'].update(ask='Area of a 5 by 3 rectangle = ?'))
+    assert 'clear the board' in off(lambda steps: steps.pop(at - 2))
+    assert 'no picture left' in off(lambda steps: steps[at]['turn'].update(type='tap', on='g'))
+    taken_further = {**whole, 'source': {**whole['source'], 'right': True}}
+    taken_further['parts'] = whole['parts'][:-1]
+    assert checks.alone_errors(taken_further) == []   # its last part is a new problem already
+
+
+def test_the_new_problem_is_asked_for_twice_and_never_costs_the_child_the_lesson():
+    without = script()
+    without['parts'][-1]['steps'] = [step for step in without['parts'][-1]['steps'] if not (step.get('turn') or {}).get('alone')]
+    result, adapter = make(adapter=FakeAdapter([copy.deepcopy(without) for _ in range(4)]))
+    assert result.outcome == 'built' and [call for call in adapter.calls if call.startswith('repair')] == ['repair:checks'] * 2
+    assert all('one new problem the child does alone' in ' '.join(told) for told in adapter.told)
+
+
+def test_the_shape_follows_the_kind_of_mistake_and_the_writer_hears_what_the_child_saw_last():
+    source = (Path(intake.__file__).read_text() + Path(need.__file__).read_text())
+    assert all(f"'{slip}'" in source for slips in need._SHAPE_OF.values() for slip in slips) and set(need._SHAPE_OF) < set(need.SHAPES)
+    assert need.shape_for(need.slips_in('403 - 187 =', '384')[0])['name'] == 'blocks and paper'
+    assert need.shape_for(need.slips_in('3/8 + 2/8 =', '5/16')[0])['name'] == 'does it fit'
+    assert need.shape_for(('swap', 'subtracted where the problem needs dividing'))['name'] == 'what is the story asking'
+    assert need.shape_for(('zeros_on_the_end', 'put zeros on the end')) is None
+    found = page(item('4', '403 - 187 =', '384', 'not right', skill='3.NBT.A.2-3'))
+    result, adapter = make({**found, 'recent': [{'skill': SKILL, 'picture': 'grid'}]}, FakeAdapter(answer='216', check='403 - 187 = 216'))
+    brief = adapter.sent[1]['brief']
+    assert brief['shape']['name'] == 'blocks and paper' and brief['recent'] == [{'skill': SKILL, 'picture': 'grid'}] and '384' not in json.dumps(brief['recent'])
+
+
+def test_the_last_lessons_a_child_was_given_are_known_by_skill_picture_and_shape(family, security_context, lessons_on):
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        assert library.recent(conn, child['id']) == []
+    stand_ins()
+    ask(client, upload_id)
+    with security_context.db.transaction() as conn:
+        assert library.recent(conn, child['id']) == [{'skill': SKILL, 'picture': 'grid', 'shape': 'does it fit'}]
+
+
+# ------------------------------------------------------------------ one mistake in several problems of a page
+
+WORDS = [('8 pounds of apples are shared equally among 4 friends. How many pounds does each one get?', '4', '2', '8 ÷ 4 = 2'),
+         ('There are 6 bags with 5 pears in each bag. How many pears are there?', '11', '30', '6 × 5 = 30'),
+         ('Mia had 20 stickers and gave 6 away. How many are left?', '26', '14', '20 - 6 = 14')]
+
+
+def with_keys(context, upload_id, keys):
+    with context.db.transaction() as conn:
+        for row, (answer, check) in zip(conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,)).fetchall(), keys):
+            conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': row[0], 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), row[0]))
+
+
+def shared(context, child, problems, keys=()):
+    upload_id = upload(context, child, [(question, wrote, 'incorrect' if missed else 'correct', '3.OA.A.3-1') for question, wrote, missed in problems])
+    with_keys(context, upload_id, keys)
+    with context.db.transaction() as conn:
+        return service.shared_mistake(conn, child['id'], upload_id), upload_id
+
+
+def test_a_mistake_in_several_problems_is_said_once_to_the_parent(family, security_context):
+    child, client = family
+    said, upload_id = shared(security_context, child, [(question, wrote, True) for question, wrote, _, _ in WORDS], [(answer, check) for _, _, answer, check in WORDS])
+    assert said == 'The math is right in 3 of these. Picking what to do is the tricky part.'
+    mixed = [('5 1/4 - 2 3/4 =', '3 2/4', True), ('7 1/8 - 3 5/8 =', '4 4/8', True), ('6 1/3 - 2 2/3 =', '4 1/3', True), ('9 2/6 - 4 5/6 =', '5 3/6', True), ('3 1/4 + 2 1/4 =', '5 2/4', False)]
+    said, upload_id = shared(security_context, child, mixed)
+    assert said == 'The same thing came up in 4 problems: break open a whole when you need pieces.'
+    unlock(client)
+    assert client.get(f"/api/learning/parent/{child['id']}/uploads/{upload_id}").json()['sharedMistake'] == said
+    assert 'sharedMistake' not in client.get(f'/api/learning/kid/uploads/{upload_id}').json()
+
+
+def test_misses_that_have_nothing_in_common_get_no_sentence(family, security_context):
+    child, _ = family
+    assert shared(security_context, child, [('403 - 187 =', '384', True), ('5 1/4 - 2 3/4 =', '3 2/4', True), ('6 × 7 =', '40', True)])[0] is None
+    assert shared(security_context, child, [('403 - 187 =', '384', True), ('6 × 7 =', '42', False)])[0] is None   # one miss is not a pattern
+    assert shared(security_context, child, [('12 × 4 =', '50', True), ('9 × 3 =', '20', True)])[0] is None   # nothing code can name
+    # A key that does not hold proves nothing about the child's answer.
+    assert shared(security_context, child, [(question, wrote, True) for question, wrote, _, _ in WORDS], [('3', check) for *_, check in WORDS])[0] is None
+
+
+def test_a_bare_number_under_round_to_the_nearest_ten_is_that_question(family, security_context):
+    assert intake.with_directions('467', ['Round to the nearest ten.']) == 'Round 467 to the nearest ten'
+    assert intake.with_directions('3) 1,467 ≈ ___', ['Round each number to the nearest hundred.']) == 'Round 1,467 to the nearest hundred'
+    for left_alone, said in (('467', ['Part A: round to the nearest ten. Part B: round to the nearest hundred.']), ('467 + 12', ['Round to the nearest ten.']), ('467', ['Write the number in words.'])):
+        assert intake.with_directions(left_alone, said) == left_alone
+    child, _ = family
+    upload_id = upload(security_context, child, [('467', '460', 'incorrect', '3.NBT.A.1-1', {'directions': 'Round to the nearest ten.'})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    ref = found['items'][0]['ref']
+    assert found['items'][0]['problem'] == 'Round 467 to the nearest ten'
+    assert findings.apply_key(found, [{'id': ref, 'answer': '470', 'check': '467 ≈ 470', 'slip': ''}]) == [] and found['items'][0]['answer'] == '470' and not found['items'][0]['hold']
+    assert need.slips_in(found['items'][0]['problem'], '460')[0][0] == 'rounded_down'
+
+
+def test_a_child_can_type_a_fraction_or_a_mixed_number_in_a_lesson():
+    typed = script()
+    turn = next(step['turn'] for step in typed['parts'][-1]['steps'] if (step.get('turn') or {}).get('alone'))
+    turn.update(ask='What is 1 + 1/2 = ?', right='1 1/2', proof='1 + 1/2 = 1 1/2')
+    typed['facts'].append('1 + 1/2 = 1 1/2')
+    lesson = checked(typed)
+    html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson))
+    report = node_robot_or_skip(html, nonce)
+    assert report['passed'], lesson_robot.failures(report)

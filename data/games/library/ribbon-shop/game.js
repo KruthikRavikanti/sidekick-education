@@ -41,7 +41,7 @@ function match(o) {
       bar(stage, 16, 52, o.b, o.a, o.b);
       stage.label({ text: '{?/' + o.to + '}', x: 32, y: 39, size: 5 });
       const copy = bar(stage, 46, 52, o.to, 0, o.to);
-      stage.keypad({ id: 'n', x: 80, y: 44 });
+      stage.keypad({ id: 'n', ask: 'Type the parts', x: 80, y: 44 });
       const dyeTo = (n) => copy.dye.set({ w: (52 * Math.min(n, o.to)) / o.to });
       if (o.helped) stage.on('change', () => dyeTo(typed(stage) || 0));
       stage.data = { dyeTo };

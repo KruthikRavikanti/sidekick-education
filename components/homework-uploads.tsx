@@ -3,8 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, apiFetch, errorMessage, FriendlyError, serverMessage } from "@/lib/account-api";
 import type { UploadRecord } from "@/lib/learning-types";
 import { normalizeUploadFile, WORK_ACCEPT } from "@/lib/upload-files";
-import { FormError } from "./account-ui";
+import { FormError, intoView } from "./account-ui";
 import { ExtractionResults } from "./extraction-results";
+import { ShowMore } from "./show-more";
 import { UploadMade } from "./upload-made";
 
 // While something is being read the list looks again often, and slower if it goes on for a while. The rest of the time
@@ -34,8 +35,10 @@ function pageCount(item: UploadRecord) {
   const pages = item.pageCount ?? item.pages ?? 0;
   return `${pages} ${pages === 1 ? "page" : "pages"}`;
 }
-// How many uploads show before "Show older uploads".
+// How many uploads show before "Show older uploads", and how many more each time after that.
 const RECENT = 5;
+const PAGE = 50;
+const ALMOST_FULL = 0.8;
 // One line a parent can read at a glance: 4 correct · 1 not correct · 3 not checked.
 function checkSummary(answers: UploadRecord["answers"], checking: boolean) {
   if (!answers?.length) return null;
@@ -62,6 +65,10 @@ export function HomeworkUploads({
   onChange?: () => void;
 }) {
   const [uploads, setUploads] = useState<UploadRecord[]>([]);
+  // Every upload of this child's, also those not in the list, and how full the family's space is (0 to 1, or null).
+  const [total, setTotal] = useState(0);
+  const [space, setSpace] = useState<number | null>(null);
+  const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<UploadRecord | null>(null);
   // `at`: the upload the message is about, so it shows on that row. null is the page itself, "list" its first load.
   const [trouble, setTrouble] = useState<{ at: string | null; text: string } | null>(null);
@@ -84,12 +91,14 @@ export function HomeworkUploads({
   const last = useRef("");
   const load = useCallback(
     async (signal?: AbortSignal) => {
-      const result = await api<{ uploads: UploadRecord[] }>(
-        `/api/learning/parent/${kidId}/uploads`,
+      const result = await api<{ uploads: UploadRecord[]; total: number; space: number | null }>(
+        `/api/learning/parent/${kidId}/uploads?limit=${limit}`,
         { signal },
       );
       if (signal?.aborted) return result.uploads;
       setUploads(result.uploads);
+      setTotal(result.total);
+      setSpace(result.space);
       setLoaded(true);
       // The page around the list reads its own numbers again only when something here moved on.
       const seen = JSON.stringify(result.uploads.map((item) => [item.id, item.state, item.stage, item.updatedAt]));
@@ -97,16 +106,22 @@ export function HomeworkUploads({
       last.current = seen;
       return result.uploads;
     },
-    [kidId],
+    [kidId, limit],
   );
+  // Another child's list starts over. More of the same list does not.
+  useEffect(() => {
+    setSelected(null);
+    setUploads([]);
+    setLoaded(false);
+    setShowAll(false);
+    setLimit(PAGE);
+    last.current = "";
+  }, [kidId]);
   // The list keeps itself up to date: every upload in it, not only the one that is open.
   useEffect(() => {
     const c = new AbortController();
     const started = Date.now();
     let timer: ReturnType<typeof setTimeout>;
-    setSelected(null);
-    setUploads([]);
-    setLoaded(false);
     async function look() {
       let next = IDLE_MS;
       try {
@@ -233,6 +248,7 @@ export function HomeworkUploads({
         </p>
       )}
       {summary && <p className="homework-check-summary">{summary}</p>}
+      {selected.sharedMistake && <p className="homework-shared-mistake">{selected.sharedMistake}</p>}
       <a
         className="account-link"
         href={`${base}/${selected.id}/file`}
@@ -270,6 +286,7 @@ export function HomeworkUploads({
   );
   const confirmation = (
     <div
+      ref={intoView}
       className="delete-confirmation"
       role="alertdialog"
       aria-label="Delete uploaded work"
@@ -316,6 +333,11 @@ export function HomeworkUploads({
         </label>
       </div>
       <FormError message={trouble && (trouble.at === null || trouble.at === "list") ? trouble.text : null} />
+      {space !== null && space >= ALMOST_FULL && (
+        <p className="homework-problem" role="status">
+          Your space for pages is almost full. Delete a page you don’t need any more to make room.
+        </p>
+      )}
       <div className="homework-history">
         {/* Work that was just sent in opens here until the list catches up. */}
         {selected && !uploads.some((item) => item.id === selected.id) && details}
@@ -380,9 +402,10 @@ export function HomeworkUploads({
         >
           {showAll
             ? "Show only the newest uploads"
-            : `Show ${uploads.length - RECENT} older ${uploads.length - RECENT === 1 ? "upload" : "uploads"}`}
+            : `Show ${total - RECENT} older ${total - RECENT === 1 ? "upload" : "uploads"}`}
         </button>
       )}
+      {showAll && <ShowMore shown={uploads.length} total={total} what="uploads" onMore={() => setLimit(limit + PAGE)} />}
       {loaded && uploads.length === 0 && !busy && (
         <p>No work has been uploaded for this child yet.</p>
       )}

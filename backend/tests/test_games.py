@@ -2,12 +2,15 @@
 import asyncio
 import json
 import os
+import shutil
+import subprocess
 import uuid
 
 import pytest
 
 from backend import main
 from backend.games import checks, frame, library, prompts, service
+from backend.games.frame import build_document
 from backend.games.models import GameDraft, GameReview
 from backend.games.pipeline import build_game
 from backend.games.robot import RobotUnavailable, failures, play, run_robot
@@ -543,6 +546,11 @@ def test_play_frame_finish_and_parent_history(family, security_context, games_on
     history = client.get(f"/api/games/parent/{child['id']}/history").json()
     assert history['runs'][0]['title'] == "Froggy's Bridge" and history['runs'][0]['solo'] == {'solved': True, 'firstTry': True, 'attempts': 1, 'mistakes': []}
     assert history['runs'][0]['hints'] == 1
+    # The counts are of every game, whatever the list holds.
+    with security_context.db.transaction() as conn:
+        conn.execute('INSERT INTO game_runs SELECT ?,kid_id,upload_id,game_version_id,subskill_id,seed,?,?,NULL,started_at+1,NULL FROM game_runs', (key(), 'y' * 32, 'in_progress'))
+    assert len(client.get(f"/api/games/parent/{child['id']}/history?limit=1").json()['runs']) == 1
+    assert {name: client.get(f"/api/games/parent/{child['id']}/history?limit=1").json()[name] for name in ('total', 'finished', 'firstTry')} == {'total': 2, 'finished': 1, 'firstTry': 1}
 
 
 def test_sibling_and_other_account_cannot_reach_a_run(family, security_context, games_on, client_factory):
@@ -592,6 +600,17 @@ def test_background_build_is_queued_once_names_only_the_skill_and_waits_for_revi
         row = conn.execute('SELECT status,origin,model FROM game_versions').fetchone()
         jobs = conn.execute('SELECT status FROM game_jobs').fetchall()
     assert dict(row) == {'status': 'verified', 'origin': 'model_generated', 'model': 'fake-model'} and [job['status'] for job in jobs] == ['done']
+
+
+def test_the_command_that_writes_games_by_hand_writes_every_one_it_was_asked_for(security_context, monkeypatch, capsys):
+    from argparse import Namespace
+    from backend.gap.catalog import seed_catalog
+    from backend.games import __main__ as command, jobs
+    seed_catalog(security_context.db)
+    monkeypatch.setattr(jobs, 'ModelGameAdapter', lambda: FakeAdapter([draft()]))
+    monkeypatch.setattr(jobs, 'build_one', lambda database, clock, job, real=jobs.build_one: real(database, clock, job, robot=lambda code, css: PASSING))
+    assert asyncio.run(command._generate(Namespace(subskill=['3.NF.A.1-2', '3.OA.A.1-1'], workers=1), security_context.db)) == 0
+    assert capsys.readouterr().out.count('verified, waiting for review') == 2
 
 
 def test_failed_build_is_recorded_and_not_retried_right_away(family, security_context, games_on, monkeypatch):
@@ -821,3 +840,18 @@ def test_the_locked_frame_blocks_network_even_when_static_checks_are_bypassed():
     report = robot_or_skip(play, sneaky)
     names = {item['name'] for item in report['checks'] if not item['ok']}
     assert not report['passed'] and names & {'no_errors', 'no_network'}, failures(report)
+
+
+def test_after_five_tries_an_older_game_shows_how_step_by_step(tmp_path):
+    """"Show me how" (kit.js) ends on the right answer, never shows the round that counts, and gives the child's own round back."""
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to open the games')
+    for slug in ('factor-or-multiple', 'cube-builder', 'germ-lab'):
+        html, _ = build_document(LIBRARY[slug]['code'], LIBRARY[slug]['css'], seed=7)
+        (tmp_path / f'{slug}.html').write_text(html, encoding='utf-8')
+    done = subprocess.run(['node', 'scripts/game-show-how.mjs', str(tmp_path)], cwd=str(prompts.ROOT), capture_output=True, text=True, timeout=240)
+    if done.returncode != 0 and 'Executable doesn' in done.stderr:
+        pytest.skip('no browser here')
+    assert done.returncode == 0, done.stderr[-800:]
+    report = json.loads(done.stdout)
+    assert report['games'] == 3 and report['rounds'] >= 9 and report['bad'] == []

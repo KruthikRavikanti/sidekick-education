@@ -1,6 +1,7 @@
 """Real HEIF decoding, temporary previews, and private-original upload boundaries."""
 
 import io
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -307,3 +308,45 @@ def test_preview_invalid_multipart_returns_safe_error(kid_client, kwargs):
     assert response.status_code == 400
     assert set(response.json()) == {"error"}
     assert "private contents" not in response.text
+
+
+def test_a_48_megapixel_jpeg_opens_at_half_size_and_the_same_picture_as_a_png_does_not(monkeypatch):
+    def photo(fmt):
+        output = io.BytesIO()
+        Image.new("L", (8064, 6048), 200).save(output, fmt)
+        return output.getvalue()
+    assert Image.open(io.BytesIO(main.prepare_image(photo("JPEG"), "image/jpeg"))).size == (4032, 3024)
+    with pytest.raises(main.ExtractionError) as refused:
+        main.prepare_image(photo("PNG"), "image/png")
+    assert "too big to open" in refused.value.message
+
+
+def test_a_jpeg_with_a_second_picture_inside_opens_as_the_photo():
+    output = io.BytesIO()
+    Image.new("RGB", (400, 300), "white").save(output, "MPO", save_all=True, append_images=[Image.new("RGB", (100, 80), "black")])
+    data = output.getvalue()
+    assert Image.open(io.BytesIO(data)).format == "MPO"
+    with Image.open(io.BytesIO(main.prepare_image(data, "image/jpeg"))) as opened:
+        assert opened.size == (400, 300) and opened.convert("RGB").getpixel((200, 150)) == (255, 255, 255)
+
+
+def test_the_copy_kept_for_reading_is_no_bigger_than_a_reader_looks_at():
+    output = io.BytesIO()
+    Image.effect_noise((4032, 3024), 40).convert("RGB").save(output, "PNG")
+    copy = storage.reading_copy(output.getvalue())
+    with Image.open(io.BytesIO(copy)) as image:
+        assert image.format == "JPEG" and max(image.size) == storage.READING_EDGE and len(copy) * 4 < len(output.getvalue())
+    # A small clean page is smaller as it is, and stays exactly that.
+    output = io.BytesIO()
+    Image.new("RGB", (600, 800), "white").save(output, "PNG")
+    assert storage.reading_copy(output.getvalue()) == output.getvalue()
+
+
+def test_the_strip_shown_on_the_preview_is_the_strip_that_is_covered():
+    from pathlib import Path
+    shown = float(re.search(r"COVERED_TOP = ([\d.]+)", (Path(main.__file__).parents[1] / "lib/upload-files.ts").read_text()).group(1))
+    output = io.BytesIO()
+    Image.new("RGB", (100, 1000), "black").save(output, "PNG")
+    with Image.open(io.BytesIO(storage.mask_header(output.getvalue()))) as covered:
+        rows = [covered.getpixel((50, y)) == (255, 255, 255) for y in range(1000)]
+    assert abs(rows.index(False) / 1000 - shown) < .005

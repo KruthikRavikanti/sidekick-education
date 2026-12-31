@@ -24,9 +24,13 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `esc(s)`
 - `need(ok, msg)`
 - `num(v)`
-- `frac(t)`
+- `frac(t)`  a mark after it, like 1/2, stays outside
 - `PLACES`: a list of 5 (ones, tens, hundreds, thousands, ten-thousands)
 - `BK`: holds ones, tens, hundreds
+
+**Splits text into sentences. A period after Mr, Mrs, Ms, Dr, St, Mt, Jr, Sr or vs does not end a sentence, and neither does one inside a number (3.5). A closing quote stays with its sentence, and a quote followed by a small letter ("Stop!" she said.) stays whole.**
+
+- `SENTS(text)`
 - `TOK(line)`
 - `slotOf(t, i, li)`
 - `bare(w)`
@@ -50,6 +54,10 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `fnum(v)`
 - `fnum4(v)`  a number with no rounding to two places
 - `lim(v, a, b)`
+
+**A number the kid will see. Outside what the piece can draw it is refused, never swapped for the nearest one that fits: 48 cookies must not turn into 36. (lim is for the layout.)**
+
+- `fits(v, a, b, what)`
 - `list(v)`
 - `CARD(c)`  a card can be a picture: "icon:apple"
 
@@ -78,6 +86,10 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 - `ROOT(n)`
 - `SUPS`
 - `sup(n)`
+
+**Turns runs of raised characters (², ⁻³) in drawn text into a real raised number, so a raised minus sign draws in the board's own font.**
+
+- `SUPIFY(h)`
 
 **A base with a raised power, as SVG text.**
 
@@ -110,6 +122,9 @@ Made by `python -m backend.lessons kit` from `kit/helpers.js`. Do not edit by ha
 **Organizers: boxes in a row that cards drop into.**
 
 - `ORG(dflt, arrows)`
+
+**The organizer look, shared by every piece built on ORG (storymap, tchart), so a lesson that uses only one of them still gets it.**
+
 
 **Fill-in forms: labelled boxes with blanks, and an optional sentence the piece builds from what is in them.**
 

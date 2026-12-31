@@ -10,6 +10,7 @@ import { parentLesson } from "@/lib/parent-links";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
 import { testDay } from "./practice/parent-tests";
+import { ShowMore } from "./show-more";
 
 function day(value: number) {
   const date = new Date(value * 1000);
@@ -21,13 +22,18 @@ function day(value: number) {
 /** How the child watched a lesson, in a line for the parent. A watch is kept only when the child reaches the end. */
 export function watchedLine(item: LessonHistoryItem) {
   if (!item.watched) return "Not watched to the end yet";
+  // What really happened, with no blame: parts that were skipped, or help that was asked for, are not "every turn".
+  if (!item.fromStart) return ["Did the last part", item.minutesWatched && `about ${item.minutesWatched} min`].filter(Boolean).join(" · ");
   const parts = [item.watched === 1 ? "Watched to the end" : `Watched to the end ${item.watched} times`];
   if (item.turns)
     parts.push(
-      item.firstTry === item.turns
-        ? `every turn on the first try`
-        : `${item.firstTry} of ${item.turns} ${item.turns === 1 ? "turn" : "turns"} on the first try`,
+      item.firstTry < item.turns
+        ? `${item.firstTry} of ${item.turns} ${item.turns === 1 ? "turn" : "turns"} on the first try`
+        : item.hints
+          ? `with ${item.hints === 1 ? "a hint" : "a few hints"}`
+          : "every turn on the first try",
     );
+  if (item.alone) parts.push(item.alone.firstTry ? "then got a new one right alone" : "then worked a new one out alone");
   if (item.minutesWatched) parts.push(`about ${item.minutesWatched} min`);
   return parts.join(" · ");
 }
@@ -56,15 +62,19 @@ export function ParentLessonHistory({
   const [today, setToday] = useState<LessonsToday | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { reconnecting } = useAccountSession();
+  // The counts are of every lesson; the list holds the newest ones until more are asked for.
+  const [totals, setTotals] = useState({ total: 0, watched: 0 });
+  const [limit, setLimit] = useState(50);
   useEffect(() => {
     const request = new AbortController();
-    void api<{ enabled: boolean; lessons: LessonHistoryItem[]; today?: LessonsToday | null }>(
-      `/api/lessons/parent/${encodeURIComponent(kidId)}/history`,
+    void api<{ enabled: boolean; lessons: LessonHistoryItem[]; today?: LessonsToday | null; total: number; watched: number }>(
+      `/api/lessons/parent/${encodeURIComponent(kidId)}/history?limit=${limit}`,
       { signal: request.signal },
     )
       .then((result) => {
         if (request.signal.aborted) return;
         setLessons(result.lessons);
+        setTotals({ total: result.total, watched: result.watched });
         setEnabled(result.enabled);
         setToday(result.today ?? null);
       })
@@ -73,7 +83,7 @@ export function ParentLessonHistory({
       });
     return () => request.abort();
     // Without the list yet, look again once Sidekick is back.
-  }, [kidId, !lessons && reconnecting]);
+  }, [kidId, limit, !lessons && reconnecting]);
 
   if (!lessons)
     return error ? <FormError message={error} /> : <p className="dashboard-loading" role="status">Gathering the little details…</p>;
@@ -89,7 +99,7 @@ export function ParentLessonHistory({
         </div>
       </section>
     );
-  const watched = lessons.filter((item) => item.watched > 0).length;
+  const { total, watched } = totals;
   const name = profile?.firstName;
   const about =
     "Each lesson is made from a question on your child’s own page or a practice test. Watching one is practice: it never changes a skill by itself.";
@@ -106,8 +116,8 @@ export function ParentLessonHistory({
           </div>
           <dl className="portal-stats" aria-label="Lessons so far">
             <div className="portal-stat">
-              <dt>{lessons.length === 1 ? "lesson made" : "lessons made"}</dt>
-              <dd>{lessons.length}</dd>
+              <dt>{total === 1 ? "lesson made" : "lessons made"}</dt>
+              <dd>{total}</dd>
             </div>
             <div className="portal-stat portal-stat-track">
               <dt>watched to the end</dt>
@@ -168,6 +178,7 @@ export function ParentLessonHistory({
             ))}
           </ul>
         )}
+        <ShowMore shown={lessons.length} total={total} what="lessons" onMore={() => setLimit(limit + 50)} />
       </section>
     </>
   );

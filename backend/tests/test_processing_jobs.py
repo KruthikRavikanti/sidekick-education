@@ -410,7 +410,7 @@ def test_a_superseded_game_writer_cannot_save_a_version(pending, clock):
 def seen(security, active, upload):
     """What the family's list says about one upload, which is the same as its own page says."""
     from backend.gap.homework import list_uploads, upload_view
-    row = next(item for item in list_uploads(security, active.active_kid_profile_id, active) if item['id'] == upload['id'])
+    row = next(item for item in list_uploads(security, active.active_kid_profile_id, active)['uploads'] if item['id'] == upload['id'])
     page = upload_view(security, active.active_kid_profile_id, upload['id'], expected_session=active)
     assert row['working'] == page['working'] and row['error'] == page['error']
     return row

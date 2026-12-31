@@ -16,18 +16,40 @@ from .kit import catalog, coverage
 from .kit.catalog import PIECES
 from .checks import check_fact, round_half_up
 
+def bare(text):
+    """The same words with the commas inside big numbers taken out: 5,003 and 5003 are one number. "(3, 4)" keeps its comma."""
+    return re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', str(text))
+
 def num(x):
     """A number from text ('28', '1/4', '0.5', '3 1/2'), or None."""
     s = str(x).strip().replace('−', '-').replace(',', '')
-    m = re.fullmatch(r'(-?\d+)\s+(\d+)/(\d+)', s)
-    if m: return Fraction(int(m[1])) + Fraction(int(m[2]), int(m[3]))
-    try: return Fraction(s)
+    try:
+        m = re.fullmatch(r'(-?)(\d+)\s+(\d+)/(\d+)', s)
+        if m: return (-1 if m[1] else 1) * (Fraction(int(m[2])) + Fraction(int(m[3]), int(m[4])))   # the minus belongs to the whole of -1 1/2
+        return Fraction(s)
     except (ValueError, ZeroDivisionError): return None
 
+_ALIKE = str.maketrans({'−': '-', '–': '-', '×': 'x', '*': 'x', '·': 'x', '÷': '/'})
+_RAISED = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
+
+def plain(text):
+    """An answer without what makes no difference: spaces, capitals, commas, $, a period at the end, the dot or bracket after a
+    choice's letter, a hyphen between words. What makes a different answer stays: signs, brackets, decimal points, raised numbers."""
+    s = re.sub('([⁰¹²³⁴⁵⁶⁷⁸⁹]+)', lambda m: '^' + m[1].translate(_RAISED), str(text)).strip().lower().translate(_ALIKE)
+    s = s.replace('<=', '≤').replace('>=', '≥').replace('!=', '≠')
+    s = re.sub(r'^\(?([a-z])[.)]+(?=\s|$)', r'\1', s)                       # "(b)", "b)" and "B." are the choice b
+    s = re.sub(r'(?<=[a-z]{2})-(?=[a-z]{2})', '', s)                        # twenty-one
+    s = re.sub(r'\.(?=\s|$)|(?<=[a-z])\.', '', s)                           # a full stop, not a decimal point
+    s = re.sub(r'[^a-z0-9/<>=≤≥≠+\-().:^%]', '', s)
+    s = re.sub(r'(?<!\d):|:(?!\d)', '', s)                                  # 3:00 and 3:4 keep theirs
+    return s[1:] if s[:1] == '=' and len(s) > 1 else s                      # "= 12" is 12
+
 def same(a, b):
+    """Whether two answers are the same one. Numbers are compared as numbers. Anything else has to say the same, signs included:
+    "<" is not ">", and -6x + 8 is not -6x - 8."""
     x, y = num(a), num(b)
     if x is not None and y is not None: return x == y
-    return re.sub(r'[^a-z0-9/]', '', str(a).lower()) == re.sub(r'[^a-z0-9/]', '', str(b).lower())
+    return plain(a) == plain(b)
 
 def digits(n, width): return [int(c) for c in str(n).rjust(width, '0')]
 
@@ -50,6 +72,13 @@ def rounding_answer(problem):
     n, u = _f(m[1]), _ROUND_UNITS[m[2]]
     lo = (n // u) * u; right = lo + u if n - lo >= Fraction(u) / 2 else lo
     return str(right.numerator) if right.denominator == 1 else str(float(right))
+
+def with_directions(problem, directions):
+    """A bare "467" under "Round to the nearest ten." as the whole question, "Round 467 to the nearest ten". Anything else comes back as it was,
+    also when the page asks for two kinds of rounding and code cannot tell which one this is."""
+    number = re.fullmatch(r'\s*(?:\(?\w{1,2}[.)]\s+)?(\d[\d,]*(?:\.\d+)?)\s*(?:[=≈→]?\s*[_?□.\s]*)?', str(problem))
+    asked = {found.lower() for text in directions for found in re.findall(r'round\b[^.?!]*?\bto the nearest\s+(ten|hundred|thousand|whole number|tenth|hundredth)\b', str(text), re.I)}
+    return f'Round {number[1]} to the nearest {asked.pop()}' if number and len(asked) == 1 else problem
 
 def more_slips(problem, kid):
     """Slips beyond whole-number sums: rounding, order of operations, decimals, fractions, negatives, powers,
@@ -106,6 +135,12 @@ def more_slips(problem, kid):
     if m:
         a, e = int(m[1]), {'²': 2, '³': 3}.get(m[2]) or int(m[2])
         if e <= 12: _first(out, k, Fraction(a) ** e, [(Fraction(a * e), 'times_the_small_number', 'multiplied the number by the small raised number, instead of multiplying it by itself that many times'), (Fraction(a + e), 'added_the_small_number', 'added the small raised number')])
+        return out
+    # a mixed number taken from a mixed or a whole number
+    m = re.search(r'(?<![\d./])(\d+)(?:\s+(\d+)\s*/\s*(\d+))?\s*-\s*(\d+)\s+(\d+)\s*/\s*(\d+)', raw)
+    if m and int(m[3] or 1) and int(m[6]):
+        a, b, A, B = int(m[1]), int(m[4]), Fraction(int(m[2] or 0), int(m[3] or 1)), Fraction(int(m[5]), int(m[6]))
+        if A < B: _first(out, k, a + A - b - B, [(a - b + (B - A), 'smaller_fraction_first', 'took the smaller fraction from the larger one instead of breaking open a whole')])
         return out
     # two fractions with an operation between them
     m = re.search(r'(\d+)\s*/\s*(\d+)\s*([-+x÷])\s*(\d+)\s*/\s*(\d+)', raw.replace('×', 'x').replace('*', 'x'))
@@ -173,6 +208,7 @@ def more_slips(problem, kid):
 
 def slips(problem, kid):
     """Known slips whose answer is exactly what the kid wrote. Returns [(name, plain words)]."""
+    problem = bare(problem)
     extra = more_slips(problem, kid)
     if extra is not None: return extra
     out, k, low = [], num(kid), problem.lower().replace('−', '-').replace('×', 'x').replace('*', 'x').replace('÷', '/')
@@ -194,6 +230,7 @@ def slips(problem, kid):
             if k == a * b: out.append(('area_instead', 'multiplied the sides (the space inside) instead of adding all four sides'))
             elif k == a + b: out.append(('two_sides_only', 'added only two of the four sides'))
         return out
+    if re.search(r'\d/\d', problem): return out   # a fraction's bar is not a sign to divide by, and its two numbers are not whole numbers to add
     m = re.search(r'(\d+)\s*([-+x/])\s*(\d+)', low)
     if not m or k is None: return out
     a, op, b = int(m[1]), m[2], int(m[3]); w = max(len(m[1]), len(m[3]))
@@ -204,13 +241,13 @@ def slips(problem, kid):
         if k == a + b: out.append(('added_instead', 'added instead of subtracting'))
     elif op == '+':
         if k == int(''.join(str((x + y) % 10) for x, y in zip(da, db))) and k != a + b: out.append(('no_carry', 'added each place but dropped the ten that should carry over'))
-        if str(kid).strip() == ''.join(str(x + y) for x, y in zip(da, db)) and k != a + b: out.append(('wrote_both_digits', 'wrote the whole sum of each place instead of carrying the ten'))
+        if bare(kid).strip() == ''.join(str(x + y) for x, y in zip(da, db)) and k != a + b: out.append(('wrote_both_digits', 'wrote the whole sum of each place instead of carrying the ten'))
         if k == abs(a - b): out.append(('subtracted_instead', 'subtracted instead of adding'))
     elif op == 'x':
         if k == a + b: out.append(('added_instead', 'added the two numbers instead of multiplying'))
         elif k in (a * (b - 1), a * (b + 1), (a - 1) * b, (a + 1) * b): out.append(('one_group_off', 'counted one group too many or too few'))
         elif len(str(b)) == 2 and k == a * (b % 10) + a * (b // 10): out.append(('place_value_dropped', 'multiplied by the tens digit as if it were ones'))
-        elif b < 10 and a > 9 and str(kid).strip() == ''.join(str(x * b) for x in digits(a, len(str(a)))): out.append(('wrote_each_product', 'wrote the whole product of each digit instead of carrying'))
+        elif b < 10 and a > 9 and bare(kid).strip() == ''.join(str(x * b) for x in digits(a, len(str(a)))): out.append(('wrote_each_product', 'wrote the whole product of each digit instead of carrying'))
     elif op == '/':
         if b and k == a * b: out.append(('multiplied_instead', 'multiplied instead of dividing'))
         elif k == a - b: out.append(('subtracted_instead', 'subtracted instead of dividing'))
@@ -222,12 +259,14 @@ def check_slips(check, kid, right):
     Two tests, same rule as every other slip: it counts only when it lands exactly on what the kid wrote.
       one sign swapped   "8 ÷ 5 + 1 1/4" worked as "8 − 5 + 1 1/4"
       one amount left out   "12 1/2 − 2 3/4 − (2 3/4 + 1 5/8)" worked without the first 2 3/4"""
-    k, r = num(kid), num(right)
+    check = bare(check); k, r = num(kid), num(right)
     if k is None or r is None or k == r or not re.search('[=≈]', check): return []
     left = re.split('[=≈]', check)[0].replace('−', '-').replace('×', '*').replace('÷', '/')
     places = len(str(kid).strip().partition('.')[2]) if re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', str(kid)) else None
-    def hit(v):   # lands on what the kid wrote: exactly, or once it is rounded to as many decimal places as the kid wrote
-        return v is not None and (v == k or (places is not None and v != k and round_half_up(v, places) == k))
+    # Lands on what the kid wrote: exactly, or once it is rounded to as many decimal places as the kid wrote. A whole number
+    # only counts as rounded when the key itself is: otherwise 8 ÷ 3 would "explain" every 3.
+    rounds = places is not None and (places > 0 or '≈' in check)
+    def hit(v): return v is not None and (v == k or (rounds and v != k and round_half_up(v, places) == k))
     toks = re.findall(r'\d+ +\d+/\d+|\d+/\d+|\d+(?:\.\d+)?|[-+*/()]', left)
     if ''.join(toks).replace(' ', '') != left.replace(' ', ''): return []
     def lit(x):
@@ -240,17 +279,19 @@ def check_slips(check, kid, right):
         except Exception: return None
     if val(toks) is None or (val(toks) != r and round_half_up(val(toks), len(str(right).strip().partition('.')[2])) != r): return []
     show = lambda ts: ' '.join(ts).replace('*', '×').replace(' / ', ' ÷ ').replace('-', '−').replace('( ', '(').replace(' )', ')')
-    out = []
-    for i, x in enumerate(toks):   # one sign swapped
-        if x in SIGN and i and toks[i - 1] != '(':
+    out, left_out = [], None
+    for i, x in enumerate(toks):   # one sign swapped. A minus right after another sign belongs to its number
+        if x in SIGN and i and toks[i - 1] != '(' and toks[i - 1] not in SIGN:
             for alt in SIGN:
                 if alt != x and hit(val(toks[:i] + [alt] + toks[i + 1:])):
                     out.append((f'{SIGN[alt][0]}_instead', f'{SIGN[alt][0]} where the problem needs {SIGN[x][1]} (worked {show(toks[:i] + [alt] + toks[i + 1:])} in place of {show(toks)})')); break
-        if out: return out
+        if out: break
     for i, x in enumerate(toks):   # one amount left out, with the sign in front of it
         if x[0].isdigit() and i and toks[i - 1] in ('+', '-') and (i < 2 or toks[i - 2] != '(') and hit(val(toks[:i - 1] + toks[i + 1:])):
-            return [('left_an_amount_out', f'left one amount out of the working: the {x} (worked {show(toks[:i - 1] + toks[i + 1:])})')]
-    return out
+            left_out = ('left_an_amount_out', f'left one amount out of the working: the {x} (worked {show(toks[:i - 1] + toks[i + 1:])})'); break
+    if out and left_out:   # two different mistakes give this answer. In a list of amounts to add, one was missed; otherwise name neither
+        return [left_out] if not set(toks) & {'-', '*', '/'} else []
+    return out or ([left_out] if left_out else [])
 
 _ROWS = None
 def skill_rows():
@@ -258,6 +299,18 @@ def skill_rows():
     global _ROWS
     if _ROWS is None: _ROWS = {r['subskill_id']: r for r in json.loads(coverage.SKILLMAP.read_text())}
     return _ROWS
+
+def fits(it):
+    """Whether the key's own working ends in the key's answer. "3/5 > 3/8" fits the answer 3/5 when the question asks for the
+    greater one, and 3/8 when it asks for the smaller one."""
+    answer, check = num(it['answer']), str(it['check'])
+    if answer is None: return True
+    sides = re.fullmatch(r'\s*([^<>=≈≤≥≠]+?)\s*([<>])\s*([^<>=≈≤≥≠]+?)\s*', check)
+    if sides:
+        low, high = (sides[1], sides[3]) if sides[2] == '<' else (sides[3], sides[1])
+        asks = [bool(re.search(words, str(it.get('problem', '')).lower())) for words in (r'\b(greater|greatest|bigger|biggest|larger|largest|more|most)\b', r'\b(less|least|smaller|smallest|fewer|fewest)\b')]
+        return asks[0] != asks[1] and num(high if asks[0] else low) == answer
+    return check_fact(f"({re.split('[=≈]', check)[-1]}) = {it['answer']}") is True
 
 def brief(F):
     """Pick what to teach from one page's findings and write the brief for the lesson writer."""
@@ -272,7 +325,7 @@ def brief(F):
             if it.get('check'):
                 r = check_fact(it['check'])
                 if r is not True: notes.append(f'{tag}: the answer key "{it["check"]}" does not hold ({r}); left out'); continue
-                if num(it['answer']) is not None and check_fact(f"({re.split('[=≈]', it['check'])[-1]}) = {it['answer']}") is not True: notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
+                if not fits(it): notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
                 it['key'] = 'worked again by code'
             elif it.get('worked') and it.get('answer'): it['key'] = 'worked again by code, from the problem itself'
             else: notes.append(f'{tag}: no answer key that code can re-work; left out'); continue
@@ -282,7 +335,7 @@ def brief(F):
         if it.get('check'):
             r = check_fact(it['check'])
             if r is not True: notes.append(f'{tag}: the answer key "{it["check"]}" does not hold ({r}); left out'); continue
-            if num(it['answer']) is not None and check_fact(f"({re.split('[=≈]', it['check'])[-1]}) = {it['answer']}") is not True: notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
+            if not fits(it): notes.append(f'{tag}: the answer "{it["answer"]}" does not match its own working "{it["check"]}"; left out'); continue
             it['key'] = 'worked again by code'
         else: it['key'] = 'worked again by code, from the problem itself' if it.get('worked') else 'not checkable by code; goes to the second reader'
         it['correct'] = same(it['kid_answer'], it['answer']) or (num(it['answer']) is None and it.get('marked') == 'right')   # a written explanation cannot be compared by code, so the teacher's tick on the page decides it
