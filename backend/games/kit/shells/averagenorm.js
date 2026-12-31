@@ -34,7 +34,7 @@
   // a dog, 9.4 long and 7 high, back feet at (x, y), looking right
   var FUR = ['#c98d5e', '#f0ddc0', '#7a5a48', '#e0a040', '#a8adb5', '#5a4a55'], dog = function (x, y, i, o) {
     var c = FUR[i % 6], d = P.dark(c, 0.25), s = ''; o = o || {}; s += D.path('M1.200 -4.400q-1.500 -1.200 -.8 -2.800', 'none', 'stroke="' + c + '" stroke-width="1"') + [1.6, 2.7, 5, 6.1].map(function (q, j) { return D.line(q, -2.4, q + (o.run ? (j % 2 ? 0.8 : -0.8) : 0), -0.4, j % 2 ? c : d, 1); }).join('') + D.rect(0.9, -5, 6.2, 3.1, c, 1.5) + (i % 3 === 1 ? D.oval(3.4, -4, 1.2, 0.8, '#b06a3a') : '') + D.circ(7.4, -5.6, 1.8, c) + D.rect(7.6, -5.6, 2, 1.4, P.light(c, 0.3), 0.6) + D.circ(9.4, -5.3, 0.4, DARK) + D.path('M6.500 -7q-1.300 .2 -1.200 2.400 .9 .3 1.300 -.4z', d) + D.circ(7.9, -6, 0.32, DARK) + D.line(6.2, -4.4, 7, -3.6, RED, 0.7);
-    if (o.loot) s += D.path('M9 -4.600h3.400l.6 3.600h-1.300l-.6 -2.200 -.6 2.200h-1.400z', NORM.legs); return P.at(x, y, o.s || 1, s, o.more);
+    if (o.loot) s += D.path('M9 -4.600h3.400l.6 3.600h-1.300l-.6 -2.200 -.6 2.200h-1.400z', '#e6dcc0'); return P.at(x, y, o.s || 1, s, o.more);
   };
   // the row of dogs on one leash. It ends at x1, the first dog is whole. len: how long, u: one dog, x0: nothing is drawn left of it
   var leash = function (x1, y, v, u, x0, seed, real) {
@@ -46,33 +46,33 @@
   var GY = 101, tower = function (X) {
     var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 79, 3), F = K.view(X, 0, 102, 100, 16, 6), ph = 'build', grow = 0, z = 1, u = Math.min(4.6, 64 / r.T), top = GY - r.T * u, NX = 66;
     var paint = function () {
-      var s = '', i, y = GY, v = d.v, tall = r.n * v * u, out = ph === 'far';
+      var s = '', i, y = GY, v = d.v, tall = r.n * v * u, out = ph === 'far', hole = r.n * v * u > 80 && ph !== 'build';
       s += '<g transform="translate(' + f2(50 * (1 - z)) + ' ' + f2(GY * (1 - z)) + ') scale(' + f2(z * 1000) / 1000 + ')">';
-      if (z < 1 || ph === 'far') { s += D.rect(-900, GY, 1900, 30, '#0c211f') + D.poly([[-26, GY], [-14, GY - 58], [50, GY - 84], [114, GY - 58], [126, GY]], '#a33b2e') + D.poly([[2, GY], [18, GY - 71], [50, GY - 84], [82, GY - 71], [98, GY]], CREAM, 'opacity=".9"') + D.poly([[26, GY], [38, GY - 79], [50, GY - 84], [62, GY - 79], [74, GY]], '#a33b2e') + D.poly([[NX - 9, GY - 78], [NX - 3, GY - 86], [NX - 1, GY - 77], [NX + 4, GY - 87], [NX + 9, GY - 74], [NX, GY - 70]], '#12302d'); }
+      if (z < 1 || ph === 'far') { s += D.rect(-900, GY, 1900, 30, '#0c211f') + D.poly([[-26, GY], [-14, GY - 58], [50, GY - 84], [114, GY - 58], [126, GY]], '#a33b2e') + D.poly([[2, GY], [18, GY - 71], [50, GY - 84], [82, GY - 71], [98, GY]], CREAM, 'opacity=".9"') + D.poly([[26, GY], [38, GY - 79], [50, GY - 84], [62, GY - 79], [74, GY]], '#a33b2e') + (hole ? D.poly([[NX - 9, GY - 78], [NX - 3, GY - 86], [NX - 1, GY - 77], [NX + 4, GY - 87], [NX + 9, GY - 74], [NX, GY - 70]], '#12302d') : ''); }
       s += D.rect(-3, GY, 106, 2, '#8a6a3f') + D.rect(-3, GY, 106, 0.7, '#c79a5a');
       // the trapeze hangs exactly where the real acrobats reached
       s += D.line(NX - 6, 20, NX - 6, top - 1, CREAM, 0.4) + D.line(NX + 6, 20, NX + 6, top - 1, CREAM, 0.4) + D.line(NX - 8, top - 0.8, NX + 8, top - 0.8, GOLD, 1.3) + D.line(24, top - 0.2, NX - 9, top - 0.2, GOLD, 0.4, 'stroke-dasharray="1.600 1.400" opacity=".8"');
       for (i = 0; i < r.n; i++) { var h = r.l[i] * u; s += man(24, y, h, Object.assign({}, CREW[i % 5], { up: true, mood: 'yay' })) + K.txt(12, y - h / 2 + 1.6, r.l[i], Math.min(5, Math.max(3.4, h * 0.7)), CREAM) + D.line(16, y - 0.3, 16, y - h + 0.3, CREAM, 0.4) + D.line(15, y - 0.2, 17, y - 0.2, CREAM, 0.4) + D.line(15, y - h + 0.2, 17, y - h + 0.2, CREAM, 0.4); y -= h; }
       if (X.help || X.won()) s += K.txt(37, (GY + top) / 2 + 1.6, r.T + ' in all', 4, GOLD) + D.line(31, GY - 0.3, 31, top + 0.3, GOLD, 0.5);
-      if (ph === 'build') { s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 8, GY - v * u - 4.6, 22, 7.6, '#fffaf0', 2) + K.txt(NX + 19, GY - v * u + 0.9, v + (v === 1 ? ' foot' : ' feet'), 4.8, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 5, GY - v * u, NX + 8, GY - v * u, CREAM, 0.4); }
-      else for (i = 0; i < Math.min(r.n, Math.ceil(grow)); i++) { var hh = v * u * Math.min(1, grow - i); s += man(NX, GY - i * v * u, Math.max(0.6, hh), norm({ up: true, mood: X.won() ? 'yay' : ph === 'far' || ph === 'short' ? 'wow' : '' })); }
+      if (ph === 'build') { s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 7, GY - Math.max(v * u, 9) - 4.6, 17, 7.4, '#fffaf0', 2) + K.txt(NX + 15.5, GY - Math.max(v * u, 9) + 0.7, v + (v === 1 ? ' foot' : ' feet'), 4.2, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 3, GY - v * u, NX + 7, GY - Math.max(v * u, 9) - 1, CREAM, 0.4); }
+      else for (i = 0; i < Math.min(r.n, Math.ceil(grow)); i++) { var hh = v * u * Math.min(1, grow - i); s += man(NX, GY - i * v * u, Math.max(0.6, hh), norm({ up: true, mood: X.won() ? 'yay' : ph === 'far' || ph === 'short' || ph === 'bump' ? 'wow' : '' })); }
       s += '</g>';
       if (out) { var ty = GY - tall * z; s += P.at(50 + (NX - 50) * z + 9, ty + 2, 1, D.rect(-3, -2.4, 6, 4.8, '#cdd6e4', 1) + D.rect(-12, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.rect(4, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.circ(-1, -0.5, 0.6, DARK) + D.circ(1.2, -0.5, 0.6, DARK) + D.oval(0, 1.2, 0.7, 0.5, DARK)) + K.txt(50 + (NX - 50) * z + 9, ty - 4, 'Excuse me?', 3.6, CREAM); }
-      if (ph === 'build') s += P.at(90, GY, 1, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-8 1 -10 -1', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(90, GY - 12, '+5', 3.8, CREAM);
+      if (ph === 'build') s += P.at(94, GY, 0.9, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-9 1 -24 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(94, GY - 11.5, '+5', 3.8, CREAM);
       V.set(s);
     };
-    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(24, 112.4, r.n + ' acrobats', 4.4, DARK) + K.txt(43.5, 112.6, '→', 5, '#c94a34') + K.txt(64, 112.4, r.n + ' equal Norms', 4.4, DARK); for (i = 0; i < r.n; i++) s += man(80 + i * 3.5, 115.6, 8, norm()); F.set(s); };
+    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(19, 112.4, r.n + ' acrobats', 4.2, DARK) + K.txt(36, 112.6, '→', 5, '#c94a34') + K.txt(56, 112.4, r.n + ' equal Norms', 4.2, DARK); for (i = 0; i < r.n; i++) s += man(77.5 + i * 4, 115.6, 8, norm()); F.set(s); };
     var draw = function () { paint(); foot(); }, back = function () { ph = 'build'; grow = 0; z = 1; };
     var go = function (then) {
       X.busy = true; ph = 'run'; grow = 0; z = 1; var tall = r.n * d.v * u, zz = Math.min(1, 66 / tall); tween(X, 1500 + (zz < 1 ? 900 : 0), function (k) { grow = r.n * k; z = zz < 1 ? 1 - (1 - zz) * clamp((grow * d.v * u - 50) / Math.max(1, tall - 50), 0, 1) : 1; paint(); }, function () { grow = r.n; z = zz; X.busy = false; then(tall); paint(); });
     };
     return {
       draw: draw,
-      miss: function () { go(function () { if (d.v > r.ans) { ph = 'far'; sound('chop'); fx.boom(st, 'confetti', 66, 60, { n: 24, colors: ['#a33b2e', CREAM] }); fx.shake(st, 1.1); X.say(r.n * d.v > r.T * 1.6 ? 'Through the roof! They have reached a satellite.' : 'Too high! They have bent the trapeze and the roof.'); } else { ph = 'short'; sound('no'); fx.boom(st, 'dust', 66, GY - r.n * d.v * u, { n: 10 }); X.say('Too short. The top Norm grabs a handful of air.'); } }); X.later(6600, function () { back(); X.say(X.askFor()); }); },
+      miss: function () { go(function () { if (d.v > r.ans && r.n * d.v * u <= 80) { ph = 'bump'; sound('chop'); fx.boom(st, 'star', 66, 40, { n: 12 }); fx.shake(st, 0.7); X.say('Too high! The top Norm bumps right through the trapeze.'); } else if (d.v > r.ans) { ph = 'far'; sound('chop'); fx.boom(st, 'confetti', 66, 60, { n: 24, colors: ['#a33b2e', CREAM] }); fx.shake(st, 1.1); X.say('Through the roof! They have reached a satellite.'); } else { ph = 'short'; sound('no'); fx.boom(st, 'dust', 66, GY - r.n * d.v * u, { n: 10 }); X.say('Too short. The top Norm grabs a handful of air.'); } }); X.later(6600, function () { back(); X.say(X.askFor()); }); },
       win: function () { go(function () { ph = 'done'; sound('ding'); fx.boom(st, 'star', 66, top, { n: 22 }); fx.punch(st, 66, top, 1.05); }); },
       scene: function () {
         var y0 = 0, v0 = 0, MAX = Math.min(48, Math.max(r.T + 3, 16)), set = function (v) { v = clamp(v, 1, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.v) return; sound(v % 5 ? 'tick' : 'pop'); d.v = v; d.moved = true; };
-        K.hot(X, 'five', 90, GY - 5, 12, 12, 'Pump Norm up, five feet', function () { set(d.v + 5); }, 13); K.hot(X, 'one', NX, 88, 9.6, 9.6, 'Norm grows one foot', function () { set(d.v + 1); });
+        K.hot(X, 'five', 94, GY - 6, 11, 13, 'Pump Norm up, five feet', function () { set(d.v + 5); }, 13); K.hot(X, 'one', NX, 88, 9.6, 9.6, 'Norm grows one foot', function () { set(d.v + 1); });
         tapToo(X, 'one', K.touch(st, { x: 46, y: 26, w: 54, h: 76, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.v; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.v; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / Math.max(u, 1.8)), 1, MAX); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
       },
       point: function () { return ph === 'build' && X.teach >= 1 && !d.moved ? [NX + 3, GY - 6] : null; }
@@ -87,7 +87,7 @@
       // who had how many
       for (i = 0; i < r.n; i++) {
         x = 2 + w * (i + 0.5); s += D.rect(x - w / 2 + 0.7, 26.5, w - 1.4, 25, 'rgba(0,0,0,.22)', 2); if (ph === 'build' || ph === 'run') s += man(x - w * 0.26, 50, 15, Object.assign({}, CREW[i % 5], { mood: r.l[i] ? 'yay' : '' }));
-        if (ph === 'build') for (j = 0; j < r.l[i]; j++) s += dog(x - w * 0.02 + (j % 2) * w * 0.22 - (r.l[i] < 2 ? -w * 0.05 : 0), 49.6 - Math.floor(j / 2) * 4, i * 2 + j, { s: 0.52 }); s += K.txt(x + w * 0.18, 31.8, r.l[i], 5.4, GOLD); if (ph === 'build' && !r.l[i]) s += K.txt(x + w * 0.2, 47, 'none', 3.4, '#a9c7bf');
+        if (ph === 'build') for (j = 0; j < r.l[i]; j++) s += dog(x - w * 0.02 + (j % 2) * w * 0.22 - (r.l[i] < 2 ? -w * 0.05 : 0), 49.6 - Math.floor(j / 2) * 4, i * 2 + j, { s: 0.52 }); s += K.txt(x - w * 0.26, 32.6, r.l[i], 5.4, GOLD); if (ph === 'build' && !r.l[i]) s += K.txt(x + w * 0.2, 47, 'none', 3.4, '#a9c7bf');
       }
       if (ph === 'build') {
         s += D.rect(0, LY + 0.4, 100, 3.4, '#8a6a3f') + D.rect(0, LY + 0.4, 100, 0.9, '#c79a5a'); x = X0 + v * DU; s += leash(x, LY, v, DU, X0, 1) + man(x + 7, LY + 0.2, 16, norm({ hold: true }));
@@ -95,7 +95,7 @@
         s += D.rect(34, 55.2, 34, 8.6, '#fffaf0', 2.4) + K.txt(51, 61.3, N(v) + (v === 1 ? ' dog' : ' dogs'), 5.6, DARK); if (X.help) for (j = 1; j <= 6; j++) s += D.line(X0 + j * DU, LY + 4, X0 + j * DU, LY + 6.4, CREAM, 0.5) + K.txt(X0 + j * DU, LY + 10, j, 3.6, CREAM);
         s += D.rect(3, 93, 94, 23, '#fffaf0', 2.4); if (X.help) s += K.txt(50, 100, r.l.join(' + ') + ' = ' + r.T + ' dogs', 5, DARK) + K.txt(50, 107, 'Everyone gets the same: ' + r.T + ' ÷ ' + r.n, 4.6, '#c94a34') + K.txt(50, 113, r.n + ' equal Norms', 3.8, DARK); else { for (i = 0; i < r.n; i++) s += man(32 + i * 9, 109.5, 14, norm()); s += K.txt(17, 104, r.n + ' equal', 4.4, DARK) + K.txt(17, 109.5, 'Norms', 4.4, DARK) + K.txt(56, 114.4, 'Each one walks just as many dogs.', 3.5, DARK); }
       } else {
-        var rh = 62 / r.n, all = v * r.n, u = Math.min(11, 66 / Math.max(v, 1)), left = r.T, y; for (i = 0; i < r.n; i++) { y = 53 + rh * (i + 1) - 1; k = clamp(slide * (r.n + 1) - i, 0, 1); var real = Math.min(v, Math.max(0, left)); left -= v; s += D.rect(0, y, 100, 0.9, '#8a6a3f'); x = 8 + v * u + (1 - k) * 90 * -1; s += leash(x, y, v, u, -40, i * 3 + 1, real) + man(x + 6.5, y + 0.2, rh - 1.5, norm({ hold: true, boxers: ph === 'loose', mood: ph === 'happy' ? 'yay' : ph === 'loose' ? 'wow' : '' })); if (ph === 'empty' && real < v) s += K.txt(Math.min(86, x + 19), y - 5, '“Good boy.”', 3.6, CREAM); }
+        var rh = 62 / r.n, all = v * r.n, u = Math.min(r.n > 4 ? 12 : 15, 68 / Math.max(v, 1)), left = r.T, y; for (i = 0; i < r.n; i++) { y = 53 + rh * (i + 1) - 1; k = clamp(slide * (r.n + 1) - i, 0, 1); var real = Math.min(v, Math.max(0, left)); left -= v; s += D.rect(0, y, 100, 0.9, '#8a6a3f'); x = 8 + v * u + (1 - k) * 90 * -1; s += leash(x, y, v, u, -40, i * 3 + 1, real) + man(x + 6.5, y + 0.2, rh - 1.5, norm({ hold: true, boxers: ph === 'loose', mood: ph === 'happy' ? 'yay' : ph === 'loose' ? 'wow' : '' })); if (ph === 'empty' && real < v) s += K.txt(Math.min(80, x + 11.5), y - 5, '“Good boy.”', 3.6, CREAM, 'start'); }
         if (ph === 'loose') { var rest = r.T - all; for (j = 0; j < Math.min(7, Math.ceil(rest)); j++) s += dog(6 + j * 13.5, 49 - (j % 2) * 5, j + 2, { run: true, loot: true, s: 1.05 }); }
       }
       V.set(s);

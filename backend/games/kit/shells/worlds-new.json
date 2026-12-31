@@ -1011,6 +1011,146 @@
    }
   }
  },
+ "bigbadmouse": {
+  "name": "Big Bad Mouse",
+  "oneLine": "A tiny mouse scares a lazy cat with a shadow that is exactly so many times as tall as he is.",
+  "actions": [
+   "slide",
+   "drag",
+   "measure"
+  ],
+  "models": [
+   "bar-model",
+   "equation",
+   "equal-groups",
+   "scale-drawing"
+  ],
+  "topics": [
+   "comparing",
+   "multiplication",
+   "word-problems",
+   "equations",
+   "division"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "home",
+   "night",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "mouse",
+   "cat",
+   "elephant",
+   "frog"
+  ],
+  "things": [
+   "lamp on wheels",
+   "shadow",
+   "armchair",
+   "tall striped hat",
+   "plan on the wall",
+   "shining eyes"
+  ],
+  "shows": "Times as many is so many copies of the first one in all, and the big number is what comes out.",
+  "bestFor": "reading and writing times as many as an equation, comparing by multiplying",
+  "notFor": "times over 8, amounts over 63, fractions, how many more, one more step",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "grow": {
+    "does": "Slide a lamp until the shadow is so many times as tall as the mouse, one more mouse at every mark.",
+    "keys": [
+     "kind",
+     "big",
+     "times",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "equal-groups",
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "comparing",
+     "multiplication",
+     "equations"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "hat": {
+    "does": "The shadow and the times are given. Pull up a hat until the mouse has the right size.",
+    "keys": [
+     "kind",
+     "big",
+     "times",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "bar-model",
+     "scale-drawing",
+     "equation"
+    ],
+    "topics": [
+     "comparing",
+     "division",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "cast": {
+    "does": "Act out a times-as-many sentence: drag the right animal to the light, set the lamp, and the equation writes itself.",
+    "keys": [
+     "kind",
+     "big",
+     "times",
+     "one",
+     "other",
+     "words"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "equation",
+     "bar-model",
+     "scale-drawing"
+    ],
+    "topics": [
+     "comparing",
+     "multiplication",
+     "word-problems",
+     "equations"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "blanketbears": {
   "name": "Blanket Bears",
   "oneLine": "Sleepy bears share one long blanket: fold it fair by hand, or somebody gets cold toes.",
@@ -8498,7 +8638,7 @@
  },
  "somersault": {
   "name": "Somersault House",
-  "oneLine": "A house moves by tumbling over side by side: roll out lawn for one whole somersault, or build a house that uses it up.",
+  "oneLine": "A house moves by tumbling over: roll out lawn for one whole somersault, or build a house that uses it up.",
   "actions": [
    "slide",
    "measure",

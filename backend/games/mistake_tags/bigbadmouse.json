@@ -1,0 +1,144 @@
+{
+ "4.OA.A.1-1": [
+  {
+   "id": "times_as_more_than",
+   "about": "5 times as many is 5 copies, not 5 more",
+   "belief": "Reads 5 times as many as 5 more than, so 35 is 5 more than 7",
+   "from": "skill map",
+   "game": "tiny-house-times-smaller",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "5 × 7 has to mean 5 groups of 7 before it can compare two amounts.",
+   "examples": [
+    {
+     "problem": "35 = 5 x 7. Finish: 35 is ___ times as many as 7.",
+     "child": "28",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "24 = 4 x 6 means 24 is 4 times as many as what?",
+     "child": "20",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Leo has 6 stickers. Kim has 3 times as many. How many stickers does Kim have?",
+     "child": "9",
+     "answer": "18",
+     "check": "3 × 6 = 18"
+    },
+    {
+     "problem": "35 = 5 x 7. Say it with times as many.",
+     "child": "35 is 5 more than 7",
+     "answer": "35 is 5 times as many as 7",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "first_one_does_not_count",
+   "about": "5 times as many is 5 in all, the first one included",
+   "belief": "Thinks 5 times as many is the first one and 5 more, so 5 times as many as 7 is 42, or 35 is only 4 times as many as 7",
+   "from": "picked by hand",
+   "newWorld": "Big Bad Mouse",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "In 5 groups of 7 the first 7 is already one of the 5.",
+   "examples": [
+    {
+     "problem": "35 = 5 x 7. Finish: 35 is ___ times as many as 7.",
+     "child": "4",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "30 = 6 × 5. So 30 is how many times as many as 5?",
+     "child": "5 times",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Zoe has 4 marbles. Jay has 5 times as many. How many marbles does Jay have?",
+     "child": "24",
+     "answer": "20",
+     "check": "5 × 4 = 20"
+    },
+    {
+     "problem": "A puppy weighs 8 pounds. Its mother weighs 3 times as much. What does the mother weigh?",
+     "child": "32 pounds",
+     "answer": "24 pounds",
+     "check": "3 × 8 = 24"
+    }
+   ]
+  }
+ ],
+ "4.OA.A.1-2": [
+  {
+   "id": "writes_plus_for_times",
+   "about": "Times as many is written with ×, not +",
+   "belief": "Writes a plus sign for times as many, so 18 is 3 times as many as 6 becomes 3 + 6 = 18",
+   "from": "skill map",
+   "game": "beanstalk-write-what-grows",
+   "seenIn": "answer",
+   "comesFrom": "4.OA.A.1-1",
+   "comesFromWhy": "Whoever hears 3 more in 3 times as many will also write plus.",
+   "examples": [
+    {
+     "problem": "Write an equation: 18 is 3 times as many as 6.",
+     "child": "3 + 6 = 18",
+     "answer": "18 = 3 x 6",
+     "check": ""
+    },
+    {
+     "problem": "Write an equation: 40 is 8 times as many as 5.",
+     "child": "40 = 8 + 5",
+     "answer": "40 = 8 x 5",
+     "check": ""
+    },
+    {
+     "problem": "Build it: 21 is 3 times as many as 7.",
+     "child": "21 = 7 + 3",
+     "answer": "21 = 3 × 7",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "multiplies_the_big_number",
+   "about": "The big number is what comes out of the times",
+   "belief": "Writes the numbers in the order they are read, so 18 is 3 times as many as 6 becomes 18 × 3 = 6",
+   "from": "picked by hand",
+   "newWorld": "Big Bad Mouse",
+   "seenIn": "answer",
+   "comesFrom": "4.OA.A.1-1",
+   "comesFromWhy": "First it has to be clear which of the two amounts is made of 3 of the other.",
+   "examples": [
+    {
+     "problem": "Write an equation: 18 is 3 times as many as 6.",
+     "child": "18 x 3 = 6",
+     "answer": "18 = 3 x 6",
+     "check": ""
+    },
+    {
+     "problem": "Write an equation: 40 is 8 times as many as 5.",
+     "child": "5 = 8 × 40",
+     "answer": "40 = 8 x 5",
+     "check": ""
+    },
+    {
+     "problem": "Write a multiplication equation for this sentence: 28 is 4 times as many as 7.",
+     "child": "4 × 28 = 7",
+     "answer": "28 = 4 × 7",
+     "check": ""
+    },
+    {
+     "problem": "5 times as many as 9 is 45. Write it as an equation.",
+     "child": "9 = 45 * 5",
+     "answer": "45 = 5 × 9",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

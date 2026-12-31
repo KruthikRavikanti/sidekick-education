@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.A.1-2",
+  "title": "Big Bad Mouse: Who Goes in the Light?",
+  "emoji": "🐘",
+  "premise": "It is dark, only eyes are shining. Send the right one to the lamp and scare Baron!",
+  "idea": "The child acts out a sentence such as 18 is 3 times as many as 6, and the sign on the wall writes the equation along: who stands in front of the lamp, how many times, and what comes out as a shadow. All of it happens in the dark, where only eyes shine. A child who writes 18 × 3 = 6 sends the 18 to the lamp, the shadow is 54, and the elephant is so scared of it that he jumps on the cat. The sentence also comes the other way round and as a story about crumbs.",
+  "author": "Claude (shell)",
+  "shell": "bigbadmouse",
+  "mistake": "multiplies_the_big_number"
+}

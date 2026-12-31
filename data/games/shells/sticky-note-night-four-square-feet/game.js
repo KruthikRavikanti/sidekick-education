@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   title: "Sticky Note Night: Four Square Feet",
   emoji: "🚪",
   premise: "The plan says how much of the principal's door to cover. Take the right notes, and not one too many!",
-  outro: "4 square feet means 4 squares, and every one is 1 foot by 1 foot.",
+  outro: "4 square feet means 4 squares. Each one is 1 foot by 1 foot.",
   hint: "One note is 1 square unit. How many notes does the plan ask for?",
   tag: "square_units_as_a_big_square",
   rounds: [

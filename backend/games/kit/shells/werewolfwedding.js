@@ -215,7 +215,7 @@
       scene: function () {
         var y0 = 0, v0 = 0, set = function (v) { v = clamp(v, 0, 30); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 5 ? 'tick' : 'pop'); d.n = v; d.moved = v > 0; };
         K.hot(X, 'five', 21, 45, 17, 17, 'The moon makes him howl for five more', function () { set(d.n + 5); }, 13); K.hot(X, 'one', 22, 84, 9.6, 9.6, 'Howl for one more cousin', function () { set(d.n + 1); });
-        tapToo(X, 'one', K.touch(st, { x: 2, y: 36, w: 41, h: 65, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.n; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.n; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / 2.2), 0, 30); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
+        tapToo(X, 'one', K.touch(st, { x: 2, y: 36, w: 48, h: 65, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.n; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.n; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / 2.2), 0, 30); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
       },
       point: function () { return ph !== 'build' ? null : X.teach >= 1 && !d.moved ? [40, 80] : null; }
     };

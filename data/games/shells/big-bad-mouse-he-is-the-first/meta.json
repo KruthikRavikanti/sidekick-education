@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.A.1-1",
+  "title": "Big Bad Mouse: He Is the First",
+  "emoji": "🐭",
+  "premise": "Pip is tiny, but his shadow is not. Make it just tall enough to scare Baron the cat!",
+  "idea": "A tiny mouse scares a lazy cat with his shadow. The plan on the wall says 40 = 5 × 8, he is 8 tall, and the child slides a lamp closer: at the first mark the shadow is as tall as he is, and every mark adds one more of him. A child who thinks 5 times as many means him and 5 more goes one mark too far, and the mouse is so scared of his own shadow that he jumps into the cat's lap. Then the shadow is counted out in mice, and he himself is number 1. In between the child pulls up his hat in the dark, so that a shadow 3 times as tall is 24.",
+  "author": "Claude (shell)",
+  "shell": "bigbadmouse",
+  "mistake": "first_one_does_not_count"
+}
