@@ -15,6 +15,7 @@ OURS_RETRYING = 'Something went wrong on our end. We’re trying again by oursel
 # Another try reads the very same file, so for these it would only end the same way.
 NEEDS_NEW_FILE = {
     'unreadable_page': PAGE, 'no_questions': PAGE,
+    'no_problems_in_pdf': 'We couldn’t find any problems in this PDF. Check that it’s the right one, or take a photo of the page.',
     'invalid_image': PHOTO, 'empty_file': PHOTO,
     'invalid_pdf': PDF, 'pdf_timeout': PDF,
     'encrypted_pdf': 'This PDF is locked with a password. Unlock it first, or take a photo of the page.',

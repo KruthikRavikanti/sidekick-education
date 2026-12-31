@@ -295,20 +295,53 @@ def test_invalid_provider_responses_are_safe(client, monkeypatch, image_bytes, c
     assert "secret student text" not in response.text + caplog.text
 
 
-@pytest.mark.parametrize("status,expected", [(401, 502), (429, 503), (500, 503)])
-def test_provider_http_failure(client, monkeypatch, image_bytes, status, expected):
+@pytest.fixture
+def waits(monkeypatch):
+    """How long the reader would have waited before asking again, without waiting."""
+    from backend.gap import vision
+    asked, real = [], vision.asyncio.sleep
+
+    async def sleep(seconds):
+        asked.append(seconds)
+        await real(0)
+    monkeypatch.setattr(vision.asyncio, "sleep", sleep)
+    return asked
+
+
+@pytest.mark.parametrize("status,expected,waited", [(401, 502, []), (400, 502, []), (429, 503, [1, 3]), (500, 503, [1, 3])])
+def test_provider_http_failure(client, monkeypatch, image_bytes, waits, status, expected, waited):
     configure_mock_provider(monkeypatch, lambda request: httpx.Response(status, text="secret provider payload"))
     response = upload(client, image_bytes)
     assert response.status_code == expected
     assert response.json()["error"]["code"] == "provider_unavailable"
     assert "secret provider payload" not in response.text
+    assert waits == waited
+
+
+def test_a_busy_moment_does_not_stop_the_page(client, monkeypatch, image_bytes, math_payload, waits):
+    replies = [httpx.Response(429, headers={"Retry-After": "7"}, text="busy"), httpx.ConnectError("dropped")]
+    def handler(request):
+        if not replies:
+            return httpx.Response(200, json=provider_result(math_payload))
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    configure_mock_provider(monkeypatch, handler)
+    assert upload(client, image_bytes).status_code == 200
+    assert waits[:2] == [7, 3]   # as long as it asked for, then our own wait
+
+
+def test_an_account_with_no_credit_left_is_not_asked_again(client, monkeypatch, image_bytes, waits):
+    configure_mock_provider(monkeypatch, lambda request: httpx.Response(429, json={"error": {"code": "insufficient_quota"}}))
+    assert upload(client, image_bytes).status_code == 503 and waits == []
 
 
 @pytest.mark.parametrize("exc,status,code", [
     (httpx.ReadTimeout("private details"), 504, "provider_timeout"),
     (httpx.ConnectError("private details"), 503, "provider_unavailable"),
 ])
-def test_provider_network_failures(client, monkeypatch, image_bytes, exc, status, code):
+def test_provider_network_failures(client, monkeypatch, image_bytes, waits, exc, status, code):
     def handler(request):
         raise exc
     configure_mock_provider(monkeypatch, handler)
@@ -316,6 +349,7 @@ def test_provider_network_failures(client, monkeypatch, image_bytes, exc, status
     assert response.status_code == status
     assert response.json()["error"]["code"] == code
     assert "private details" not in response.text
+    assert waits == ([] if code == "provider_timeout" else [1, 3])   # a slow reply was waited for long enough already
 
 
 def test_no_problems_offers_retake(client, monkeypatch, image_bytes, math_payload):

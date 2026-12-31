@@ -79,9 +79,13 @@ def test_an_error_that_is_not_about_fast_mode_still_fails_the_call(openai, monke
     with pytest.raises(ExtractionError) as caught:
         ask()
     assert caught.value.code == "provider_unavailable" and len(seen) == 1 and provider.service_tier() == "fast"
-    answers.append(httpx.Response(429, json={"error": {"message": "rate limit"}}))
+    async def at_once(seconds):
+        return None
+    monkeypatch.setattr("backend.gap.vision.asyncio.sleep", at_once)
+    answers.extend(httpx.Response(429, json={"error": {"message": "rate limit"}}) for _ in range(3))
     with pytest.raises(ExtractionError):
         ask()
+    assert len(seen) == 4
     assert provider.service_tier() == "fast"
 
 

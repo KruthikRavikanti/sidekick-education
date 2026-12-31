@@ -6,7 +6,7 @@ from starlette.datastructures import UploadFile
 from backend.accounts.security import AccountError, get_security, require_kid, require_parent, require_session
 from backend.provider import ExtractionError, extract_with_vision
 from backend.processing import enqueue_upload, processing_mode
-from .homework import authorized_file, delete_upload, list_uploads, persist_ingest, resume_upload, upload_view
+from .homework import authorized_file, delete_upload, hand_back, list_uploads, persist_ingest, resume_upload, take_up_again, upload_view
 from .storage import max_upload_bytes, setting_int
 
 router = APIRouter(prefix="/api/learning")
@@ -56,19 +56,26 @@ async def upload(request,kid_id=None,background=None):
     if durable and result["state"] != "completed":
         # The same file sent again after trouble on our side is another try, not the old answer once more. A file that
         # cannot be read stays that way, so it only gets its answer.
-        enqueue_upload(security, kid_id, result['id'], expected_session=session, retry=bool((result.get('error') or {}).get('canRetry')))
-        result = upload_view(security, kid_id, result['id'], expected_session=session)
+        enqueue_upload(security, kid_id, result['id'], retry=bool((result.get('error') or {}).get('canRetry')))
+        result = upload_view(security, kid_id, result['id'])
+        hand_back(security,kid_id,session)
     elif background is not None and result["state"] != "completed":
-        background.add_task(background_resume,security,kid_id,result["id"],extractor=extractor,expected_session=session,adapter=adapter)
+        async def read_on():
+            await background_resume(security,kid_id,result["id"],extractor=extractor,adapter=adapter)
+        hand_back(security,kid_id,session,read_on)
+        background.add_task(read_on)
+    else:
+        hand_back(security,kid_id,session)
     if session.mode != "parent":
         result.pop("problems",None)
     return result
 
 
-async def background_resume(security,kid_id,upload_id,*,extractor,expected_session,adapter=None):
-    """A restart leaves resumable checkpoints; failures never emit private payloads."""
+async def background_resume(security,kid_id,upload_id,*,extractor,adapter=None):
+    """A restart leaves resumable checkpoints; failures never emit private payloads. The page was accepted from a browser
+    that was checked then, so it is read to the end whoever has the device now."""
     try:
-        await resume_upload(security,kid_id,upload_id,extractor=extractor,expected_session=expected_session,adapter=adapter)
+        await resume_upload(security,kid_id,upload_id,extractor=extractor,adapter=adapter)
     except Exception:
         # resume_upload has already persisted the safe failure code (when authorized).
         return
@@ -157,9 +164,10 @@ async def retry(request,upload_id,kid_id=None,background=None):
             return extract_fixture(data)
     adapter=getattr(request.app.state,"gap_adapter",None)
     if background is not None:
+        take_up_again(security,kid_id,upload_id,session)
         result=upload_view(security,kid_id,upload_id,expected_session=session,include_analysis=session.mode == "parent")
         if result["state"] != "completed":
-            background.add_task(background_resume,security,kid_id,upload_id,extractor=extractor,expected_session=session,adapter=adapter)
+            background.add_task(background_resume,security,kid_id,upload_id,extractor=extractor,adapter=adapter)
     else:
         result=await resume_upload(security,kid_id,upload_id,extractor=extractor,expected_session=session,adapter=adapter)
     if session.mode != "parent":

@@ -19,6 +19,7 @@ from fastapi.responses import JSONResponse, Response
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pillow_heif import register_heif_opener
 from pydantic import ValidationError
+from starlette.background import BackgroundTask
 from starlette.datastructures import UploadFile
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -37,7 +38,7 @@ from .gap.uploads import router as homework_router
 from .games.api import router as games_router
 from .lessons.api import router as lessons_router
 from .practice.api import router as practice_router
-from .gap.homework import persist_ingest, resume_upload
+from .gap.homework import hand_back, persist_ingest, resume_upload
 from .gap.storage import OPENING, max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
@@ -204,7 +205,10 @@ app.add_middleware(CORSMiddleware,
 
 @app.exception_handler(AccountError)
 async def account_error_handler(request, exc):
-    return error_reply(request, exc.code, exc.message, exc.status)
+    reply = error_reply(request, exc.code, exc.message, exc.status)
+    if getattr(exc, "then", None):   # a page that was accepted is still read when its reply is refused (gap/homework.hand_back)
+        reply.background = BackgroundTask(exc.then)
+    return reply
 
 
 @app.exception_handler(ExtractionError)
@@ -344,6 +348,7 @@ async def image_preview(request: Request):
 @app.post("/api/extract", response_model=ExtractionResponse)
 async def extract(request: Request, background_tasks: BackgroundTasks):
     kid_id, session_version = require_kid_context(request)
+    active = require_session(request)
     if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):
         raise ExtractionError("invalid_upload", "Choose one photo and try again.", 400)
     async with request.form(max_files=1, max_fields=0, max_part_size=max_upload_bytes()) as form:
@@ -355,14 +360,11 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
         if mime not in MIME_FORMATS and mime != "application/pdf":
             raise ExtractionError("unsupported_file", "Choose a JPG, PNG, WebP, HEIC, or HEIF photo of your worksheet.", 415)
         data = await upload.read(max_upload_bytes() + 1)
-        image = await run_in_threadpool(prepare_image, data, mime) if mime != "application/pdf" else None
         source = "fixture" if fixture_mode() else "live"
-        active = require_session(request)
         extractor = (lambda _image: extract_fixture(data)) if source == "fixture" else extract_with_vision
         try:
             stored = await persist_ingest(get_security(request), kid_id, data, mime,
-                extractor=extractor, expected_session=active, prepared_image=image,
-                adapter=False, source=source,
+                extractor=extractor, expected_session=active, adapter=False, source=source,
                 idempotency_key=request.headers.get("Idempotency-Key"), raise_extraction_errors=True)
         except ExtractionError as exc:
             if exc.code == "no_questions":
@@ -372,21 +374,22 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
         if not result or not result.get("problems"):
             raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
         response = ExtractionResponse.model_validate(result)
-        assert_kid_context(request, kid_id, session_version)
+        security = get_security(request)
         analysis_adapter = getattr(request.app.state, "gap_adapter", None)
+        finish = None
         if source == "live" and analysis_adapter is not False and stored["state"] != "completed":
-            async def finish_analysis():
+            async def finish():
                 try:
-                    await resume_upload(get_security(request), kid_id, stored["id"], extractor=extractor,
-                        expected_session=active, adapter=analysis_adapter)
+                    await resume_upload(security, kid_id, stored["id"], extractor=extractor, adapter=analysis_adapter)
                 except Exception:
                     # The pipeline records a redacted failure checkpoint. Parent/child
                     # retries resume it; no worksheet or provider payload enters logs.
                     pass
             from .processing import processing_mode, enqueue_upload
-            security = get_security(request)
             if processing_mode(security) == 'worker':
-                enqueue_upload(security, kid_id, stored['id'], expected_session=active, retry=True)
-            else:
-                background_tasks.add_task(finish_analysis)
+                enqueue_upload(security, kid_id, stored['id'], retry=True)
+                finish = None
+        hand_back(security, kid_id, active, finish)
+        if finish:
+            background_tasks.add_task(finish)
         return JSONResponse(response.model_dump(), headers={"Cache-Control": "no-store", "X-Sidekick-Upload-Id": stored["id"]})

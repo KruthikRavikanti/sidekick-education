@@ -140,7 +140,8 @@ export function resumeWork(key: string, signal: AbortSignal, onPagesRead: (pages
   return follow(key, signal, onPagesRead, null, null);
 }
 
-/** Wait until every answer on a page that was read is checked, or `limit` passes. `gone`: a parent deleted the page meanwhile. */
+/** Wait until every answer on a page that was read is checked, or `limit` passes. `gone`: a parent deleted the page
+ * meanwhile. `stopped`: the checking gave up on our side before it was through, and this is what to say. */
 export async function waitForChecks(id: string, signal: AbortSignal, limit: number) {
   const started = Date.now();
   let answers: UploadRecord["answers"];
@@ -151,8 +152,14 @@ export async function waitForChecks(id: string, signal: AbortSignal, limit: numb
     if (Array.isArray(record?.answers)) answers = record.answers;
     if (Array.isArray(record?.work)) work = record.work;
     if (look && look.response.status < 500 && (!look.response.ok || !stillWorking(record!)))
-      return { answers, work, done: true, gone: look.response.status === 404 };
+      return { answers, work, done: true, gone: look.response.status === 404, stopped: (look.response.ok && record?.error) || null };
     await pause(LOOK_MS, signal);
   }
-  return { answers, work, done: false, gone: false };
+  return { answers, work, done: false, gone: false, stopped: null };
+}
+
+/** Have a page that stopped halfway checked to the end. What was checked is kept. false when that could not be asked. */
+export async function checkAgain(id: string, signal: AbortSignal) {
+  const reply = await ask(`/api/learning/kid/uploads/${id}/retry`, signal, { method: "POST" });
+  return !!reply && (reply.response.ok || busy(reply));   // busy: it is being checked already
 }

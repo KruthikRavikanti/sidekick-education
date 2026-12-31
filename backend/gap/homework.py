@@ -79,13 +79,14 @@ def fingerprint(problem, context):
 def aggregate_pages(pages, source):
     if len(pages) == 1:
         return {**pages[0], "source": source}
-    worksheet = json.loads(_json(pages[0]["worksheet"]))
+    worked = [page for page in pages if page["problems"]] or pages   # a page without problems says nothing about the subject
+    worksheet = json.loads(_json(worked[0]["worksheet"]))
     worksheet["shared_context"] = []
     worksheet["directions"] = []
     problems = []
-    subjects = {page["worksheet"]["subject"] for page in pages}
+    subjects = {page["worksheet"]["subject"] for page in worked}
     worksheet["subject"] = next(iter(subjects)) if len(subjects) == 1 else "unknown"
-    worksheet["subject_uncertain"] = any(page["worksheet"]["subject_uncertain"] for page in pages) or len(subjects) != 1
+    worksheet["subject_uncertain"] = any(page["worksheet"]["subject_uncertain"] for page in worked) or len(subjects) != 1
     for index, page in enumerate(pages, 1):
         worksheet["directions"].extend(page["worksheet"]["directions"])
         for context in page["worksheet"]["shared_context"]:
@@ -159,8 +160,23 @@ def _note_request(connection,kid_id,upload_id,digest,key,now):
     connection.execute("INSERT OR IGNORE INTO homework_upload_requests VALUES(?,?,?,?,?)",(kid_id,key or "auto-"+secrets.token_hex(16),upload_id,digest,now))
 
 
+def hand_back(security, kid_id, session, then=None):
+    """Look who has the device before anything about a page goes back to it. When it changed hands meanwhile the reply is
+    refused, so nobody sees another child's page, and `then`, what is left to do for the page, runs all the same."""
+    try:
+        with security.db.transaction() as connection:
+            assert_scope(security, connection, kid_id, session)
+    except AccountError as refused:
+        refused.then = then   # main.account_error_handler runs it once the refusal is sent
+        raise
+
+
 async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extractor: Callable, expected_session=None, adapter=None, source="live", filename=None, idempotency_key=None, prepared_image=None, raise_extraction_errors=False, defer_processing=False):
-    """Validate/store once, then resume checkpoints. Ownership never follows a changed profile."""
+    """Validate/store once, then resume checkpoints. Ownership never follows a changed profile.
+
+    The browser that sent the page is checked here, when the page is accepted. From then on the page is kept and read for
+    the child it belongs to, whoever has the device by then: handing over the phone does not lose the page. It stops only
+    when the page or the child is deleted. So a caller checks the browser again before anything goes back to it."""
     if idempotency_key is not None and (len(idempotency_key) > 120 or not idempotency_key.strip()):
         raise AccountError("invalid_idempotency_key", "Something got mixed up. Please choose your page again.", 400)
     digest = content_hash(data)
@@ -178,8 +194,8 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
             check_upload(connection, security, profile['account_id'])
     if existing_id:
         if defer_processing:
-            return upload_view(security,kid_id,existing_id,expected_session=expected_session)
-        return await resume_upload(security, kid_id, existing_id, extractor=extractor, expected_session=expected_session, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
+            return upload_view(security,kid_id,existing_id,expected_session=None)
+        return await resume_upload(security, kid_id, existing_id, extractor=extractor, expected_session=None, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
     pages = [prepared_image] if prepared_image is not None else await run_in_threadpool(prepare_pages, data, mime)
     references = []
     try:
@@ -189,7 +205,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         upload_id = secrets.token_hex(16)
         now = security.clock.now()
         with security.db.transaction() as connection:
-            profile = assert_scope(security, connection, kid_id, expected_session)
+            profile = assert_scope(security, connection, kid_id)
             existing = _existing_upload(connection,kid_id,digest,idempotency_key)
             if existing:
                 if existing["content_hash"] != digest:
@@ -208,8 +224,8 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         cleanup_references(security, references)
         raise
     if defer_processing:
-        return upload_view(security,kid_id,upload_id,expected_session=expected_session)
-    return await resume_upload(security, kid_id, upload_id, extractor=extractor, expected_session=expected_session, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
+        return upload_view(security,kid_id,upload_id,expected_session=None)
+    return await resume_upload(security, kid_id, upload_id, extractor=extractor, expected_session=None, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
 
 
 async def _extract(extractor, png):
@@ -229,8 +245,6 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
     # Top header masking and metadata stripping apply only to model input, not stored transcription.
     image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
     extracted = await _extract(extractor, image_for_model)
-    if not extracted["problems"]:
-        raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))
@@ -246,9 +260,11 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
 
 @metered_upload
 async def resume_upload(security, kid_id, upload_id, *, extractor, expected_session=None, adapter=None, raise_extraction_errors=False):
-    lease = secrets.token_hex(16)
+    """Read what is not read yet, then check it. `expected_session` is looked at when this starts and before the result is
+    given back, never in between: the work belongs to the child, not to the browser (see persist_ingest)."""
+    lease, asked_by, expected_session = secrets.token_hex(16), expected_session, None
     with security.db.transaction() as connection:
-        row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
+        row = _owned_upload(security, connection, kid_id, upload_id, asked_by)
         if row["stage"] == "deleting":
             raise AccountError("not_found","That page was deleted.",404)
         if row["state"] == "completed":
@@ -265,7 +281,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         account = connection.execute("SELECT email FROM accounts WHERE id=?", (profile["account_id"],)).fetchone()
         private_values = [profile["first_name"], profile["id"], profile["account_id"], account["email"]]
     if completed:
-        return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+        return upload_view(security,kid_id,upload_id,expected_session=asked_by)
     # Fixtures are transcription demonstrations, never fabricated evidence. Unit tests inject adapters.
     if adapter is None:
         adapter = False if source == "fixture" else VisionAdapter(private_values=private_values)
@@ -283,6 +299,17 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             pages = [json.loads(page["extraction_json"]) for page in connection.execute("SELECT extraction_json FROM homework_pages WHERE upload_id=? ORDER BY page_number", (upload_id,))]
+            # A blank back, a cover or a reading passage has no problems, and the other pages count without it. Only when
+            # no page has any is there nothing to show. Then the pages are let go, so another try reads them again.
+            nothing_found = not any(page["problems"] for page in pages)
+            if nothing_found:
+                connection.execute("DELETE FROM homework_pages WHERE upload_id=?", (upload_id,))
+        if nothing_found:
+            if row["mime"] == "application/pdf":
+                raise ExtractionError("no_problems_in_pdf", "We couldn’t find any problems in this PDF. Check that it’s the right one, or take a photo of the page.", 422)
+            raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
+        with security.db.transaction() as connection:
+            _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             extraction = aggregate_pages(pages,source)
             connection.execute("UPDATE homework_uploads SET extraction_json=?,stage='analysis',updated_at=? WHERE id=?", (_json(extraction),security.clock.now(),upload_id))
             problems = [dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id,kid_id))]
@@ -290,12 +317,12 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             with security.db.transaction() as connection:
                 _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
                 connection.execute("UPDATE homework_uploads SET state='pending',stage='analysis_pending',lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?", (security.clock.now(),upload_id))
-            return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+            return upload_view(security,kid_id,upload_id,expected_session=asked_by)
         # Marks a teacher made on the paper are not read: Sidekick decides every answer itself.
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             problems=[dict(item) for item in connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order",(upload_id,kid_id))]
-        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages],adapter,private_values,expected_session,grade)
+        topics = await decide_topics(security,kid_id,upload_id,lease,extraction,[page["worksheet"]["subject"] for page in pages if page["problems"]],adapter,private_values,expected_session,grade)
         # Checking one problem (is it right, which skill is it, what kind of mistake) does not depend on any other
         # problem, so several are checked at once and each decision is saved as it is made. That is where a long
         # page used to spend most of its time: one problem after another. The loop below then goes through the page
@@ -345,7 +372,15 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
             pass
     from backend.lessons import after_upload
     after_upload.start(security,kid_id,upload_id)   # once checked: its lesson and its game, whoever sent the page in
-    return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+    return upload_view(security,kid_id,upload_id,expected_session=asked_by)
+
+
+def take_up_again(security, kid_id, upload_id, session):
+    """Mark a page that stopped as waiting, before the family is told that it is being tried again. Otherwise the next look
+    could still find it stopped, a moment before the work begins."""
+    with security.db.transaction() as connection:
+        _owned_upload(security, connection, kid_id, upload_id, session)
+        connection.execute("UPDATE homework_uploads SET state='pending',error_code=NULL,retry_count=retry_count+1,updated_at=? WHERE id=? AND state='failed' AND stage!='deleting'", (security.clock.now(), upload_id))
 
 
 def release_interrupted(security):

@@ -161,12 +161,16 @@ def test_blank_and_unclear_are_never_wrong_and_a_teachers_marks_are_not_read(hom
         assert conn.execute('SELECT COUNT(*) FROM learning_evidence WHERE eligible=1 AND kid_id=?',(kid_id,)).fetchone()[0] == 1
 
 
-def test_profile_switch_and_deleted_child_during_processing_fail_closed(homework_context,kid_client):
+def test_a_page_is_read_to_the_end_when_the_device_changes_hands_and_stops_when_the_child_is_deleted(homework_context,kid_client):
     security,kid_id,active=homework_context
     async def switched(_):
         mutate(kid_client,'POST','/api/session/picker')
         return extraction()
-    with pytest.raises(AccountError): ingest(homework_context,FakeAdapter(),extractor_override=switched)
+    # The page is the child's, whoever has the device now, so it is read and checked. It is not shown to anyone else.
+    result=ingest(homework_context,FakeAdapter(),extractor_override=switched)
+    assert result['state'] == 'completed' and result['answers'] == ['incorrect']
+    with pytest.raises(AccountError): upload_view(security,kid_id,result['id'],expected_session=active)
+    with pytest.raises(AccountError): asyncio.run(resume_upload(security,kid_id,result['id'],extractor=switched,adapter=FakeAdapter(),expected_session=active))
     assert select_child(kid_client,kid_id).status_code == 200
     new_context=(security,kid_id,session(security))
     async def deleted(_):
@@ -181,6 +185,23 @@ def test_profile_switch_and_deleted_child_during_processing_fail_closed(homework
     assert not list(file_path(security,'0'*48).parent.iterdir())
     with security.db.transaction() as conn:
         assert conn.execute('SELECT COUNT(*) FROM homework_uploads WHERE kid_id=?',(kid_id,)).fetchone()[0] == 0
+
+
+def test_handing_over_the_device_refuses_the_reply_and_still_reads_and_checks_the_page(kid_client,homework_context,monkeypatch):
+    from backend import main
+    from backend.gap import uploads
+    security,kid_id,_=homework_context
+    adapter=FakeAdapter()
+    monkeypatch.setattr(main.app.state,'gap_adapter',adapter,raising=False)
+    async def handed_over(_png):
+        assert mutate(kid_client,'POST','/api/session/picker').status_code == 200
+        return extraction()
+    monkeypatch.setattr(main,'extract_with_vision',handed_over); monkeypatch.setattr(uploads,'extract_with_vision',handed_over)
+    reply=mutate(kid_client,'POST','/api/extract',files={'file':('page.png',image_bytes('one'),'image/png')})
+    assert reply.status_code in (403,409) and 'problems' not in reply.text
+    with security.db.transaction() as conn:
+        assert [tuple(row) for row in conn.execute('SELECT kid_id,state FROM homework_uploads')] == [(kid_id,'completed')]
+    assert adapter.calls['map'] == 1
 
 
 def test_sibling_file_and_problem_access_is_denied(homework_context,kid_client):
@@ -840,6 +861,25 @@ def page_of(png,count):
     ratios=[(200+100*index)/600 for index in range(count)]
     shape=image.width/image.height
     return min(range(count),key=lambda index: abs(ratios[index]-shape))+1
+
+
+def test_a_pdf_page_without_problems_does_not_stop_the_others(homework_context):
+    security,kid_id,active=homework_context
+    full=lambda *problems: extraction(list(problems) or None).model_dump()
+    empty=full(); empty['problems']=[]; empty['worksheet']['subject']='unknown'
+    def read(*pages,name):
+        async def extractor(png): return pages[page_of(png,len(pages))-1]
+        import pymupdf
+        document=pymupdf.open(stream=pdf_of_pages(len(pages)),filetype='pdf'); document[0].insert_text((30,300),name); data=document.tobytes(); document.close()
+        return asyncio.run(persist_ingest(security,kid_id,data,'application/pdf',extractor=extractor,adapter=FakeAdapter(),expected_session=active))
+    subject=full()['worksheet']['subject']
+    for name,pages in (('back',(full(),empty)),('cover',(empty,full())),('middle',(full(),empty,full(problem('2 + 2 =','4'))))):
+        result=read(*pages,name=name)
+        assert result['state'] == 'completed' and result['extraction']['worksheet']['subject'] == subject, name
+        assert len(result['answers']) == len([page for page in pages if page['problems']]) and result['pagesRead'] == len(pages)
+    nothing=read(empty,empty,name='nothing')
+    assert nothing['state'] == 'failed' and nothing['error']['code'] == 'no_problems_in_pdf' and not nothing['error']['canRetry']
+    assert nothing['pagesRead'] == 0   # sent again, its pages are read again
 
 
 def test_an_uploads_pages_are_read_at_the_same_time_and_kept_in_page_order(homework_context):
