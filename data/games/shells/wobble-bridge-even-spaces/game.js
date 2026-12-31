@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { parts: 3, long: 12, hint: "12 steps for 3 spaces. How many steps does each space get?" },
     { alt: [
       { parts: 6, long: 18, hint: "18 steps for 6 spaces. How many steps does each space get?" },
-      { parts: 5, placed: 0, tag: "counts_marks", hint: "Look at every space. Is one wider than the others?" },
+      { parts: 5, placed: 3, hint: "Look at every space. Is one wider than the others?" },
       { parts: 8, asleep: [2, 4, 6], snack: true }
     ] }
   ],
@@ -23,7 +23,7 @@ Sidekick.game(Sidekick.shell({
     { parts: 6, squeezed: true, hint: "Start with the last one. Move it close to 1." },
     { parts: 8, asleep: [2, 4, 6], hint: "Each wide space needs one flamingo in its middle." },
     { parts: 5, placed: 4, hint: "Look at the last space. Is it like the first one?" },
-    { parts: 4, placed: 0, tag: "counts_marks", hint: "Look at every space. Is one wider than the others?" },
+    { parts: 4, placed: 2, hint: "Look at every space. Is one wider than the others?" },
     { parts: 4, long: 20, hint: "20 steps for 4 spaces. How many steps does each space get?" },
     { parts: 5, hint: "Four flamingos make five spaces. Make them all the same." },
     { parts: 2, hint: "One flamingo makes two spaces. Where is the middle?" },

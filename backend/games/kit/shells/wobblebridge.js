@@ -5,13 +5,13 @@
      parts: 6, squeezed: true          all 5 stand on the bridge already, crowded together near 0. Spread them out.
      parts: 8, asleep: [2, 4, 6]       these sleep at the right places (2/8, 4/8, 6/8) and stay there. Put the others in the middle.
      parts: 3, snack: true             make the spaces, then lay the carrot at 1/3. May come with asleep.
-     parts: 4, placed: 3               somebody has put them all there already, and flamingo 3 stands too far left. placed: 0: all are right, so Go is right. The child must look.
+     parts: 4, placed: 3               somebody has put them all there already, and flamingo 3 stands too far left. At least 1: a bridge that is right already counts as solved before the child does anything.
      parts: 3, long: 12                the bridge is 12 steps long, with a ruler under it. Flamingos stop on whole steps: 12 ÷ 3 = 4 steps for each space. long: up to 24, parts must go into it.
    The slip is made by itself: the first spaces tiny, the last one huge. parts: 2 to 8 (over 6 only with asleep).
    By night the flamingos are a drill team: pull their captain along the bridge and all of them stand evenly by themselves. The child chooses how many spaces:
      lamp: [3, 4]                      somebody waits in the fog at 3/4. Make 4 spaces, then hang the lamp there. Any equal fraction counts.
      start: 3                          the bridge has 3 spaces at first (default 1).            who: '🐸'  who waits for the light
-     start: 3, hung: 3                 goat has hung the lamp already, 3 spaces from 0. Right or not? Fix it, or light it up. (start: 4, hung: 3 is fine as it is for 3/4)
+     start: 3, hung: 3                 goat has hung the lamp already, 3 spaces from 0. The child fixes it. It must not be right already.
    The slip is made by itself: as many spaces as the top number, and the lamp on the last one.
    Round keys: parts, squeezed, asleep, snack, placed, long | lamp, start, hung, who; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), sky ('day' or 'night'), rounds (3 to 6). */
@@ -98,7 +98,7 @@
     read: function (o, no) {
       var b = o.parts, a = o.asleep || []; if (!(b % 1 === 0 && b >= 2 && b <= 8 && (b <= 6 || a.length))) no('needs `parts` from 2 to 6, or 8 with `asleep`'); if (!Array.isArray(a) || !a.every(function (v) { return v % 1 === 0 && v > 0 && v < b; }) || a.length > b - 2) no('has an `asleep` list that is not places from 1 to ' + (b - 1) + ' with one left to do');
       var free = [], i; for (i = 1; i < b; i++) if (a.indexOf(i) < 0) free.push(i); if (free.length > 5) no('leaves more than 5 flamingos to carry'); if (a.indexOf(1) >= 0 || a.indexOf(b - 1) >= 0) no('must leave the first and the last flamingo awake');
-      var pl = o.placed, L = o.long; if (pl != null && !(pl % 1 === 0 && pl >= 0 && pl <= free.length) || pl != null && (o.squeezed || a.length || L)) no('needs `placed` from 0 (all are right) to ' + free.length + ', without squeezed, asleep or long'); if (L != null && !(L % 1 === 0 && L >= b * 2 && L <= 24 && L % b === 0) || L && a.length) no('needs `long` up to 24 that ' + b + ' goes into, without asleep');
+      var pl = o.placed, L = o.long; if (pl != null && !(pl % 1 === 0 && pl >= 1 && pl <= free.length) || pl != null && (o.squeezed || a.length || L)) no('needs `placed` from 1 to ' + free.length + ', without squeezed, asleep or long'); if (L != null && !(L % 1 === 0 && L >= b * 2 && L <= 24 && L % b === 0) || L && a.length) no('needs `long` up to 24 that ' + b + ' goes into, without asleep');
       return { b: b, asleep: a.slice(), free: free, squeezed: !!o.squeezed, snack: !!o.snack, placed: pl == null ? null : pl, long: L || 0 };
     },
     // where the slip puts them: every one much too early, so the first space is tiny and the last is huge
@@ -193,7 +193,7 @@
 
   // ------------------------------------------------------------------ the night: how many spaces? Then the lamp
   var NIGHT = {
-    read: function (o, no) { var q = o.lamp, s = o.start || 1; if (!Array.isArray(q) || !(q[0] % 1 === 0 && q[1] % 1 === 0 && q[0] >= 1 && q[1] >= 2 && q[1] <= 8 && q[0] < q[1])) no('needs `lamp`: [top, bottom], less than 1, with a bottom from 2 to 8'); if (!(s % 1 === 0 && s >= 1 && s <= 8)) no('needs `start` from 1 to 8'); var h = o.hung; if (h != null && !(h % 1 === 0 && h >= 1 && h <= s)) no('needs `hung` from 1 to `start`'); return { kind: 'lamp', a: q[0], b: q[1], start: s, hung: h == null ? null : h, who: o.who || '🐸' }; },
+    read: function (o, no) { var q = o.lamp, s = o.start || 1; if (!Array.isArray(q) || !(q[0] % 1 === 0 && q[1] % 1 === 0 && q[0] >= 1 && q[1] >= 2 && q[1] <= 8 && q[0] < q[1])) no('needs `lamp`: [top, bottom], less than 1, with a bottom from 2 to 8'); if (!(s % 1 === 0 && s >= 1 && s <= 8)) no('needs `start` from 1 to 8'); var h = o.hung; if (h != null && !(h % 1 === 0 && h >= 1 && h <= s)) no('needs `hung` from 1 to `start`'); if (h != null && h * q[1] === q[0] * s) no('has a lamp that hangs right already'); return { kind: 'lamp', a: q[0], b: q[1], start: s, hung: h == null ? null : h, who: o.who || '🐸' }; },
     data: function (r) { return { n: r.start, k: r.hung }; },
     say: function (r) { return r.hung != null ? 'Goat hung the lamp. Is it right? Fix it, or light it up.' : 'Pull the captain to make spaces. Then hang the lamp.'; },
     ask: function (r) { return r.hung != null ? 'Goat hung the lamp for ' + fr(r.a, r.b) + '. Fix it, or light it up!' : 'Who sleeps at ' + fr(r.a, r.b) + '? Hang the lamp there.'; },
