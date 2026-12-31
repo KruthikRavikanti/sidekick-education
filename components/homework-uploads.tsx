@@ -248,6 +248,7 @@ export function HomeworkUploads({
         </p>
       )}
       {summary && <p className="homework-check-summary">{summary}</p>}
+      {selected.sharedMistake && <p className="homework-shared-mistake">{selected.sharedMistake}</p>}
       <a
         className="account-link"
         href={`${base}/${selected.id}/file`}

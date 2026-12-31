@@ -2447,3 +2447,44 @@ def test_the_last_lessons_a_child_was_given_are_known_by_skill_picture_and_shape
     ask(client, upload_id)
     with security_context.db.transaction() as conn:
         assert library.recent(conn, child['id']) == [{'skill': SKILL, 'picture': 'grid', 'shape': 'does it fit'}]
+
+
+# ------------------------------------------------------------------ one mistake in several problems of a page
+
+WORDS = [('8 pounds of apples are shared equally among 4 friends. How many pounds does each one get?', '4', '2', '8 ÷ 4 = 2'),
+         ('There are 6 bags with 5 pears in each bag. How many pears are there?', '11', '30', '6 × 5 = 30'),
+         ('Mia had 20 stickers and gave 6 away. How many are left?', '26', '14', '20 - 6 = 14')]
+
+
+def with_keys(context, upload_id, keys):
+    with context.db.transaction() as conn:
+        for row, (answer, check) in zip(conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (upload_id,)).fetchall(), keys):
+            conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': row[0], 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), row[0]))
+
+
+def shared(context, child, problems, keys=()):
+    upload_id = upload(context, child, [(question, wrote, 'incorrect' if missed else 'correct', '3.OA.A.3-1') for question, wrote, missed in problems])
+    with_keys(context, upload_id, keys)
+    with context.db.transaction() as conn:
+        return service.shared_mistake(conn, child['id'], upload_id), upload_id
+
+
+def test_a_mistake_in_several_problems_is_said_once_to_the_parent(family, security_context):
+    child, client = family
+    said, upload_id = shared(security_context, child, [(question, wrote, True) for question, wrote, _, _ in WORDS], [(answer, check) for _, _, answer, check in WORDS])
+    assert said == 'The math is right in 3 of these. Picking what to do is the tricky part.'
+    mixed = [('5 1/4 - 2 3/4 =', '3 2/4', True), ('7 1/8 - 3 5/8 =', '4 4/8', True), ('6 1/3 - 2 2/3 =', '4 1/3', True), ('9 2/6 - 4 5/6 =', '5 3/6', True), ('3 1/4 + 2 1/4 =', '5 2/4', False)]
+    said, upload_id = shared(security_context, child, mixed)
+    assert said == 'The same thing came up in 4 problems: break open a whole when you need pieces.'
+    unlock(client)
+    assert client.get(f"/api/learning/parent/{child['id']}/uploads/{upload_id}").json()['sharedMistake'] == said
+    assert 'sharedMistake' not in client.get(f'/api/learning/kid/uploads/{upload_id}').json()
+
+
+def test_misses_that_have_nothing_in_common_get_no_sentence(family, security_context):
+    child, _ = family
+    assert shared(security_context, child, [('403 - 187 =', '384', True), ('5 1/4 - 2 3/4 =', '3 2/4', True), ('6 × 7 =', '40', True)])[0] is None
+    assert shared(security_context, child, [('403 - 187 =', '384', True), ('6 × 7 =', '42', False)])[0] is None   # one miss is not a pattern
+    assert shared(security_context, child, [('12 × 4 =', '50', True), ('9 × 3 =', '20', True)])[0] is None   # nothing code can name
+    # A key that does not hold proves nothing about the child's answer.
+    assert shared(security_context, child, [(question, wrote, True) for question, wrote, _, _ in WORDS], [('3', check) for *_, check in WORDS])[0] is None

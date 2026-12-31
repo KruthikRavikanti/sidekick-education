@@ -17,6 +17,7 @@ from backend.gap.service import authorize
 from . import earlykey, findings, library, need
 from .config import LessonSettings, model_configured
 from .engine import intake
+from .engine.checks import check_fact
 from .frame import build_document, frame_headers
 
 log = logging.getLogger(__name__)
@@ -80,6 +81,30 @@ def need_for_upload(conn, upload_id, now=None):
         return None   # every key says the child's answer holds up: nothing here to follow
     _, item, slips = best
     return {**need.describe(rows[item['subskill_id']], slips, item['problem']), 'problemId': item['ref'], 'settled': settled}
+
+
+def shared_mistake(conn, kid_id, upload_id):
+    """One sentence for the parent when two or more misses on a page come from the same mistake, or None.
+
+    A miss counts only when exactly one known mistake gives just what the child wrote, checked against an answer key that
+    code re-worked. Misses that have nothing to do with each other never get a sentence. No model call."""
+    found = findings.page_findings(conn, kid_id, upload_id, ('math',))
+    missed = [item for item in found['items'] if item['ask']] if found else []
+    if len(missed) < 2:
+        return None
+    asked = {item['ref'] for item in missed}
+    findings.apply_key(found, [entry for ref, entry in found['keys'].items() if ref in asked])
+    counts = {}
+    for item in missed:
+        if item.get('hold') and item['ref'] in found['keys']:
+            continue   # its key does not fit the page
+        sure = item.get('check') and check_fact(item['check']) is True and intake.fits(item)
+        slips = need.slips_in(item['problem'], item['kid_answer'], *((item['answer'], item['check']) if sure else ()))
+        words = need.shared_words(slips[0], item['problem']) if len(slips) == 1 else None
+        if words:
+            counts[words] = counts.get(words, 0) + 1
+    words = max(counts, key=counts.get, default=None)
+    return words.format(count=counts[words]) if words and counts[words] > 1 else None
 
 
 def _card(conn, lesson):

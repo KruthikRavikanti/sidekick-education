@@ -129,7 +129,12 @@ def kid_sent(key: str,request: Request):
 @router.get('/parent/{kid_id}/uploads/{upload_id}')
 def parent_get(kid_id: str,upload_id: str,request: Request):
     security,session,kid_id=scope(request,kid_id)
-    return upload_view(security,kid_id,upload_id,expected_session=session)
+    view=upload_view(security,kid_id,upload_id,expected_session=session)
+    if view["state"] == "completed":
+        from backend.lessons.service import shared_mistake
+        with security.db.transaction() as connection:
+            view["sharedMistake"]=shared_mistake(connection,kid_id,upload_id)
+    return view
 
 
 @router.get('/kid/uploads/{upload_id}/file')

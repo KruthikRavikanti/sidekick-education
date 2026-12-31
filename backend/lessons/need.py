@@ -96,6 +96,20 @@ def label_for(slip, problem=''):
     return f'{first}, {_USED[used]}'
 
 
+def shared_words(slip, problem=''):
+    """What to tell a parent when this mistake shows up in several problems, or None when code has no words for it.
+    Two problems share a mistake when these words are the same. `slip` is (name, words)."""
+    name, words = slip
+    label = label_for(slip, problem)
+    if not label:
+        return None
+    if name in _LABELS or name == 'two_sides_only':
+        return f'The same thing came up in {{count}} problems: {label[0].lower()}{label[1:]}.'
+    if 'where the problem needs' in words:
+        return 'The math is right in {count} of these. Picking what to do is the tricky part.'
+    return 'The math is right in {count} of these, but with a different sign than the one on the page.'
+
+
 _COVERS = {'dividing': r'divid|division|quotient|shar(e|ing)|four operations', 'multiplying': r'multipl|product|equal.groups|times as many|four operations'}
 
 

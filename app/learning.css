@@ -108,6 +108,14 @@
 .homework-check-summary {
   font-weight: 800;
 }
+.homework-details > .homework-shared-mistake {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff6dc;
+  font-weight: 700;
+  line-height: 1.5;
+}
 .homework-more {
   margin: -6px 0 10px;
 }
