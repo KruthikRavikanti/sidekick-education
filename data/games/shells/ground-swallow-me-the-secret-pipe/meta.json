@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.1-4",
+  "title": "Ground, Swallow Me: The Secret Pipe",
+  "emoji": "📣",
+  "premise": "Two people are hiding, each in a hole of their own. They want to tell a secret. They need a pipe that is just long enough.",
+  "idea": "Two people hide under the street or up on lamp posts, and the student pulls out a pipe as long as the way between them. Adding 7 and 2 for −7 and −2 makes a pipe that sticks out of the ground, and the whole town hears the secret.",
+  "author": "Claude (shell)",
+  "shell": "swallowme",
+  "mistake": "adds_on_the_same_side"
+}

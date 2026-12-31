@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.1-5",
+  "title": "Ground, Swallow Me: Deeper, Please",
+  "emoji": "🚧",
+  "premise": "Some moments are so embarrassing that people want to sink into the ground. The night crew makes it happen.",
+  "idea": "A night crew digs holes for embarrassed people. The student pulls the ground to a new level for every term, each day from the level of the day before, so −2 1/2 + 3/4 is worked out by hand on one line. If the half goes back up, the hole is too shallow and the whole street says hi.",
+  "author": "Claude (shell)",
+  "shell": "swallowme",
+  "mistake": "minus_only_on_the_whole"
+}

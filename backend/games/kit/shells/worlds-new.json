@@ -302,6 +302,202 @@
    }
   }
  },
+ "babybeards": {
+  "name": "Baby Beards",
+  "oneLine": "Photo day for baby pirates: grow a beard 15 longer than Bo's, or clip on hair until two beards hang level.",
+  "actions": [
+   "build",
+   "slide",
+   "drag"
+  ],
+  "models": [
+   "bar-model",
+   "part-whole",
+   "equation",
+   "number-line"
+  ],
+  "topics": [
+   "word-problems",
+   "addition",
+   "subtraction",
+   "equations",
+   "comparing"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "sea"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "baby pirate",
+   "parrot"
+  ],
+  "things": [
+   "beard",
+   "tonic bottle",
+   "scissors",
+   "hair piece",
+   "name tag",
+   "measuring tape",
+   "camera"
+  ],
+  "shows": "Two beards are two bars: the shorter one and the difference are together as long as the longer one.",
+  "bestFor": "comparing stories in bars, and number sentences with a ?",
+  "notFor": "sums over 98, times or share stories, three amounts",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": true
+  },
+  "kinds": {
+   "longer": {
+    "does": "Grow a beard that is some longer than the one above it.",
+    "keys": [
+     "kind",
+     "a",
+     "d"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "shorter": {
+    "does": "Grow a beard that is some shorter than the one above it.",
+    "keys": [
+     "kind",
+     "a",
+     "d"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "both": {
+    "does": "Two beards are so long together. Grow the second one.",
+    "keys": [
+     "kind",
+     "all",
+     "a"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "part-whole"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "than": {
+    "does": "One beard is some longer than the other. Hang a number, a ? and a hair piece so both are level.",
+    "keys": [
+     "kind",
+     "n",
+     "d",
+     "who"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "word-problems",
+     "equations",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "under": {
+    "does": "One beard is some shorter than the other. Hang a number, a ? and a hair piece so both are level.",
+    "keys": [
+     "kind",
+     "n",
+     "d",
+     "who"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "word-problems",
+     "equations",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "grew": {
+    "does": "A beard grew in the night. Hang the number, the ? and the piece on before and now.",
+    "keys": [
+     "kind",
+     "n",
+     "d",
+     "who"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "word-problems",
+     "equations"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "balloonzoo": {
   "name": "Balloon Zoo",
   "oneLine": "Balloon animals and a pump: get the roof, hoop or bed ready first, then pop, or it fits.",
@@ -8355,6 +8551,108 @@
     "numbers": [
      "negatives",
      "fractions"
+    ]
+   }
+  }
+ },
+ "swallowme": {
+  "name": "Ground, Swallow Me",
+  "oneLine": "A night crew digs holes for people who had an embarrassing moment, and lays pipes so they can whisper.",
+  "actions": [
+   "slide",
+   "measure"
+  ],
+  "models": [
+   "number-line",
+   "open-jumps"
+  ],
+  "topics": [
+   "negative-numbers",
+   "addition",
+   "subtraction",
+   "fractions",
+   "decimals"
+  ],
+  "numbers": [
+   "negatives",
+   "mixed-numbers",
+   "decimals",
+   "fractions"
+  ],
+  "places": [
+   "underground",
+   "city",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "embarrassed people",
+   "night shift digger"
+  ],
+  "things": [
+   "hole",
+   "trash can",
+   "pipe",
+   "lamp post",
+   "ruler",
+   "subway"
+  ],
+  "shows": "The minus counts for the whole mixed number, and a distance on one side of 0 never passes 0.",
+  "bestFor": "sums of signed fractions and decimals, distance between two signed numbers",
+  "notFor": "levels beyond -4 to 2, tenths, fifths or sixths, multiplying",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "dig": {
+    "does": "Pull the ground to a new level for every term, each day from the level of the day before.",
+    "keys": [
+     "dig",
+     "who"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "negative-numbers",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "negatives",
+     "mixed-numbers",
+     "decimals"
+    ]
+   },
+   "whisper": {
+    "does": "Pull out a pipe as long as the distance between two people under or above the street.",
+    "keys": [
+     "whisper"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "negative-numbers",
+     "subtraction",
+     "length"
+    ],
+    "numbers": [
+     "negatives",
+     "decimals"
     ]
    }
   }

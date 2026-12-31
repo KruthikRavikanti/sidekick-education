@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.OA.A.1-4",
+  "title": "Baby Beards: Level, Please!",
+  "emoji": "📷",
+  "premise": "The parrot only takes a photo when both beards hang level. Who needs the hair piece?",
+  "idea": "Bo's beard is 38 long, and that is 15 longer than Ruby's. Both beards are under a towel. The child hangs the tags 38 and ? on the babies and clips a hair piece of 15 onto one of them, so that both hang level. The picture writes the number sentence by itself: ? + 15 = 38. A child who hears longer and thinks plus clips the piece onto Bo. Then the towels come off, Ruby has 53 and is the longer one, and that is not the story. Later a beard is shorter than the other, or it grew in the night.",
+  "author": "Claude (shell)",
+  "shell": "babybeards",
+  "mistake": "more_always_means_plus"
+}

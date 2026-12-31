@@ -190,7 +190,7 @@ var go = function (line, v) { if (r.kind === 'both') out.push({ tap: line === 'x
       else if (d.y) { s += rides(LEFT, d.y, Math.round(d.y * (1 - gone)), 0, '#d6456b'); if (gone > 0 && gone < 1) for (i = 0; i < 6; i++) { var u = (gone * 2 + i / 6) % 1; s += P.at(22 + 32 * u, 88 - 28 * u - Math.sin(u * Math.PI) * 6, 0.45, granny(0, 'ok', true)); } }
       // who comes out: the guests of the list on their mats, or the rides that wait for them
       if (l === 'x') { if (d.x) s += rides(RIGHT, d.x, back, 1, '#2f8fb3'); }
-      else { a = spots(RIGHT, r.y); w = size(a); if (act) a.forEach(function (q, i) { if (i >= back) s += D.oval(q[0], q[1] - 0.6, q[2] * 0.4, 1.1, '#fff6e6', 'stroke="#b5533c" stroke-width=".4" stroke-dasharray="1 .7"'); }); s += crowd(1, act ? a.slice(0, back) : a, w, w < 4, 'ok');
+      else { a = spots(RIGHT, r.y); w = size(a); if (act) a.forEach(function (q, i) { if (i >= back) s += D.oval(q[0], q[1] - 0.6, q[2] * 0.4, 1.1, '#fff6e6', 'stroke="#b5533c" stroke-width=".35"'); }); s += crowd(1, act ? a.slice(0, back) : a, w, w < 4, 'ok');
         if (help && !act) for (i = 0; i < r.y; i += r.k) { var f = a[i], g = a[i + r.k - 1]; if (f[1] === g[1]) s += D.rect(f[0] - f[2] / 2 + 0.3, f[1] - Math.min(f[3], w * 1.75) - 0.4, g[0] - f[0] + f[2] - 0.6, Math.min(f[3], w * 1.75) + 1, 'none', 1.6, 'stroke="#b5213f" stroke-width=".6"'); } }
       // no ride, or not on the list: they sit down on the mailman
       if (over) { var m = Math.min(over, 60); s += D.rect(LEFT, 66.6, WIDE, 34, '#d9b48a') + mailman(8, LOW + 0.6, 1.3); a = spots(LEFT, m); w = Math.min(size(a), 7.5); s += crowd(2, a.map(function (q) { return [q[0], q[1] - 3.4]; }), w, w < 4.4, 'cross', m <= 24 ? function () { return 'class="k-shake"'; } : null); }

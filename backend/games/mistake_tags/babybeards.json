@@ -1,0 +1,138 @@
+{
+ "2.OA.A.1-3": [
+  {
+   "id": "bars_do_not_match_the_story",
+   "about": "The whole goes on the long bar",
+   "belief": "Draws both numbers as parts and adds them, also when one of them is the whole",
+   "from": "skill map",
+   "game": "story-mole-draw-the-map",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.A.1-2",
+   "comesFromWhy": "The child has to see that a number in the story can be the whole and not one more part.",
+   "examples": [
+    {
+     "problem": "Draw a bar model: 62 kids in all, 35 are girls, the rest are boys. How many boys?",
+     "child": "97",
+     "answer": "27",
+     "check": "62 - 35 = 27"
+    },
+    {
+     "problem": "Draw a bar model for 28 + ? = 51 and solve.",
+     "child": "79",
+     "answer": "23",
+     "check": "51 - 28 = 23"
+    },
+    {
+     "problem": "There are 80 marbles in all. 46 are blue. The others are green. How many are green?",
+     "child": "126 marbles",
+     "answer": "34 marbles",
+     "check": "80 - 46 = 34"
+    }
+   ]
+  },
+  {
+   "id": "difference_taken_as_amount",
+   "about": "15 more than Jo is not just 15",
+   "belief": "Takes the difference for the whole amount: 25 more than Leo's 40 gives a bar of 25",
+   "from": "picked by hand",
+   "newWorld": "Baby Beards",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.A.1-1",
+   "comesFromWhy": "The bar needs as many as the other one first, and then the difference is added to it.",
+   "examples": [
+    {
+     "problem": "Leo has 40 cards. Zoe has 25 more. How many cards does Zoe have? Draw bars.",
+     "child": "25",
+     "answer": "65",
+     "check": "40 + 25 = 65"
+    },
+    {
+     "problem": "Sam has 45 beads. Jay has 20 fewer beads than Sam. How many beads does Jay have?",
+     "child": "20 beads",
+     "answer": "25 beads",
+     "check": "45 - 20 = 25"
+    },
+    {
+     "problem": "The red rope is 23 feet long. The blue rope is 15 feet longer than the red rope. How long is the blue rope?",
+     "child": "15",
+     "answer": "38",
+     "check": "23 + 15 = 38"
+    },
+    {
+     "problem": "Kim is 39 inches tall. Her brother is 18 inches taller. Draw a tape diagram. How tall is he?",
+     "child": "18 inches",
+     "answer": "57 inches",
+     "check": "39 + 18 = 57"
+    }
+   ]
+  }
+ ],
+ "2.OA.A.1-4": [
+  {
+   "id": "unknown_in_the_wrong_place",
+   "about": "The ? goes where the story has its secret",
+   "belief": "Puts the ? at the end as a total, also when the story tells the total: 45 + 27 = ?",
+   "from": "skill map, Eedi 23004",
+   "game": "story-mole-write-it-in-stone",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.A.1-4",
+   "comesFromWhy": "With small numbers the child already has to write 5 + ? = 12 and not 5 + 12 = ?.",
+   "examples": [
+    {
+     "problem": "Write a number sentence with ? for: a shop had 45 apples, sold some, 27 left.",
+     "child": "27 + 45 = ?",
+     "answer": "45 - ? = 27",
+     "check": ""
+    },
+    {
+     "problem": "A shop had 38 apples. It sold some. 13 are left. Which number sentence fits?",
+     "child": "38 + 13 = ?",
+     "answer": "13 + ? = 38",
+     "check": ""
+    },
+    {
+     "problem": "You have 33 and get some. Now 46. Write an equation with a ? for the unknown.",
+     "child": "46 + 33 = ?",
+     "answer": "33 + ? = 46",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "more_always_means_plus",
+   "about": "The word more does not always mean plus",
+   "belief": "Adds when the story says more and takes away when it says less, and does not ask who has more",
+   "from": "picked by hand",
+   "newWorld": "Baby Beards",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.A.1-2",
+   "comesFromWhy": "The child has to know from the story which amount is missing, and not from one word.",
+   "examples": [
+    {
+     "problem": "Max has 38 shells. That is 15 more than Jo has. Write an equation with a ? for Jo's shells.",
+     "child": "38 + 15 = ?",
+     "answer": "? + 15 = 38",
+     "check": ""
+    },
+    {
+     "problem": "A plant is 27 cm tall. It is 14 cm shorter than the fence. Write a number sentence with ? for the fence.",
+     "child": "27 - 14 = ?",
+     "answer": "27 + 14 = ?",
+     "check": ""
+    },
+    {
+     "problem": "Ana had some stickers and got 22 more. Now there are 53. Write a number sentence with ? for the start.",
+     "child": "53 + 22 = ?",
+     "answer": "? + 22 = 53",
+     "check": ""
+    },
+    {
+     "problem": "Tim read 64 pages. He read 25 pages more than Lea. Write a number sentence for Lea's pages.",
+     "child": "64 + 25 = ?",
+     "answer": "64 - 25 = ?",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

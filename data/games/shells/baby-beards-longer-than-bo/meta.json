@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.OA.A.1-3",
+  "title": "Baby Beards: Longer Than Bo",
+  "emoji": "👶",
+  "premise": "Photo day for the baby pirates! Grow Ruby a beard that fits next to Bo's.",
+  "idea": "The bar diagram is made of beards. Bo's beard is 23 long, Ruby's should be 15 longer, and both hang from the same line, drawn to scale with a tie after every ten. The child squirts beard tonic, ten or one at a time, or pulls the beard. A child who takes the 15 as Ruby's whole beard gives her a chin tuft that is shorter than Bo's, and the tape shows where 15 LONGER ends. One round asks for 18 shorter, one for a beard that makes 62 together with Bo's.",
+  "author": "Claude (shell)",
+  "shell": "babybeards",
+  "mistake": "difference_taken_as_amount"
+}
