@@ -1,0 +1,27 @@
+# New versions come as one pull request a month for each group. Security fixes do not wait for that: they come as soon as
+# there is one, once "Dependabot security updates" is on in the repository's settings.
+# The server's Python packages are not here, because Dependabot does not read backend/requirements.lock. The weekly package
+# check does (.github/workflows/packages.yml).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      small-npm-updates:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

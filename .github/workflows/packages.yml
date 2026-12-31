@@ -1,0 +1,39 @@
+name: Package check
+
+# Dependabot reads package-lock.json but not backend/requirements.lock, the file the server's Python packages come from. So
+# this looks through both every week.
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  packages:
+    name: Known security problems
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Look the packages up
+        # Both commands fail when they find something. deploy/watch.py reads what they wrote, and fails if that is not whole.
+        # CVE-2026-137940 has no fixed version. It is in Pillow's ImageMath, which Sidekick does not use.
+        run: |
+          python -m pip install --quiet pip-audit==2.10.1
+          python -m pip_audit --requirement backend/requirements.lock --no-deps --disable-pip --ignore-vuln CVE-2026-137940 --format json --output python-audit.json >/dev/null 2>&1 || true
+          npm audit --json > npm-audit.json 2>/dev/null || true
+      - run: python deploy/watch.py packages python-audit.json npm-audit.json

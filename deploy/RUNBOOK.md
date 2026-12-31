@@ -161,10 +161,8 @@ manifest; the wrapper immediately exercises its restore/integrity path.
 Snapshots are private directories on the environment's separate `backup-data`
 volume, each containing `database.sqlite3`, `uploads/`, and `manifest.json`.
 
-Copy snapshots to the selected encrypted off-site store and schedule regular
-backups only after retention and encryption settings are agreed. A second
-volume on the same host is not disaster recovery. Monitor backup completion and
-free space; no automatic deletion policy is silently chosen here.
+A second volume on the same host is not disaster recovery. The live app also makes
+a copy every night by itself: see "Nightly backups" under Railway below.
 
 Restore into a NEW data directory or volume using the same tested image:
 
@@ -185,13 +183,15 @@ to a new isolated volume and test it before switching traffic.
 ## Release gates and monitoring
 
 Open feature PRs into `staging`, test there, then promote a reviewed PR into
-`main`. Require the `Application checks` and `Container smoke` CI jobs. Configure
+`main`. Require one approval, and the `Application checks`, `Browser journeys` and
+`Container smoke` CI jobs. Configure
 GitHub's `production` environment to require review and restrict its deployment
 branch to `main`; restrict `staging` to its matching branch. The release workflow
 checks the exact commit's successful CI conclusion before packaging it.
 
-Add external uptime monitoring for `/api/ready`, worker health, disk capacity,
-failed/stuck jobs, error rates, and SMTP/model failures. Caddy request access logs
+GitHub asks the live app every ten minutes whether it is well, and tells the
+founders when it is not: see "Alerts" under Railway below. Failed or stuck jobs,
+error rates, and SMTP/model failures are not watched yet. Caddy request access logs
 and Uvicorn access logs are disabled to avoid persisting OAuth codes/query
 strings and private work in general-purpose logs. Add redacted monitoring with
 the selected service rather than turning on raw request/body logging.
@@ -219,7 +219,9 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
 - One API replica only (SQLite). Set `SIDEKICK_PROCESSING_MODE=inline` so the API
   processes uploads itself; a separate worker cannot share the API's volume.
   It then also makes the lesson and the game for a page a parent sent in, and every five minutes it looks for a lesson
-  that was kept for a new day (`backend/lessons/after_upload.py`).
+  that was kept for a new day (`backend/lessons/after_upload.py`). A lesson that a restart cut off is started again a few
+  seconds after the api is back. The app is still away for a minute or so on every api deploy: a volume can only be used by
+  one copy of the api at a time.
 - Railway builds the last Dockerfile stage (`robot`), so the api image has Chromium for game builds and seeding.
   Load the shipped games from the api service's console with
   `nohup python -m backend.games seed --workers 1 > /var/lib/sidekick/seed.log 2>&1 &`. On a 1 GB plan, two workers
@@ -245,3 +247,61 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
 - Use the staging template's values with the Railway web domain in `APP_PUBLIC_URL`,
   `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS` and `GOOGLE_REDIRECT_URI`. Keep
   `SIDEKICK_GAMES_REQUIRE_APPROVAL=true` and use synthetic family data only.
+
+### Nightly backups
+
+The api makes a copy of the database, the families' private files and the lesson pieces built on the server, every night
+from 08:00 UTC (3 or 4 AM in Georgia), or when it starts if the last one was missed. It sends the copy to the `backups`
+storage bucket, reads it back and really restores it into a folder it throws away. Only then does it delete older copies
+(`backend/offsite.py`). The log says `backup made=... checked=restored`, or `backup failed error=...`, and then it tries
+again half an hour later.
+
+- Kept: one copy for each of the last 7 days and one for each of the last 4 weeks. What a family deletes is gone from every
+  copy after about four weeks. The privacy policy has to say so.
+- The bucket is private, but it is in the same Railway account as the app. It covers a broken disk, a bad deploy and a
+  mistake. It does not cover losing the Railway account.
+- While the database and files are copied, nothing else can be saved for a few seconds.
+
+From the api service's console:
+
+```sh
+python -m backend.offsite list
+python -m backend.offsite take
+python -m backend.offsite restore --output /var/lib/sidekick/restored
+```
+
+`restore` never touches the live data. It makes a new folder with `database.sqlite3`, `uploads/` and `kit/`. To switch the
+app to it, set these on the api service and deploy. To go back, put the old values back.
+
+```
+DATABASE_URL=sqlite:////var/lib/sidekick/restored/database.sqlite3
+SIDEKICK_PRIVATE_UPLOAD_DIR=/var/lib/sidekick/restored/uploads
+SIDEKICK_KIT_DIR=/var/lib/sidekick/restored/kit
+```
+
+### Alerts
+
+`.github/workflows/watch.yml` runs `deploy/watch.py` every ten minutes. It opens a GitHub issue, assigned to both founders so
+GitHub emails them, when the app does not answer for three minutes, when the disk is more than 80% full, or when the newest
+backup is a day and a half old. It closes the issue when the problem is gone. GitHub may start a run some minutes late, and
+switches schedules off when the repository had no activity for 60 days (turn it on again under Actions). To see whether the
+emails arrive, run "Watch the app" by hand under Actions with the test box ticked.
+
+### Disk
+
+The volume can grow without a restart (Railway, `api-volume`, Settings, Live resize), up to the plan's limit, and never
+shrink. `/api/ready` adds `"attention": ["disk"]` above 80%.
+
+### Package check
+
+`.github/workflows/packages.yml` looks for known security problems every Monday, in `backend/requirements.lock` and
+`package-lock.json`. To see what it found:
+
+```sh
+pip-audit --requirement backend/requirements.lock --no-deps --disable-pip --ignore-vuln CVE-2026-137940
+npm audit
+```
+
+Python packages are updated by hand: change the version in `backend/requirements.lock` (and the range in `requirements.txt`
+if it is outside it), then run the backend tests. `.github/dependabot.yml` covers the web packages, the GitHub Actions and
+the images.
