@@ -16,7 +16,8 @@ _SWAP = re.compile(r'^(added|subtracted|multiplied|divided)\b.*?\b(?:instead of|
 _USED = {'added': 'not adding', 'subtracted': 'not taking away', 'multiplied': 'not multiplying', 'divided': 'not dividing'}
 _NEEDED = {'adding': 'Adding', 'subtracting': 'Taking away', 'multiplying': 'Multiplying', 'dividing': 'Dividing'}
 # Sharing out ("how much does each one get?"), as against finding how many groups ("how many bags of 5?").
-_SHARING = re.compile(r'\b(shar(e|es|ed|ing)|equally|split|evenly|among|how (much|many)\b[^.?!]*\beach)\b', re.I)
+# "Split between 4 friends" and "split into 4 equal parts" share out. "Split into 3 foot pieces" asks how many fit.
+_SHARING = re.compile(r'\b(shar(e|es|ed|ing)|equally|evenly|among|split\b(?=[^.?!]*\bbetween\b|\s+(up\s+)?into\s+\w+\s+equal\b|\s+\w+\s+ways\b)|how (much|many)\b[^.?!]*\beach)\b', re.I)
 
 # The rest by the slip's name. Each says what to do, never what the child did badly.
 _LABELS = {
@@ -45,6 +46,7 @@ _LABELS = {
     'bigger_denominator': 'More pieces means smaller pieces', 'smaller_numerator': 'Which fraction is bigger',
     'perimeter_instead': 'The space inside, not the edge', 'added_two_sides': 'Area: multiply the sides',
     'area_instead': 'The edge around, not the space inside',
+    'smaller_fraction_first': 'Break open a whole when you need pieces',
     'smaller_from_larger': 'Trade a ten when you need more ones', 'tens_not_reduced': 'After a trade, one less ten',
     'no_carry': 'Carry the ten', 'wrote_both_digits': 'Carry the ten', 'wrote_each_product': 'Carry the ten',
     'one_group_off': 'Counting every group', 'place_value_dropped': 'The tens digit means tens',
@@ -84,7 +86,8 @@ def skill_for(row, slip, problem='', check=''):
         return own
     sign = '÷' if swap[2] == 'dividing' else '×'
     amount = r'(\d+ \d+/\d+|\d+/\d+|\d+(?:\.\d+)?)'
-    found = re.search(amount + r'\s*' + ('[÷]' if sign == '÷' else '[×x*]') + r'\s*' + amount, re.split('[=≈]', check)[0])
+    # "8 / 5" with spaces is a division, "8/5" is one number
+    found = re.search(amount + r'\s*' + (r'(?:÷|(?<=\s)/(?=\s))' if sign == '÷' else '[×x*]') + r'\s*' + amount, re.split('[=≈]', check)[0])
     if not found:
         return own
     a, b = found.groups()

@@ -22,7 +22,7 @@ from backend.gap.config import CONFIG
 from backend.gap.targets import subject_for
 from backend.gap.vision import redact
 
-from .engine.intake import num, rounding_answer, same
+from .engine.intake import bare, num, rounding_answer, same
 
 
 def _decode(value, default=None):
@@ -214,7 +214,7 @@ def apply_key(findings, key_items, refs=None):
         if item is None:
             continue
         get = (lambda name: str(entry.get(name) or '')) if isinstance(entry, dict) else (lambda name: str(getattr(entry, name, '') or ''))
-        item['answer'], item['check'], item['slip'] = get('answer').strip()[:300], get('check').strip()[:300], get('slip').strip()[:300]
+        item['answer'], item['check'], item['slip'] = get('answer').strip()[:300], bare(get('check')).strip()[:300], get('slip').strip()[:300]
         rounded = rounding_answer(item['problem'])
         if rounded is not None:
             # "Round 347 to the nearest hundred" cannot be written as arithmetic, so code works it out from the problem

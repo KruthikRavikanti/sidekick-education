@@ -65,6 +65,7 @@ _WHAT = {
     'perimeter_instead': 'It looks like you added up the edge. This one asks for the space inside.',
     'added_two_sides': 'It looks like you added the two sides. This one asks for the space inside.',
     'area_instead': 'It looks like you found the space inside. This one asks for the edge around.',
+    'smaller_fraction_first': 'It looks like you took the smaller fraction from the bigger one. The order matters here.',
     'smaller_from_larger': 'It looks like you took the smaller digit from the bigger one each time. The order matters here.',
     'tens_not_reduced': 'It looks like you traded a ten, and still counted it.',
     'no_carry': 'It looks like a ten got left behind when you added.',
