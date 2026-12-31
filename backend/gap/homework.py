@@ -548,9 +548,12 @@ def _numbers_can_decide(own, child) -> bool:
 
 
 def _in_doubt(problem) -> bool:
-    """Whether the page reader was unsure of the child's answer itself."""
+    """Whether the page reader was unsure of the child's answer itself. An answer that is a drawing (a shaded bar, a circled
+    picture) is kept as a step, so with nothing written and nothing chosen the steps are the answer."""
     work = problem.get("student_work", {})
-    return any(work.get(key, {}).get("uncertain") for key in ("final_answer", "selected_choice"))
+    answers = [work.get(key) or {} for key in ("final_answer", "selected_choice")]
+    drawn = not any(answer.get("text") for answer in answers)
+    return any(answer.get("uncertain") for answer in answers) or drawn and any(step.get("uncertain") for step in work.get("steps") or [])
 
 
 def _asks_for_form(problem, context) -> bool:

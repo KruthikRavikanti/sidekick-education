@@ -176,8 +176,11 @@ function WorkProgress({ reached, kid = false }: { reached: WorkReached; kid?: bo
   );
 }
 
-/** Whether the child's answer itself was hard to read. Such an answer is never marked wrong. */
-const answerInDoubt = (work: Problem["student_work"]) => work.final_answer.uncertain || work.selected_choice.uncertain;
+/** Whether the child's answer itself was hard to read. Such an answer is never marked wrong. With nothing written and nothing
+ * chosen the answer is a drawing, which is kept as a step (the same rule as _in_doubt in backend/gap/homework.py). */
+const answerInDoubt = (work: Problem["student_work"]) =>
+  work.final_answer.uncertain || work.selected_choice.uncertain ||
+  (!work.final_answer.text && !work.selected_choice.text && work.steps.some((step) => step.uncertain));
 
 const HARD_TO_READ = { key: "unclear", label: "Hard to read", icon: null };
 

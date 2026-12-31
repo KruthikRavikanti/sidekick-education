@@ -807,6 +807,16 @@ def test_a_question_with_many_right_answers_is_not_held_to_the_readers_own_examp
     assert WorkCheck.model_validate(old).one_answer is True
 
 
+def test_a_drawing_that_was_hard_to_see_is_never_marked_wrong_and_an_unsure_step_beside_a_clear_answer_changes_nothing():
+    from backend.gap.homework_models import WorkCheck
+    def said(answer,unsure):
+        page=problem("Shade 3/4 of the bar.",answer)
+        page["student_work"]["steps"]=[{"text":"[2 of 4 parts shaded]","uncertain":unsure}]
+        check=WorkCheck(working="",own_answer="3 parts shaded",one_answer=False,verdict="incorrect",confidence=.9,explanation="",seen_answer=None,reached="most",slip=None,step_marks=[])
+        return settle(ungraded("needs a look"),check,page).correctness
+    assert [said(None,True),said(None,False),said("2/4",True)] == ["ungraded","incorrect","incorrect"]
+
+
 def test_an_answer_that_was_hard_to_read_is_never_marked_wrong():
     from backend.gap.grading import ungraded
     from backend.gap.homework import settle

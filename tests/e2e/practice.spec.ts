@@ -75,8 +75,23 @@ test("a kindergartner hears the card they tap, and never another card", async ({
   await expect.poll(heard).toContain("Count each group. Match it to its number.");
   expect(await tap('[data-piece="L:c1"]')).toEqual([]);
   await page.keyboard.press("Escape");
+  // Two cards in a row: both are said, also the second one, which puts the pair together.
   expect(await tap('[data-piece="R:m1"]')).toEqual(["4"]);
+  expect(await tap('[data-piece="R:m2"]')).toHaveLength(1);
+  await page.keyboard.press("Escape");
+  // One button says the question and every card, and moves nothing.
+  const board = await page.locator(".px-stage").innerHTML();
+  await page.evaluate(() => void (window as unknown as { said: string[] }).said.splice(0));
+  await page.getByRole("button", { name: "Read it to me" }).click();
+  expect((await heard()).length).toBeGreaterThan(4);
+  expect(await page.locator(".px-stage").innerHTML()).toBe(board);
+  // A stray tap on the one button that works skips nothing: it asks first, out loud.
   await page.getByRole("button", { name: "I haven’t learned this yet" }).click();
+  await expect.poll(heard).toContain("Are you sure? You can try it.");
+  await page.getByRole("button", { name: "I’ll try it" }).click();
+  await onStone(page, 0);
+  await page.getByRole("button", { name: "I haven’t learned this yet" }).click();
+  await page.getByRole("button", { name: "I haven’t learned it", exact: true }).click();
   await onStone(page, 1);
   await expect.poll(heard).toContain("Count the sides. Sort the shapes.");
   expect(await tap('[data-piece="c1"]')).toEqual([]);

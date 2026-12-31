@@ -25,23 +25,36 @@ export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis"
 export function quiet() {
   if (canSpeak()) window.speechSynthesis.cancel();
 }
-export function speak(text: string) {
-  if (!canSpeak() || !text) return;
+/** Says one line, or several one after the other. `started` is told which one is being said, and -1 when all are done. */
+export function speak(text: string | string[], started?: (index: number) => void) {
+  const lines = (Array.isArray(text) ? text : [text]).map((line) => line.trim());
+  if (!canSpeak() || !lines.some(Boolean)) return;
   quiet();
-  const line = new SpeechSynthesisUtterance(text);
-  line.lang = "en-US";
-  line.rate = 0.92;
-  window.speechSynthesis.speak(line);
+  lines.forEach((words, index) => {
+    if (!words) return;
+    const line = new SpeechSynthesisUtterance(words);
+    line.lang = "en-US";
+    line.rate = 0.92;
+    if (started) {
+      line.onstart = () => started(index);
+      if (index === lines.length - 1) line.onend = () => started(-1);
+      line.onerror = () => started(-1);
+    }
+    window.speechSynthesis.speak(line);
+  });
 }
 
 /**
  * What a card says when it is tapped. `sayCards` has a line for each card with words, in the order they are listed, and
  * then one for each bin. A picture has no line and stays quiet: naming what it shows would give its match away.
  */
-export function cardLine({ setup, sayCards }: Pick<PracticeQuestion, "setup" | "sayCards">, id: string): string {
+export function cardLine(question: Pick<PracticeQuestion, "setup" | "sayCards">, id: string): string {
+  return question.sayCards?.[cardsWithWords(question).indexOf(id)] ?? "";
+}
+/** The cards and bins that have words, in the order `sayCards` has their lines. */
+export function cardsWithWords({ setup }: Pick<PracticeQuestion, "setup">): string[] {
   const cards: CardData[] = setup.left ? [...setup.left, ...setup.right] : (setup.cards ?? setup.pieces ?? []);
-  const spoken = [...cards, ...((setup.bins ?? []) as CardData[])].filter((item) => item.text);
-  return sayCards?.[spoken.findIndex((item) => item.id === id)] ?? "";
+  return [...cards, ...((setup.bins ?? []) as CardData[])].filter((item) => item.text).map((item) => item.id);
 }
 
 let audio: AudioContext | null = null;
