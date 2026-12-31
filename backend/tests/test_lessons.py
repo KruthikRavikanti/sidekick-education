@@ -1748,7 +1748,9 @@ def test_a_child_with_no_answers_on_their_page_still_gets_a_lesson(family, secur
     assert 'from=unanswered' in capsys.readouterr().out
     # The parent's list says where it came from.
     picker(client); unlock(client)
-    entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
+    history = client.get(f"/api/lessons/parent/{child['id']}/history").json()
+    entry = history['lessons'][0]
+    assert (history['total'], history['watched']) == (1, 0)
     assert entry['fromUnanswered'] is True and entry['fromRightAnswer'] is False
     # Switched off, such a page gets no lesson and no model call, as before.
     monkeypatch.setenv('SIDEKICK_LESSONS_WHEN_UNANSWERED', 'false')
@@ -2085,6 +2087,24 @@ def as_parent(client, child, path):
     select_child(client, child['id'])
     assert response.status_code == 200, response.text
     return response.json()
+
+
+def test_the_childs_home_leads_back_to_a_page_they_just_sent_in(family, security_context, clock):
+    child, client = family
+    look = lambda: client.get('/api/lessons/kid/own-page').json()['page']
+    assert look() is None
+    page_id = sent_by(security_context, upload(security_context, child, state='processing'), 'kid')
+    assert look() == {'uploadId': page_id, 'state': 'reading'}
+    with security_context.db.transaction() as conn:
+        conn.execute("UPDATE homework_uploads SET state='completed',stage='completed',updated_at=? WHERE id=?", (clock.now(), page_id))
+    assert look() == {'uploadId': page_id, 'state': 'ready'}
+    clock.advance(after_upload.OWN_PAGE_SECONDS + 1)
+    assert look() is None
+    # A grown-up's page has a card of its own, and one that could not be read has nothing to lead to.
+    sent_by(security_context, upload(security_context, child), 'parent')
+    assert look() is None
+    sent_by(security_context, upload(security_context, child, state='failed'), 'kid')
+    assert look() is None
 
 
 def test_a_page_a_grown_up_sent_gets_its_lesson_and_game_from_the_server_once(family, security_context, lessons_on, monkeypatch, clock):

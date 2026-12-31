@@ -21,12 +21,14 @@ import { useAccountSession } from "./account-session";
 import type { UploadRecord } from "@/lib/learning-types";
 import {
   isHeifFile,
+  COVERED_TOP,
   normalizeUploadFile,
+  shrinkPhoto,
   PHOTO_ACCEPT,
   WORK_ACCEPT,
 } from "@/lib/upload-files";
 import { GameSuggestion } from "./game-suggestion";
-import { uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
+import { pageSeen, uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
 import { waitForExtras, type Making, type PageExtras } from "@/lib/page-extras";
 import { LessonSuggestion } from "./lesson-suggestion";
 import { PieceFace, PieceShape, useNarrow } from "./puzzle-piece";
@@ -183,12 +185,6 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     setAnswers(undefined);
     setWork(undefined);
     setPhase("upload");
-    if (next.size > limits.maxBytes) {
-      setError(
-        `That file is too large. Choose a file smaller than ${limits.maxBytes / 1024 / 1024} MB.`,
-      );
-      return;
-    }
     if (next.size === 0) {
       setError("That file is empty. Try another photo.");
       return;
@@ -199,6 +195,20 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
     } catch (caught) {
       setError(errorMessage(caught));
       return;
+    }
+    if (selected.size > limits.maxBytes) {
+      // A phone's biggest photos are more than can be sent. They are made smaller here first.
+      setFile(selected);
+      setPreparing(true);
+      const smaller = await shrinkPhoto(selected, limits.maxBytes);
+      if (selectionRef.current !== selection) return;
+      setPreparing(false);
+      if (!smaller) {
+        setFile(null);
+        setError(`That file is too large. Choose a file smaller than ${limits.maxBytes / 1024 / 1024} MB.`);
+        return;
+      }
+      selected = smaller;
     }
     setFile(selected);
     const isPDF = selected.type === "application/pdf";
@@ -427,6 +437,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
 
   // The address names the upload on show, so leaving for its lesson or game and coming back lands here again.
   function showUploadAddress(id: string | null, waiting = false) {
+    if (id && !waiting) pageSeen(id);
     const target = id && waiting ? waitingPage(id) : (uploadPage(id) ?? "/kid/homework");
     if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, "", target);
   }
@@ -604,6 +615,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
                       key={`game:${uploadId}:${round}`}
                       uploadId={uploadId}
                       initial={extras?.game}
+                      hardToRead={result.problems.filter((item) => item.question.uncertain || !item.question.text).length * 2 >= result.problems.length}
                     />
                   </>
                 ) : undefined
@@ -744,6 +756,7 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
                           <p>Your preview will be ready in a moment.</p>
                         </div>
                       ) : preview ? (
+                        <span className="worksheet-preview-frame">
                         <img
                           className="worksheet-preview"
                           src={preview}
@@ -756,7 +769,12 @@ export function WorksheetReader({ initialUploadId, header }: { initialUploadId?:
                             );
                           }}
                         />
+                        {file.type !== "application/pdf" && <span className="worksheet-preview-top" style={{ height: `${COVERED_TOP * 100}%` }} aria-hidden="true" />}
+                        </span>
                       ) : null}
+                      {preview && !preparing && file.type !== "application/pdf" && (
+                        <p className="preview-top-note">We cover the top edge, in case a name is there. Leave a little space above the first problem.</p>
+                      )}
                       <p className="file-caption">
                         {file.name}
                         {pdfPages ? ` · ${pdfPages} ${pdfPages === 1 ? "page" : "pages"}` : ""} ·{" "}

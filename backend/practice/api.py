@@ -1,5 +1,5 @@
 """Practice routes. They reuse the app's cookie, profile version, parent PIN and CSRF boundary."""
-from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi import APIRouter, BackgroundTasks, Query, Request
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
 from backend.processing import processing_mode
@@ -70,8 +70,8 @@ def my_answers(test_id: str, request: Request):
 
 
 @router.get('/parent/{kid_id}/tests')
-def parent_tests(kid_id: str, request: Request, grade: str | None = None):
-    return service.parent_tests(get_security(request), kid_id, require_parent(request), grade)
+def parent_tests(kid_id: str, request: Request, grade: str | None = None, limit: int = Query(60, ge=1, le=2000)):
+    return service.parent_tests(get_security(request), kid_id, require_parent(request), grade, limit)
 
 
 @router.post('/parent/{kid_id}/tests')

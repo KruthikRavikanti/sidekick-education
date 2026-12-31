@@ -293,3 +293,10 @@ def test_retry_never_offers_a_game_excluded_by_current_settings(family, security
         with security_context.db.transaction() as conn:
             conn.execute('UPDATE game_versions SET status=? WHERE id=?', ('retired' if change == 'retired' else 'verified', version))
     assert picked(client, request_key) == {'ready': False}
+
+
+def test_the_button_is_offered_only_with_a_game_behind_it(family, security_context, games_on):
+    _, client = family
+    assert client.get('/api/games/kid/practice').json() == {'enabled': True, 'items': [], 'next': False}
+    store_for(security_context, MATH[0])
+    assert client.get('/api/games/kid/practice').json()['next'] is True

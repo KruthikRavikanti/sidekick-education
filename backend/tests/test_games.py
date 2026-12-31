@@ -543,6 +543,11 @@ def test_play_frame_finish_and_parent_history(family, security_context, games_on
     history = client.get(f"/api/games/parent/{child['id']}/history").json()
     assert history['runs'][0]['title'] == "Froggy's Bridge" and history['runs'][0]['solo'] == {'solved': True, 'firstTry': True, 'attempts': 1, 'mistakes': []}
     assert history['runs'][0]['hints'] == 1
+    # The counts are of every game, whatever the list holds.
+    with security_context.db.transaction() as conn:
+        conn.execute('INSERT INTO game_runs SELECT ?,kid_id,upload_id,game_version_id,subskill_id,seed,?,?,NULL,started_at+1,NULL FROM game_runs', (key(), 'y' * 32, 'in_progress'))
+    assert len(client.get(f"/api/games/parent/{child['id']}/history?limit=1").json()['runs']) == 1
+    assert {name: client.get(f"/api/games/parent/{child['id']}/history?limit=1").json()[name] for name in ('total', 'finished', 'firstTry')} == {'total': 2, 'finished': 1, 'firstTry': 1}
 
 
 def test_sibling_and_other_account_cannot_reach_a_run(family, security_context, games_on, client_factory):

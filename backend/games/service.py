@@ -234,9 +234,9 @@ def practice(security, kid_id, active):
     """
     settings = GameSettings.from_env()
     if not settings.enabled:
-        return dict(enabled=False, items=[])
+        return dict(enabled=False, items=[], next=False)
     with security.db.transaction() as conn:
-        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings, half_played=True))
+        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings, half_played=True), next=_next(conn, security, kid_id, active, settings) is not None)
 
 
 def _half_played(conn, kid_id, version, now):
@@ -272,6 +272,8 @@ def suggestion(security, kid_id, upload_id, active):
         target, version, reason, since = _pick(conn, security, kid_id, upload_id, active, settings)
         version = _fresh(conn, kid_id, version, settings, since)
         if not target:
+            if reason == 'no_supported_skill':
+                note('page matched no skill')   # how often a child gets nothing made from their page
             return {**off, 'enabled': True, 'state': 'none', 'reason': reason}
         now, skill = security.clock.now(), target['subskill_id']
         # Only a run of the game on offer can be picked up again.
@@ -399,9 +401,42 @@ def _finished_today(conn, kid_id, now):
     return done
 
 
+def _next(conn, security, kid_id, active, settings):
+    """The (skill, game) "Play my next game" opens, or None: the child's practice ranking, then their grade's catalog order.
+    What was finished today waits until everything else is. Each new day starts at the front again, because a skill gets on
+    track by games done well on two different days."""
+    done, again = _finished_today(conn, kid_id, security.clock.now()), None
+    for item in _practice_items(conn, security, kid_id, active, settings, limit=None):
+        target = get_subskill(conn, item['targetSkill']['id'])
+        version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
+        if target['subskill_id'] not in done:
+            return target, version
+        again = again or (target, version)
+
+    profile = security.owned_kid(conn, active.account_id, kid_id)
+    # The child's grade, and in high school its usual course and reading band (Geometry and 9-10 in grade 10).
+    labels = {subject: grade_labels(subject, profile['grade']) for subject in ('Math', 'Reading/ELA')}
+    if any(labels.values()):
+        # SQL ordering by ids would change the authored curriculum order.
+        rows = json.loads(DEFAULT_CATALOG.read_text())
+        for subject in ('Math', 'Reading/ELA'):
+            for row in rows:
+                if row['subject'] != subject or str(row['grade']) not in labels[subject]:
+                    continue
+                target = get_subskill(conn, row['subskill_id'])
+                if not target or not target['active'] or target['subject'] != subject or str(target['grade']) not in labels[subject]:
+                    continue
+                if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
+                    continue
+                version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
+                if version and target['subskill_id'] not in done:
+                    return target, version
+                again = again or (version and (target, version))
+    return again or None   # everything there is has been played today
+
+
 def next_game(security, kid_id, body, active):
-    """Use the child's practice ranking, then their grade's catalog order. What was finished today waits until everything else is.
-    Each new day starts at the front again, because a skill gets on track by games done well on two different days."""
+    """Start the game `_next` picks."""
     settings = GameSettings.from_env()
     if not settings.enabled:
         raise AccountError('not_found', 'Games are not turned on.', 404)
@@ -420,36 +455,8 @@ def next_game(security, kid_id, body, active):
                 return _run_view(conn, earlier)
             return dict(ready=False)
 
-        done, again = _finished_today(conn, kid_id, security.clock.now()), None
-        for item in _practice_items(conn, security, kid_id, active, settings, limit=None):
-            target = get_subskill(conn, item['targetSkill']['id'])
-            version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
-            if target['subskill_id'] not in done:
-                return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
-            again = again or (target, version)
-
-        profile = security.owned_kid(conn, active.account_id, kid_id)
-        # The child's grade, and in high school its usual course and reading band (Geometry and 9-10 in grade 10).
-        labels = {subject: grade_labels(subject, profile['grade']) for subject in ('Math', 'Reading/ELA')}
-        if any(labels.values()):
-            # SQL ordering by ids would change the authored curriculum order.
-            rows = json.loads(DEFAULT_CATALOG.read_text())
-            for subject in ('Math', 'Reading/ELA'):
-                for row in rows:
-                    if row['subject'] != subject or str(row['grade']) not in labels[subject]:
-                        continue
-                    target = get_subskill(conn, row['subskill_id'])
-                    if not target or not target['active'] or target['subject'] != subject or str(target['grade']) not in labels[subject]:
-                        continue
-                    if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
-                        continue
-                    version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
-                    if version and target['subskill_id'] not in done:
-                        return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
-                    again = again or (version and (target, version))
-        if again:   # everything there is has been played today
-            return _start_selected(conn, security, kid_id, *again, request_key, resume=True)
-        return dict(ready=False)
+        picked = _next(conn, security, kid_id, active, settings)
+        return _start_selected(conn, security, kid_id, *picked, request_key, resume=True) if picked else dict(ready=False)
 
 
 def run_view(security, kid_id, run_id, active):
@@ -486,11 +493,14 @@ def finish(security, kid_id, run_id, body, active):
         return _run_view(conn, run)
 
 
-def history(security, kid_id, active):
+def history(security, kid_id, active, limit=50):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
         rows = conn.execute("""SELECT r.*, v.title, v.emoji FROM game_runs r JOIN game_versions v ON v.id=r.game_version_id
-            WHERE r.kid_id=? ORDER BY r.started_at DESC LIMIT 50""", (kid_id,)).fetchall()
+            WHERE r.kid_id=? ORDER BY r.started_at DESC,r.id LIMIT ?""", (kid_id, limit)).fetchall()
+        # Of every game, not only the ones listed.
+        totals = conn.execute("""SELECT COUNT(*) AS total, COALESCE(SUM(status='completed'),0) AS finished,
+            COALESCE(SUM(json_extract(result_json,'$.solo.firstTry')=1),0) AS firstTry FROM game_runs WHERE kid_id=?""", (kid_id,)).fetchone()
         out = []
         for row in rows:
             subskill = get_subskill(conn, row['subskill_id'])
@@ -500,7 +510,7 @@ def history(security, kid_id, active):
                             targetSkill=skill_view(subskill) if subskill else None,
                             solo=dict(solved=bool(solo.get('solved')), firstTry=bool(solo.get('firstTry')), attempts=int(solo.get('attempts') or 0), mistakes=list(solo.get('mistakes') or [])[:6]) if solo else None,
                             hints=sum(int(item.get('hints') or 0) for item in result.get('rounds', []))))
-        return dict(enabled=GameSettings.from_env().enabled, runs=out)
+        return dict(enabled=GameSettings.from_env().enabled, runs=out, **dict(totals))
 
 
 # ------------------------------------------------------------------ review gate

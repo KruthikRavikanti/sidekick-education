@@ -28,6 +28,8 @@ export type GameSuggestionData = {
 export type GamePractice = {
   enabled: boolean;
   items: { targetSkill: GameSkill; game: GameCard }[];
+  // Whether "Play my next game" has a game to open.
+  next?: boolean;
 };
 export type GameSolo = {
   solved: boolean;

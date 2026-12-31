@@ -215,6 +215,21 @@ def _added_page(conn, kid_id, now):
         ORDER BY created_at DESC,id LIMIT 1""", (kid_id, now - SHOWN_DAYS * 24 * 3600)).fetchone()
 
 
+OWN_PAGE_SECONDS = 3600   # how long after it was read the child's home still leads to a page they sent in themselves
+
+
+def own_page(security, kid_id, active):
+    """For the child's home: the newest page they sent in themselves, while it is being read and for an hour after. A child who
+    leaves the reading screen has no other way back to it."""
+    with security.db.transaction() as conn:
+        authorize(security, conn, kid_id, active, 'kid')
+        row = conn.execute("""SELECT id,state,updated_at FROM homework_uploads WHERE kid_id=? AND COALESCE(sent_by,'kid')='kid' AND stage!='deleting'
+            ORDER BY created_at DESC,id LIMIT 1""", (kid_id,)).fetchone()
+    if not row or row['state'] == 'failed' or row['updated_at'] < security.clock.now() - OWN_PAGE_SECONDS:
+        return dict(page=None)
+    return dict(page=dict(uploadId=row['id'], state='ready' if row['state'] == 'completed' else 'reading'))
+
+
 def lesson_on_card(conn, kid_id, now):
     """The lesson the "Your grown-up added a page" card is offering, so the rest of the child's home does not offer it twice."""
     upload = _added_page(conn, kid_id, now)

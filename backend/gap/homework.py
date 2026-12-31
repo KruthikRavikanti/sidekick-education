@@ -18,8 +18,8 @@ from backend.provider import ExtractionError, model_for
 from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
-from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
-from .upload_status import OURS_TO_FIX, upload_status
+from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, reading_copy, save_bytes
+from .upload_status import NO_PROBLEMS, OURS_TO_FIX, upload_status
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -129,11 +129,21 @@ def upload_view(security, kid_id, upload_id, *, expected_session=None, include_a
     return result
 
 
-def list_uploads(security, kid_id, expected_session=None):
+def family_space(connection, security, kid_id):
+    """How full the family's space for pages is, from 0 to 1, or None when it has no limit."""
+    from backend.usage import Limits
+    limit = Limits.from_env(security).storage_bytes
+    used = connection.execute("""SELECT COALESCE(SUM(u.stored_bytes),0) FROM homework_uploads u JOIN kid_profiles k ON k.id=u.kid_id
+        WHERE k.account_id=(SELECT account_id FROM kid_profiles WHERE id=?)""", (kid_id,)).fetchone()[0]
+    return min(1, used / limit) if limit else None
+
+
+def list_uploads(security, kid_id, expected_session=None, limit=100):
     with security.db.transaction() as connection:
         assert_scope(security, connection, kid_id, expected_session)
-        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
-        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]
+        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT ?", (kid_id, limit)).fetchall()
+        total = connection.execute("SELECT COUNT(*) FROM homework_uploads WHERE kid_id=?", (kid_id,)).fetchone()[0]
+        return {"total": total, "space": family_space(connection, security, kid_id), "uploads": [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]}
 
 
 def _existing_upload(connection,kid_id,digest,idempotency_key):
@@ -191,6 +201,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
             return upload_view(security,kid_id,existing_id,expected_session=None)
         return await resume_upload(security, kid_id, existing_id, extractor=extractor, expected_session=None, adapter=adapter, raise_extraction_errors=raise_extraction_errors)
     pages = [prepared_image] if prepared_image is not None else await run_in_threadpool(prepare_pages, data, mime)
+    pages = [await run_in_threadpool(reading_copy, page) for page in pages]
     references = []
     try:
         references.append(await run_in_threadpool(save_bytes, security, data))
@@ -301,7 +312,7 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         if nothing_found:
             if row["mime"] == "application/pdf":
                 raise ExtractionError("no_problems_in_pdf", "We couldn’t find any problems in this PDF. Check that it’s the right one, or take a photo of the page.", 422)
-            raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
+            raise ExtractionError("no_questions", NO_PROBLEMS, 422)
         with security.db.transaction() as connection:
             _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
             extraction = aggregate_pages(pages,source)

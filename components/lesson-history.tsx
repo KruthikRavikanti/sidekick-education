@@ -10,6 +10,7 @@ import { parentLesson } from "@/lib/parent-links";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
 import { testDay } from "./practice/parent-tests";
+import { ShowMore } from "./show-more";
 
 function day(value: number) {
   const date = new Date(value * 1000);
@@ -60,15 +61,19 @@ export function ParentLessonHistory({
   const [today, setToday] = useState<LessonsToday | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { reconnecting } = useAccountSession();
+  // The counts are of every lesson; the list holds the newest ones until more are asked for.
+  const [totals, setTotals] = useState({ total: 0, watched: 0 });
+  const [limit, setLimit] = useState(50);
   useEffect(() => {
     const request = new AbortController();
-    void api<{ enabled: boolean; lessons: LessonHistoryItem[]; today?: LessonsToday | null }>(
-      `/api/lessons/parent/${encodeURIComponent(kidId)}/history`,
+    void api<{ enabled: boolean; lessons: LessonHistoryItem[]; today?: LessonsToday | null; total: number; watched: number }>(
+      `/api/lessons/parent/${encodeURIComponent(kidId)}/history?limit=${limit}`,
       { signal: request.signal },
     )
       .then((result) => {
         if (request.signal.aborted) return;
         setLessons(result.lessons);
+        setTotals({ total: result.total, watched: result.watched });
         setEnabled(result.enabled);
         setToday(result.today ?? null);
       })
@@ -77,7 +82,7 @@ export function ParentLessonHistory({
       });
     return () => request.abort();
     // Without the list yet, look again once Sidekick is back.
-  }, [kidId, !lessons && reconnecting]);
+  }, [kidId, limit, !lessons && reconnecting]);
 
   if (!lessons)
     return error ? <FormError message={error} /> : <p className="dashboard-loading" role="status">Gathering the little details…</p>;
@@ -93,7 +98,7 @@ export function ParentLessonHistory({
         </div>
       </section>
     );
-  const watched = lessons.filter((item) => item.watched > 0).length;
+  const { total, watched } = totals;
   const name = profile?.firstName;
   const about =
     "Each lesson is made from a question on your child’s own page or a practice test. Watching one is practice: it never changes a skill by itself.";
@@ -110,8 +115,8 @@ export function ParentLessonHistory({
           </div>
           <dl className="portal-stats" aria-label="Lessons so far">
             <div className="portal-stat">
-              <dt>{lessons.length === 1 ? "lesson made" : "lessons made"}</dt>
-              <dd>{lessons.length}</dd>
+              <dt>{total === 1 ? "lesson made" : "lessons made"}</dt>
+              <dd>{total}</dd>
             </div>
             <div className="portal-stat portal-stat-track">
               <dt>watched to the end</dt>
@@ -172,6 +177,7 @@ export function ParentLessonHistory({
             ))}
           </ul>
         )}
+        <ShowMore shown={lessons.length} total={total} what="lessons" onMore={() => setLimit(limit + 50)} />
       </section>
     </>
   );

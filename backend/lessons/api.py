@@ -1,5 +1,5 @@
 """Lesson routes. They reuse the app's cookie, profile version and CSRF boundary."""
-from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi import APIRouter, BackgroundTasks, Query, Request
 from fastapi.responses import JSONResponse, Response
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
@@ -61,6 +61,11 @@ def added(request: Request, background: BackgroundTasks):
     return result
 
 
+@router.get('/kid/own-page')
+def own_page(request: Request):
+    return after_upload.own_page(*kid_context(request))
+
+
 @router.get('/kid/{lesson_id}')
 def lesson(lesson_id: str, request: Request):
     security, kid_id, active = kid_context(request)
@@ -81,8 +86,8 @@ def finish(lesson_id: str, body: FinishRequest, request: Request):
 
 
 @router.get('/parent/{kid_id}/history')
-def history(kid_id: str, request: Request):
-    return service.history(get_security(request), kid_id, require_parent(request))
+def history(kid_id: str, request: Request, limit: int = Query(50, ge=1, le=2000)):
+    return service.history(get_security(request), kid_id, require_parent(request), limit)
 
 
 @router.get('/parent/{kid_id}/made/{upload_id}')

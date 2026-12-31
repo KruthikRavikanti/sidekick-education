@@ -231,6 +231,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .preview-toolbar { padding: 0 2px 10px; }
 .preview-toolbar > span { font: 500 16px/1 var(--text); }
 .worksheet-preview, .pdf-preview { border: 0; border-radius: 10px; background: var(--sand); }
+/* The strip that is covered before anything reads the photo, shown where it will be. */
+.worksheet-preview-frame { position: relative; display: block; width: fit-content; max-width: 100%; margin: 0 auto; }
+.worksheet-preview-frame .worksheet-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: 340px; margin: 0; }
+.worksheet-preview-top { position: absolute; inset: 0 0 auto; border-radius: 10px 10px 0 0; border-bottom: 2px dashed var(--orange); background: rgb(255 255 255 / 0.92); }
+.preview-top-note { margin: 12px 0 0; font-size: 16px; }
+.kid-results-top-note { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; background: #fff; font: 400 17px/1.4 var(--text); }
 .file-caption { margin: 10px 0 0; font-size: 15px; }
 .upload-card .error-message { margin: 14px 0 0; background: #fff; box-shadow: none; }
 .upload-card .error-message :is(strong, p) { color: #7a2f14; font-size: 16px; }
@@ -362,6 +368,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .results-kid .lesson-suggestion h2, .results-kid .game-suggestion h2 { margin: 0; color: #fff; font-size: 32px; line-height: 1.08; letter-spacing: -0.03em; }
 .results-kid .lesson-suggestion-copy > p:not(.account-eyebrow), .results-kid .game-suggestion-copy > p:not(.account-eyebrow), .results-kid .game-suggestion .game-suggestion-copy > p:not(.account-eyebrow) { margin: 0; color: var(--on-forest) !important; font: 400 17px/1.4 var(--text); }
 .results-kid :is(.lesson-suggestion-actions, .game-suggestion-actions) { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+.results-kid .game-suggestion-actions.game-suggestion-two { grid-column: 1 / -1; grid-row: auto; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .results-kid .lesson-suggestion .button.primary, .results-kid .game-suggestion .button.primary { min-width: 132px; min-height: 58px; padding: 0 24px; gap: 10px; border-radius: 14px; background: var(--lime-bright); color: var(--ink); font: 500 19px/1 var(--text); }
 .results-kid .lesson-suggestion .button.primary:hover:not(:disabled), .results-kid .game-suggestion .button.primary:hover:not(:disabled) { background: var(--sun); }
 .results-kid .game-suggestion .account-error { grid-column: 1 / -1; }

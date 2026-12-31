@@ -3,6 +3,18 @@ export function uploadPage(uploadId: string | null | undefined): string | null {
   return uploadId ? `/kid/homework?upload=${encodeURIComponent(uploadId)}` : null;
 }
 
+const SEEN = "sidekick:page-seen";
+
+/** The newest upload whose results this tab has shown, so the child's home does not announce it again. */
+export function pageSeen(uploadId?: string): string | null {
+  try {
+    if (uploadId) sessionStorage.setItem(SEEN, uploadId);
+    return sessionStorage.getItem(SEEN);
+  } catch {
+    return null;
+  }
+}
+
 /** The same page while its lesson and game are still being made: opened again, it goes back to waiting for them. */
 export function waitingPage(uploadId: string): string {
   return `${uploadPage(uploadId)}&wait=1`;

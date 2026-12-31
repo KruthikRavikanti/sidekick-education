@@ -39,6 +39,7 @@ from .gap.uploads import router as homework_router
 from .games.api import router as games_router
 from .lessons.api import router as lessons_router
 from .practice.api import router as practice_router
+from .gap.upload_status import NO_PROBLEMS
 from .gap.homework import hand_back, persist_ingest, resume_upload
 from .gap.storage import OPENING, max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -48,7 +49,9 @@ MAX_PIXELS = 25_000_000
 # A photo above this is halved on the way in, so it needs no more memory than the photos below it. Half of it is still
 # about as much as the reader looks at.
 FULL_SIZE_PIXELS = 24_000_000
-Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+# A JPEG can be opened at half its size, so a phone's 48 and 50 megapixel photos fit too.
+JPEG_PIXELS = 51_000_000
+Image.MAX_IMAGE_PIXELS = JPEG_PIXELS
 register_heif_opener(thumbnails=False, depth_images=False, aux_images=False, decode_threads=2)
 MIME_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP",
                 "image/heic": "HEIF", "image/heif": "HEIF",
@@ -240,7 +243,8 @@ TOO_BIG_TO_OPEN = "This photo is too big to open. Take a screenshot of it, and u
 
 
 def _check_size(image):
-    if image.width * image.height > MAX_PIXELS:
+    # A JPEG is opened at half its size when it is large, so a 48 megapixel one fits in memory. A PNG, WebP or HEIC can't be.
+    if image.width * image.height > (JPEG_PIXELS if image.format in {"JPEG", "MPO"} else MAX_PIXELS):
         raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400)
     if min(image.size) < 64:
         raise ExtractionError("invalid_image", "This picture is too small to read. Choose a bigger one.", 400)
@@ -257,7 +261,10 @@ def prepare_image(data: bytes, mime: str) -> bytes:
         with OPENING, warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(data)) as image:
-                if image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
+                # "MPO" is a JPEG with a second picture behind the photo (some phones add depth or brightness). The first one is the photo.
+                if image.format == "MPO" and mime == "image/jpeg":
+                    image.seek(0)
+                elif image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
                     raise ValueError
                 _check_size(image)
                 image.verify()
@@ -376,11 +383,11 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
                 idempotency_key=request.headers.get("Idempotency-Key"), raise_extraction_errors=True)
         except ExtractionError as exc:
             if exc.code == "no_questions":
-                raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422) from None
+                raise ExtractionError("unreadable_page", NO_PROBLEMS, 422) from None
             raise
         result = stored.get("extraction")
         if not result or not result.get("problems"):
-            raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
+            raise ExtractionError("unreadable_page", NO_PROBLEMS, 422)
         response = ExtractionResponse.model_validate(result)
         security = get_security(request)
         analysis_adapter = getattr(request.app.state, "gap_adapter", None)

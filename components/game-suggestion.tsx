@@ -1,20 +1,61 @@
 "use client";
 
 import { ArrowRight, LoaderCircle, Play } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
-import { gamePage } from "@/lib/kid-links";
+import { gamePage, practiceGrade } from "@/lib/kid-links";
+import { PUZZLE_GRADES } from "@/lib/practice-types";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
+import { loadPractice } from "./keep-practicing";
+import { useNextGame } from "./next-game";
 import { useStartPuzzles } from "./practice/start";
 
 type GameSuggestionProps = {
   uploadId: string;
   // What is already known when the page opens, so the card is there from the first moment.
   initial?: GameSuggestionData | null;
+  // Half or more of the page's questions could not be read for sure.
+  hardToRead?: boolean;
 };
+
+/** A page that matched no skill has no lesson and no game of its own. There is still something to do. */
+function PlayAnyway({ hardToRead }: { hardToRead: boolean }) {
+  const { session } = useAccountSession();
+  const grade = session?.activeKid?.grade ?? "";
+  const { play, finding, message } = useNextGame();
+  const [hasNext, setHasNext] = useState(false);
+  const puzzles = PUZZLE_GRADES.includes(grade);
+  useEffect(() => {
+    const request = new AbortController();
+    void loadPractice(request.signal)
+      .then((found) => { if (!request.signal.aborted) setHasNext(found.next === true); })
+      .catch(() => undefined);
+    return () => request.abort();
+  }, []);
+  if (!hasNext && !puzzles) return null;
+  return (
+    <section className="game-suggestion" aria-label="Something to play">
+      <span className="game-suggestion-art" aria-hidden="true">🎮</span>
+      <div className="game-suggestion-copy">
+        <h2>Want to play while you’re here?</h2>
+        <p>{hardToRead ? "Some of your page was hard to read. A brighter photo may help." : "We read your page."}</p>
+        {message ? <p role="status">{message}</p> : null}
+        <div className="game-suggestion-actions game-suggestion-two">
+          {hasNext && (
+            <button className="button primary" disabled={finding} onClick={() => void play()}>
+              {finding ? "Finding your game…" : "Play my next game"}
+            </button>
+          )}
+          {puzzles && <Link className={`button ${hasNext ? "secondary" : "primary"}`} href={practiceGrade(grade)} prefetch={false}>10 puzzles</Link>}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: string } }) {
   const { start, busy, dialog } = useStartPuzzles();
@@ -47,7 +88,7 @@ function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: stri
   );
 }
 
-function GameSuggestionContent({ uploadId, initial }: GameSuggestionProps) {
+function GameSuggestionContent({ uploadId, initial, hardToRead = false }: GameSuggestionProps) {
   const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(initial ?? null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -187,11 +228,12 @@ function GameSuggestionContent({ uploadId, initial }: GameSuggestionProps) {
         </div>
       </section>
     );
+  if (suggestion.reason === "no_supported_skill") return <PlayAnyway hardToRead={hardToRead} />;
   // No game now or on its way: puzzles on the same skill are the next thing to do.
   return suggestion.puzzles ? <PuzzleSuggestion puzzles={suggestion.puzzles} /> : null;
 }
 
-export function GameSuggestion({ uploadId, initial }: GameSuggestionProps) {
+export function GameSuggestion({ uploadId, initial, hardToRead }: GameSuggestionProps) {
   const { session } = useAccountSession();
   if (session?.mode !== "kid") return null;
   return (
@@ -199,6 +241,7 @@ export function GameSuggestion({ uploadId, initial }: GameSuggestionProps) {
       key={`${session.activeKidProfileId}:${uploadId}`}
       uploadId={uploadId}
       initial={initial}
+      hardToRead={hardToRead}
     />
   );
 }

@@ -42,7 +42,7 @@ def seen_only(security, child, skill):
 
 def test_the_list_is_empty_until_work_is_uploaded_and_a_person_has_approved_a_game(family, security_context, games_on):
     child, client = family
-    assert practice(client) == {'enabled': True, 'items': []}
+    assert practice(client) == {'enabled': True, 'items': [], 'next': False}
     upload(security_context, child)
     version_id = store(security_context)  # written and checked, but not approved by a person
     assert practice(client)['items'] == []
@@ -154,7 +154,7 @@ def test_a_gap_closed_by_newer_work_leaves_the_list_and_switching_games_off_empt
     add_upload(security_context, child, ['incorrect'])
     assert len(practice(client)['items']) == 1
     monkeypatch.setenv('SIDEKICK_GAMES_ENABLED', 'false')
-    assert practice(client) == {'enabled': False, 'items': []}
+    assert practice(client) == {'enabled': False, 'items': [], 'next': False}
     assert start(client, FRACTIONS).status_code == 404
 
 

@@ -7,6 +7,7 @@ import type { KidProfile } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
+import { ShowMore } from "./show-more";
 
 function day(value: number) {
   const date = new Date(value * 1000);
@@ -40,6 +41,9 @@ export function ParentGameHistory({
   const [enabled, setEnabled] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { reconnecting } = useAccountSession();
+  // The counts are of every game; the list holds the newest ones until more are asked for.
+  const [totals, setTotals] = useState({ total: 0, finished: 0, firstTry: 0 });
+  const [limit, setLimit] = useState(50);
   const [review, setReview] = useState<{
     reviewer: boolean;
     waiting?: number;
@@ -47,13 +51,14 @@ export function ParentGameHistory({
   } | null>(null);
   useEffect(() => {
     const request = new AbortController();
-    void api<{ enabled: boolean; runs: GameHistoryItem[] }>(
-      `/api/games/parent/${encodeURIComponent(kidId)}/history`,
+    void api<{ enabled: boolean; runs: GameHistoryItem[]; total: number; finished: number; firstTry: number }>(
+      `/api/games/parent/${encodeURIComponent(kidId)}/history?limit=${limit}`,
       { signal: request.signal },
     )
       .then((result) => {
         if (request.signal.aborted) return;
         setRuns(result.runs);
+        setTotals({ total: result.total, finished: result.finished, firstTry: result.firstTry });
         setEnabled(result.enabled);
       })
       .catch((caught) => {
@@ -71,7 +76,7 @@ export function ParentGameHistory({
       .catch(() => undefined);
     return () => request.abort();
     // Without the list yet, look again once Sidekick is back.
-  }, [kidId, !runs && reconnecting]);
+  }, [kidId, limit, !runs && reconnecting]);
 
   if (!runs)
     return error ? <FormError message={error} /> : <p className="dashboard-loading" role="status">Gathering the little details…</p>;
@@ -87,8 +92,7 @@ export function ParentGameHistory({
         </div>
       </section>
     );
-  const finished = runs.filter((item) => item.status === "completed").length;
-  const firstTry = runs.filter((item) => item.solo?.firstTry).length;
+  const { total, finished, firstTry } = totals;
   return (
     <>
       {profile && (
@@ -181,6 +185,7 @@ export function ParentGameHistory({
             ))}
           </ul>
         )}
+        <ShowMore shown={runs.length} total={total} what="games" onMore={() => setLimit(limit + 50)} />
       </section>
     </>
   );

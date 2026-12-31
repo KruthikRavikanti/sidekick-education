@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Camera, ChevronLeft, Play } from "lucide-react";
-import { APIError, errorMessage } from "@/lib/account-api";
 import { AccountShell, FormError, TopBar, useSwitchProfile } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
-import { KeepPracticing, startNextGame } from "./keep-practicing";
-import { PageAdded } from "./page-added";
+import { KeepPracticing } from "./keep-practicing";
+import { useNextGame } from "./next-game";
+import { OwnPage, PageAdded } from "./page-added";
 import { PracticeCard, SentPuzzles, usePracticeHome } from "./practice/home";
 import { PieceFace, PieceShape, useNarrow } from "./puzzle-piece";
 import { WorksheetReader } from "./worksheet-reader";
@@ -17,61 +16,28 @@ import { finishTour } from "./tour";
 function KidContent() {
   const { session } = useAccountSession();
   const child = session!.activeKid!;
-  const router = useRouter();
   const puzzles = usePracticeHome();
   const narrow = useNarrow();
   const young = ["K", "1", "2"].includes(child.grade);
-  const [finding, setFinding] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const controller = useRef<AbortController | null>(null);
-  const inFlight = useRef(false);
-
-  useEffect(() => {
-    const request = new AbortController();
-    controller.current = request;
-    return () => { request.abort(); controller.current = null; };
-  }, []);
-
-  async function playNext() {
-    const signal = controller.current?.signal;
-    if (inFlight.current || !signal || signal.aborted) return;
-    inFlight.current = true;
-    setFinding(true);
-    setMessage(null);
-    let navigating = false;
-    try {
-      const runId = await startNextGame(signal);
-      if (signal.aborted) return;
-      if (runId) {
-        navigating = true;
-        router.push(`/kid/games/${encodeURIComponent(runId)}`);
-      } else {
-        setMessage("No new game yet. Snap a page and we'll make one!");
-      }
-    } catch (caught) {
-      // A child gets a kind line, not the server's reason. A lost connection says so.
-      if (!signal.aborted)
-        setMessage(caught instanceof APIError ? "Something went wrong. Try again in a moment." : errorMessage(caught));
-    } finally {
-      if (!signal.aborted && !navigating) {
-        inFlight.current = false;
-        setFinding(false);
-      }
-    }
-  }
+  const { play, finding, message } = useNextGame();
+  // Hidden only once we know there is nothing behind it: some high school grades have no game yet.
+  const [hasNext, setHasNext] = useState(true);
 
   return (
     <AccountShell kind="kid">
       <section className="kid-welcome">
         <h1>Hey, {child.firstName}!</h1>
-        <button className="kid-next" type="button" disabled={finding} onClick={() => void playNext()}>
-          <Play size={20} aria-hidden="true" fill="currentColor" />
-          {finding ? "Finding your game…" : "Play my next game"}
-        </button>
+        {hasNext && (
+          <button className="kid-next" type="button" disabled={finding} onClick={() => void play()}>
+            <Play size={20} aria-hidden="true" fill="currentColor" />
+            {finding ? "Finding your game…" : "Play my next game"}
+          </button>
+        )}
         {message ? <p className="kid-next-status" role="status">{message}</p> : null}
       </section>
       <div className="kid-notes">
         <PageAdded />
+        <OwnPage />
         <SentPuzzles home={puzzles} />
       </div>
       {/* The two big things to do are two puzzle pieces that fit together. */}
@@ -101,7 +67,7 @@ function KidContent() {
         </Link>
         <PracticeCard home={puzzles} young={young} narrow={narrow} />
       </div>
-      <KeepPracticing />
+      <KeepPracticing onNext={setHasNext} />
     </AccountShell>
   );
 }

@@ -274,7 +274,7 @@ def _today(conn, kid_id, account_id, now, settings):
                 tomorrow=left == 0 and any(library.is_waiting(job) for job in held))
 
 
-def history(security, kid_id, active):
+def history(security, kid_id, active, limit=50):
     """A parent's list of the lessons made for one child, newest first, and how each was watched.
 
     A watch is kept only when the child reaches the end of the lesson. `firstTry` counts the child's turns, in their
@@ -282,7 +282,10 @@ def history(security, kid_id, active):
     settings = LessonSettings.from_env()
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
-        rows = conn.execute('SELECT * FROM lessons WHERE kid_id=? ORDER BY created_at DESC LIMIT 50', (kid_id,)).fetchall()
+        rows = conn.execute('SELECT * FROM lessons WHERE kid_id=? ORDER BY created_at DESC,id LIMIT ?', (kid_id, limit)).fetchall()
+        # Of every lesson, not only the ones listed.
+        totals = conn.execute('''SELECT COUNT(*) AS total, COALESCE(SUM(EXISTS(SELECT 1 FROM lesson_views v WHERE v.lesson_id=l.id AND v.kid_id=l.kid_id)),0) AS watched
+            FROM lessons l WHERE l.kid_id=?''', (kid_id,)).fetchone()
         out = []
         for row in rows:
             views = conn.execute('SELECT whole,ms,turns_json,created_at FROM lesson_views WHERE kid_id=? AND lesson_id=? ORDER BY created_at',
@@ -298,7 +301,7 @@ def history(security, kid_id, active):
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
                             turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0),
                             hints=sum(int(turn.get('hints') or 0) for turn in turns)))
-        return dict(enabled=settings.enabled, lessons=out, today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
+        return dict(enabled=settings.enabled, lessons=out, **dict(totals), today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
 
 
 def parent_lesson(security, kid_id, lesson_id, active):

@@ -1,5 +1,5 @@
 """Account/profile-scoped upload, resume, private-file and parent deletion routes."""
-from fastapi import APIRouter, BackgroundTasks, Request
+from fastapi import APIRouter, BackgroundTasks, Query, Request
 from fastapi.responses import Response
 from starlette.datastructures import UploadFile
 
@@ -99,13 +99,13 @@ async def parent_upload(kid_id: str,request: Request,background_tasks: Backgroun
 @router.get('/kid/uploads')
 def kid_list(request: Request):
     security,session,kid_id=scope(request)
-    return {"uploads":list_uploads(security,kid_id,session)}
+    return {"uploads":list_uploads(security,kid_id,session)["uploads"]}
 
 
 @router.get('/parent/{kid_id}/uploads')
-def parent_list(kid_id: str,request: Request):
+def parent_list(kid_id: str,request: Request,limit: int = Query(100,ge=1,le=2000)):
     security,session,kid_id=scope(request,kid_id)
-    return {"uploads":list_uploads(security,kid_id,session)}
+    return list_uploads(security,kid_id,session,limit)
 
 
 @router.get('/kid/uploads/{upload_id}')
