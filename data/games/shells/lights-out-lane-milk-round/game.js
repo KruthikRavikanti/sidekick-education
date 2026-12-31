@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { house: [5, 2] },
     { house: [6, 5], next: [4, 1], hint: "Only the red house is the whole. Leave the blue one out." },
     { house: [4, 1], next: [3, 3], both: true, hint: "The whole is both houses now. Count all the rooms." },
-    { alt: [{ house: [5, 3], next: [6, 4] }, { house: [6, 1], next: [3, 2] }, { house: [3, 2], next: [5, 4] }] },
+    { alt: [{ house: [5, 3], next: [6, 4] }, { house: [6, 1], next: [3, 2] }, { house: [5, 3], next: [3, 2], both: true }] },
   ],
-  spares: [{ house: [3, 1] }, { house: [9, 4] }, { house: [8, 3] }, { house: [5, 4], next: [2, 1] }, { house: [5, 1], next: [4, 3] }, { house: [5, 3], next: [3, 2], both: true }, { house: [6, 2], next: [4, 1], both: true }],
+  spares: [{ house: [3, 1] }, { house: [9, 4] }, { house: [8, 3] }, { house: [5, 4], next: [2, 1] }, { house: [5, 1], next: [4, 3] }, { house: [3, 2], next: [5, 4] }, { house: [6, 2], next: [4, 1], both: true }],
 }));

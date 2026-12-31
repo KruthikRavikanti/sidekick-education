@@ -14,6 +14,7 @@
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), treats (six emoji), sky ('day' or 'evening'), rounds (3 to 6). */
 (function () {
   'use strict';
+  var taps = function (id, n) { var o = []; for (; n > 0; n -= 20) o.push({ tap: id, times: Math.min(20, n) }); return o; };   // one step taps 20 times at most
   var sky = 'day', S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#22384a';
   var HUES = ['#ff5d73', '#ffb52e', '#38b6ff', '#58c96b', '#b36bf0', '#ff7ac0', '#19c3b2'];
@@ -66,7 +67,7 @@
     tell: function (r, d) { return d.h < r.b ? null : d.h < r.a ? 'It grows more than that. Count ' + r.a + ' puffs.' : 'It grows, but not that much. Count ' + r.a + ' puffs.'; },
     how: function (r) { return ['It is ' + r.b + ' puffs tall now. That is ' + frac(r.b, r.b) + '.', 'Will ' + frac(r.a, r.b) + ' be taller or shorter? Slide the roof there.']; },
     lesson: function (r) { return ['Now it is ' + r.b + ' puffs. One puff is ' + frac(1, r.b) + '.', 'All ' + r.b + ' puffs are ' + frac(r.b, r.b) + ', one whole animal.', { at: r.a - r.b, say: frac(r.a, r.b) + ' is ' + r.a + ' puffs. That is taller than now!' }]; },
-    steps: function (r, slip) { var v = (slip ? r.t : r.a) - r.b; return [{ tap: v > 0 ? 'up' : 'down', times: Math.abs(v) }]; },
+    steps: function (r, slip) { var v = (slip ? r.t : r.a) - r.b; return taps(v > 0 ? 'up' : 'down', Math.abs(v)); },
     check: function (r, d) { return d.h === r.a; }, trap: function (r, d) { return d.h < r.b; }, ready: function (r, d) { return d.h !== r.b; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, base = 98, h = 62 / r.N, x = 57, z = X.index % 5, shown = 0, B = BEAST[z], top = function (n) { return base - n * h; };
@@ -104,7 +105,7 @@
     tell: function (r, d) { return (r.up ? d.h < r.b : d.h > r.b) ? null : (r.up ? 'Longer, yes. ' : 'Shorter, yes. ') + frac(1, r.b) + ' of ' + r.n + ' is ' + r.one + '. Take ' + r.a + ' of those.'; },
     how: function (r) { return ['Sid is ' + r.n + ' now. That is ' + frac(r.b, r.b) + '.', 'Is ' + frac(r.a, r.b) + ' longer or shorter? Slide the hoop there.']; },
     lesson: function (r) { return [r.b + ' parts make Sid. Each part is ' + r.one + ' long.', frac(r.a, r.b) + ' means ' + r.a + ' of those parts.', { at: Math.abs(r.a - r.b), say: (r.up ? 'More' : 'Less') + ' than ' + r.b + ' parts, so ' + (r.up ? 'longer' : 'shorter') + ': ' + r.ans + '!' }]; },
-    steps: function (r, slip) { var v = (slip ? r.t : r.a) - r.b; return [{ tap: v > 0 ? 'on' : 'back', times: Math.abs(v) }]; },
+    steps: function (r, slip) { var v = (slip ? r.t : r.a) - r.b; return taps(v > 0 ? 'on' : 'back', Math.abs(v)); },
     check: function (r, d) { return d.h === r.a; }, trap: function (r, d) { return r.up ? d.h < r.b : d.h > r.b; }, ready: function (r, d) { return d.h !== r.b; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, x0 = 6, u = 86 / r.N, Y = 74, shown = 0, set = function (v) { if (v < 1 || v > r.N) { sound('no'); return; } if (shown) X.wave += 1; shown = 0; d.h = v; d.moved = true; sound('tick'); };
@@ -171,7 +172,7 @@
   var tellPart = function (r, d) { return d.n === r.t || d.n === r.ans ? null : d.n > r.ans ? 'Still more than ' + frac(r.a, r.b) + ' of ' + r.n + '. One part of ' + r.b + ' is ' + r.one + '.' : 'Now it is less than ' + frac(r.a, r.b) + ' of ' + r.n + '. One part of ' + r.b + ' is ' + r.one + '.'; };
 
   // the taps. When somebody already took the part away, leaving it like that is the slip: one out, one in
-  var mend = function (r, slip, out, back) { return slip && r.from === r.t ? [{ tap: out }, { tap: back }] : [{ tap: out, times: r.from - (slip ? r.t : r.ans) }]; };
+  var mend = function (r, slip, out, back) { return slip && r.from === r.t ? [{ tap: out }, { tap: back }] : taps(out, r.from - (slip ? r.t : r.ans)); };
 
   // a long balloon dog. The air goes out at the tail
   MODES.dog = mixin({

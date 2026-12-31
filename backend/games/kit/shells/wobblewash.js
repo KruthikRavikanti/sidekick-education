@@ -149,7 +149,7 @@
     var me = both ? cx(3) : at(r.small), from = both ? 0 : r.b + r.c, goal = both ? r.ans : r.a, col = function (k) { return COL[r.keys.indexOf(k)]; };
     var land = function () { var h = from + d.n, y = FLOOR - Math.min(13, h) * U; if (h === goal) { sound('ding'); var tx = both ? me : (me + at(r.big)) / 2; fx.boom(st, 'star', tx, y - 5, { n: 18 }); fx.boom(st, 'bubble', tx, y, { n: 20 }); fx.shake(st, 0.500); } else if (h > goal) { sound('chop'); fx.shake(st, 1.200); fx.boom(st, 'star', me, y - 3, { n: 12 }); } };
     K.hot(X, 'pump', 14, 111, 21, 19, 'Pump one puff into the tank', function () { down(); if (d.n >= 15) { sound('no'); X.say('The tank is full!'); return; } d.n += 1; d.moved = true; push = 1; sound('pop'); X.sk.after(130, function () { push = 0; paintQ(); }); });
-    K.touch(st, { x: 3, y: 100, w: 22, h: 22, z: 12, on: function () { return X.started() && !X.won(); }, scrub: { y: ['pump', ''] }, per: 5, tap: function (x) { return x < 25 ? 'pump' : null; } });
+    K.touch(st, { x: 3, y: 100, w: 22, h: 22, z: 12, on: function () { return X.started() && !X.won(); }, scrub: { y: ['pump', ''] }, per: 10, tap: function (x) { return x < 25 ? 'pump' : null; } });
     X.key('out', '↩', 92.500, 12, false, 'Let one puff out', function () { down(); if (!d.n) { sound('no'); return; } d.n -= 1; d.moved = d.n > 0; sound('tick'); fx.boom(st, 'smoke', 84, 108, { n: 4, size: 0.500 }); }, 5, 110, 12);
     function paintQ() {
       if (X.step() < 2) { Q.set(''); return; } var y = push ? 3 : 0, s = '<g transform="translate(0 .7)">', i, w = 3.720;

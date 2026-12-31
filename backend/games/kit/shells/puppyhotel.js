@@ -15,6 +15,7 @@
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toys (six emoji), place ('front' | 'garden' | 'lobby'), rounds (3 to 6). */
 (function () {
   'use strict';
+  var taps = function (id, n) { var o = []; for (; n > 0; n -= 20) o.push({ tap: id, times: Math.min(20, n) }); return o; };   // one step taps 20 times at most
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, sound = K.sound, PLACE = 'front', INK = '#3b2140';
   var COAT = [['#f2b872', '#c97f3a', 0], ['#fff4e2', '#b98a5f', 1], ['#a8714a', '#74462a', 0], ['#cfd4e2', '#7f88a3', 2], ['#ffd98f', '#e0a04a', 1], ['#5d4a57', '#3a2c38', 2], ['#f7c9a8', '#d3825a', 0]];
@@ -120,7 +121,7 @@
       ask: 'How many pups go for a walk?', action: 'Walkies!', say: 'Look at the pictures. Drag the bone or the ball to the garden. Then pull out the leash.',
       how: function (G) { return [G.r.way === 'in' ? 'These pups come here. The bone calls them!' : 'These pups go away. Throw the ball!', { at: 1, say: 'Pull the leash: one collar for every pup.' }]; },
       lesson: function (G) { var r = G.r; return [many(r.a) + (r.a === 1 ? ' plays' : ' play') + ' here. ' + many(r.b) + (r.way === 'in' ? ' come too.' : ' go home.'), { at: 1, say: r.way === 'in' ? 'Start at ' + r.a + ' and count ' + r.b + ' on.' : 'Start at ' + r.a + ' and count ' + r.b + ' back.' }, { at: 1 + r.ans, say: r.a + (r.way === 'in' ? ' and ' + r.b + ' make ' : ' take away ' + r.b + ' is ') + r.ans + '.' }]; },
-      steps: function (G, slip) { var r = G.r; return [{ drag: (r.way === 'in') !== !!slip ? 'bone' : 'ball', to: 'garden' }, { tap: 'more', times: slip ? r.trap : r.ans }]; },
+      steps: function (G, slip) { var r = G.r; return [{ drag: (r.way === 'in') !== !!slip ? 'bone' : 'ball', to: 'garden' }].concat(taps('more', slip ? r.trap : r.ans)); },
       panels: function (r) { return [{ t: 'here', n: r.a, seed: 0 }, { t: r.way, n: r.b, by: r.by, seed: r.way === 'in' ? r.a : 0 }, { t: 'ask', day: true }]; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, shown = false, LX = function (i) { return 13 + (i % 10) * 8.6; }, cap = r.a + r.b > 20 ? 30 : 20, step = cap > 20 ? 9.4 : 12.4, LY = function (i) { return (cap > 20 ? 88 : 91) + Math.floor(i / 10) * step; }, sp = {};
@@ -154,7 +155,7 @@
       ask: 'How many pups rode in the limo?', action: 'Honk honk!', say: 'Look at the pictures. Drag the blanket or the basket to the pups. Then stretch the limo.',
       how: function (G) { return [G.r.way === 'cover' ? 'These did not ride. Cover them with the blanket!' : 'These rode too. Bring them back in!', { at: 1, say: 'Stretch the limo: one seat for every rider.' }]; },
       lesson: function (G) { var r = G.r, L = r.lobby, o = r.other; return [r.story === 'came' ? 'Now there are ' + L + '. But ' + o + ' were here before.' : r.story === 'left' ? 'First there were ' + L + '. ' + o + ' are still here.' : L + ' are here now. ' + o + ' went home.', { at: 1, say: r.way === 'cover' ? 'Cover those ' + o + '. The rest rode in the limo!' : 'They rode in the limo too. Bring them back!' }, { at: 1 + r.ans, say: L + (r.way === 'cover' ? ' take away ' : ' and ') + o + (r.way === 'cover' ? ' is ' : ' make ') + r.ans + '.' }]; },
-      steps: function (G, slip) { var r = G.r; return [{ drag: (r.way === 'cover') !== !!slip ? 'blanket' : 'basket', to: 'lobby' }, { tap: 'more', times: slip ? r.trap : r.ans }]; },
+      steps: function (G, slip) { var r = G.r; return [{ drag: (r.way === 'cover') !== !!slip ? 'blanket' : 'basket', to: 'lobby' }].concat(taps('more', slip ? r.trap : r.ans)); },
       panels: function (r) { var L = r.lobby, o = r.other; return r.story === 'came' ? [{ t: 'here', n: o, seed: 0 }, { t: 'in', limo: true }, { t: 'here', n: L, seed: 0 }] : r.story === 'left' ? [{ t: 'here', n: L, seed: 0 }, { t: 'out', limo: true }, { t: 'here', n: o, seed: 0 }] : [{ t: 'in', limo: true }, { t: 'out', n: o, by: '🚗', seed: L }, { t: 'here', n: L, seed: 0 }]; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, shown = false, sp = {}, cap = r.lobby + r.other > 20 ? 28 : 20, per = cap > 20 ? 14 : 10, gap = cap > 20 ? 6.6 : 9, PX = function (i) { return (cap > 20 ? 7.1 : 9.5) + (i % per) * gap; }, PY = function (i) { return 62 + Math.floor(i / per) * 15; }, w = 76 / cap, y0 = 104, x0 = 2.6;

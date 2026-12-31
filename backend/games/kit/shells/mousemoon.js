@@ -224,7 +224,7 @@
       read: function (o, no) {
         var q = o.pot, f = o.of; if (!Array.isArray(q) || !int(q[0], 1, 3) || !int(q[2], 2, 4) || !int(q[1], 1, q[2] - 1) || !Array.isArray(f) || !int(f[1], 2, 4) || !int(f[0], 1, f[1] - 1)) no('needs `pot`: [1 to 3 wholes, top, bottom] and `of`: [top, bottom], bottoms up to 4');
         // everything is counted in small steps: `u` of them make one whole cheese
-        var b = q[2], full = q[0] * b + q[1], u = b * f[1], g; g = gcd(gcd(full * f[0], q[0] * q[1] * f[0]), gcd(u, gcd(f[1] * q[1], f[1] * b))); u /= g; if (u * (q[0] + 1) > 40) no('cuts the pot into too many small steps');
+        var b = q[2], full = q[0] * b + q[1], u = b * f[1], g; g = gcd(gcd(full * f[0], q[0] * q[1] * f[0]), gcd(u, gcd(f[1] * q[1], f[1] * b))); u /= g; if (u * (q[0] + 1) > 48) no('cuts the pot into too many small steps');
         return { kind: 'pot', w: q[0], a: q[1], b: b, x: f[0], y: f[1], u: u, piece: u * q[1] / b, amount: u * full / b, ans: u * full * f[0] / (b * f[1]), slipIn: u * q[0] * q[1] / b, trap: u * q[0] * q[1] * f[0] / (b * f[1]), H: q[0] + 1, words: Array.isArray(o.words) ? o.words : ['recipe', 'eats'] };
       },
       data: function () { return { w: 0, h: 0, m: 0 }; },

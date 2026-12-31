@@ -189,6 +189,8 @@
       };
     }
   };
+  // a pull counts like a tap: who reads "Turn the wheel" pulls first
+  function pull(sp) { var from = null, seen = 0, el = sp && sp.el; if (!el) return; el.addEventListener('click', function () { seen = Date.now(); }); el.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; }); el.addEventListener('pointerup', function (e) { var far = from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 20, t = Date.now(); from = null; if (far) setTimeout(function () { if (seen < t && el.isConnected) el.click(); }, 30); }); }
   function TURNS_WIN(r) { return TURNS.win(r).replace(' turns of ', ' turns, each ').replace(' make ', ', reach '); }
 
   /* ------------------------------------------------------------------ 0.5 on a line from 0 to 10: pull a space open, ten tenths are inside */
@@ -249,7 +251,7 @@
       data: call('data'), say: call('say'), ask: function (G) { return M(G).ask(G.r, rider(G)[1]); }, action: function (G) { return M(G).action; }, win: call('win'), why: call('why'), tell: call('tell'), how: call('how'), lesson: call('lesson'), steps: call('steps'), check: rd('check'), trap: rd('trap'), ready: rd('ready'),
       scene: function (X) {
         var st = X.stage, who = rider(X.G), taps = 0, turn = 0, W0 = K.view(X, 0, 24, 100, 100, 6, true); var H = M(X.G).scene(X, who[0]);
-        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 40, h: 40, x: 50, y: 84, label: 'The big wheel', hand: [60, 92], onTap: function (n) { taps = n; turn = n * 2.200; sound(n === 3 ? 'toot' : 'tick'); fx.boom(st, 'spark', 50, 84, { n: 14 }); } });
+        pull(X.play({ html: '<div style="width:100%;height:100%"></div>', w: 40, h: 40, x: 50, y: 84, label: 'The big wheel', hand: [60, 92], onTap: function (n) { taps = n; turn = n * 2.200; sound(n === 3 ? 'toot' : 'tick'); fx.boom(st, 'spark', 50, 84, { n: 14 }); } }));
         var base = H.draw, won = H.win; H.draw = function () { if (X.started()) { W0.set(''); base(); return; } W0.set(D.line(-2, 62, 102, 34, '#4a5378', 1) + '<g class="k-bob">' + P.at(18 + taps * 20, 56.500 - taps * 5.600, 1.250, gondola(FRUIT[X.memo.kind], X.pick(), who[0])) + '</g>' + (X.step() ? betty(22, 112, 1.500, taps === 3 ? 'yay' : '') + wheel(50, 84, 17, turn) : betty(50, 97, 1.500, 'yay'))); };
         H.win = function () { won(); X.memo.here = (X.memo.here || []).concat([who[0]]); var end = X.index === X.total - 1; X.say(end ? 'All up here! Cocoa for everybody!' : ['Ding! Thank you, Betty!', 'Right at the door. Fancy!', 'Best ride ever. Again!', 'Betty takes a tiny bow.'][X.index % 4]); if (end) X.sk.after(2700, function () { fx.finale(X, ['#ff5d6c', '#ffd23f', '#6b8cff', '#8ccf4d']); }); };
         if (sky !== 'sunset') fx.weather(st, 'snow', { rate: 0.450, z: 4 }); return H;

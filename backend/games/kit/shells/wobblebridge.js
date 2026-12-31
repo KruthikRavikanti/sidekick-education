@@ -121,14 +121,14 @@
     trap: function (r, d) { var q = spaces(DAY.all(r, d)), t = tol(r.b); if (r.placed > 0) return q.length === r.b && !even(DAY.all(r, d), r.b); return q.length === r.b && q[0][2] < 1 / r.b - t && q[q.length - 1][2] > 1 / r.b + t; },
     scene: function (X) {
       var r = X.r, d = X.d, st = X.stage, n = r.free.length, V = K.view(X, 0, 24, 100, 100, 3), run = null, bird = [], sleepers = [], carrot = null, snack = null, note = -1, clockSay = 0;
-      var spot = function (j) { return [(r.snack ? 43 : 50) + (j - (n - 1) / 2) * 13, 106]; }, mood = 0;
+      var spot = function (j) { return [(r.snack ? 43 : 50) + (j - (n - 1) / 2) * 13, r.long ? 107 : 106]; }, mood = 0;
       // where every post is right now, also one that is in the hand
       var now = function () { var o = r.asleep.map(function (i) { return i / r.b; }); bird.forEach(function (q, j) { if (q.c.held) { if (q.c.y < 92) o.push(place(q.c.x)); } else if (d.p[j] != null) o.push(d.p[j]); }); return o; };
       var place = function (x) { var v = (x - X0) / W; return r.long ? Math.max(1, Math.min(r.long - 1, Math.round(v * r.long))) / r.long : Math.max(0.015, Math.min(0.985, v)); };
       var B = bridge(X, r.b, function (dt) { B.posts = now(); if (run) run.move(dt); else { var g = B.goat; g.x = 5.400; g.y = DECK - Math.abs(Math.sin(B.clock * 3)) * 0.400; g.ph = null; g.tilt = 0; B.load = null; } if (!run && X.step() < 2) jump(); }); X.g({ show: function () {}, hide: function () {} });
       var clear = function () { run = null; B.load = null; B.push = 1; moodAll(0); };
       var moodAll = function (m) { if (m === mood) return; mood = m; bird.forEach(function (q, j) { look(j); }); };
-      var look = function (j) { bird[j].sp.set({ html: flamingo({ wet: d.p[j] != null && !bird[j].c.held, mood: mood ? 'push' : '', c: ['#ff8fb4', '#ff7d9f', '#ffa08c', '#ff9ac8', '#f98bb0'][j] }), w: 10, h: 33 }); };
+      var look = function (j) { bird[j].sp.set({ html: flamingo({ wet: d.p[j] != null && !bird[j].c.held, mood: mood ? 'push' : '', c: ['#ff8fb4', '#ff7d9f', '#ffa08c', '#ff9ac8', '#f98bb0'][j] }), w: 10, h: r.long && d.p[j] == null && !bird[j].c.held ? 28 : 33 }); };   // smaller on the sand, so the ruler can be read
       var carrotAt = function () { if (!carrot || snack.held) return; if (d.c == null) { carrot.moveTo(87, 105); return; } var v = d.c < 0 ? r.asleep[-d.c - 1] / r.b : d.p[d.c]; if (v == null) { d.c = null; carrot.moveTo(87, 105); return; } carrot.moveTo(bx(v), 45.500, { jump: true }); };
       var settle = function (j) { var q = bird[j], v = d.p[j], p = v == null ? spot(j) : [bx(v), FY]; q.sp.moveTo(p[0], p[1], { jump: v != null }); look(j); };
       r.asleep.forEach(function (i, k) { var sp = X.g(st.sprite({ id: 'nap' + (k + 1), html: flamingo({ wet: true, mood: 'sleep', c: '#e7a3c4', pad: '#b9c7ff' }), w: 10, h: 33, x: bx(i / r.b), y: FY, z: 9, label: 'A sleeping flamingo', tap: function () { sound('no'); X.say(['Zzz. Shh!', 'It mumbles: "Five more minutes."', 'Snore! That one stays.'][(clockSay += 1) % 3]); sp.shake(); X.later(1800, function () { X.say(X.askFor()); }); } })); sleepers.push(sp); });
