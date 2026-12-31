@@ -9,7 +9,7 @@
                                 ties a rope of swim rings just as long. Then throw in whole ropes and loose rings until there is one for everybody. Every pair may go first.
                                 The trap makes itself: 3 × 5 and then only 2 more, 17
      kind: 'twins', nums: [2, 3, 4]    2 towers, 3 floors each, 4 windows on a floor, 1 friend in a window
-   Round keys: kind; from (two numbers from 2 to 14, a product from 10 to 98 that is another number when it is read from the other end), towel; nums (swim: up to 4 floors, 7 windows,
+   Round keys: kind; from (two numbers from 2 to 14, a product from 10 to 98 that is another number of two digits when it is read from the other end, so not 20), towel; nums (swim: up to 4 floors, 7 windows,
                5 friends; twins: up to 3 towers, 5 floors, 5 windows; at most 80 in all); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), time ('noon' or 'sunset'), rounds (3 to 6). */
 (function () {
@@ -60,7 +60,7 @@
     // ------------------------------------------------------------------ the same tower the other way round
     flop: {
       read: function (o, no, up) {
-        var q = o.from || [], n = q[0] * q[1]; if (!int(q[0], 2, 14) || !int(q[1], 2, 14) || n < 10 || n > 98) no('needs `from`, two whole numbers from 2 to 14 with a product from 10 to 98'); if (turned(n) === n || Math.floor(turned(n) / 10) > 9) no('needs a product that is another number when it is read from the other end, not ' + n);
+        var q = o.from || [], n = q[0] * q[1]; if (!int(q[0], 2, 14) || !int(q[1], 2, 14) || n < 10 || n > 98) no('needs `from`, two whole numbers from 2 to 14 with a product from 10 to 98'); if (turned(n) === n || n % 10 === 0) no('needs a product that is another number of two digits when it is read from the other end, not ' + n);
         return { a: q[0], b: q[1], F: up ? q[1] : q[0], W: up ? q[0] : q[1], up: up, ans: n, trap: turned(n), towel: !!o.towel, sort: o.towel ? 'towel' : 'open' };
       },
       data: function () { return { over: false, n: 0 }; }, height: 122, action: 'Ice cream for all!',

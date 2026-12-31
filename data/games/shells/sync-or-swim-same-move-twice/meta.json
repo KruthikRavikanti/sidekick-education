@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.B.7-1",
+  "title": "Sync or Swim: Same Move Twice",
+  "emoji": "🥇",
+  "premise": "Two pools of old gentlemen must dance in sync. Get the hut called x alone, but keep both pools equal.",
+  "idea": "An equation stands in two pools: a floating hut called x with swimmers beside it, and the swimmers of the other side. The child sends people out or calls them in until the hut is alone, and makes the same move in the other pool. If only one side moves, the hut opens and the gentlemen on the other side have nobody to dance with.",
+  "author": "Claude (shell)",
+  "shell": "syncorswim",
+  "mistake": "clears_one_side_only"
+}

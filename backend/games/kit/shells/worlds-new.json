@@ -7694,7 +7694,7 @@
  },
  "soggybottom": {
   "name": "Camp Soggy Bottom",
-  "oneLine": "A wet campsite where flat nets fold up into real tents in 3D, and a cow walks in wherever a side is missing.",
+  "oneLine": "A wet campsite where flat nets fold up into real 3D tents, and a cow walks in where a side is missing.",
   "actions": [
    "build",
    "slide",
@@ -8929,6 +8929,115 @@
     "numbers": [
      "negatives",
      "decimals"
+    ]
+   }
+  }
+ },
+ "syncorswim": {
+  "name": "Sync or Swim",
+  "oneLine": "Old gentlemen in flower caps swim in sync: the same move in both pools finds how many hide in the hut.",
+  "actions": [
+   "add-one",
+   "slide",
+   "build",
+   "balance"
+  ],
+  "models": [
+   "equation",
+   "counters",
+   "equal-groups"
+  ],
+  "topics": [
+   "equations",
+   "word-problems",
+   "expressions"
+  ],
+  "numbers": [
+   "to-100",
+   "letters"
+  ],
+  "places": [
+   "sports-field",
+   "city"
+  ],
+  "moods": [
+   "silly",
+   "calm"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "old gentlemen with moustaches",
+   "a strict judge"
+  ],
+  "things": [
+   "flower cap",
+   "swimming pool",
+   "floating hut",
+   "bendy bus",
+   "taxi",
+   "boat",
+   "bike",
+   "medal"
+  ],
+  "shows": "The same move on both sides keeps an equation true, and equal groups are times, not plus.",
+  "bestFor": "one-step equations with plus or minus, and writing 6b or b + 6 from a story",
+  "notFor": "fractions, decimals, dividing both sides, numbers over 47",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "sync": {
+    "does": "Get the hut called x alone in its pool and make the same move in the other pool.",
+    "keys": [
+     "kind",
+     "eq"
+    ],
+    "actions": [
+     "add-one",
+     "slide",
+     "balance"
+    ],
+    "models": [
+     "equation",
+     "counters"
+    ],
+    "topics": [
+     "equations"
+    ],
+    "numbers": [
+     "to-100",
+     "letters"
+    ]
+   },
+   "ride": {
+    "does": "Build a story from closed buses and single bikes, then pull one bus as long as it has to be.",
+    "keys": [
+     "kind",
+     "by",
+     "groups",
+     "bikes",
+     "all",
+     "ask"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "equal-groups",
+     "equation",
+     "counters"
+    ],
+    "topics": [
+     "equations",
+     "word-problems",
+     "expressions"
+    ],
+    "numbers": [
+     "to-100",
+     "letters"
     ]
    }
   }

@@ -65,10 +65,10 @@
      "check": "7 × 8 = 56"
     },
     {
-     "problem": "5 × 4 = 20. What is 4 × 5?",
-     "child": "2",
-     "answer": "20",
-     "check": "4 × 5 = 20"
+     "problem": "7 × 5 = 35. What is 5 × 7?",
+     "child": "53",
+     "answer": "35",
+     "check": "5 × 7 = 35"
     }
    ]
   }

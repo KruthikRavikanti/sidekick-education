@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.B.7-3",
+  "title": "Sync or Swim: Buses and Bikes",
+  "emoji": "🚲",
+  "premise": "The gentlemen are on their way to the pool. Build the story on the road, and the equation writes itself.",
+  "idea": "The child builds a story out of closed buses, which all hold the same unknown number, and single people on bikes, and the equation writes itself: six buses are 6b, one bus and six bikes are b + 6. Then the child pulls one bendy bus longer until it has the right number of seats. With one bus too few, 18 people are stuffed into it while five buses honk at the gate.",
+  "author": "Claude (shell)",
+  "shell": "syncorswim",
+  "mistake": "one_group_and_some_more"
+}

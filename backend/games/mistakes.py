@@ -382,7 +382,8 @@ def _right(kid, answer):
     if not answer or not re.search(r'\w', kid + answer):
         return bool(answer) and kid == answer
     turned = [re.findall(r'[-+<>×/]', side) for side in (kid, answer)]; bare = [re.sub(r'[-+<>×/\s]', '', side) for side in (kid, answer)]
-    if bare[0] == bare[1] and len(turned[0]) == len(turned[1]) and turned[0] != turned[1]:   # 0.4 > 0.478 is not 0.4 < 0.478, and -6x - 8 is not -6x + 8
+    plain = [re.sub(r'[^\w]', '', side) for side in (kid, answer)]
+    if plain[0] == plain[1] and all(turned) and turned[0] != turned[1] and check_fact(f'{kid} = {answer}') is not True:   # 0.4 > 0.478 is not 0.4 < 0.478, -6x - 8 is not -6x + 8, 45 + 27 = ? is not 45 - ? = 27
         return False
     inside = [bool(re.search(r'\([^()]*[-+×/][^()]*\)', side)) for side in (kid, answer)]
     if inside[0] != inside[1] and bare[0].replace('(', '').replace(')', '') == bare[1].replace('(', '').replace(')', '') and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)

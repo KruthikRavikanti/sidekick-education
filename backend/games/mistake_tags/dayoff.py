@@ -35,7 +35,7 @@ def _(w):
 @rule('answer_turned_around_too')
 def _(w):
     q = _turned(w)
-    if not q or not 9 < q[2] < 100: return False
+    if not q or not 9 < q[2] < 100 or q[2] % 10 == 0: return False   # 2 for 20 can also be a 0 that got lost
     turned = int(str(q[2])[::-1])
     return turned not in (q[2] - q[0], q[2] + q[0], q[2] - q[1], q[2] + q[1], q[0] + q[1], q[0], q[1]) and w.says(turned)
 

@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "flop", from: [6, 4] },
     { kind: "up", from: [3, 9] },
     { kind: "flop", from: [7, 5], towel: true },
-    { kind: "up", from: [4, 5] },
+    { kind: "up", from: [4, 7] },
     { alt: [
       { kind: "flop", from: [14, 3], towel: true },
       { kind: "flop", from: [9, 7], towel: true },

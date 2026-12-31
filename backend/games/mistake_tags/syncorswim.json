@@ -1,0 +1,138 @@
+{
+ "6.EE.B.7-1": [
+  {
+   "id": "adds_instead_of_subtracts",
+   "about": "Undoing a plus with a minus",
+   "belief": "Does to the other side what the equation says, adding p, instead of taking it away",
+   "from": "skill map",
+   "game": "treasure-scale-what-is-x",
+   "comesFrom": "6.EE.B.5-1",
+   "comesFromWhy": "Trying a number in the equation shows at once that 32 + 9 is not 23.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve x + 9 = 23.",
+     "child": "32",
+     "answer": "14",
+     "check": "14 + 9 = 23"
+    },
+    {
+     "problem": "What is n? 15 + n = 40",
+     "child": "n = 55",
+     "answer": "n = 25",
+     "check": ""
+    },
+    {
+     "problem": "Solve for y: 31 = y + 6",
+     "child": "y = 37",
+     "answer": "25",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "clears_one_side_only",
+   "about": "Doing the same on both sides",
+   "belief": "Takes the number away next to x and leaves the other side as it was: x + 9 = 23 becomes x = 23",
+   "from": "picked by hand",
+   "newWorld": "Sync or Swim",
+   "comesFrom": "6.EE.B.5-1",
+   "comesFromWhy": "Trying a number in the equation shows at once that 23 + 9 is not 23.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve x + 9 = 23.",
+     "child": "23",
+     "answer": "14",
+     "check": "23 - 9 = 14"
+    },
+    {
+     "problem": "Solve n - 6 = 15.",
+     "child": "n = 15",
+     "answer": "21",
+     "check": ""
+    },
+    {
+     "problem": "Find the value of k: 48 = k + 20",
+     "child": "k = 48",
+     "answer": "k = 28",
+     "check": ""
+    },
+    {
+     "problem": "What is m if 7 + m = 30?",
+     "child": "30",
+     "answer": "23",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.EE.B.7-3": [
+  {
+   "id": "sets_up_backwards",
+   "about": "What the story starts with is unknown",
+   "belief": "Adds the two numbers of the story and calls the sum the unknown: 12 + 40 = m",
+   "from": "skill map",
+   "game": "treasure-scale-story-problems",
+   "comesFrom": "6.EE.B.6-1",
+   "comesFromWhy": "A letter has to stand for the unknown before a story can become an equation.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Tia has some money, earns 12 dollars, and now has 40 dollars. Write and solve an equation.",
+     "child": "12 + 40 = m",
+     "answer": "m + 12 = 40; m = 28",
+     "check": ""
+    },
+    {
+     "problem": "Omar has some money, earns 12 dollars and now has 28 dollars. How much did Omar start with?",
+     "child": "$40",
+     "answer": "$16",
+     "check": ""
+    },
+    {
+     "problem": "A tree grew 15 cm this year. It is now 90 cm tall. How tall was it before?",
+     "child": "105 cm",
+     "answer": "75 cm",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "one_group_and_some_more",
+   "about": "6 equal groups are 6 times, not plus 6",
+   "belief": "Reads the number of groups as 6 more things and writes b + 6 = 42 for 6 equal bags",
+   "from": "picked by hand",
+   "newWorld": "Sync or Swim",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "6 equal bags have to mean 6 times the same amount before a letter can stand for it.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "6 equal bags weigh 42 pounds. Write and solve.",
+     "child": "b + 6 = 42",
+     "answer": "6b = 42; b = 7",
+     "check": ""
+    },
+    {
+     "problem": "5 tickets cost 70 dollars. How much is one ticket?",
+     "child": "65",
+     "answer": "14",
+     "check": "70 ÷ 5 = 14"
+    },
+    {
+     "problem": "Four friends share a bill equally. It is 4 friends and 52 dollars. Write an equation and solve it.",
+     "child": "x + 4 = 52, x = 48",
+     "answer": "4x = 52, x = 13",
+     "check": ""
+    },
+    {
+     "problem": "A box holds 8 identical books and weighs 24 pounds. How much does each book weigh?",
+     "child": "16 pounds",
+     "answer": "3 pounds",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}
