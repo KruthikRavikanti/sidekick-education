@@ -146,7 +146,7 @@
       steps: function (G, slip) { var r = G.r, k = kd(r); return (r.hide ? [] : run('push', r.n)).concat(run('more', Math.round(((slip ? r.trap : r.ans) - k.first) / (r.by || k.by)))); },
       check: function (r, d) { return d.go >= r.n && d.n === r.ans; }, trap: function (r, d) { return d.go >= r.n && d.n === r.trap; }, ready: function (r, d) { return d.go >= r.n && d.pulled; },
       scene: function (X) {
-        var r = X.r, d = X.d, st = X.stage, k = kd(r), leggy = r.kind === 'legs', V = K.view(X, 0, 24, 100, 82, 3), t = d.go, stop = null, show = null, X0 = 7, LY = 95.500, BELT = [50, 87.500], glide = null, tuft = null;
+        var r = X.r, d = X.d, st = X.stage, k = kd(r), leggy = r.kind === 'legs', V = K.view(X, 0, 24, 100, 82, 3), V0 = K.view(X, 0, 24, 100, 82, 3, true), t = d.go, stop = null, show = null, X0 = 7, LY = 95.500, BELT = [50, 87.500], glide = null, tuft = null;
         var COWS = leggy ? [[8, 97], [92, 97], [18, 99], [82, 99], [28, 97]] : [[91, 70], [80, 71], [69, 70], [58, 71], [47, 70]];
         var paint = function () {
           var s = field(r.road), help = X.teach >= 2 || X.help, now = where(r, t)[0], done = t >= r.n - 1e-6, w = show || {}; s += k.mark(r, t); if (r.hide || (done && (X.help || X.won() || X.demo))) s += k.size(r);
@@ -180,7 +180,7 @@
             var best = d.go, e = 1e9, i; for (i = d.go; i <= Math.min(r.n, d.go + 3); i++) { var g = k.grip(r, i === before(r, where(r, d.go)[0]) + r.moves[where(r, d.go)[0]].n ? i - 1e-6 : i), q = Math.hypot(g[0] - x, g[1] - y); if (q < e - 0.01) { e = q; best = i; } } return best;
           },
           set: function (v) { if (mode === 'push') { if (v > d.go) push(v - d.go); if (d.go >= r.n) mode = ''; } else if (pull(v)) sound('tick'); X.draw(); st.changed(); } });
-        var toy = function (n) { return '<svg viewBox="-17 -20 34 36" style="width:100%;height:100%;overflow:visible">' + (n ? D.poly([[-5, 2], [5, 2], [5 + n * 3, 16], [-5 - n * 3, 16]], LIME, 'opacity="' + (0.15 + n * 0.12) + '"') : '') + P.at(0, -n * 1.5, 1.4, saucer(0, 0, 1, X.pick(), n > 2 ? 'yay' : 'calm')) + (n > 1 ? D.pic('🐄', 0, 13 - n * 1.4, 7, 'class="k-bob"') : '') + '</svg>'; };
+        var toy = function (n) { return '<svg viewBox="-17 -20 34 36" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + (n ? D.poly([[-5, 2], [5, 2], [5 + n * 3, 16], [-5 - n * 3, 16]], LIME, 'opacity="' + (0.15 + n * 0.12) + '"') : '') + P.at(0, -n * 1.5, 1.4, saucer(0, 0, 1, X.pick(), n > 2 ? 'yay' : 'calm')) + (n > 1 ? D.pic('🐄', 0, 13 - n * 1.4, 7, 'class="k-bob"') : '') + '</svg>'; };
         X.play({ html: toy(0), w: 62, h: 66, x: 50, y: 66, label: 'The saucer', hand: [58, 78], onTap: function (n, sp) { sp.set({ html: toy(n), w: 62, h: 66 }); fx.boom(st, 'spark', 50, 70, { n: 10 + n * 8, colors: [LIME, '#ffffff'] }); if (n > 2) sound('toot'); } });
         // the thing flies over and goes in, whatever the child has made
         var load = function (good) {
@@ -203,8 +203,8 @@
         // while it flies it is not in the field any more
         var thing = k.thing; k = Object.assign({}, k, { thing: function (a, b, c) { return r.hidden || show && show.took ? '' : thing(a, b, c); } });
         return {
-          draw: function () { var done = d.go >= r.n; if (done !== lit) { lit = done; if (!r.hide) pk.set({ html: K.tile(done ? 'All pushed' : 'Push ▶', !done, done ? 3.800 : 4.600), w: 44, h: 12 }); pm[1][4].set({ html: K.tile('+', done, 6), w: 23, h: 12 }); pm[0][4].set({ html: K.tile('−', done, 6), w: 23, h: 12 }); } if (!glide || fx.calm) t = d.go; paint(); },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.pulled) || X.help) || show) return null; if (d.go < r.n) { var g = k.grip(r, d.go); return [g[0] + 2, g[1] + 6]; } return d.n === r.ans ? null : d.n < r.ans ? [87, 119] : [62, 119]; },
+          draw: function () { var done = d.go >= r.n; if (done !== lit) { lit = done; if (!r.hide) pk.set({ html: K.tile(done ? 'All pushed' : 'Push ▶', !done, done ? 3.800 : 4.600), w: 44, h: 12 }); pm[1][4].set({ html: K.tile('+', done, 6), w: 23, h: 12 }); pm[0][4].set({ html: K.tile('−', done, 6), w: 23, h: 12 }); } if (!glide || fx.calm) t = d.go; V0.set(X.step() === 0 ? D.poly([[42, 62], [58, 62], [72, 92], [28, 92]], LIME, 'opacity=".28"') + P.at(50, 58, 2.4, saucer(0, 0, 1, X.pick(), 'calm')) + D.pic('🐄', 50, 84, 13, 'class="k-bob"') : ''); paint(); },
+          point: function () { if (show || !X.teach && !X.help && !X.demo) return null; if (d.go < r.n) { var g = k.grip(r, d.go); return [g[0] + 2, g[1] + 6]; } if (!X.help && !X.demo && d.pulled) return null; return d.n === r.ans ? null : d.n < r.ans ? [87, 119] : [62, 119]; },
           miss: function () { load(false); X.later(6200, function () { home(); }); },
           win: function () { load(true); X.say(leggy ? 'A perfect fit! The cows are speechless.' : 'In it goes, and off they fly. Even the cows clap.'); X.sk.after(900, function () { fx.boom(st, 'star', 80, 66, { n: 18 }); }); if (X.solo) X.sk.after(1700, function () { fx.finale(X, [LIME, GOLD, '#ff9f6b', '#ffffff']); }); },
           begin: function () { X.draw(); }

@@ -100,7 +100,7 @@
         };
         var roll = function (then) { sound('chop'); tween(X, 1500, function (k) { fly = k; paint(); }, function () { fly = 1; paint(); then(); }); };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.k !== 4) return [(r.wide ? 23 : 50) + (d.k < 4 ? 12 : -6), 115]; return d.w !== 2 ? [77 + (d.w > 2 ? -6 : 12), 115] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [lx() + 11, Y0 + R + 8] : null; if (d.k !== 4) return [(r.wide ? 23 : 50) + (d.k < 4 ? 12 : -6), 115]; return d.w !== 2 ? [77 + (d.w > 2 ? -6 : 12), 115] : null; },
           miss: function () { out = true; var len = d.k > 4 ? mark(r, 4) + unit(r) : ''; roll(function () {
             if (d.k > 4) { X.say('The runway ends at ' + len + '. Vance never looks down.'); walk = 0; pose = 'walk'; var stop = Math.min(0.450, (lx() - X0 - LEN / 2) / (lx() - X0) * 0.600); tween(X, 1200, function (k) { walk = stop * k; paint(); }, function () { pose = 'oops'; sound('toot'); fx.boom(st, 'splash', lx() + (X0 + 4 - lx()) * walk, Y0 + R, { n: 18, colors: ['#aeb4c9', '#7b8096'] }); tween(X, 500, function (k) { sink = k; paint(); }); }); }
             else if (d.k < 4) { X.say('Too close! The runway goes right over the limo.'); fx.shake(st, 0.900); sound('no'); }
@@ -135,7 +135,7 @@
           s += D.circ(x, YR, 6.200, '#8a5a2e') + D.circ(x, YR, 4.900, GOLD) + D.circ(x, YR, 3.700, '#e2a93b', 'opacity=".6"') + D.circ(x, YR, 1.500, '#8a5a2e') + ruler(X0, 92, r, d.k) + card(x - 9.500, YR - 14.500, 19, 7, GOLD) + K.txt(x, YR - 9.500, mark(r, d.k), 4.800, '#ffffff'); V.set(s);
         };
         var go = function (then) { tween(X, 1200, function (k) { fly = 1 - k; paint(); }, function () { fly = 0; tween(X, 1200, function (k) { wrap = Math.max(0.010, k); paint(); }, then); }); };
-        return { draw: paint, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.k < 8 ? [62, 115] : null; },
+        return { draw: paint, point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [X0 + d.k * LEN / 8 + 2, YR + 5] : null; return d.k < 8 ? [62, 115] : null; },
           miss: function () { out = true; X.say('Back into a circle, and round it goes ...'); go(function () { sound('no'); X.say(d.k === 4 ? 'The trim stops halfway round. The rug looks half dressed.' : 'The trim runs out. A piece of the rim is bare.'); paint(); }); X.later(7600, function () { back(); X.say(X.askFor()); }); },
           win: function () { go(function () { sound('ding'); fx.boom(st, 'spark', CX, CY, { n: 26, colors: [GOLD, '#ffffff'] }); fx.flash(st, '#ffffff'); }); } };
       }
@@ -179,7 +179,7 @@
         };
         var go = function (then) { tween(X, edge ? 1700 : 1500, function (k) { run = Math.max(0.010, k); paint(); }, function () { run = 1; paint(); if (then) then(); }); };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.c * d.w === r.ans) return null; var w = edge ? 2 : r.v; return d.c !== r.v ? [d.c < r.v ? 35 : 17, 115] : d.w < w ? [89, 115] : [71, 115]; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [PX + d.c * Z + 4, PY + d.w * Z + 7] : null; if (d.c * d.w === r.ans) return null; var w = edge ? 2 : r.v; return d.c !== r.v ? [d.c < r.v ? 35 : 17, 115] : d.w < w ? [89, 115] : [71, 115]; },
           miss: function () { var n = d.c * d.w, m = n / r.ans; out = true; sound(edge ? 'tick' : 'toot'); go(function () { if (m > 1) { fx.shake(st, Math.min(1.400, m * 0.350)); fx.boom(st, edge ? 'spark' : 'splash', CX, CY, { n: 30, colors: edge ? ['#7dffe0', '#ff8fd0'] : ['#ffc93c', '#fff3b8'] }); }
             X.say(edge ? (m === 2 ? 'Round it goes. And round it goes again. Twice!' : m > 1 ? 'Too much tape. It starts a second lap.' : 'The tape stops before it is all the way round.') : m >= 4 ? 'Gold floor, gold shoes, gold limo. Nobody can move.' : m > 1 ? 'Too much paint. The front row has gold shoes now.' : 'Not enough. There is a bare ring at the rim.'); }); X.later(7200, function () { back(); X.say(X.askFor()); }); },
           win: function () { go(function () { sound('ding'); fx.flash(st, '#ffffff'); fx.boom(st, 'spark', CX, CY, { n: 30, colors: [GOLD, '#ffffff'] }); }); } };

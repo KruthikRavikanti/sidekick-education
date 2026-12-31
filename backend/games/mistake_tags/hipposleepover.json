@@ -71,7 +71,7 @@
   {
    "id": "quotient_keeps_a_zero_too_many",
    "about": "One place apart is ten times, not a hundred",
-   "belief": "Gives the answer the places of the first number, so 700 ÷ 70 is 100",
+   "belief": "Leaves one zero too many in the answer, so 700 ÷ 70 is 100",
    "from": "skill map, Eedi 24494",
    "game": "shrink-ray-tiny-doors",
    "seenIn": "answer",

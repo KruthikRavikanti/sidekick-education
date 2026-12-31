@@ -121,10 +121,10 @@
      "check": ""
     },
     {
-     "problem": "What is the area of a right triangle with a base of 6 and a height of 3?",
-     "child": "6 square units",
-     "answer": "9 square units",
-     "check": "6 × 3 ÷ 2 = 9"
+     "problem": "What is the area of a right triangle with a base of 6 and a height of 4?",
+     "child": "8 square units",
+     "answer": "12 square units",
+     "check": "6 × 4 ÷ 2 = 12"
     }
    ]
   }

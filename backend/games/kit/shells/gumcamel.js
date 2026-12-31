@@ -128,7 +128,7 @@
           if (add && KIND.add.ready(r, d)) s += (X.memo.sold || []).slice(-6).map(function (v, k) { return D.circ(12 + k * 15.500, 102, 6.800, '#ff8fbc', 'opacity=".9" stroke="#e0457f" stroke-width=".6" class="k-bob" style="animation-delay:-' + k * 0.400 + 's"') + K.txt(12 + k * 15.500, 103.800, v, 5, '#ffffff'); }).join('');
           V.set(s);
         };
-        var toy = function (k) { return '<svg viewBox="-22 -20 52 40" style="width:100%;height:100%;overflow:visible">' + camel(0, 0, 1, k === 3 ? 'wow' : 'calm', { hat: X.pick(), gum: [0, 3.500, 7, 0][k], chew: k === 1, splat: k === 3 }) + '</svg>'; }, V0 = K.view(X, 0, 24, 100, 92, 3, true);
+        var toy = function (k) { return '<svg viewBox="-22 -20 52 40" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + camel(0, 0, 1, k === 3 ? 'wow' : 'calm', { hat: X.pick(), gum: [0, 3.500, 7, 0][k], chew: k === 1, splat: k === 3 }) + '</svg>'; }, V0 = K.view(X, 0, 24, 100, 92, 3, true);
         X.play({ html: toy(0), w: 78, h: 60, x: 50, y: 66, label: 'Camilla', hand: [64, 72], onTap: function (k, sp) { sp.set({ html: toy(k), w: 78, h: 60 }); sound(k < 3 ? 'chop' : 'thud'); if (k === 3) { fx.boom(st, 'splash', 70, 70, { n: 40, colors: ['#ff8fbc', '#ffd6e6'] }); fx.shake(st, 1); } } });
         return {
           draw: function () { V0.set(X.step() === 0 ? camel(40, 62, 1.700, 'calm', { gum: 5 }) : ''); paint(); },

@@ -88,11 +88,11 @@
       steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans, out = []; if (!slip && moves(r)) out.push({ tap: 'fit', times: moves(r) }); if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X) {
-        var r = X.r, d = X.d, st = X.stage, bits = r.kind === 'bits', V = K.view(X, 0, 24, 100, 84, 3), WL = 82, U = Math.min(7.5, 72 / r.box, 46 / r.high), OX = 39.5 - r.box * U / 2, BX = 90, B0 = 80, B1 = 38, CAP = 60, show = null, stop = null, hold = null, spin = {}, cx = OX + r.box * U / 2;
+        var r = X.r, d = X.d, st = X.stage, bits = r.kind === 'bits', V = K.view(X, 0, 24, 100, 84, 3), V0 = K.view(X, 0, 24, 100, 84, 3, true), WL = 82, U = Math.min(7.5, 72 / r.box, 46 / r.high), OX = 39.5 - r.box * U / 2, BX = 90, B0 = 80, B1 = 38, CAP = 60, show = null, stop = null, hold = null, spin = {}, cx = OX + r.box * U / 2;
         var sx = function (x) { return OX + x * U; }, sy = function (y) { return WL - y * U; }, pts = function (p) { return p.map(function (q) { return [sx(q[0]), sy(q[1])]; }); }, sq = function (p) { return [(p[0] - OX) / U, (WL - p[1]) / U]; };
         var home = function () { if (stop) stop(); stop = null; show = null; };
         var paint = function () {
-          var now = { done: d.done.filter(function (k) { return !(spin[k] < 1); }) }, s = guests(X), q = pieces(r, now), i, help = X.teach >= 2 || X.help, w = show || {}, up = w.up || 0, g = P.grad([P.light(SKIN, 0.32), SKIN]), all = cells(r, now); s += g.def;
+          var now = { done: d.done.filter(function (k) { return !(spin[k] < 1); }) }, s = guests(X), q = pieces(r, now), i, help = X.demo || X.help, w = show || {}, up = w.up || 0, g = P.grad([P.light(SKIN, 0.32), SKIN]), all = cells(r, now); s += g.def;
           // the box around the fin, and where the bits come from
           if (help || r.still && X.help) s += D.rect(sx(0), sy(r.high), r.box * U, r.high * U, 'rgba(255,255,255,.22)', 0, 'stroke="#ffffff" stroke-width=".6" stroke-dasharray="1.6 1.4"');
           s += '<g transform="translate(0 ' + r2(-up) + ')">';
@@ -151,7 +151,7 @@
           },
           set: function (v) { d.n = v; d.moved = true; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         if (el) ['pointerup', 'pointercancel'].forEach(function (ev) { el.addEventListener(ev, function () { if (grabbed === 'bit' && hold) { var ok = near(hold.at), k = pairOf(hold.i); hold = null; if (ok) fit(k, 1); else { sound('tick'); } X.draw(); st.changed(); } if (grabbed === 'corner') { if (spin[side] > 0.45) fit(side, spin[side]); else { spin[side] = 0; X.draw(); } } grabbed = ''; }); });
-        var toy = function (n) { return '<svg viewBox="-17 -26 34 44" style="width:100%;height:100%;overflow:visible"><g transform="rotate(' + [0, -14, 14, 0][n] + ')">' + D.rect(-3, -20, 6, 7, '#ff7043', 1) + D.rect(-9, -23, 13, 4, '#ff7043', 1.6) + D.rect(-10, -13, 20, 28, '#ffffff', 5, 'stroke="#ff7043" stroke-width="1.2"') + D.rect(-8.6, 11 - n * 6, 17.2, 2.6 + n * 6, '#ffd98a', 3) + D.pic('🦈', 0, -3, 13) + '</g>' + (n > 2 ? D.pic(X.pick(), 11, 10, 9) : '') + '</svg>'; };
+        var toy = function (n) { return '<svg viewBox="-17 -26 34 44" style="pointer-events:none;width:100%;height:100%;overflow:visible"><g transform="rotate(' + [0, -14, 14, 0][n] + ')">' + D.rect(-3, -20, 6, 7, '#ff7043', 1) + D.rect(-9, -23, 13, 4, '#ff7043', 1.6) + D.rect(-10, -13, 20, 28, '#ffffff', 5, 'stroke="#ff7043" stroke-width="1.2"') + D.rect(-8.6, 11 - n * 6, 17.2, 2.6 + n * 6, '#ffd98a', 3) + D.pic('🦈', 0, -3, 13) + '</g>' + (n > 2 ? D.pic(X.pick(), 11, 10, 9) : '') + '</svg>'; };
         X.play({ html: toy(0), w: 58, h: 70, x: 50, y: 66, label: 'The sunscreen bottle', hand: [58, 78], onTap: function (n, sp) { sp.set({ html: toy(n), w: 58, h: 70 }); fx.boom(st, 'splash', 44, 36, { n: 10 + n * 10, colors: [CREAM, '#ffffff', '#ffe9b8'] }); if (n > 2) sound('toot'); } });
         // rub it in: whole squares first, then the cut ones, as far as the cream goes
         var rub = function (good) {
@@ -162,8 +162,8 @@
           });
         };
         return {
-          draw: function () { var all = d.done.length >= moves(r); if (!r.still && all !== lit) { lit = all; fk.set({ html: K.tile(all ? 'All neat' : bits ? 'Fit 2 bits' : 'Swing it', !all, 4.400), w: 30, h: 12 }); } paint(); },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || show) return null; if (d.done.length < moves(r)) { var k = 0; while (d.done.indexOf(k) >= 0) k += 1; var m = bits ? middle(r.cut[r.pairs[k][1]].polys[0]) : middle(r.sides[k].piece); return [sx(m[0]) + 2, sy(m[1]) + 5]; } return d.n === r.ans ? null : d.n > r.ans ? [46, 120] : r.ans - d.n >= 10 ? [89, 120] : [67, 120]; },
+          draw: function () { var all = d.done.length >= moves(r); if (!r.still && all !== lit) { lit = all; fk.set({ html: K.tile(all ? 'All neat' : bits ? 'Fit 2 bits' : 'Swing it', !all, 4.400), w: 30, h: 12 }); } V0.set(X.step() === 0 ? D.poly([[36, 82], [62, 82], [62, 50]], P.light(SKIN, 0.2), 'stroke="#ffffff" stroke-width=".7"') + P.at(50, 85, 1, body({})) : ''); paint(); },
+          point: function () { if (show || !X.help && !X.demo && (!X.teach || d.moved)) return null; if (d.done.length < moves(r)) { var k = 0; while (d.done.indexOf(k) >= 0) k += 1; var m = bits ? middle(r.cut[r.pairs[k][1]].polys[0]) : middle(r.sides[k].piece); return [sx(m[0]) + 2, sy(m[1]) + 5]; } return d.n === r.ans ? null : d.n > r.ans ? [46, 120] : r.ans - d.n >= 10 ? [89, 120] : [67, 120]; },
           miss: function () { rub(false); X.later(6500, home); },
           win: function () { rub(true); X.say(r.who + ' is ready for the sun. Look at those shades!'); X.sk.after(1300, function () { fx.fly(st, X.pick(), [96, 60], [cx + 14, WL - 4], { size: 11, high: 26, ms: 700, spin: 360, then: function () { fx.boom(st, 'splash', cx + 14, WL, { n: 20 }); } }); }); if (X.solo) X.sk.after(1900, function () { fx.finale(X, ['#ff7043', '#ffd23f', '#0f8aa6', '#ffffff']); }); },
           begin: function () { X.draw(); }

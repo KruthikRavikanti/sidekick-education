@@ -186,7 +186,7 @@
   };
   // the warm-up: three pies for the first customer
   function warm(X, r) {
-    var toy = function (n) { return '<svg viewBox="-20 -50 40 52" style="width:100%;height:100%;overflow:visible">' + person(r.who, n > 2 ? 'yum' : n ? 'wow' : 'smug') + SPOT.slice(9, 9 + n).map(function (p) { return one(r, 1, p[0], p[1], 4.6, X.pick()); }).join('') + '</svg>'; };
+    var toy = function (n) { return '<svg viewBox="-20 -50 40 52" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + person(r.who, n > 2 ? 'yum' : n ? 'wow' : 'smug') + SPOT.slice(9, 9 + n).map(function (p) { return one(r, 1, p[0], p[1], 4.6, X.pick()); }).join('') + '</svg>'; };
     X.play({ html: toy(0), w: 56, h: 73, x: 50, y: 66, label: r.name, hand: [58, 62], onTap: function (n, sp) { sp.set({ html: toy(n), w: 56, h: 73 }); fx.boom(X.stage, 'splash', 50, 48, { n: 18, colors: ['#fff8ea', '#ffe3b0'] }); if (n > 2) sound('toot'); } });
   }
 
@@ -278,7 +278,10 @@
       },
       height: of('height'), data: function (G) { return kd(G.r).data(G.r); }, say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), how: of('how'), lesson: of('lesson'),
       tell: function (G, d) { return kd(G.r).tell(G.r, d); }, steps: function (G, slip) { return kd(G.r).steps(G.r, slip); }, check: function (r, d) { return kd(r).check(r, d); }, trap: function (r, d) { return kd(r).trap(r, d); }, ready: function (r, d) { return kd(r).ready(r, d); },
-      scene: function (X) { return kd(X.r).scene(X); }
+      scene: function (X) {
+        var V0 = K.view(X, 0, 24, 100, 85, 3, true), H = kd(X.r).scene(X), draw = H.draw;
+        H.draw = function () { V0.set(X.step() === 0 ? P.at(50, 98, 1.25, person(X.r.who, 'smug')) + [[22, 90, 7], [30, 78, 5], [78, 90, 7], [71, 78, 5]].map(function (q) { return one(X.r, 1, q[0], q[1], q[2], X.pick()); }).join('') : ''); draw(); }; return H;
+      }
     });
   });
 })();

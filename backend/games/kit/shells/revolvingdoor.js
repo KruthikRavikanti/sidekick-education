@@ -158,14 +158,14 @@
       if (k < 0 || !x) { var lead = first && x > 0 ? x : 0, rest = q.a - (lead ? 1 : 0), room0 = a0 + lead, room1 = a1 - (q.b || 0); if (rest) s += quills(room1 - room0 > 8 ? (room0 + room1) / 2 : a0 + (room[1] - room[0]) / 2, rest, c); if (lead) s += feather(a0, a0 + lead, c, true); } else for (i = q.a - 1; i >= 0; i--) { var w = first && !i ? x : x * k; s += feather(a0 + i * x * k, a0 + i * x * k + w, c, first && !i); }
       var end = q.a * x, space = room[1] - room[0] - q.b, off = k >= 0 && end !== space; return s + (k > 0.7 && end > space ? cracks(q.b ? a1 - q.b : a1) : '') + peacock(h[0], h[1], c, off && open > 0.7 && x ? 'ouch' : 'ok');
     };
-    var share = function () { var help = (X.teach >= 2 || X.help || X.won()) && X.started(), s = ''; if (!help) return ''; var full = r.kind === 'square' || r.kind === 'corner' ? 90 : 180, o = { bg: '#1c7a66', line: '#0f5546', ink: '#ffffff', size: 3.6 };
+    var share = function () { var help = (X.demo || X.help || X.won()) && X.started(), s = ''; if (!help) return ''; var full = r.kind === 'square' || r.kind === 'corner' ? 90 : 180, o = { bg: '#1c7a66', line: '#0f5546', ink: '#ffffff', size: 3.6 };
       if (r.kind === 'across') { var q = tails(); return bow(t0 + q[0][0], t0 + q[0][1], R + 1.9, '#1c7a66', 1.3) + bow(t0 + q[1][0], t0 + q[1][1], R + 1.9, '#1c7a66', 1.3) + (X.won() ? '' : sign(t0 + (q[0][1] + 180) / 2, 'across: equal', o)); }
       s = bow(t0, t0 + full, R + 1.9, '#1c7a66', 1.3); return X.won() ? s : s + sign(swing && full === 180 && !r.sofa ? t0 + (d.v + 540) / 2 : t0 + full / 2 + 180, 'together ' + full + '°', o); };
 
     // the corner for x that is not taken by a sign
     var low = function (q) { var far = function (a) { var g = near(a - 220), h = near(a - 320); return [abs(g), abs(h)]; }, a = far(mid(q[0])), b = r.q.a ? far(mid(q[1])) : [180, 180]; return Math.min(a[0], b[0]) >= Math.min(a[1], b[1]); };
     var draw = function () {
-      var s = '', on = X.started(), q, k = open, c1 = P.grad(['#2b7a68', '#17503f']), i, x = d.v, all = open >= 0 || X.won(), shy = !all && !(X.teach >= 2 || X.help);
+      var s = '', on = X.started(), q, k = open, c1 = P.grad(['#2b7a68', '#17503f']), i, x = d.v, all = open >= 0 || X.won(), shy = !all && !(X.demo || X.help);
       // the ring, the carpet and the lobby line of guests who made it
       s += c1.def + D.oval(CX, CY + 1.6, R + 3, R + 3, 'rgba(70,40,10,.22)') + D.circ(CX, CY, R + 2.6, BRASS) + D.circ(CX, CY, R + 1.9, '#f6dc9c') + D.circ(CX, CY, R + 0.6, BRASS2) + D.circ(CX, CY, R, c1.url) + bow(0, 359, R - 2.6, '#3f9a83', 0.4, 'opacity=".7"');
       s += D.rect(0, 97.6, 100, 4.4, '#b5213f') + D.rect(0, 97.6, 100, 0.6, BRASS) + D.rect(0, 101.4, 100, 0.6, BRASS);
@@ -194,7 +194,7 @@
     var show = function (then) { tween(X, 420, function (k) { open = Math.max(0.05, k < 1 ? k * 1.08 : 1); if (open > 1) open = 1; draw(); }, then); };
     return {
       draw: draw,
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || open >= 0) return null; if (d.v === r.ans) return null; if (!d.moved) { return pt(t0 + d.v + (swing ? 17 : 14), R - 11); } var v = r.ans - d.v; return abs(v) >= 10 ? [v < 0 ? 17 : 91, 118] : [v < 0 ? 41 : 66, 118]; },
+      point: function () { if (open >= 0) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? pt(t0 + d.v + (swing ? 17 : 14), R - 11) : null; if (d.v === r.ans) return null; var v = r.ans - d.v; return abs(v) >= 10 ? [v < 0 ? 17 : 91, 118] : [v < 0 ? 41 : 66, 118]; },
       miss: function () {
         var small, big; if (swing) { var n = r.all - r.sofa - d.v; small = n < r.next || (!!g2 && d.v < r.ans); big = !small; } else { small = r.p.a * d.v > r.w1 - r.p.b; big = !small; }
         show(function () { if (X.won()) return; sound(small ? 'chop' : 'toot'); if (small) { fx.shake(st, 1); fx.boom(st, 'smoke', CX, CY - 10, { n: 10 }); } else if (swing) fx.boom(st, 'petal', CX, CY, { n: 16, colors: ['#ffffff', '#c9e8f5'] }); else fx.boom(st, 'petal', CX, CY - 6, { n: 26, colors: ['#1f9e6e', '#27c3b0', '#ffcf4a', '#f4ead2'] }); });

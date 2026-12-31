@@ -3,7 +3,7 @@
   "title": "Premiere Panic: Gold Shoes",
   "emoji": "🎨",
   "premise": "The round dance floor has to be gold by eight. Load just enough paint, or the guests get gold shoes.",
-  "idea": "A round floor is 6 m across, and one can covers 3.14 square meters. The student drags out a pallet of cans, and then the paint runs from the middle, drawn to scale. Radius times radius, 3 × 3 cans, stops exactly at the rim. Whoever puts the whole width in the formula loads 6 × 6 cans, and the gold runs twice as far: over the guests' shoes and the limo. In between light tape goes round the rim, 3.14 m on a roll, and 2 × 4 rolls for a stage 4 m across go round twice.",
+  "idea": "A round floor is 6 m across, and one can covers 3.14 square meters. The student drags out a pallet of cans, and then the paint runs from the middle, drawn to scale. Radius times radius, 3 × 3 cans, stops exactly at the rim. Whoever puts the whole width in the formula loads 6 × 6 cans, and the gold runs twice as far: over the guests' shoes and the limo. In between light tape goes round the rim, 3.14 m on a roll, and 2 × 8 rolls for a stage 8 m across go round twice.",
   "author": "Claude (shell)",
   "shell": "premierepanic",
   "mistake": "whole_width_as_radius"

@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.OA.A.2-1",
+  "title": "Wrap Party: What Is On First?",
+  "emoji": "🎀",
+  "premise": "Dress the mummies for the dance. Linen goes on, and a hungry moth eats some off again!",
+  "idea": "The card says: subtract 4 from 20. The child drops linen rolls on Mimi the mummy, who spins into them, one stripe for each, and gives rolls to Morris the moth, who eats that many off her. A papyrus writes down what the hands did. Whoever goes by the order of the words puts on 4 and lets Morris eat 20: Mimi spins on in her duck pajamas and drills through the floor. So 20 has to be there first: 20 − 4. The same with 6 less than 4 times 5, with a sum that comes off, and with two dancers dressed alike. Once the words do come in writing order, so turning everything round does not work either.",
+  "author": "Claude (shell)",
+  "shell": "wrapparty",
+  "mistake": "writes_subtract_from_as_heard"
+}

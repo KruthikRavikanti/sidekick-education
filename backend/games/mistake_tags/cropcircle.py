@@ -30,7 +30,7 @@ def _split(w, measure):
 
 def _added(w, measure):
     found = _split(w, measure)
-    if not found: return False
+    if not found or re.search(r'\bhow far\b|\bin all\b|\baltogether\b|\btotal\b', w.text): return False
     size, far = found
     if w.right is not None and w.right != size: return False
     said = _said(w)

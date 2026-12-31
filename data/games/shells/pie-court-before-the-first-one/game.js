@@ -14,7 +14,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "replay", who: "moe", b: 10, m: -2, rule: "y = 10 − 2x", x: ["sorry", "sorries"], pic: "💐", ask: "Moe says sorry x times. Then y pies are on him. What do 10 and −2 mean?", start: "before the first sorry", each: "after each sorry", hint: "What does the minus sign do to the pies?" },
     { kind: "replay", who: "lou", thing: "coin", b: 8, m: 4, x: ["hour", "hours"], pic: "⏰", ask: "Lou fixes the pie pipes for x hours. It costs y dollars. What do 4 and 8 mean?", start: "just to show up", each: "for each hour", end: "Worth every coin." },
     { alt: [
-      { kind: "replay", who: "dana", b: 7, m: 1, x: ["reply", "replies"], pic: "📧", ask: "Dana hit Reply All. After x replies she has y pies. What do x and 7 mean?", start: "just for hitting Send", each: "for each reply" },
+      { kind: "replay", who: "dana", b: 7, m: 1, rule: "y = 1x + 7", x: ["reply", "replies"], pic: "📧", ask: "Dana hit Reply All. After x replies she has y pies. What do 1 and 7 mean?", start: "just for hitting Send", each: "for each reply" },
       { kind: "replay", who: "ida", b: 9, m: -3, rule: "y = 9 − 3x", x: ["cookie", "cookies"], pic: "🍪", ask: "Ida bakes x cookies to say sorry. Then y pies are on her. What do 9 and −3 mean?", start: "before she bakes", each: "after each cookie" },
       { kind: "replay", who: "gary", b: 3, m: 6, rule: "y = 3 + 6x", x: ["minute", "minutes"], pic: "⏰", ask: "Gary hums in the elevator for x minutes and gets y pies. What do 3 and 6 mean?", start: "just for getting in", each: "for each minute" }] }
   ],
@@ -23,6 +23,6 @@ Sidekick.game(Sidekick.shell({
     { kind: "replay", who: "lou", thing: "coin", b: 5, m: 3, rule: "y = 5 + 3x", x: ["pipe", "pipes"], pic: "🔧", ask: "Lou mends x pie pipes. It costs y dollars. What do 5 and 3 mean?", start: "just to show up", each: "for each pipe" },
     { kind: "replay", who: "ida", b: 9, m: 2, x: ["sock", "socks"], pic: "🧦", ask: "Ida left x socks on the floor and gets y pies. What do 2 and 9 mean?", start: "before the first sock", each: "for each sock" },
     { kind: "replay", who: "gary", b: 8, m: -2, rule: "y = 8 − 2x", x: ["flower", "flowers"], pic: "🌸", ask: "Gary hands out x flowers. Then y pies are on him. What do 8 and −2 mean?", start: "before the first flower", each: "after each flower" },
-    { kind: "replay", who: "moe", b: 7, m: -1, rule: "y = 7 − x", x: ["door", "doors"], pic: "🚪", ask: "Moe holds x doors open. Then y pies are on him. What do 7 and −x mean?", start: "before the first door", each: "after each door" }
+    { kind: "replay", who: "moe", b: 7, m: -1, rule: "y = 7 − 1x", x: ["door", "doors"], pic: "🚪", ask: "Moe holds x doors open. Then y pies are on him. What do 7 and −1 mean?", start: "before the first door", each: "after each door" }
   ],
 }));

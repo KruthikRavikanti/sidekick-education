@@ -4562,50 +4562,6 @@
    "theme": true
   },
   "kinds": {
-   "next": {
-    "does": "Set your own room so the guest next door on one straight pane gets the degrees needed.",
-    "keys": [
-     "next",
-     "guest",
-     "turn"
-    ],
-    "actions": [
-     "turn"
-    ],
-    "models": [
-     "angle",
-     "part-whole"
-    ],
-    "topics": [
-     "angles"
-    ],
-    "numbers": [
-     "degrees"
-    ]
-   },
-   "both": {
-    "does": "One setting for two guests: next door, and straight across the X.",
-    "keys": [
-     "next",
-     "across",
-     "guest",
-     "guest2",
-     "turn"
-    ],
-    "actions": [
-     "turn"
-    ],
-    "models": [
-     "angle",
-     "part-whole"
-    ],
-    "topics": [
-     "angles"
-    ],
-    "numbers": [
-     "degrees"
-    ]
-   },
    "square": {
     "does": "Two rooms share a square corner. Swing the glass between them.",
     "keys": [
@@ -4634,6 +4590,29 @@
      "next",
      "sofa",
      "guest",
+     "turn"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "angle",
+     "part-whole"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   },
+   "next": {
+    "does": "Set your own room so the guest next door gets the degrees needed. With `across`: fit a second guest straight across too.",
+    "keys": [
+     "next",
+     "across",
+     "guest",
+     "guest2",
      "turn"
     ],
     "actions": [
@@ -4775,8 +4754,8 @@
    "theme": true
   },
   "kinds": {
-   "big": {
-    "does": "Stack tubs, bags and cups for the ten-row bites. The small teeth are done already.",
+   "order": {
+    "does": "Stack tubs, bags and cups for the ten-row bites and the single rows of one cob. With `given` the single rows are done already.",
     "keys": [
      "order",
      "given"
@@ -4796,51 +4775,11 @@
      "to-1000"
     ]
    },
-   "both": {
-    "does": "Stack boxes for the ten-row bites and for the single rows of the same cob.",
-    "keys": [
-     "order"
-    ],
-    "actions": [
-     "stack"
-    ],
-    "models": [
-     "area-model",
-     "place-value"
-    ],
-    "topics": [
-     "multiplication",
-     "place-value"
-    ],
-    "numbers": [
-     "to-1000"
-    ]
-   },
-   "square": {
-    "does": "Find the box that holds one 10 by 10 bite and dab it on every big square.",
+   "boxes": {
+    "does": "Dab a tub, a bag or a cup on every bite of a cob cut at the tens. With `given` only the big squares are left.",
     "keys": [
      "boxes",
      "given"
-    ],
-    "actions": [
-     "paint"
-    ],
-    "models": [
-     "area-model",
-     "array"
-    ],
-    "topics": [
-     "multiplication",
-     "place-value"
-    ],
-    "numbers": [
-     "to-1000"
-    ]
-   },
-   "four": {
-    "does": "Dab a tub, a bag or a cup on every bite of a cob cut at the tens.",
-    "keys": [
-     "boxes"
     ],
     "actions": [
      "paint"
@@ -4916,6 +4855,7 @@
    "jump": {
     "does": "Pull tens to tens and ones to ones, bounce ten pillows into a mattress, then roll the sum.",
     "keys": [
+     "kind",
      "a",
      "b"
     ],
@@ -4938,6 +4878,7 @@
    "back": {
     "does": "Put two of three parts on the bed to check a take-away, and mend the number if it is ten off.",
     "keys": [
+     "kind",
      "a",
      "b",
      "says"
@@ -5017,6 +4958,7 @@
    "rush": {
     "does": "Send off full trains of 100, 10 and 1 tins, then drag a 0 into the place that nobody took.",
     "keys": [
+     "kind",
      "fish",
      "tin"
     ],
@@ -5040,6 +4982,7 @@
    "sleep": {
     "does": "Make a train to scale just long enough: a chunk of tens first, then add the rest or take tins off.",
     "keys": [
+     "kind",
      "fish",
      "tin",
      "first"
@@ -6113,6 +6056,7 @@
    "undo": {
     "does": "Read what the genie did, twist the cap to × or ÷, drop in a number and shake to bring everything back.",
     "keys": [
+     "kind",
      "from",
      "wish",
      "of",
@@ -6137,6 +6081,7 @@
    "fold": {
     "does": "Pull the thermos up one ring for each layer until all of a long genie folds in.",
     "keys": [
+     "kind",
      "long",
      "wide"
     ],
@@ -7077,6 +7022,122 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "wrapparty": {
+  "name": "Wrap Party",
+  "oneLine": "Mummies dress for a dance with linen rolls and a hungry moth, then step out of a fun house mirror as giants.",
+  "actions": [
+   "drag",
+   "swipe",
+   "slide",
+   "aim"
+  ],
+  "models": [
+   "expression-tiles",
+   "bar-model",
+   "equal-groups"
+  ],
+  "topics": [
+   "expressions",
+   "order-of-operations",
+   "word-problems",
+   "multiplication",
+   "subtraction"
+  ],
+  "numbers": [
+   "to-100",
+   "large"
+  ],
+  "places": [
+   "party",
+   "underground"
+  ],
+  "moods": [
+   "silly",
+   "builder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Mimi the mummy",
+   "Morris the moth",
+   "a wrapped cat"
+  ],
+  "things": [
+   "linen roll",
+   "mummy",
+   "moth",
+   "coffin",
+   "papyrus",
+   "fun house mirror",
+   "plate",
+   "disco ball"
+  ],
+  "shows": "What is there first goes on, what is subtracted comes off, and a number outside brackets works on everybody inside.",
+  "bestFor": "sums from words like subtract from, and reading brackets without adding",
+  "notFor": "division in words, over 30 stripes, mirror factors over 4, fractions, decimals",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "dress": {
+    "does": "Drop linen rolls on Mimi for what is there first and give the moth what comes off, so 20 − 4 gets written.",
+    "keys": [
+     "kind",
+     "card",
+     "on",
+     "off",
+     "then",
+     "heard",
+     "rolls"
+    ],
+    "actions": [
+     "drag",
+     "aim"
+    ],
+    "models": [
+     "expression-tiles",
+     "equal-groups"
+    ],
+    "topics": [
+     "expressions",
+     "order-of-operations",
+     "word-problems",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "mirror": {
+    "does": "Wake the panes of a mirror for everybody the outside number works on, then slide the size. Nobody adds.",
+    "keys": [
+     "kind",
+     "sum",
+     "who",
+     "op",
+     "turn",
+     "only"
+    ],
+    "actions": [
+     "swipe",
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "expression-tiles"
+    ],
+    "topics": [
+     "expressions",
+     "order-of-operations",
+     "multiplication"
+    ],
+    "numbers": [
+     "large"
     ]
    }
   }

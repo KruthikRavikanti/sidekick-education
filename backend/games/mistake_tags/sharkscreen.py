@@ -39,7 +39,7 @@ def _(w):
     a, b = (int(n) for n in legs)
     # the slanted side of an a by b triangle runs through a + b - gcd(a, b) squares
     whole = (a * b - (a + b - gcd(a, b))) // 2
-    return whole > 0 and w.says(F(str(whole)))
+    return whole > 0 and whole not in (a, b, a + b) and w.says(F(str(whole)))
 
 
 def _sides(w):

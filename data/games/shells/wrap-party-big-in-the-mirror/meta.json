@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.OA.A.2-2",
+  "title": "Wrap Party: Big in the Mirror",
+  "emoji": "🪩",
+  "premise": "A fun house mirror makes mummies huge or tiny. Rub the right glass, and never add a thing!",
+  "idea": "Mimi the mummy is 1,846 and her cat is 615, both drawn to scale. The card says 3 × (1,846 + 615), and nobody adds. The child rubs panes of a sleepy fun house mirror awake and slides the size: only what stands in glass that is awake grows. Whoever wakes just the pane of the first number gets a giant with a tiny cat, and a strip of linen shows that the old sum does not fit 3 times. The brackets hold both together, so all of it is 3 times as big. With ÷ 4 everybody fits in a pocket, and without brackets only one of them may change.",
+  "author": "Claude (shell)",
+  "shell": "wrapparty",
+  "mistake": "outside_number_on_one_part"
+}

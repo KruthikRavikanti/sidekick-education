@@ -109,7 +109,7 @@
       lesson: function (G) {
         var r = G.r; if (r.job === 'pull') return r.t === 'sq' ? [r.n + ' squares side by side: only one slice tall.', { at: 1, say: 'So the butter gets longer, but not taller. A rectangle!' }] : r.n === 2 ? ['Put one rectangle on top of the other.', { at: 1, say: 'Now it is as long as it is tall. A square!' }] : ['Put the rectangles on top of each other.', { at: 1, say: 'One slice long and three slices tall. A bigger rectangle!' }];
         if (r.job === 'team') return [{ square: 'Two small squares are long. That is no big square.', rect: 'Two rectangles are not enough. Look what is left.', circle: 'Small circles stay small circles. Look for curved halves.' }[r.pad], { at: r.ans.length - 1, say: r.ans[0] === 'tri' ? 'Two triangles, long side to long side: a square!' : r.pad === 'circle' ? 'Two half circles, flat side to flat side: a circle!' : 'Put them together until all is covered.' }];
-        return ['A photo is flat. The real tower is not!', r.parts.indexOf('cone') >= 0 ? 'A cone stands on a circle and goes up to a tip.' : 'A cylinder stands on a circle and is flat on top.', { at: 2, say: 'Cut the foot first, then pull it up.' }];
+        var lines = ['A photo is flat. The real tower is not!']; r.parts.forEach(function (n, i) { var t = n === 'cone' ? 'A cone stands on a circle and goes up to a tip.' : 'A cylinder stands on a circle and is flat on top.'; if (ROUNDISH[n] && r.parts.indexOf(n) === i) lines.push(i ? { at: i * 2, say: t } : t); }); return lines;
       },
       steps: function (G, slip) {
         var r = G.r, out = []; if (r.job === 'pull') { var a = slip ? r.slip : r.ans; if (a[0] > 1) out.push({ tap: 'wide', times: a[0] - 1 }); if (a[1] > 1) out.push({ tap: 'tall', times: a[1] - 1 }); return out; }
@@ -134,7 +134,7 @@
     B.V = K.view(X, 0, 26, 100, 90, 3); var sp = st.sprite({ html: '<svg viewBox="0 26 100 90" style="width:100%;height:100%;overflow:visible"><g data-l="a"></g></svg>', w: 100, h: 90, x: 50, y: 71, z: 20, label: 'The jump' }); sp.el.style.pointerEvents = 'none'; X.g(sp); B.air = sp.el.querySelector('[data-l]');
     B.add = function (k) { B.keys.push(k); return k; }; B.show = function (on) { B.keys.forEach(function (k) { if (on && X.started() && (!k.when || k.when())) k.show(); else k.hide(); }); };
     B.crowd = function () { return eggs(X.memo.eggs || 0, B.clock, X.won()); }; B.more = function () { if (!X.demo) X.memo.eggs = (X.memo.eggs || 0) + 1; };
-    var toy = function (n) { return '<svg viewBox="-36 -34 72 52" style="width:100%;height:100%;overflow:visible">' + slice('sq', -13, -6 - n * 4.4, 17, { mood: n ? 'wow' : 'happy', turn: n * -3 }) + slice('sq', 13, -6 - n * 4.4, 17, { mood: 'happy', turn: n * 3 }) + toaster(0, 0, 68, 16, X.pick(), n) + '</svg>'; };
+    var toy = function (n) { return '<svg viewBox="-36 -34 72 52" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + slice('sq', -13, -6 - n * 4.4, 17, { mood: n ? 'wow' : 'happy', turn: n * -3 }) + slice('sq', 13, -6 - n * 4.4, 17, { mood: 'happy', turn: n * 3 }) + toaster(0, 0, 68, 16, X.pick(), n) + '</svg>'; };
     X.play({ html: toy(0), w: 78, h: 56, x: 50, y: 66, label: 'The toaster', hand: [82, 72], onTap: function (n, sp2) { sp2.set({ html: toy(n), w: 78, h: 56 }); fx.boom(st, 'dust', 50, 58, { n: 6 + n * 5 }); sound(n === 3 ? 'ding' : 'tick'); if (n === 3) fx.shake(st, 0.6); } });
     return B;
   }

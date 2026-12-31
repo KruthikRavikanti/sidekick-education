@@ -60,7 +60,7 @@
   /* ---- what both jobs share: the guests who came out already, and the warm-up */
   function base(X) {
     var got = X.memo.got || (X.memo.got = []);
-    var toy = function (n) { var s = DEFS + D.pic('📦', 0, 4, 34), i; for (i = 0; i < 3; i++) s += i < n ? flat(i * 9 - 9, -14, 4.2) : bub(i * 9 - 9, -14, 4.2); return '<svg viewBox="-20 -24 40 46" style="width:100%;height:100%;overflow:visible">' + s + (n === 3 ? D.pic(X.pick(), 0, -4, 10) : '') + '</svg>'; };
+    var toy = function (n) { var s = DEFS + D.pic('📦', 0, 4, 34), i; for (i = 0; i < 3; i++) s += i < n ? flat(i * 9 - 9, -14, 4.2) : bub(i * 9 - 9, -14, 4.2); return '<svg viewBox="-20 -24 40 46" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + s + (n === 3 ? D.pic(X.pick(), 0, -4, 10) : '') + '</svg>'; };
     X.play({ html: toy(0), w: 48, h: 54, x: 50, y: 66, label: 'Bubble wrap', hand: [50, 60], onTap: function (n, sp) { sp.set({ html: toy(n), w: 48, h: 54 }); fx.boom(X.stage, 'bubble', 40 + n * 5, 46, { n: 8 }); } });
     return {
       shelf: function (x, y, k) { return got.map(function (e, i) { return D.pic(e, x + (i % 2) * k * 0.92, y - Math.floor(i / 2) * k * 0.95, k); }).join(''); },

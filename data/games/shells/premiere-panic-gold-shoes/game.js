@@ -10,21 +10,20 @@ Sidekick.game(Sidekick.shell({
   tag: "whole_width_as_radius",
   rounds: [
     { kind: "floor", across: 6 },
-    { kind: "edge", across: 4 },
-    { kind: "floor", r: 2 },
+    { kind: "edge", across: 8 },
+    { kind: "floor", r: 4 },
     { kind: "edge", r: 5 },
     { alt: [
-      { kind: "floor", across: 8 },
       { kind: "floor", across: 10 },
-      { kind: "floor", across: 12 }
+      { kind: "floor", across: 12 },
+      { kind: "edge", across: 12 }
     ] }
   ],
   spares: [
     { kind: "floor", across: 4 },
-    { kind: "floor", across: 2 },
+    { kind: "floor", across: 8 },
     { kind: "edge", across: 6 },
-    { kind: "edge", across: 8 },
-    { kind: "edge", across: 12 },
+    { kind: "edge", across: 2 },
     { kind: "floor", r: 5 },
     { kind: "floor", r: 3 },
     { kind: "edge", r: 3 },

@@ -125,13 +125,13 @@
     var ord = function (k) { return sum(d[k]); };
     var draw = function () {
       if (!X.started()) { V.set(warm.svg()); return; }
-      var s = '', i, j, help = X.teach >= 2 || X.help || X.won(), mood = end === 'over' ? 'oh' : end === 'empty' ? 'sad' : X.won() && end ? 'yay' : 'gums', bigRows = Math.min(eaten, A) * 10, smallRows = Math.max(0, eaten - A);
+      var s = '', i, j, help = X.demo || X.help || X.won(), mood = end === 'over' ? 'oh' : end === 'empty' ? 'sad' : X.won() && end ? 'yay' : 'gums', bigRows = Math.min(eaten, A) * 10, smallRows = Math.max(0, eaten - A);
       s += rex(16, 58, 0.98, mood) + kids(X, cx, 96, cy);
       s += husk(cx + cw - 0.5, cy, ch, 1) + D.rect(cx - 1, cy - 1, cw + 2, ch + 2, '#a8650f', 2.4) + cob(cx, cy, r.per, r.rows, u, false); if (bigRows) s += cob(cx, cy, r.per, bigRows, u, true); if (smallRows) s += cob(cx, cy + A * 10 * u, r.per, smallRows, u, true);
       for (i = 1; i <= A; i++) s += D.line(cx - 2.6, cy + i * 10 * u, cx + cw + 1, cy + i * 10 * u, '#b3123c', 0.7, i < A ? 'stroke-dasharray="1.6 1.1"' : '');
       // what each set of teeth will eat, at the left of the cob
       s += D.path('M' + f2(cx - 2.2) + ' ' + f2(cy + 0.3) + 'h-1.600V' + f2(cy + A * 10 * u - 0.4) + 'h1.600', 'none', 'stroke="#b3123c" stroke-width=".9"') + D.path('M' + f2(cx - 2.2) + ' ' + f2(cy + A * 10 * u + 0.4) + 'h-1.600V' + f2(cy + ch) + 'h1.600', 'none', 'stroke="#1c5a99" stroke-width=".9"');
-      if (help) s += D.text(cx + cw / 2, cy + Math.min(5 * u, A * 5 * u) + 1.6, A * 10 + ' rows', 4.4, '#b3123c', 'middle', '#fff6e0'); s += D.text(cx + cw / 2, cy + ch + 5.2, r.per + ' in each row', 3.7, INK, 'middle', '#fff6e0');
+      s += D.text(cx + cw / 2, cy + Math.min(5 * u, A * 5 * u) + 1.6, help ? A * 10 + ' rows' : 'big teeth', 4.4, '#b3123c', 'middle', '#fff6e0'); s += D.text(cx + cw / 2, cy + ch + 5.2, r.per + ' in each row', 3.7, INK, 'middle', '#fff6e0');
       // the order board: the digit in front of the kernels is the one these teeth take care of
       s += D.rect(2, 63.4, 29.4, 7.4, '#fffaf0', 1.8, 'stroke="#8a4f22" stroke-width=".6"') + K.txt(7.2, 68.9, A, 5.4, '#b3123c') + K.txt(10.6, 68.9, B, 5.4, '#1c5a99') + K.txt(20.4, 68.9, '× ' + r.per, 5.4, INK);
       [['big', 9.4, 11.6, 10.4, '#b3123c'], ['small', 24.6, 4.6, 3.8, '#1c5a99']].forEach(function (q) { var on = d.on === q[0], out = run && (q[0] === 'big' ? eaten < A : eaten >= A && eaten < bites); s += glass(q[1], 91, 12.6, 16, on && !X.won()) + (out ? '' : teeth(q[1], q[0] === 'big' ? 83.6 : 86.4, q[2], q[3], 0.25)); s += D.rect(q[1] - 7, 92.8, 14, 6.6, on ? '#fff3b0' : '#fffaf0', 1.4, 'stroke="' + q[4] + '" stroke-width=".6"') + K.txt(q[1], 97.7, ord(q[0]) || '?', 4.8, q[4]); });
@@ -151,7 +151,7 @@
     var made = r.big + r.small;
     return {
       draw: draw,
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || end || run) return null; var goal = digits(r[d.on]), i; if (!d.moved) return [COL[goal[0] ? 0 : 1].x + 3, 90]; for (i = 0; i < 3; i++) if (d[d.on][i] < goal[i]) return [COL[i].x + 5, 117]; for (i = 0; i < 3; i++) if (d[d.on][i] > goal[i]) return [COL[i].x + 3, topOf(i, d[d.on][i])]; return !r.given && d.on === 'big' && sum(d.small) !== r.small ? [27, 92] : null; },
+      point: function () { if (end || run) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? [COL[1].x + 3, 90] : null; var goal = digits(r[d.on]), i; for (i = 0; i < 3; i++) if (d[d.on][i] < goal[i]) return [COL[i].x + 5, 117]; for (i = 0; i < 3; i++) if (d[d.on][i] > goal[i]) return [COL[i].x + 3, topOf(i, d[d.on][i])]; return !r.given && d.on === 'big' && sum(d.small) !== r.small ? [27, 92] : null; },
       begin: function () { draw(); },
       miss: function () {
         var have = ord('big') + ord('small'), over = made - have; X.say('Ding! Ding! There he goes...');
@@ -201,7 +201,7 @@
     };
     return {
       draw: draw,
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && (!d.moved || !d.hold))) || end || run) return null; var q = next(), v = r.z[q[0]].v; if (d.z.every(function (z) { return z.every(Boolean); }) && d.z[0].every(function (e) { return e === 100; })) return null; if (d.hold !== v) return [{ 100: 21, 10: 53, 1: 85 }[v], 114]; var m = mid(q[0], q[1]); return [m[0] + 2, m[1] + 4]; },
+      point: function () { if (end || run) return null; var q = next(), m; if (!X.help && !X.demo) { if (!X.teach || d.moved) return null; m = mid(q[0], q[1]); return d.hold ? [m[0] + 2, m[1] + 4] : [36, 114]; } var v = r.z[q[0]].v; if (d.z.every(function (z) { return z.every(Boolean); }) && d.z[0].every(function (e) { return e === 100; })) return null; if (d.hold !== v) return [{ 100: 21, 10: 53, 1: 85 }[v], 114]; m = mid(q[0], q[1]); return [m[0] + 2, m[1] + 4]; },
       begin: function () { draw(); },
       miss: function () {
         var over = 0, less = 0; r.z.forEach(function (p, z) { d.z[z].forEach(function (v) { if (v < p.v) over += p.v - v; else less += v - p.v; }); }); X.say('Chomp! Chomp! There he goes...');

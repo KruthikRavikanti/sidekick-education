@@ -142,14 +142,14 @@
 
   /* ---------------------------------------------------------------- game 2: the in and out table */
   function table(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 79, 3, true), warm = knock(X), live = function () { return X.started() && !X.won(); }, run = null, end = '', at = -1;
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 79, 3, true), warm = knock(X), live = function () { return X.started() && !X.won(); }, run = null, end = '', at = -1, poke = -1;
     var Y0 = 65.5, Y1 = 99.4, per = function (line) { return r[line] <= 6 ? (line === 'y' ? Math.max(r.k, Math.min(6, Math.floor(6 / r.k) * r.k)) : r[line]) : Math.floor(10 / r.k) * r.k; };
     var cells = function (line) { var n = r[line], p = Math.min(per(line), n), rows = Math.ceil(n / p), h = Math.min(17, (Y1 - Y0) / rows), w = Math.min(92 / p, 15), i, a = []; for (i = 0; i < n; i++) { var row = Math.floor(i / p); a.push({ x: 50 + (i % p - (p - 1) / 2) * w, y: Y1 - (Y1 - Y0 - rows * h) / 2 - (rows - 1 - row) * h, w: w, h: h }); } return a; };
     // one thing to sweep over: a granny to pop, or a bunch that fits into one big granny
     var unit = function (line, i) { var c = cells(line); if (d[line].tool !== 'pack') return c[i]; var g = c.slice(i * r.k, (i + 1) * r.k), a = g[0], b = g[g.length - 1]; return { x: (a.x + b.x) / 2, y: a.y, w: b.x - a.x + a.w, h: a.h }; };
     var home = function () { if (run) { run(); run = null; } end = ''; };
     var result = function (line) { var q = d[line]; return !q.tool || !q.done.length ? 0 : q.tool === 'pop' ? q.done.length * r.k : q.done.length; };
-    var use = function (i) { var q = d[d.on]; if (!q.tool) { sound('no'); X.say('First choose: pop or pack?'); return false; } if (i == null || q.done.indexOf(i) >= 0) return false; home(); q.done.push(i); d.moved = true; sound(q.tool === 'pop' ? 'pop' : 'tick'); var c = unit(d.on, i); fx.boom(st, 'spark', c.x, c.y - c.h / 2, { n: 7 }); if (q.done.length % 4 === 0 || q.done.length === units(r, d, d.on)) fx.note(st, c.x, c.y - c.h, result(d.on), '#fff3b0'); return true; };
+    var use = function (i) { var q = d[d.on]; if (!q.tool) { poke = i; sound('toot'); X.say(['Hello, dear! Pop me or pack me?', 'Eat something! Then choose: pop or pack?'][(i || 0) % 2]); return false; } poke = -1; if (i == null || q.done.indexOf(i) >= 0) return false; home(); q.done.push(i); d.moved = true; sound(q.tool === 'pop' ? 'pop' : 'tick'); var c = unit(d.on, i); fx.boom(st, 'spark', c.x, c.y - c.h / 2, { n: 7 }); if (q.done.length % 4 === 0 || q.done.length === units(r, d, d.on)) fx.note(st, c.x, c.y - c.h, result(d.on), '#fff3b0'); return true; };
     var next = function () { var i, n = units(r, d, d.on); for (i = 0; i < n; i++) if (d[d.on].done.indexOf(i) < 0) return i; return null; };
     var spot = K.hot(X, 'spot', 50, 80, 9.6, 9.6, 'The next granny', function () { use(next()); }, 7);
     [['pop', 'Pop open', 26.5], ['pack', 'Pack up', 73.5]].forEach(function (k) {
@@ -172,10 +172,11 @@
       s += D.rect(2.4, 26.4, 31.4, 8.2, '#b5533c', 1.6) + K.txt(10.4, 32.2, 'in', 4.6, '#ffffff') + K.txt(25.8, 32.2, 'out', 4.6, '#ffffff'); lines.forEach(function (l, i) { var y = 35 + i * 9, on = l[2] && l[2] === d.on && !X.won(); if (r.kind === 'both') y = [35, 44.2, 53.4][i]; s += D.rect(2.4, y, 31.4, 8.6, on ? '#fff3b0' : '#fffaf0', 1, 'stroke="' + (on ? '#e8902c' : '#d9b9a2') + '" stroke-width="' + (on ? 0.9 : 0.5) + '"') + D.line(18.1, y + 1, 18.1, y + 7.6, '#d9b9a2', 0.5) + K.txt(10.4, y + 6.1, l[0], 5.2, l[2] === 'y' ? '#b5213f' : INK) + K.txt(25.8, y + 6.1, l[1], 5.2, l[2] === 'x' ? '#b5213f' : INK); });
       if (help) s += K.txt(38, 64.8, d.on === 'x' ? 'They go in. Before the pop.' : 'They came out. After the pop.', 3.6, '#6b3a22', 'start');
       // the crowd of the line the child works on. In is big, out is small
-      c = cells(d.on); var small = d.on === 'y', w = Math.min(c[0].w * 0.95, c[0].h * 0.6) * (small ? 0.78 : 1), whole = [], kids = [], big = []; c.forEach(function (p, i) { var u = q.tool === 'pack' ? Math.floor(i / r.k) : i; if (q.done.indexOf(u) < 0) whole.push([p.x, p.y]); });
+      c = cells(d.on); var small = d.on === 'y', w = Math.min(c[0].w * 0.95, c[0].h * 0.6) * (small ? 0.78 : 1), whole = [], kids = [], big = []; c.forEach(function (p, i) { var u = q.tool === 'pack' ? Math.floor(i / r.k) : i; if (q.done.indexOf(u) < 0 && !(i === poke && !q.tool)) whole.push([p.x, p.y]); });
+      if (poke >= 0 && !q.tool && c[poke]) big.push([c[poke].x, c[poke].y - 2.4]);   // the one who was just touched hops up
       if (q.tool === 'pack' && !X.won()) for (i = 0; i < n; i++) if (q.done.indexOf(i) < 0) { var b = unit(d.on, i); s += D.rect(b.x - b.w / 2 + 0.6, b.y - b.h + 0.4, b.w - 1.2, b.h - 0.2, 'rgba(255,255,255,.35)', 2, 'stroke="#a8683c" stroke-width=".5" stroke-dasharray="1.4 1"'); }
       q.done.forEach(function (i) { var p = unit(d.on, i); if (q.tool === 'pack') big.push([p.x, p.y]); else for (j = 0; j < r.k; j++) kids.push([p.x + (j - (r.k - 1) / 2) * p.w * 0.94 / r.k, p.y - (j % 2) * p.h * 0.12]); });
-      s += crowd(small ? 1 : 0, whole, w, w < 4, 'ok') + (kids.length ? crowd(small ? 2 : 1, kids, Math.min(c[0].w / r.k * 1.05, w * 0.8), true, 'ok') : '') + (big.length ? crowd(small ? 0 : 3, big, Math.min(c[0].h * 0.64, c[0].w * r.k * 0.8, 10), false, 'ok') : '');
+      s += crowd(small ? 1 : 0, whole, w, w < 4, 'ok') + (kids.length ? crowd(small ? 2 : 1, kids, Math.min(c[0].w / r.k * 1.05, w * 0.8), true, 'ok') : '') + (big.length ? crowd(q.tool ? small ? 0 : 3 : small ? 1 : 0, big, q.tool ? Math.min(c[0].h * 0.64, c[0].w * r.k * 0.8, 10) : w * 1.12, false, q.tool ? 'ok' : 'oh') : '');
       V.set(s); i = next(); if (i != null && n) { var m = unit(d.on, i); if (spot.x !== m.x || spot.y !== m.y - m.h / 2) spot.moveTo(m.x, m.y - m.h / 2, { jump: true }); }
       ['pop', 'pack'].forEach(function (t) { var e = st.get(t); if (e) { e.el.style.filter = q.tool === t ? 'drop-shadow(0 0 1.200cqw #fff27a) drop-shadow(0 0 .6cqw #ff7a00)' : 'none'; e.el.style.opacity = !q.tool || q.tool === t ? 1 : 0.8; } });
     };

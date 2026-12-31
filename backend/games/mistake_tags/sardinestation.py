@@ -36,7 +36,7 @@ def _(w):
         a, rest = int(m[1]), int(m[2])
         return rest >= q[1] and q[0] in (a * q[1] + rest, a * 10 * q[1] + rest)
     tens = q[2] // 10 * 10
-    return tens > 0 and tens != q[2] and w.k == tens
+    return tens > 0 and tens != q[2] and w.k == tens and not re.search(r'\bestimat|\babout how|\bround', w.text)
 
 
 @rule('drops_the_zero_in_the_quotient')
@@ -60,4 +60,7 @@ def _(w):
     if not q or q[2] < 11 or q[2] % 10 == 0:
         return False
     tens, ones = q[2] // 10 * 10, q[2] % 10
+    # with 5 ones both slips are just ten off, and that can be a slip in the tens: then the chunk has to stand there
+    if ones == 5 and not re.search(rf'(?:[×x*] ?(?:{tens}|{tens + 10})|\b(?:{tens}|{tens + 10}) ?[×x*+-])', w.text + ' ' + w.words):
+        return False
     return last(w) in (tens - ones, tens + 10 + (10 - ones))

@@ -1,0 +1,156 @@
+{
+ "5.OA.A.2-1": [
+  {
+   "id": "leaves_out_the_brackets",
+   "about": "Brackets show which part comes first",
+   "belief": "Writes the numbers and signs down in a row and leaves out the brackets, so another part is worked out first",
+   "from": "skill map",
+   "game": "robot-chef-write-the-order",
+   "comesFrom": "5.OA.A.1-2",
+   "comesFromWhy": "Who has seen what brackets change when a sum is worked out knows why they have to be written.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Write an expression for \"twice the sum of 8 and 7\".",
+     "child": "8 + 7 x 2",
+     "answer": "2 x (8 + 7)",
+     "check": ""
+    },
+    {
+     "problem": "Add 11 and 9, then multiply by 10. Write it with numbers and signs.",
+     "child": "10 × 11 + 9",
+     "answer": "(11 + 9) × 10",
+     "check": ""
+    },
+    {
+     "problem": "Write a numerical expression: the difference of 9 and 4, times 6.",
+     "child": "9 - 4 x 6",
+     "answer": "6 x (9 - 4)",
+     "check": ""
+    },
+    {
+     "problem": "Write the calculation: take the sum of 3 and 5 away from 15.",
+     "child": "15 − 5 + 3",
+     "answer": "15 − (3 + 5)",
+     "check": "15 − (3 + 5) = 7"
+    }
+   ]
+  },
+  {
+   "id": "writes_subtract_from_as_heard",
+   "about": "Subtract 4 from 20 starts with the 20",
+   "belief": "Writes the numbers in the order the words say them, so subtract 4 from 20 becomes 4 - 20",
+   "from": "skill map, Eedi 15918",
+   "newWorld": "Wrap Party",
+   "comesFrom": "",
+   "comesFromWhy": "Turning words such as from and less than into writing order is the new idea here.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Write an expression for \"subtract 4 from 20, then divide by 2\".",
+     "child": "(4 - 20) ÷ 2",
+     "answer": "(20 - 4) ÷ 2",
+     "check": ""
+    },
+    {
+     "problem": "Write an expression: 5 less than 4 times 6.",
+     "child": "5 - 4 x 6",
+     "answer": "4 x 6 - 5",
+     "check": ""
+    },
+    {
+     "problem": "Subtract 5 from 9, then multiply by 8. Write it with numbers and signs.",
+     "child": "(5 − 9) × 8",
+     "answer": "(9 − 5) × 8",
+     "check": "(9 − 5) × 8 = 32"
+    },
+    {
+     "problem": "Write the calculation in numbers: take the sum of 3 and 5 away from 15.",
+     "child": "(3 + 5) - 15",
+     "answer": "15 - (3 + 5)",
+     "check": ""
+    },
+    {
+     "problem": "Which expression means 12 fewer than 30?",
+     "child": "12-30",
+     "answer": "30 - 12",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "5.OA.A.2-2": [
+  {
+   "id": "times_read_as_that_many_more",
+   "about": "Times makes copies, plus adds a few",
+   "belief": "Reads 3 times as 3 more, and a fourth of it as 4 less, or has to work both out before saying anything",
+   "from": "skill map",
+   "game": "robot-chef-do-not-solve-it",
+   "comesFrom": "4.OA.A.1-1",
+   "comesFromWhy": "Reading 5 times as many as something else than 5 more comes first.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Without solving: how does 3 x (1,846 + 250) compare to 1,846 + 250?",
+     "child": "It is bigger by 3",
+     "answer": "It is 3 times as large",
+     "check": ""
+    },
+    {
+     "problem": "Is (56 + 12) ÷ 4 more or less than 56 + 12? By how much?",
+     "child": "4 less",
+     "answer": "Less, one fourth as much",
+     "check": ""
+    },
+    {
+     "problem": "Do not calculate. Compare 5 × (1,694 + 337) with 1,694 + 337.",
+     "child": "5 more",
+     "answer": "5 times as big",
+     "check": ""
+    },
+    {
+     "problem": "Without computing, tell how (725 + 90) x 2 compares to 725 + 90.",
+     "child": "two larger",
+     "answer": "It is twice as large",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "outside_number_on_one_part",
+   "about": "The number outside works on all of the brackets",
+   "belief": "Lets the number outside the brackets work on one part only, so 3 x (1,846 + 250) is 3 times 1,846 and then a plain 250",
+   "from": "skill map, another skill",
+   "newWorld": "Wrap Party",
+   "comesFrom": "3.OA.B.5-3",
+   "comesFromWhy": "Breaking up a times fact already needs it: the number outside multiplies every part.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Without solving: how does 3 x (1,846 + 250) compare to 1,846 + 250?",
+     "child": "It is 3 times as large as 1,846",
+     "answer": "It is 3 times as large",
+     "check": ""
+    },
+    {
+     "problem": "What does 5 × (1,694 + 337) mean? Compare it with 1,694 + 337.",
+     "child": "5 × 1,694 + 337",
+     "answer": "5 times as big as 1,694 + 337",
+     "check": ""
+    },
+    {
+     "problem": "How does (640 + 80) ÷ 4 compare to 640 + 80?",
+     "child": "640 ÷ 4 + 80",
+     "answer": "One fourth as much",
+     "check": ""
+    },
+    {
+     "problem": "Look at 2 x (3,427 + 454). How big is it next to 3,427 + 454?",
+     "child": "7308",
+     "answer": "Twice as big",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}
