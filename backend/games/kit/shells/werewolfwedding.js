@@ -96,7 +96,7 @@
     var i, x, a = [], s = '', len = front - tail; for (i = 0, x = front - 6; x > tail + 3 && i < 60; i++, x -= 8) if (x > -14 && x < 114) a.push([x, y + (i % 2 ? 1.1 : -1.1), PUFF[i % 5] * Math.min(1, (x - tail + 3) / 11)]);
     if (len < 11) a = [[tail + len * 0.5, y, 3 + len * 0.28]]; else a.push([tail + 3.5, y + 1, 4.6]);
     a.forEach(function (q) { s += D.circ(q[0], q[1] + 1.5, q[2], '#a69fda'); }); a.forEach(function (q) { s += D.circ(q[0], q[1], q[2], '#f5f2ff'); }); a.forEach(function (q) { s += D.circ(q[0] - q[2] * 0.25, q[1] - q[2] * 0.4, q[2] * 0.42, '#ffffff'); });
-    (tags || []).forEach(function (q) { x = front - q * 60 * U; if (x > 8 && x < 97) s += D.line(x, y - 9, x, y + 9, '#ff5d73', 0.8) + D.rect(x - 8.5, y + 7, 17, 5.4, '#ff5d73', 2) + K.txt(x, y + 11, hrs(q), 4, '#ffffff'); });
+    (tags || []).forEach(function (q) { x = front - q * 60 * U; if (x > 8 && x < 97) s += D.line(x, y - 9, x, y + 9, '#ff5d73', 0.8) + D.rect(clamp(x, 9, 91) - 8.5, y + 7, 17, 5.4, '#ff5d73', 2) + K.txt(clamp(x, 9, 91), y + 11, hrs(q), 4, '#ffffff'); });
     return s;
   };
   var evening = function (X, S1, S2, S3) {
@@ -133,7 +133,7 @@
       var bar = ph !== 'build' || X.help, all = Math.max(end, r.t0 + r.t, bar ? r.t0 + d.n : 0) * 1.04, k = 88 / all, x = 6, y = 104.6, s = board(3, 102.4, 94, bar ? 16.6 : 9.6), i;
       var block = function (m, txt, c, small) { var w = m * k; s += D.rect(x + 0.2, y, w - 0.4, 5.6, c, 0.9) + (w > 4 ? K.txt(x + w / 2, y + 4.1, w > small * 2 ? txt : w > 10 ? m + ' min' : m, w > small * 2 ? 3.5 : 3.2, INK) : ''); x += w; };
       for (i = 0; i < r.h; i++) if (!i && r.t0) { s += D.rect(x + 0.2, y, 60 * k - 0.4, 5.6, '#cabdff', 0.9) + (bar ? K.txt(x + (60 + r.t0) * k / 2, y + 4.1, 60 - r.t0, 3.2, INK) : ''); x += 60 * k; } else block(60, X.help || X.demo ? '60 minutes' : '1 hour', i % 2 ? '#b9a7ff' : '#cabdff', X.help || X.demo ? 9.5 : 6); if (r.m) block(r.m, r.m + ' minutes', '#ffd98a', 9.5); if (r.plus) block(r.plus, 'Grandpa: ' + r.plus, '#a8e6cf', 8.5);
-      if (r.t0) { s += D.rect(6, y - 0.4, r.t0 * k, 6.4, '#4b4266', 0.9, 'opacity=".78"') + K.txt(6 + r.t0 * k / 2, y + 4.1, r.t0 * k > 20 ? r.t0 + ' are over' : r.t0 + ' over', 3.5, '#ffffff'); }
+      if (r.t0) { s += D.rect(6, y - 0.4, r.t0 * k, 6.4, '#4b4266', 0.9, 'opacity=".78"') + K.txt(6 + r.t0 * k / 2, y + 4.1, r.t0 * k > 20 ? r.t0 + ' are over' : r.t0 * k > 11 ? r.t0 + ' over' : r.t0, 3.5, '#ffffff'); }
       if (bar) { var w = d.n * k; s += D.rect(6 + r.t0 * k, y + 6.8, w, 5.6, '#ffffff', 2.4, 'stroke="#8d84c9" stroke-width=".6"') + K.txt(6 + r.t0 * k + Math.max(w / 2, 9), y + 10.9, 'cloud ' + d.n, 3.6, INK); if (ph !== 'build') { var c = 6 + t * k; s += D.line(c, y - 1.4, c, y + 13, '#ff5d73', 0.9) + D.circ(c, y - 1.6, 1.3, '#ff5d73'); } }
       S3.set(s);
     };
@@ -244,7 +244,7 @@
       lesson: function (r) { return ['One hour is 60 minutes, not 100.', { at: 2, say: 'The whole part is ' + (r.h * 60 + r.m) + ' minutes long.' }, { at: 5, say: r.t0 + ' are over: ' + (r.h * 60 + r.m) + ' − ' + r.t0 + ' = ' + r.ans + '.' }]; } }),
     howl: Object.assign({}, H, { read: function (o, no) { return gs(o, no, {}); }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].need + bit(r) + ' ' + GOODS[r.goods].unit[0] + '. How many cousins?'; }, win: function (r) { return 'Family photo! ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins, and nothing is left over.'; },
       lesson: function (r) { var g = GOODS[r.goods]; return ['Cut one ' + g.unit[0] + ' into ' + ALL[r.part] + ': enough for ' + r.part + ' cousins.', { at: 1, say: 'There are ' + r.n + ' ' + g.unit[1] + ', and each one feeds ' + r.part + '.' }, { at: 2, say: r.n + ' groups of ' + r.part + ' make ' + r.ans + ' cousins.' }]; } }),
-    first: Object.assign({}, H, { read: function (o, no) { var r = gs(o, no, {}); if (!r.gone) no('needs `gone` (1 to 6): what Kevin takes himself'); return r; }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].first + r.gone + '. Then each cousin gets ' + bit(r) + ' ' + GOODS[r.goods].unit[0] + '. How many cousins?'; }, win: function (r) { return r.have + ' − ' + r.gone + ' = ' + r.n + ', and ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins. Say cheese!'; },
+    first: Object.assign({}, H, { read: function (o, no) { var r = gs(o, no, {}); if (!r.gone) no('needs `gone` (1 to 6): what Kevin takes himself'); return r; }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].first + r.gone + '. Each cousin gets ' + bit(r) + ' ' + GOODS[r.goods].unit[0] + '. How many?'; }, win: function (r) { return r.have + ' − ' + r.gone + ' = ' + r.n + ', and ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins. Say cheese!'; },
       lesson: function (r) { var g = GOODS[r.goods]; return ['Kevin takes ' + r.gone + '. So ' + r.n + ' ' + g.unit[1] + ' are left.', { at: 1, say: 'One ' + g.unit[0] + ' in ' + ALL[r.part] + ' is enough for ' + r.part + '.' }, { at: 2, say: r.n + ' groups of ' + r.part + ' make ' + r.ans + ' cousins.' }]; } })
   };
 

@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.A.3-1",
+  "title": "Perfectly Average: Half a Dog",
+  "emoji": "🐕",
+  "premise": "Norm walks the dogs of a whole street. Exactly as many as average, even if that is 2.5.",
+  "idea": "The mean is one number that stands for the whole group, and nobody in the group must have it. Four dog walkers have 0, 7, 2 and 1 dogs, and four equal Norms take over. The child pulls the leash to 2.5 dogs for each. A child who thinks that a mean has to be a whole number, because nobody has half a dog, stops at 2: two dogs are left over and run off with the trousers. At 3 a Norm walks an empty leash.",
+  "author": "Claude (shell)",
+  "shell": "averagenorm",
+  "mistake": "mean_must_be_a_whole_number"
+}

@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   title: "The Long Arm of Lou: Past the Wall",
   emoji: "🛋️",
   premise: "Lou will not leave his couch. Order an arm with an elbow that reaches the snack in the next room.",
-  outro: "On two sides of 0 the distances add up: from −2 to 3 is 2 and then 3 more.",
+  outro: "On two sides of 0 the distances add up. From −2 to 3 is 2 and then 3 more.",
   hint: "Is there a 0 in between? Go to 0 first, then go on.",
   tag: "drops_the_minus",
   rounds: [

@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.D.8-1",
+  "title": "Somersault House: Right Way Up",
+  "emoji": "🏡",
+  "premise": "This house moves by rolling over. Lay enough lawn for one whole somersault!",
+  "idea": "A house moves by tumbling over, side by side, and every side lies on the lawn once. The child pushes a roll of lawn out until it is as long as one whole somersault, which is the perimeter. A child who adds only the two numbers on the drawing lays 10 steps for a 6 by 4 house, and the house stops on its head with the bath water on the ceiling. The sides that touched the lawn are green with grass, and two are still clean. A tent with three sides and a square with one number come in between.",
+  "author": "Claude (shell)",
+  "shell": "somersault",
+  "mistake": "adds_only_two_sides"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.B.6-2",
+  "title": "Beeping Kangaroo: Forward or Back?",
+  "emoji": "🚌",
+  "premise": "Rosie is a bus, and she beeps when she hops back. Bring every rider home!",
+  "idea": "Rosie the kangaroo carries passengers in her pouch along a road that is a number line. The ticket says 17 − 6, and the child pulls a chain of chalk hops out of her feet, to the left or to the right, one arc for every hop. A child who hops forward for a minus too pulls 6 arcs to the right: Rosie lands on 23 and the koala falls into a pond far from home. To the left she beeps like a truck, hop by hop, down to 11, where his house stands. Later the ticket has two parts, 8 + 5 − 3, and she needs two chains.",
+  "author": "Claude (shell)",
+  "shell": "beeproo",
+  "mistake": "hops_forward_for_minus"
+}

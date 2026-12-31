@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.B.6-1",
+  "title": "Beeping Kangaroo: The Lost Numbers",
+  "emoji": "🚏",
+  "premise": "The wind blew the numbers off the bus stops. Find out which one is which!",
+  "idea": "The road has thirteen marks with equal spaces, but only some still have their number: 0, 20, 40, 60. The child rolls the two wheels of an empty sign to the number that was there, or carries bus stop 25 to its own mark. A child who counts every mark as one more after 20 rolls 23 where 35 belongs. Then Rosie the kangaroo hops along with equal hops, 25, 30, 35, the numbers fly up from her feet, and the passenger who wanted 23 stands in a pond.",
+  "author": "Claude (shell)",
+  "shell": "beeproo",
+  "mistake": "every_mark_is_one_more"
+}

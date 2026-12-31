@@ -1,0 +1,138 @@
+{
+ "3.MD.D.8-1": [
+  {
+   "id": "finds_the_area",
+   "about": "Perimeter is the way around, not the squares inside",
+   "belief": "Multiplies the sides, so a 6 by 4 rectangle has a perimeter of 24",
+   "from": "skill map",
+   "game": "fence-the-farm-all-the-way-round",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-1",
+   "comesFromWhy": "Whoever knows that area is measured in squares and a side in steps can tell the inside from the edge.",
+   "examples": [
+    {
+     "problem": "A rectangle is 6 cm by 4 cm. What is its perimeter?",
+     "child": "24 cm",
+     "answer": "20 cm",
+     "check": "6 + 4 + 6 + 4 = 20"
+    },
+    {
+     "problem": "How much fence goes around a garden that is 8 feet long and 5 feet wide?",
+     "child": "40 feet",
+     "answer": "26 feet",
+     "check": "8 + 5 + 8 + 5 = 26"
+    },
+    {
+     "problem": "Find the perimeter of a square with sides of 7 inches.",
+     "child": "49",
+     "answer": "28 inches",
+     "check": "4 × 7 = 28"
+    }
+   ]
+  },
+  {
+   "id": "adds_only_two_sides",
+   "about": "Every side counts, also the ones without a number",
+   "belief": "Adds only two sides, the ones with a number on the drawing, so a 6 by 4 rectangle is 10 around",
+   "from": "skill map",
+   "newWorld": "Somersault House",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "",
+   "examples": [
+    {
+     "problem": "A rectangle is 6 cm by 4 cm. What is its perimeter?",
+     "child": "10 cm",
+     "answer": "20 cm",
+     "check": "6 + 4 + 6 + 4 = 20"
+    },
+    {
+     "problem": "A poster is 9 inches wide and 7 inches tall. How much ribbon goes all the way around it?",
+     "child": "16",
+     "answer": "32 inches",
+     "check": "9 + 7 + 9 + 7 = 32"
+    },
+    {
+     "problem": "What is the perimeter of a square with a side length of 8 m?",
+     "child": "16 m",
+     "answer": "32 m",
+     "check": "4 × 8 = 32"
+    },
+    {
+     "problem": "A triangle has sides 5, 7, and 9 inches. Perimeter?",
+     "child": "12",
+     "answer": "21 inches",
+     "check": "5 + 7 + 9 = 21"
+    }
+   ]
+  }
+ ],
+ "3.MD.D.8-2": [
+  {
+   "id": "takes_away_one_side",
+   "about": "Take away every known side, then share the rest",
+   "belief": "Takes away only one of the known sides, or keeps for one side what two sides share",
+   "from": "skill map",
+   "game": "sheepdog-rope-the-missing-side",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.D.8-1",
+   "comesFromWhy": "Whoever sees all four sides in the way around also sees that each length is there twice.",
+   "examples": [
+    {
+     "problem": "A rectangle has perimeter 30 cm. Two sides are 10 cm each. How long is each of the other sides?",
+     "child": "20 cm",
+     "answer": "5 cm",
+     "check": "30 - 20 = 10, 10 ÷ 2 = 5"
+    },
+    {
+     "problem": "A rectangle has a perimeter of 26 cm. One side is 4 cm. How long is the side next to it?",
+     "child": "18",
+     "answer": "9 cm",
+     "check": "26 - 8 = 18, 18 ÷ 2 = 9"
+    },
+    {
+     "problem": "The perimeter of a triangle is 24 feet. Two sides are 9 feet and 8 feet. How long is the third side?",
+     "child": "15 feet",
+     "answer": "7 feet",
+     "check": "24 - 9 - 8 = 7"
+    }
+   ]
+  },
+  {
+   "id": "divides_as_if_area",
+   "about": "The way around is added up, not multiplied",
+   "belief": "Uses the perimeter as if it was the area: 30 around and one side 5 gives 30 ÷ 5 = 6",
+   "from": "picked by hand",
+   "newWorld": "Somersault House",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.D.8-1",
+   "comesFromWhy": "The perimeter is all four sides added. Only an area can be divided by one side to find the other.",
+   "examples": [
+    {
+     "problem": "A rectangle has perimeter 30 cm. Two sides are 10 cm each. How long is each of the other sides?",
+     "child": "3 cm",
+     "answer": "5 cm",
+     "check": "30 - 20 = 10, 10 ÷ 2 = 5"
+    },
+    {
+     "problem": "A square has a perimeter of 36 inches. How long is each side?",
+     "child": "6 inches",
+     "answer": "9 inches",
+     "check": "36 ÷ 4 = 9"
+    },
+    {
+     "problem": "The perimeter of a rectangle is 24 feet. Its length is 8 feet. What is its width?",
+     "child": "3",
+     "answer": "4 feet",
+     "check": "24 - 16 = 8, 8 ÷ 2 = 4"
+    },
+    {
+     "problem": "A rectangle is 42 cm around. One side is 7 cm. How long is the side next to it?",
+     "child": "6 cm",
+     "answer": "14 cm",
+     "check": "42 - 14 = 28, 28 ÷ 2 = 14"
+    }
+   ]
+  }
+ ]
+}

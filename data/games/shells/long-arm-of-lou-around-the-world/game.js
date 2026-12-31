@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "straight", lou: [1, 1], at: [5, 4], get: "🍩", legs: true },
     { kind: "straight", lou: [-4, 1], at: [4, 7], get: "🍿" },
-    { kind: "straight", lou: [2, -3], at: [14, 2], get: "🧦" },
+    { kind: "straight", lou: [2, -3], at: [14, 2], get: "🧀" },
     { kind: "straight", lou: [5, 9], at: [-4, -3], get: "🥤" },
     { alt: [
       { kind: "straight", lou: [-8, -2], at: [7, 6], get: "🍕" },

@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.A.3-3",
+  "title": "Perfectly Average: The Norm Tower",
+  "emoji": "👔",
+  "premise": "The acrobats are sick. Send equal copies of Norm who reach just as high!",
+  "idea": "The mean is the one height that everybody would have if everybody had the same and the total stayed. A troupe of acrobats stands on each other's shoulders and reaches a trapeze. The child pulls Norm taller, and all his copies with him, until as many Norms reach just as high. A child who adds the heights and does not divide makes every Norm as tall as the whole tower: they go through the roof and meet a satellite.",
+  "author": "Claude (shell)",
+  "shell": "averagenorm",
+  "mistake": "adds_but_does_not_divide"
+}

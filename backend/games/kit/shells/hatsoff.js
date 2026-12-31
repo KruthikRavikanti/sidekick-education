@@ -44,7 +44,7 @@
     face: function (mood) { return '<circle cx="50" cy="50" r="47" fill="#ffe2b0"/>' + '<g transform="translate(50 92) scale(4.300)">' + animal(2, 0, 0, mood === 'yay' ? 'yay' : mood === 'oh' ? 'bonk' : 'calm') + hat(0, -15.8, 2, 3.4) + '</g>'; },
     art: function (p) {
       var T = p.T, t = p.top, dusk = TIME === 'dusk', sky = P.grad(dusk ? ['#5b4a9a', '#c06fa8', '#ffb38a'] : ['#7cc6ee', '#c6ebf7', '#fff3d6']), wall = P.grad(dusk ? ['#b79bc0', '#9a7fae'] : ['#f0d9b8', '#dcbd94']), s = sky.def + wall.def + D.rect(0, 0, 100, T, sky.url), i, j, y0 = t + 25, y1 = t + FLOOR - 1, e = dusk ? '#83699a' : '#c4a27a';
-      s += P.cloud(16, t - 12, 1) + P.cloud(82, t - 17, 0.8); s += D.rect(0, y0, 100, y1 - y0, wall.url); for (i = 0; i < 8; i++) s += D.rect(i * 13.3 + 0.6, y0 - 5, 7.6, 6, wall.url, 0.6);
+      s += P.cloud(14, t - 3, 0.8) + P.cloud(46, t - 5, 0.6); s += D.rect(0, y0, 100, y1 - y0, wall.url); for (i = 0; i < 8; i++) s += D.rect(i * 13.3 + 0.6, y0 - 5, 7.6, 6, wall.url, 0.6);
       for (j = 0; j < 13; j++) for (i = 0; i < 9; i++) if ((i * 7 + j * 5) % 4 !== 1) s += D.rect(i * 12.6 - (j % 2 ? 6 : 0), y0 + 1.5 + j * 6.1, 11.6, 5.3, e, 1, 'opacity="' + f2(0.10 + ((i * 3 + j) % 3) * 0.05) + '"');
       s += D.rect(0, y1, 100, T - y1, dusk ? '#6a5a78' : '#b8a48c'); for (i = 0; i < 24; i++) s += D.oval((i * 13.7) % 104, y1 + 3 + (i * 5) % Math.max(4, T - y1 - 4), 4, 1.3, dusk ? '#7d6b8c' : '#cbb99f');
       return s;
@@ -70,7 +70,7 @@
     var r = X.r, d = X.d, st = X.stage, B1 = K.view(X, 0, 24, 100, 26, 6), W = K.view(X, 0, 47, 100, 60, 3), F = K.view(X, 0, 78, 100, 40, 5), ph = 'build', on = [], res = [], got = [], chew = false, eats = 0, MAX = r.kind === 'lend' ? 10 : 9, first = r.kind === 'lend' ? 1 : 0;
     var lint = function (v) { return HEAD - v * STEP - 0.9; };
     var board = function () {
-      var s = D.rect(2, 25, 96, 24, '#7a4a2a', 1.6) + D.rect(3.2, 26.1, 93.6, 21.8, '#2f5d50', 1), i, x, m = X.help && ph === 'build' ? marks(r) : got, w = '#ffffff', lead = function (l, k) { for (var q = r.w - 1; q > k; q--) if (l[q]) return false; return !l[k] && k > 0; };
+      var s = D.rect(2, 25, 96, 24, '#7a4a2a', 1.6) + D.rect(3.2, 26.1, 93.6, 21.8, '#2f5d50', 1), i, x, m = (X.help || X.demo) && ph === 'build' ? marks(r) : got, w = '#ffffff', lead = function (l, k) { for (var q = r.w - 1; q > k; q--) if (l[q]) return false; return !l[k] && k > 0; };
       for (i = 0; i < r.w; i++) {
         x = CX(i); var cut = m[i] != null && r.kind !== 'plus'; if (m[i] != null) s += K.txt(x + (r.kind === 'plus' ? 0 : 1), 30.2, m[i], 4.4, '#ffd45c');
         if (!lead(r.A, i)) s += K.txt(x, r.kind !== 'lend' ? 35.6 : 38.4, r.A[i], 5.8, cut ? '#9fc3b6' : w) + (cut ? D.line(x - 2.2, r.kind !== 'lend' ? 35.6 : 38.4, x + 2.2, (r.kind !== 'lend' ? 35.6 : 38.4) - 4.2, '#ffd45c', 0.6) : ''); if (r.kind !== 'lend' && !lead(r.B, i)) s += K.txt(x, 41, r.B[i], 5.8, w);
@@ -112,11 +112,11 @@
       paint(); var next = function () { if (!st.el.isConnected || ph !== 'run') return; if (k >= ev.length) { ph = 'end'; X.busy = false; paint(); then(); return; } var e = ev[k]; k += 1; act(e); paint(); X.sk.after({ all: 500, pile: 380, pack: 520, open: 720, eat: 380, walk: 330 }[e.t], next); }; X.sk.after(250, next);
     };
     var x0 = null, set = function (i, v) { v = clamp(v, 0, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if ((d.n[i] || 0) === v) return; d.n[i] = v; d.moved = true; sound(v % 5 ? 'tick' : 'pop'); };
-    for (var c = first; c < r.w; c++) (function (i) { K.hot(X, 'd' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), one step up', function () { set(i, (d.n[i] || 0) + 1); }); })(c);
+    for (var c = first; c < r.w; c++) (function (i) { K.hot(X, 'd' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), one step up', function () { set(i, (d.n[i] || 0) + 1); }); K.hot(X, 'f' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), five steps up', function () { set(i, (d.n[i] || 0) + 5); }, 9); })(c);
     K.touch(st, { x: 0, y: TOP - 1, w: 100, h: FLOOR - TOP + 2, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, start: function (p) { var i = Math.round((CX(0) - p[0]) / 18.6); x0 = i >= first && i < r.w && Math.abs(CX(i) - p[0]) < 9 ? i : null; if (x0 === null) K.nope(st, p[0], p[1]); },
       value: function () { return x0 === null ? 0 : ph !== 'build' ? -1 : d.n[x0] || 0; }, want: function (x, y) { return x0 === null ? null : clamp(Math.round((HEAD - 0.9 - y) / STEP), 0, MAX); }, set: function (v) { set(x0, v); X.draw(); st.changed(); } });
     return {
-      draw: function () { for (var i = first; i < r.w; i++) { var sp = st.sprites['d' + i], y = lint(Math.min(MAX, (d.n[i] || 0) + 1)); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(CX(i), y, { jump: true }); } paint(); },
+      draw: function () { for (var i = first; i < r.w; i++) [['d', 1], ['f', 5]].forEach(function (q) { var sp = st.sprites[q[0] + i], y = lint(Math.min(MAX, (d.n[i] || 0) + q[1])); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(CX(i), y, { jump: true }); }); paint(); },
       miss: function () { go(function () { var low = res.indexOf('bonk') >= 0, high = res.indexOf('coo') >= 0; X.say(low ? 'BONK! That door is too low for all the hats.' : high ? 'There is room left over. A pigeon moves in!' : X.askFor()); X.later(4600, function () { back(); X.say(X.askFor()); }); }); },
       win: function () { X.memo.carpet = (X.memo.carpet || 0) + 1; go(function () { fx.boom(st, 'confetti', 50, 100, { n: 50 }); sound('ding'); }); },
       point: function () { return ph === 'build' && X.teach >= 1 && !d.moved ? [CX(first) + 2, 92] : null; }
@@ -125,26 +125,26 @@
 
   // ================================================================ the rounds
   var carry1 = function (r) { for (var i = 0; i < r.w; i++) if (r.A[i] + r.B[i] > 9) return i; return -1; }, lender = function (r) { var l = plan(r).filter(function (e) { return e.t === 'open'; }); return l; };
-  var presses = function (id, n) { var o = []; for (; n > 0; n -= 1) o.push({ tap: id }); return o; };   // one step for each press, because the button moves up with the door
+  var presses = function (i, n) { var o = []; for (; n > 4; n -= 5) o.push({ tap: 'f' + i }); for (; n > 0; n -= 1) o.push({ tap: 'd' + i }); return o; }, taps = function (n) { return Math.floor(n / 5) + n % 5; };   // one step for each press, because the button moves up with the door
   var KIND = {
     plus: { say: 'Push each door up. One hat needs one step.', action: 'Here come the hats!',
       ask: function (r) { return 'The wind drops ' + com(r.a) + ' hats and then ' + com(r.b) + ' more. How high must each door be?'; },
       win: function (r) { return com(r.a) + ' + ' + com(r.b) + ' = ' + com(r.sum) + '. Every hat came through!'; },
       why: function (r) { var i = carry1(r); return r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Ten of them make ONE hat for the ' + WHO[i + 1] + '. Count it too!'; },
       how: function () { return ['Push a door up. One step is one hat.', { at: 2, say: 'Ten hats make ONE big hat for the neighbor.' }]; },
-      lesson: function (r) { var i = carry1(r), n = 0, k; for (k = 0; k <= i; k++) n += r.D[k]; return ['The ' + PLACE[i] + ': ' + r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Only ' + (r.A[i] + r.B[i] - 10) + ' stay.', { at: Math.max(1, n - 1), say: 'The other ten make ONE big hat for the ' + WHO[i + 1] + '.' }, { at: n + 1, say: 'So the ' + PLACE[i + 1] + ' are ' + r.A[i + 1] + ' + ' + r.B[i + 1] + ' + 1 = ' + (r.A[i + 1] + r.B[i + 1] + 1) + '.' }]; } },
+      lesson: function (r) { var i = carry1(r), n = 0, k; for (k = 0; k <= i; k++) n += taps(r.D[k]); return ['The ' + PLACE[i] + ': ' + r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Only ' + (r.A[i] + r.B[i] - 10) + ' stay.', { at: Math.max(1, n - 1), say: 'The other ten make ONE big hat for the ' + WHO[i + 1] + '.' }, { at: n + 1, say: 'So the ' + PLACE[i + 1] + ' are ' + r.A[i + 1] + ' + ' + r.B[i + 1] + ' + 1 = ' + (r.A[i + 1] + r.B[i + 1] + 1) + '.' }]; } },
     minus: { say: 'Push each door up for the hats that stay.', action: 'Let the goat in!',
       ask: function (r) { return com(r.a) + ' hats. The goat eats ' + com(r.b) + '. How high must each door be for the rest?'; },
       win: function (r) { return com(r.a) + ' − ' + com(r.b) + ' = ' + com(r.sum) + '. The goat is full!'; },
       why: function () { return 'A 0 gets ten hats and passes ONE on. So it keeps 9, not 10.'; },
       how: function () { return ['Push a door up. One step is one hat that stays.', { at: 2, say: 'Too few hats? Open ONE bigger hat: ten come out.' }]; },
-      lesson: function (r) { var l = lender(r), j = l[0].i, k = l.filter(function (e, q) { return q < 1 || e.i === l[q - 1].i - 1; }), low = k[k.length - 1].i - 1; return ['The ' + WHO[low] + ' has only ' + r.A[low] + '. The next one with hats is the ' + WHO[j] + '.', { at: 2, say: r.A[j] + ' becomes ' + (r.A[j] - 1) + '. Every 0 on the way gets ten, gives one, keeps 9.' }, { at: 5, say: 'Now the ' + PLACE[low] + ': ' + (r.A[low] + 10) + ' − ' + r.B[low] + ' = ' + r.D[low] + '.' }]; } },
+      lesson: function (r) { var l = lender(r), j = l[0].i, k = l.filter(function (e, q) { return q < 1 || e.i === l[q - 1].i - 1; }), low = k[k.length - 1].i - 1; return ['The ' + WHO[low] + ' has only ' + r.A[low] + '. The next one with hats is the ' + WHO[j] + '.', { at: 2, say: r.A[j] + ' becomes ' + (r.A[j] - 1) + '. Every 0 on the way gets ten, gives one, keeps 9.' }, { at: 4, say: 'Now the ' + PLACE[low] + ': ' + (r.A[low] + 10) + ' − ' + r.B[low] + ' = ' + r.D[low] + '.' }]; } },
     lend: { say: 'Push each door up for the hats that each one has THEN.', action: 'Open a big hat!',
       ask: function (r) { return 'The mouse needs ten more hats. Open ONE bigger hat! What does everybody have then?'; },
       win: function (r) { return r.D.slice(1).reverse().join(', ') + ' and ' + (r.A[0] + 10) + ': that is still ' + com(r.a) + '!'; },
       why: function () { return 'A 0 gets ten hats and passes ONE on. So it keeps 9, not 10.'; },
       how: function (r) { return ['The ' + WHO[r.w - 1] + ' opens one hat. Ten smaller ones come out.', { at: 2, say: 'They go down the row, and one is passed on each time.' }]; },
-      lesson: function (r) { var j = r.w - 1; return ['Only the ' + WHO[j] + ' has hats. One is opened: ' + r.A[j] + ' becomes ' + (r.A[j] - 1) + '.', { at: r.A[j], say: 'The ' + WHO[j - 1] + ' gets ten and passes ONE on. 9 stay.' }, { at: r.A[j] + 9, say: 'At the end the mouse has ten more.' }]; } }
+      lesson: function (r) { var j = r.w - 1; return ['Only the ' + WHO[j] + ' has hats. One is opened: ' + r.A[j] + ' becomes ' + (r.A[j] - 1) + '.', { at: Math.max(1, taps(r.D[j])), say: 'The ' + WHO[j - 1] + ' gets ten and passes ONE on. 9 stay.' }, { at: taps(r.D[j]) + 5, say: 'At the end the mouse has ten more.' }]; } }
   };
   Object.keys(KIND).forEach(function (k) { KIND[k].tell = function (r, d) { if (same(r, d.n, r.T)) return null; for (var i = k === 'lend' ? 1 : 0; i < r.w; i++) if ((d.n[i] || 0) !== r.D[i]) return k === 'plus' ? 'Look at the ' + PLACE[i] + ' again: ' + r.A[i] + ' + ' + r.B[i] + (marks(r)[i] ? ' and the big hat.' : '.') : k === 'minus' ? 'Look at the ' + PLACE[i] + ' again. How many are there before the goat comes?' : 'Look at the ' + WHO[i] + ' again. What comes in, and what goes on?'; return null; }; });
 
@@ -161,7 +161,7 @@
       },
       data: function (G) { return { n: G.r.A.map(function () { return 0; }) }; }, like: function (r) { return r.kind; },
       say: on('say'), ask: on('ask'), action: on('action'), win: on('win'), why: on('why'), how: on('how'), lesson: on('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); },
-      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i; if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses('d' + i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses('d' + i, l[i])); return out; },
+      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i; if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
       check: function (r, d) { return same(r, d.n, r.D); }, trap: function (r, d) { return same(r, d.n, r.T); }, ready: function (r, d) { return d.moved; },
       scene: function (X) {
         var n = 0, E = play(X);

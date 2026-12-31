@@ -1,0 +1,138 @@
+{
+ "6.SP.A.3-1": [
+  {
+   "id": "mean_as_most_common",
+   "about": "The mean is the fair share, not the favorite",
+   "belief": "Thinks the mean is the number that comes up most often, so a mean of 8 means most scores were 8",
+   "from": "skill map",
+   "game": "scout-report-the-fair-share",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Two words for a center are mixed up here. The mode counts how often, and the mean shares out.",
+   "examples": [
+    {
+     "problem": "The mean of five quiz scores is 8. Does that mean most scores were exactly 8?",
+     "child": "Yes",
+     "answer": "No, it is the fair-share value",
+     "check": ""
+    },
+    {
+     "problem": "Mean or mode: which is the most common value?",
+     "child": "mean",
+     "answer": "Mode",
+     "check": ""
+    },
+    {
+     "problem": "What is the mean of 3, 3, 4, 7, 8?",
+     "child": "3",
+     "answer": "5",
+     "check": "25 ÷ 5 = 5"
+    }
+   ]
+  },
+  {
+   "id": "mean_must_be_a_whole_number",
+   "about": "A mean can be a number that nobody has",
+   "belief": "Thinks the mean must be possible for one single person, so 2.5 dogs is rounded to 2 or 3 or called impossible",
+   "from": "picked by hand",
+   "newWorld": "Perfectly Average",
+   "seenIn": "answer",
+   "comesFrom": "5.NF.B.3-1",
+   "comesFromWhy": "Ten things shared by four is 10/4 for each. Whoever stops at a whole number there does it with a mean too.",
+   "examples": [
+    {
+     "problem": "Four families have 0, 7, 2 and 1 pets. What is the mean number of pets?",
+     "child": "2",
+     "answer": "2.5",
+     "check": "10 ÷ 4 = 2.5"
+    },
+    {
+     "problem": "Find the mean number of goals: 9, 1, 0, 4, 2.",
+     "child": "3 goals",
+     "answer": "3.2",
+     "check": "16 ÷ 5 = 3.2"
+    },
+    {
+     "problem": "Can the mean number of children in some families be 2.4?",
+     "child": "No, you can't have 0.4 of a child",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Is it possible that the mean of a data set is a number that is not in the data set?",
+     "child": "no",
+     "answer": "Yes, for example the mean of 1 and 3 is 2",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.SP.A.3-3": [
+  {
+   "id": "takes_the_common_or_middle",
+   "about": "The mean uses every number, not just one",
+   "belief": "Takes the most common or the middle number and does not share everything out",
+   "from": "picked by hand",
+   "game": "level-the-towers-fair-share",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Mean, median and mode are three words for a center. This child knows one of the others.",
+   "examples": [
+    {
+     "problem": "Find the mean of 5, 5, 8.",
+     "child": "5",
+     "answer": "6",
+     "check": "18 ÷ 3 = 6"
+    },
+    {
+     "problem": "What is the mean? 2, 11, 4, 9, 9",
+     "child": "9",
+     "answer": "7",
+     "check": "35 ÷ 5 = 7"
+    },
+    {
+     "problem": "Find the average of 3, 1, 10 and 6.",
+     "child": "4.5",
+     "answer": "5",
+     "check": "20 ÷ 4 = 5"
+    }
+   ]
+  },
+  {
+   "id": "adds_but_does_not_divide",
+   "about": "After adding, share it equally",
+   "belief": "Adds all the numbers and stops, so the mean of 4, 6, 8, 10 and 12 is 40",
+   "from": "skill map",
+   "newWorld": "Perfectly Average",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.2-1",
+   "comesFromWhy": "The mean is a fair share. Sharing equally is dividing, and that is the step that is left out.",
+   "examples": [
+    {
+     "problem": "Find the mean of 4, 6, 8, 10, 12.",
+     "child": "40",
+     "answer": "8",
+     "check": "40 ÷ 5 = 8"
+    },
+    {
+     "problem": "What is the average of 7, 3 and 2?",
+     "child": "12",
+     "answer": "4",
+     "check": "12 ÷ 3 = 4"
+    },
+    {
+     "problem": "The plates have 4, 6, 4 and 6 shells. Share them out so every plate has the same. How many on each plate?",
+     "child": "20 shells",
+     "answer": "5 on each plate",
+     "check": "20 ÷ 4 = 5"
+    },
+    {
+     "problem": "Lea ran 3 km on Monday, 5 km on Tuesday and 7 km on Friday. What is the mean distance?",
+     "child": "15 km",
+     "answer": "5 km",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

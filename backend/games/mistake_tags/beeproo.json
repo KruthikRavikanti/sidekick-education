@@ -1,0 +1,124 @@
+{
+ "2.MD.B.6-2": [
+  {
+   "id": "counts_the_start",
+   "about": "The first jump ends one mark away from the start",
+   "belief": "Counts the mark it starts on as the first jump, so it lands one short",
+   "from": "skill map",
+   "game": "train-trip-jumps",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.C.5-1",
+   "comesFromWhy": "Counting on works the same way: say the next number first, not the one you are on.",
+   "examples": [
+    {
+     "problem": "Start at 8 on the number line. Jump forward 5. Where do you land?",
+     "child": "12",
+     "answer": "13",
+     "check": ""
+    },
+    {
+     "problem": "Start at 17. Jump back 6. Where do you land?",
+     "child": "12",
+     "answer": "11",
+     "check": ""
+    },
+    {
+     "problem": "The frog is on 12. Hop forward 17.",
+     "child": "28",
+     "answer": "29",
+     "check": ""
+    },
+    {
+     "problem": "A snail is at 28 inches. It crawls back 18 inches. Where does it stop?",
+     "child": "11",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "hops_forward_for_minus",
+   "about": "Minus hops go back to smaller numbers",
+   "belief": "Makes every jump on the number line to the right, also when it says back or shows a minus",
+   "from": "skill map, Eedi 18345",
+   "newWorld": "Beeping Kangaroo",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.C.5-2",
+   "comesFromWhy": "Taking away is counting back. On the line that is a step to the left.",
+   "examples": [
+    {
+     "problem": "Start at 17. Jump back 6. Where do you land?",
+     "child": "23",
+     "answer": "11",
+     "check": ""
+    },
+    {
+     "problem": "The frog is on 30. Hop back 11.",
+     "child": "41",
+     "answer": "19",
+     "check": ""
+    },
+    {
+     "problem": "Use a number line to find 14 − 8.",
+     "child": "22",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "A snail is at 48 inches. It crawls back 14 inches. Where does it stop?",
+     "child": "62",
+     "answer": "34",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.MD.B.6-1": [
+  {
+   "id": "spaces_are_not_equal",
+   "about": "Every space on the line has the same size",
+   "belief": "Puts numbers in the right order but does not keep the spaces equal",
+   "from": "skill map",
+   "game": "tightrope-circus-even-flags",
+   "seenIn": "drawing",
+   "comesFrom": "1.MD.A.2-1",
+   "comesFromWhy": "Laying the same unit end to end is what makes the spaces equal."
+  },
+  {
+   "id": "every_mark_is_one_more",
+   "about": "Two numbers on the line tell how big one space is",
+   "belief": "Counts every mark as one more and does not look at the numbers on the line, so half way from 20 to 30 is 21",
+   "from": "skill map, another skill, Eedi 18060",
+   "newWorld": "Beeping Kangaroo",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.A.2-2",
+   "comesFromWhy": "On a line that goes by 5s or 10s the marks are a skip count.",
+   "examples": [
+    {
+     "problem": "A number line shows 0, 10, 20, 30 with equal spaces. What number is halfway between 20 and 30?",
+     "child": "21",
+     "answer": "25",
+     "check": ""
+    },
+    {
+     "problem": "The number line counts by 5s. What number is 3 marks after 20?",
+     "child": "23",
+     "answer": "35",
+     "check": ""
+    },
+    {
+     "problem": "Each space on the number line is 2. Which number is at the second mark after 10?",
+     "child": "12",
+     "answer": "14",
+     "check": ""
+    },
+    {
+     "problem": "A number line goes up by tens. What number is 4 spaces to the right of 0?",
+     "child": "4",
+     "answer": "40",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

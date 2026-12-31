@@ -19,7 +19,7 @@
     s += D.rect(66, 3, 24, 20, '#0d1b26', 1) + P.moon(82, 11, 4.200) + D.circ(72, 8, 0.4, '#fff') + D.circ(75, 16, 0.3, '#fff') + D.circ(88, 19, 0.35, '#fff') + D.path('M66 13h24M78 3v20', 'none', 'stroke="#3b6478" stroke-width="1"') + D.rect(65, 2, 26, 22, 'none', 1, 'stroke="#3b6478" stroke-width="1.600"') + P.glow(14, 12, 24, '#ffcf7a', 0.5) + D.path('M9 14l3 -9h7l3 9z', '#ffcf7a') + D.rect(15, 14, 1.200, 12, '#3b6478');
     s += D.rect(0, t + 56, 100, H, f.url); for (i = 0; i < 9; i++) s += D.line(0, t + 60 + i * 8, 100, t + 60 + i * 8, '#1f1613', 0.5, 'opacity=".6"') + D.line((i * 37) % 90 + 5, t + 60 + i * 8, (i * 37) % 90 + 5, t + 68 + i * 8, '#1f1613', 0.5, 'opacity=".6"'); return s;
   } });
-  var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, clip = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ease = function (k) { return k * k * (3 - 2 * k); }, neg = function (v) { return v < 0 ? '−' + -v : String(v); }, pt = function (p) { return '(' + neg(p[0]) + ', ' + neg(p[1]) + ')'; };
+  var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, clip = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ease = function (k) { return k * k * (3 - 2 * k); }, neg = function (v) { return v < 0 ? '−' + -v : String(v); }, pt = function (p) { return '(' + neg(p[0]) + ',\u00a0' + neg(p[1]) + ')'; };
   var tween = function (X, ms, fn, then) { var t0 = 0; if (fx.calm || !window.requestAnimationFrame) { fn(1); if (then) then(); return; } var go = function (t) { if (!X.stage.el.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(go); else if (then) then(); }; window.requestAnimationFrame(go); };
   var THINGS = { '🍕': 'pizza', '🍩': 'donut', '🧀': 'cheese', '🎮': 'controller', '📱': 'phone', '🥪': 'sandwich', '🍌': 'banana', '🧃': 'juice', '🍦': 'ice cream', '🍫': 'chocolate', '🍿': 'popcorn', '🥤': 'soda', '🧦': 'sock', '🍪': 'cookie' };
 
@@ -65,7 +65,7 @@
     check: function (r, d) { return d.a === r.ans[0] && d.b === r.ans[1]; }, trap: function (r, d) { return d.a === r.slip[0] && d.b === r.slip[1]; }
   });
   var STRAIGHT = Object.assign({}, common, {
-    say: function () { return 'Build the arm on the workbench, out of long pieces of 10 and short pieces of 1.'; },
+    say: function () { return 'Build the arm out of pieces of 10 and pieces of 1.'; },
     ask: function (r) { return 'Lou is at ' + pt(r.lou) + ', the ' + r.it + ' at ' + pt(r.at) + '. How long is a straight arm?'; },
     win: function (r) { return r.legs[0] + '² + ' + r.legs[1] + '² = ' + r.sq + ', and √' + r.sq + ' = ' + r.ans + '. Straight to the ' + r.it + '.'; },
     why: function (r) { return r.legs[0] + '² + ' + r.legs[1] + '² = ' + r.sq + ' is a square, not a length. The arm is only one side of that square.'; },

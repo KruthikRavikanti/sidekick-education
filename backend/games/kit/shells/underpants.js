@@ -125,7 +125,7 @@
       draw: function () {
         if (X.step() < 2) { V.set(''); F.set(''); return; } var s = '', t = after(e, d.seq), items = layout(e, t.seg, bagW), show = out || X.won(), ok = t.v === r.ans, worn = d.seq.map(function (i) { return KIT[r.n < 3 ? [0, 2][r.right.indexOf(i)] : r.right.indexOf(i)]; }), fin = done();
         s += crowd(2 + X.index * 2, 84, show && !(ok && d.n === r.ans)) + rope;
-        items.forEach(function (q) { if (q.kind === 'n') { var g = t.seg[q.id], one = g.a < g.b; s += tag(q.x, LY, q.w, fin ? '?' : g.v, one ? '#ffe9a8' : ''); } else if (q.kind !== 'op') s += K.txt(q.x, LY + 9, q.kind, 11, RED); });
+        items.forEach(function (q) { if (q.kind === 'n') { var g = t.seg[q.id], one = g.a < g.b; s += tag(X.won() ? 84 : q.x, LY, q.w, X.won() ? r.ans : fin ? '?' : g.v, one ? '#ffe9a8' : ''); } else if (q.kind !== 'op') s += K.txt(q.x, LY + 9, q.kind, 11, RED); });
         e.ops.forEach(function (op, i) { var q = items.filter(function (z) { return z.kind === 'op' && z.id === i; })[0], sp = st.sprites['op' + i]; if (!q || show) { sp.hide(); return; } if (Math.abs(sp.x - q.x) > 0.05) sp.moveTo(q.x, LY + 6.500, { jump: true }); if (X.started()) sp.show(); });
         s += bruno(50, show ? 97 : 92, 0.920, show ? worn : [], show && !(ok && d.n === r.ans) ? 'wow' : 'happy', show ? 'class="k-pop"' : 'class="k-bob"'); V.set(s);
         // the screen stands in front of him. When it falls it lies on the floor
@@ -158,10 +158,10 @@
         if (!on && !show) s += '<g class="k-bob">' + D.rect(83, 98, 12, 6, 'none', 3, 'stroke="#99202f" stroke-width="2.200"') + D.rect(83, 98, 12, 6, 'none', 3, 'stroke="' + RED + '" stroke-width="1.400"') + '</g>' + (X.teach >= 1 ? D.path('M36 ' + (LY + 15.500) + 'h28M39 ' + (LY + 13.500) + 'l-3 2 3 2M61 ' + (LY + 13.500) + 'l3 2 -3 2', 'none', 'stroke="' + RED + '" stroke-width="1.200" class="k-glow"') : '');
         // what he needs, and what comes out
         if (!show) { s += bruno(50, 92, 0.920, [], 'happy', 'class="k-bob"') + screenArt() + D.text(50, 76, 'I need size ' + r.size, 6.200, '#ffffff', 'middle', '#23796f'); if (X.help || X.demo || X.teach >= 2) s += D.text(50, 84, 'Without elastic: size ' + r.plain, 4.200, '#ffffff', 'middle', '#23796f'); }
-        else if (q.v == null) s += bruno(50, 97, 0.920, ['under'], 'wow', 'class="k-shake"') + say(26, 57, 'No coat at all!', [18, 74]) + D.pic('🦋', 66, 58, 6, 'class="k-bob"');
+        else if (q.v == null) s += bruno(50, 97, 0.820, ['under'], 'wow', 'class="k-shake"') + say(26, 57, 'No coat at all!', [18, 74]) + D.pic('🦋', 66, 58, 6, 'class="k-bob"');
         else {
           k = fits ? 1 : q.v < r.size ? Math.max(0.380, Math.min(0.700, q.v / r.size)) : Math.max(1.450, Math.min(1.900, q.v / r.size)); big = k > 1.2;
-          s += bruno(50, 97, 0.920, ['under', 'legs'], fits ? 'happy' : 'wow') + P.at(50, 97 - (big ? 0 : 0), 0.920, '<g class="k-pop">' + (fits ? CLOTHES.coat() : big ? P.at(0, 13 * k - 13, k, CLOTHES.coat()) : P.at(0, -24 + 19 * k, k, CLOTHES.coat())) + (fits ? CLOTHES.chain() : '') + '</g>') + (big ? bruno(50, 97, 0.920, [], 'wow', 'head') : '');
+          s += bruno(50, 97, 0.820, ['under', 'legs'], fits ? 'happy' : 'wow') + P.at(50, 97, 0.820, '<g class="k-pop">' + (fits ? CLOTHES.coat() : big ? P.at(0, 13 * k - 13, k, CLOTHES.coat()) : P.at(0, -24 + 19 * k, k, CLOTHES.coat())) + (fits ? CLOTHES.chain() : '') + '</g>') + (big ? bruno(50, 97, 0.820, [], 'wow', 'head') : '');
           s += D.rect(64, 88.500, 22, 8, '#fffdf4', 1.500, 'stroke="' + (fits ? '#2f9e6b' : RED) + '" stroke-width=".8"') + K.txt(75, 94.300, 'size ' + q.v, 4.800, INK) + say(27, 55, fits ? 'It fits! Hooray!' : big ? 'Is that a tent?' : 'Is that for a doll?', [18, 74]); if (fits) s += D.pic(X.pick(), 78, 62, 8, 'class="k-bob"');
         }
         V.set(s);

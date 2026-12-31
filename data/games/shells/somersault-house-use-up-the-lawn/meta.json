@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.D.8-2",
+  "title": "Somersault House: Use Up the Lawn",
+  "emoji": "🏡",
+  "premise": "The lawn is ready. Make the house just big enough to use it up in one somersault!",
+  "idea": "The lawn lies there, 30 steps long, and the house is 5 wide. The child pulls the roof up, the wall out, or the corner of a square, until one whole somersault uses up the lawn. A child who thinks of area makes it 6 tall because 5 times 6 is 30: that is the number of rooms inside, but one somersault takes only 22 steps, so the house rolls on and trips where the lawn ends, with an empty bath. Every side leaves its number on the lawn, so the four parts of the perimeter can be seen.",
+  "author": "Claude (shell)",
+  "shell": "somersault",
+  "mistake": "divides_as_if_area"
+}

@@ -302,6 +302,106 @@
    }
   }
  },
+ "averagenorm": {
+  "name": "Perfectly Average",
+  "oneLine": "Norm is so average that equal copies of him can replace a whole troupe of acrobats or a street of dog walkers.",
+  "actions": [
+   "slide",
+   "share",
+   "aim"
+  ],
+  "models": [
+   "equal-groups",
+   "part-whole",
+   "counters"
+  ],
+  "topics": [
+   "statistics",
+   "division",
+   "decimals"
+  ],
+  "numbers": [
+   "to-100",
+   "decimals"
+  ],
+  "places": [
+   "fair-circus",
+   "city"
+  ],
+  "moods": [
+   "cool",
+   "silly"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Norm",
+   "acrobat",
+   "dog"
+  ],
+  "things": [
+   "trapeze",
+   "circus tent",
+   "satellite",
+   "leash",
+   "kennel",
+   "air pump"
+  ],
+  "shows": "The mean is what everybody would have if everybody had the same and the total stayed.",
+  "bestFor": "the mean as a fair share, a mean that is not a whole number",
+  "notFor": "median, mode, spread, more than 5 numbers, totals over 45",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "tower": {
+    "does": "Pull Norm taller until as many copies of him as there were acrobats reach just as high.",
+    "keys": [
+     "kind",
+     "feet"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "equal-groups",
+     "part-whole"
+    ],
+    "topics": [
+     "statistics",
+     "division"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "dogs": {
+    "does": "Pull a leash until equal Norms walk all the dogs of the street, also parts of a dog.",
+    "keys": [
+     "kind",
+     "dogs"
+    ],
+    "actions": [
+     "slide",
+     "share"
+    ],
+    "models": [
+     "equal-groups",
+     "counters"
+    ],
+    "topics": [
+     "statistics",
+     "decimals",
+     "division"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   }
+  }
+ },
  "awakewim": {
   "name": "Wide Awake Wim",
   "oneLine": "A giant falls asleep at just the right number of sheep: line up only the ones that are still missing.",
@@ -785,6 +885,128 @@
     "numbers": [
      "fractions",
      "to-20"
+    ]
+   }
+  }
+ },
+ "beeproo": {
+  "name": "Beeping Kangaroo",
+  "oneLine": "A kangaroo is a bus on a number line: pull her hops forward or back, and find the lost bus stop numbers.",
+  "actions": [
+   "draw",
+   "slide",
+   "turn",
+   "drag"
+  ],
+  "models": [
+   "number-line",
+   "open-jumps",
+   "equation"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "counting",
+   "patterns"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "desert",
+   "roads-vehicles",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "kangaroo",
+   "koala",
+   "penguin"
+  ],
+  "things": [
+   "pouch",
+   "bus stop",
+   "ticket",
+   "chalk hop",
+   "pond",
+   "number wheel"
+  ],
+  "shows": "Plus hops to bigger numbers and minus hops back. Spaces are equal, and two numbers tell how big one is.",
+  "bestFor": "number line jumps, minus as hops back, lines by 2s, 5s or 10s",
+  "notFor": "jumps past 24, numbers over 99, fractions, negative numbers",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "hops": {
+    "does": "Pull one or two chains of hops to the left or the right, as the ticket says.",
+    "keys": [
+     "from",
+     "legs"
+    ],
+    "actions": [
+     "draw",
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "sign": {
+    "does": "Roll two number wheels to the number that belongs to an empty mark.",
+    "keys": [
+     "step",
+     "every",
+     "at"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "counting",
+     "patterns"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "stop": {
+    "does": "Carry a bus stop to its mark on a line that goes by 2s, 5s or 10s.",
+    "keys": [
+     "step",
+     "every",
+     "at"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "counting",
+     "patterns"
+    ],
+    "numbers": [
+     "to-100"
     ]
    }
   }
@@ -8269,6 +8491,119 @@
      "area-perimeter"
     ],
     "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "somersault": {
+  "name": "Somersault House",
+  "oneLine": "A house moves by tumbling over side by side: roll out lawn for one whole somersault, or build a house that uses it up.",
+  "actions": [
+   "slide",
+   "measure",
+   "build"
+  ],
+  "models": [
+   "flat-shape",
+   "number-line",
+   "part-whole",
+   "ruler"
+  ],
+  "topics": [
+   "area-perimeter",
+   "addition",
+   "shapes",
+   "length",
+   "division"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "farm-garden",
+   "home",
+   "roads-vehicles"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "sloth",
+   "tumbling house"
+  ],
+  "things": [
+   "house",
+   "roll of lawn",
+   "bathtub",
+   "tent",
+   "mailbox",
+   "ruler road"
+  ],
+  "shows": "In one somersault every side lies on the lawn once, so the lawn is as long as the perimeter.",
+  "bestFor": "perimeter of rectangles, squares and triangles, an unknown side from the perimeter",
+  "notFor": "sides over 12, perimeters over 36, fractions, shapes with more than four sides",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "lawn": {
+    "does": "Push a roll of lawn out until it is as long as all the sides of a house or tent together.",
+    "keys": [
+     "kind",
+     "house"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "flat-shape",
+     "number-line",
+     "part-whole"
+    ],
+    "topics": [
+     "area-perimeter",
+     "addition",
+     "shapes",
+     "length"
+    ],
+    "numbers": [
+     "to-20",
+     "to-100"
+    ]
+   },
+   "grow": {
+    "does": "The lawn is given. Pull the house taller or wider until one somersault uses it up.",
+    "keys": [
+     "kind",
+     "lawn",
+     "wide",
+     "tall",
+     "square"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "flat-shape",
+     "number-line",
+     "part-whole"
+    ],
+    "topics": [
+     "area-perimeter",
+     "subtraction",
+     "division",
+     "length"
+    ],
+    "numbers": [
+     "to-20",
      "to-100"
     ]
    }
