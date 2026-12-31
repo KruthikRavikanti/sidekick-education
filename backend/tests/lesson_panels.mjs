@@ -37,5 +37,9 @@ await want('another part puts it away', { which: false, chip: 'false' });
 
 const twice = await page.evaluate(async () => { const t = {}, out = [tappedTwice(t), tappedTwice(t)]; await new Promise((r) => setTimeout(r, 900)); return out.concat(tappedTwice(t)); });
 if (JSON.stringify(twice) !== '[false,true,false]') off.push('two quick taps on Hint: ' + twice);
+
+// 6/8 for 3/4 is worth the same: no miss, and the child writes it another way. 1/4 is a miss.
+const typed = await page.evaluate(() => { const t = { type: 'number', ask: 'What is 1/4 + 2/4 = ?', right: '3/4' }, out = []; ask(t, S.token).then(() => out.push('done'), () => {}); submitNumber('6/8'); out.push([t._tries || 0, t._empty || 0]); submitNumber('1/4'); out.push([t._tries || 0, t._empty || 0]); submitNumber('3/4'); return new Promise((r) => setTimeout(() => r(out), 300)); });
+if (JSON.stringify(typed) !== '[[0,1],[1,1],"done"]') off.push('typing an equal fraction: ' + JSON.stringify(typed));
 await browser.close();
 console.log(JSON.stringify(off));

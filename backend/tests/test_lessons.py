@@ -2503,3 +2503,14 @@ def test_a_bare_number_under_round_to_the_nearest_ten_is_that_question(family, s
     assert found['items'][0]['problem'] == 'Round 467 to the nearest ten'
     assert findings.apply_key(found, [{'id': ref, 'answer': '470', 'check': '467 ≈ 470', 'slip': ''}]) == [] and found['items'][0]['answer'] == '470' and not found['items'][0]['hold']
     assert need.slips_in(found['items'][0]['problem'], '460')[0][0] == 'rounded_down'
+
+
+def test_a_child_can_type_a_fraction_or_a_mixed_number_in_a_lesson():
+    typed = script()
+    turn = next(step['turn'] for step in typed['parts'][-1]['steps'] if (step.get('turn') or {}).get('alone'))
+    turn.update(ask='What is 1 + 1/2 = ?', right='1 1/2', proof='1 + 1/2 = 1 1/2')
+    typed['facts'].append('1 + 1/2 = 1 1/2')
+    lesson = checked(typed)
+    html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson))
+    report = node_robot_or_skip(html, nonce)
+    assert report['passed'], lesson_robot.failures(report)
