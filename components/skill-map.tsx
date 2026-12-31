@@ -175,6 +175,9 @@ function SkillCard({
       </span>
       <h4>{skill.name}</h4>
       <code>{skill.commonCoreCode}</code>
+      {skill.status === "on_track" && skill.lastShownAt && (
+        <p className="skill-last">Last shown right {testDay(skill.lastShownAt)}</p>
+      )}
       {open && (
         <div className="skill-story">
           {why && (

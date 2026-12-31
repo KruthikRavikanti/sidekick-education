@@ -28,6 +28,8 @@ export interface LearningSkill {
   // Every answer that counted on this skill so far, in uploaded work and practice sets.
   missed?: number;
   gotRight?: number;
+  // When it was last shown right, in work, practice or a game done well.
+  lastShownAt?: number | null;
   parentExplanation?: string;
   observedPattern?: string;
   homeTip?: string;

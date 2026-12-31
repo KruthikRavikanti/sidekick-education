@@ -229,6 +229,44 @@ def test_parent_delete_removes_files_problems_evidence(homework_context,kid_clie
         assert conn.execute('SELECT COUNT(*) FROM learning_evidence').fetchone()[0] == 0
 
 
+def seen(security,kid_id):
+    """Which answers count, by upload, and what the map says about the one skill they are on."""
+    from backend.gap import service
+    with security.db.transaction() as conn:
+        rows=conn.execute("SELECT p.upload_id,e.eligible FROM learning_evidence e JOIN homework_problems p ON p.id=e.source_ref ORDER BY e.id").fetchall()
+        states=[service._homework_state(conn,kid_id,row[0]) for row in conn.execute('SELECT DISTINCT subskill_id FROM learning_evidence WHERE subskill_id IS NOT NULL')]
+    counted={}
+    for row in rows: counted.setdefault(row['upload_id'],[]).append(row['eligible'])
+    return list(counted.values()),[(state['status'],state['shown_days']) for state in states]
+
+
+def test_deleting_one_of_two_photos_of_a_page_keeps_what_the_other_shows(homework_context,kid_client):
+    security,kid_id,_=homework_context
+    page=extraction([problem('Compute 3 + 4.','8','1'),problem('Compute 5 + 6.','10','2')])
+    first,second=(ingest(homework_context,FakeAdapter(),data=image_bytes(label),extracted=page) for label in ('blurry','clear'))
+    assert seen(security,kid_id) == ([[1,1],[0,0]],[('needs_support',0)])   # two photos of a page count once
+    assert unlock(kid_client).status_code == 200
+    delete_upload(security,kid_id,first['id'],session(security))
+    assert seen(security,kid_id) == ([[1,1]],[('needs_support',0)])   # the gap is still there, and still counts once
+    delete_upload(security,kid_id,second['id'],session(security))
+    assert seen(security,kid_id) == ([],[])
+
+
+def test_the_same_sheet_of_facts_counts_again_on_a_later_day_and_the_same_paper_does_not(homework_context,clock):
+    security,kid_id,_=homework_context
+    def sheet(name,*answers):
+        ingest(homework_context,FakeAdapter(),data=image_bytes(name),extracted=extraction([problem(f'Compute {n} + 4.',answer,str(n)) for n,answer in zip((3,4,5),answers)]))
+        return seen(security,kid_id)
+    assert sheet('monday','8','9','9') == ([[1,1,1]],[('needs_support',0)])   # 3 + 4 and 4 + 4 are wrong
+    clock.advance(86_400)
+    assert sheet('the same paper, sent again','8','9','9')[0][-1] == [0,0,0]
+    assert sheet('a new copy, all right','7','8','9') == ([[1,1,1],[0,0,0],[1,1,1]],[('needs_support',1)])
+    assert sheet('and once more that day','7','8','9')[0][-1] == [0,0,0]
+    clock.advance(86_400)
+    assert sheet('monday, found under the bed','8','9','9')[0][-1] == [0,0,0]
+    assert sheet('another copy, all right','7','8','9')[1] == [('on_track',2)]
+
+
 def test_private_text_redacted_and_header_masked(homework_context):
     adapter=FakeAdapter()
     extracted=extraction([problem('Alex: Compute 3 + 4. Email parent@example.com','8')])

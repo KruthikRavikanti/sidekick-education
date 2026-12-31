@@ -59,8 +59,9 @@ def reduce_state(current, events, completed_assignments=None,
     Play. `plays` are the times of finished games on this skill that were done well without hints. With no gap open,
     games done well on enough different days show the skill on_track. Play never marks needs_support.
 
-    The same question on another page counts once, the first time it is seen, so re-uploading a page changes nothing.
-    A practice puzzle met again on a later day counts again, because the bank has only a few sets for each topic.
+    The same question counts once a day. On a later day it counts again: a practice puzzle because the bank has only a few sets
+    for each topic, and a homework question because the same sheet is handed out again. Whether a page is a new copy or the same
+    sheet of paper sent twice is settled before it gets here (`_counted_before` in service.py).
     Each event may carry `group` (its upload) and `created_at`; an event without a group stands alone. Historical
     check/practice/recheck events are ignored. This is an observation of recent work, not a diagnosis.
     """
@@ -74,15 +75,13 @@ def reduce_state(current, events, completed_assignments=None,
         if event.get('source') not in ('homework', 'practice_test') or not event.get('eligible'):
             continue
         said = event.get('correctness')
-        practice = event['source'] == 'practice_test'
-        if said not in ('correct', 'incorrect') and not (practice and said == 'not_learned'):
+        if said not in ('correct', 'incorrect') and not (event['source'] == 'practice_test' and said == 'not_learned'):
             continue
         at = float(event.get('created_at') or 0)
         if said != 'not_learned':
             identity = event.get('fingerprint') or event.get('source_ref')
-            if identity and practice:
-                identity = f'{identity}@{config.date(at)}'
             if identity:
+                identity = f'{identity}@{config.date(at)}'
                 if identity in observations:
                     continue
                 observations[identity] = said
@@ -103,8 +102,11 @@ def reduce_state(current, events, completed_assignments=None,
     missed_last = False   # the page or set before this one was missed too
     tapped_last = False   # a skill on track got a lone "I haven't learned this yet", and nothing has shown it since
     right_since = 0       # right answers since the latest miss, or since the last day that counted
+    last_shown = None     # when it was last shown right
     for _, kind, _, item in sorted(timeline, key=lambda value: value[:3]):
         day = item.get('day') or config.date(float(item['at']))
+        if kind == 1 or item['correct'] and not _under_support_line(item, config) and not _mostly_new(item, config):
+            last_shown = float(item['at'])
         if kind == 0:
             missed = _under_support_line(item, config)
             if missed and (item['incorrect'] >= config.misses_for_support or missed_last):
@@ -149,5 +151,5 @@ def reduce_state(current, events, completed_assignments=None,
             status, closed, missed_last = 'on_track', True, False
             basis = sources.pop() if len(sources) == 1 else 'mixed'
     state.update(status=status, basis=basis if status != 'unassessed' else None, closed_gap=closed, strong_plays=len(days),
-                 shown_days=len(shown))
+                 shown_days=len(shown), last_shown=last_shown)
     return state, []

@@ -173,11 +173,12 @@ def test_a_closed_gap_opens_again_with_a_pattern_and_not_with_a_slip():
     assert state['status'] == 'needs_support' and state['closed_gap'] is False
 
 
-def test_the_same_homework_question_counts_once_and_a_practice_puzzle_counts_again_on_a_later_day():
+def test_the_same_question_counts_once_a_day_on_a_page_and_in_a_practice_set():
     gap = page('a', 0, right=2, wrong=2)
-    # The same page sent in again on two later days closes nothing.
-    again = [page('a', day, right=4) for day in (1, 2)]
-    assert after(gap, *[[event | dict(group=f'copy{index}') for event in one] for index, one in enumerate(again)])['shown_days'] == 0
+    # A page with the same questions later that day adds nothing. On two later days it closes the gap.
+    same = [[event | dict(group=f'copy{turn}') for event in page('a', 1, right=4)] for turn in (1, 2)]
+    assert after(gap, *same)['shown_days'] == 1
+    assert after(gap, *[[event | dict(group=f'copy{day}') for event in page('a', day, right=4)] for day in (1, 2)])['status'] == 'on_track'
     # The bank has a few sets for each topic, so their puzzles come round again.
     gap = page('a', 0, right=2, wrong=2, source='practice_test')
     again = [[event | dict(group=f'set{day}') for event in page('a', day, right=4, source='practice_test')] for day in (1, 2)]

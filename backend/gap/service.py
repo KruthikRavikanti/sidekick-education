@@ -101,6 +101,37 @@ def refresh_after_play(conn, kid_id, subskill_id, now):
     return _recompute(conn, kid_id, subskill_id, now)[0]
 
 
+def _answers(conn, upload_id):
+    """What the child answered on an upload, by question."""
+    found = {}
+    for row in conn.execute('SELECT fingerprint,extraction_json FROM homework_problems WHERE upload_id=? AND fingerprint IS NOT NULL', (upload_id,)):
+        work = (decode(row['extraction_json'], {}) or {}).get('student_work') or {}
+        found[row['fingerprint']] = [' '.join(str((work.get(part) or {}).get('text') or '').casefold().split()) for part in ('final_answer', 'selected_choice')]
+    return found
+
+
+def _counted_before(conn, kid_id, problem_id, fingerprint, now):
+    """Whether this answer was counted already. A question counts once a day. On a later day it counts again, because the same
+    sheet of facts is handed out week after week, unless it is the same sheet of paper sent in again: every question the two
+    pages share has the same answer, and one of those was wrong. (Two perfect copies can't be told apart, and both count.)"""
+    earlier = conn.execute("""SELECT e.eligible,e.created_at,p.upload_id FROM learning_evidence e LEFT JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
+        WHERE e.kid_id=? AND e.fingerprint=? AND e.source='homework' AND e.source_ref!=?
+        AND e.id<COALESCE((SELECT id FROM learning_evidence WHERE kid_id=e.kid_id AND source='homework' AND source_ref=?),e.id+1)""", (kid_id, fingerprint, problem_id, problem_id)).fetchall()
+    if any(row['eligible'] and CONFIG.date(row['created_at']) == CONFIG.date(now) for row in earlier):
+        return True
+    page = conn.execute('SELECT upload_id FROM homework_problems WHERE id=? AND kid_id=?', (problem_id, kid_id)).fetchone()
+    if not page:
+        return any(row['eligible'] for row in earlier)
+    mine = _answers(conn, page['upload_id'])
+    for upload_id in {row['upload_id'] for row in earlier} - {None, page['upload_id']}:
+        theirs = _answers(conn, upload_id)
+        shared = mine.keys() & theirs.keys()
+        if all(mine[key] == theirs[key] for key in shared) and conn.execute(f"""SELECT 1 FROM learning_evidence e JOIN homework_problems p ON p.id=e.source_ref
+                WHERE p.upload_id=? AND e.source='homework' AND e.correctness='incorrect' AND e.fingerprint IN ({','.join('?' * len(shared))}) LIMIT 1""", (upload_id, *shared)).fetchone():
+            return True
+    return False
+
+
 def record_homework_evidence(security, kid_id, problem_id, subskill_id, correctness, eligible, confidence, signature=None,
                              *, fingerprint=None, question=None, expected_session=None, expected_upload_id=None):
     """Record one authoritative eligible observation per child and question."""
@@ -116,7 +147,7 @@ def record_homework_evidence(security, kid_id, problem_id, subskill_id, correctn
             subskill_id = None
         eligible = bool(eligible and subskill_id and correctness != 'ungraded' and confidence is not None and confidence >= CONFIG.mapping_confidence)
         fingerprint = fingerprint or (question_fingerprint(question) if question else None)
-        if eligible and fingerprint and conn.execute("SELECT 1 FROM learning_evidence WHERE kid_id=? AND fingerprint=? AND source='homework' AND eligible=1", (kid_id, fingerprint)).fetchone():
+        if eligible and fingerprint and _counted_before(conn, kid_id, problem_id, fingerprint, now):
             eligible = False
         conn.execute('INSERT OR IGNORE INTO learning_evidence(kid_id,subskill_id,source,source_ref,fingerprint,question,correctness,eligible,confidence,signature_json,created_at) VALUES (?,?,\'homework\',?,?,?,?,?,?,?,?)',
                      (kid_id, subskill_id, problem_id, fingerprint, question, correctness, int(eligible), confidence, encode(signature), now))
@@ -142,14 +173,25 @@ def _audit(conn, security, task, record_ref, outcome, *, model='', prompt_versio
 
 
 def remove_homework_evidence(security, kid_id, problem_ids, *, expected_session=None):
-    """Remove upload-linked observations while preserving independent history."""
+    """Remove upload-linked observations while preserving independent history. A question that is also on another page of the
+    child's still counts, from the oldest page that is left."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session, 'parent' if expected_session else None)
-        affected = set()
+        affected, questions = set(), set()
         for problem_id in problem_ids:
-            affected.update(row[0] for row in conn.execute("SELECT subskill_id FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=? AND subskill_id IS NOT NULL", (kid_id, problem_id)))
+            for row in conn.execute("SELECT subskill_id,fingerprint FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=?", (kid_id, problem_id)):
+                affected.add(row['subskill_id'])
+                questions.add(row['fingerprint'])
             conn.execute("DELETE FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=?", (kid_id, problem_id))
-        for subskill_id in affected:
+        for fingerprint in questions - {None}:
+            # The copies that were not counted because this page was there, held to the same rules as when they were saved.
+            for copy in conn.execute("""SELECT e.id,e.subskill_id,e.source_ref,e.created_at FROM learning_evidence e JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
+                    WHERE e.kid_id=? AND e.fingerprint=? AND e.source='homework' AND e.eligible=0 AND e.subskill_id IS NOT NULL AND e.correctness!='ungraded' AND e.confidence>=? AND p.teacher_conflict=0
+                    ORDER BY e.id""", (kid_id, fingerprint, CONFIG.mapping_confidence)).fetchall():
+                if not _counted_before(conn, kid_id, copy['source_ref'], fingerprint, copy['created_at']):
+                    conn.execute('UPDATE learning_evidence SET eligible=1 WHERE id=?', (copy['id'],))
+                    affected.add(copy['subskill_id'])
+        for subskill_id in affected - {None}:
             _recompute(conn, kid_id, subskill_id, security.clock.now())
 
 
@@ -235,7 +277,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                                area=area_for(raw, row['id'], row['subject']),
                                basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,
-                               missed=state['incorrect_count'], gotRight=state['correct_count'],
+                               missed=state['incorrect_count'], gotRight=state['correct_count'], lastShownAt=state.get('last_shown'),
                                parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
                                practiceTests=sets[:10], practiceNoticed=noticed, lessons=lessons.get(row['id'], [])))
         priority = {'needs_support': 0, 'check_again': 1, 'new_to_them': 2, 'on_track': 3, 'unassessed': 4}

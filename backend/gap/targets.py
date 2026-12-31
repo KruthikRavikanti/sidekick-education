@@ -63,6 +63,8 @@ def candidates(conn, security, kid_id, upload_id, active, grade_of):
         target = get_subskill(conn, subskill)
         if not target or not target['active'] or subject_for(target) is None or grade_of(target) is None:
             continue
-        priority = 0 if row['evidence_eligible'] and row['evidence_correctness'] == 'incorrect' else 1 if row['evidence_correctness'] == 'correct' else 2
+        # A second photo of the same page counts no miss twice, but it is still a page with that miss on it.
+        missed = row['evidence_correctness'] == 'incorrect' and (row['evidence_confidence'] or 0) >= CONFIG.mapping_confidence
+        priority = 0 if missed else 1 if row['evidence_correctness'] == 'correct' else 2
         found.append((priority, target, row['evidence_id']))
     return found, None

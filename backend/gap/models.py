@@ -44,6 +44,8 @@ class ParentSkill(Input):
     # Every answer that counted on this skill so far, so a parent is never told "missed one" about many.
     missed: int = 0
     gotRight: int = 0
+    # When it was last shown right, in work, practice or a game done well.
+    lastShownAt: float | None = None
     parentExplanation: str | None = None
     observedPattern: str | None = None
     homeTip: str | None = None

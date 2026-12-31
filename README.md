@@ -168,7 +168,7 @@ The rules live in [`backend/gap/reducer.py`](backend/gap/reducer.py) and walk on
 - **Games done well without hints.** A finished game counts when its last, unaided round was solved on the first try with no hint in any unaided round (hints in the guided rounds are the game coaching and do not count against it). With no gap open, games done well on two different days show the skill `on_track`. Play never marks `needs_support`, and adds no evidence rows of its own.
 - **A new pattern reopens a gap** and starts the count again, and play or work from before it stops counting.
 - **Practice puzzles count like uploads.** A finished set of 10 is one group, on the day it was finished. The bank has two to four sets for each topic, so a puzzle met again on a later day counts again.
-- The same homework question counts once, the first time it is seen, so sending the same page again changes nothing.
+- The same homework question counts once a day, so a second photo of a page changes nothing. On a later day it counts again, because the same sheet of facts is handed out week after week. Only when every answer is the same as before, wrong ones too, it is taken for the same sheet of paper and does not count. When a page is deleted, a second photo of it takes its place.
 
 These numbers were picked with simulated children answering the real question bank. A child who knows everything and slips on 1 question in 20 gets a false `needs_support` on 0.2 skills after five sets, down from 2.2 when one miss was enough, and a real gap is still marked after one topic set 9 times in 10 (the rest show `check_again`).
 
@@ -176,7 +176,7 @@ The parent's skill card says why a skill is on track when that is not plain from
 
 `backend/gap/config.json` contains the application timezone, the mapping confidence threshold, and the numbers named above.
 
-A repeated upload of the same question does not create a second observation. Ungraded or unmapped outcomes remain available for review without affecting skill states. The dashboard includes the source student work and any observed error pattern, parent explanation, and home tip. It does not initiate diagnostic checks, prerequisite quizzes, practice sessions, or scheduled rechecks. Student work alone does not award mastery.
+A repeated upload of the same sheet does not create a second observation. Ungraded or unmapped outcomes remain available for review without affecting skill states. The dashboard includes the source student work and any observed error pattern, parent explanation, and home tip. It does not initiate diagnostic checks, prerequisite quizzes, practice sessions, or scheduled rechecks. Student work alone does not award mastery.
 
 The top of the parent Work page shows **Questions read**, **Correct answers**, and **Not graded yet** from stored student work problems. Questions are deduplicated by child-scoped problem fingerprint. Each distinct question uses its first usable correct/incorrect grade in chronological order; if it has no usable grade, it stays ungraded. Mapping eligibility determines skill observations separately, so an unmapped but confidently graded problem can still count as a correct answer. Session counts, time spent, and retired practice totals are not presented as progress. Games have their own parent history. Server timestamps and the configured application timezone, **`America/New_York`**, are retained.
 
