@@ -57,49 +57,77 @@ export function useSwitchProfile() {
   return { go, busy, error };
 }
 
+/** The bar on top of every page: the logo, whose page this is, and Switch profile, always in the same places.
+    Before anyone is picked (kind "account") it is only the logo, on the dark wall. */
+export function TopBar({
+  kind,
+  home = "/profiles",
+  nav,
+  tourSwitch,
+  switcher,
+}: {
+  kind: "account" | "kid" | "parent";
+  home?: string;
+  nav?: React.ReactNode; // the parent's children and pages
+  tourSwitch?: boolean;
+  switcher: { go: () => Promise<void>; busy: boolean };
+}) {
+  const { session } = useAccountSession();
+  const kid = kind === "kid" ? session?.activeKid : null;
+  return (
+    <header className="account-header">
+      <Link href={home} prefetch={false} aria-label="Sidekick home">
+        <img src={kind === "account" ? "/look/logo-light.svg" : "/sidekick-logo.svg"} width="164" height="42" alt="Sidekick" />
+      </Link>
+      {nav}
+      {kind !== "account" && (
+        <div className="account-header-actions">
+          {kind === "parent" && (
+            <span className="parent-mode-label">
+              <ShieldCheck size={16} aria-hidden="true" />
+              Parent mode
+            </span>
+          )}
+          {kid && (
+            <span className="header-kid" aria-hidden="true">
+              <span>{kid.firstName}</span>
+              <Avatar avatar={kid.avatarKey} size="small" />
+            </span>
+          )}
+          <button
+            className="text-button"
+            data-tour={tourSwitch ? "switch" : undefined}
+            disabled={switcher.busy}
+            onClick={() => void switcher.go()}
+          >
+            <Users size={16} aria-hidden="true" />
+            Switch profile
+          </button>
+        </div>
+      )}
+    </header>
+  );
+}
+
 export function AccountShell({
   children,
   kind = "account",
   backHref,
   tourSwitch,
+  nav,
+  bar,
 }: {
   children: React.ReactNode;
   kind?: "account" | "kid" | "parent";
   backHref?: string;
   tourSwitch?: boolean; // the quick tour stops at Switch profile here
+  nav?: React.ReactNode;
+  bar?: React.ReactNode; // takes the place of everything in the top bar, while a child does a puzzle
 }) {
   const { go, busy, error } = useSwitchProfile();
   return (
     <div className={`account-shell shell-${kind}`}>
-      <header className="account-header">
-        <Link href="/profiles" prefetch={false} aria-label="Sidekick home">
-          <img
-            src="/sidekick-logo.svg"
-            width="164"
-            height="49"
-            alt="Sidekick"
-          />
-        </Link>
-        <div className="account-header-actions">
-          {kind === "parent" && (
-            <span className="parent-mode-label">
-              <ShieldCheck size={15} aria-hidden="true" />
-              Parent mode
-            </span>
-          )}
-          {kind !== "account" && (
-            <button
-              className="text-button"
-              data-tour={tourSwitch ? "switch" : undefined}
-              disabled={busy}
-              onClick={() => void go()}
-            >
-              <Users size={16} aria-hidden="true" />
-              Switch profile
-            </button>
-          )}
-        </div>
-      </header>
+      {bar ? <header className="account-header">{bar}</header> : <TopBar kind={kind} nav={nav} tourSwitch={tourSwitch} switcher={{ go, busy }} />}
       <main className="account-main">
         {backHref && (
           <Link className="account-back" href={backHref} prefetch={false}>

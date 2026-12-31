@@ -153,7 +153,8 @@ export function TourGuide() {
       frame = requestAnimationFrame(() => {
         const next = find();
         target.current = next?.element ?? null;
-        const now = JSON.stringify(next?.found ?? null) + window.innerWidth + window.innerHeight;
+        // The page's own height counts too: when the rest of a page comes in, there is room to scroll that was not there before.
+        const now = JSON.stringify(next?.found ?? null) + [window.innerWidth, window.innerHeight, document.documentElement.scrollHeight];
         if (now === last) return;
         last = now;
         setFound(next?.found ?? null);

@@ -7,6 +7,7 @@ import { api, errorMessage } from "@/lib/account-api";
 import type { PickerProfile } from "@/lib/account-types";
 import { AccountShell, Avatar, FormError, FormSuccess, LogoutButton } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
+import { PieceShape, useNarrow } from "./puzzle-piece";
 import { startTour, useTourOn } from "./tour";
 
 function PickerContent() {
@@ -17,6 +18,7 @@ function PickerContent() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+  const narrow = useNarrow();
   useEffect(() => {
     if (session?.mode !== "picker") return;
     const controller = new AbortController();
@@ -55,9 +57,7 @@ function PickerContent() {
   return (
     <AccountShell>
       <section className="picker-intro">
-        <p className="account-eyebrow">ONE FAMILY. EVERY LITTLE LEARNER.</p>
         <h1>Who’s learning today?</h1>
-        <p>Pick a profile and take the next little step.</p>
       </section>
       <FormSuccess message={notice?.page === "/profiles" ? notice.text : null} />
       <FormError message={error} />
@@ -70,7 +70,14 @@ function PickerContent() {
             data-tour-name={profile.firstName}
             disabled={busy}
             onClick={() => void pick(profile.id)}
+            style={{ zIndex: profiles.length - index }}
           >
+            {/* Each child is a piece, and its tab goes into the next one. On a phone they stand two by two, apart. */}
+            <PieceShape
+              shade={index % 2 ? "lime" : "orange"}
+              edges={narrow ? [index % 2 ? 0 : 1, 0, index % 2 ? 1 : 0, 0] : [index % 2 ? 0 : 1, 1, 0, index ? -1 : 0]}
+              knob={narrow ? 38 : 56}
+            />
             <Avatar avatar={profile.avatarKey} size="large" />
             <span>{profile.firstName}</span>
             <small>Let’s learn</small>
@@ -82,6 +89,7 @@ function PickerContent() {
           disabled={busy}
           onClick={() => router.push("/parent/unlock")}
         >
+          <PieceShape edges={narrow ? [0, 0, 1, 0] : [0, 0, 1, profiles.length ? -1 : 0]} knob={narrow ? 38 : 56} />
           <span className="parent-avatar">
             <ShieldCheck size={39} aria-hidden="true" />
           </span>

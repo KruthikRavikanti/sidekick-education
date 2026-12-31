@@ -278,8 +278,7 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
     page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
   await expect(page.locator("#results-title")).toBeFocused();
-  await expect(page.getByText("4 PROBLEMS READ", { exact: true })).toBeVisible();
-  await expect(page.getByText("Here's your page, problem by problem.", { exact: true })).toBeVisible();
+  await expect(page.getByText("4 problems", { exact: true })).toBeVisible();
   await expect(
     page.getByText("Math · Grade 4", { exact: true }),
   ).toBeVisible();
@@ -537,7 +536,7 @@ test("a lesson that is not coming leaves the row, and the results open with the 
   await expect(page.getByRole("heading", { name: "Making your lesson and game…", exact: true })).toBeVisible();
   cards.lesson = "none";
   await expect(page.getByRole("heading", { name: "Making your game…", exact: true })).toBeVisible();
-  await expect(page.getByRole("list", { name: "Steps" }).getByRole("listitem")).toHaveText(["Read", "Check", "Play"]);
+  await expect(page.getByRole("list", { name: "Steps" }).getByRole("listitem")).toHaveText(["Read", "Check", /^Play\s*Making it$/]);
   await page.screenshot({ path: path.join(screenshots, "making-game-only.png"), fullPage: true });
   cards.game = "ready";
   await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
@@ -667,7 +666,7 @@ test("a checked answer shows how far the work got and marks the child's own step
   await expect(steps.nth(0).getByRole("img", { name: "This step works", exact: true })).toBeVisible();
   await expect(steps.nth(1).getByText("Look again here", { exact: true })).toBeVisible();
   await expect(steps.nth(1).getByRole("img", { name: "This step works", exact: true })).toHaveCount(0);
-  await expect(detail.getByText("HOW FAR YOU GOT", { exact: true })).toBeVisible();
+  await expect(detail.getByText("How far you got", { exact: true })).toBeVisible();
   await expect(detail.getByText("Partway there", { exact: true })).toBeVisible();
   await expect(detail.locator(".work-progress-blocks span.on")).toHaveCount(2);
   await mkdir(screenshots, { recursive: true });
@@ -853,12 +852,6 @@ for (const state of ["building", "in_review", "no_game"] as const) {
       await expect(card.getByRole("button", { name: "Start", exact: true })).toBeEnabled();
       await expect(page.getByText(/good enough|failed/i)).toHaveCount(0);
     }
-    await expect(page.locator(".kid-results-hero").getByText(
-      state !== "no_game"
-        ? "Sidekick is making a game from your work. While you wait, peek at your page below."
-        : "Here's your page, problem by problem.",
-      { exact: true },
-    )).toBeVisible();
     await page.getByRole("button", { name: "Problem 2, Blank", exact: true }).click();
     await expect(page.locator(".problem-detail").getByRole("heading", { name: "Problem 2", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Upload more work", exact: true })).toBeVisible();

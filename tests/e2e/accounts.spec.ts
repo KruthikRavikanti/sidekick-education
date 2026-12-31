@@ -81,18 +81,22 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
     "true",
   );
   await expect(
-    page.getByRole("heading", { name: "One dot for every skill.", level: 1 }),
+    page.getByRole("heading", { name: "One piece for every skill", level: 1 }),
   ).toBeVisible();
-  // Nothing has been uploaded, so every dot is still waiting and nothing is called a strength or a gap.
+  // Nothing has been uploaded, so every piece is still waiting and nothing is called a strength or a gap.
   const picture = page.getByLabel("Skill picture");
   await expect(picture.locator("dd").first()).toHaveText("0");
   await expect(picture.locator("dd").nth(1)).toHaveText("0");
-  const total = Number(await picture.locator("dd").nth(2).innerText());
+  // Math and reading each have a wall of their own, with a piece for every skill.
+  let total = 0;
+  for (const subject of ["Reading and writing", "Math"]) {
+    await page.getByRole("group", { name: "Subject" }).getByRole("button", { name: subject, exact: true }).click();
+    const skills = Number(await picture.locator("dd").nth(2).innerText());
+    total += skills;
+    await expect(page.locator(".skill-dots .skill-dot")).toHaveCount(skills);
+    await expect(page.locator(".skill-dots .skill-dot-unseen")).toHaveCount(skills);
+  }
   expect(total).toBeGreaterThan(100);
-  await expect(page.locator(".skill-dots .skill-dot")).toHaveCount(total);
-  await expect(page.locator(".skill-dots .skill-dot-unseen")).toHaveCount(
-    total,
-  );
   await expect(
     page.getByRole("heading", { name: "Nothing has shown up yet." }),
   ).toBeVisible();
@@ -168,7 +172,6 @@ test("the top bar stays in the same place when a parent comes in", async ({
   await page.goto("/kid");
   await expect(page.getByRole("heading", { name: "Hey, Alex!" })).toBeVisible();
   const child = await frame();
-  const childPanel = await page.locator(".kid-welcome").boundingBox();
   await mutate(context.request, "/api/session/picker");
   await page.goto("/profiles");
   await enterParent(page);
@@ -177,11 +180,10 @@ test("the top bar stays in the same place when a parent comes in", async ({
   const parent = await frame();
   expect(parent.logo).toEqual(child.logo);
   expect(parent.switcher).toEqual(child.switcher);
-  // The parent's panel starts where the child's first panel does, and carries no second logo or switch.
-  const panel = page.locator(".portal-side");
+  // The children and the parent's pages are a second row of the same bar, under the logo, with no second logo or switch.
+  const panel = page.getByRole("banner").locator(".portal-side");
   const box = await panel.boundingBox();
-  expect(box!.x).toBe(childPanel!.x);
-  expect(box!.y).toBe(childPanel!.y);
+  expect(box!.y).toBeGreaterThanOrEqual(parent.logo!.y + parent.logo!.height);
   await expect(
     panel.getByRole("button", { name: "Switch profile" }),
   ).toHaveCount(0);

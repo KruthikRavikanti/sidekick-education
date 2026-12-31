@@ -153,7 +153,7 @@ function WorkProgress({ reached, kid = false }: { reached: WorkReached; kid?: bo
   if (!level || (kid && level.blocks === 0)) return null;
   return (
     <div className="work-progress">
-      <p className="eyebrow">{kid ? "HOW FAR YOU GOT" : "HOW FAR THE WORK GOT"}</p>
+      <p className="eyebrow">{kid ? "How far you got" : "How far the work got"}</p>
       <div className="work-progress-row">
         <span className="work-progress-blocks" role="img" aria-label={`${level.blocks} of 4 steps of the way`}>
           {[0, 1, 2, 3].map((i) => (
@@ -255,7 +255,7 @@ function ProblemCard({
         </ul>
       )}
       <div className="student-work">
-        <p className="eyebrow">THE WORK</p>
+        <p className="eyebrow">The work</p>
         {work.steps.length > 0 && (
           <WorkSteps steps={work.steps} marks={graded ? check?.work?.steps : undefined} />
         )}
@@ -422,6 +422,19 @@ function kidProblemStatus(problem: Problem, check: AnswerCheck | undefined, chec
   return answerStatus(check, checking, answerInDoubt(problem.student_work));
 }
 
+/** Marked the way a teacher would, in pen: a tick beside a right answer, a ring around one to look at again.
+    The words beside it say the same thing. */
+function PenMark({ status }: { status: string }) {
+  if (status === "correct")
+    return <svg className="pen-tick" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 12l5.5 5.5L19 5" /></svg>;
+  if (status !== "incorrect") return null;
+  return (
+    <svg className="pen-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path vectorEffect="non-scaling-stroke" d="M58 5C22 2 3 24 5 52s26 46 50 43 43-22 40-49S70 0 34 12" />
+    </svg>
+  );
+}
+
 function KidProblemDetail({
   problem,
   label,
@@ -478,24 +491,24 @@ function KidProblemDetail({
         </ul>
       )}
       <div className="problem-detail-steps">
-        <p className="eyebrow">YOUR STEPS</p>
+        <p className="eyebrow">Your steps</p>
         {work.steps.length > 0 ? (
           <WorkSteps steps={work.steps} marks={graded ? check?.work?.steps : undefined} kid />
         ) : <p className="blank-note">Nothing written here yet.</p>}
       </div>
       {graded && check?.work && <WorkProgress reached={check.work.reached} kid />}
       <div className="problem-detail-answer">
-        <p className="eyebrow">YOUR ANSWER</p>
+        <p className="eyebrow">Your answer</p>
         {hasAnswer && (
           <p className="answer-line">
             {hasChoice && <span>Written answer</span>}
-            <strong><Transcription value={work.final_answer} /></strong>
+            <strong><Transcription value={work.final_answer} /><PenMark status={status.key} /></strong>
           </p>
         )}
         {hasChoice && (
           <p className="answer-line">
             <span>Selected choice</span>
-            <strong><Transcription value={work.selected_choice} /></strong>
+            <strong><Transcription value={work.selected_choice} />{hasAnswer ? null : <PenMark status={status.key} />}</strong>
           </p>
         )}
         {!hasAnswer && !hasChoice && (
@@ -533,7 +546,6 @@ function KidResults({
   checking,
   resetLabel,
   firstName,
-  heroLine,
 }: {
   result: Extraction;
   onReset: () => void;
@@ -542,7 +554,6 @@ function KidResults({
   checking: boolean;
   resetLabel: string;
   firstName?: string;
-  heroLine?: string;
 }) {
   const labels = tileLabels(result.problems);
   const order = tileOrder(labels);
@@ -579,34 +590,32 @@ function KidResults({
   return (
     <div className="results results-kid">
       <section className="results-intro kid-results-hero" aria-labelledby="results-title">
-        <div>
-          <p className="eyebrow">
-            {result.problems.length} {result.problems.length === 1 ? "PROBLEM" : "PROBLEMS"} READ
-          </p>
-          <h1 id="results-title" tabIndex={-1}>
-            {firstName?.trim() ? `Nice work, ${firstName.trim()}.` : "Nice work!"}
-          </h1>
-          <p className="kid-results-hero-line">{heroLine ?? "Here's your page, problem by problem."}</p>
-        </div>
-        <img src="/sidekick-mascot.svg" alt="" width={270} height={194} />
+        <h1 id="results-title" tabIndex={-1}>
+          {firstName?.trim() ? `Nice work, ${firstName.trim()}.` : "Nice work!"}
+        </h1>
       </section>
-      {next}
+      {/* The lesson and the game sit together: beside the page, or above it on a phone. */}
+      <div className="kid-results-next">{next}</div>
       {result.source === "fixture" && (
         <p className="demo-notice">
           Demo mode: these results were written ahead of time for this test page.
         </p>
       )}
       <section className="kid-results-page" aria-labelledby="your-page-title">
+        <div className="kid-results-paper lined-paper">
         <div className="kid-results-page-heading">
           <div>
-            {(subject || hasGrade) && (
-              <p className="eyebrow kid-results-metadata">
-                {subject}
-                {subject && hasGrade && " · "}
-                {hasGrade && <><span>Grade </span><Transcription value={{ ...worksheet.printed_grade, text: printedGrade ?? null }} /></>}
-              </p>
-            )}
             <h2 id="your-page-title" className={title && title.length > 36 ? "kid-results-title-long" : undefined}><Transcription value={{ ...worksheet.title, text: title }} fallback="Your page" /></h2>
+            <p className="kid-results-metadata">
+              {(subject || hasGrade) && (
+                <span>
+                  {subject}
+                  {subject && hasGrade && " · "}
+                  {hasGrade && <>Grade <Transcription value={{ ...worksheet.printed_grade, text: printedGrade ?? null }} /></>}
+                </span>
+              )}
+              <span>{result.problems.length} {result.problems.length === 1 ? "problem" : "problems"}</span>
+            </p>
             {directions.length > 0 && (
               <p className="kid-results-directions">
                 {directions.map((direction, i) => (
@@ -629,8 +638,8 @@ function KidResults({
               aria-controls="problem-detail"
               onClick={() => openProblem(i)}
             >
-              <span className="problem-tile-number">{labels[i]}</span>
-              <span className="problem-tile-status">{statuses[i].icon}{statuses[i].label}</span>
+              <span className="problem-tile-number">{labels[i]}{statuses[i].key === "incorrect" ? <PenMark status="incorrect" /> : null}</span>
+              <span className="problem-tile-status">{statuses[i].key === "incorrect" ? null : statuses[i].icon}<span>{statuses[i].label}</span></span>
             </button>
           ); })}
         </div>
@@ -644,6 +653,7 @@ function KidResults({
             checking={checking}
           />
         ) : <p>No problems could be read on this page.</p>}
+        </div>
       </section>
       <footer className="kid-results-footer">
         <button className="button primary" onClick={onReset}>
@@ -663,7 +673,6 @@ export function ExtractionResults({
   compact = false,
   resetLabel = compact ? "Read more work" : "Upload more work",
   firstName,
-  heroLine,
 }: {
   result: Extraction;
   onReset: () => void;
@@ -677,7 +686,6 @@ export function ExtractionResults({
   compact?: boolean;
   resetLabel?: string;
   firstName?: string;
-  heroLine?: string;
 }) {
   // Checks that do not line up one to one with the problems are never shown.
   const verdicts =
@@ -692,7 +700,7 @@ export function ExtractionResults({
     (p) => p.student_work.status === "unclear",
   ).length;
   if (!compact) {
-    return <KidResults result={result} onReset={onReset} next={next} verdicts={verdicts} checking={checking} resetLabel={resetLabel} firstName={firstName} heroLine={heroLine} />;
+    return <KidResults result={result} onReset={onReset} next={next} verdicts={verdicts} checking={checking} resetLabel={resetLabel} firstName={firstName} />;
   }
   return (
     <div className="results results-compact">
@@ -716,7 +724,7 @@ export function ExtractionResults({
         </p>
         {worksheet.directions.length > 0 && (
           <div className="directions">
-            <p className="eyebrow">DIRECTIONS</p>
+            <p className="eyebrow">Directions</p>
             {worksheet.directions.map((d, i) => (
               <p key={i}>
                 <Transcription value={d} />

@@ -29,7 +29,7 @@
 .tour-card button { pointer-events: auto; cursor: pointer; border: 0; }
 .tour-skip { margin: -8px -8px -8px 0; padding: 8px; background: none; color: inherit; font-size: 13px; font-weight: 700; opacity: 0.8; }
 .tour-skip:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.tour-done { margin-top: 11px; padding: 7px 20px; border-radius: 999px; background: var(--sun); color: var(--forest); font: 600 16px Fredoka, Nunito, sans-serif; }
+.tour-done { margin-top: 11px; padding: 7px 20px; border-radius: 999px; background: var(--sun); color: var(--forest); font: 600 16px var(--display); }
 @media (prefers-reduced-motion: reduce) {
   .tour-ring, .tour-card, .tour-dots i { animation: none; transition: none; }
 }

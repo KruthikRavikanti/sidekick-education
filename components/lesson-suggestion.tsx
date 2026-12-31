@@ -76,10 +76,9 @@ function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
     return (
       <section className="lesson-suggestion" aria-label="A short lesson from your page">
         <span className="lesson-suggestion-art" aria-hidden="true">
-          <Play size={84} strokeWidth={2.4} fill="currentColor" />
+          <i /><i /><i /><i />
         </span>
         <div className="lesson-suggestion-copy">
-          <p className="account-eyebrow">LEARN IT · FROM YOUR PAGE</p>
           <h2>{suggestion.lesson.title}</h2>
           <p>
             About {suggestion.lesson.minutes}{" "}
@@ -92,12 +91,9 @@ function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
               className="button primary"
               href={`/kid/lessons/${encodeURIComponent(suggestion.lesson.id)}`}
             >
+              <Play size={18} aria-hidden="true" fill="currentColor" />
               Watch
-              <Play size={22} aria-hidden="true" fill="currentColor" />
             </Link>
-            {suggestion.lesson.skill ? (
-              <span className="lesson-suggestion-skill">{suggestion.lesson.skill}</span>
-            ) : null}
           </div>
         </div>
       </section>
@@ -110,10 +106,9 @@ function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
         role="status"
       >
         <span className="lesson-suggestion-art" aria-hidden="true">
-          <LoaderCircle className="spinner" size={72} />
+          <LoaderCircle className="spinner" size={40} />
         </span>
         <div className="lesson-suggestion-copy">
-          <p className="account-eyebrow">LEARN IT · FROM YOUR PAGE</p>
           <h2>Looking at your page</h2>
           <p>If one problem needs a closer look, a short lesson shows up here.</p>
         </div>
@@ -124,7 +119,7 @@ function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
     return (
       <section className="lesson-suggestion lesson-suggestion-soon" aria-label="Your next lesson">
         <span className="lesson-suggestion-art" aria-hidden="true">
-          <Moon size={64} strokeWidth={2.2} />
+          <Moon size={40} strokeWidth={2.2} />
         </span>
         <div className="lesson-suggestion-copy">
           <h2>Your next lesson will be ready tomorrow.</h2>

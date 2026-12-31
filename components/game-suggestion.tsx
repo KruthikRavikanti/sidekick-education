@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle, Play } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
@@ -10,13 +10,10 @@ import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
 import { useStartPuzzles } from "./practice/start";
 
-export type GameSuggestionState = GameSuggestionData["state"] | null;
-
 type GameSuggestionProps = {
   uploadId: string;
   // What is already known when the page opens, so the card is there from the first moment.
   initial?: GameSuggestionData | null;
-  onStateChange?: (state: GameSuggestionState) => void;
 };
 
 function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: string } }) {
@@ -27,8 +24,8 @@ function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: stri
         🧩
       </span>
       <div className="game-suggestion-copy">
-        <p className="account-eyebrow">10 PUZZLES FOR THIS SKILL</p>
         <h2>{puzzles.topic}</h2>
+        <p>10 puzzles for this skill</p>
         {dialog}
         <div className="game-suggestion-actions">
           <button className="button primary" disabled={busy} onClick={() => void start({ kind: "topic", topicId: puzzles.topicId })}>
@@ -50,30 +47,14 @@ function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: stri
   );
 }
 
-function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggestionProps) {
+function GameSuggestionContent({ uploadId, initial }: GameSuggestionProps) {
   const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(initial ?? null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const startKey = useRef<string | null>(null);
   const requested = useRef(false);
-  const stateChangeCallback = useRef(onStateChange);
   const router = useRouter();
-
-  // The greeting follows the card, without changing its polling or starting a
-  // new request when the caller renders a different callback.
-  const cardState = suggestion?.enabled
-    ? suggestion.state === "ready" && !suggestion.game
-      ? null
-      : suggestion.state
-    : null;
-  useEffect(() => {
-    stateChangeCallback.current = onStateChange;
-  }, [onStateChange]);
-  useEffect(() => {
-    onStateChange?.(cardState);
-  }, [cardState, onStateChange]);
-  useEffect(() => () => stateChangeCallback.current?.(null), []);
 
   useEffect(() => {
     const request = new AbortController();
@@ -153,9 +134,6 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
           {suggestion.game.emoji}
         </span>
         <div className="game-suggestion-copy">
-          <p className="account-eyebrow">
-            {suggestion.forHomework ? "A GAME MADE FROM YOUR WORK" : "A GAME FOR THIS SKILL"}
-          </p>
           <h2>{suggestion.game.title}</h2>
           <p>{suggestion.game.premise}</p>
           <FormError message={error} />
@@ -168,14 +146,11 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
                 </>
               ) : (
                 <>
+                  <Play size={18} aria-hidden="true" fill="currentColor" />
                   {suggestion.runId ? "Keep playing" : "Play"}
-                  <ArrowRight size={24} aria-hidden="true" />
                 </>
               )}
             </button>
-            {suggestion.targetSkill ? (
-              <span className="game-suggestion-skill">{suggestion.targetSkill.name}</span>
-            ) : null}
           </div>
         </div>
       </section>
@@ -187,7 +162,6 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
           🛠️
         </span>
         <div className="game-suggestion-copy">
-          <p className="account-eyebrow">A NEW GAME IS ON THE WAY</p>
           {suggestion.state === "building" ? (
             <>
               <h2>
@@ -210,9 +184,6 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
               </p>
             </>
           )}
-          {suggestion.targetSkill ? (
-            <p className="game-suggestion-skill">{suggestion.targetSkill.name}</p>
-          ) : null}
         </div>
       </section>
     );
@@ -220,19 +191,14 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
   return suggestion.puzzles ? <PuzzleSuggestion puzzles={suggestion.puzzles} /> : null;
 }
 
-export function GameSuggestion({ uploadId, initial, onStateChange }: GameSuggestionProps) {
+export function GameSuggestion({ uploadId, initial }: GameSuggestionProps) {
   const { session } = useAccountSession();
-  const isKid = session?.mode === "kid";
-  useEffect(() => {
-    if (!isKid) onStateChange?.(null);
-  }, [isKid, onStateChange]);
-  if (!isKid) return null;
+  if (session?.mode !== "kid") return null;
   return (
     <GameSuggestionContent
       key={`${session.activeKidProfileId}:${uploadId}`}
       uploadId={uploadId}
       initial={initial}
-      onStateChange={onStateChange}
     />
   );
 }

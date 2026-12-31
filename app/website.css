@@ -1,0 +1,822 @@
+/* The website's look, on the whole app (sidekickedu.com).
+   It is imported last and only restyles. The files before it still hold each screen's layout and states.
+
+   White pages with one strong picture: a wall of puzzle pieces, at dusk before anyone is picked and while work is being
+   read, at dawn on a child's home. The two big things to do are two pieces that fit together. Dark green ink, orange and
+   lime, corners of 14px on buttons and 26px on panels. Handwriting is only ever what a child wrote. */
+:root {
+  --ink: #0b2317;
+  --night: #0b2317;
+  --forest-soft: #0f5f38;
+  --lime-bright: #c5dd6b; /* the main button on dark green */
+  --sun: #d3ea7d; /* picked, and the soft light panel */
+  --gold: #ffcf70; /* "check again", and the third color on puzzle boards */
+  --cream: #fff;
+  --sand: #f4f6ef;
+  --sand-deep: #e6ebdd;
+  --line: #dfe5dd;
+  --border: #dfe5dd;
+  --muted: #55665c;
+  --berry: #f79256;
+  --on-forest: #dfe9dc;
+  --orange-tint: #fde6d8;
+  --pen: #2f4fae;
+  --pen-red: #d8412c;
+  --block-radius: 26px;
+  --lift: 0 24px 40px -28px rgb(11 35 23 / 0.45);
+  --shadow: none;
+}
+body { background: #fff; color: var(--ink); font-size: 17px; font-synthesis: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+:is(button, a, summary):focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- pieces ---------- */
+/* A shape lies behind the words of the box it is in, so that box keeps its own layer. */
+.piece-shape { position: absolute; top: 0; left: 0; z-index: -1; overflow: visible; pointer-events: none; }
+:is(.kid-action-card, .profile-tile, .sample-pair > span, .making-piece, .reading-step, .px-card, .px-grades a) { isolation: isolate; }
+.piece-shape path { stroke: rgb(255 255 255 / 0.45); stroke-width: 1.5; }
+.piece-face { display: block; width: 74px; height: auto; flex: none; }
+.piece-wall { display: block; overflow: visible; }
+.lined-paper { background: linear-gradient(90deg, #0000 41px, #efa99d 41px 42px, #0000 42px), repeating-linear-gradient(#fffefa 0 35px, var(--rule, #e8e4d8) 35px 36px); }
+.handwriting { font-family: var(--hand); color: var(--pen); }
+
+/* ---------- buttons, messages, fields ---------- */
+.button, .button.primary, .account-shell .button.primary {
+  min-height: 54px; padding: 8px 26px; border: 0; border-radius: 14px; box-shadow: none; font: 500 18px/1.2 var(--text); letter-spacing: 0;
+}
+.button.primary { background: var(--forest); color: #fff; }
+.button.primary * { color: inherit; }
+.button.primary:hover:not(:disabled) { background: var(--forest-soft); transform: none; }
+.button.secondary, .button.danger { min-height: 48px; font-size: 16px; }
+.button.secondary { border: 0; background: var(--sand); color: var(--ink); }
+.button.secondary:hover:not(:disabled) { background: var(--sand-deep); }
+.text-button { color: var(--ink); font: 500 16px/1.25 var(--text); border-radius: 12px; }
+.text-button:hover { background: var(--sand); }
+.account-eyebrow, .eyebrow, .portal-eyebrow { color: var(--muted); font: 500 16px/1.4 var(--text); letter-spacing: 0; text-transform: none; }
+.account-error { border: 0; border-radius: 14px; background: #fde6d8; color: #7a2f14; font-size: 16px; }
+.account-success { border-radius: 14px; font-size: 16px; }
+.error-message { border: 0; border-radius: 14px; }
+.account-shell label, .avatar-fieldset legend { color: var(--ink); font: 500 16px/1.3 var(--text); }
+.account-shell :is(input, select) { height: 54px; border: 1.5px solid var(--line); border-radius: 14px; color: var(--ink); font: 400 17px var(--text); }
+.account-shell :is(input, select):focus { border-color: var(--forest); outline: 3px solid var(--sun); }
+.field-help { font-size: 15px !important; }
+
+/* ---------- the top bar ---------- */
+.account-header {
+  position: relative; z-index: 5; width: calc(100% - 40px); max-width: 1160px; min-height: 64px; margin: 16px auto 0; padding: 0 10px 0 20px;
+  flex-wrap: wrap; gap: 0 14px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgb(11 35 23 / 0.08), 0 14px 34px -22px rgb(11 35 23 / 0.4);
+}
+.account-header img[alt="Sidekick"] { width: 132px; height: 36px; object-position: left center; }
+.account-header-actions { min-height: 64px; gap: 10px; margin-left: auto; }
+.account-header-actions .text-button { min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--sand); text-decoration: none; }
+.account-header-actions .text-button:hover { background: var(--sand-deep); }
+.header-kid { display: inline-flex; align-items: center; gap: 10px; margin-right: 2px; font-weight: 500; }
+.header-kid .kid-avatar { width: 40px; height: 40px; border: 0; border-radius: 12px; font-size: 25px; }
+.parent-mode-label { color: var(--muted); font: 500 15px/1 var(--text); }
+.account-main { max-width: 1200px; padding: 34px 20px 72px; }
+.account-back { min-height: 44px; margin: 0 0 8px; color: var(--ink); font: 500 16px/1 var(--text); }
+.account-back:hover { text-decoration: underline; text-underline-offset: 5px; }
+.kid-reader-toolbar { display: flex; width: calc(100% - 40px); max-width: 1160px; min-height: 0; margin: 22px auto 0; padding: 0; border: 0; }
+.kid-reader-toolbar a.account-back { margin: 0; font: 500 16px/1 var(--text); text-decoration: none; }
+.kid-reader-toolbar a.account-back:hover { text-decoration: underline; }
+.kid-reader-error { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- before anyone is picked: the wall at dusk ---------- */
+.shell-account, .app-shell.is-waiting { background: #06301d url("/look/wall-dusk.webp") 60% 0 / cover no-repeat; color: #fff; }
+.shell-account .account-header { justify-content: center; min-height: 72px; background: none; box-shadow: none; padding: 0; }
+.shell-account .account-header img[alt="Sidekick"] { width: 148px; height: 40px; object-position: center; }
+.shell-account .account-back { color: #fff; }
+/* The room at the end is for the quick tour, whose pop-up points up at a card from below. */
+.shell-account .account-main { display: flex; flex-direction: column; padding: 20px 20px 130px; }
+.shell-account .account-back { align-self: flex-start; }
+.shell-account .text-button:hover { background: rgb(255 255 255 / 0.14); }
+:is(.auth-card, .pin-card, .narrow-card) { border: 0; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 40px 60px -30px rgb(2 16 10 / 0.7); }
+:is(.auth-card, .pin-card, .narrow-card) :is(h1, h2, label, legend, a, .text-button) { color: var(--ink); }
+:is(.auth-card, .pin-card, .narrow-card) :is(h1, h2) { font-size: 38px; }
+:is(.auth-card, .pin-card, .narrow-card) > p:not(.account-eyebrow, .account-error, .account-success), :is(.auth-card, .pin-card, .narrow-card) :is(.field-help, .auth-switch, .auth-divider) { color: var(--muted); font-size: 16px !important; line-height: 1.5; }
+:is(.auth-card, .pin-card, .narrow-card) :is(.account-eyebrow, .account-section-icon) { display: none; }
+:is(.auth-card, .pin-card, .narrow-card) .button.primary, :is(.auth-card, .pin-card, .narrow-card) .button.primary * { background: var(--forest); color: #fff; }
+:is(.auth-card, .pin-card, .narrow-card) .button.primary:hover:not(:disabled) { background: var(--forest-soft); }
+.button.primary svg { background: none !important; }
+:is(.auth-card, .pin-card, .narrow-card) .text-button:hover { background: var(--sand); }
+:is(.auth-card, .pin-card) input { border: 1.5px solid var(--line); border-radius: 14px; }
+.account-shell :is(.auth-card, .pin-card) input:focus { border-color: var(--forest); }
+.auth-switch { border-top-color: var(--line); }
+.google-auth-button { min-height: 54px; border: 1.5px solid var(--line); border-radius: 14px; color: var(--ink); font: 500 17px var(--text); }
+.pin-card, .narrow-card { width: 100%; max-width: 480px; margin: 16px auto auto; padding: 40px; }
+.pin-card .pin-input { height: 66px; font-size: 30px; letter-spacing: 0.3em; text-align: center; }
+.pin-card .text-button { margin-top: 10px; }
+.auth-layout { grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding: 26px 0; margin: auto 0; }
+.auth-story { padding: 0; background: none; color: #fff; }
+.auth-story h1 { margin: 0; color: #fff; font-size: clamp(40px, 5.2vw, 68px); letter-spacing: -0.04em; line-height: 1.02; }
+.auth-story h1 span { display: block; color: var(--sun); text-wrap: balance; }
+.auth-story > p:not(.account-eyebrow) { max-width: 420px; color: var(--on-forest); font: 400 20px/1.5 var(--text); }
+.auth-story > img { width: 230px; height: auto; margin-top: 34px; transform: none; filter: drop-shadow(0 24px 22px rgb(2 16 10 / 0.45)); }
+.auth-card { max-width: 480px; justify-self: end; padding: 40px; }
+
+/* who is learning: one piece for each child, and the parent's */
+.picker-intro { padding: 24px 0 0; margin: 0 0 88px; background: none; }
+.picker-intro h1 { max-width: 8em; margin: 0 auto; color: #fff; font-size: clamp(46px, 6.4vw, 80px); letter-spacing: -0.04em; line-height: 1.02; }
+.profile-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+.profile-tile, .profile-tile:nth-child(n), .profile-tile.parent-tile { flex: 0 0 250px; min-height: 280px; padding: 30px 20px; gap: 6px; border-radius: 26px; background: none; color: var(--ink); filter: drop-shadow(0 26px 22px rgb(2 16 10 / 0.4)); }
+.profile-tile { position: relative; }
+.profile-tile > span:not(.kid-avatar):not(.parent-avatar), .profile-tile.parent-tile * { color: var(--ink); }
+.profile-tile > span:not(.kid-avatar):not(.parent-avatar) { font: 500 34px/1.1 var(--display); letter-spacing: -0.03em; }
+.profile-tile small, .profile-tile.parent-tile small { color: var(--ink); font: 400 17px/1.3 var(--text); }
+.profile-tile .kid-avatar, .profile-tile .parent-avatar { width: 112px; height: 112px; margin-bottom: 14px; border-radius: 50%; background: #fff; font-size: 66px; }
+.profile-tile .parent-avatar { background: var(--sand); }
+.profile-tile.parent-tile .parent-avatar, .profile-tile.parent-tile .parent-avatar * { color: var(--forest); }
+.profile-tile:hover { transform: translateY(-6px); }
+.profile-tile:focus-visible { outline-color: #fff; }
+.empty-family { background: rgb(255 255 255 / 0.12); color: #fff; font-size: 17px; }
+.picker-logout { margin-top: 84px; }
+.picker-logout .text-button { background: none; color: #fff; }
+.picker-logout .text-button:hover { background: rgb(255 255 255 / 0.14); }
+
+/* ---------- a child's home: the wall at dawn ---------- */
+.shell-kid:has(.kid-welcome) { background: #f7f2e4 url("/look/wall-dawn.webp") 62% 0 / cover no-repeat; }
+.shell-kid .account-main:has(> .kid-welcome) { gap: 0; padding-bottom: 0; }
+.kid-welcome { min-height: 0; padding: 26px 0 0; align-items: center; background: none; border-radius: 0; overflow: visible; text-align: center; }
+.kid-welcome::after { content: none; }
+.kid-welcome h1 { margin: 0; font-size: clamp(54px, 7.4vw, 92px); letter-spacing: -0.045em; line-height: 1; }
+.kid-next { min-height: 60px; margin-top: 24px; padding: 0 28px; gap: 12px; border-radius: 14px; background: var(--forest); font: 500 20px/1 var(--text); }
+.kid-next:hover:not(:disabled) { transform: none; background: var(--forest-soft); }
+.kid-welcome p.kid-next-status { padding: 8px 18px; border-radius: 12px; background: #fff; font: 500 18px/1.4 var(--text); }
+.kid-actions { width: 100%; max-width: 920px; margin: 100px auto 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+/* Practice clicks in once it is known what to offer. Without it, Upload work stands in the middle by itself. */
+.kid-actions:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.kid-actions > * { min-width: 0; }
+.kid-actions .kid-action-card {
+  position: relative; width: 100%; min-height: 356px; padding: 30px 26px 26px; gap: 22px; border-radius: 24px; background: none; color: var(--ink); text-align: left; text-decoration: none;
+  filter: drop-shadow(0 30px 26px rgb(77 52 14 / 0.26));
+}
+.kid-actions .kid-action-card:hover { transform: none; }
+.kid-actions .homework-action { z-index: 1; }
+.kid-actions .px-practice-card { padding-left: 86px; }
+.kid-actions > .px-practice-card, .kid-actions > .px-again { animation: piece-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes piece-in { from { transform: translateX(46px) rotate(3deg); opacity: 0; } }
+.kid-action-title { display: flex; align-items: center; gap: 16px; min-height: 58px; }
+.kid-actions .kid-action-card h2 { margin: 0; font-size: 36px; line-height: 1.04; }
+.kid-action-sheet { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px; border-radius: 12px; background-color: #fff; box-shadow: 0 0 0 1px rgb(11 35 23 / 0.06), 0 18px 24px -16px rgb(51 42 10 / 0.6); }
+.kid-action-sheet.lined-paper { padding: 0 18px 18px 62px; }
+.kid-action-sheet .handwriting { display: grid; font-size: 32px; line-height: 36px; padding-top: 18px; }
+.kid-action-topic { display: grid; gap: 4px; }
+.kid-action-topic strong { font: 500 23px/1.2 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.kid-action-topic span { color: var(--muted); }
+.kid-action-go { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; border-radius: 14px; background: var(--forest); color: #fff; font: 500 18px/1.2 var(--text); transition: background 0.15s; }
+.lined-paper .kid-action-go { align-self: flex-end; }
+.kid-action-card:hover .kid-action-go { background: var(--forest-soft); }
+.sample-pair { display: flex; font: 500 24px/1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.sample-pair > span { position: relative; flex: 1; display: grid; place-items: center; min-height: 72px; padding-left: 14px; --piece: var(--sand); }
+.sample-pair > span:first-child { z-index: 1; padding-left: 0; --piece: var(--sun); }
+.sample-pair .piece-shape path { stroke: none; }
+.px-again { display: block; position: relative; }
+.px-again > .kid-action-card { border: 0; height: 100%; }
+.px-again > .px-quiet { position: absolute; left: 24px; bottom: -64px; margin: 0; padding: 0; }
+/* a page or a set a grown-up sent: a white note above the pieces */
+.kid-notes { display: grid; gap: 12px; width: 100%; max-width: 640px; margin: 30px auto 0; }
+.kid-notes:empty { display: none; }
+.kid-notes ~ .kid-actions { margin-top: 88px; }
+.kid-notes .px-sent-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 18px; min-height: 0; height: auto; padding: 18px 20px 18px 24px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px rgb(11 35 23 / 0.08), var(--lift); }
+.kid-notes .px-sent-card:hover { transform: none; }
+.kid-notes .px-sent-card h2 { grid-column: 1; margin: 0; font-size: 25px; }
+.kid-notes .px-sent-card p { grid-column: 1; margin: 0; max-width: none; color: var(--muted); font: 400 17px/1.4 var(--text); }
+.kid-notes .px-sent-card .kid-action-arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 48px; height: 48px; margin: 0; border-radius: 14px; background: var(--lime-bright); color: var(--ink); font-size: 20px; }
+/* keep practicing: a plain list on white, under the wall */
+.kid-practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 20px 48px; margin-top: -90px; padding: 200px 0 80px; border-radius: 0; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax -100vmax); }
+.kid-actions:has(~ .kid-practice) { position: relative; z-index: 1; }
+.kid-practice-heading { display: block; margin: 0; }
+.kid-practice-heading h2 { font-size: clamp(36px, 4.4vw, 54px); line-height: 1.02; }
+.kid-practice-heading p { margin-top: 12px; color: var(--muted); font: 400 17px/1.45 var(--text); }
+.kid-practice-list { display: block; border-top: 1px solid var(--line); }
+.kid-practice-card { min-height: 104px; height: auto; padding: 14px 4px; gap: 20px; border-radius: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); }
+.kid-practice-list li:last-child .kid-practice-card { border-bottom: 1px solid var(--line); }
+.kid-practice-card:hover:not(:disabled) { transform: none; }
+.kid-practice-card:hover .kid-practice-go { background: var(--lime-bright); }
+.kid-practice-emoji { flex-basis: 96px; height: 74px; border-radius: 12px; background: #dfeab6 url("/look/art-lime.webp") center / 260px; font-size: 38px; }
+.kid-practice-lesson { background: radial-gradient(80% 90% at 40% 30%, #0f5235 0, #04150d 100%); color: var(--sun); }
+.kid-practice-words { gap: 3px; }
+.kid-practice-words strong { font: 500 24px/1.15 var(--display); letter-spacing: -0.02em; }
+.kid-practice-words span { color: var(--muted); font-size: 16px; }
+.kid-practice-go { min-width: 78px; padding: 13px 18px; border-radius: 12px; background: #e4f1b9; color: var(--ink); font: 500 17px/1 var(--text); text-align: center; }
+
+/* ---------- upload ---------- */
+.main-upload { max-width: 1200px; padding: 14px 20px 72px; }
+.upload-heading { margin: 0 0 34px; color: var(--ink); font-size: clamp(42px, 6vw, 72px); letter-spacing: -0.045em; line-height: 1.02; }
+.main-upload > .upload-card { max-width: 760px; padding: 28px; border-radius: 26px; background: #f28b4f url("/look/art-orange.webp") center / cover; color: var(--ink); overflow: visible; }
+.upload-card :is(h2, h3, strong, .card-topline, .text-button) { color: var(--ink); }
+.upload-card :is(p, small, .file-types, .file-caption, .reading-caption, .preview-toolbar > span) { color: var(--muted); }
+.upload-card .card-topline { display: none; }
+.upload-dropzone { padding: 0; background: none; }
+.main-upload .upload-card:not(.has-photo) .upload-dropzone { padding: 0; }
+.upload-card .worksheet-illustration { width: min(420px, 100%); height: 236px; margin: 4px auto 0; padding: 36px 20px 0 62px; border-radius: 10px; rotate: -2.4deg; text-align: left; box-shadow: 0 1px 2px rgb(92 38 0 / 0.25), 0 50px 60px -30px rgb(77 28 0 / 0.8); }
+.worksheet-illustration .handwriting { font-size: 44px; line-height: 1; }
+.worksheet-illustration .camera-bubble { right: 20px; bottom: 20px; width: 62px; height: 62px; border: 0; border-radius: 18px; background: var(--forest); color: #fff; transform: none; }
+.upload-card .upload-dropzone h2 { margin: 26px 0 2px; color: var(--ink); font-size: 32px; }
+.upload-dropzone .drop-hint { margin: 0; color: var(--ink); font-size: 17px; }
+.upload-actions { display: grid; justify-items: center; gap: 10px; margin-top: 22px; padding: 22px; border-radius: 18px; background: #fff; }
+.upload-card .upload-actions .button.primary { width: 100%; max-width: 420px; min-height: 60px; margin: 0; justify-content: center; background: var(--forest); color: #fff; font-size: 20px; }
+.upload-card .button.primary, .upload-card .button.primary * { color: #fff; }
+.upload-card .button.primary:hover:not(:disabled) { background: var(--forest-soft); }
+.upload-card .text-button { min-height: 48px; padding: 0 18px; }
+.upload-card .upload-actions .camera-action { background: var(--sand); }
+.upload-card .text-button:hover { background: var(--sand-deep); }
+.secondary-actions { gap: 10px; margin: 0; }
+.file-types { margin: 4px 0 0; font-size: 15px; }
+.preview-area { padding: 16px; border-radius: 18px; background: #fff; }
+.preview-toolbar { padding: 0 2px 10px; }
+.preview-toolbar > span { font: 500 16px/1 var(--text); }
+.worksheet-preview, .pdf-preview { border: 0; border-radius: 10px; background: var(--sand); }
+.file-caption { margin: 10px 0 0; font-size: 15px; }
+.upload-card .error-message { margin: 14px 0 0; background: #fff; box-shadow: none; }
+.upload-card .error-message :is(strong, p) { color: #7a2f14; font-size: 16px; }
+.below-card .back-button { margin-top: 14px; }
+
+/* ---------- the wait ---------- */
+.app-shell.is-waiting { min-height: 100dvh; }
+.is-waiting .account-back { color: #fff; }
+.is-waiting .upload-heading { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.is-waiting .main-upload { justify-content: center; }
+.is-waiting .main-upload > .upload-card { max-width: 1000px; padding: 0; background: none; color: #fff; }
+.is-waiting .upload-card .reading-state { display: flex; flex-direction: column; align-items: center; padding: 0; background: none; }
+.is-waiting .upload-card .reading-state h2 { order: -1; max-width: 7.4em; margin: 0; color: #fff; font-size: clamp(44px, 6.4vw, 80px); letter-spacing: -0.045em; line-height: 1.02; }
+.is-waiting .upload-card .reading-state:has(.is-making .step-learn):has(.is-making .step-play) h2 { max-width: 8.8em; }
+.is-waiting .upload-card .reading-state p { order: -1; margin: 12px 0 0; color: var(--on-forest); font: 400 20px/1.4 var(--text); }
+.is-waiting .upload-card .reading-picture { width: 220px; height: 282px; margin: 40px auto 44px; border-radius: 10px; background: #fffefa; rotate: -2.4deg; transform: none; box-shadow: 0 1px 2px rgb(2 16 10 / 0.3), 0 50px 60px -30px rgb(2 16 10 / 0.9); }
+.is-waiting .upload-card .reading-picture.is-stack { box-shadow: 9px 9px 0 #e9e5d8, 18px 18px 0 #d6d2c2, 0 50px 60px -10px rgb(2 16 10 / 0.7); }
+.reading-page-count { padding: 7px 14px; border-radius: 10px; font: 500 14px/1 var(--text); }
+.reading-steps { grid-auto-columns: 128px; gap: 0; margin: 0 0 18px; justify-content: center; }
+.reading-steps .reading-step:is(.is-now, .is-done, .is-next) { position: relative; flex-direction: row; justify-content: center; gap: 7px; min-height: 58px; padding: 0 0 0 10px; border-radius: 0; background: none; color: var(--ink); opacity: 1; animation: none; --piece: #cfdcc4; }
+.reading-steps .reading-step.is-done { --piece: var(--lime); z-index: 2; }
+.reading-steps .reading-step.is-now { --piece: var(--orange); z-index: 1; }
+.reading-step .piece-shape path { stroke: #06301d; }
+.reading-step.is-now .piece-shape path { animation: now-glow 1.3s ease-in-out infinite alternate; }
+@keyframes now-glow { to { fill: #ffbd92; } }
+.reading-step-label { font: 500 19px/1 var(--text); }
+.is-waiting .upload-card .text-button { color: #fff; }
+.is-waiting .upload-card .text-button:hover { background: rgb(255 255 255 / 0.14); }
+/* The lesson and the game: two big pieces that lean toward each other until both are there. */
+.reading-steps.is-making { display: flex; width: 100%; max-width: 940px; margin: 118px auto 76px; }
+.reading-steps.is-making .reading-step:is(.is-now, .is-done, .is-next) { min-height: 0; padding: 0; }
+.reading-steps.is-making :is(.step-read, .step-check) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reading-steps.is-making :is(.step-learn, .step-play) { flex: 0 1 410px; z-index: auto; }
+.making-piece { position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; min-height: 318px; padding: 22px 24px 24px; text-align: left; filter: drop-shadow(0 30px 28px rgb(2 16 10 / 0.42)); }
+.making-play { padding-left: 84px; }
+.making-learn .piece-shape path, .making-play .piece-shape path { stroke: rgb(255 255 255 / 0.5) !important; animation: none !important; }
+.making-learn { animation: lean-right 3.6s ease-in-out infinite; transform: translateX(-46px) rotate(-3deg); }
+.making-play { animation: lean-left 3.6s ease-in-out infinite; transform: translateX(46px) rotate(3deg); }
+@keyframes lean-right { 50% { transform: translateX(-14px) rotate(-1.2deg); } }
+@keyframes lean-left { 50% { transform: translateX(14px) rotate(1.2deg); } }
+/* Only one of them is coming: it stands in the middle and sways a little. */
+.reading-steps.is-making .reading-step:nth-child(3):last-child .making-piece { animation: sway 3.6s ease-in-out infinite; transform: none; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.making-title { display: flex; align-items: center; gap: 14px; }
+.making-title .reading-step-label { font: 500 34px/1.04 var(--display); letter-spacing: -0.03em; }
+.making-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px; border-radius: 16px; background: #fff; box-shadow: 0 18px 24px -16px rgb(51 42 10 / 0.6); }
+.making-art { height: 92px; border-radius: 10px; }
+.making-art-learn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.making-art-learn i { border-radius: 10px; background: var(--sun); }
+.making-art-learn i:first-child { background: var(--orange); }
+.making-art-learn i:last-child { background: #e9eee0; }
+.making-art-play { display: grid; place-items: center; background: url("/look/art-lime.webp") center / 420px; }
+.making-art-play b { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: #fff; color: var(--forest); }
+.making-state { display: inline-flex; align-items: center; gap: 8px; min-height: 26px; color: var(--muted); font: 500 17px/1 var(--text); }
+.step-learn.is-done .making-state, .step-play.is-done .making-state { color: var(--forest); font-weight: 600; }
+.making-state svg { color: #2c8a4b; }
+.making-dots { display: inline-flex; gap: 5px; }
+.making-dots i { width: 8px; height: 8px; border-radius: 50%; background: #8fa84a; animation: blink 1.2s infinite; }
+.making-dots i + i { animation-delay: 0.2s; }
+.making-dots i + i + i { animation-delay: 0.4s; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* ---------- results: the page as homework on paper, with its lesson and game beside it ---------- */
+.main-results, .main-results:has(.results-kid) { max-width: 1200px; padding: 6px 20px 72px; }
+.results-kid { display: grid; grid-template: "title again" auto "page next" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 26px 16px; align-items: start; }
+.results-kid > .demo-notice { grid-column: 1 / -1; order: -1; }
+.results-kid .kid-results-hero { grid-area: title; display: block; padding: 0; border-radius: 0; background: none; color: var(--ink); }
+.results-kid .kid-results-hero h1 { margin: 0; font-size: clamp(42px, 5.7vw, 72px); letter-spacing: -0.045em; line-height: 1.02; }
+.results-kid .kid-results-footer { grid-area: again; align-self: end; align-items: flex-end; padding: 0; }
+.results-kid .kid-results-footer .button.primary { min-height: 54px; background: var(--sand); color: var(--ink); }
+.results-kid .kid-results-footer .button.primary:hover { background: var(--sand-deep); }
+.kid-results-next { grid-area: next; display: grid; gap: 16px; min-width: 0; position: sticky; top: 16px; }
+.results-kid:has(.kid-results-next:empty) { grid-template: "title again" auto "page page" auto / minmax(0, 1fr) auto; }
+.kid-results-next:empty { display: none; }
+.results-kid .kid-results-page { grid-area: page; padding: 30px; border-radius: 26px; background: #f28b4f url("/look/art-orange.webp") center top / 900px; }
+.kid-results-paper { --rule: #f0ede3; padding: 26px 26px 26px 62px; border-radius: 10px; color: var(--ink); box-shadow: 0 1px 2px rgb(92 38 0 / 0.25), 0 40px 50px -30px rgb(77 28 0 / 0.8); }
+.results-kid .kid-results-page-heading { display: block; margin: 0 0 20px; }
+.results-kid .kid-results-page h2 { color: var(--ink); font-size: 30px; }
+.results-kid .kid-results-metadata { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 5px 0 0; color: var(--muted); font: 400 16px/1.4 var(--text); letter-spacing: 0; text-transform: none; }
+.results-kid .kid-results-directions { color: var(--ink); font-size: 16px; }
+.results-kid .kid-results-tile-hint { margin-top: 14px; color: var(--ink); font: 400 17px/1.4 var(--text); }
+.results-kid .problem-tile-grid { gap: 8px; align-items: stretch; }
+.results-kid .problem-tile, .results-kid .problem-tile:is(.problem-tile-correct, .problem-tile-incorrect, .problem-tile-unclear, .problem-tile-blank) { min-height: 78px; padding: 8px 2px; gap: 6px; border-radius: 14px; background: #fff; color: var(--ink); outline: 0; box-shadow: inset 0 0 0 1.5px var(--line); }
+.results-kid .problem-tile:hover { box-shadow: inset 0 0 0 1.5px var(--forest); }
+.results-kid .problem-tile[aria-pressed="true"] { background: var(--sun); color: var(--ink); box-shadow: inset 0 0 0 2px var(--forest); }
+.results-kid .problem-tile:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.results-kid .problem-tile-number { position: relative; padding: 0 3px; font: 500 27px/1 var(--display); letter-spacing: -0.02em; }
+.results-kid .problem-tile-number .pen-ring { left: -9px; top: -7px; width: calc(100% + 18px); height: calc(100% + 14px); stroke-width: 2.4; }
+.results-kid .problem-tile-status { min-height: 14px; font: 500 12px/1.1 var(--text); }
+.results-kid .problem-tile-status svg { width: 16px; height: 16px; stroke-width: 3.2; }
+.results-kid .problem-tile-correct .problem-tile-status svg { color: #2c8a4b; }
+.results-kid .problem-tile-correct .problem-tile-status { flex-direction: column; }
+.results-kid .problem-tile-legend { margin: 14px 0 0; color: var(--muted); font: 400 16px/1.5 var(--text); }
+.results-kid .problem-detail { margin-top: 22px; padding: 22px 0 0; border-radius: 0; border-top: 1.5px solid var(--line); background: none; color: var(--ink); }
+.results-kid .problem-detail h3 { color: var(--ink); font-size: 26px; }
+.results-kid .problem-detail .status { padding: 8px 12px; border-radius: 10px; font: 500 15px/1 var(--text); }
+.results-kid .problem-detail .problem-question { font: 400 20px/1.5 var(--text); }
+.results-kid .problem-detail .eyebrow { margin: 0 0 6px; color: var(--muted); font: 400 16px/1.4 var(--text); }
+.results-kid .problem-detail-steps .step-text, .results-kid .problem-detail-answer .answer-line strong { font-family: var(--hand); font-weight: 400; color: var(--pen); }
+.results-kid .problem-detail .work-steps { font-size: 26px; line-height: 1.25; }
+.results-kid .problem-detail .work-steps li::before { color: var(--muted); font: 400 15px/1 var(--text); }
+.results-kid .problem-detail-answer { margin-top: 20px; padding: 0; border-radius: 0; background: none; }
+.results-kid .problem-detail .answer-line strong { position: relative; display: inline-block; margin-left: 4px; font-size: 40px; line-height: 1.2; }
+.pen-ring, .pen-tick { fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.answer-line strong:has(.pen-ring) { margin: 6px 0 4px 18px !important; }
+.pen-ring { position: absolute; left: -16px; top: -6px; width: calc(100% + 32px); height: calc(100% + 12px); stroke: var(--pen-red); stroke-width: 3; }
+.pen-tick { width: 30px; height: 30px; margin-left: 16px; vertical-align: -3px; stroke: #2c8a4b; stroke-width: 3; }
+.results-kid .step-mark { border-radius: 8px; font: 500 14px/1 var(--text); }
+.results-kid .step-mark-ok { background: none; color: #2c8a4b; }
+.results-kid .work-progress-blocks span { border-radius: 4px; background: var(--sand-deep); }
+.results-kid .work-progress-blocks span.on { background: var(--lime); }
+.results-kid .problem-detail .work-progress-row strong { font: 500 18px/1.3 var(--text); }
+.results-kid :is(.unclear-note, .check-note, .teacher-suggestion) { padding: 12px 14px; border-radius: 12px; background: var(--sand); color: var(--ink); font-size: 16px; }
+.results-kid .uncertainty { background: var(--sun); }
+.context-card { border-radius: 14px; background: var(--sand); }
+.answer-choices li { border-radius: 12px; }
+
+/* the lesson and the game made from the page */
+.results-kid :is(.lesson-suggestion, .game-suggestion) { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 300px; padding: 0; border-radius: 26px; overflow: hidden; background: #04150d; color: #fff; }
+.results-kid .lesson-suggestion { background: #04150d radial-gradient(80% 90% at 40% 30%, #0f5235 0, #04150d 100%); }
+.results-kid .lesson-suggestion-art { flex: 1; display: grid; place-items: stretch; grid-template-columns: repeat(4, 1fr); gap: 8px; width: auto; height: auto; min-height: 150px; padding: 28px 28px 0; border-radius: 0; background: none; }
+.results-kid .lesson-suggestion-art i { border-radius: 14px; background: var(--sun); }
+.results-kid .lesson-suggestion-art i:first-child { background: var(--orange); }
+.results-kid .lesson-suggestion-art i:last-child { background: #1c5b3c; }
+.results-kid .lesson-suggestion-art svg { margin: 0; }
+.results-kid .game-suggestion-art { flex: 1; width: auto; height: auto; min-height: 178px; border-radius: 0; background: url("/look/art-lime.webp") center / 760px; font-size: 104px; filter: none; }
+.results-kid :is(.lesson-suggestion-copy, .game-suggestion-copy) { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 22px 28px 26px; }
+.results-kid :is(.lesson-suggestion-copy, .game-suggestion-copy) > :is(h2, p) { grid-column: 1; }
+.results-kid .lesson-suggestion h2, .results-kid .game-suggestion h2 { margin: 0; color: #fff; font-size: 32px; line-height: 1.08; letter-spacing: -0.03em; }
+.results-kid .lesson-suggestion-copy > p:not(.account-eyebrow), .results-kid .game-suggestion-copy > p:not(.account-eyebrow), .results-kid .game-suggestion .game-suggestion-copy > p:not(.account-eyebrow) { margin: 0; color: var(--on-forest) !important; font: 400 17px/1.4 var(--text); }
+.results-kid :is(.lesson-suggestion-actions, .game-suggestion-actions) { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+.results-kid .lesson-suggestion .button.primary, .results-kid .game-suggestion .button.primary { min-width: 132px; min-height: 58px; padding: 0 24px; gap: 10px; border-radius: 14px; background: var(--lime-bright); color: var(--ink); font: 500 19px/1 var(--text); }
+.results-kid .lesson-suggestion .button.primary:hover:not(:disabled), .results-kid .game-suggestion .button.primary:hover:not(:disabled) { background: var(--sun); }
+.results-kid .game-suggestion .account-error { grid-column: 1 / -1; }
+.results-kid :is(.lesson-suggestion-soon, .game-suggestion-soon) { min-height: 0; background: var(--sand); color: var(--ink); }
+.results-kid :is(.lesson-suggestion-soon, .game-suggestion-soon) :is(.lesson-suggestion-art, .game-suggestion-art) { flex: none; display: block; width: auto; height: auto; min-height: 0; padding: 26px 28px 0; background: none; color: var(--forest); font-size: 40px; line-height: 1; text-align: left; }
+.results-kid :is(.lesson-suggestion-soon, .game-suggestion-soon) :is(.lesson-suggestion-copy, .game-suggestion-copy) > :is(h2, p:not(.account-eyebrow)) { grid-column: 1 / -1; color: var(--ink) !important; }
+.results-kid :is(.lesson-suggestion-soon, .game-suggestion-soon) h2 { font-size: 28px; }
+.results-kid .lesson-suggestion-soon .lesson-suggestion-actions { grid-column: 1 / -1; grid-row: auto; margin-top: 14px; }
+.results-kid .lesson-suggestion-soon .button.primary { background: var(--forest); color: #fff; }
+.results-kid .lesson-suggestion-soon .button.primary:hover:not(:disabled) { background: var(--forest-soft); }
+
+/* ---------- picking a grade and a topic ---------- */
+.px-page { gap: 18px; }
+.px-page > h1 { margin: 0 0 14px; font-size: clamp(42px, 5.7vw, 72px); letter-spacing: -0.045em; }
+.px-quiet, .px-leave, .px-back { color: var(--ink); font: 500 17px/1.2 var(--text); text-decoration-thickness: 1.5px; }
+.px-back { font-size: 16px; }
+.px-next, .px-main { min-height: 60px; border-radius: 14px; background: var(--forest); font: 500 20px/1 var(--text); }
+.px-next:disabled { opacity: 1; background: var(--line); color: var(--muted); }
+.px-second { min-height: 56px; border-radius: 14px; background: var(--sand); color: var(--ink); font: 500 18px/1.1 var(--text); }
+.px-second:hover:not(:disabled) { background: var(--sand-deep); }
+.px-waiting, .px-trouble { font: 500 24px/1.3 var(--display); }
+.px-grades { gap: 0; padding: 10px 0; filter: drop-shadow(0 20px 24px rgb(11 35 23 / 0.16)); }
+.px-grades a { position: relative; min-height: 210px; background: none; color: var(--ink); --piece: #eef2e2; }
+.px-grades a:hover { transform: none; --piece: #e0e9c6; }
+.px-grades .px-yours { z-index: 1; background: none; --piece: var(--orange); }
+.px-grades .px-yours:hover { --piece: #ffa972; }
+.px-grades a .piece-shape path { stroke: #fff; stroke-width: 3; transition: fill 0.15s; }
+.px-grades b { font: 500 78px/0.9 var(--display); letter-spacing: -0.04em; }
+.px-grades span { font: 500 17px/1 var(--text); }
+.px-spot-card { padding: 26px 30px; background: #04150d radial-gradient(80% 160% at 30% 20%, #0f5235 0, #04150d 100%); }
+.px-spot-card h2 { color: #fff; font-size: 30px; }
+.px-sun-button { min-height: 56px; border-radius: 14px; background: var(--lime-bright); color: var(--ink); font: 500 19px/1 var(--text); }
+.px-units { gap: 0; border-top: 1px solid var(--line); }
+.px-unit { background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+.px-unit h2 button { min-height: 84px; padding: 10px 4px; border-radius: 0; color: var(--ink); font: 500 27px/1.15 var(--display); letter-spacing: -0.03em; }
+.px-unit h2 small { color: var(--muted); font: 400 17px/1 var(--text); letter-spacing: 0; }
+.px-unit ul { gap: 10px; padding: 0 0 26px; }
+.px-topic { min-height: 84px; border-radius: 16px; background: var(--sand); color: var(--ink); }
+.px-topic:hover:not(:disabled) { transform: none; background: var(--sand-deep); }
+.px-topic strong { font: 500 21px/1.2 var(--display); letter-spacing: -0.02em; }
+.px-topic small { color: var(--muted); font: 400 16px/1.4 var(--text); }
+.px-topic em { border-radius: 10px; font: 500 15px/1 var(--text); }
+.px-find h2 { font-size: 24px; }
+.px-find li button { border-radius: 16px; color: var(--ink); font: 500 18px/1.25 var(--text); }
+.px-find li button:hover:not(:disabled) { background: var(--sun); }
+.px-not-sure { background: #fff; box-shadow: 0 -1px 0 var(--line); }
+.px-ask { background: #fff; color: var(--ink); box-shadow: 0 40px 60px -30px rgb(2 16 10 / 0.7); }
+.px-ask::backdrop { background: rgb(4 21 13 / 0.6); }
+.px-ask .button { border-radius: 14px; font: 500 18px/1 var(--text); }
+.px-ask .button.secondary { background: var(--sand); }
+
+/* ---------- one puzzle ---------- */
+.shell-kid:has(.px-activity) { background: var(--sand); }
+.piece-strip { display: block; width: min(442px, 100%); height: auto; overflow: visible; }
+.px-stone { fill: #fff; stroke: rgb(11 35 23 / 0.22); stroke-width: 1.2; }
+.px-past { fill: var(--lime); }
+.px-now { fill: var(--orange); }
+.account-header:has(> .px-leave) { justify-content: space-between; padding: 0 10px; flex-wrap: nowrap; }
+.px-leave, .px-read { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--sand); font: 500 16px/1 var(--text); text-decoration: none; white-space: nowrap; }
+.px-leave:hover, .px-read:hover { background: var(--sand-deep); }
+.account-header:has(> .px-leave) .piece-strip { flex: 0 1 442px; width: auto; min-width: 0; }
+.px-top-sound { display: flex; align-items: center; gap: 4px; }
+.px-top-sound .px-quiet { min-width: 44px; min-height: 44px; justify-content: center; border-radius: 12px; }
+.px-activity { gap: 26px; padding-top: 10px; }
+.px-question { color: var(--ink); font-size: clamp(30px, 4.3vw, 54px); line-height: 1.1; letter-spacing: -0.04em; }
+/* Sun yellow stays on the boards, where three or four colors have to be told apart at a glance. */
+.px-stage { --sun: var(--gold); --cream: #fff; }
+.px-card, .px-tile, .px-digit, .px-box, .px-block { border-width: 1.5px; border-color: rgb(11 35 23 / 0.22); color: var(--ink); box-shadow: 0 6px 10px -4px rgb(11 35 23 / 0.16); }
+.px-card { border-radius: 14px; font: 500 27px/1.15 var(--display); letter-spacing: -0.02em; }
+.px-lifted { filter: drop-shadow(0 20px 18px rgb(77 44 10 / 0.32)); }
+.px-hole { border-width: 2px; border-color: #9fae9c; border-radius: 16px; background: rgb(255 255 255 / 0.7); }
+.px-full { border-color: transparent; background: none; }
+.px-bin { border-width: 1.5px; border-color: rgb(11 35 23 / 0.2); border-radius: 14px 14px 28px 28px; }
+.px-track { border-radius: 20px; }
+.px-bar-part, .px-table th, .px-table td { border-color: #35503f; }
+.px-actions .px-next { min-width: 260px; }
+.px-actions .px-quiet { color: var(--muted); text-decoration: none; }
+.px-actions .px-quiet:hover:not(:disabled) { color: var(--ink); text-decoration: underline; }
+.px-note { border-radius: 12px; background: #fff; font: 500 18px/1.3 var(--text); }
+/* match pairs: every card is a piece, and the tab of one goes into the other */
+.px-pairs { gap: clamp(34px, 9vw, 118px); }
+.px-pairs-left, .px-pairs-right { gap: 14px; }
+.px-puzzle-left, .px-puzzle-right { position: relative; min-width: 150px !important; border: 0; background: none !important; box-shadow: none; --piece: #fff; filter: drop-shadow(0 5px 7px rgb(11 35 23 / 0.12)); }
+.px-card.px-puzzle-left { z-index: 1; padding: 10px 20px; }
+.px-card.px-puzzle-right { padding: 10px 18px 10px 40px; }
+.px-cards-words .px-card.px-puzzle-left { width: 196px; }
+.px-cards-long .px-card.px-puzzle-left { width: 262px; }
+.px-puzzle-left .piece-shape path, .px-puzzle-right .piece-shape path { stroke: rgb(11 35 23 / 0.16); }
+.px-joined .px-puzzle-left { margin-right: 0; border-radius: 0; }
+.px-joined .px-puzzle-right { border-radius: 0; }
+.px-pair { border-radius: 14px; }
+.px-puzzle-left.px-lifted, .px-puzzle-right.px-lifted, .px-puzzle-left.px-picked, .px-puzzle-right.px-picked { z-index: 30; --piece: var(--orange); filter: drop-shadow(0 18px 16px rgb(77 44 10 / 0.32)); }
+
+/* ---------- puzzles done ---------- */
+.px-results { gap: 16px; }
+.px-result-hero { min-height: 330px; padding: 48px 400px 48px 48px; border-radius: 26px; background: url("/sidekick-mascot.svg") right 56px center / 300px auto no-repeat, #f3ecdb url("/look/art-sand.webp") center / cover; color: var(--ink); }
+.px-result-hero h1 { font-size: clamp(42px, 5.7vw, 72px); letter-spacing: -0.045em; line-height: 1.02; }
+.px-result-hero p { font: 400 21px/1.45 var(--text); }
+.px-result-block { padding: 26px 30px 26px 34px; border-radius: 26px; }
+.px-result-block h2 { font-size: 30px; }
+.px-result-lesson { background: #04150d radial-gradient(80% 160% at 30% 20%, #0f5235 0, #04150d 100%); color: #fff; }
+.px-result-lesson .px-main { background: var(--lime-bright); color: var(--ink); }
+.px-result-lesson .px-main:hover { background: var(--sun); }
+.px-result-game { background: var(--orange); }
+.px-result-links { margin-top: 8px; }
+.px-page.px-answers > ol { padding: 0; background: none; gap: 0; border-top: 1px solid var(--line); }
+.px-answers .px-answered { padding: 22px 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+.px-number-badge { border-radius: 12px; background: var(--sand); font: 500 19px/1 var(--display); }
+.px-answered p { font: 400 17px/1.5 var(--text); }
+.px-answered .px-asked { font: 500 21px/1.35 var(--display); }
+.px-verdict { border-radius: 12px; font-weight: 500 !important; }
+
+/* ---------- playing a game or a lesson ---------- */
+.game-player, .lesson-player { padding: 0 0 48px; }
+.lesson-player .game-frame { border-radius: 26px; }
+.game-title { margin-bottom: 20px; }
+.game-title h1 { font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.04em; }
+.game-title > p:last-child { font: 400 17px/1.4 var(--text); }
+.game-next { padding: 48px 28px; border-radius: 26px; background: #dfe9b8 url("/look/art-lime.webp") center / cover; }
+.game-next h2 { font-size: clamp(34px, 5vw, 56px); }
+.game-next .button.secondary { min-height: 54px; background: #fff; font-size: 18px; }
+.game-next .text-button { min-height: 54px; padding: 0 20px; background: rgb(255 255 255 / 0.6); }
+.game-stopped { border: 0; background: var(--sand); }
+.game-stopped p { font-size: 17px; }
+.quiet-page h1 { font-size: clamp(38px, 5.4vw, 64px); letter-spacing: -0.04em; }
+.quiet-page p { font: 400 19px/1.5 var(--text); }
+.quiet-page .button { border-radius: 14px; }
+
+/* ---------- the parent's bar: children and pages are its second row ---------- */
+.portal { display: block; }
+.portal-side { order: 3; flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; margin: 0 -6px 0 -14px; padding: 8px 4px 10px 4px; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.portal-label { display: none; }
+.portal-children { flex-direction: row; flex-wrap: wrap; gap: 6px; order: 2; }
+.portal-child { min-height: 46px; gap: 9px; padding: 3px 16px 3px 4px; border-radius: 12px; background: var(--sand); color: var(--ink); font: 500 16px/1.15 var(--text); }
+.portal-child:hover { background: var(--sand-deep); }
+.portal-child[aria-pressed="true"] { background: var(--forest); color: #fff; }
+.portal-child small { font: 400 13px/1.2 var(--text); }
+.portal-child .kid-avatar { width: 38px; height: 38px; border-radius: 10px; font-size: 23px; }
+.portal-nav { flex-direction: row; flex-wrap: wrap; gap: 2px; order: 1; }
+.portal-nav button { min-height: 46px; padding: 0 16px; border-radius: 12px; color: var(--ink); font: 500 16px/1 var(--text); }
+.portal-nav button:hover:not(.selected) { background: var(--sand); }
+.portal-nav button.selected { background: #e4f1b9; }
+.portal-review { order: 3; padding: 7px 16px; border-radius: 12px; background: var(--sand); color: var(--ink); font: 500 15px/1.2 var(--text); }
+.portal-review:hover { background: var(--sand-deep); }
+.portal-review small { color: var(--muted); font: 400 13px/1.2 var(--text); }
+
+/* ---------- the parent's pages ---------- */
+.portal-main { gap: 16px; }
+.portal-hero { padding: 18px 0 14px; border-radius: 0; background: none; color: var(--ink); }
+.portal-hero > div:first-child { display: flex; flex-direction: column; }
+.portal-hero h1, .portal-hero-forest h1 { margin: 0; color: var(--ink); font-size: clamp(42px, 5.7vw, 72px); letter-spacing: -0.045em; line-height: 1.02; }
+.portal-hero .portal-eyebrow { order: 1; margin-top: 12px; color: var(--ink) !important; font-size: 18px; }
+.portal-hero p:not(.portal-eyebrow), .portal-hero-forest p:not(.portal-eyebrow) { order: 2; margin-top: 6px; max-width: 560px; color: var(--muted); font: 400 18px/1.5 var(--text); }
+.portal-stat dd, .portal-hero-forest .portal-stat dd { color: var(--ink); font: 500 44px/1 var(--display); letter-spacing: -0.03em; }
+.portal-stat dt, .portal-hero-forest .portal-stat dt { color: var(--muted); font: 400 16px/1.25 var(--text); }
+.portal-main > .dashboard-section, .px-panel, .px-doing { padding: 30px 32px; border-radius: 26px; background: var(--sand); }
+.dashboard-section h2, .px-panel h2, .px-doing h2 { font-size: 32px; }
+.portal-main > .dashboard-section .section-heading p { font-size: 17px; }
+.portal-main .homework-entry > article, .portal-main .homework-details, .portal-main .game-history-list > li, .portal-main .managed-profile, .portal-main .settings-form, .portal-main .child-editor, .portal-main .dashboard-empty { border-radius: 16px; background: #fff; }
+.portal-main .managed-profile .child-editor { background: var(--sand); }
+.portal-main :is(.homework-history strong, .game-history-list strong) { font: 500 18px/1.3 var(--text); }
+.portal-main :is(.homework-history p, .game-history-list li span:not(.game-history-emoji), .game-history-list time, .managed-profile > div > p, .settings-form > p, .delete-confirmation p) { font-size: 16px; }
+.dashboard-section .button.secondary, .px-panel .button.secondary { background: #fff; }
+.homework-details .button.secondary { background: var(--sand); }
+.upload-made { font-size: 16px; }
+.settings-form h3, .managed-profile h3 { font-size: 23px; }
+.dashboard-loading { font-size: 17px; }
+.px-unit-list > li { border-top-color: var(--line); }
+.px-unit-list h3 { font-size: 22px; }
+.px-unit-list p { color: var(--muted); font-size: 16px; }
+.px-unit-list .button.primary { min-height: 48px; border-radius: 12px; font-size: 17px; }
+.px-sent button, .px-doing dd button, .skill-test-link { font-weight: 500; }
+.px-panel .px-answered { border-top-color: var(--line); }
+.px-doing { background: #e4f1b9; }
+.px-doing dl > div { border-top-color: rgb(11 35 23 / 0.12); }
+.px-doing dt { font-weight: 500; }
+.px-doing dd { font-weight: 400; }
+/* a page of work, problem by problem: what the child wrote is in their handwriting here too */
+.results-compact .worksheet-summary { margin: 14px 0 4px; padding: 0; background: none; }
+.results-compact .worksheet-summary h2 { margin: 0; font-size: 30px; }
+.results-compact .worksheet-tags { gap: 8px; margin: 0 0 10px; }
+.subject-tag, .grade-tag { padding: 7px 12px; border-radius: 9px; background: var(--sand); color: var(--ink); font: 500 15px/1 var(--text); }
+.problem-count { margin: 6px 0 0; color: var(--muted) !important; font-size: 16px; }
+.results-compact .problem-card { padding: 22px 0; border-radius: 0; border-top: 1px solid var(--line); background: none; }
+.results-compact .problem-heading { padding: 0; margin: 0 0 8px; }
+.results-compact .problem-heading h3 { font: 500 23px/1.2 var(--display); letter-spacing: -0.02em; }
+.results-compact .problem-number { display: none; }
+.results-compact .problem-question { padding: 0; font: 400 18px/1.5 var(--text); }
+.results-compact .answer-choices { padding: 0; font-size: 17px; }
+.results-compact .student-work { margin-top: 14px; padding: 16px 18px; border: 0; border-radius: 14px; background: #fafbf6; }
+.results-compact .student-work .eyebrow { margin: 0 0 4px; font-size: 16px; }
+.results-compact .work-steps { font-size: 24px; line-height: 1.25; }
+.results-compact .work-steps li::before { color: var(--muted); font: 400 15px/1 var(--text); }
+.results-compact .step-text, .results-compact .answer-line strong { color: var(--pen); font-family: var(--hand); font-weight: 400; }
+.results-compact .answer-line { align-items: baseline; font-size: 16px; }
+.results-compact .answer-line > span { color: var(--muted); font: 400 16px/1.4 var(--text); }
+.results-compact .answer-line strong { font-size: 30px; line-height: 1.2; }
+.results-compact .work-review { gap: 6px; }
+.results-compact .work-progress-row { font-size: 17px; }
+.results-compact .work-progress-blocks span { border-radius: 4px; }
+.results-compact .work-progress-blocks span.on { background: var(--lime); }
+.results-compact .work-review-line { font-size: 17px; }
+.results-compact .work-review-line > span { color: var(--muted); font: 400 16px/1.4 var(--text); }
+.results-compact .work-review-how { color: var(--muted); font-size: 16px; }
+.results-compact .step-mark { border-radius: 8px; font: 500 14px/1 var(--text); }
+.status { padding: 7px 11px; border-radius: 9px; font: 500 15px/1 var(--text); }
+.homework-details { font-size: 17px; }
+.lesson-history-mark { border-radius: 12px; background: #04150d; color: var(--sun); }
+.parent-lesson-head h1 { font: 500 clamp(32px, 4.6vw, 52px)/1.05 var(--display); color: var(--ink); }
+
+/* ---------- the skill map: a wall for each area, one piece for every skill ---------- */
+.skill-map { gap: 0; }
+.skill-wall { position: relative; margin-top: -34px; padding: 58px 0 60px; color: #fff; }
+/* The dark reaches both edges of the window and up behind the top bar. */
+.account-shell:has(.skill-wall) { overflow-x: clip; }
+.skill-wall::before { content: ""; position: absolute; inset: -230px -50vw 0; z-index: -1; background: radial-gradient(34% 58% at 46% 44%, #0e4a30 0, #04150d 100%); }
+.skill-wall { isolation: isolate; }
+.skill-wall-head, .skill-wall-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.skill-wall h1 { max-width: 7.6em; margin: 0; color: #fff; font-size: clamp(42px, 5.7vw, 72px); letter-spacing: -0.045em; line-height: 1.02; }
+.skill-wall-head p { max-width: 520px; margin: 16px 0 0; color: var(--on-forest); font: 400 18px/1.5 var(--text); }
+.skill-wall .learning-filter { flex: 0 1 330px; margin: 0; }
+.account-shell .skill-wall .learning-filter input { margin: 0; border: 1.5px solid rgb(255 255 255 / 0.22); background: rgb(255 255 255 / 0.1); color: #fff; }
+.skill-wall .learning-filter input::placeholder { color: #c3d2c6; opacity: 1; }
+.skill-wall-row { margin: 34px 0 30px; align-items: center; }
+.skill-wall .portal-stats { gap: 12px 34px; }
+.skill-wall .portal-stat { flex-direction: row-reverse; align-items: baseline; gap: 9px; }
+.skill-wall .portal-stat dd { color: #b9c9bd; font-size: 40px; }
+.skill-wall .portal-stat dt { max-width: none; margin: 0; color: #fff; font-size: 17px; }
+.skill-wall .portal-stat-needs dd { color: var(--orange); }
+.skill-wall .portal-stat-check dd { color: var(--gold); }
+.skill-wall .portal-stat-track dd { color: var(--sun); }
+.skill-subjects { display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.skill-subjects button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: #fff; font: 500 16px/1 var(--text); }
+.skill-subjects button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.skill-subjects em { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 9px; padding: 0 6px; border-radius: 8px; background: var(--orange); color: var(--ink); font: 500 14px/1 var(--text); }
+.skill-area-grid, .skill-wall .skill-area-grid { display: block; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.skill-area, .skill-area-needs { display: grid; grid-template-columns: 286px minmax(0, 1fr); gap: 2px 24px; width: 100%; padding: 14px 0; border-radius: 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); background: none; box-shadow: none; color: #fff; }
+.skill-area:hover, .skill-area[aria-pressed="true"] { box-shadow: none; }
+.skill-area-name { align-self: end; font: 500 19px/1.2 var(--text); }
+.skill-area:hover .skill-area-name, .skill-area[aria-pressed="true"] .skill-area-name { color: var(--sun); }
+.skill-area-note { grid-column: 1; align-self: start; color: #b9c9bd; font: 400 15px/1.35 var(--text); }
+.skill-dots { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; min-width: 0; }
+.skill-dot, .skill-dot-seen, .skill-dot-new_to_them { --tone: #1b5439; background: var(--tone); fill: var(--tone); box-shadow: none; }
+.piece-wall .skill-dot { stroke: #04150d; stroke-width: 1.6; transition: fill 0.15s; }
+.piece-wall .skill-dot:hover { stroke: #fff; }
+.skill-dot-needs_support { --tone: var(--orange); }
+.skill-dot-check_again { --tone: var(--gold); }
+.skill-dot-new_to_them { --tone: #f4f6ef; }
+.skill-dot-on_track { --tone: var(--lime); }
+.skill-dot-seen { --tone: #5b9071; }
+.skill-dot-unseen { --tone: #163f2b; }
+.piece-wall .skill-dot-open { stroke: #fff; stroke-width: 3.5; }
+.portal .skill-legend { gap: 8px 22px; margin: 22px 0 0; color: #dfe9dc; font: 400 16px/1.3 var(--text); }
+.skill-legend .skill-dot { width: 16px; height: 16px; border-radius: 5px; }
+.skill-legend .skill-dot-unseen { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
+.skill-map-body { display: block; }
+/* What a search found sits right under the box it was typed in, not under the whole wall. */
+.is-searching :is(.skill-wall-row, .skill-area-grid, .skill-legend) { display: none; }
+.skill-map-panel { gap: 6px; padding: 52px 0 0; border-radius: 0; background: none; scroll-margin-top: 0; }
+.skill-map-panel > h3 { font-size: clamp(32px, 4.2vw, 50px); letter-spacing: -0.04em; }
+.skill-map-panel > p:not(.portal-eyebrow) { max-width: 640px; margin-top: 8px; color: var(--muted); font-size: 18px; }
+.skill-map-panel > .button { width: auto; margin-top: 18px; }
+.skill-search-areas { margin-top: 12px; }
+.skill-list { gap: 0; margin-top: 22px; border-top: 1px solid var(--line); }
+.skill-map-panel .skill-card, .skill-map-panel .skill-card.skill-card-needs_support { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); grid-template-rows: auto auto 1fr; column-gap: 48px; padding: 30px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.skill-map-panel .skill-status { grid-column: 1; padding: 8px 13px; border-radius: 10px; font: 500 15px/1 var(--text); }
+.skill-map-panel .skill-status.skill-check_again { background: var(--gold); }
+.skill-map-panel .skill-status.skill-new_to_them { background: var(--sand-deep); }
+.skill-map-panel .skill-card h4 { grid-column: 1; margin: 14px 0 6px; color: var(--ink); font: 500 26px/1.14 var(--display); letter-spacing: -0.03em; }
+.skill-map-panel .skill-card code { grid-column: 1; color: var(--muted); font: 400 14px/1.4 var(--text); }
+/* A skill with nothing to tell yet is one short row. */
+.skill-map-panel .skill-card:not(:has(.skill-story)) { grid-template-columns: 136px minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; column-gap: 24px; padding: 16px 0; }
+.skill-map-panel .skill-card:not(:has(.skill-story)) :is(h4, code) { grid-column: auto; margin: 0; }
+.skill-map-panel .skill-card:not(:has(.skill-story)) h4 { font-size: 20px; }
+.skill-story { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: start; gap: 22px 40px; margin: 0; }
+.skill-story-block, .skill-story-try, .skill-story-played, .skill-story-why { padding: 0; border-radius: 0; background: none; }
+.skill-story-block h5, .skill-story-why h5 { margin: 0 0 6px; color: var(--ink); font: 500 20px/1.2 var(--display); letter-spacing: -0.02em; text-transform: none; }
+.skill-story-block p, .skill-story-why p, .skill-story-try p, .skill-story-played p { color: var(--ink); font: 400 17px/1.5 var(--text); }
+.skill-about, .skill-story .gap-details { grid-column: 1 / -1; font-size: 16px; }
+.skill-about { color: var(--muted); }
+.skill-about strong, .gap-details :is(strong, summary) { font-weight: 500; }
+.skill-rest { margin-top: 26px; font-size: 17px; }
+.skill-rest summary { font-weight: 500; }
+.skill-rest ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; }
+.skill-rest li { border-radius: 12px; background: var(--sand); }
+.skill-rest code { font: 400 14px var(--text); }
+
+/* ---------- narrower than a laptop ---------- */
+@media (max-width: 980px) {
+  .results-kid { grid-template: "title" auto "next" auto "page" auto "again" auto / minmax(0, 1fr); gap: 16px; }
+  .results-kid:has(.kid-results-next:empty) { grid-template: "title" auto "page" auto "again" auto / minmax(0, 1fr); }
+  .results-kid .kid-results-footer { align-items: stretch; }
+  .kid-results-next { position: static; }
+  .auth-layout { grid-template-columns: minmax(0, 1fr); gap: 34px; justify-items: center; }
+  .auth-story { justify-items: center; text-align: center; display: grid; }
+  .auth-story > img { display: none; }
+  .profile-tile, .profile-tile:nth-child(n), .profile-tile.parent-tile { flex-basis: 226px; }
+  .sample-pair { font-size: 19px; }
+  .reading-steps.is-making :is(.step-learn, .step-play) { flex-basis: 40vw; }
+  .making-learn { transform: translateX(-22px) rotate(-2deg); }
+  .making-play { transform: translateX(22px) rotate(2deg); }
+  .px-pairs { gap: 48px; }
+  .px-cards-long .px-card.px-puzzle-left { width: 210px; }
+  .px-cards-long .px-card.px-puzzle-right { max-width: 230px; }
+  .auth-card { justify-self: center; }
+  .skill-area, .skill-area-needs { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
+  .skill-area-name, .skill-area-note { align-self: auto; }
+  .skill-dots { grid-column: 1; grid-row: auto; order: 3; margin-top: 6px; }
+  .skill-map-panel .skill-card, .skill-map-panel .skill-card.skill-card-needs_support { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .skill-story { grid-column: 1; grid-row: auto; margin-top: 18px; }
+  .skill-map-panel .skill-card:not(:has(.skill-story)) { grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+  .skill-map-panel .skill-card:not(:has(.skill-story)) code { grid-column: 2; }
+  .px-result-hero { padding-right: 280px; background-size: 210px auto, cover; background-position: right 34px center, center; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  :root { --block-radius: 22px; }
+  .account-header { width: calc(100% - 20px); min-height: 58px; margin-top: 10px; padding: 0 7px 0 12px; }
+  .account-header img[alt="Sidekick"] { width: 116px; height: 32px; }
+  .account-header-actions { min-height: 58px; gap: 8px; }
+  .account-header-actions .text-button { padding: 0 12px; font-size: 15px; }
+  .header-kid > span:first-child { display: none; }
+  .account-main { padding: 22px 14px 48px; }
+  .shell-account .account-main { padding: 14px 14px 130px; }
+  .kid-reader-toolbar { width: calc(100% - 28px); margin-top: 10px; }
+  .pin-card, .narrow-card, .auth-card { padding: 28px 24px; }
+
+  .picker-intro { margin-bottom: 64px; padding-top: 8px; }
+  .profile-grid { gap: 48px 14px; }
+  .profile-tile, .profile-tile:nth-child(n), .profile-tile.parent-tile { flex: 0 1 164px; min-height: 206px; padding: 20px 10px; }
+  .profile-tile > span:not(.kid-avatar):not(.parent-avatar) { font-size: 27px; }
+  .profile-tile small, .profile-tile.parent-tile small { font-size: 16px; }
+  .profile-tile .kid-avatar, .profile-tile .parent-avatar { width: 86px; height: 86px; margin-bottom: 8px; font-size: 52px; }
+
+  .kid-welcome { padding-top: 14px; }
+  .kid-next { width: auto; min-height: 58px; padding: 0 26px; font-size: 19px; }
+  .kid-actions, .kid-actions:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-top: 34px; }
+  .kid-notes ~ .kid-actions { margin-top: 24px; }
+  .kid-actions .kid-action-card { min-height: 0; padding: 22px 20px 20px; gap: 16px; }
+  .kid-actions .px-practice-card { padding: 60px 20px 24px; }
+  .kid-actions .kid-action-card h2 { font-size: 30px; }
+  .kid-action-title { min-height: 46px; }
+  .piece-face { width: 62px; }
+  .kid-action-sheet { min-height: 170px; }
+  .kid-action-sheet.lined-paper { padding-left: 18px; }
+  .kid-action-sheet .handwriting { padding-left: 42px; }
+  .lined-paper .kid-action-go { align-self: stretch; }
+  .px-again > .px-quiet { position: static; margin: 6px 0 0 20px; }
+  @keyframes piece-in { from { transform: translateY(30px); opacity: 0; } }
+  .kid-notes .px-sent-card { padding: 14px 14px 14px 18px; }
+  .kid-notes .px-sent-card h2 { font-size: 22px; }
+  .kid-practice { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: -120px; padding: 178px 0 48px; }
+  .kid-practice-heading h2 { font-size: 38px; }
+  .kid-practice-card { flex-wrap: nowrap; gap: 14px; min-height: 92px; }
+  .kid-practice-emoji { flex-basis: 66px; height: 66px; font-size: 32px; }
+  .kid-practice-words strong { font-size: 20px; }
+  .kid-practice-words span { font-size: 15px; }
+  .kid-practice-go { flex: 0 0 auto; min-width: 68px; padding: 13px 14px; font-size: 16px; }
+
+  .main-upload { padding: 8px 14px 48px; }
+  .upload-heading { margin-bottom: 20px; }
+  .main-upload > .upload-card { padding: 16px; border-radius: 22px; }
+  .upload-card .worksheet-illustration { width: 92%; height: 186px; margin-top: 10px; }
+  .worksheet-illustration .handwriting { font-size: 36px; }
+  .upload-card .upload-dropzone h2 { margin-top: 20px; font-size: 27px; }
+  .upload-actions { margin-top: 16px; padding: 14px; }
+  .is-waiting .upload-card .reading-picture { width: 176px; height: 226px; margin: 28px auto 34px; }
+  .reading-steps { grid-auto-columns: minmax(0, 92px); }
+  .reading-steps .reading-step:is(.is-now, .is-done, .is-next) { min-height: 50px; gap: 4px; }
+  .reading-step-label { font-size: 16px; }
+  .reading-steps.is-making { flex-direction: column; align-items: center; margin: 34px auto 26px; }
+  .reading-steps.is-making :is(.step-learn, .step-play) { flex: none; width: min(320px, 100%); }
+  .making-piece { min-height: 0; padding: 18px 18px 20px; gap: 12px; }
+  .making-play { padding-top: 54px; }
+  .making-title .reading-step-label { font-size: 28px; }
+  .making-art { height: 66px; }
+  .making-learn { transform: translateY(-14px) rotate(-1.5deg); animation-name: lean-down; }
+  .making-play { transform: translateY(20px) rotate(1.5deg); animation-name: lean-up; }
+  @keyframes lean-down { 50% { transform: translateY(-4px) rotate(-0.6deg); } }
+  @keyframes lean-up { 50% { transform: translateY(8px) rotate(0.6deg); } }
+
+  .main-results, .main-results:has(.results-kid) { padding: 6px 14px 48px; }
+  .results-kid :is(.lesson-suggestion, .game-suggestion) { min-height: 0; border-radius: 22px; }
+  .results-kid .lesson-suggestion-art { min-height: 100px; padding: 20px 20px 0; }
+  .results-kid .game-suggestion-art { min-height: 170px; }
+  .results-kid :is(.lesson-suggestion-copy, .game-suggestion-copy) { gap: 4px 14px; padding: 18px 20px 20px; }
+  .results-kid .lesson-suggestion h2, .results-kid .game-suggestion h2 { font-size: 26px; }
+  .results-kid .lesson-suggestion .button.primary, .results-kid .game-suggestion .button.primary { width: auto; min-width: 112px; padding: 0 18px; }
+  .results-kid .kid-results-page { padding: 16px; border-radius: 22px; }
+  .kid-results-paper { padding: 20px 16px 22px 18px; background: repeating-linear-gradient(#fffefa 0 35px, var(--rule) 35px 36px); }
+}
+@media (max-width: 760px) {
+  .px-grades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .px-grades a { min-height: 150px; }
+  .px-grades b { font-size: 62px; }
+  .px-spot-card { padding: 20px; }
+  .px-spot-card h2 { font-size: 25px; }
+  .px-unit h2 button { min-height: 72px; font-size: 22px; }
+  .px-unit h2 small { font-size: 15px; }
+  /* Leave and sound on one row, the strip of ten under them. */
+  .account-header:has(> .px-leave) { flex-wrap: wrap; gap: 0 8px; padding: 6px 7px 12px; }
+  .account-header:has(> .px-leave) .piece-strip { order: 3; flex: 1 1 100%; margin: 8px 6px 0; }
+  /* The boards were tried on every phone at this width. */
+  .account-main:has(.px-activity) { padding-inline: 18px; }
+  .px-activity { gap: 18px; }
+  .px-puzzle-left, .px-puzzle-right { min-width: 82px !important; }
+  .px-pairs:not(.px-cards-short) :is(.px-puzzle-left, .px-puzzle-right) { min-width: 0 !important; }
+  /* The columns stand far enough apart that a tab never looks as if it is already in a socket. */
+  .px-pairs, .px-pairs:not(.px-cards-short) { gap: 38px; }
+  .px-card.px-puzzle-left, :is(.px-cards-words, .px-cards-long) .px-card.px-puzzle-left { width: auto; padding: 8px 12px 8px 10px; }
+  .px-card.px-puzzle-right, .px-pairs:not(.px-cards-short) .px-card.px-puzzle-right { padding: 8px 6px 8px 29px; }
+  .px-grades .px-yours { padding-bottom: 34px; }
+  .px-result-hero { padding: 28px 24px 170px; background-size: 190px auto, cover; background-position: right 24px bottom 16px, center; }
+  .px-result-block { padding: 22px; }
+
+  .portal-side { flex-flow: row wrap; gap: 4px 2px; margin: 0; padding: 6px 0 7px; border-radius: 0; }
+  .portal-children { order: 1; flex-wrap: nowrap; border-radius: 12px; }
+  .portal-child { min-height: 44px; padding: 3px 13px 3px 4px; }
+  .portal-nav button { min-height: 44px; padding: 0 5px; font: 500 15px/1 var(--text); }
+  .portal-nav .portal-nav-family { border-radius: 12px; background: var(--sand); }
+  .portal-nav .portal-nav-family.selected { background: #e4f1b9; }
+  .shell-parent .account-header img[alt="Sidekick"] { width: 116px; }
+  .shell-parent .account-header-actions { gap: 6px; }
+  .parent-mode-label { font-size: 13px; }
+  .portal-hero { padding: 0 2px 6px; border-radius: 0; }
+  .portal-hero h1, .portal-hero-forest h1 { font-size: 36px; line-height: 1.05; letter-spacing: -0.04em; }
+  .portal-hero .portal-eyebrow { margin-top: 6px; font-size: 16px; }
+  .portal-hero p:not(.portal-eyebrow), .portal-hero-forest p:not(.portal-eyebrow) { font-size: 16px; }
+  .portal-stat dd { font-size: 30px; }
+  .portal-stat dt { font-size: 14px; }
+  .portal-main > .dashboard-section, .px-panel, .px-doing { padding: 18px 16px; border-radius: 22px; }
+  .account-shell:has(.portal) .account-main { padding-top: 16px; }
+
+  .skill-wall { margin-top: -16px; padding: 24px 0 34px; }
+  .skill-wall h1 { font-size: 38px; }
+  .skill-wall-head { gap: 14px; }
+  .skill-wall-head p { display: none; }
+  .skill-wall .learning-filter { flex: 1 1 100%; }
+  .skill-wall-row { margin: 16px 0 14px; gap: 14px; }
+  .skill-wall .portal-stats { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 18px; }
+  .skill-wall .portal-stat { flex: none; gap: 6px; }
+  .skill-wall .portal-stat dd { font-size: 27px; }
+  .skill-wall .portal-stat dt { font-size: 15px; }
+  .skill-subjects { width: 100%; }
+  .skill-subjects button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; white-space: nowrap; }
+  .skill-map-panel { padding-top: 30px; }
+  .skill-story { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+/* The smallest phones: everything in the bar still fits on its row. */
+@media (max-width: 370px) {
+  .account-header { gap: 0 8px; padding: 0 6px 0 9px; }
+  .account-header img[alt="Sidekick"], .shell-parent .account-header img[alt="Sidekick"] { width: 100px; }
+  .account-header-actions .text-button { padding: 0 11px; }
+  .account-header-actions .text-button svg { display: none; }
+  .portal-nav button { padding: 0 2px; font-size: 14px; }
+  .px-leave, .px-read { padding: 0 11px; font-size: 15px; }
+  .px-top-sound .px-quiet { min-width: 40px; padding: 0 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .making-learn, .making-play, .reading-steps.is-making .making-piece, .making-dots i, .reading-step.is-now .piece-shape path, .kid-actions > * { animation: none !important; }
+}

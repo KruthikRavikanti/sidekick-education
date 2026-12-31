@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Camera,
   Check,
   ChevronLeft,
-  CirclePlay,
   Gamepad2,
   ImagePlus,
-  ListChecks,
   LoaderCircle,
   ScanLine,
   TriangleAlert,
@@ -27,18 +25,49 @@ import {
   PHOTO_ACCEPT,
   WORK_ACCEPT,
 } from "@/lib/upload-files";
-import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
+import { GameSuggestion } from "./game-suggestion";
 import { uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
 import { waitForExtras, type Making, type PageExtras } from "@/lib/page-extras";
 import { LessonSuggestion } from "./lesson-suggestion";
+import { PieceFace, PieceShape, useNarrow } from "./puzzle-piece";
 
 const MAX_BYTES = 10 * 1024 * 1024;
+const STEPS = [
+  { key: "read", label: "Read" },
+  { key: "check", label: "Check" },
+  { key: "learn", label: "Learn" },
+  { key: "play", label: "Play" },
+] as const;
+
 type Phase = "upload" | "reading" | "results";
 // How long the results wait for every answer to be checked before the page is shown anyway.
 const CHECK_WAIT_MS = 4 * 60_000;
 const REMOVED = "A grown-up may have deleted it. You can upload another page here.";
 
-export function WorksheetReader({ initialUploadId }: { initialUploadId?: string } = {}) {
+/** One of the two big pieces that come together while a lesson and a game are being made. */
+function MakingPiece({ side, ready }: { side: "learn" | "play"; ready: boolean }) {
+  const narrow = useNarrow();
+  const learn = side === "learn";
+  return (
+    <span className={`making-piece making-${side}`}>
+      <PieceShape shade={learn ? "orange" : "lime"} edges={narrow ? (learn ? [0, 0, 1, 0] : [-1, 0, 0, 0]) : learn ? [1, 1, 0, 0] : [0, 0, 1, -1]} knob={narrow ? 42 : 62} />
+      <span className="making-title">
+        <PieceFace who={learn ? "orange" : "lime"} />
+        <span className="reading-step-label">{learn ? "Learn" : "Play"}</span>
+      </span>
+      <span className="making-card">
+        <span className={`making-art making-art-${side}`} aria-hidden="true">
+          {learn ? <><i /><i /><i /><i /></> : <b><Gamepad2 size={34} /></b>}
+        </span>
+        <span className="making-state">
+          {ready ? <><Check size={20} strokeWidth={3.2} aria-hidden="true" />Ready</> : <>Making it<span className="making-dots" aria-hidden="true"><i /><i /><i /></span></>}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+export function WorksheetReader({ initialUploadId, header }: { initialUploadId?: string; header?: ReactNode } = {}) {
   const { session, refresh } = useAccountSession();
   const [file, setFile] = useState<File | null>(null);
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
@@ -65,7 +94,6 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   // (or not coming), all at once.
   const [making, setMaking] = useState<Making | null>(null);
   const [extras, setExtras] = useState<PageExtras | null>(null);
-  const [gameState, setGameState] = useState<GameSuggestionState>(null);
   // Opening the page for an upload that was already read (coming back from its lesson or game).
   // A page that was waiting for its lesson and game finds its upload in the address.
   const [openId, setOpenId] = useState(() => initialUploadId ?? waitedUpload());
@@ -123,7 +151,6 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     setError(null);
     setResult(null);
     setUploadId(null);
-    setGameState(null);
     setAnswers(undefined);
     setWork(undefined);
     setPhase("upload");
@@ -367,7 +394,6 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     setPreview(null);
     setResult(null);
     setUploadId(null);
-    setGameState(null);
     setAnswers(undefined);
     setWork(undefined);
     setChecking(false);
@@ -491,32 +517,15 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     }
   }
 
-  const heroLine =
-    gameState === "ready"
-      ? "Sidekick turned your work into a game. Play it first, then peek at your page below."
-      : gameState === "building" || gameState === "in_review"
-        ? "Sidekick is making a game from your work. While you wait, peek at your page below."
-        : "Here's your page, problem by problem.";
-
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <a href="/" aria-label="Sidekick home">
-          <img
-            src="/sidekick-logo.svg"
-            width="164"
-            height="49"
-            alt="Sidekick"
-          />
-        </a>
-      </header>
+    <div className={`app-shell${phase === "reading" ? " is-waiting" : ""}`}>
+      {header}
       <main className={phase === "results" ? "main-results" : "main-upload"}>
         {phase === "results" && result ? (
           <div>
             <ExtractionResults
               result={result}
               firstName={session?.activeKid?.firstName}
-              heroLine={heroLine}
               onReset={reset}
               checks={answers?.map((correctness, i) => ({ correctness, work: work?.[i] }))}
               checking={checking}
@@ -528,7 +537,6 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                       key={`game:${uploadId}`}
                       uploadId={uploadId}
                       initial={extras?.game}
-                      onStateChange={setGameState}
                     />
                   </>
                 ) : undefined
@@ -549,20 +557,16 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
               className={`upload-card ${file ? "has-photo" : ""}`}
               aria-label="Upload work"
             >
-              <div className="card-topline">
+              {phase !== "reading" && <div className="card-topline">
                 <span className="step-dot">1</span>
                 <span>
-                  {phase === "reading"
-                    ? "A little reading magic"
-                    : file
-                      ? "Looking good?"
-                      : "Start with your work"}
+                  {file ? "Looking good?" : "Start with your work"}
                 </span>
-              </div>
+              </div>}
               {phase === "reading" ? (
                 <div className="reading-state" role="status" aria-live="polite">
                   {/* The child's own page is the star: shown clearly, with the scan line moving over it. */}
-                  <div className={`reading-picture ${pdfPages && pdfPages > 1 ? "is-stack" : ""}`}>
+                  {!making && <div className={`reading-picture ${pdfPages && pdfPages > 1 ? "is-stack" : ""}`}>
                     {preview ? (
                       <img src={preview} alt="Work being read" />
                     ) : (
@@ -570,7 +574,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                         <ScanLine size={29} aria-hidden="true" />
                       </div>
                     )}
-                    {!making && <div className="scan-beam" />}
+                    <div className="scan-beam" />
                     {pdfPages && pdfPages > 1 && (
                       <span className="reading-page-count">
                         {stage === "checking"
@@ -578,7 +582,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                           : `Page ${Math.min(pagesRead + 1, pdfPages)} of ${pdfPages}`}
                       </span>
                     )}
-                  </div>
+                  </div>}
                   <h2>
                     {making
                       ? `Making your ${[making.lesson === "making" && "lesson", making.game === "making" && "game"].filter(Boolean).join(" and ")}…`
@@ -587,17 +591,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                         : "Reading your work…"}
                   </h2>
                   {making && <p>This takes a couple of minutes.</p>}
-                  {/* Steps in color: what is going now glows, what is done gets a tick. The lesson and the game are made
-                      side by side, and one that is not coming for this page leaves the row. */}
-                  <ol className="reading-steps" aria-label="Steps">
-                    {(
-                      [
-                        { key: "read", label: "Read", icon: <ScanLine size={22} aria-hidden="true" /> },
-                        { key: "check", label: "Check", icon: <ListChecks size={22} aria-hidden="true" /> },
-                        { key: "learn", label: "Learn", icon: <CirclePlay size={22} aria-hidden="true" /> },
-                        { key: "play", label: "Play", icon: <Gamepad2 size={22} aria-hidden="true" /> },
-                      ] as const
-                    ).map((step, i) => {
+                  {/* The steps are pieces of one strip: what is done, what is going now, what comes next. Once the page is
+                      read and checked, its lesson and game are two big pieces that slide together. The one that is not
+                      coming for this page is left out. */}
+                  <ol className={`reading-steps${making ? " is-making" : ""}`} aria-label="Steps">
+                    {STEPS.map((step, i) => {
                       const now = stage === "checking" ? 1 : 0;
                       const made = making && { read: "ready", check: "ready", learn: making.lesson, play: making.game }[step.key];
                       if (made === "none") return null;
@@ -608,10 +606,15 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                           className={`reading-step step-${step.key} is-${state}`}
                           aria-current={state === "now" ? "step" : undefined}
                         >
-                          <span className="reading-step-icon">
-                            {state === "done" ? <Check size={22} aria-hidden="true" /> : step.icon}
-                          </span>
-                          <span className="reading-step-label">{step.label}</span>
+                          {making && (step.key === "learn" || step.key === "play") ? (
+                            <MakingPiece side={step.key} ready={state === "done"} />
+                          ) : (
+                            <>
+                              {!making && <PieceShape edges={[0, i < STEPS.length - 1 ? 1 : 0, 0, i ? -1 : 0]} knob={18} radius={8} />}
+                              {state === "done" ? <Check size={18} strokeWidth={3} aria-hidden="true" /> : null}
+                              <span className="reading-step-label">{step.label}</span>
+                            </>
+                          )}
                         </li>
                       );
                     })}
@@ -702,20 +705,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                         void selectFile(event.dataTransfer.files[0]);
                       }}
                     >
-                      <div
-                        className="worksheet-illustration"
-                        aria-hidden="true"
-                      >
-                        <div className="paper">
-                          <span />
-                          <span />
-                          <div className="paper-equation">½ + ⅓</div>
-                          <span />
-                        </div>
+                      <div className="worksheet-illustration lined-paper" aria-hidden="true">
+                        <span className="handwriting">7 × 8 = 56</span>
                         <div className="camera-bubble">
                           <Camera size={24} strokeWidth={2} />
                         </div>
-                        <span className="illustration-spark">✳</span>
                       </div>
                       <h2>Snap the whole page.</h2>
                       <span className="drop-hint">

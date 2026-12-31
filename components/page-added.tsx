@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/account-api";
 import { lessonPage, uploadPage } from "@/lib/kid-links";
@@ -58,7 +59,7 @@ export function PageAdded() {
             : "Its lesson will be ready tomorrow."}
       </p>
       <span className="kid-action-arrow" aria-hidden="true">
-        ↗
+        <ArrowRight size={22} />
       </span>
     </Link>
   );

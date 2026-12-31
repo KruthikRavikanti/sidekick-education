@@ -36,7 +36,7 @@ async function uploadWork(page: Page, pageName: string) {
   expect(response.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
   // Both game pages hold one problem, and one is never "1 PROBLEMS".
-  await expect(page.getByText("1 PROBLEM READ", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 problem", { exact: true })).toBeVisible();
   const uploadId = response.headers()["x-sidekick-upload-id"];
   expect(uploadId).toBeTruthy();
   // The page's address names the upload, so coming back from its game lands here again.
@@ -187,21 +187,20 @@ test("the card changes to the game by itself once the game is approved", async (
   const soon = page.getByRole("region", { name: "A game is on the way", exact: true });
   await expect(soon).toBeVisible({ timeout: 20_000 });
   await expect(soon.getByRole("heading", { name: "A new game is waiting for a grown-up to try it." })).toBeVisible();
-  await expect(page.locator(".kid-results-hero").getByText("Sidekick is making a game from your work. While you wait, peek at your page below.", { exact: true })).toBeVisible();
   // A reviewer approves it while the child's page stays open. Nobody reloads anything.
   await readAndLoadGame(family.kid.id, uploadId, "approved");
   const card = page.getByRole("region", { name: "A game for this skill", exact: true });
   await expect(card).toBeVisible({ timeout: 30_000 });
   await expect(card.getByRole("heading", { name: loaded.title, exact: true })).toBeVisible();
   await expect(soon).toHaveCount(0);
-  await expect(page.locator(".kid-results-hero").getByText("Sidekick turned your work into a game. Play it first, then peek at your page below.", { exact: true })).toBeVisible();
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-ready-game-results.png", fullPage: true });
   await page.setViewportSize({ width: 1280, height: 900 });
   const playButton = await card.getByRole("button", { name: "Play", exact: true }).boundingBox();
-  const skillPill = await card.locator(".game-suggestion-skill").boundingBox();
-  expect(playButton).not.toBeNull();
-  expect(skillPill).not.toBeNull();
-  expect(Math.abs((playButton!.y + playButton!.height / 2) - (skillPill!.y + skillPill!.height / 2))).toBeLessThan(2);
+  // On a laptop the page is on the left, and its game stands beside it with Play at the end of its own row.
+  const title = await card.getByRole("heading", { level: 2 }).boundingBox();
+  const paper = await page.getByRole("heading", { name: "Problem 1", exact: true }).boundingBox();
+  expect(playButton!.x).toBeGreaterThan(title!.x + title!.width);
+  expect(title!.x).toBeGreaterThan(paper!.x + paper!.width);
   await page.screenshot({ path: "/tmp/sidekick-screens/desktop-ready-game-results.png", fullPage: true });
 });
 
@@ -253,7 +252,6 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   const card = page.getByRole("region", { name: "A game for this skill", exact: true });
   await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card.getByRole("heading", { name: "Froggy's Bridge", exact: true })).toBeVisible();
-  await expect(card.getByText("Know a/b is a copies of 1/b", { exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Play", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
   const runId = new URL(page.url()).pathname.split("/").pop()!;
@@ -329,7 +327,6 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(card.getByRole("heading", { name: loaded.title, exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Play", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
-  await expect(page.getByText("READING & WORDS · A SIDEKICK GAME")).toBeVisible();
   const runId = new URL(page.url()).pathname.split("/").pop()!;
 
   // Leaving and coming back picks the same game up again instead of starting a second one.
@@ -421,7 +418,7 @@ test("the next game button shows loading, ignores a second tap, and opens the ch
   });
   await page.goto("/kid");
   const welcome = page.locator(".kid-welcome");
-  await expect(welcome.getByText("What do you want to do today?", { exact: true })).toBeVisible();
+  await expect(welcome.getByRole("heading", { name: "Hey, Alex!", exact: true })).toBeVisible();
   await expect(welcome.locator(".account-eyebrow")).toHaveCount(0);
   const button = welcome.getByRole("button", { name: "Play my next game", exact: true });
   const bounds = (await button.boundingBox())!;
@@ -469,7 +466,7 @@ test("the next game button explains when nothing is ready and lets the child try
     const style = getComputedStyle(node);
     return { size: style.fontSize, weight: style.fontWeight };
   });
-  expect(status).toEqual({ size: "18px", weight: "700" });
+  expect(status).toEqual({ size: "18px", weight: "500" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

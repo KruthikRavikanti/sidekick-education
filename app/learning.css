@@ -19,7 +19,7 @@
 .gap-details {
   margin-top: 16px;
   font-size: 12px;
-  font-family: Nunito, sans-serif;
+  font-family: var(--text);
   font-weight: 400;
 }
 .gap-details summary {
@@ -129,8 +129,7 @@
 }
 .pdf-preview strong {
   font:
-    500 35px Fredoka,
-    sans-serif;
+    500 35px var(--display);
 }
 .pdf-preview p {
   font-size: 13px;

@@ -93,7 +93,7 @@ test("a child with nothing to upload practices, and what they miss reaches the p
   const kidWords = async () => expect(await page.locator("main").innerText()).not.toMatch(/\b(tests?|quiz(zes)?|gaps?|behind|failed|needs support)\b/i);
 
   await page.goto("/kid");
-  await page.getByRole("link", { name: /Let’s practice from our question bank/ }).click();
+  await page.getByRole("link", { name: /^Practice/ }).click();
   await expect(page.getByRole("heading", { name: "Pick a grade", exact: true })).toBeVisible();
   await kidWords();
   await page.getByRole("link", { name: "Grade 3, your grade", exact: true }).click();
@@ -114,7 +114,7 @@ test("a child with nothing to upload practices, and what they miss reaches the p
     } else if (index === 3) {
       // Leaving in the middle keeps the place.
       await page.getByRole("link", { name: "Save and leave", exact: true }).click();
-      await page.getByRole("link", { name: /Keep going: Equal groups/ }).click();
+      await page.getByRole("link", { name: /Keep going Equal groups/ }).click();
       await onStone(page, 3);
       await page.getByRole("button", { name: "I haven’t learned this yet", exact: true }).click();
     } else if (index > 6) await page.getByRole("button", { name: "I haven’t learned this yet", exact: true }).click();
@@ -155,7 +155,7 @@ test("a child with nothing to upload practices, and what they miss reaches the p
   // The next day the home screen asks for the same topic again, with new puzzles.
   await bank(family.kid.id, "age", "1");
   await page.goto("/kid");
-  await page.getByRole("button", { name: /Try Equal groups again/ }).click();
+  await page.getByRole("button", { name: /Try again Equal groups/ }).click();
   await expect(page).toHaveURL(/\/kid\/practice\/test\/[0-9a-f]+$/);
   const again = page.url().split("/").pop()!;
   expect(again).not.toBe(set);

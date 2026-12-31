@@ -463,7 +463,7 @@ test("Back moves inside parent mode and locks it only on the way out", async ({ 
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("heading", { name: "One dot for every skill.", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "One piece for every skill", level: 1 })).toBeVisible();
   expect((await context.request.get("/api/parent/profiles")).status()).toBe(200);
   await page.goForward();
   await expect(page.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();
@@ -589,13 +589,16 @@ test("the kid home has nothing that is not there yet, and lost addresses get a f
   for (const [width, height] of [[375, 667], [390, 844], [1280, 860]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/kid");
-    await expect(page.getByRole("heading", { name: "How it goes", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Practice/ })).toBeVisible();
     await expect(page.locator("main")).not.toContainText(/coming soon|on its way|chat/i);
     await expect(page.locator("main input")).toHaveCount(0);
-    // The cards fill their row, so nothing is left where the chat box was.
-    const main = (await page.locator(".kid-steps").boundingBox())!;
-    const cards = await page.locator(".kid-actions > *").evaluateAll((all) => all.map((one) => one.getBoundingClientRect().right));
-    expect(Math.abs(Math.max(...cards) - (main.x + main.width))).toBeLessThan(2);
+    // The two things to do are two pieces that touch, side by side or one on top of the other, in the middle of the page.
+    await expect(async () => {
+      const [upload, practice] = await page.locator(".kid-actions > *").evaluateAll((all) => all.map((one) => one.getBoundingClientRect().toJSON()));
+      if (width > 760) expect(Math.abs(upload.right - practice.left)).toBeLessThan(2);
+      else expect(Math.abs(upload.bottom - practice.top)).toBeLessThan(2);
+      expect(Math.abs((upload.left + practice.right) / 2 - width / 2)).toBeLessThan(2);
+    }).toPass({ timeout: 5_000 }); // Practice clicks into place first
   }
   await expect(page).toHaveTitle("My page · Sidekick");
   await page.goto("/there-is-no-such-page");
