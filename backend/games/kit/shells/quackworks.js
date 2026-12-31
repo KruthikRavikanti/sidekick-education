@@ -140,13 +140,13 @@
         for (k = 0; k < d.c[j]; k++) { var y = Y1 + k * RH, on = run && t > 0.500 + k * LV, now = on && t < 0.500 + (k + 1) * LV; s += pot(x, y, 1, on, now ? Math.sin(t * 40) * 6 : 0); }
         if (run) for (k = 0; k <= d.c[j]; k++) { if (!d.c[j]) break; var a0 = (k ? 0.500 + (k - 1) * LV + 0.450 : 0.050), u = (t - a0) / 0.550, m = Math.min(14, r.a * Math.pow(10, k)); if (u > 0 && u < 1.300) for (i = 0; i < m; i++) { var v = u - (i % 5) * 0.070; if (v < 0 || v > 1) continue; var last = k === d.c[j], ya = k ? Y1 + (k - 1) * RH + 4 : 32, yb = last ? by - H * 0.600 : Y1 + k * RH - 3, xa = x + ((i * 37) % 11 - 5) * (k ? 0.750 : 0.200), xb = last ? 50 + ((i * 53) % 21 - 10) * W * 0.040 : x; s += duck(xa + (xb - xa) * (last ? v : 0), ya + (yb - ya) * v * v, 0.550, i % 2); } }
       });
-      TX.forEach(function (x, j) { for (k = 0; k < d.c[j]; k++) if (show || (run && t > 0.500 + k * LV + 0.400)) s += badge(x + (j === 3 ? -8.600 : 8.800), Y1 + k * RH + 4.600, r.a * Math.pow(10, k + 1), run ? '#fff1a8' : '#ffffff'); });
+      TX.forEach(function (x, j) { for (k = 0; k < d.c[j]; k++) if (show || (run && t > 0.500 + k * LV + 0.400)) s += badge(x + (j === 3 ? 6.200 : 8.800), Y1 + k * RH + 4.600, r.a * Math.pow(10, k + 1), run ? '#fff1a8' : '#ffffff'); });
       if (after || (show && !run && n)) { var tx = fmt(n) + (n === 1 ? ' duck' : ' ducks'); s += after ? D.rect(50 - tx.length * 1.700 - 4, 24.800, tx.length * 3.400 + 8, 9.400, INK, 3) + K.txt(50, 31.800, tx, 6, '#ffe06b') : ''; }
       // the rail for the tub
       s += D.rect(15, 109.900, 70, 11.400, 'rgba(255,255,255,.85)', 5, 'stroke="#9cc6d6" stroke-width=".5"') + D.line(20, 115.500, 80, 115.500, '#7aa9bd', 1.200); for (i = 0; i < r.stops.length; i++) s += D.circ(SX(i), 115.500, 1.100, '#7aa9bd');
       if (after && !good) {
         if (over) { var q = Math.min(1, (t - Te) / 0.700), L = 112 - 40 * q; s += wave(L, t) + '<g transform="translate(' + r2(50 + Math.sin(t * 2.200) * 16) + ' ' + r2(L + 3) + ') rotate(' + r2(Math.sin(t * 2.200 + 1) * 10) + ')">' + emperor('oh') + '</g>'; if (q === 1) s += say(50, L + 14, 'Too many ducks!'); }
-        else s += say(50, by - H - 24 < 60 ? 64 : by - H - 22, n === N ? (N <= 100 ? 'This is a soup bowl!' : 'That is not what I said!') : lost ? 'Hello? Ducks?' : 'I see the bottom!');
+        else s += say(small ? 50 : d.c[2] + d.c[3] > d.c[0] + d.c[1] ? 24 : 76, small || N < 1000 ? Math.max(64, by - H - 22) : by - H - 8, n === N ? (N <= 100 ? 'This is a soup bowl!' : 'That is not what I said!') : lost ? 'Hello? Ducks?' : 'I see the bottom!');
       }
       V.set(s);
     };

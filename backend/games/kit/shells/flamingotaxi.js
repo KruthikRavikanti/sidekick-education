@@ -136,7 +136,7 @@
     function paint() {
       if (X.step() < 2) { V.set(''); return; } var s = '', i, h = up.h(), won = X.won(), open = show || won, help = X.teach >= 1 || X.help || won, gy = BASE - h[0];
       // the easy scale at the left and the guess that runs through all three taxis
-      s += D.rect(2, 41, 10, 26, '#fffdf2', 2, 'stroke="#8a5a2e" stroke-width=".6"') + K.txt(7, 49.500, 'about', 3.200, '#8a5a78') + K.txt(7, 58, d.g ? com(d.g) : '?', d.g > 999 ? 3.300 : 4.300, INK); for (i = 1; i <= n; i++) s += D.line(14, BASE - i * r.step * U, 99, BASE - i * r.step * U, '#ffffff', 0.250, 'opacity=".45"');
+      s += D.rect(0.600, 41, 12.800, 26, '#fffdf2', 2, 'stroke="#8a5a2e" stroke-width=".6"') + K.txt(7, 49.500, 'about', 3.100, '#8a5a78') + K.txt(7, 58, d.g ? com(d.g) : '?', d.g > 999 ? 3.300 : 4.300, INK); for (i = 1; i <= n; i++) s += D.line(14, BASE - i * r.step * U, 99, BASE - i * r.step * U, '#ffffff', 0.250, 'opacity=".45"');
       if (d.g) s += D.rect(14, gy - r.step * U / 2, 85, r.step * U, '#ffffff', 2.500, 'opacity="' + (open || help ? 0.420 : 0.250) + '"') + D.line(14, gy, 99, gy, '#c0325a', 0.600, 'stroke-dasharray="1.600 1.200"');
       for (i = 0; i < 3; i++) {
         var a = [LX[i] - G, gy], b = [LX[i] + G, BASE - h[i + 1]], near = Math.abs(r.claims[i] - d.g) <= r.step / 2, tip = open && !near, sit = d.on[i];

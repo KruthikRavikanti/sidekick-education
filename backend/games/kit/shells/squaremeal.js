@@ -119,7 +119,7 @@
         s += card(38, 107.500, 17, 11.500, RED) + (kind === 'second' ? K.txt(46.500, 112, 'plate', 3.200, T.soft) + K.txt(46.500, 117.300, r.c + ' wide', 4.200, DARK) : K.txt(46.500, 112, kind === 'sauce' ? 'scoops' : 'plate', 3.200, T.soft) + K.txt(46.500, 117.300, (d.n || '?') + (kind === 'sauce' ? '' : ' wide'), kind === 'sauce' ? 5 : 4.200, RED));
       } else if (k >= 1) {
         var ok = p === b; if (ok) s += D.poly([at(b, 0), at(0, r.a), at(r.a, r.a + b), at(r.a + b, b)], 'none', 'stroke="#fff3c4" stroke-width="1" class="k-pop"');
-        if (kind === 'sauce' && ok) { if (d.n > r.ans) { var m = Math.min(1, (d.n - r.ans) / r.ans); var fy = 97 - 6 * m; s += D.path('M-2 ' + f2(fy) + 'q8 -4 17 0t17 0 17 0 17 0 17 0 17 0v30h-104z', '#fff1c4', 'stroke="#d8b45a" stroke-width=".6"') + D.text(66, 99, d.n - r.ans + ' scoops too many', 4.200, DARK, 'middle', '#fff1c4'); } else s += card(48, 95.500, 36, 8) + K.txt(66, 101.200, d.n < r.ans ? r.ans - d.n + ' squares are dry' : sq(r.a) + ' + ' + sq(b) + ' = ' + r.ans, 4.400, DARK); }
+        if (kind === 'sauce' && ok) { if (d.n > r.ans) { var m = Math.min(1, (d.n - r.ans) / r.ans); var fy = 97 - 6 * m; s += cube(14, fy + 5, 1.1, 'yay') + D.path('M-2 ' + f2(fy) + 'q8 -4 17 0t17 0 17 0 17 0 17 0 17 0v30h-104z', '#fff1c4', 'stroke="#d8b45a" stroke-width=".6"') + D.text(66, 99, d.n - r.ans + ' scoops too many', 4.200, DARK, 'middle', '#fff1c4'); } else s += card(48, 95.500, 36, 8) + K.txt(66, 101.200, d.n < r.ans ? r.ans - d.n + ' squares are dry' : sq(r.a) + ' + ' + sq(b) + ' = ' + r.ans, 4.400, DARK); }
       }
       V.set(s);
     }
@@ -136,7 +136,7 @@
       point: function () { if (ph !== 'cook' || (d.moved && !X.help)) return null; if (!X.help) return X.teach >= 2 ? (two ? [X0 + r.a * U + 6, BY - 1] : [X0 + 5, 104]) : null; if (r.cut && d.p !== r.b) return d.p < r.b ? [30, 119] : [13, 119]; return d.n < r.ans ? [89, 119] : d.n > r.ans ? [69, 119] : null; },
       miss: function () {
         serve(function (ok) { sound('no'); fx.shake(st, 0.8); if (!ok) { X.say('It has ears. He does not eat things with ears.'); return; }
-          if (kind === 'sauce') { fx.boom(st, 'splash', 66, 92, { n: 24, colors: ['#fff1c4', '#ffe08a'] }); X.say(d.n > r.ans ? 'The dish is under water. The dog is swimming.' : 'Some of it is dry. He put his fork down, very slowly.'); return; }
+          if (kind === 'sauce') { fx.boom(st, 'splash', 66, 92, { n: 24, colors: ['#fff1c4', '#ffe08a'] }); X.say(d.n > r.ans ? 'Sauce everywhere. The dog has learned to swim.' : 'Some of it is dry. He put his fork down, very slowly.'); return; }
           var c = Math.sqrt(r.a * r.a + B() * B()), W = two ? r.c : d.n; if (W > c) X.say(two ? '"Is this dinner, or a stamp on a letter?"' : '"Is this a plate, or a parking lot?"'); else { fx.boom(st, 'smoke', 65, 92, { n: 10 }); X.say('It hangs over the edge. Cube says thank you.'); } });
         X.later(7600, function () { back(); X.say(X.askFor()); });
       },
