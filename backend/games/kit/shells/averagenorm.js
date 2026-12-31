@@ -63,7 +63,7 @@
       if (ph === 'build') s += P.at(94, GY, 0.9, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-9 1 -24 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(94, GY - 11.5, '+' + more, 3.8, CREAM) + P.at(49, GY, 0.9, D.rect(-3.4, -3, 6.8, 3, '#3c4f4d', 1) + D.rect(-0.8, -6, 1.6, 3.4, '#cdd6e4') + D.circ(0, -7, 2.4, 'none', 'stroke="' + RED + '" stroke-width="1.1"') + D.path('M3 -1.500q7 1 15 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(49, GY - 11.5, '−' + more, 3.8, CREAM);
       V.set(s);
     };
-    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(19, 112.4, r.n + ' acrobats', 4.2, DARK) + K.txt(36, 112.6, '→', 5, '#c94a34') + K.txt(56, 112.4, r.n + ' equal Norms', 4.2, DARK); for (i = 0; i < r.n; i++) s += man(77.5 + i * Math.min(4, 17 / (r.n - 1)), 115.6, 8, norm()); F.set(s); };
+    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(19, 112.4, r.n + ' acrobats', 4.2, DARK) + K.txt(36, 112.6, '→', 5, '#c94a34') + K.txt(56, 112.4, r.n + ' equal Norms', 4.2, DARK); for (i = 0; i < r.n; i++) s += man(77.5 + i * Math.min(4, 15.5 / (r.n - 1)), 115.6, 8, norm()); F.set(s); };
     var draw = function () { paint(); foot(); }, back = function () { ph = 'build'; grow = 0; z = 1; };
     var go = function (then) {
       X.busy = true; ph = 'run'; grow = 0; z = 1; var tall = r.n * d.v * u, zz = Math.min(1, 66 / tall); tween(X, 1500 + (zz < 1 ? 900 : 0), function (k) { grow = r.n * k; z = zz < 1 ? 1 - (1 - zz) * clamp((grow * d.v * u - 50) / Math.max(1, tall - 50), 0, 1) : 1; paint(); }, function () { grow = r.n; z = zz; X.busy = false; then(tall); paint(); });
@@ -125,7 +125,7 @@
     tower: { scene: tower, action: 'Hop up!', data: function (r) { return { v: r.order ? r.T : r.from }; },
       read: function (o, no) { if (!whole(o.feet, 3, 6, 1, 60)) no('needs `feet`: 3 to 6 whole heights from 1 to 60'); var t = sum(o.feet), n = o.feet.length; if (t % n || t > 150) no('needs heights with a whole mean, at most 150 in all'); if (Math.min.apply(null, o.feet) * 45 < t) no('has an acrobat who is too small to see next to the others'); return { l: o.feet, n: n, T: t, ans: t / n, trap: t, order: !!o.order, pump: t > 60 ? 10 : 5, from: t > 60 ? 10 : 1 }; },
       say: function () { return 'Pull Norm taller or shorter. All his copies do the same.'; },
-      ask: function (r) { return r.order ? 'The acrobats are ' + list(r.l) + ' feet tall. The boss ordered ' + r.n + ' Norms of ' + r.T + ' feet each. Fix it!' : 'The acrobats are ' + list(r.l) + ' feet tall. ' + r.n + ' equal Norms must reach just as high. How tall is each Norm?'; },
+      ask: function (r) { return r.order ? 'The acrobats are ' + list(r.l) + ' feet tall. The boss ordered ' + r.n + ' Norms of ' + r.T + ' feet' + (r.n > 5 ? '' : ' each') + '. Fix it!' : 'The acrobats are ' + list(r.l) + ' feet tall. ' + r.n + (r.n > 4 ? ' equal Norms reach as high. How tall is each?' : ' equal Norms must reach just as high. How tall is each Norm?'); },
       win: function (r) { return r.T + ' ÷ ' + r.n + ' = ' + r.ans + '. The mean height is ' + r.ans + ' feet.'; },
       why: function (r) { return r.T + ' feet is the WHOLE tower. Share it among ' + r.n + ' Norms: ' + r.T + ' ÷ ' + r.n + '.'; },
       tell: function (r, d) { return d.v === r.T ? null : r.n + ' Norms of ' + d.v + (d.v === 1 ? ' foot' : ' feet') + ' make ' + r.n * d.v + '. The real tower was ' + r.T + '.'; },

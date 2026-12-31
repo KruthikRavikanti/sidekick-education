@@ -191,7 +191,7 @@
       tell: function (G, d) { return J(G).tell(G.r, d); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready(r, d); },
       scene: function (X) {
-        var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), n = 0, big = function () { var lit = n >= 3; return '<svg viewBox="-3 -3 20 19" style="width:100%;height:100%;overflow:visible">' + (n ? D.oval(7, 7, 6 + n * 2.5, 6 + n * 2.5, '#ffd877', 'opacity="' + n * 0.12 + '"') : '') + D.rect(-1, -1, 16, 15, '#fffaf0', 1.4) + room(0, 0, 14, 13, { lit: lit, who: 1, mood: ['sleep', 'sad', 'wow', 'happy'][n] }) + D.line(7, 0, 7, 12, '#fffaf0', 0.35, 'opacity=".5"') + '</svg>'; };
+        var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), n = 0, big = function () { var lit = n >= 3; return '<svg viewBox="-3 -3 20 19" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + (n ? D.oval(7, 7, 6 + n * 2.5, 6 + n * 2.5, '#ffd877', 'opacity="' + n * 0.12 + '"') : '') + D.rect(-1, -1, 16, 15, '#fffaf0', 1.4) + room(0, 0, 14, 13, { lit: lit, who: 1, mood: ['sleep', 'sad', 'wow', 'happy'][n] }) + D.line(7, 0, 7, 12, '#fffaf0', 0.35, 'opacity=".5"') + '</svg>'; };
         X.play({ html: big(), w: 56, h: 53, x: 50, y: 64, label: 'A sleepy window', hand: [64, 68], onTap: function (k, sp) { n = k; sp.set({ html: big(), w: 56, h: 53 }); if (k === 3) fx.boom(st, 'spark', 50, 60, { n: 30 }); } });
         var H = JOBS[X.r.job].scene(X, V), draw = H.draw; H.draw = function () {
           if (X.started()) { draw(); return; } if (X.step()) { V.set(''); return; }

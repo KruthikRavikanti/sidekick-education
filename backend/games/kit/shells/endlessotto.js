@@ -118,7 +118,7 @@
           if (good) { X.say(r.dogs.length === 1 ? 'No end anywhere. The mouse sends a card.' : 'Every end is where it should be.'); X.sk.after(1300, function () { party(X); }); } else { sound('no'); X.say(DOGS.trap(r, d) ? 'An end! And one more! That is no line.' : 'Hmm. Look at the tags once more.'); }
         });
       };
-      return { draw: paint, point: function () { var i, w; if (!X.help) return X.teach && !d.moved ? [at(r.dogs[0], r.dogs[0].tx)[0] + 2, at(r.dogs[0], r.dogs[0].tx)[1] + 4] : null; for (i = 0; i < r.dogs.length; i++) { w = way(r.dogs[i], i, d.e[i], r.dogs[i].goal)[0]; if (w) { var g = r.dogs[i], c = /^pt/.test(w.tap) ? at(g, g.pts.filter(function (p) { return 'pt' + p.name === w.tap; })[0].t) : at(g, d.e[i][/b$/.test(w.tap) ? 1 : 0]); return [c[0] + 3, c[1] + 5]; } } return null; },
+      return { draw: paint, point: function () { var i, w; if (!X.help) return X.teach && !d.moved ? [at(r.dogs[0], r.dogs[0].tx)[0] + 2, at(r.dogs[0], r.dogs[0].tx)[1] + 16] : null; for (i = 0; i < r.dogs.length; i++) { w = way(r.dogs[i], i, d.e[i], r.dogs[i].goal)[0]; if (w) { var g = r.dogs[i], c = /^pt/.test(w.tap) ? at(g, g.pts.filter(function (p) { return 'pt' + p.name === w.tap; })[0].t) : at(g, d.e[i][/b$/.test(w.tap) ? 1 : 0]); return [c[0] + 3, c[1] + 5]; } } return null; },
         miss: function () { skate(false); X.later(7500, home); }, win: function () { skate(true); }, begin: function () { X.draw(); } };
     }
   };

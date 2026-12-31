@@ -15,7 +15,7 @@ _HM = r'(?<![\d./:])(\d+) ?(?:hours?|hrs?)\b\.?(?:,? (?:and )?(\d+) ?(?:minutes?
 def _one(text):
     """The only number in a text, with or without its unit. Else None."""
     found = re.findall(r'\d+ \d+/\d+|\d+/\d+|\d+\.\d+|\d+', text.replace(',', ''))
-    return F(found[0]) if len(found) == 1 else None
+    return F(found[0]) if len(found) == 1 and not re.search(r'/0+$', found[0]) else None
 
 
 @rule('ignores_units')
@@ -83,7 +83,7 @@ def _(w):
     right = _one(w.answer)
     if right is None or w.k is None or w.k == right:
         return False
-    amounts = [F(x) for x in w.amounts]
+    amounts = [F(x) for x in w.amounts if not re.search(r'/0+$', str(x))]
     for size in {x for x in amounts if x > 1 and x.denominator > 1}:
         for n in {x for x in amounts if x.denominator == 1 and x > 1}:
             if right == n * size and w.k == n * (size // 1) + size % 1:
@@ -97,7 +97,7 @@ def _(w):
     if right is None or w.k is None or w.k == right:
         return False
     text = re.sub(r'\b(?:one[- ]|a )?(half|third|fourth|quarter|fifth)\b(?=[- ](?:of )?(?:an? )?[a-z])', lambda m: {'half': '1/2', 'third': '1/3', 'fourth': '1/4', 'quarter': '1/4', 'fifth': '1/5'}[m[1]], w.text)
-    found = [F(x) for x in re.findall(r'\d+ \d+/\d+|\d+/\d+|\d+\.\d+|\d+', text)]
+    found = [F(x) for x in re.findall(r'\d+ \d+/\d+|\d+/\d+|\d+\.\d+|\d+', text) if not re.search(r'/0+$', x)]
     parts, wholes = {x for x in found if 0 < x < 1}, [x for x in found if x >= 1 and x.denominator == 1]
     if len(parts) != 1 or not wholes or len(wholes) > 2:
         return False

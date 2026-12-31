@@ -168,11 +168,12 @@
       var flags = function () { var s = '', i; for (i = 1; i <= note && i < r.b; i++) s += '<g class="' + (i === note && !fx.calm ? 'k-pop' : '') + '">' + D.line(bx(i / r.b), DECK, bx(i / r.b), 41, '#ffffff', 0.600) + D.rect(bx(i / r.b) - 3.600, 30, 7.200, 11, '#ffffff', 1.600, 'stroke="#ff7d9f" stroke-width=".700"') + D.frac(bx(i / r.b), 35, i, r.b, 4.300, i === 1 ? '#d6336c' : '#4a3459') + '</g>'; if (note > 0) for (i = 0; i < Math.min(note, r.b); i++) s += D.rect(bx(i / r.b) + 0.600, 83.500, W / r.b - 1.200, 3.200, ['#ffd23f', '#5fd3a6'][i % 2], 1.300, 'stroke="#ffffff" stroke-width=".400"'); F.set(s); };
       // after a splash: which space is too wide, which one is tiny
       var marks = function () { var s = '', lab = {}; spaces(DAY.all(r, d)).forEach(function (q) { var t = tol(r.b), w = q[2] - 1 / r.b, c = w > t ? '#ff7a3d' : w < -t ? '#8a7bff' : '#3fbf86'; s += D.rect(bx(q[0]) + 0.500, 83.500, Math.max(1, W * q[2] - 1), 3.200, c, 1.300, 'stroke="#ffffff" stroke-width=".400"'); if (w > t && W * q[2] > 13 && !lab.w) { lab.w = 1; s += D.text(bx((q[0] + q[1]) / 2), 81.500, 'too wide', 4.400, '#c2410c', 'middle', '#ffffff'); } else if (w < -t && !lab.t) { lab.t = 1; s += D.text(Math.max(bx((q[0] + q[1]) / 2), 13), 81.500, 'tiny', 4.400, '#5b4bd6', 'middle', '#ffffff'); } }); F.set(s); };
+      var wake = function () { if (r.placed != null) X.sk.after(500, function () { if (st.el.isConnected) st.changed(); }); }; if (X.started()) wake();   // it may be fine as it is, so Go is awake at once
       // the warm-up: the goat jumps on the empty bridge until it gets wet
       var taps = 0, hop = 0, jump = function () { var g = B.goat; if (X.step() === 0) { g.x = 50; g.y = B.y(0.500) - 1; g.s = 1.500; return; } hop = Math.min(1, hop + 0.030); var u = taps ? hop : 1, wet = taps >= 3 && u >= 1; B.load = u >= 1 || u < 0.100 ? 0.500 : null; B.push = 0.350 + taps * 0.150; g.x = 50; g.s = 1.500; g.y = wet ? WET + 5 : B.y(0.500) - 1 - Math.sin(u * Math.PI) * (6 + taps * 4); };
       X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 34, x: 50, y: 52, label: 'The goat', hand: [57, 62], onTap: function (k) { taps = k; hop = 0; if (fx.calm) B.paint(0.030); if (k === 3) { fx.boom(st, 'splash', 50, WET, { n: 70, size: 1.800 }); sound('no'); } } });
       return {
-        begin: function () { B.goat.s = 0.820; B.push = 1; B.load = null; }, picked: function () { B.dress(); },
+        begin: function () { B.goat.s = 0.820; B.push = 1; B.load = null; wake(); }, picked: function () { B.dress(); },
         draw: function () {
           var s = ends() + party(X); B.dress(); if (!run) { F.set(''); if (X.started() && (X.teach >= 2 || X.help)) if (DAY.ready(r, { p: d.p, c: 0, moved: true })) marks(); }
           if (X.started() && bird.some(function (q, j) { return d.p[j] == null && !q.c.held; })) s += r.free.map(function (i, j) { var p = spot(j); return D.oval(p[0], 122, 4.500, 0.900, 'rgba(90,60,20,.25)'); }).join('');
@@ -197,7 +198,7 @@
     say: function (r) { return r.hung != null ? 'Goat hung the lamp. Is it right? Fix it, or light it up.' : 'Pull the captain to make spaces. Then hang the lamp.'; },
     ask: function (r) { return r.hung != null ? 'Goat hung the lamp for ' + fr(r.a, r.b) + '. Fix it, or light it up!' : 'Who sleeps at ' + fr(r.a, r.b) + '? Hang the lamp there.'; },
     win: function (r) { return fr(r.a, r.b) + ' is ' + r.a + ' of ' + r.b + ' even spaces from 0.'; },
-    why: function (r) { return 'You made ' + r.a + (r.a === 1 ? ' space' : ' spaces') + '. The bottom number says ' + r.b + '.'; },
+    why: function (r) { return (r.hung != null ? 'There are ' : 'You made ') + r.a + (r.a === 1 ? ' space' : ' spaces') + '. The bottom number says ' + r.b + '.'; },
     tell: function (r, d) { if (r.hung != null && !d.moved) return null; if (d.n === r.b) return 'Yes, ' + r.b + ' spaces! Now count ' + r.a + ' from 0.'; if (d.n === r.a || d.n % r.b === 0) return null; return 'That is ' + d.n + (d.n === 1 ? ' space' : ' spaces') + '. Look at the bottom number: ' + r.b + '.'; },
     how: function (r) { return r.hung != null ? ['Count the spaces. The bottom number says ' + r.b + '.', { at: 1, say: 'Then ' + r.a + ' of them from 0.' }] : ['Pull the captain left. More spaces fit in!', { at: 1, say: 'The bottom number says ' + r.b + ' spaces.' }, { at: 1, say: 'Now carry the lamp ' + r.a + ' of them from 0.' }]; },
     lesson: function (r) { return ['The bottom number tells how many spaces: ' + r.b + '.', { at: 1, say: 'The top number says how far to go: ' + r.a + '.' }, { at: 2, say: r.a + ' of ' + r.b + ' spaces from 0. That is ' + fr(r.a, r.b) + '.' }]; },
@@ -219,10 +220,11 @@
       var LH = [50, 106], lsp = X.g(st.sprite({ id: 'lamp', html: '', w: 13, h: 15, x: LH[0], y: LH[1], z: 13, drag: 'free', label: 'The lamp' })), lampFace = function () { lsp.set({ html: '<svg viewBox="0 0 13 15" style="width:100%;height:100%;overflow:visible">' + P.glow(6.500, 8, 12, '#ffe27a', 0.700) + D.path('M3.500 4q3 -4.500 6 0', 'none', 'stroke="#ffe9a8" stroke-width=".900"') + D.rect(3, 3.600, 7, 1.800, '#8a5a30', 0.800) + D.rect(2.400, 5.200, 8.200, 7, '#fff3b0', 1.600, 'stroke="#c98a2e" stroke-width=".800"') + D.path('M6.500 6q2 2.400 0 5 -2 -2.600 0 -5z', '#ff9f43') + D.rect(3, 12, 7, 1.700, '#8a5a30', 0.800) + '</svg>', w: 13, h: 15 }); }; lampFace();
       var lampHome = function () { if (d.k == null) lsp.moveTo(LH[0], LH[1]); else lsp.moveTo(d.k === 0 ? 9 : d.k === d.n ? 91 : bx(d.k / d.n), 44, { jump: true }); }, lamp = carry(lsp, function (fresh) { if (fresh) { calm(); X.say(X.askFor()); sound('pop'); } });
       if (d.k != null) lampHome(); dropped(lsp, lamp, function (ok) { if (ok) { d.k = lamp.y > 90 ? null : Math.max(0, Math.min(d.n, Math.round((lamp.x - X0) / W * d.n))); d.moved = true; sound('ding'); } if (lsp.el.isConnected) { lampHome(); X.draw(); st.changed(); } });
+      var wake = function () { if (r.hung != null) X.sk.after(500, function () { if (st.el.isConnected) st.changed(); }); }; if (X.started()) wake();
       var calm = function () { lit = null; F.set(''); }, tx = bx(r.a / r.b), pad = function (x, y, e, s, more) { return D.oval(x, y + s * 0.420, s * 0.750, 1.500, '#4fae72') + D.oval(x, y + s * 0.420 - 0.300, s * 0.700, 1.200, '#79d08c') + '<g ' + (more || '') + '>' + D.pic(e, x, y, s) + '</g>'; };
       X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 36, x: 50, y: 66, label: 'The flamingo team', hand: [58, 72], onTap: function (k) { warm = k; sound(['tick', 'pop', 'toot'][k - 1]); fx.boom(st, 'splash', 25 + k * 12, 80, { n: 16 }); } });
       return {
-        begin: function () { warm = 0; crew.forEach(function (q) { q.x = 104; }); },
+        begin: function () { warm = 0; crew.forEach(function (q) { q.x = 104; }); wake(); },
         draw: function () {
           B.dress(); var s = ends(), pals = X.memo.pals || [], k, show = X.teach >= 2 || X.help;
           if (!X.started()) { V.set(s); if (fx.calm) B.paint(0.100); return; }

@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
-    { kind: "box", only: "median", naps: [15, 40, 25, 50, 10] },
+    { kind: "box", only: "median", naps: [15, 40, 50, 25, 10] },
     { kind: "box", only: "median", naps: [35, 20, 5, 45, 25, 60, 10] },
     { kind: "box", naps: [20, 5, 30, 10, 45, 15, 25] },
     { kind: "box", naps: [14, 36, 20, 6, 48, 28, 10] },

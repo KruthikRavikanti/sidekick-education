@@ -17,6 +17,7 @@ Sidekick.game(Sidekick.shell({
       { kind: "replay", who: "dana", b: 7, m: 1, rule: "y = 1x + 7", x: ["reply", "replies"], pic: "📧", ask: "Dana hit Reply All. After x replies she has y pies. What do 1 and 7 mean?", start: "just for hitting Send", each: "for each reply" },
       { kind: "replay", who: "ida", b: 9, m: -3, rule: "y = 9 − 3x", x: ["cookie", "cookies"], pic: "🍪", ask: "Ida bakes x cookies to say sorry. Then y pies are on her. What do 9 and −3 mean?", start: "before she bakes", each: "after each cookie" },
       { kind: "replay", who: "gary", by: 2, b: 4, m: 2, table: true, x: ["minute", "minutes"], pic: "⏰", ask: "Gary hums in the elevator. Nobody counted when he got in. How many pies was that?", start: "just for getting in", each: "for each minute" }
+    ] }
   ],
   spares: [
     { kind: "replay", who: "dana", b: 2, m: 5, x: ["photo", "photos"], pic: "📱", ask: "Dana showed x vacation photos and gets y pies. What do 5 and 2 mean?", start: "before the first photo", each: "for each photo" },

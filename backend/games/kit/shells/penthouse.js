@@ -125,7 +125,7 @@
         // what was done to this tower so far
         var z = did(d.s[i] - r.s[i], d.m[i] - r.m[i]), other = did(d.s[1 - i] - r.s[1 - i], d.m[1 - i] - r.m[1 - i]); if (z) s += K.txt(TX[i], 95.900, z, 4.200, help && z !== other ? '#ff9d66' : MINT);
       }
-      s += K.txt(50, 66, '=', 9, '#ffcf70');
+      { var odd = d.s[0] - r.s[0] !== d.s[1] - r.s[1] || d.m[0] - r.m[0] !== d.m[1] - r.m[1]; /* only one side was changed so far: nobody knows if they are still equal */ s += K.txt(50, 66, '=', 9, odd ? '#ff9d66' : '#ffcf70') + (odd ? K.txt(50, 57.5, '?', 6.5, '#ff9d66') : ''); }
       { s += D.rect(47, 113.200, 32, 11.600, '#14181f', 1.500, 'stroke="#ffcf70" stroke-width="' + (fin >= 0 ? 1 : 0.400) + '"') + K.txt(63, 121.300, 'x = ' + (d.x || '?') + (d.x ? ' m' : ''), 6.400, '#ffcf70'); if (help && d.x && fin >= 0) for (j = 0; j < d.s[fin]; j++) { var o = 1 - fin, top = GY - (j + 1) * d.x * MH; if (top > GY - d.m[o] * MH - 0.100) s += D.rect(TX[o] - TW / 2 - 0.600, top, TW + 1.200, d.x * MH, 'none', 0.300, 'stroke="#ffffff" stroke-width=".7"'); } }
       V.set(s);
     }

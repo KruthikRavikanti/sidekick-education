@@ -24,7 +24,7 @@
     s += o.mood === 'sleep' ? D.path('M' + (hx - 1.100) + ' -6.500q.5 .6 1 0M' + (hx + 0.200) + ' -6.500q.5 .6 1 0', 'none', 'stroke="#ffffff" stroke-width=".35"') : D.circ(hx - 0.550, -6.800, o.mood === 'wow' ? 0.900 : 0.650, '#ffffff') + D.circ(hx + 0.850, -6.800, o.mood === 'wow' ? 0.900 : 0.650, '#ffffff') + D.circ(hx - 0.450, -6.700, 0.320, INK) + D.circ(hx + 0.950, -6.700, 0.320, INK);
     if (o.cap) s += D.path('M' + (hx - 2.300) + ' -8q2.300 -1.400 4.600 0l-' + (f > 0 ? 4 : 1) + ' -4.200z', o.cap) + D.path('M' + (hx - 2.300) + ' -8q2.300 -1.400 4.600 0', 'none', 'stroke="#ffffff" stroke-width=".9"') + D.circ(hx - 1.700 * f, -12.300, 0.900, '#ffffff'); else s += D.path('M' + (hx - 0.900) + ' -8.500h.01M' + (hx + 0.500) + ' -8.700h.01', 'none', 'stroke="#ffffff" stroke-width="1.600"');
     if (o.num != null) s += K.txt(-0.700, -3.400, o.num, 4.300, '#7a3fc0');
-    return '<g transform="translate(' + r2(x) + ' ' + r2(y) + ') scale(' + r2(w / 11) + ') rotate(' + r2(o.turn || 0) + ')" ' + (o.more || '') + '>' + s + '</g>';
+    return '<g transform="translate(' + r2(x) + ' ' + r2(y) + ') scale(' + r2(w / 11) + ') rotate(' + r2(o.turn || 0) + ')">' + (o.more ? '<g ' + o.more + '>' + s + '</g>' : s) + '</g>';
   }
   // ---- Wim's head on his pillow. (x, y) is the middle of his face, about 26 wide at size 1. mood: awake, sleep, wow, hm. o.caps: how many sleepy caps he wears on top of his own
   function wim(x, y, s, mood, o) {
@@ -40,7 +40,7 @@
     t += D.oval(0, 4.300, 3, 2.300, '#f08f7a') + D.circ(-0.900, 3.600, 0.600, '#ffffff', 'opacity=".7"');
     t += zz ? D.oval(0, 9.600, 2, 1.700, '#8a3040') + (o.t ? D.circ(4 + Math.sin(o.t * 3) * 0.500, 6 - Math.abs(Math.sin(o.t * 2)) * 0.500, 1.500 + Math.abs(Math.sin(o.t * 2)) * 1.800, '#d8f1ff', 'opacity=".8" stroke="#ffffff" stroke-width=".3"') : '') : big ? D.oval(0, 10.200, 3, 2.700, '#8a3040') : D.path(half ? 'M-3 10h6' : 'M-3.500 10.500q3.500 -2 7 0', 'none', 'stroke="#8a3040" stroke-width="1.100"');
     for (i = 0; i < (o.caps || 0); i++) { var sw = Math.sin((o.t || 0) * 4 + i * 0.300) * i * 0.120; t += D.path('M' + r2(-5.500 + sw) + ' ' + r2(-13 - i * 2.100) + 'q5.500 -2.400 11 0l-3.500 -4.600q-2 -1.200 -4 0z', COL[i % 5]) + D.path('M' + r2(-5.500 + sw) + ' ' + r2(-13 - i * 2.100) + 'q5.500 -2.400 11 0', 'none', 'stroke="#ffffff" stroke-width="1"'); }
-    return '<g transform="translate(' + r2(x) + ' ' + r2(y) + ') scale(' + s + ')" ' + (o.more || '') + '>' + t + '</g>';
+    return '<g transform="translate(' + r2(x) + ' ' + r2(y) + ') scale(' + s + ')">' + (o.more ? '<g ' + o.more + '>' + t + '</g>' : t) + '</g>';
   }
   var cloud = function (x, y, t, big) { return D.path('M' + (x - 7) + ' ' + (y + 5) + 'h.01M' + (x + 7) + ' ' + (y + 5) + 'h.01M' + (x - 4) + ' ' + (y - 2) + 'h.01M' + (x + 4) + ' ' + (y - 2) + 'h.01M' + x + ' ' + (y + 3) + 'h.01', 'none', 'stroke="#ffffff" stroke-width="11"') + D.circ(x + 11, y + 11, 1.700, '#ffffff') + D.circ(x + 14, y + 14.500, 1, '#ffffff') + K.txt(x, y + 5.300, t, big || 10, INK); };
   var slate = function (x, y, a, b) { return D.rect(x - 21, y - 4.900, 42, b ? 16.500 : 10, '#8a5a34', 2) + D.rect(x - 19.800, y - 3.700, 39.600, b ? 14.100 : 7.600, '#2f5145', 1.200) + K.txt(x, y + 2.100, a, 6, '#ffffff') + (b ? K.txt(x, y + 8.800, b, 6, '#ffe08a') : ''); };

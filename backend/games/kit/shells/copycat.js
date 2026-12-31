@@ -31,7 +31,7 @@
     [-4.700, 4.700].forEach(function (e, k) { var q = k ? -1 : 1; if (yay) { t += D.path('M' + (e - 2) + ' -23q2 -2.800 4 0', 'none', 'stroke="' + INK + '" stroke-width="1"'); return; } t += D.circ(e, -23.400, wow ? 3.100 : 2.600, '#eaff9e') + D.oval(e + (o.look || 0), -23.300, wow ? 0.7 : 0.9, wow ? 1 : 2, INK); if (!wow) t += D.path('M' + (e - 3.200) + ' ' + (-23.900 - q * 1) + 'q3.200 -4 6.400 0l0 ' + q * 2 + 'z', '#e88d38') + D.line(e - 3, -23.900 - q, e + 3, -23.900 + q, INK, 0.7); });
     t += D.oval(-3, -18, 3.700, 2.700, '#fff3e0') + D.oval(3, -18, 3.700, 2.700, '#fff3e0') + D.path('M-1.300 -20.300h2.600l-1.300 1.600z', '#ff8fa0') + (wow ? D.oval(0, -16.400, 1.500, 1.900, '#7a2b3c') : D.path(yay ? 'M-3.400 -18q3.400 3.800 6.800 0' : 'M-2.800 -16.800q2.800 -1.700 5.600 0', yay ? '#7a2b3c' : 'none', 'stroke="' + INK + '" stroke-width=".6"')) + [-1, 1].map(function (k) { return D.line(k * 6, -18.300, k * 14, -19.500, '#fff3e0', 0.4) + D.line(k * 6, -17.300, k * 14, -16.500, '#fff3e0', 0.4); }).join('');
     if (o.hat) t += D.pic(o.hat, 0, -34, 9); if (o.paw) t += D.path('M-8 -13q-7 0 -11 ' + o.paw, 'none', 'stroke="#f59a45" stroke-width="4.600"') + D.circ(-19.500, -13 + o.paw, 2.700, '#fff3e0'); if (o.mug) t += D.pic('☕', 9.500, -9, 8);
-    return P.at(x, y, s, t, o.more);
+    return P.at(x, y, s, o.more ? '<g ' + o.more + '>' + t + '</g>' : t);
   };
   // a sheet of paper with n things in tidy rows of three. (x, y) is its middle, 15 wide and 18 tall
   var sheet = function (x, y, n, e, o) {
