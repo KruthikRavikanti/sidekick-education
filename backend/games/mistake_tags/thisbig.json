@@ -33,6 +33,12 @@
      "child": "1 meter",
      "answer": "1 centimeter",
      "check": ""
+    },
+    {
+     "problem": "Which unit is best to measure the length of the gym: inches or meters?",
+     "child": "inches",
+     "answer": "meters",
+     "check": ""
     }
    ]
   },
@@ -154,6 +160,12 @@
      "problem": "Sam's photo shows a bus that is 4 inches long. How long is the bus really, about?",
      "child": "4 inches",
      "answer": "40 feet",
+     "check": ""
+    },
+    {
+     "problem": "In the book the elephant is 6 cm tall. About how tall is a real elephant, 6 cm or 3 meters?",
+     "child": "6 cm",
+     "answer": "3 meters",
      "check": ""
     }
    ]

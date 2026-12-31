@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "bits", wide: 4, high: 4, who: "Gary" },
     { kind: "bits", wide: 6, high: 3, who: "Linda" },
-    { kind: "bits", wide: 5, high: 6, left: true, who: "Bruno", hint: "Fit all the cut bits first. Then count in rows." },
+    { kind: "bits", wide: 7, high: 4, left: true, done: true, who: "Bruno", ask: "Pelican counted 9 whole squares and poured 9 for Bruno. Mend it!", hint: "Did he forget some squares? Look at the slanted edge." },
     { kind: "bits", wide: 8, high: 6, still: true, who: "Grandpa Finn", hint: "Draw a box around the fin in your head. The fin is half of it." },
     { alt: [
       { kind: "bits", wide: 10, high: 6, still: true, who: "Colossal Carl" },
@@ -19,6 +19,8 @@ Sidekick.game(Sidekick.shell({
       { kind: "bits", wide: 8, high: 7, still: true, who: "Coach Mako" }] }
   ],
   spares: [
+    { kind: "bits", wide: 5, high: 6, left: true, who: "Bruno", hint: "Fit all the cut bits first. Then count in rows." },
+    { kind: "bits", wide: 6, high: 4, done: true, who: "Dora", ask: "Pelican counted 8 whole squares and poured 8 for Dora. Mend it!" },
     { kind: "bits", wide: 6, high: 6, who: "Pete" },
     { kind: "bits", wide: 8, high: 4, left: true, who: "Olga" },
     { kind: "bits", wide: 6, high: 4, who: "Vince" },

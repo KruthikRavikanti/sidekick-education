@@ -29,7 +29,7 @@
   // a churro: a line from (x, y), n units along (or down)
   var churro = function (x, y, n, down, o) {
     o = o || {}; var u = o.u || U, L = n * u, c = o.raw ? '#f3d99e' : '#d98a35', t = D.line(0, 0.900, L, 0.900, P.dark(c, 0.450), 3.200) + D.line(0, 0, L, 0, c, 3) + D.line(0.400, -0.700, L - 0.400, -0.700, P.light(c, 0.450), 0.700), i, d = ''; if (!o.raw) { for (i = 0; i < n * 5; i++) d += 'M' + f2((i + 0.300) * u / 5) + ' 1.100l1.300 -2.200'; t += D.path(d, 'none', 'stroke="#fff3d6" stroke-width=".5" opacity=".9"'); }
-    for (i = 1; i < n; i++) t += D.line(i * u, -2, i * u, 2, '#ffffff', 0.900); return '<g transform="translate(' + f2(x) + ' ' + f2(y) + ')' + (down ? ' rotate(90)' : '') + '" ' + (o.more || '') + '>' + t + '</g>';
+    for (i = 1; i < n; i++) t += D.line(i * u, -2, i * u, 2, '#ffffff', 0.900); return '<g transform="translate(' + f2(x) + ' ' + f2(y) + ')' + (down ? ' rotate(90)' : '') + '">' + (o.more ? '<g ' + o.more + '>' + t + '</g>' : t) + '</g>';
   };
 
   // ---------------------------------------------------------------- Cedric, seen from above. He follows a path like a train

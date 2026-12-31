@@ -52,11 +52,11 @@
         var r = G.r, i, c = ''; if (r.teen) return [r.n + ' is one ten and ' + r.teen + '.', { at: 1, say: 'One row. Now ' + r.teen + ' single ones.' }, { at: r.teen + 1, say: 'Ten and ' + r.teen + ': ' + r.n + '!' }]; if (r.job === 'pop') { for (i = 10; i <= r.n; i += 10) c += (c ? ', ' : '') + i; return [r.line ? 'Count the tens. The missing one is ' + r.n + '.' : r.n + ' means ' + r.n / 10 + ' tens.', { at: 1, say: 'Every row is one more ten.' }, { at: r.n / 10, say: c + '!' }]; }
         return [(r.at ? 'After ' + (r.n - 1) + ' comes ' + r.n + '.' : 'Before ' + (r.n + 1) + ' comes ' + r.n + '.'), 'The first hook makes tens: ' + r.a + '.', { at: 1, say: 'Then ' + (r.b ? r.b + ' more.' : '0 more.') + ' ' + r.n + '!' }];
       },
-      steps: function (G, slip) { var r = G.r; return r.teen ? (slip ? [{ tap: 'row', times: r.teen }] : [{ tap: 'row' }, { tap: 'one', times: r.teen }]) : r.job === 'pop' ? (slip ? (r.from ? [{ tap: 'row' }, { tap: 'undo' }].concat(r.t > r.from ? [{ tap: 'one', times: r.t - r.from }] : []) : [{ tap: 'row' }, { tap: 'one', times: r.n / 10 }]) : [{ tap: 'row', times: r.n / 10 - Math.floor(r.from / 10) }]) : [{ drag: 'd' + (slip ? r.b : r.a), to: 'h1' }, { drag: 'd' + (slip ? r.a : r.b), to: 'h2' }]; },
-      check: function (r, d) { return r.job === 'pop' ? d.b.length === r.n : d.l === r.a && d.r === r.b; },
+      steps: function (G, slip) { var r = G.r; return r.teen ? (slip ? [{ tap: 'row', times: r.teen }] : [{ tap: 'row' }, { tap: 'one', times: r.teen }]) : r.job === 'pop' ? (slip ? (r.from ? [{ tap: 'row' }, { tap: 'undo' }].concat(r.t > r.from ? [{ tap: 'one', times: r.t - r.from }] : []) : [{ tap: 'row' }, { tap: 'one', times: r.n / 10 }]) : [{ tap: 'row', times: r.n / 10 - Math.floor(r.from / 10) }]) : r.hung === 'right' && !G.demo ? [{ drag: 'd' + r.a, to: 'h2' }].concat(slip ? [] : [{ drag: 'd' + r.a, to: 'h1' }]) : [{ drag: 'd' + (slip ? r.b : r.a), to: 'h1' }, { drag: 'd' + (slip ? r.a : r.b), to: 'h2' }]; },
+      check: function (r, d) { return r.job === 'pop' ? d.b.length === r.n : d.l === r.a && d.r === r.b && (r.hung !== 'right' || !!(d.moved || d.went)); },
       trap: function (r, d) { return r.job === 'pop' ? d.b.length === r.t : d.l === r.b && d.r === r.a; },
       ready: function (r, d) { return r.job === 'pop' ? d.b.length > 0 : d.l >= 0 && d.r >= 0; },
-      scene: function (X) { return X.r.job === 'pop' ? pop(X) : machine(X); }
+      scene: function (X) { if (X.r.hung === 'right' && !X.demo) { var D0 = X.d, see = function (e) { if (!X.stage.el.isConnected) { document.removeEventListener('click', see, true); return; } if (e.target.closest && e.target.closest('.sk-check')) D0.went = true; }; document.addEventListener('click', see, true); } return X.r.job === 'pop' ? pop(X) : machine(X); }
     });
   });
 

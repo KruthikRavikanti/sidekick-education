@@ -13,9 +13,10 @@ Sidekick.game(Sidekick.shell({
     { dress: "3 + 4 x (7 - 5)" },
     { dress: "18 - (9 - 3) / 2" },
     { dress: "2 x [12 - (1 + 2) x 3]" },
-    { alt: [{ dress: "15 - (1 + 2) x 4" }, { dress: "17 - (10 - 8) x 4" }, { dress: "30 - (8 + 4) / 6" }] }
+    { alt: [{ dress: "15 - (1 + 2) x 4" }, { dress: "24 - (8 + 4) + 5", tag: "plus_before_minus" }, { dress: "30 - (8 + 4) / 6" }] }
   ],
   spares: [
+    { dress: "17 - (10 - 8) x 4" },
     { dress: "19 - (3 + 2) x 3" },
     { dress: "6 + 5 x (9 - 7)" },
     { dress: "25 - (9 + 6) / 5" },

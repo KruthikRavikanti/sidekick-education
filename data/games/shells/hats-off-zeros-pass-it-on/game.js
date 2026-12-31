@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "minus", a: 80004, b: 35268, done: true },
     { alt: [
       { kind: "minus", a: 70003, b: 46518 },
-      { kind: "minus", a: 40102, b: 18365, done: "right" },
+      { kind: "minus", a: 80457, b: 20134, plain: true, tag: "every_zero_is_nine" },
       { kind: "minus", a: 50000, b: 27384 }
     ] }
   ],
@@ -26,6 +26,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "lend", a: 20005 },
     { kind: "minus", a: 7000, b: 2846 },
     { kind: "minus", a: 9005, b: 3478 },
-    { kind: "minus", a: 3002, b: 1657 }
+    { kind: "minus", a: 3002, b: 1657 },
+    { kind: "minus", a: 40102, b: 18365, done: "right" }
   ]
 }));

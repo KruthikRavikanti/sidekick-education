@@ -8,8 +8,8 @@
        as: 'graph'              the pairs are dots on a small graph and not a table
      kind: 'pocket', dot: [4, 10], want: 1, food: 'taco'     the dot says 4 singers, 10 tacos. Drag it to what ONE singer gets, (1, 2.5). The trap keeps the 10: all four
                                 stuff 10 into their pocket, and the seams go.   want: 0      nobody is there: (0, 0)
-   Things for `food`: taco, donut, pretzel, cherry.
-   Round keys: kind; x (2 to 4 numbers from 1 to 8, going up), y (up to 20, y = kx + b with b from 0 to 7 and k in halves up to 6), as; dot (2 to 6 singers, up to 24), want, food;
+   Things for `food`: taco, donut, pretzel, cherry, dollar.
+   Round keys: kind; x (2 to 4 numbers from 1 to 8, going up), y (up to 20, y = kx + b with b from 0 to 7 and k in halves up to 6), as; dot (2 to 8 singers, up to 50), want, food;
                teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), knits (six emoji: what is on the sweater), rounds (3 to 6). */
 (function () {
@@ -20,7 +20,7 @@
     art: function (p) { var s = '', i, r = 5, c = ['#19a7b8', '#e0347d', '#ffffff', '#f7863b']; for (i = 0; i < 26; i++) { r = (r * 57 + 23) % 211; var x = (r * 7) % 100, y = (i * 29 + r) % p.T, k = i % 4, q = c[(i + r) % 4]; s += '<g opacity=".34" transform="translate(' + x + ' ' + y + ') rotate(' + r * 3 + ')">' + (k === 0 ? D.path('M-4 0l2 -2.400 2 2.400 2 -2.400 2 2.400', 'none', 'stroke="' + q + '" stroke-width="1"') : k === 1 ? D.poly([[0, -2], [2, 1.600], [-2, 1.600]], q) : k === 2 ? D.circ(0, 0, 1.700, 'none', 'stroke="' + q + '" stroke-width=".9"') : D.rect(-3, -0.600, 6, 1.200, q, 0.600)) + '</g>'; } return s; } });
   var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, f2 = function (v) { return Math.round(v * 100) / 100; }, half = function (v) { return v * 2 % 1 === 0; }, list = function (l) { return l.length < 2 ? String(l[0]) : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; };
   var tween = function (X, ms, fn, then) { var t0 = 0; if (fx.calm) { fn(1); if (then) then(); return; } var go = function (t) { if (!X.stage.el.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(go); else if (then) then(); }; window.requestAnimationFrame(go); };
-  var FOOD = { taco: ['🌮', 'taco', 'tacos'], donut: ['🍩', 'donut', 'donuts'], pretzel: ['🥨', 'pretzel', 'pretzels'], cherry: ['🍒', 'cherry', 'cherries'] }, some = function (n, f) { return n + ' ' + (n === 1 ? f[1] : f[2]); };
+  var FOOD = { taco: ['🌮', 'taco', 'tacos'], donut: ['🍩', 'donut', 'donuts'], pretzel: ['🥨', 'pretzel', 'pretzels'], cherry: ['🍒', 'cherry', 'cherries'], dollar: ['💵', 'dollar', 'dollars'] }, some = function (n, f) { return n + ' ' + (n === 1 ? f[1] : f[2]); };
 
   // ---- a singer: feet at (x, y), 33 tall. i: which one. part: 'legs' (under the sweater) or 'head' (above it). o: mood sing, wow, yay
   var SKIN = ['#f0c3a0', '#8d5a3b', '#e2ab82', '#5e3a26', '#c68a5e', '#f0c3a0'], HAIR = ['#f6d25a', '#1d1a22', '#7a3b1b', '#1d1a22', '#f4f1e6', '#b5482a'];
@@ -66,7 +66,7 @@
     },
     // ------------------------------------------------------------------ what one of them gets
     pocket: {
-      read: function (o, no) { var a = (o.dot || [])[0], b = (o.dot || [])[1], w = o.want; if (!int(a, 2, 6) || !int(b, 1, 24) || !half(b / a)) no('needs `dot`, 2 to 6 singers and a number up to 24 that gives whole or half things for one'); if (w !== 0 && w !== 1) no('needs `want`, 1 or 0'); if (o.food && !FOOD[o.food]) no('knows these: ' + Object.keys(FOOD).join(', ')); return { a: a, b: b, u: b / a, want: w, ans: w * b / a, f: FOOD[o.food || 'taco'], top: Math.ceil(b * 1.120 + 0.500), sort: w ? 'one' : 'none' }; },
+      read: function (o, no) { var a = (o.dot || [])[0], b = (o.dot || [])[1], w = o.want; if (!int(a, 2, 8) || !int(b, 1, 50) || !half(b / a)) no('needs `dot`, 2 to 8 singers and a number up to 50 that gives whole or half things for one'); if (w !== 0 && w !== 1) no('needs `want`, 1 or 0'); if (o.food && !FOOD[o.food]) no('knows these: ' + Object.keys(FOOD).join(', ')); return { a: a, b: b, u: b / a, want: w, ans: w * b / a, f: FOOD[o.food || 'taco'], top: Math.ceil(b * 1.120 + 0.500), sort: w ? 'one' : 'none' }; },
       data: function (r) { return { x: r.a, y: r.b }; }, action: function (r) { return r.want ? 'Fill the pockets' : 'Knock on the door'; }, height: 121,
       say: 'Drag the pink dot. Sideways: how many singers. Up and down: how much food.', ask: function (r) { return r.want ? r.a + ' singers, ' + some(r.b, r.f) + '. Show what ONE singer gets.' : 'Everybody has gone home. Show that on the graph.'; },
       win: function (r) { return r.want ? '(1, ' + r.u + ') means: one singer gets ' + some(r.u, r.f) + '. That is the unit rate.' : '(0, 0) means: no singers, no ' + r.f[2] + '.'; },
@@ -125,25 +125,25 @@
 
   // ==================================================================== a dot, and what it puts on the table
   function pocket(X, V) {
-    var r = X.r, d = X.d, st = X.stage, OX = 12, OY = 84, UX = 7, UY = 51 / r.top, run = 0, ph = 'set', eat = 0, e = r.f[0];
-    var back = function () { if (ph !== 'set') { run += 1; ph = 'set'; } }, set = function (x, y) { back(); if (x < 0 || x > 6 || y < 0 || y > r.top) { sound('no'); return; } var was = d.x; d.x = x; d.y = y; d.moved = true; sound(x !== was ? 'pop' : 'tick'); };
+    var r = X.r, d = X.d, st = X.stage, MX = Math.max(6, r.a), OX = 12, OY = 84, UX = 42 / MX, UY = 51 / r.top, FINE = r.top > 26 && r.ans % 1 === 0 ? 1 : 2, run = 0, ph = 'set', eat = 0, e = r.f[0];
+    var back = function () { if (ph !== 'set') { run += 1; ph = 'set'; } }, set = function (x, y) { back(); if (x < 0 || x > MX || y < 0 || y > r.top) { sound('no'); return; } var was = d.x; d.x = x; d.y = y; d.moved = true; sound(x !== was ? 'pop' : 'tick'); };
     X.key('fewer', '◀', 12, 17, false, 'One singer fewer', function () { set(d.x - 1, d.y); }, 5.600, 110, 11.500); X.key('moreX', '▶', 31, 17, false, 'One singer more', function () { set(d.x + 1, d.y); }, 5.600, 110, 11.500);
     X.key('down5', '−5', 55, 16, false, 'Five less', function () { set(d.x, Math.max(0, d.y - 5)); }, 4.800, 110, 11.500); X.key('down', '▼', 73, 16, false, 'Half a piece less', function () { set(d.x, d.y - 0.500); }, 5.200, 110, 11.500); X.key('upY', '▲', 91, 16, false, 'Half a piece more', function () { set(d.x, d.y + 0.500); }, 5.200, 110, 11.500);
-    K.touch(st, { x: 3, y: 27, w: 56, h: 66, z: 12, on: function () { return X.started() && !X.won() && ph === 'set'; }, value: function () { return d.x * 1000 + d.y * 2; }, want: function (px, py) { var x = Math.max(0, Math.min(6, Math.round((px - OX) / UX))), y = Math.max(0, Math.min(r.top, Math.round((OY - py) / UY * 2) / 2)); return x * 1000 + y * 2; }, set: function (v) { X.act(function () { set(Math.floor(v / 1000), v % 1000 / 2); })(); st.changed(); } });
-    var step = r.top > 14 ? 4 : r.top > 7 ? 2 : 1;
+    K.touch(st, { x: 3, y: 27, w: 56, h: 66, z: 12, on: function () { return X.started() && !X.won() && ph === 'set'; }, value: function () { return d.x * 1000 + d.y * 2; }, want: function (px, py) { var x = Math.max(0, Math.min(MX, Math.round((px - OX) / UX))), y = Math.max(0, Math.min(r.top, Math.round((OY - py) / UY * FINE) / FINE)); return x * 1000 + y * 2; }, set: function (v) { X.act(function () { set(Math.floor(v / 1000), v % 1000 / 2); })(); st.changed(); } });
+    var step = r.top > 30 ? 10 : r.top > 22 ? 5 : r.top > 14 ? 4 : r.top > 7 ? 2 : 1;
     function paint() {
       if (X.step() < 2) { V.set(''); return; }
       var s = '', i, won = X.won(), show = ph !== 'set', help = X.help || X.demo; ['fewer', 'moreX', 'down5', 'down', 'upY'].forEach(function (id) { var sp = st.sprites[id]; if (sp) { if (show) sp.hide(); else sp.show(); } });
       if (show) { V.set(r.want ? feast() : empty()); return; }
       // the graph
-      s += D.rect(3, 25.500, 56, 69, '#ffffff', 1.800, 'stroke="' + INK + '" stroke-width=".5"'); for (i = 1; i <= 6; i++) s += D.line(OX + i * UX, OY, OX + i * UX, OY - r.top * UY, '#ece7ef', 0.350) + K.txt(OX + i * UX, OY + 4.600, i, 3.700, TEAL); for (i = step; i <= r.top; i += step) s += D.line(OX, OY - i * UY, OX + 6.300 * UX, OY - i * UY, '#ece7ef', 0.350) + K.txt(OX - 1.200, OY - i * UY + 1.300, i, 3.700, PINK, 'end');
-      s += D.line(OX, OY, OX + 6.500 * UX, OY, INK, 0.600) + D.line(OX, OY, OX, OY - r.top * UY - 1.500, INK, 0.600) + K.txt(OX - 1.200, OY + 4.600, '0', 3.700, INK, 'end') + K.txt(OX + 3.300 * UX, OY + 9, 'singers', 3.800, TEAL) + K.txt(OX + 1.500, 29.800, r.f[2], 3.800, PINK, 'start');
+      s += D.rect(3, 25.500, 56, 69, '#ffffff', 1.800, 'stroke="' + INK + '" stroke-width=".5"'); for (i = 1; i <= MX; i++) s += D.line(OX + i * UX, OY, OX + i * UX, OY - r.top * UY, '#ece7ef', 0.350) + K.txt(OX + i * UX, OY + 4.600, i, 3.700, TEAL); for (i = step; i <= r.top; i += step) s += D.line(OX, OY - i * UY, OX + 44, OY - i * UY, '#ece7ef', 0.350) + K.txt(OX - 1.200, OY - i * UY + 1.300, i, 3.700, PINK, 'end');
+      s += D.line(OX, OY, OX + 45.500, OY, INK, 0.600) + D.line(OX, OY, OX, OY - r.top * UY - 1.500, INK, 0.600) + K.txt(OX - 1.200, OY + 4.600, '0', 3.700, INK, 'end') + K.txt(OX + 23, OY + 9, 'singers', 3.800, TEAL) + K.txt(OX + 1.500, 29.800, r.f[2], 3.800, PINK, 'start');
       if (help) s += D.line(OX, OY, OX + r.a * UX * 1.100, OY - r.b * UY * 1.100, '#19a7b8', 0.700, 'stroke-dasharray="1.600 1.200"');
       s += D.circ(OX + r.a * UX, OY - r.b * UY, 1.900, '#ffffff', 'stroke="' + INK + '" stroke-width=".7"') + (d.x === r.a && d.y === r.b ? '' : K.txt(OX + r.a * UX - 2.600, OY - r.b * UY - 1.300, '(' + r.a + ', ' + r.b + ')', 3.800, INK, 'end'));
       var x = OX + d.x * UX, y = OY - d.y * UY; s += D.line(OX, y, x, y, PINK, 0.600, 'stroke-dasharray="1.200 1"') + D.line(x, OY, x, y, TEAL, 0.600, 'stroke-dasharray="1.200 1"') + D.circ(x, y, 4.200, PINK, 'opacity=".22"') + D.circ(x, y, 2.500, PINK, 'stroke="#ffffff" stroke-width=".7"');
       // what the dot says, on a table
       s += D.rect(61, 25.500, 36, 69, '#fff6d8', 1.800, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(79, 32.500, d.x === 1 ? '1 singer' : d.x ? d.x + ' singers' : 'nobody', 4.900, TEAL) + K.txt(79, 38.500, some(d.y, r.f), 4.900, PINK); var gap = d.x ? Math.min(9, 31 / d.x) : 0; for (i = 0; i < d.x; i++) s += singer(79 + (i - (d.x - 1) / 2) * gap, 78, 0.780, i, 'head', {}); if (d.x) s += sweater(79 - d.x * gap / 2 - 1.500, 79 + d.x * gap / 2 + 1.500, 60, 9, Math.max(3, d.x * 2)); s += D.rect(62.500, 68.500, 33, 2, '#8a6238', 0.600) + D.rect(65, 70.500, 1.800, 16, '#8a6238') + D.rect(91, 70.500, 1.800, 16, '#8a6238') + D.oval(79, 87.500, 14, 0.001, 'none');
-      var z = d.y > 15 ? 4.400 : d.y > 8 ? 5.200 : 6.600; s += '<g>' + D.rect(63.500, 71.500, 31, 20.500, '#ffffff', 2, 'stroke="#d8c9a6" stroke-width=".5"') + (d.y ? heap(e, d.y, 79, 91.500, 29, z) : K.txt(79, 83.500, 'empty', 4, '#b7a98a')) + '</g>'; V.set(s);
+      var z = d.y > 28 ? 3.300 : d.y > 15 ? 4.400 : d.y > 8 ? 5.200 : 6.600; s += '<g>' + D.rect(63.500, 71.500, 31, 20.500, '#ffffff', 2, 'stroke="#d8c9a6" stroke-width=".5"') + (d.y ? heap(e, d.y, 79, 91.500, 29, z) : K.txt(79, 83.500, 'empty', 4, '#b7a98a')) + '</g>'; V.set(s);
     }
     // every singer gets that much, and the pockets have to hold it
     function feast() {

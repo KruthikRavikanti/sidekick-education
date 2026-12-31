@@ -2589,7 +2589,7 @@
   ],
   "shows": "A line has a length but covers nothing; an area is how many squares of one size cover the floor.",
   "bestFor": "what a square unit is, units or square units, same-size squares for an area",
-  "notFor": "side times side, perimeter, more than 14 squares, inches or centimeters",
+  "notFor": "side times side, perimeter, more than 15 squares, inches or centimeters",
   "swap": {
    "numbers": true,
    "story": true,
@@ -4810,7 +4810,7 @@
   ],
   "shows": "Ten hats make one bigger hat next door, and a 0 that passes one on keeps nine.",
   "bestFor": "adding and subtracting two big numbers column by column, borrowing across zeros",
-  "notFor": "numbers over 99,999, three numbers at once, decimals, sums with nothing to carry",
+  "notFor": "numbers over 99,999, three numbers at once, decimals",
   "swap": {
    "numbers": true,
    "story": true,
@@ -4823,7 +4823,8 @@
      "kind",
      "a",
      "b",
-     "done"
+     "done",
+     "plain"
     ],
     "actions": [
      "slide",
@@ -4848,7 +4849,8 @@
      "kind",
      "a",
      "b",
-     "done"
+     "done",
+     "plain"
     ],
     "actions": [
      "slide",
@@ -7580,7 +7582,7 @@
   ],
   "shows": "The number alone comes once, before anything is counted. The number with x comes again for every one.",
   "bestFor": "writing y = mx + b from a story, saying what both numbers mean",
-  "notFor": "starts over 12, rates over 6, fractions, graphs, two points or a table given",
+  "notFor": "fractions, graphs, two points; big numbers only when `by` divides both (20 and 15 with by: 5), a table only for x = 1, 2, 3",
   "swap": {
    "numbers": true,
    "story": true,
@@ -7596,7 +7598,8 @@
      "m",
      "x",
      "ask",
-     "thing"
+     "thing",
+     "by"
     ],
     "actions": [
      "paint",
@@ -7630,7 +7633,9 @@
      "start",
      "each",
      "rule",
-     "thing"
+     "thing",
+     "by",
+     "table"
     ],
     "actions": [
      "slide",
@@ -7968,8 +7973,8 @@
    "cinema"
   ],
   "shows": "A circle cut into wedges is half the rim long and one radius wide, and both formulas want the radius.",
-  "bestFor": "where πr² comes from, area and circumference from a radius or a diameter",
-  "notFor": "parts of a circle, radius over 12, finding the radius from the area",
+  "bestFor": "where πr² comes from, area and circumference of a circle from a radius or a diameter",
+  "notFor": "sectors, half circles, radius over 12, finding the radius from the area",
   "swap": {
    "numbers": true,
    "story": true,
@@ -8030,7 +8035,8 @@
     "keys": [
      "kind",
      "across",
-     "r"
+     "r",
+     "loaded"
     ],
     "actions": [
      "build",
@@ -8054,7 +8060,8 @@
     "keys": [
      "kind",
      "across",
-     "r"
+     "r",
+     "loaded"
     ],
     "actions": [
      "build",
@@ -8622,7 +8629,8 @@
      "next",
      "square",
      "guest",
-     "turn"
+     "turn",
+     "fix"
     ],
     "actions": [
      "turn"
@@ -8644,7 +8652,8 @@
      "next",
      "sofa",
      "guest",
-     "turn"
+     "turn",
+     "fix"
     ],
     "actions": [
      "turn"
@@ -8661,13 +8670,15 @@
     ]
    },
    "next": {
-    "does": "Set your own room so the guest next door gets the degrees needed. With `across`: fit a second guest straight across too.",
+    "does": "Set your own room so the guest next door gets the degrees needed, or (with `across`) the guest straight across, or both.",
     "keys": [
+     "kind",
      "next",
      "across",
      "guest",
      "guest2",
-     "turn"
+     "turn",
+     "fix"
     ],
     "actions": [
      "turn"
@@ -8899,7 +8910,7 @@
   ],
   "shows": "Ten ones are exactly as high as one ten, and two parts reach the height of the whole.",
   "bestFor": "adding two-digit numbers with a new ten, checking a take-away by adding",
-  "notFor": "sums over 91, sums without a new ten, three numbers, fractions, decimals",
+  "notFor": "sums over 91, a whole game of sums without a new ten (one is good), three numbers, fractions, decimals",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9002,7 +9013,7 @@
   ],
   "shows": "A stretch from 0 multiplies every place by the same number. Carrying the sweater adds, and then the pairs are not proportional.",
   "bestFor": "telling proportional tables and graphs from others, and reading (1, r)",
-  "notFor": "y over 24, curves, negative numbers, stretches over 6",
+  "notFor": "y over 50, curves, negative numbers, stretches over 6",
   "swap": {
    "numbers": true,
    "story": false,
@@ -9230,7 +9241,8 @@
      "high",
      "still",
      "left",
-     "who"
+     "who",
+     "done"
     ],
     "actions": [
      "drag",
@@ -9257,7 +9269,8 @@
      "high",
      "lean",
      "still",
-     "who"
+     "who",
+     "done"
     ],
     "actions": [
      "turn",
@@ -12299,7 +12312,7 @@
     ]
    },
    "band": {
-    "does": "Stretch an elastic around the part that must go first, so the sum gives the size.",
+    "does": "Stretch an elastic around the part that must go first, so the sum gives the size. The line may have 3 to 5 numbers, and the size may be right already without brackets.",
     "keys": [
      "band",
      "size"

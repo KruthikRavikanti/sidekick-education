@@ -4,8 +4,10 @@
    swing the glass (7.G.B.5-1). Only the child's own room has a number, so the number the guest needs has to be turned into it:
      next: 130                     the guest in the room next door needs 130: two rooms on one straight pane      answer 50
      next: 65, across: 115         two guests, one setting: next door and straight across an X                    answer 115
+     kind: 'next', across: 115     only the guest straight across: the twin of the child's room                   answer 115, slip: takes it from 180
      next: 62, square: true        both rooms share a square corner                                               answer 28
      next: 55, sofa: 90            three rooms on one straight pane, one is full of sofa                           answer 35
+     fix: true                     with any of these: the doorman already tried the slip and somebody is stuck. The child repairs it
                                    The slip: the room next door is thought to be the same size. The trap is `next` itself.
    open a feather (7.G.B.5-2). Peacocks stand at the hub. The child opens ONE feather to x degrees, and every feather in the door copies it:
      across: ['3x', 60]            vertical rooms are equal                    x = 20    slip: adds them to 180, x = 40
@@ -13,6 +15,7 @@
      corner: ['3x', 'x + 10']      rooms in a square corner make 90            x = 20    slip: sets them equal, x = 5
                                    A side is a feathers and a suitcase of b degrees: '3x', 'x + 60', '3x + 10', or only a number (a sofa). The shell works out both numbers.
    Round keys: the ones above; turn (how far the whole door is turned, in degrees), guest and guest2 ('gown' 'umbrella' 'accordion' 'pizza'); teach, ask, why, win, say, hint or hints, tag.
+   (`kind: 'next'` is only needed for the straight-across round, so that it is not taken for a feather round.)
    Limits: rooms from 20 to 160 degrees, x from 3 to 60, at most 5 feathers on a side, whole numbers.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), lost (six emoji), rounds (3 to 6). */
 (function () {
@@ -82,11 +85,12 @@
       like: function (r) { return r.kind; },
       read: function (o, name) {
         var no = function (t) { fail('revolvingdoor', name + ' ' + t); }, r = { turn: +o.turn || 0 }, i = 0, rel;
-        if (o.next) {
-          r.job = 'swing'; r.next = o.next; r.kind = o.square ? 'square' : o.sofa ? 'sofa' : Array.isArray(o.across) ? '' : o.across ? 'both' : 'next'; if (!r.kind) no('has two games in it. Use `next` or a feather round');
+        if (o.next || typeof o.across === 'number') {
+          var lone = !o.next; if (lone) o = Object.assign({}, o, { next: 180 - o.across });
+          r.job = 'swing'; r.next = o.next; r.kind = o.square ? 'square' : o.sofa ? 'sofa' : Array.isArray(o.across) ? '' : lone ? 'cross' : o.across ? 'both' : 'next'; if (!r.kind) no('has two games in it. Use `next` or a feather round');
           r.sofa = o.sofa || 0; r.all = o.square ? 90 : 180; r.ans = r.all - r.sofa - r.next; r.trap = r.next; r.lo = 5; r.hi = r.all - r.sofa - 5; if (r.next % 1 || r.sofa % 1 || r.ans < 20 || r.ans > 160 || r.next < 20 || r.ans === r.trap) no('needs rooms from 20 to 160 degrees, and `next` must not be the same as the answer'); if (r.trap > r.hi) no('has a trap that does not fit in the door');
           if (r.kind === 'both' && o.across !== r.ans) no('needs `across` ' + r.ans + ', the partner of `next` on the straight pane'); r.g = o.guest; r.g2 = o.guest2; if ([r.g, r.g2].some(function (g) { return g && !NAME[g]; })) no('has a guest nobody knows');
-          r.from = r.kind === 'square' ? 45 : r.kind === 'sofa' ? Math.round((180 - r.sofa) / 10) * 5 : 90; if (r.from === r.ans || r.from === r.trap) r.from += 10; return r;
+          r.from = r.kind === 'square' ? 45 : r.kind === 'sofa' ? Math.round((180 - r.sofa) / 10) * 5 : 90; if (r.from === r.ans || r.from === r.trap) r.from += 10; if (o.fix) { r.fix = true; r.from = r.trap; } return r;
         }
         rel = o.across ? 'across' : o.line ? 'line' : o.corner ? 'corner' : no('needs `next`, `across`, `line` or `corner`'); r.job = 'tail'; r.kind = rel; r.p = side(o[rel][0]); r.q = side(o[rel][1]); if (!r.p || !r.q || !r.p.a || r.p.a > 5 || r.q.a > 5) no("needs two sides like '3x', 'x + 30' or a number, feathers first");
         var add = function (all) { return (all - r.p.b - r.q.b) / (r.p.a + r.q.a); }, same = function () { return (r.q.b - r.p.b) / (r.p.a - r.q.a); }; r.ans = rel === 'across' ? same() : add(SUM[rel]); r.trap = rel === 'across' ? add(180) : same();
@@ -96,23 +100,24 @@
       data: function (G) { return { v: G.r.from }; },
       say: function (G) { return G.r.job === 'swing' ? 'Swing the glass until the guest will fit. Then turn the door.' : 'Open the gold feather to x. Every feather copies it.'; },
       ask: function (G) {
-        var r = G.r, g = who(G); if (r.kind === 'next') return 'The ' + NAME[g] + ' next door needs ' + r.next + '°. Set your room so it fits.'; if (r.kind === 'both') return 'The ' + NAME[g] + ' needs ' + r.next + '°, the ' + NAME[who2(G)] + ' ' + r.ans + '°. Fit both.';
+        var r = G.r, g = who(G); if (r.fix) return 'The doorman made your room ' + r.trap + '°. The ' + NAME[g] + ' needs ' + (r.kind === 'cross' ? r.ans : r.next) + '° and got stuck. Fix it.'; if (r.kind === 'cross') return 'The ' + NAME[g] + ' straight across needs ' + r.ans + '°. Set your room so it fits.'; if (r.kind === 'next') return 'The ' + NAME[g] + ' next door needs ' + r.next + '°. Set your room so it fits.'; if (r.kind === 'both') return 'The ' + NAME[g] + ' needs ' + r.next + '°, the ' + NAME[who2(G)] + ' ' + r.ans + '°. Fit both.';
         if (r.kind === 'square') return 'You share a square corner. The ' + NAME[g] + ' needs ' + r.next + '°.'; if (r.kind === 'sofa') return 'A sofa takes ' + r.sofa + '° of your side. The ' + NAME[g] + ' needs ' + r.next + '°.';
         if (!G.teach && !G.demo) return 'The tails are ' + write(r.p) + ' and ' + write(r.q) + '. How far does one feather open?';
         return r.kind === 'across' ? 'Straight across: ' + write(r.p) + ' and ' + write(r.q) + '. How far does one feather open?' : r.kind === 'line' ? 'One straight pane: ' + write(r.p) + ' and ' + write(r.q) + '. How far does one feather open?' : 'One square corner: ' + write(r.p) + ' and ' + write(r.q) + '. How far does one feather open?';
       },
       action: 'Turn the door',
-      win: function (G) { var r = G.r; if (r.job === 'swing') return r.kind === 'both' ? r.ans + '° + ' + r.next + '° = 180°. Straight across: ' + r.ans + '° again.' : (r.sofa ? r.sofa + '° + ' : '') + r.ans + '° + ' + r.next + '° = ' + r.all + '°. ' + (r.kind === 'square' ? 'Complementary.' : r.kind === 'sofa' ? 'One straight pane.' : 'Supplementary.'); return 'x = ' + r.ans + ': ' + r.w1 + '° and ' + r.w2 + '°. ' + (r.kind === 'across' ? 'Straight across, equal.' : 'Together ' + SUM[r.kind] + '°.'); },
-      why: function (G) { var r = G.r; if (r.job === 'swing') return r.kind === 'square' ? 'Next door is not a copy of your room. The two share 90°.' : r.kind === 'sofa' ? 'Next door is not a copy of your room. All three share 180°.' : 'Next door is not a copy of your room. Two rooms on one straight pane share 180°.'; return r.kind === 'across' ? 'Rooms straight across do not share 180°. They are the same size.' : 'These two rooms are side by side. They are not equal, they share ' + SUM[r.kind] + '°.'; },
-      tell: function (G, d) { var r = G.r; if (d.v === r.trap) return null; if (r.job === 'swing') { var n = r.all - r.sofa - d.v; return 'Next door got ' + n + '°. The ' + NAME[who(G)] + ' needs ' + r.next + '°.'; } var a = span(r.p, d.v), b = span(r.q, d.v); return r.kind === 'across' ? 'x = ' + d.v + ' gives ' + a + '° and ' + b + '°. Straight across must be equal.' : 'x = ' + d.v + ' gives ' + a + '° and ' + b + '°. That is ' + (a + b) + '°, not ' + SUM[r.kind] + '°.'; },
+      win: function (G) { var r = G.r; if (r.kind === 'cross') return 'Straight across: ' + r.ans + '° and ' + r.ans + '°. Vertical angles are equal.'; if (r.job === 'swing') return r.kind === 'both' ? r.ans + '° + ' + r.next + '° = 180°. Straight across: ' + r.ans + '° again.' : (r.sofa ? r.sofa + '° + ' : '') + r.ans + '° + ' + r.next + '° = ' + r.all + '°. ' + (r.kind === 'square' ? 'Complementary.' : r.kind === 'sofa' ? 'One straight pane.' : 'Supplementary.'); var one = write(r.p).replace('°', ''), two = write(r.q).replace('°', ''); return one + (r.kind === 'across' ? ' = ' + two : ' + ' + two + ' = ' + SUM[r.kind]) + ', so x = ' + r.ans + '. The rooms: ' + r.w1 + '° and ' + r.w2 + '°.'; },
+      why: function (G) { var r = G.r, one = r.p && write(r.p).replace('°', ''), two = r.q && write(r.q).replace('°', ''); if (r.kind === 'cross') return 'Straight across is the twin of your room. Nothing to take away.'; if (r.job === 'swing') return r.kind === 'square' ? 'Next door is not a copy of your room. The two share 90°.' : r.kind === 'sofa' ? 'Next door is not a copy of your room. All three share 180°.' : 'Next door is not a copy of your room. Two rooms on one straight pane share 180°.'; return r.kind === 'across' ? one + ' + ' + two + ' = 180? That is for side by side. Straight across is the same size.' : one + ' = ' + two + '? That is for straight across. Side by side they share ' + SUM[r.kind] + '°.'; },
+      tell: function (G, d) { var r = G.r; if (d.v === r.trap) return null; if (r.kind === 'cross') return 'Straight across got ' + d.v + '°, just like your room. The ' + NAME[who(G)] + ' needs ' + r.ans + '°.'; if (r.job === 'swing') { var n = r.all - r.sofa - d.v; return 'Next door got ' + n + '°. The ' + NAME[who(G)] + ' needs ' + r.next + '°.'; } var a = span(r.p, d.v), b = span(r.q, d.v); return r.kind === 'across' ? 'x = ' + d.v + ' gives ' + a + '° and ' + b + '°. Straight across must be equal.' : 'x = ' + d.v + ' gives ' + a + '° and ' + b + '°. That is ' + (a + b) + '°, not ' + SUM[r.kind] + '°.'; },
       how: function (G) { var r = G.r; return r.job === 'swing' ? ['You run the room with the number.', 'Swing the glass and the room next door changes too.'] : ['The gold feather opens x degrees.', 'Every other feather copies it when the door turns.']; },
       lesson: function (G) {
         var r = G.r, n = taps(r.ans - r.from), p = write(r.p || { a: 1 }), q = r.q && write(r.q);
+        if (r.kind === 'cross') return ['Two straight panes make an X. Straight across is the twin of your room.', { at: n, say: 'So your room is ' + r.ans + '° too.' }];
         if (r.job === 'swing') return [r.kind === 'square' ? 'Side by side in a square corner: together 90°.' : 'Side by side on one straight pane: together 180°.', { at: n, say: (r.sofa ? 'Take away the sofa and the ' + NAME[who(G)] + ': ' : 'Take away the ' + NAME[who(G)] + ': ') + r.all + ' − ' + (r.sofa ? r.sofa + ' − ' : '') + r.next + ' = ' + r.ans + '.' }].concat(r.kind === 'both' ? ['Straight across is the twin of your room: ' + r.ans + '°.'] : []);
         if (r.kind === 'across') return ['Two straight panes make an X. Straight across is equal.', 'So ' + p.replace('°', '') + ' = ' + q.replace('°', '') + '.', { at: n, say: r.q.a ? 'Take away ' + write({ a: r.q.a, b: 0 }) + (r.p.b ? ' and ' + r.p.b : '') + ' on both sides: ' + write({ a: r.p.a - r.q.a, b: 0 }) + ' = ' + (r.q.b - r.p.b) + '. x = ' + r.ans + '.' : 'x = ' + (r.p.b ? '(' + r.q.b + ' − ' + r.p.b + ')' : r.q.b) + ' ÷ ' + r.p.a + ' = ' + r.ans + '.' }];
         return ['Side by side ' + (r.kind === 'line' ? 'on one straight pane: together 180°.' : 'in a square corner: together 90°.'), 'So ' + p + ' + ' + q.replace('°', '') + ' = ' + SUM[r.kind] + '.', { at: n, say: write({ a: r.p.a + r.q.a, b: 0 }) + ' = ' + (SUM[r.kind] - r.p.b - r.q.b) + ', so x = ' + r.ans + '.' }];
       },
-      steps: function (G, slip) { var r = G.r, v = (slip ? r.trap : r.ans) - r.from, out = [], big = Math.floor(abs(v) / 10), one = abs(v) % 10; if (big) out.push({ tap: v < 0 ? 'less10' : 'more10', times: big }); if (one) out.push({ tap: v < 0 ? 'less' : 'more', times: one }); return out; },
+      steps: function (G, slip) { if (slip && G.r.fix) return [{ tap: 'more' }, { tap: 'less' }]; var r = G.r, v = (slip ? r.trap : r.ans) - r.from, out = [], big = Math.floor(abs(v) / 10), one = abs(v) % 10; if (big) out.push({ tap: v < 0 ? 'less10' : 'more10', times: big }); if (one) out.push({ tap: v < 0 ? 'less' : 'more', times: one }); return out; },
       check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.trap; }, ready: function (r, d) { return d.moved && (r.job === 'swing' || d.v > 0); },
       scene: scene
     });
@@ -121,7 +126,7 @@
   function who2(G) { var g = who(G); return G.r.g2 || GUESTS[(GUESTS.indexOf(g) + 1) % 4]; }
 
   function scene(X) {
-    var r = X.r, d = X.d, st = X.stage, G = X.G, V = K.view(X, 0, 24, 100, 78, 3, true), t0 = r.turn, swing = r.job === 'swing', g1 = swing ? who(G) : '', g2 = r.kind === 'both' ? who2(G) : '', open = -1, live = function () { return X.started() && !X.won(); }, spinning = 0, warm = 0;
+    var r = X.r, d = X.d, st = X.stage, G = X.G, V = K.view(X, 0, 24, 100, 78, 3, true), t0 = r.turn, swing = r.job === 'swing', g1 = swing && r.kind !== 'cross' ? who(G) : '', g2 = r.kind === 'both' ? who2(G) : r.kind === 'cross' ? who(G) : '', open = -1, live = function () { return X.started() && !X.won(); }, spinning = 0, warm = 0;
     var came = X.memo.came || (X.memo.came = []);
 
     /* ---- the warm-up: spin the door, and out flies what was lost */
@@ -138,7 +143,7 @@
     [['less10', '−10°', 13, -10, 'Ten degrees less'], ['less', '−1°', 37.6, -1, 'One degree less'], ['more', '+1°', 62.4, 1, 'One degree more'], ['more10', '+10°', 87, 10, 'Ten degrees more']].forEach(function (k) { X.key(k[0], k[1], k[2], 22.5, false, k[4], by(k[3]), 5, 111); });
     var aim = function (x, y) { return Math.atan2(CY - y, x - CX) / RAD - t0; }, near = function (a) { return ((a + 180) % 360 + 360) % 360 - 180; }, hold = null;
     K.touch(st, { x: 14, y: 29, w: 72, h: 65, z: 8, dir: 'turn', relative: true, on: live, at: function () { return open >= 0 ? null : pt(t0 + d.v, R - 7); },
-      start: function (p) { var a = aim(p[0], p[1]), far = Math.sqrt(Math.pow(p[0] - CX, 2) + Math.pow(p[1] - CY, 2)), e1 = near(a - d.v), full = swing && (r.kind === 'next' || r.kind === 'both'), e2 = near(a - d.v - 180); hold = far < 5 || far > R + 8 ? null : full && abs(e2) < abs(e1) ? e2 + 180 : e1; if (hold == null) K.nope(st, p[0], p[1]); },
+      start: function (p) { var a = aim(p[0], p[1]), far = Math.sqrt(Math.pow(p[0] - CX, 2) + Math.pow(p[1] - CY, 2)), e1 = near(a - d.v), full = swing && (r.kind === 'next' || r.kind === 'both' || r.kind === 'cross'), e2 = near(a - d.v - 180); hold = far < 5 || far > R + 8 ? null : full && abs(e2) < abs(e1) ? e2 + 180 : e1; if (hold == null) K.nope(st, p[0], p[1]); },
       value: function () { return hold == null ? NaN : d.v; }, want: function (x, y) { if (hold == null) return null; var v = d.v + near(aim(x, y) - hold - d.v); return clamp(Math.round(v / 5) * 5, r.lo, r.hi); }, set: function (v) { if (set(v)) { sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } } });
 
     /* ---- the rooms, as [from, to] */
@@ -160,6 +165,7 @@
     };
     var share = function () { var help = (X.demo || X.help || X.won()) && X.started(), s = ''; if (!help) return ''; var full = r.kind === 'square' || r.kind === 'corner' ? 90 : 180, o = { bg: '#1c7a66', line: '#0f5546', ink: '#ffffff', size: 3.6 };
       if (r.kind === 'across') { var q = tails(); return bow(t0 + q[0][0], t0 + q[0][1], R + 1.9, '#1c7a66', 1.3) + bow(t0 + q[1][0], t0 + q[1][1], R + 1.9, '#1c7a66', 1.3) + (X.won() ? '' : sign(t0 + (q[0][1] + 180) / 2, 'across: equal', o)); }
+      if (r.kind === 'cross') { var m = rooms(); return bow(t0 + m.me[0], t0 + m.me[1], R + 1.9, '#1c7a66', 1.3) + bow(t0 + m.across[0], t0 + m.across[1], R + 1.9, '#1c7a66', 1.3) + (X.won() ? '' : sign(mid(m.next), 'across: equal', o)); }
       s = bow(t0, t0 + full, R + 1.9, '#1c7a66', 1.3); return X.won() ? s : s + sign(swing && full === 180 && !r.sofa ? t0 + (d.v + 540) / 2 : t0 + full / 2 + 180, 'together ' + full + '°', o); };
 
     // the corner for x that is not taken by a sign
@@ -174,12 +180,12 @@
       s += '<g data-door="1">';
       if (swing) {
         q = rooms(); s += wedge(t0 + q.me[0], t0 + q.me[1], 2, R - 0.4, '#8fd9bf', 'opacity=".85"');
-        if (r.kind === 'square') s += palm(t0 + 135) + palm(t0 + 225) + palm(t0 + 315); else if (r.kind === 'sofa') s += couch(t0 + q.sofa[0], t0 + q.sofa[1], r.sofa + '°') + palm(t0 + 225) + palm(t0 + 315); else s += (g2 ? '' : palm(mid(q.across)));
-        var glassy = glass(t0, true) + (r.kind === 'square' ? glass(t0 + 90, true) + glass(t0 + x, false, true) : r.kind === 'sofa' ? glass(t0 + 180 - r.sofa, false) + glass(t0 + x, false, true) : glass(t0 + x, true, true)), jam = all && q.next[1] - q.next[0] < r.next || (all && g2 && x < r.ans);
-        var people = guest(g1, q.next, r.next, X.won() ? 1 : k) + (g2 ? guest(g2, q.across, r.ans, X.won() ? 1 : k) : ''); s += jam ? glassy + people : people + glassy;
+        if (r.kind === 'square') s += palm(t0 + 135) + palm(t0 + 225) + palm(t0 + 315); else if (r.kind === 'sofa') s += couch(t0 + q.sofa[0], t0 + q.sofa[1], r.sofa + '°') + palm(t0 + 225) + palm(t0 + 315); else s += (g2 ? '' : palm(mid(q.across))) + (g1 ? '' : palm(mid(q.next)) + palm(mid(q.next) + 180));
+        var glassy = glass(t0, true) + (r.kind === 'square' ? glass(t0 + 90, true) + glass(t0 + x, false, true) : r.kind === 'sofa' ? glass(t0 + 180 - r.sofa, false) + glass(t0 + x, false, true) : glass(t0 + x, true, true)), jam = all && g1 && q.next[1] - q.next[0] < r.next || (all && g2 && x < r.ans);
+        var people = (g1 ? guest(g1, q.next, r.next, X.won() ? 1 : k) : '') + (g2 ? guest(g2, q.across, r.ans, X.won() ? 1 : k) : ''); s += jam ? glassy + people : people + glassy;
         if (r.kind === 'square') { var z = 3.6, m = [pt(t0, z), pt(t0 + 45, z * 1.414), pt(t0 + 90, z)]; s += D.path('M' + xy(m[0]) + 'L' + xy(m[1]) + 'L' + xy(m[2]), 'none', 'stroke="#ffffff" stroke-width=".7"'); }
         s += hub() + '</g>'; var n = pt(mid(q.me), x < 26 ? 20.5 : 16.5); s += pill(n[0], n[1], x + '°', { size: 4.8, bg: '#16201d', ink: '#ffd86b' });
-        s += share() + sign(mid(q.next), 'needs ' + r.next + '°') + (g2 ? sign(mid(q.across), 'needs ' + r.ans + '°') : '');
+        s += share() + (g1 ? sign(mid(q.next), 'needs ' + r.next + '°') : '') + (g2 ? sign(mid(q.across), 'needs ' + r.ans + '°') : '');
       } else {
         q = tails(); var kk = X.won() ? 1 : k >= 0 ? k : shy ? -1 : 1, w1 = r.w1, over = kk > 0 && (r.p.a * x * kk > r.w1 - r.p.b + 0.01 || r.q.a * x * kk > r.w2 - r.q.b + 0.01);
         if (r.kind === 'across') s += palm(t0 + (w1 + 180) / 2) + palm(t0 + (w1 + 540) / 2); else if (r.kind === 'line') s += palm(t0 + 225) + palm(t0 + 315); else s += palm(t0 + 135) + palm(t0 + 225) + palm(t0 + 315);
@@ -196,14 +202,14 @@
       draw: draw,
       point: function () { if (open >= 0) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? pt(t0 + d.v + (swing ? 17 : 14), R - 11) : null; if (d.v === r.ans) return null; var v = r.ans - d.v; return abs(v) >= 10 ? [v < 0 ? 17 : 91, 118] : [v < 0 ? 41 : 66, 118]; },
       miss: function () {
-        var small, big; if (swing) { var n = r.all - r.sofa - d.v; small = n < r.next || (!!g2 && d.v < r.ans); big = !small; } else { small = r.p.a * d.v > r.w1 - r.p.b; big = !small; }
+        var small, big; if (swing) { var n = r.all - r.sofa - d.v; small = (!!g1 && n < r.next) || (!!g2 && d.v < r.ans); big = !small; } else { small = r.p.a * d.v > r.w1 - r.p.b; big = !small; }
         show(function () { if (X.won()) return; sound(small ? 'chop' : 'toot'); if (small) { fx.shake(st, 1); fx.boom(st, 'smoke', CX, CY - 10, { n: 10 }); } else if (swing) fx.boom(st, 'petal', CX, CY, { n: 16, colors: ['#ffffff', '#c9e8f5'] }); else fx.boom(st, 'petal', CX, CY - 6, { n: 26, colors: ['#1f9e6e', '#27c3b0', '#ffcf4a', '#f4ead2'] }); });
         X.say(swing ? small ? 'Jammed! The ' + NAME[g2 && d.v < r.ans ? g2 : g1] + ' is stuck in the glass.' : 'There is a draft in here. Hats are leaving.' : small ? 'Feathers through the glass! Somebody sneezed.' : 'A draft gets in. There go the feathers.');
         X.later(5200, shut);
       },
       begin: function () { draw(); },
       win: function () {
-        shut(); (swing ? [g1].concat(g2 ? [g2] : []) : ['bird0'].concat(r.q.a ? ['bird1'] : [])).forEach(function (g) { if (came.length < 12) came.push(g); });
+        shut(); (swing ? [g1, g2].filter(Boolean) : ['bird0'].concat(r.q.a ? ['bird1'] : [])).forEach(function (g) { if (came.length < 12) came.push(g); });
         show(function () { sound('ding'); fx.boom(st, 'spark', CX, CY, { n: 26 }); tween(X, 1500, function (k) { spinning = 720 * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); turnTo(spinning); }, function () { spinning = 0; turnTo(0); fx.boom(st, 'confetti', CX, CY, { n: 30 }); if (X.index === X.total - 1) fx.finale(X, ['#b5213f', '#d8a13a', '#1c7a66']); }); });
         X.say(X.index === X.total - 1 ? 'Everybody turns! The lobby is full.' : swing ? 'A perfect fit. Round we go.' : 'Every feather touches glass. Round we go.');
       }

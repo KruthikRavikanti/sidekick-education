@@ -3,7 +3,7 @@
   "title": "Underpants First: A Coat That Fits",
   "emoji": "🧥",
   "premise": "The mayor's coat comes out for a doll, or for a tent. Put the red elastic where it makes his size!",
-  "idea": "The child stretches a red elastic, a pair of brackets, around the part of a sum that must go first, so that the coat comes out in the size the mayor needs. Around a part that goes first anyway the elastic changes nothing, and the coat is still a tent or fits only a doll.",
+  "idea": "The child stretches a red elastic, a pair of brackets, around the part of a sum that must go first, so that the coat comes out in the size the mayor needs. Around a part that goes first anyway the elastic changes nothing, and the coat is still a tent or fits only a doll. Now and then the coat fits as it is, and then no elastic is needed.",
   "author": "Claude (shell)",
   "shell": "underpants",
   "mistake": "brackets_change_nothing"

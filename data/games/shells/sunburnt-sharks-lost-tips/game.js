@@ -12,13 +12,15 @@ Sidekick.game(Sidekick.shell({
     { kind: "swing", wide: 8, top: 4, high: 4, lean: 4, who: "Old Bob" },
     { kind: "swing", wide: 9, top: 5, high: 4, lean: 2, who: "Captain Ruth" },
     { kind: "swing", wide: 6, top: 6, high: 5, lean: 2, who: "Leaning Lena", hint: "This one leans over. What sticks out at the bottom is missing at the top." },
-    { kind: "swing", wide: 12, top: 6, high: 5, lean: 3, still: true, who: "Uncle Frank", hint: "Split it: a rectangle in the middle and a triangle at each end." },
+    { kind: "swing", wide: 9, top: 7, high: 5, lean: 0, still: true, done: true, who: "Uncle Frank", ask: "Pelican did 9 × 5 and poured 45 for Uncle Frank. Mend it!", hint: "Is this fin a full box? What is missing at the corner?" },
     { alt: [
       { kind: "swing", wide: 9, top: 3, high: 6, lean: 4, still: true, who: "Big Bertha" },
       { kind: "swing", wide: 10, top: 6, high: 6, lean: 0, still: true, who: "Professor Jaw" },
       { kind: "swing", wide: 8, top: 6, high: 6, lean: 2, still: true, who: "Quiet Quentin" }] }
   ],
   spares: [
+    { kind: "swing", wide: 12, top: 6, high: 5, lean: 3, still: true, who: "Uncle Frank", hint: "Split it: a rectangle in the middle and a triangle at each end." },
+    { kind: "swing", wide: 8, top: 6, high: 4, lean: 0, still: true, done: true, who: "Finny", ask: "Pelican did 8 × 4 and poured 32 for Finny. Mend it!" },
     { kind: "swing", wide: 7, top: 3, high: 4, lean: 4, who: "Tiny Tim" },
     { kind: "swing", wide: 9, top: 5, high: 6, lean: 0, who: "Hazel" },
     { kind: "swing", wide: 10, top: 6, high: 5, lean: 2, who: "Dr. Gill" },

@@ -12,15 +12,17 @@ Sidekick.game(Sidekick.shell({
     { kind: "pocket", dot: [3, 6], want: 1, food: "taco" },
     { kind: "pocket", dot: [4, 10], want: 1, food: "taco" },
     { kind: "pocket", dot: [5, 15], want: 0, food: "donut" },
-    { kind: "pocket", dot: [6, 3], want: 1, food: "pretzel" },
+    { kind: "pocket", dot: [8, 20], want: 1, food: "dollar" },
     { alt: [
       { kind: "pocket", dot: [4, 6], want: 1, food: "donut" },
       { kind: "pocket", dot: [2, 7], want: 1, food: "taco" },
-      { kind: "pocket", dot: [5, 20], want: 1, food: "cherry" }
+      { kind: "pocket", dot: [6, 42], want: 1, food: "dollar" }
     ] }
   ],
   spares: [
     { kind: "pocket", dot: [6, 18], want: 1, food: "cherry" },
+    { kind: "pocket", dot: [6, 3], want: 1, food: "pretzel" },
+    { kind: "pocket", dot: [5, 35], want: 1, food: "dollar" },
     { kind: "pocket", dot: [2, 9], want: 1, food: "donut" },
     { kind: "pocket", dot: [4, 12], want: 0, food: "taco" },
     { kind: "pocket", dot: [3, 9], want: 0, food: "pretzel" }

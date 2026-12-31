@@ -6,7 +6,7 @@
                     side starts to the right of the bottom's left end. Hold a corner and swing it round its pin until the fin is a neat box.
                     trap: the box around all of it, its whole width times high. That is far too much, and he looks like a snowman
      still: true    he is asleep: nothing can be moved, only worked out          left: true   (bits) the straight side is on the left
-     who: 'Gary'    whose fin it is
+     who: 'Gary'    whose fin it is             done: true   somebody else filled the bottle already, by the mistake. The child mends the amount (say who in the ask)
    Limits: boxes up to 14 wide and 7 high, whole numbers, and the answer must be whole and at most 70.
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toys (six emoji for the beach), rounds (3 to 6). */
@@ -34,7 +34,7 @@
   var tween = function (X, ms, fn, then) { var t0 = 0, dead = false; if (fx.calm || !window.requestAnimationFrame) { fn(1); if (then) then(); return function () {}; } var go = function (t) { if (dead || !X.stage.el.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(go); else if (then) then(); }; window.requestAnimationFrame(go); return function () { dead = true; }; };
 
   var read = function (o, no) {
-    var r = { kind: o.kind, wide: o.wide, high: o.high, still: !!o.still, left: !!o.left, who: o.who || 'Gary' }, tri = o.kind === 'bits'; if (!int(o.wide, 2, 14) || !int(o.high, 2, 7)) no('needs `wide` (2 to 14) and `high` (2 to 7)');
+    var r = { kind: o.kind, wide: o.wide, high: o.high, still: !!o.still, left: !!o.left, done: !!o.done, who: o.who || 'Gary' }, tri = o.kind === 'bits'; if (!int(o.wide, 2, 14) || !int(o.high, 2, 7)) no('needs `wide` (2 to 14) and `high` (2 to 7)');
     if (tri) { r.box = r.wide; r.shape = r.left ? [[0, 0], [r.wide, 0], [0, r.high]] : [[0, 0], [r.wide, 0], [r.wide, r.high]]; r.ans = r.wide * r.high / 2; }
     else {
       if (!int(o.top, 1, 14) || !int(o.lean, -8, 8)) no('needs `top` and `lean`'); r.top = o.top; r.lean = o.lean; var x0 = Math.min(0, o.lean), x1 = Math.max(o.wide, o.lean + o.top); r.box = x1 - x0; r.shape = [[-x0, 0], [o.wide - x0, 0], [o.lean + o.top - x0, r.high], [o.lean - x0, r.high]]; r.ans = (r.wide + r.top) / 2 * r.high; if (r.box > 14) no('is more than 14 wide');
@@ -71,10 +71,10 @@
     var moves = function (r) { return r.still ? 0 : r.kind === 'bits' ? r.pairs.length : r.sides.length; };
     return K.build('sharkscreen', spec, {
       picks: ['🛟', '🦆', '🍍', '⛱', '🍉', '🩴'], pickKey: 'toys', pickLabel: 'Take this to the beach', lines: ['What do you take to the beach?', 'Shake the bottle! Tap 3 times.'], intro: 'Pick something for the beach. Then shake the bottle.', host: '🏖️', hostLabel: 'The lifeguard', emoji: '🦈', done: 'Not one burnt fin today!', last: 'Last guest. He is asleep, so no help.', askSize: 4, cheerAt: [42, 40],
-      like: function (r) { return r.kind + (r.still ? 'still' : r.kind === 'swing' ? (r.wide === r.top ? 'para' : r.sides.length) : ''); },
+      like: function (r) { return r.kind + (r.done ? 'mend' : r.still ? 'still' : r.kind === 'swing' ? (r.wide === r.top ? 'para' : r.sides.length) : ''); },
       read: function (o, name) { var no = function (t) { fail('sharkscreen', name + ' ' + t); }; if (!/^(bits|swing)$/.test(o.kind)) no('needs `kind`: bits or swing'); return read(o, no); },
-      data: function () { return { n: 0, done: [] }; },
-      say: function (G) { var r = G.r; return r.still ? 'Work out the squares and fill the bottle.' : r.kind === 'bits' ? 'Drag two cut bits together to make a square. Then fill the bottle.' : 'Swing the corner round its pin. Then fill the bottle.'; },
+      data: function (G) { return { n: G.r.done ? G.r.trap : 0, done: [] }; },
+      say: function (G) { var r = G.r; return r.done ? 'Look at the fin. Pour in more or take some out.' : r.still ? 'Work out the squares and fill the bottle.' : r.kind === 'bits' ? 'Drag two cut bits together to make a square. Then fill the bottle.' : 'Swing the corner round its pin. Then fill the bottle.'; },
       ask: function (G) { var r = G.r; return r.still ? r.who + ' is asleep, hands off! How many blobs cover the fin?' : 'One blob covers one square. How many for ' + r.who + '’s fin?'; },
       action: 'Rub it in!',
       win: function (G) { var r = G.r; return r.kind === 'bits' ? 'Half of ' + r.wide + ' × ' + r.high + ' is ' + r.ans + '. The cut squares count too.' : 'As a neat box it is ' + tidyBox(r) + ' squares.'; },
@@ -85,7 +85,7 @@
         var r = G.r, m = moves(r); if (r.kind === 'bits') return r.still ? ['A box around the fin is ' + tidyBox(r) + ' squares.', { at: 2, say: 'The fin is half of the box, cut squares too: ' + r.ans + '.' }] : [r.whole + ' squares are whole. But the cut ones need cream too.', { at: 1, say: 'Two bits fit together. That makes 1 more square.' }, { at: m, say: 'All of it is ' + r.ans + ', half of ' + r.wide + ' × ' + r.high + '.' }];
         var one = r.wide === r.top ? 'What sticks out here is missing there.' : 'Halfway up, the fin is ' + r.mid + ' wide: between ' + r.wide + ' and ' + r.top + '.'; return r.still ? [one, { at: 2, say: 'With its corners swung in, it is a box: ' + tidyBox(r) + '.' }] : [one, { at: m, say: 'Now it is a neat box, ' + r.mid + ' wide and ' + r.high + ' high.' }, { at: m + 2, say: tidyBox(r) + '. So ' + r.ans + ' blobs.' }];
       },
-      steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans, out = []; if (!slip && moves(r)) out.push({ tap: 'fit', times: moves(r) }); if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },
+      steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans, out = []; if (r.done) return slip ? [{ tap: 'one' }, { tap: 'less' }] : [{ tap: v > r.trap ? 'one' : 'less', times: Math.abs(v - r.trap) }]; if (!slip && moves(r)) out.push({ tap: 'fit', times: moves(r) }); if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X) {
         var r = X.r, d = X.d, st = X.stage, bits = r.kind === 'bits', V = K.view(X, 0, 24, 100, 84, 3), V0 = K.view(X, 0, 24, 100, 84, 3, true), WL = 82, U = Math.min(7.5, 72 / r.box, 46 / r.high), OX = 39.5 - r.box * U / 2, BX = 90, B0 = 80, B1 = 38, CAP = 72, show = null, stop = null, hold = null, spin = {}, cx = OX + r.box * U / 2;

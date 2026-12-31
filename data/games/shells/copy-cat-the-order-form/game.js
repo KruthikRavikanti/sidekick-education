@@ -16,14 +16,14 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "form", n: 4, size: 6, what: "chick" },
       { kind: "form", n: 5, size: 4, what: "bug" },
-      { kind: "form", n: 3, size: 8, wrote: "right", what: "frog" }
+      { kind: "form", n: 3, size: 8, what: "frog" }
     ] }
   ],
   spares: [
     { kind: "form", n: 4, size: 2, what: "duck" },
     { kind: "form", n: 6, size: 1, what: "octopus" },
     { kind: "form", n: 5, size: 3, wrote: true, what: "bee" },
-    { kind: "form", n: 3, size: 9, what: "chick" },
+    { kind: "form", n: 3, size: 9, wrote: "right", what: "chick" },
     { kind: "form", n: 5, size: 1, what: "frog" },
     { kind: "form", n: 7, size: 1, what: "fish" },
     { kind: "form", n: 3, size: 0, what: "bee", ask: "These sheets are empty! What order makes them again?" },

@@ -16,13 +16,14 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "relay", set: "1/8 1/4 1/4 3/4 3/4", marks: "x" },
       { kind: "relay", set: "1/4 1/4 1/4 3/8 3/8 3/4", marks: "x" },
-      { kind: "relay", set: "1/8 1/8 1/2 1/2 1/2 3/4", marks: "x", sits: "right" }
+      { kind: "relay", set: "1/2 3/4 3/4", back: "1/8 1/8", marks: "x" }
     ] }
   ],
   spares: [
     { kind: "relay", set: "1/4 1/4 1/4 1/2" },
     { kind: "relay", set: "3/8 3/8 1/8", sits: true },
     { kind: "relay", set: "1/2 1/2 1/2", back: "1/4 1/4 1/4", marks: "x" },
-    { kind: "relay", set: "7/8 7/8", back: "1/8 1/8", marks: "x" }
+    { kind: "relay", set: "7/8 7/8", back: "1/8 1/8", marks: "x" },
+    { kind: "relay", set: "1/8 1/8 1/2 1/2", marks: "x", sits: "right" }
   ]
 }));

@@ -5,6 +5,7 @@ from fractions import Fraction
 from backend.games.mistakes import rule
 
 _LINE = r'supplement|straight (?:line|angle)|linear pair|(?:add(?:s)? (?:up )?to|sum (?:of|is)|total(?:s)?|make|have a sum of) 180'
+_FLAT = r'(?:same|one|a|flat|the) (?:straight|flat|level) (?:floor|ground|road|street|wall|table|board|path)|(?:other side|both sides) of'   # a ramp on the floor
 _CORNER = r'complement|right angle|square corner|(?:add(?:s)? (?:up )?to|sum (?:of|is)|total(?:s)?|make|have a sum of) 90'
 _ACROSS = r'vertical(?:ly)?\b|straight across|opposite angles?|across from'
 _CROSSING = r'(?:lines?|streets?|roads?) (?:cross|intersect|meet)|intersecting (?:lines|streets|roads)'
@@ -15,6 +16,8 @@ def _kind(w):
     if 'triangle' in w.text:
         return None
     found = {name for name, words in (('line', _LINE), ('corner', _CORNER), ('across', _ACROSS)) if re.search(words, w.text)}
+    if not found and re.search(r'straight', w.text) and re.search(_FLAT, w.text) and re.search(r'other side|next to|beside', w.text):
+        found = {'line'}
     if not found and re.search(_CROSSING, w.text) and re.search(r'next to|beside|adjacent|neighbou?r', w.text):
         found = {'line'}
     return found.pop() if len(found) == 1 else None
@@ -26,7 +29,9 @@ def _whole(kind):
 
 def _known(w):
     """The one angle the problem gives as a number. None with letters, or with more or fewer than one number."""
-    text = re.sub(r'(?:to|of|is|total|totals|make) (?:90|180)\b\s*(?:°|degrees?)?', ' ', w.text) if re.search(r'(?:add|sum|total)', w.text) else w.text
+    clean = re.sub(r'\bangles? \d(?:,? (?:and|&) (?:angle )?\d)?(?!\d)(?!\s*(?:°|degrees))', ' ', re.sub(r'\b([a-z]) ?= ?(?:\?|_+)', ' ', w.text))   # angle 1 and angle 2 are names
+    clean = re.sub(r'\b[a-z] ?= ?(?=\d+ ?°)', ' ', clean)
+    text = re.sub(r'(?:to|of|is|total|totals|make) (?:90|180)\b\s*(?:°|degrees?)?', ' ', clean) if re.search(r'(?:add|sum|total)', w.text) else clean
     if re.search(r'\d\s*[a-z]\b|\b[b-hj-z]\s*[+=-]|\bfind [b-z]\b', text):
         return None
     found = re.findall(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.]*\d)', text)
@@ -45,11 +50,16 @@ def _(w):
 @rule('next_door_is_equal')
 def _(w):
     whole, known = _whole(_kind(w)), _known(w)
+    if not re.search(r'line|straight|side by side|next to|beside|adjacent|neighbou?r|share|linear pair|corner|right angle|form|make|cross|intersect', w.text): return False   # only "supplementary": the number may just be copied
     return bool(whole) and known is not None and known * 2 != whole and w.says(known)
 
 
 @rule('forgets_what_is_given')
 def _(w):
+    if 'triangle' not in w.text and re.search(_LINE, w.text):   # a straight line with something on it already
+        spot, plus = [int(n) for n in re.findall(r'(\d+) ?(?:°|degrees)', w.text) if int(n) not in (90, 180)], re.search(r'\([a-z] ?\+ ?(\d+)\) ?°?', w.text)
+        if plus and len(spot) == 1 and w.right == 180 - spot[0] - int(plus[1]): return w.says(180 - spot[0])
+        return len(spot) == 1 and bool(re.search(r'right angle|\b90\b', w.text)) and w.right == 90 - spot[0] and w.says(180 - spot[0])
     if 'triangle' not in w.text:
         return False
     found = [int(n) for n in re.findall(r'(\d+)\s*(?:°|degrees?)', w.text) if int(n) != 90]

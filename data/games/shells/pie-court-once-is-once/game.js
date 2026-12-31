@@ -14,7 +14,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "wheel", who: "moe", b: 9, m: -2, x: ["sorry", "sorries"], ask: "Moe walks in with 9 pies on him. Every sorry wipes off 2.", hint: "Does a sorry put pies on Moe, or take them off?" },
     { kind: "wheel", who: "lou", thing: "coin", b: 4, m: 3, x: ["hour", "hours"], ask: "Lou fixes the pie pipes. $4 to show up, then $6 for every 2 hours.", hint: "The wheel turns once for each hour. How much is one hour?", end: "Paid in full, and in the face." },
     { alt: [
-      { kind: "wheel", who: "bea", b: 7, m: 2, x: ["song", "songs"], ask: "Bea played music on the bus. 8 pies for every 4 songs, and 7 for getting on." },
+      { kind: "wheel", who: "lou", thing: "coin", by: 10, b: 5, m: 2, x: ["hour", "hours"], ask: "Lou rents out his pie van. $50 for the key, and $20 for every hour." },
       { kind: "wheel", who: "ida", b: 10, m: -3, x: ["cookie", "cookies"], ask: "Ida ate the last cookie. She has 10 pies on her. Every cookie she bakes wipes off 3." },
       { kind: "wheel", who: "ida", b: 2, m: 4, x: ["minute", "minutes"], ask: "Ida walks slowly in a narrow hall. 4 pies a minute, plus 2 for humming." }] }
   ],

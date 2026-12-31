@@ -1,6 +1,7 @@
 /* Sidekick game shell: thisbig. THIS Big: one beach, crabs with rubber arms who brag, and big things on holiday. It sits on core.js, look.js, pieces.js.
      brag: [[9, 'in'], [2, 'ft']]            two or three crabs say how long their fish was. Pull the claws of each one apart until they show it. Everything
-                                             is to scale (one inch is 2 units), and the button, the shoe and the bat below too. Units: in, ft, yd, cm, m, 1 inch to 42 inches.
+                                             is to scale (one inch is 2 units, less when somebody is longer than 42 inches), and the button, the shoe and the bat
+                                             below too. Units: in, ft, yd, cm, m, 2 inches to 10 feet (3 m), the longest at most 40 times the shortest.
                                              The trap makes itself: the crab with the bigger NUMBER gets the wider arms. So a small number of big units must be in it
      towel: 'couch', photo: [3, 'in']        a thing comes to lie in the sun. Pull its towel: the farther, the more the whole beach zooms out. How long is the REAL
                                              one? Things: couch car bus bathtub guitar bed crayon pencil toothbrush shoe.     trap: as long as in the photo
@@ -70,10 +71,10 @@
     // ------------------------------------------------------------------ 9 inches against 2 feet
     brag: {
       read: function (o, no) {
-        var q = o.brag, n; if (!Array.isArray(q) || q.length < 2 || q.length > 3 || !q.every(ok)) no('needs `brag`: 2 or 3 lengths such as [9, "in"] or [2, "ft"]'); n = q.map(long); if (n.some(function (v) { return v < 1.900 || v > 42; })) no('needs lengths from 2 inches to 42 inches');
+        var q = o.brag, n; if (!Array.isArray(q) || q.length < 2 || q.length > 3 || !q.every(ok)) no('needs `brag`: 2 or 3 lengths such as [9, "in"] or [2, "ft"]'); n = q.map(long); if (n.some(function (v) { return v < 1.900 || v > 121; }) || Math.max.apply(null, n) > 40 * Math.min.apply(null, n)) no('needs lengths from 2 inches to 10 feet, the longest at most 40 times the shortest');
         n.forEach(function (v, i) { var a = range(v); if (a[0] <= 5 && a[1] >= 5) no('has a fish as long as the claws are open at the start (5 inches)'); n.forEach(function (w, j) { if (j > i && !(a[1] < range(w)[0] || range(w)[1] < a[0])) no('has two fish that are too much alike'); }); });
         var up = n.slice().sort(function (a, b) { return a - b; }), t = q.map(function (c) { return q.filter(function (e) { return e[0] < c[0]; }).length; }); if (q.some(function (a, i) { return q.some(function (b, j) { return i !== j && a[0] === b[0]; }); })) no('needs numbers that differ');
-        t = t.map(function (k) { return up[k]; }); if (!t.some(function (v, i) { return v !== n[i]; })) no('has no trap: a small number of big units must be longer than a big number of small units'); return { n: n, t: t };
+        t = t.map(function (k) { return up[k]; }); if (!t.some(function (v, i) { return v !== n[i]; })) no('has no trap: a small number of big units must be longer than a big number of small units'); return { n: n, t: t, u: Math.min(2, 84 / Math.max.apply(null, n)), far: Math.max(42, Math.ceil(Math.max.apply(null, n))) };
       },
       data: function (r) { return { g: r.brag.map(function () { return 5; }), did: r.brag.map(function () { return 0; }) }; },
       say: function () { return 'Pull the claws apart, as far as each crab says. Everybody!'; }, ask: function (r) { return r.brag.length > 2 ? 'My fish was THIS big! Show all three.' : 'My fish was THIS big! Show it for both.'; }, action: function () { return 'Call the fish!'; },
@@ -82,7 +83,7 @@
       why: function (r) { var q = KIND.brag.sly(r), a = r.brag[q[0]], b = r.brag[q[1]]; return a[0] + ' is the bigger number, but ' + WORD[a[1]][1] + ' are tiny. ' + name(b) + ' is longer!'; },
       tell: function (r, d) { var i; if (KIND.brag.trap(r, d)) return null; for (i = 0; i < r.n.length; i++) if (!near(d.g[i], r.n[i])) return name(r.brag[i]) + ' is ' + (d.g[i] > r.n[i] * 1.700 ? 'much shorter' : d.g[i] > r.n[i] ? 'a bit shorter' : d.g[i] < r.n[i] / 1.700 ? 'much longer' : 'a bit longer') + ' than that.'; return null; },
       how: function (r) { return ['Pull a claw. The other one goes along.', { at: 1, say: 'Now the next crab. Then call the fish!' }]; },
-      lesson: function (r) { var cm = r.brag.some(function (q) { return q[1] === 'cm' || q[1] === 'm'; }), out = [cm ? 'A meter is a long bat. A centimeter is a ladybug.' : 'A foot is a big shoe. An inch is only a button.'], q = KIND.brag.sly(r); r.brag.forEach(function (b, i) { if (i < 2) out.push({ at: i + 1, say: name(b) + ': ' + (b[1] === 'in' || b[1] === 'cm' ? (b[0] < 7 ? 'that is tiny.' : 'small ones, side by side.') : b[1] === 'ft' ? (b[0] === 1 ? 'one big shoe.' : b[0] + ' big shoes in a row.') : 'as long as the bat.') }); }); out[2] = { at: r.brag.length, say: name(r.brag[q[1]]) + ' beats ' + name(r.brag[q[0]]) + '!' }; return out; },
+      lesson: function (r) { var cm = r.brag.some(function (q) { return q[1] === 'cm' || q[1] === 'm'; }), out = [cm ? 'A meter is a long bat. A centimeter is a ladybug.' : 'A foot is a big shoe. An inch is only a button.'], q = KIND.brag.sly(r); r.brag.forEach(function (b, i) { if (i < 2) out.push({ at: i + 1, say: name(b) + ': ' + (b[1] === 'in' || b[1] === 'cm' ? (b[0] < 7 ? 'that is tiny.' : 'small ones, side by side.') : b[1] === 'ft' ? (b[0] === 1 ? 'one big shoe.' : b[0] + ' big shoes in a row.') : b[0] === 1 ? 'as long as the bat.' : b[0] + ' bats in a row.') }); }); out[2] = { at: r.brag.length, say: name(r.brag[q[1]]) + ' beats ' + name(r.brag[q[0]]) + '!' }; return out; },
       steps: function (r, slip) { return (slip ? r.t : r.n).map(function (v, i) { return { tap: 'c' + i + '_' + Math.round(v) }; }); },
       check: function (r, d) { return r.n.every(function (v, i) { return near(d.g[i], v); }); }, trap: function (r, d) { return r.n.some(function (v, i) { return r.n.some(function (w, j) { return r.brag[i][0] > r.brag[j][0] && v < w && d.g[i] > d.g[j]; }); }); }, ready: function (r, d) { return d.did.every(Boolean); },
       height: function (r) { return r.brag.length > 2 ? 125 : 114; }
@@ -126,19 +127,19 @@
 
   // ================================================================== the bragging crabs
   function brag(X) {
-    var r = X.r, d = X.d, st = X.stage, N = r.brag.length, V = K.view(X, 0, 24, 100, 104, 3), out = false, ROW = N > 2 ? [30, 52.500, 75] : [35, 61], B = N > 2 ? 114.500 : 103, metric = r.brag.some(function (q) { return q[1] === 'cm' || q[1] === 'm'; });
+    var r = X.r, d = X.d, st = X.stage, N = r.brag.length, V = K.view(X, 0, 24, 100, 104, 3), out = false, ROW = N > 2 ? [30, 52.500, 75] : [35, 61], B = N > 2 ? 114.500 : 103, metric = r.brag.some(function (q) { return q[1] === 'cm' || q[1] === 'm'; }), U = r.u, half = U / 2;
     var tidy = function () { if (out) { out = false; X.say(X.askFor()); } }, put = function (i, v) { tidy(); if (v === d.g[i] && d.did[i]) return; sound(v > d.g[i] ? 'tick' : 'pop'); d.g[i] = v; d.did[i] = 1; d.moved = true; };
     ROW.forEach(function (y, i) {
-      var all = {}; [r.n[i], r.t[i], 3, 9, 12, 18, 24, 30, 36, 42].concat(r.n, r.t).forEach(function (v) { all[Math.round(v)] = 1; }); Object.keys(all).forEach(function (v) { v = +v; K.hot(X, 'c' + i + '_' + v, 50 + v, y, 9.600, 9.600, WHO[i] + ', claws at size ' + v, function () { put(i, v); }, 6); });
-      K.touch(st, { x: 1, y: y - 7.500, w: 98, h: 20, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -1 : d.g[i]; }, want: function (x) { return Math.max(1, Math.min(42, Math.round(Math.abs(x - 50)))); }, set: function (v) { X.wave += 1; put(i, v); X.draw(); st.changed(); } });
+      var all = {}; [r.n[i], r.t[i], 3, 9, 12, 18, 24, 30, 36, 42].concat(r.n, r.t).forEach(function (v) { all[Math.round(v)] = 1; }); Object.keys(all).forEach(function (v) { v = +v; K.hot(X, 'c' + i + '_' + v, 50 + v * half, y, 9.600, 9.600, WHO[i] + ', claws at size ' + v, function () { put(i, v); }, 6); });
+      K.touch(st, { x: 1, y: y - 7.500, w: 98, h: 20, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -1 : d.g[i]; }, want: function (x) { return Math.max(1, Math.min(r.far, Math.round(Math.abs(x - 50) / half))); }, set: function (v) { X.wave += 1; put(i, v); X.draw(); st.changed(); } });
     });
     // what one of them looks like, laid between the claws: shoes, buttons, or the bat
-    var proof = function (q, y) { var x = 50 - long(q), i, s = '', u = q[1]; if (u === 'in' || u === 'cm') for (i = 0; i < q[0]; i++) s += D.rect(x + i * 2 * INCH[u], y + 3, 2 * INCH[u], 2.200, i % 2 ? '#ffffff' : '#4d9de0', 0, 'stroke="#2b6ea6" stroke-width=".25"'); else if (u === 'ft') for (i = 0; i < q[0]; i++) s += P.at(x + i * 24, y + 5.500, 1, '<g transform="scale(1 .55)">' + shoe(0, 0, 2) + '</g>'); else s += bat(x, y + 5, 2 * INCH[u] / 36 * q[0]); return '<g opacity=".95">' + s + '</g>'; };
+    var proof = function (q, y) { var x = 50 - long(q) * half, i, s = '', u = q[1]; if (u === 'in' || u === 'cm') for (i = 0; i < q[0]; i++) s += D.rect(x + i * U * INCH[u], y + 3, U * INCH[u], 2.200, i % 2 ? '#ffffff' : '#4d9de0', 0, 'stroke="#2b6ea6" stroke-width=".25"'); else if (u === 'ft') for (i = 0; i < q[0]; i++) s += P.at(x + i * 12 * U, y + 5.500, 1, '<g transform="scale(1 .55)">' + shoe(0, 0, U) + '</g>'); else for (i = 0; i < q[0]; i++) s += bat(x + i * U * INCH[u], y + 5, U * INCH[u] / 36); return '<g opacity=".95">' + s + '</g>'; };
     return {
       draw: function () {
         if (X.step() < 2) { V.set(''); return; } var s = '', show = out || X.won(), names = X.teach >= 1 || X.help || X.demo, top = 0, i; for (i = 1; i < N; i++) if (d.g[i] > d.g[top]) top = i;
         ROW.forEach(function (y, i) {
-          var g = d.g[i] * 2, l = r.n[i] * 2, c = SHELL[i], fits = near(d.g[i], r.n[i]), mood = !show ? (d.did[i] ? 'brag' : 'happy') : fits ? 'love' : g > l ? 'wow' : 'dizzy', t = name(r.brag[i]), w = Math.min(38, t.length * 2.650 + 6);
+          var g = d.g[i] * U, l = r.n[i] * U, c = SHELL[i], fits = near(d.g[i], r.n[i]), mood = !show ? (d.did[i] ? 'brag' : 'happy') : fits ? 'love' : g > l ? 'wow' : 'dizzy', t = name(r.brag[i]), w = Math.min(38, t.length * 2.650 + 6);
           s += D.oval(50, y + 16.200, 13, 1.100, 'rgba(120,70,20,.25)');
           if (!show) s += D.rect(50 - g / 2, y - 0.900, g, 1.800, '#ffffff', 0.900, 'opacity=".5"') + (d.did[i] ? '' : D.path('M' + (50 - g / 2 - 8) + ' ' + (y - 3) + 'l-3 3 3 3M' + (50 + g / 2 + 8) + ' ' + (y - 3) + 'l3 3 -3 3', 'none', 'stroke="#ffffff" stroke-width="1.500" class="k-glow"'));
           s += crab(50, y, g, i, mood);
@@ -152,10 +153,10 @@
         });
         // the three things everybody knows, to scale
         var tag = function (x, y, t) { return names ? D.text(x, y, t, 3.700, INK, 'middle', '#fff3d6') : ''; };
-        if (metric) s += bat(10.600, B + 1, 2 * 39.37 / 36) + tag(50, B + 5.400, '1 meter') + stick(28, B - 8, 2) + tag(47, B - 8, '10 centimeters'.replace('centimeters', 'cm')) + bug(64, B - 8, 2) + tag(72, B - 8, '1 cm'); else s += bat(14, B + 1, 2) + tag(50, B + 5.400, '1 yard, a bat') + shoe(14, B - 7, 2) + tag(48, B - 8, '1 foot') + button(66, B - 7, 2) + tag(76, B - 8, '1 inch');
+        if (metric) s += bat(50 - 39.37 * half, B + 1, U * 39.37 / 36) + tag(50, B + 5.400, '1 meter') + stick(28, B - 8, U) + tag(47, B - 8, '10 centimeters'.replace('centimeters', 'cm')) + bug(64, B - 8, U) + tag(72, B - 8, '1 cm'); else s += bat(50 - 36 * half, B + 1, U) + tag(50, B + 5.400, '1 yard, a bat') + shoe(38 - 12 * U, B - 7, U) + tag(48, B - 8, '1 foot') + button(66, B - 7, U) + tag(76, B - 8, '1 inch');
         V.set(s);
       },
-      point: function () { var i; if (out) return null; if (!X.help && !X.demo) { i = d.did.indexOf(0); return X.teach >= 1 && i === 0 ? [58, ROW[0] + 3] : null; } for (i = 0; i < N; i++) if (!near(d.g[i], r.n[i])) return [51 + r.n[i], ROW[i] + 3]; return null; },
+      point: function () { var i; if (out) return null; if (!X.help && !X.demo) { i = d.did.indexOf(0); return X.teach >= 1 && i === 0 ? [58, ROW[0] + 3] : null; } for (i = 0; i < N; i++) if (!near(d.g[i], r.n[i])) return [51 + r.n[i] * half, ROW[i] + 3]; return null; },
       miss: function () { out = true; X.say('Splash! Here come the fish. Do they fit?'); fx.shake(st, 0.800); sound('toot'); ROW.forEach(function (y, i) { X.sk.after(i * 220, function () { fx.boom(st, 'splash', 50, y, { n: 14 }); }); }); X.later(6500, function () { tidy(); }); },
       win: function () { X.say(['It really was THIS big!', 'A hug for every fish!', 'Nobody was fibbing today!'][X.index % 3]); ROW.forEach(function (y, i) { X.sk.after(i * 260, function () { sound('ding'); fx.boom(st, 'splash', 50, y, { n: 16 }); }); }); if (X.solo) fx.finale(X, ['#f0523d', '#ffd23f', '#38b2d8', '#9b62d6']); }
     };

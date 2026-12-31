@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "carpet", r: 6, wide: true, pi: true },
       { kind: "carpet", r: 8, wide: true, pi: true },
-      { kind: "carpet", r: 10, wide: true, pi: true }
+      { kind: "trim", r: 10, pi: true }
     ] }
   ],
   spares: [
@@ -24,7 +24,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "carpet", r: 7 },
     { kind: "carpet", r: 11, wide: true },
     { kind: "carpet", r: 1, wide: true },
-    { kind: "trim", r: 10 },
+    { kind: "carpet", r: 10, wide: true, pi: true },
     { kind: "trim", r: 7 },
     { kind: "carpet", r: 12, wide: true, pi: true },
     { kind: "carpet", r: 4, wide: true, pi: true }

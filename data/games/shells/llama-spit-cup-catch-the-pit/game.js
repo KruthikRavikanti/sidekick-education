@@ -16,12 +16,12 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "plot", set: "1/4 7/8 1/2 1/4 3/8 3/4", bare: true },
       { kind: "plot", set: "3/4 1/8 1/4 5/8 1/2 3/4", bare: true },
-      { kind: "plot", set: "1/2 1/2 3/4 1/8 1 1/2", bare: true, seated: "right" }
+      { kind: "plot", set: "1/2 1/2 3/4 1/8 1 1/2", bare: true }
     ] }
   ],
   spares: [
     { kind: "plot", set: "1/4 3/4 1/4" },
-    { kind: "plot", set: "1/2 3/8 1/4 1/2" },
+    { kind: "plot", set: "1/2 3/8 1/4 1/2", seated: "right" },
     { kind: "plot", set: "3/4 3/4 5/8 1/2 3/4", seated: true },
     { kind: "plot", set: "1/4 1/2 7/8 1/4 1", bare: true },
     { kind: "plot", set: "3/4 1/2 1/8 1/2 5/8", bare: true }

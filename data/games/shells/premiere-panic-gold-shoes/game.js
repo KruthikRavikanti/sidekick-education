@@ -12,10 +12,10 @@ Sidekick.game(Sidekick.shell({
     { kind: "floor", across: 6 },
     { kind: "edge", across: 8 },
     { kind: "floor", r: 4 },
-    { kind: "edge", r: 5 },
+    { kind: "floor", across: 14, loaded: true },
     { alt: [
       { kind: "floor", across: 10 },
-      { kind: "floor", across: 12 },
+      { kind: "floor", r: 6 },
       { kind: "edge", across: 12 }
     ] }
   ],
@@ -27,6 +27,9 @@ Sidekick.game(Sidekick.shell({
     { kind: "floor", r: 5 },
     { kind: "floor", r: 3 },
     { kind: "edge", r: 3 },
+    { kind: "edge", r: 5 },
+    { kind: "floor", across: 16, loaded: true },
+    { kind: "edge", across: 18, loaded: true },
     { kind: "edge", r: 6 }
   ]
 }));

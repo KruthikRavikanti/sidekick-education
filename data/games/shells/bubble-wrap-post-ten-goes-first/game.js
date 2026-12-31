@@ -16,12 +16,12 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { job: "tag", line: [14, 15, 0, 17], tiles: [6, 5, 1], who: "🦛" },
       { job: "tag", line: [10, 11, 0, 13], tiles: [2, 3, 1], who: "🐘" },
-      { job: "tag", line: [16, 17, 0, 19], tiles: [8, 7, 1], hung: "right", who: "🦁" }] }
+      { job: "tag", line: [16, 17, 0, 19], tiles: [8, 7, 1], who: "🦁" }] }
   ],
   spares: [
     { job: "tag", line: [11, 12, 0, 14], tiles: [3, 1, 2], who: "🦒" },
     { job: "tag", line: [17, 18, 0, 20], tiles: [9, 8, 1], who: "🦛" },
-    { job: "tag", line: [0, 14, 15, 16], tiles: [3, 1, 4], who: "🦁" },
+    { job: "tag", line: [0, 14, 15, 16], tiles: [3, 1, 4], hung: "right", who: "🦁" },
     { job: "tag", line: [17, 18, 0, 20], tiles: [9, 8, 1], hung: true, who: "🐙" }
   ],
 }));

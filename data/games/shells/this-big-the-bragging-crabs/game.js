@@ -17,6 +17,7 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { brag: [[8, "in"], [3, "ft"]] },
+    { brag: [[80, "cm"], [2, "m"]], hint: "A meter is a long bat. A centimeter is as small as a ladybug." },
     { brag: [[2, "ft"], [10, "in"]] },
     { brag: [[50, "cm"], [5, "cm"], [1, "m"]], hint: "A meter is a long bat. A centimeter is as small as a ladybug." },
     { brag: [[1, "ft"], [25, "in"], [3, "in"]] }

@@ -85,7 +85,7 @@
     data: function (r) { return { n: r.from || 1 }; },
     win: function (r) { return r.a + ' + ' + r.ans + ' = ' + r.c + '. So ' + r.c + ' − ' + r.a + ' = ' + r.ans + '.'; },
     steps: function (r, slip) { var n = (slip ? r.t : r.ans) - (r.from || 1), k = n < 0 ? 'less' : 'more', l = []; n = Math.abs(n); if (!n) return [{ tap: 'more' }, { tap: 'less' }]; while (n > 0) { l.push({ tap: k, times: Math.min(15, n) }); n -= 15; } return l; },
-    check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; }, ready: function (r, d) { return !!d.moved || r.from > 0; }
+    check: function (r, d) { return d.n === r.ans && (r.from !== r.ans || !!(d.moved || d.went)); }, trap: function (r, d) { return d.n === r.t; }, ready: function (r, d) { return !!d.moved || r.from > 0; }
   };
   var mix = function (a, b) { return Object.assign({}, a, b); };
 
@@ -182,7 +182,7 @@
       read: function (o, nm) { var no = function (t) { fail('awakewim', nm + ' ' + t); }, k = KIND[o.kind], r; if (!k) no('needs `kind`: ' + Object.keys(KIND).join(', ')); r = k.read(o, no); r.kind = o.kind; return r; }, like: function (r) { return r.kind; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, tell: function (G, d) { return of(G).tell(G.r, d); }, height: function (G) { return of(G).height; },
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
-      scene: function (X) {
+      scene: function (X) { if (X.r.from === X.r.ans && !X.demo) { var D0 = X.d, see = function (e) { if (!X.stage.el.isConnected) { document.removeEventListener('click', see, true); return; } if (e.target.closest && e.target.closest('.sk-check')) D0.went = true; }; document.addEventListener('click', see, true); }
         var V0 = K.view(X, 0, 0, 100, 122, 3, true), V = K.view(X, 0, 24, 100, 98, 3), H = KIND[X.r.kind].scene(X, V), draw = H.draw, win = H.win;
         var toy = function (n) { return '<svg viewBox="-30 -30 60 60" style="pointer-events:none;width:100%;height:100%;overflow:visible"><g class="' + (n ? 'k-pop' : 'k-bob') + '">' + D.oval(0, 14, 27, 13, '#fffaf0') + wim(0, 0, 1.500, ['awake', 'hm', 'awake', 'wow'][n], { look: [0, 0, 1.2, 0][n] }) + '</g>' + (n ? K.txt([0, -20, 20, 0][n], -25, ['', 'La la', 'la la', 'LA!'][n], 7, '#ffe08a') : '') + '</svg>'; };
         X.play({ html: toy(0), w: 66, h: 66, x: 50, y: 66, label: 'Wim, wide awake', hand: [60, 72], onTap: function (n, sp) { sp.set({ html: toy(n), w: 66, h: 66 }); sound(n < 3 ? 'ding' : 'toot'); fx.boom(X.stage, 'star', 50, 45, { n: 8 + n * 4 }); } });

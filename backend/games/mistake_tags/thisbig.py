@@ -7,7 +7,7 @@ _SIZE = {'inch': 1.0, 'foot': 12.0, 'yard': 36.0, 'centimeter': 1 / 2.54, 'meter
 _UNIT = {'inches': 'inch', 'inch': 'inch', 'in.': 'inch', 'in': 'inch', 'feet': 'foot', 'foot': 'foot', 'ft': 'foot', 'yards': 'yard', 'yard': 'yard', 'yd': 'yard',
          'centimeters': 'centimeter', 'centimeter': 'centimeter', 'centimetres': 'centimeter', 'centimetre': 'centimeter', 'cm': 'centimeter', 'meters': 'meter', 'meter': 'meter', 'metres': 'meter', 'metre': 'meter', 'm': 'meter'}
 _LENGTH = re.compile(r'(?<![\d./])(\d+(?:\.\d+)?)[ -]?(inches|inch|in\.|in(?=$|[?!,;)])|feet|foot|ft|yards?|yd|centimet(?:er|re)s?|cm|met(?:er|re)s?|m)(?![a-z])')
-_PICTURE = re.compile(r'\b(?:picture|photo|photograph|drawing|drawn|draws|drew|poster|worksheet|on (?:the|this|her|his|your) page|on paper)\b')
+_PICTURE = re.compile(r'\b(?:picture|photo|photograph|drawing|drawn|draws|drew|poster|worksheet|on (?:the|this|her|his|your) page|on paper|in (?:the|a|her|his|this|your|my) (?:book|story|magazine|story ?book|picture ?book))\b')
 
 
 def lengths(text):
@@ -32,6 +32,10 @@ def key(w):
 def _(w):
     """1 foot for a paper clip that is 1 inch: the same number, and a unit of quite another size."""
     kid, right = one(w.words), key(w)
+    if not kid:   # only a unit: `foot`, for a paper clip that is 1 inch, or `inches` to measure a hallway
+        mine, best = _UNIT.get(w.words.strip(' .')), right[1] if right else _UNIT.get(w.answer.casefold().strip(' .'))
+        asked = {_UNIT[u] for u in re.findall(r'(?<![a-z])(inches|inch|feet|foot|yards?|centimeters?|meters?)(?![a-z])', w.text)}
+        return bool(mine and best) and asked == {mine, best} and times(_SIZE[mine], _SIZE[best]) >= 2 and not _PICTURE.search(w.text) and not re.search(r'\bwhich is\b.*\b(?:long|short|tall|great|small|big)(?:er|est)\b', w.text)
     return bool(kid and right) and not _PICTURE.search(w.text) and kid[0] == right[0] and kid[1] != right[1] and times(kid[2], right[2]) >= 2 and kid in lengths(w.text) and not re.search(r'\bwhich\b.*\b(?:long|short|tall|great|small)(?:er|est)\b', w.text)
 
 
@@ -100,4 +104,5 @@ def _(w):
     kid, right, seen = one(w.words), key(w), in_the_picture(w)
     if not kid or not right or not re.search(r'\babout\b|\bestimate|\bbest guess\b|\bclosest\b|\breasonable\b|\breal\b|how (?:long|tall|wide|high)', w.text) or re.search(r'\b(?:from|starts?|ends?|mark|ruler shows|cut|left|altogether|together|than)\b', w.text):
         return False
+    if not seen and re.search(r'\breal\b|\breally\b|\bactual', w.text): return False   # a picture may be printed beside it: then it can be either mistake
     return times(kid[2], right[2]) >= 2.5 and not (seen and kid[:2] == seen[:2])

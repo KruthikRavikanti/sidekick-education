@@ -17,13 +17,14 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "plus", a: 58764, b: 9587 },
       { kind: "plus", a: 27856, b: 46389 },
-      { kind: "plus", a: 19975, b: 8068, done: "right" }
+      { kind: "plus", a: 42513, b: 25364, plain: true, tag: "carries_every_time" }
     ] }
   ],
   spares: [
     { kind: "plus", a: 3457, b: 1268 },
     { kind: "plus", a: 5893, b: 2748 },
     { kind: "plus", a: 6487, b: 946 },
-    { kind: "plus", a: 48375, b: 6984, done: true }
+    { kind: "plus", a: 48375, b: 6984, done: true },
+    { kind: "plus", a: 19975, b: 8068, done: "right" }
   ]
 }));

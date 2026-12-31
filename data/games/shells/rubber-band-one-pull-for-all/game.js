@@ -16,11 +16,13 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "stretch", x: [2, 4, 5], y: [8, 16, 20] },
       { kind: "stretch", x: [3, 4, 8], y: [6, 8, 16] },
-      { kind: "stretch", x: [2, 3, 6], y: [6, 9, 18] }
+      { kind: "stretch", x: [2, 3, 6], y: [5, 7, 13], tag: "first_pair_speaks_for_all" }
     ] }
   ],
   spares: [
     { kind: "stretch", x: [1, 2, 5], y: [4, 8, 20] },
+    { kind: "stretch", x: [2, 3, 6], y: [6, 9, 18] },
+    { kind: "stretch", x: [2, 5, 6], y: [6, 12, 14], tag: "first_pair_speaks_for_all" },
     { kind: "stretch", x: [4, 5, 8], y: [10, 12.5, 20] },
     { kind: "stretch", x: [1, 2, 4], y: [5, 6, 8], tag: "first_pair_speaks_for_all" },
     { kind: "stretch", x: [2, 3, 5], y: [4, 5, 7], tag: "first_pair_speaks_for_all" },
