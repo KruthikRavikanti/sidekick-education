@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.SP.A.4-2",
+  "title": "Villain Coat Check: The 100% Limo",
+  "emoji": "🐈",
+  "premise": "The gala is over. Give everybody in the two limos equal room, then print the headline.",
+  "idea": "After the gala the guests with a cape ride home in one limo and the ones without a cape in the other. Every limo is 100% of its own group. The child reads the two-way table and pulls a wall in each limo, so that the guests with a cat and the ones without have equal room: 12 of 20 is 60%, 4 of 10 is 40%. Who takes 12 of the 16 cats instead, 75%, sees eight villains squashed flat beside cats with room to dance. Then the two walls are compared and a newspaper headline says if cats go with capes, without them, or if there is no difference.",
+  "author": "Claude (shell)",
+  "shell": "villaincheck",
+  "mistake": "percent_of_the_other_group"
+}

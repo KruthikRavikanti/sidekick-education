@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.2-3",
+  "title": "Stiff Upper Lip: Sign Here",
+  "emoji": "📜",
+  "premise": "He signs with the inky end of his moustache while he chews. Draw his signature first, or he buys a goat.",
+  "idea": "The man chews two moves, 3 up and then 4 down, and the pen sits on his moustache at place -2. The child draws both strokes of the pen before he signs: -6 and then +8. Every chew goes through the whole moustache, so every part in the brackets is multiplied. If the second stroke is just copied, the real pen leaves the drawing and he has bought a goat. The same idea works for 2 1/2 as two parts, for a sum divided by -2 and for three numbers in a row.",
+  "author": "Claude (shell)",
+  "shell": "stiffupperlip",
+  "mistake": "minus_number_on_the_first_part_only"
+}

@@ -1,0 +1,69 @@
+{
+ "7.NS.A.2-1": [
+  {
+   "id": "negative_times_negative_is_negative",
+   "about": "Two minus signs multiplied give a plus",
+   "belief": "Thinks that numbers below 0 can only make a number below 0, so -4 × -6 = -24",
+   "from": "skill map",
+   "game": "time-warp-roll-it-backward",
+   "seenIn": "answer",
+   "comesFrom": "6.NS.C.6-1",
+   "comesFromWhy": "The opposite of a number below 0 is above 0. Times a negative number asks for just that opposite.",
+   "examples": [
+    { "problem": "-4 x -6 = ?", "child": "-24", "answer": "24", "check": "" },
+    { "problem": "What is (−9)(−7)?", "child": "-63", "answer": "63", "check": "" },
+    { "problem": "Multiply: -2.5 × (-4)", "child": "-10", "answer": "10", "check": "" },
+    { "problem": "−15 ÷ (−5) = ?", "child": "-3", "answer": "3", "check": "" }
+   ]
+  },
+  {
+   "id": "one_minus_still_makes_plus",
+   "about": "One minus sign turns the answer around",
+   "belief": "Multiplies the sizes and lets the plus number decide, so -3 × 8 = 24",
+   "from": "picked by hand",
+   "newWorld": "Stiff Upper Lip",
+   "seenIn": "answer",
+   "comesFrom": "7.NS.A.1-5",
+   "comesFromWhy": "3 × (-6) is -6 and -6 and -6. A child who can add below 0 can see that it only goes down.",
+   "examples": [
+    { "problem": "-7 x 3 = ?", "child": "21", "answer": "-21", "check": "" },
+    { "problem": "6 × (−7) = ?", "child": "42", "answer": "-42", "check": "" },
+    { "problem": "Find the product: (-3)(8)", "child": "24", "answer": "-24", "check": "" },
+    { "problem": "What is -4 times 2 1/2?", "child": "10", "answer": "-10", "check": "" }
+   ]
+  }
+ ],
+ "7.NS.A.2-3": [
+  {
+   "id": "loses_sign_when_distributing",
+   "about": "The minus outside turns every part around",
+   "belief": "Multiplies both parts but keeps the sign that stands between them, so -2(3 - 5) becomes -6 - 10",
+   "from": "skill map",
+   "game": "time-warp-flip-the-whole-reel",
+   "seenIn": "answer",
+   "comesFrom": "7.NS.A.2-1",
+   "comesFromWhy": "The second part is a negative times a negative. That has to be a plus before the brackets can go.",
+   "examples": [
+    { "problem": "-2(3 - 5) = ?", "child": "-16", "answer": "4", "check": "" },
+    { "problem": "Work out −4 × (2 − 6).", "child": "-32", "answer": "16", "check": "" },
+    { "problem": "Write −3 × (6 − 9) without brackets.", "child": "-18 - 27", "answer": "-18 + 27", "check": "" }
+   ]
+  },
+  {
+   "id": "minus_number_on_the_first_part_only",
+   "about": "The outside number multiplies every part inside",
+   "belief": "Multiplies only the first part and copies the second, so -2(3 - 5) becomes -6 - 5, and -3 × 2 1/2 becomes -6 1/2",
+   "from": "picked by hand",
+   "newWorld": "Stiff Upper Lip",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.3-1",
+   "comesFromWhy": "Going to every part inside is learned with 3(2 + x) first. With a minus outside the idea is the same.",
+   "examples": [
+    { "problem": "-2(3 - 5) = ?", "child": "-11", "answer": "4", "check": "" },
+    { "problem": "Multiply: -3 × 2 1/2", "child": "-6 1/2", "answer": "-7 1/2", "check": "" },
+    { "problem": "Write −2 × (9 + 7) without brackets.", "child": "-18 + 7", "answer": "-18 + (-14)", "check": "" },
+    { "problem": "(8 - 6) ÷ (-2) = ?", "child": "-10", "answer": "-1", "check": "" }
+   ]
+  }
+ ]
+}

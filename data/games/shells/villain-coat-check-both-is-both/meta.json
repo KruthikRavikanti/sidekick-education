@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.SP.A.4-1",
+  "title": "Villain Coat Check: Both Is Both",
+  "emoji": "🎩",
+  "premise": "The gala of villains starts soon. Get a hook ready for each cape and a basket for each cat.",
+  "idea": "Villains bring a cape, a cat, both or neither to their gala. From a guest list, a table without totals or a list with one line missing, the child pulls out a rail of hooks for all capes and a shelf of baskets for all cats. A guest with both needs a hook and a basket, so the 9 with both count in both totals. A child who only takes the 7 with just a cape sees 9 capes without a hook, and Colin from the coat check has to wear them, with the cats on his head. The capes and cats of the ones with both have their own color in both rows.",
+  "author": "Claude (shell)",
+  "shell": "villaincheck",
+  "mistake": "leaves_out_the_both"
+}

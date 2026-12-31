@@ -44,10 +44,10 @@
     var s = D.oval(0, 0.300, 12, 1.400, 'rgba(20,10,35,.30)') + D.rect(-8, -23, 16, 20, '#7a3b5e', 5) + D.rect(-6.500, -21.500, 13, 16, '#94496f', 4) + D.circ(-2.500, -17, 0.500, '#7a3b5e') + D.circ(2.500, -17, 0.500, '#7a3b5e');
     if (mood !== 'gone') s += D.path('M5 -5q6.500 -1.500 5.500 -7', 'none', 'stroke="#f2a65a" stroke-width="1.700"') + D.oval(0, -7, 5.400, 5.600, '#f2a65a', 'stroke="#c97b31" stroke-width=".4"') + D.oval(0, -6, 3.200, 4.200, '#fff0d9') + catHead(0, -14.500, 1, mood === 'hug' ? 'hug' : mood === 'laugh' ? 'laugh' : 'bored');
     s += (extra || '') + D.rect(-11, -11, 4.600, 11, '#8a4268', 2.200) + D.rect(6.400, -11, 4.600, 11, '#8a4268', 2.200) + D.rect(-8, -4.500, 16, 4.500, '#7a3b5e', 1.400); if (mood === 'hug') s += D.path('M-5.500 -8q4 2.500 5.500 .5 1.500 2 5.500 -.5', 'none', 'stroke="#f2a65a" stroke-width="1.900"');
-    return P.at(x, y, k, s, mood === 'laugh' || mood === 'hug' ? 'class="k-shake"' : '');
+    return mood === 'laugh' || mood === 'hug' ? '<g class="k-shake">' + P.at(x, y, k, s) + '</g>' : P.at(x, y, k, s);
   };
   // Baron in the air: every hair stands up
-  var leap = function (x, y, k) { var i, d = '', a, r, q; for (i = 0; i < 26; i++) { a = i / 26 * Math.PI * 2; r = i % 2 ? 1 : 1.420; q = [Math.cos(a) * 9 * r, Math.sin(a) * 5 * r]; d += (i ? 'L' : 'M') + f2(q[0]) + ' ' + f2(q[1]); } return P.at(x, y, k, D.path('M7 0q5 -4 3.500 -12', 'none', 'stroke="#f2a65a" stroke-width="3"') + D.path('M-6 3l-2.500 5.500M-2.500 4.500l-1 5.500M3 4.500l1.500 5.500M6.500 3l3 5', 'none', 'stroke="#f2a65a" stroke-width="2.200"') + D.path(d + 'z', '#f2a65a', 'stroke="#c97b31" stroke-width=".4"') + catHead(-8.500, -3.500, 1.150, 'fright'), 'class="k-shake"'); };
+  var leap = function (x, y, k) { var i, d = '', a, r, q; for (i = 0; i < 26; i++) { a = i / 26 * Math.PI * 2; r = i % 2 ? 1 : 1.420; q = [Math.cos(a) * 9 * r, Math.sin(a) * 5 * r]; d += (i ? 'L' : 'M') + f2(q[0]) + ' ' + f2(q[1]); } return '<g class="k-shake">' + P.at(x, y, k, D.path('M7 0q5 -4 3.500 -12', 'none', 'stroke="#f2a65a" stroke-width="3"') + D.path('M-6 3l-2.500 5.500M-2.500 4.500l-1 5.500M3 4.500l1.500 5.500M6.500 3l3 5', 'none', 'stroke="#f2a65a" stroke-width="2.200"') + D.path(d + 'z', '#f2a65a', 'stroke="#c97b31" stroke-width=".4"') + catHead(-8.500, -3.500, 1.150, 'fright')) + '</g>'; };
   // the lamp on its little wheels
   var lamp = function (x, y, on, more) { return P.at(x, y, 1, D.circ(-2, -0.900, 0.900, INK) + D.circ(2, -0.900, 0.900, INK) + D.rect(-3.200, -2.600, 6.400, 1.400, '#5a4a78', 0.700) + D.line(0, -2.600, -0.600, -6, '#5a4a78', 1) + D.path('M-3 -8.800l5.600 -2.200 1.700 4.200 -5.600 2.300z', '#ef6f5e', 'stroke="#b6432f" stroke-width=".4"') + D.oval(3.500, -8.900, 0.900, 2.300, on ? '#fff6c9' : '#8f86a8', 'transform="rotate(-22 3.500 -8.900)"') + (on ? P.glow(4, -9, 6, '#fff3b0', 0.700) : ''), more); };
   var tag = function (x, y, t, c, w) { w = w || Math.max(8, String(t).length * 2.700 + 4); return D.rect(x - w / 2, y - 3.400, w, 6.600, c || '#ffffff', 3.200, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(x, y + 1.500, t, 4.300, INK); };
@@ -78,7 +78,7 @@
       var stack = ''; if (me.lit && kind && hh < 30 && (e || (X.help && o.count))) for (i = 1; i <= Math.min(12, Math.round(h / one)); i++) { if (FL - i * hh < 24) break; if (i > 1 || away) stack += '<g opacity="' + (i === 1 ? 0.750 : 0.550) + '">' + hero(kind, HX, FL + 2 - (i - 1) * hh, hh, { hat: o.hat ? o.hat() : 0 }) + '</g>'; stack += D.circ(HX - hh * 0.420 - 2.600, FL - (i - 0.500) * hh - (i === 1 ? 1.500 : 0), 2.300, '#ffe58a', 'stroke="' + INK + '" stroke-width=".35"') + K.txt(HX - hh * 0.420 - 2.600, FL - (i - 0.500) * hh + (i === 1 ? -0.400 : 1.100), i, 3.100, INK); }
       out += o.board() + cheese(X);
       if (o.goal && (me.lit || o.dark)) out += D.line(SX - 17, FL - o.goal * s, SX + 17, FL - o.goal * s, '#ffe14d', 0.600, 'stroke-dasharray="2 1.400"') + tag(SX - 22, FL - o.goal * s, o.goal, PART[0]);
-      if (!me.lit) out += ''; else if (e !== 'win') out += baron(e === 'small' ? 'laugh' : e === 'big' ? 'hug' : 'bored', away ? hero(kind, 0, -4.500, clamp(hh / 0.900, 8, 24), { hat: o.hat ? o.hat() : 0 }) : ''); else out += baron('gone') + leap(86, 40, 0.850) + D.pic(snack, 88, FL - 6, 6);
+      if (!me.lit) out += ''; else if (e !== 'win') out += baron(e === 'small' ? 'laugh' : e === 'big' ? 'hug' : 'bored', away ? hero(kind, 0, -4.500, clamp(hh / 0.900, 8, 24), { hat: o.hat ? o.hat() : 0 }) : ''); else out += baron('gone') + leap(88, 37, 0.850) + D.pic(snack, 88, FL - 6, 6);
       out += o.floorBits ? o.floorBits(me) : '';
       if (kind && !away) { if (me.lit) out += D.oval(HX, FL + 2.300, Math.min(14, hh * 0.400), 1, 'rgba(20,10,35,.35)') + hero(kind, HX, FL + 2, hh, { hat: o.hat ? o.hat() : 0, bands: o.bands ? o.bands() : 0 }); else out += o.see ? D.oval(HX, FL + 1, 13, 3, '#fff0b0', 'opacity=".25"') + hero(kind, HX, FL + 2, hh, { hat: o.hat ? o.hat() : 0, bands: o.bands ? o.bands() : 0 }) : eyes(kind, HX, FL + 2, hh); }
       out += stack + lamp(lx, o.rail || FL + 9, me.lit);
@@ -133,7 +133,7 @@
     hat: {
       read: function (o, no) { var r = facts(o, no, 7), t = r.big / (r.times + 1); if (r.one < 5 || !int(t, 5, 12)) no('needs one from 5 and big / (times + 1) whole, 5 to 12'); r.ans = r.one; r.t = t; return r; }, data: function () { return { n: 4 }; }, action: 'Lights on!', height: 118,
       say: function () { return 'Pull his hat up or push it down.'; },
-      ask: function (r) { return 'The shadow must be ' + r.big + ', ' + r.times + ' times as tall as he is. How tall, with his hat?'; },
+      ask: function (r) { return 'The shadow must be ' + r.big + '. That is ' + r.times + ' times as tall as Pip with his hat!'; },
       win: function (r) { return r.big + ' = ' + r.times + ' × ' + r.one + '. ' + r.big + ' is ' + r.times + ' times as many as ' + r.one + '.'; },
       why: function (r) { return 'You made ' + (r.times + 1) + ' parts of ' + r.big + '. But ' + r.times + ' times as tall is only ' + r.times + ' of him: ' + r.times * r.t + '.'; },
       tell: function (r, d) { return d.n === r.t ? null : r.times + ' × ' + d.n + ' = ' + r.times * d.n + '. The shadow must be ' + r.big + '.'; },
@@ -142,8 +142,8 @@
       steps: function (r, slip) { return many('hat', (slip ? r.t : r.ans) - 4); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, s = Math.min(3.200, 45 / r.big), HX = 34;
-        var W = show(X, V, { dark: true, see: true, floor: 94, at: HX, s: s, goal: r.big, one: function () { return d.n; }, times: function () { return r.times; }, kind: function () { return 'mouse'; }, hat: function () { return (d.n - 3) / d.n; }, bands: function () { return d.n - 3; }, lamp: function () { return 11; }, rail: 106, tagX: HX - 13,
-          board: function () { return board(4, 32, r.big, r.times, '?'); }, floorBits: function () { return tag(24, 104, 'times ' + r.times, PART[1], 19); } });
+        var W = show(X, V, { dark: true, see: true, floor: 94, at: HX, s: s, goal: r.big, one: function () { return d.n; }, times: function () { return r.times; }, kind: function () { return 'mouse'; }, hat: function () { return (d.n - 3) / d.n; }, bands: function () { return d.n - 3; }, lamp: function () { return 11; }, rail: 106, tagX: HX + 13,
+          board: function () { return board(4, 32, r.big, r.times, W.end === 'win' ? d.n : '?'); }, floorBits: function () { return tag(24, 104, 'times ' + r.times, PART[1], 19); } });
         var set = function (v) { v = clamp(v, 4, 12); if (W.end) { W.reset(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v > d.n ? 'pop' : 'tick'); d.n = v; d.moved = true; };
         K.hot(X, 'hat', HX, 70, 9.6, 9.6, 'The hat one taller', function () { set(d.n + 1); });
         K.touch(st, { x: HX - 18, y: 50, w: 36, h: 50, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, at: function () { return W.end ? null : [HX + 9, 96 - d.n * s]; }, value: function () { return W.end ? -1 : d.n; }, want: function (x, y) { return clamp(Math.round((96 - y) / s), 4, 12); }, set: function (v) { set(v); X.draw(); st.changed(); } });
@@ -174,7 +174,8 @@
         order.forEach(function (i, j) { var h = [9, 13, 11][i], html = '<svg viewBox="0 0 26 16" style="width:100%;height:100%;overflow:visible">' + hero(NAME[i], 9, 15, h) + tag(19.500, 10, SZ[i], PART[2], 11) + '</svg>'; var sp = X.g(st.sprite({ id: 'who' + i, html: html, w: 26, h: 16, x: 18 + j * 32, y: 115, z: 14, drag: true, kind: 'one', label: 'The ' + NAME[i] + ', ' + SZ[i] + ' tall' })); });
         st.zone({ id: 'light', x: 16, y: 40, w: 62, h: 49, look: 'ghost', layout: 'free', label: 'In front of the lamp', showLabel: false, accepts: 'one', onDrop: function (sp) { sp.home(); if (!X.started() || X.won() || X.busy) return; wake(); X.wave += 1; d.who = +sp.id.slice(3); d.moved = true; sound('pop'); fx.boom(st, 'dust', 47, FL, { n: 8 }); X.draw(); st.changed(); } });
         return { draw: function () { put(); [0, 1, 2].forEach(function (i) { var sp = st.sprites['who' + i]; if (sp && X.started()) { if (d.who === i) sp.hide(); else sp.show(); } }); W.paint(); },
-          point: function () { if (W.end) return null; if (X.help && d.who !== 0) return [18 + order.indexOf(0) * 32 + 2, 119]; if (X.teach >= 1 && d.who < 0) return [18 + order.indexOf(2) * 32 + 2, 119]; if (X.teach >= 1 && d.who >= 0 && d.n === 1) return [mark(1) + 3, 100]; return null; }, miss: W.miss, win: W.win };
+          point: function () { if (W.end) return null; if (X.help && d.who !== 0) return [18 + order.indexOf(0) * 32 + 2, 119]; if (X.teach >= 1 && d.who < 0) return [50, FL + 5];   // where to, never whom
+            if (X.teach >= 1 && d.who >= 0 && d.n === 1) return [mark(1) + 3, 100]; return null; }, miss: W.miss, win: W.win };
       }
     }
   };

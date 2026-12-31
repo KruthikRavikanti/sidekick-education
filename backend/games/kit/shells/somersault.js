@@ -7,7 +7,7 @@
      kind: 'grow', lawn: 30, wide: 5      the lawn lies there. The house is 5 wide: pull the roof up until ONE somersault uses up the lawn. trap: 30 / 5 = 6, as if 30 was the rooms inside
      kind: 'grow', lawn: 24, tall: 8      the same with a house 8 tall: pull the wall out. trap: 24 / 8 = 3
      kind: 'grow', lawn: 36, square: true     pull the corner, all sides grow. trap: 6, because 6 x 6 = 36
-   Limits: a lawn of 8 to 32 steps for 'lawn' (the road is 36 long), 10 to 36 for 'grow', house sides 2 to 12, whole numbers.
+   Limits: a lawn of 8 to 32 steps for 'lawn' (the road is 36 long), 10 to 40 for 'grow', house sides 2 to 12, whole numbers.
    Round keys: kind and the ones above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toys (six emoji for the garden), time ('day' | 'evening'), rounds (3 to 6). */
 (function () {
@@ -65,10 +65,10 @@
 
   // ---- the ground. n steps of lawn, road: how many steps can be seen, s: one step
   var ground = function (n, road, s, o) {
-    var i, d = '', out = D.rect(-60, GY, 300, 60, TIME === 'evening' ? '#8a5b4c' : '#c08a5e') + D.rect(-60, GY, 300, 1, TIME === 'evening' ? '#6f463b' : '#a26f45'), y = GY + 2.400;
+    var i, d = '', q = 1 / Math.min(1, o && o.z || 1), out = D.rect(-60, GY, 300, 60, TIME === 'evening' ? '#8a5b4c' : '#c08a5e') + D.rect(-60, GY, 300, 1, TIME === 'evening' ? '#6f463b' : '#a26f45'), y = GY + 2.400;
     for (i = 0; i < 16; i++) d += 'M' + f2((i * 37 + 11) % 100) + ' ' + f2(GY + 9 + (i * 23) % 21) + 'h1.600'; out += D.path(d, 'none', 'stroke="rgba(60,30,20,.25)" stroke-width="1"');
     for (i = 0; i < n; i++) out += D.rect(X0 + i * s, GY, s + 0.050, 2.600, i % 2 ? '#58b955' : '#7bd06b'); d = ''; for (i = 0; i < n * s; i += 1.100) d += 'M' + f2(X0 + i + 0.300) + ' ' + GY + 'l' + (i % 2 > 1 ? '.3' : '-.2') + ' -1.300'; if (d) out += D.path(d, 'none', 'stroke="#4aa84b" stroke-width=".5"');
-    d = ''; for (i = 0; i <= road; i++) d += 'M' + f2(X0 + i * s) + ' ' + f2(y + 0.600) + 'v' + (i % 5 ? 1.100 : 2.200); out += D.path(d, 'none', 'stroke="#fff3dc" stroke-width=".45"'); if (!o || !o.bare) for (i = 0; i <= road; i += 5) out += K.txt(X0 + i * s, y + 6.300, i, 3.500, '#fff3dc'); return out;
+    d = ''; for (i = 0; i <= road; i++) d += 'M' + f2(X0 + i * s) + ' ' + f2(y + 0.600) + 'v' + (i % 5 ? 1.100 : 2.200); out += D.path(d, 'none', 'stroke="#fff3dc" stroke-width=".45"'); if (!o || !o.bare) for (i = 0; i <= road; i += 5) out += K.txt(X0 + i * s, y + 2.900 + 3.400 * Math.min(q, 1.300), i, 3.500 * Math.min(q, 1.300), '#fff3dc'); return out;
   };
   // the roll of lawn, r big, and what is written on it
   var turf = function (x, r) { var d = 'M' + f2(x) + ' ' + f2(GY - r), i, a, q; for (i = 1; i <= 40; i++) { a = i / 40 * Math.PI * 5; q = r * 0.860 * (1 - i / 44); d += 'L' + f2(x + Math.sin(a) * q) + ' ' + f2(GY - r - Math.cos(a) * q); } return D.circ(x, GY - r, r, '#58b955') + D.circ(x, GY - r, r * 0.860, '#a9764a') + D.path(d, 'none', 'stroke="#6cc95f" stroke-width="' + f2(r * 0.150) + '"') + D.circ(x, GY - r, r, 'none', 'stroke="#3c8f45" stroke-width=".5"'); };
@@ -87,7 +87,7 @@
     } });
 
   // how long each side was, laid one after the other under the road
-  var bars = function (at, k, s) { var out = '', i, L; for (i = 0; i < k; i++) { L = at[i + 1] - at[i]; out += D.rect(X0 + at[i] * s + 0.200, GY + 10, L * s - 0.400, 3.800, WALL[(i + 1) % 5][0], 0.900, 'stroke="' + INK + '" stroke-width=".3"') + K.txt(X0 + (at[i] + L / 2) * s, GY + 13, L, 3.200, INK); } return out; };
+  var bars = function (at, k, s, z) { var out = '', i, L, q = 1 / Math.min(1, z || 1); for (i = 0; i < k; i++) { L = at[i + 1] - at[i]; out += D.rect(X0 + at[i] * s + 0.200, GY + 7 + 3 * q, L * s - 0.400, 3.800 * q, WALL[(i + 1) % 5][0], 0.900, 'stroke="' + INK + '" stroke-width=".3"') + K.txt(X0 + (at[i] + L / 2) * s, GY + 7 + 6 * q, L, 3.200 * q, INK); } return out; };
 
   // the houses that have arrived stand on the far hill
   var village = function (X) { return (X.memo.town || []).map(function (q, i) { var s = 7 / Math.max(q.sd[0], q.sd[1], q.sd[2] || 0); return P.at(91 - i * 13.500, 78 - (i % 2) * 2.200, 1, house(q.sd, s, { coat: q.coat, mood: 'sleep' }) + D.pic('🌻', -2, -1.600, 3.600)); }).join(''); };
@@ -105,9 +105,9 @@
       var sd = base(), n = o.lawn(), out = '';
       if (!run) { V.set(village(X) + ground(n, o.road, s) + '<g transform="translate(' + X0 + ' ' + GY + ')">' + house(sd, s, { coat: coat, mood: 'sleep', windows: o.windows, stain: X.help || X.demo ? me.stain : 0 }) + '</g>' + (extra || '') + (X.demo ? bars(trip(sd, n).at, Math.min(trip(sd, n).k, sd.length), s) : X.help && me.last ? bars(me.last.at, Math.min(me.last.k, sd.length), s) : '')); return; }
       var T = run.T, over = run.done, wet = run.k + run.m >= 1.500 && !X.won(), z = run.z, cx = run.cx || clamp(mid(sd, T.at, run.k, run.m), 50 / z, 1e3), i;
-      out += ground(n, Math.max(o.road, n + 14), s) + garden(X0 + n * s, sd[T.k % sd.length] * s, toy);
+      out += ground(n, Math.max(o.road, n + 14), s, { z: z }) + garden(X0 + n * s, sd[T.k % sd.length] * s, toy);
       // each side leaves its number under the road
-      out += bars(T.at, Math.min(T.at.length - 1, run.k + (run.m > 0.500 ? 1 : 0)), s);
+      out += bars(T.at, Math.min(T.at.length - 1, run.k + (run.m > 0.500 ? 1 : 0)), s, z);
       out += '<g transform="' + pose(sd, T.at, run.k, run.m, s) + '">' + house(sd, s, { coat: coat, mood: !over ? 'sleep' : T.up && T.k === T.sides ? 'sleep' : 'happy', dry: over && !T.up || run.k >= 2 && !X.won() && !(T.up && T.k === T.sides), windows: o.windows, stain: Math.min(T.sides, run.k + (run.m > 0.500 ? 1 : 0)) }) + '</g>';
       if (over && !T.up) { var w = sd[T.k % sd.length] * s, px = X0 + n * s + w / 2; out += D.oval(px, GY + 0.100, w * 0.600 + 1.500, 1.100, '#8fdcf5') + D.oval(px - w * 0.200, GY - 0.100, w * 0.160, 0.300, '#ffffff', 'opacity=".8"') + D.pic('🦆', px + w * 0.500 + 1.500, GY - 1.700, 3.800, 'class="k-bob"'); }
       if (over && X.won()) { var top = pose(sd, T.at, run.k, run.m, s); out += D.pic('💤', X0 + (n + sd[0] * 0.500) * s + 3, GY - o.high() * s - 3, 4.200, 'class="k-bob"'); }
@@ -118,7 +118,7 @@
       var end = function () {
         run.done = true; X.busy = false; me.stain = Math.min(T.sides, T.k); me.last = T; me.paint(); if (then) then(T);
         // the camera steps back, so that all the sides can be read along the road
-        var mine = run, z0 = run.z, c0 = clamp(mid(sd, T.at, run.k, run.m), 50 / z0, 1e3), wide = X0 + (o.lawn() + sd[T.k % sd.length]) * s + 13, z2 = clamp(100 / wide, 1, z0), c2 = 50 / z2; X.sk.after(fx.calm ? 0 : 1100, function () { if (run !== mine) return; tween(X, 700, function (q) { if (run !== mine) return; q = q * q * (3 - 2 * q); run.z = z0 + (z2 - z0) * q; run.cx = c0 + (c2 - c0) * q; me.paint(); }); });
+        var mine = run, z0 = run.z, c0 = clamp(mid(sd, T.at, run.k, run.m), 50 / z0, 1e3), wide = X0 + (o.lawn() + sd[T.k % sd.length]) * s + 13, z2 = clamp(100 / wide, 0.7, z0), c2 = 50 / z2; X.sk.after(fx.calm ? 0 : 1100, function () { if (run !== mine) return; tween(X, 700, function (q) { if (run !== mine) return; q = q * q * (3 - 2 * q); run.z = z0 + (z2 - z0) * q; run.cx = c0 + (c2 - c0) * q; me.paint(); }); });
       };
       var step = function () {
         var last = k === T.k; if (last && T.flat) { end(); return; }
@@ -142,25 +142,25 @@
     lawn: {
       read: function (o, no) {
         var q = o.house || [], sd = q.length === 1 ? [q[0], q[0], q[0], q[0]] : q.length === 2 ? [q[0], q[1], q[0], q[1]] : q.slice(), P0 = sum(sd); if (!q.length || q.length > 3 || !q.every(function (v) { return int(v, 2, 12); }) || P0 < 8 || P0 > 32) no('needs `house`: [side], [wide, tall] or three sides, whole numbers from 2 to 12, and 8 to 32 all the way round');
-        if (q.length === 3 && 2 * Math.max.apply(null, q) >= P0) no('three sides like these do not close'); return { house: q, sides: sd, ans: P0, t: sd[0] + sd[1] };
+        if (q.length === 3 && 2 * Math.max.apply(null, q) >= P0) no('three sides like these do not close'); return { house: q, sides: sd, ans: P0, t: sd[0] + sd[1], two: q.length === 3 ? [q[0] + q[1], q[1] + q[2], q[0] + q[2]] : [sd[0] + sd[1]] };
       },
       data: function () { return { n: 1 }; }, action: 'Roll!', height: 118,
       say: function () { return 'Push the roll of lawn along the road, or pull it back.'; },
       ask: function (r) { return (r.house.length === 3 ? 'A tent with sides ' + r.house[0] + ', ' + r.house[1] + ' and ' + r.house[2] + '.' : r.house.length === 1 ? 'A square house. One side is ' + r.house[0] + '.' : 'A house ' + r.house[0] + ' wide and ' + r.house[1] + ' tall.') + ' How much lawn for ONE somersault?'; },
       win: function (r) { return r.sides.join(' + ') + ' = ' + r.ans + '. That is the way around: the perimeter.'; },
       why: function (r) { return r.house.length === 3 ? r.t + ' is only two sides. The third side has no grass on it yet.' : r.t + ' is only two sides. Look: two more sides have no grass on them.'; },
-      tell: function (r, d) { return d.n === r.t ? null : d.n < r.ans ? 'Some sides did not touch the lawn. Every side needs a turn.' : 'Every side needs just ONE turn on the lawn.'; },
+      tell: function (r, d) { return d.n === r.t ? null : r.two.indexOf(d.n) >= 0 ? d.n + ' is only two of the three sides. The other one needs a turn, too.' : d.n < r.ans ? 'Some sides did not touch the lawn. Every side needs a turn.' : 'Every side needs just ONE turn on the lawn.'; },
       how: function () { return ['Push the roll and the lawn gets longer. The house will roll on it.', { at: 2, say: 'It rolls until the lawn ends.' }]; },
       lesson: function (r) { return ['Every side lies down on the lawn once.', { at: 1, say: 'Count all ' + r.sides.length + ' sides: ' + r.sides.join(' + ') + '.' }, { at: 2, say: r.ans + ' steps of lawn, and he stands right way up.' }]; },
       steps: function (r, slip) { var n = (slip ? r.t : r.ans) - 1; return many('ten', Math.floor(n / 10)).concat(many('one', n % 10)); },
-      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; },
+      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return r.two.indexOf(d.n) >= 0; },   // of a tent any two sides
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, road = 34, s = 86 / road, R = roller(X, V, { s: s, road: road, sides: function () { return r.sides; }, lawn: function () { return d.n; }, high: function () { return -Math.min.apply(null, corners(r.sides).map(function (p) { return p[1]; })); } });
         var rr = function () { return 3.500 - 1.300 * d.n / road; }, tipx = function (n) { return X0 + n * s; };
         // the house seen close up, with the numbers a drawing would have
         var plan = function () {
           var C = corners(r.sides), xs = C.map(function (p) { return p[0]; }), h = -Math.min.apply(null, C.map(function (p) { return p[1]; })), x0 = Math.min.apply(null, xs), w = Math.max.apply(null, xs) - x0, b = Math.min(44 / w, 23 / h, 6), show = X.help || X.demo, px = 53 - (w / 2 + x0) * b, py = 45.500 + h * b / 2, i, out = '';
-          out += D.path('M22 ' + (GY - r.sides[1] * s - 2.500) + 'L31 58L42 62z', '#ffffff', 'opacity=".92"') + D.rect(17, 25.500, 72, 41, '#ffffff', 7, 'opacity=".92"') + '<g transform="translate(' + f2(px) + ' ' + f2(py) + ')">' + house(r.sides, b, { coat: X.index, mood: 'sleep', stain: show ? R.stain : 0 });
+          out += '<g opacity=".92">' + D.path('M22 ' + (GY - r.sides[1] * s - 2.500) + 'L31 58L42 62z', '#ffffff') + D.rect(17, 25.500, 72, 41, '#ffffff', 7) + '</g>' + '<g transform="translate(' + f2(px) + ' ' + f2(py) + ')">' + house(r.sides, b, { coat: X.index, mood: 'sleep', stain: show ? R.stain : 0 });
           var given = r.house.length === 1 ? [2] : r.house.length === 2 ? [2, 3] : [0, 1, 2]; for (i = 0; i < r.sides.length; i++) if (given.indexOf(i) >= 0 || show) out += tag(r.sides, b, i, r.sides[i], 2.900, show && R.stain ? i < R.stain ? '#c9f2bd' : '#ffd6a8' : '');
           return out + '</g>';
         };
@@ -176,7 +176,7 @@
     grow: {
       read: function (o, no) {
         var n = o.lawn, way = o.square ? 'both' : o.wide != null ? 'up' : 'out', a = o.square ? null : way === 'up' ? o.wide : o.tall, ans = o.square ? n / 4 : n / 2 - a, t = o.square ? Math.sqrt(n) : n / a;
-        if (!int(n, 10, 36) || (!o.square && !int(a, 2, 12)) || !int(ans, 2, 12) || !int(t, 2, 12) || t === ans) no('needs `lawn` (10 to 36) and `wide`, `tall` or `square: true`: the other side and the trap (lawn / side, or the square root) are whole, 2 to 12, and not the same');
+        if (!int(n, 10, 40) || (!o.square && !int(a, 2, 12)) || !int(ans, 2, 12) || !int(t, 2, 12) || t === ans) no('needs `lawn` (10 to 40) and `wide`, `tall` or `square: true`: the other side and the trap (lawn / side, or the square root) are whole, 2 to 12, and not the same');
         return { lawn: n, way: way, side: a, ans: ans, t: t };
       },
       data: function () { return { n: 2 }; }, action: 'Roll!', height: 118,
@@ -186,7 +186,7 @@
       why: function (r) { var a = r.way === 'both' ? r.t : r.side; return a + ' × ' + r.t + ' = ' + r.lawn + ' counts the rooms INSIDE. Rolling goes AROUND, and that is ' + 2 * (a + r.t) + '.'; },
       tell: function (r, d) { if (d.n === r.t) return null; var p = 2 * ((r.way === 'both' ? d.n : r.side) + d.n); return p < r.lawn ? 'One somersault took only ' + p + ' steps. A bigger house needs more.' : 'One somersault needs ' + p + ' steps. A smaller house needs less.'; },
       how: function (r) { return [r.way === 'up' ? 'Pull the roof. The house gets taller.' : r.way === 'out' ? 'Pull the wall. The house gets wider.' : 'Pull the corner. All sides grow.', { at: 1, say: 'Then it rolls until the lawn ends.' }]; },
-      lesson: function (r) { return r.way === 'both' ? ['Four sides share ' + r.lawn + ' steps of lawn.', { at: 1, say: 'The sides are all the same: ' + r.lawn + ' ÷ 4.' }, { at: 2, say: 'Each side gets ' + r.ans + '.' }] : ['Two sides are ' + r.side + '. They use ' + 2 * r.side + ' steps of lawn.', { at: 1, say: r.lawn + ' - ' + 2 * r.side + ' = ' + (r.lawn - 2 * r.side) + ' steps are for the two other sides.' }, { at: 2, say: 'Each of them gets ' + r.ans + '.' }]; },
+      lesson: function (r) { return r.way === 'both' ? ['Four sides share ' + r.lawn + ' steps of lawn.', { at: 1, say: 'The sides are all the same: ' + r.lawn + ' ÷ 4.' }, { at: 2, say: 'Each side gets ' + r.ans + '.' }] : ['Two sides are ' + r.side + '. They use ' + 2 * r.side + ' steps of lawn.', { at: 1, say: r.lawn + ' − ' + 2 * r.side + ' = ' + (r.lawn - 2 * r.side) + ' steps are for the two other sides.' }, { at: 2, say: 'Each of them gets ' + r.ans + '.' }]; },
       steps: function (r, slip) { return many('more', (slip ? r.t : r.ans) - 2); },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; },
       scene: function (X, V) {

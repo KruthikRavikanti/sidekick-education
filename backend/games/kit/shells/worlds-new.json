@@ -8685,7 +8685,7 @@
   ],
   "shows": "In one somersault every side lies on the lawn once, so the lawn is as long as the perimeter.",
   "bestFor": "perimeter of rectangles, squares and triangles, an unknown side from the perimeter",
-  "notFor": "sides over 12, perimeters over 36, fractions, shapes with more than four sides",
+  "notFor": "sides over 12, perimeters over 40, fractions, shapes with more than four sides",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9930,6 +9930,145 @@
    }
   }
  },
+ "stiffupperlip": {
+  "name": "Stiff Upper Lip",
+  "oneLine": "Moustaches are waxed into one straight bar over the nose: up on one side is down on the other.",
+  "actions": [
+   "slide",
+   "draw",
+   "aim",
+   "find"
+  ],
+  "models": [
+   "number-line",
+   "open-jumps",
+   "equation"
+  ],
+  "topics": [
+   "negative-numbers",
+   "multiplication",
+   "division",
+   "fractions",
+   "expressions"
+  ],
+  "numbers": [
+   "negatives",
+   "to-100",
+   "mixed-numbers"
+  ],
+  "places": [
+   "shop-market",
+   "city"
+  ],
+  "moods": [
+   "silly",
+   "calm"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "serious men with stiff moustaches",
+   "a barber",
+   "a goat"
+  ],
+  "things": [
+   "moustache",
+   "hot towel",
+   "barber hand",
+   "brass ruler",
+   "contract",
+   "goat",
+   "framed portrait"
+  ],
+  "shows": "One minus sign turns the answer around, two turn it back, and an outside number goes to every part.",
+  "bestFor": "signs of products, and a negative number before brackets",
+  "notFor": "answers over 24, letters, quarters or thirds, adding without multiplying",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "bar": {
+    "does": "Pull the end of a straight moustache to the height that place 1 gives it.",
+    "keys": [
+     "kind",
+     "at",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "negative-numbers",
+     "multiplication"
+    ],
+    "numbers": [
+     "negatives",
+     "to-100",
+     "mixed-numbers"
+    ]
+   },
+   "two": {
+    "does": "Two moustaches in a chain: pull the last end to the product of three numbers.",
+    "keys": [
+     "kind",
+     "at",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "negative-numbers",
+     "multiplication"
+    ],
+    "numbers": [
+     "negatives",
+     "to-100",
+     "mixed-numbers"
+    ]
+   },
+   "sign": {
+    "does": "Draw both strokes of a pen on the moustache, one for each part in the brackets.",
+    "keys": [
+     "kind",
+     "at",
+     "div",
+     "chew",
+     "mixed"
+    ],
+    "actions": [
+     "draw",
+     "slide"
+    ],
+    "models": [
+     "open-jumps",
+     "number-line",
+     "equation"
+    ],
+    "topics": [
+     "negative-numbers",
+     "multiplication",
+     "division",
+     "fractions",
+     "expressions"
+    ],
+    "numbers": [
+     "negatives",
+     "to-100",
+     "mixed-numbers"
+    ]
+   }
+  }
+ },
  "swallowme": {
   "name": "Ground, Swallow Me",
   "oneLine": "A night crew digs holes for people who had an embarrassing moment, and lays pipes so they can whisper.",
@@ -11133,6 +11272,171 @@
      "expressions"
     ],
     "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "villaincheck": {
+  "name": "Villain Coat Check",
+  "oneLine": "Villains arrive with capes and cats: get enough hooks and baskets ready, then share out two limos by percent.",
+  "actions": [
+   "slide",
+   "measure",
+   "write"
+  ],
+  "models": [
+   "table",
+   "part-whole",
+   "bar-model"
+  ],
+  "topics": [
+   "data-graphs",
+   "statistics",
+   "percents",
+   "addition"
+  ],
+  "numbers": [
+   "to-100",
+   "percents"
+  ],
+  "places": [
+   "party",
+   "city",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Colin from the coat check",
+   "villains",
+   "cats"
+  ],
+  "things": [
+   "cape",
+   "hook",
+   "cat basket",
+   "top hat",
+   "limo",
+   "newspaper headline",
+   "two-way table"
+  ],
+  "shows": "A guest with two facts counts in both totals, and a percent belongs to the group that fills the whole limo.",
+  "bestFor": "two-way tables, totals, relative frequencies, association",
+  "notFor": "over 40 people, more than two facts, percents that are not multiples of 5",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": true
+  },
+  "kinds": {
+   "list": {
+    "does": "A guest list in words. Pull out as many hooks and baskets as there are capes and cats in all.",
+    "keys": [
+     "kind",
+     "both",
+     "cape",
+     "cat",
+     "none",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "table",
+     "part-whole"
+    ],
+    "topics": [
+     "data-graphs",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "table": {
+    "does": "A two-way table without totals. Pull out hooks and baskets for both totals.",
+    "keys": [
+     "kind",
+     "both",
+     "cape",
+     "cat",
+     "none",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "table",
+     "part-whole"
+    ],
+    "topics": [
+     "data-graphs",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "part": {
+    "does": "The list gives all guests but not how many have only a cape. Find it, then both totals.",
+    "keys": [
+     "kind",
+     "both",
+     "cape",
+     "cat",
+     "none",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "table",
+     "part-whole"
+    ],
+    "topics": [
+     "data-graphs",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "limo": {
+    "does": "Pull a wall in the limo of each group to the percent with a cat, then print the headline about an association.",
+    "keys": [
+     "kind",
+     "both",
+     "cape",
+     "cat",
+     "none",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "write"
+    ],
+    "models": [
+     "table",
+     "bar-model",
+     "part-whole"
+    ],
+    "topics": [
+     "percents",
+     "data-graphs",
+     "statistics"
+    ],
+    "numbers": [
+     "percents",
      "to-100"
     ]
    }

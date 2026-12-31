@@ -1,0 +1,138 @@
+{
+ "8.SP.A.4-1": [
+  {
+   "id": "totals_inside",
+   "about": "Totals go at the ends of a row or column",
+   "belief": "Puts the total of a fact into the cell for only that fact, so 20 who play sports becomes 20 who play sports without a job",
+   "from": "skill map",
+   "game": "club-fair-fill-the-lawn",
+   "seenIn": "answer",
+   "comesFrom": "7.SP.C.8-2",
+   "comesFromWhy": "Listing every pair of facts once shows that the cells inside split a total, and are not totals.",
+   "examples": [
+    {
+     "problem": "20 students play sports. 12 students play sports and have a job. How many play sports but have no job?",
+     "child": "20",
+     "answer": "8",
+     "check": "20 - 12 = 8"
+    },
+    {
+     "problem": "In a survey 35 people own a dog, and 14 people own both a dog and a cat. How many own a dog but not a cat?",
+     "child": "35 people",
+     "answer": "21 people",
+     "check": "35 - 14 = 21"
+    },
+    {
+     "problem": "26 kids like soccer. 9 kids like soccer and chess. How many like soccer but do not like chess?",
+     "child": "26",
+     "answer": "17",
+     "check": "26 - 9 = 17"
+    }
+   ]
+  },
+  {
+   "id": "leaves_out_the_both",
+   "about": "A total counts the ones with both facts, too",
+   "belief": "Answers with the ones who have only that fact, so 8 play sports in all, and forgets the 12 who play sports and have a job",
+   "from": "picked by hand",
+   "newWorld": "Villain Coat Check",
+   "seenIn": "answer",
+   "comesFrom": "7.SP.C.8-2",
+   "comesFromWhy": "Whoever has listed all pairs of facts knows that one fact shows up in two of them.",
+   "examples": [
+    {
+     "problem": "30 students: 12 play sports and have a job, 8 play sports with no job, 4 have a job with no sports, 6 neither. How many play sports in all?",
+     "child": "8",
+     "answer": "20",
+     "check": "12 + 8 = 20"
+    },
+    {
+     "problem": "30 students: 12 play sports and have a job, 8 play sports with no job, 4 have a job with no sports, 6 neither. How many have a job in all?",
+     "child": "4",
+     "answer": "16",
+     "check": "12 + 4 = 16"
+    },
+    {
+     "problem": "At a camp, 9 kids swim and paint, 7 swim but do not paint, 5 paint but do not swim, and 4 do neither. How many kids paint in all?",
+     "child": "5 kids",
+     "answer": "14 kids",
+     "check": "9 + 5 = 14"
+    },
+    {
+     "problem": "11 people have a cat and a dog. 6 people have a cat but no dog. 10 people have a dog but no cat. 3 people have neither. What is the total number of people who have a dog?",
+     "child": "10",
+     "answer": "21",
+     "check": "11 + 10 = 21"
+    }
+   ]
+  }
+ ],
+ "8.SP.A.4-2": [
+  {
+   "id": "compares_counts",
+   "about": "Compare the percents when the groups are not equally big",
+   "belief": "Compares how many, 12 and 4, although one group has 20 and the other 10",
+   "from": "skill map, Eedi 28690",
+   "game": "club-fair-fair-shares",
+   "seenIn": "answer",
+   "comesFrom": "6.RP.A.3-4",
+   "comesFromWhy": "A percent says how many out of every 100, so groups of different sizes can be compared.",
+   "examples": [
+    {
+     "problem": "Should you compare 12 with 4, or 60% with 40%?",
+     "child": "12 with 4",
+     "answer": "60% with 40%",
+     "check": ""
+    },
+    {
+     "problem": "Of 20 students in sports, 12 have a job. Of 10 not in sports, 4 have a job. Which numbers should you compare to look for an association?",
+     "child": "12 and 4",
+     "answer": "60% and 40%",
+     "check": ""
+    },
+    {
+     "problem": "Of 50 adults, 20 drink tea. Of 25 teens, 15 drink tea. Who is more likely to drink tea? Explain.",
+     "child": "Adults, because 20 is more than 15",
+     "answer": "Teens, 60% is more than 40%",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "percent_of_the_other_group",
+   "about": "Take the percent of the group the question is about",
+   "belief": "Divides by the total of the other fact: 12 of the 16 with a job is 75%, when the question is about the 20 who play sports",
+   "from": "skill map, Eedi 16840",
+   "newWorld": "Villain Coat Check",
+   "seenIn": "answer",
+   "comesFrom": "8.SP.A.4-1",
+   "comesFromWhy": "The two totals of a two-way table belong to two different groups. Only one of them is the whole here.",
+   "examples": [
+    {
+     "problem": "30 students: 12 play sports and have a job, 8 play sports with no job, 4 have a job with no sports, 6 neither. What percent of the students who play sports have a job?",
+     "child": "75%",
+     "answer": "60%",
+     "check": "12 ÷ 20 = 60%"
+    },
+    {
+     "problem": "30 students: 12 play sports and have a job, 8 play sports with no job, 4 have a job with no sports, 6 neither. What percent of the students with a job play sports?",
+     "child": "60%",
+     "answer": "75%",
+     "check": "12 ÷ 16 = 75%"
+    },
+    {
+     "problem": "At a camp, 9 kids swim and paint, 7 swim but do not paint, 5 paint but do not swim, and 4 do neither. What percent of the kids who paint also swim?",
+     "child": "56.25%",
+     "answer": "64.3%",
+     "check": ""
+    },
+    {
+     "problem": "6 people have a cat and a dog. 14 people have a cat but no dog. 4 people have a dog but no cat. 1 person has neither. What percent of the cat owners have a dog?",
+     "child": "60%",
+     "answer": "30%",
+     "check": "6 ÷ 20 = 30%"
+    }
+   ]
+  }
+ ]
+}

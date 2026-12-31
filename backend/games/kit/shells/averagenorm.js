@@ -53,7 +53,7 @@
       // the trapeze hangs exactly where the real acrobats reached
       s += D.line(NX - 6, 20, NX - 6, top - 1, CREAM, 0.4) + D.line(NX + 6, 20, NX + 6, top - 1, CREAM, 0.4) + D.line(NX - 8, top - 0.8, NX + 8, top - 0.8, GOLD, 1.3) + D.line(24, top - 0.2, NX - 9, top - 0.2, GOLD, 0.4, 'stroke-dasharray="1.600 1.400" opacity=".8"');
       for (i = 0; i < r.n; i++) { var h = r.l[i] * u; s += man(24, y, h, Object.assign({}, CREW[i % 5], { up: true, mood: 'yay' })) + K.txt(12, y - h / 2 + 1.6, r.l[i], Math.min(5, Math.max(3.4, h * 0.7)), CREAM) + D.line(16, y - 0.3, 16, y - h + 0.3, CREAM, 0.4) + D.line(15, y - 0.2, 17, y - 0.2, CREAM, 0.4) + D.line(15, y - h + 0.2, 17, y - h + 0.2, CREAM, 0.4); y -= h; }
-      if (X.help || X.won()) s += K.txt(37, (GY + top) / 2 + 1.6, r.T + ' in all', 4, GOLD) + D.line(31, GY - 0.3, 31, top + 0.3, GOLD, 0.5);
+      if (X.help || X.won()) s += K.txt(40, (GY + top) / 2 + 1.6, r.T + ' in all', 4, GOLD) + D.line(31, GY - 0.3, 31, top + 0.3, GOLD, 0.5);
       if (ph === 'build') { s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 7, GY - Math.max(v * u, 9) - 4.6, 17, 7.4, '#fffaf0', 2) + K.txt(NX + 15.5, GY - Math.max(v * u, 9) + 0.7, v + (v === 1 ? ' foot' : ' feet'), 4.2, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 3, GY - v * u, NX + 7, GY - Math.max(v * u, 9) - 1, CREAM, 0.4); }
       else for (i = 0; i < Math.min(r.n, Math.ceil(grow)); i++) { var hh = v * u * Math.min(1, grow - i); s += man(NX, GY - i * v * u, Math.max(0.6, hh), norm({ up: true, mood: X.won() ? 'yay' : ph === 'far' || ph === 'short' || ph === 'bump' ? 'wow' : '' })); }
       s += '</g>';

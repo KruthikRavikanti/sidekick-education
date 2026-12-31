@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.2-1",
+  "title": "Stiff Upper Lip: The Other Side",
+  "emoji": "💈",
+  "premise": "These moustaches are waxed into one straight bar. The middle is under a hot towel. Where does the end come out?",
+  "idea": "A waxed moustache is one straight bar that turns on the nose, which is 0. The barber holds place 1 at a height, and the child pulls the end at place -3 to where it must be. One side up means the other side down, so -3 × 8 is -24. If the child wants both ends up, the towel shows a smile, the bar cracks and half of it lies on the floor. Two minus signs turn it around twice.",
+  "author": "Claude (shell)",
+  "shell": "stiffupperlip",
+  "mistake": "one_minus_still_makes_plus"
+}

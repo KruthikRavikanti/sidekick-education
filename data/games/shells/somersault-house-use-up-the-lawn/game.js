@@ -22,6 +22,6 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { kind: "grow", lawn: 30, wide: 6 },
-    { kind: "grow", lawn: 36, tall: 6 }
+    { kind: "grow", lawn: 40, tall: 8 }
   ]
 }));

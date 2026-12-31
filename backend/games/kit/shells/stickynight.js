@@ -57,7 +57,7 @@
   var KIND = {
     // ------------------------------------------------------------------ a note on every square, and one note for two halves
     cover: {
-      read: read, data: function (r) { return { on: r.cells.map(function () { return 0; }), cut: false, first: -1, p: 0 }; }, action: 'Turn on the light!', height: 122,
+      read: read, data: function (r) { return { on: r.cells.map(function () { return 0; }), cut: false, first: -1, p: 0 }; }, action: 'Lights on!', height: 122,
       say: 'Sweep over the squares to stick notes on. The scissors cut one note for two spots.', ask: function (r) { return 'Cover his ' + r.thing + ' just right. No note may flap over the edge!'; },
       win: function (r) { return r.F + ' whole squares, and ' + r.h + ' halves make ' + r.h / 2 + '. The area is ' + r.ans + ' squares.'; },
       why: function (r) { return 'A half square is not a whole one. Two halves make 1, so ' + r.h + ' halves make ' + r.h / 2 + '.'; },
@@ -77,7 +77,7 @@
       tell: function (r, d) { return d.n === r.trap ? null : d.n < r.ans ? 'Not enough. Count the whole squares, then the halves two by two.' : (d.n - r.ans === 1 ? '1 note' : d.n - r.ans + ' notes') + ' too many. Two halves share one note.'; },
       how: function () { return ['Pull up: every note covers one whole square.', { at: 2, say: 'Look at the halves, too. Then stop.' }]; },
       lesson: function (r) { return ['Count the whole squares: ' + r.F + '.', { at: r.F, say: 'Now the halves, two by two. ' + r.h + ' halves make ' + r.h / 2 + '.' }, { at: r.ans, say: r.F + ' + ' + r.h / 2 + ' = ' + r.ans + ' notes.' }]; },
-      steps: function (r, slip) { return [{ tap: 'more', times: slip ? r.trap : r.ans }]; },
+      steps: function (r, slip) { var n = slip ? r.trap : r.ans; return n > 20 ? [{ tap: 'more', times: 20 }, { tap: 'more', times: n - 20 }] : [{ tap: 'more', times: n }]; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) { return shape(X, V, true); }
     },
@@ -161,11 +161,11 @@
       if (X.step() < 2) { V.set(principal(50, 117, false, '', 0)); return; }
       var s = '', i, j, won = X.won(), done = ph !== 'set', id = 'sn' + (serial += 1), n = d.c * d.r, words = r.side ? ['a square,', r.n + ' ' + r.many, 'on every side'] : ['cover', String(r.n), 'square ' + r.many];
       s += D.rect(2, 25, 69, 62, '#dfe3f5', 2, 'stroke="#c98a52" stroke-width="1.400"') + '<clipPath id="' + id + '"><rect x="2.700" y="25.700" width="67.600" height="60.600" rx="1.500"/></clipPath><g clip-path="url(#' + id + ')">'; for (i = 0; i < 10; i++) s += D.rect(2 + i * 7.500, 25, 3.700, 62, '#ffffff', 0, 'opacity=".35"');
-      s += P.at(x0 + see * (0.5 - r.t[3]), y0 + see * (0.5 - r.t[4]), 1, '<g transform="scale(' + (see / 24).toFixed(3) + ')">' + D.pic(r.t[0], 0, 0, 24) + '</g>');
+      s += P.at(x0 + see * (0.485 - r.t[3]), y0 + see * (0.422 - r.t[4]), 1, '<g transform="scale(' + (see / 24).toFixed(3) + ')">' + D.pic(r.t[0], 0, 0, 24) + '</g>');
       if (d.u >= 0) for (j = 0; j < d.r; j++) for (i = 0; i < d.c; i++) s += note(x0 + i * U, y0 + j * U, U, (i + j) % 2 ? '#ffd42e' : YEL, done && !won && d.u === r.u && !r.side && j * d.c + i >= r.n ? 'class="k-shake"' : '');
       s += '</g>'; if (d.u >= 0) s += D.rect(4, 78, 22, 7.500, 'rgba(42,36,64,.86)', 2) + K.txt(15, 83.500, notes(n), 4.600, '#ffffff');
       // the plan, and the three pads
-      s += '<g transform="rotate(2 86 38)">' + D.rect(73.500, 26, 25, 24, '#fffdf0', 1) + D.circ(86, 27, 1.200, '#e4572e') + K.txt(86, 33.500, words[0], 3.900, INK) + K.txt(86, r.side ? 40.300 : 41.800, words[1], r.side ? 5.200 : 8.500, '#d23c55') + K.txt(86, 47, words[2], r.side ? 3.400 : words[2].length > 15 ? 2.600 : words[2].length > 12 ? 3.200 : 3.700, INK) + '</g>';
+      s += '<g transform="rotate(2 86 38)">' + D.rect(73.500, 26, 25, 24, '#fffdf0', 1) + D.circ(86, 27, 1.200, '#e4572e') + K.txt(86, 33.500, words[0], 3.900, INK) + K.txt(86, r.side ? 40.300 : 41.800, words[1], r.side ? 5.200 : 8.500, '#d23c55') + K.txt(86, 47, words[2], r.side ? 3.400 : words[2].length > 15 ? 2.300 : words[2].length > 12 ? 3.200 : 3.700, INK) + '</g>';
       r.pads.forEach(function (q, k) { var y = 59.500 + k * 14.500, w = [6, 8.500, 11.500][[1, 2.540, 30.500, 100].indexOf(UNIT[q][0]) < 2 ? 0 : [1, 2.540, 30.500, 100].indexOf(UNIT[q][0]) - 1], on = d.u === k; s += D.rect(74, y - 6.500, 24.500, 13, on ? '#fff6c4' : 'rgba(255,255,255,.14)', 2, 'stroke="' + (on ? '#ff9ec4' : 'rgba(255,255,255,.35)') + '" stroke-width="' + (on ? 1.300 : 0.500) + '"') + note(81 - w / 2, y - w / 2, w, YEL) + K.txt(92.700, y - 0.300, '1', 5, on ? INK : '#ffffff') + K.txt(92.900, y + 4, q === 'cm' ? 'cm' : UNIT[q][1], 3.500, on ? INK : '#ffffff'); });
       s += principal(43, 119, up, won ? 'wow' : 'cross', hit) + gang(7, 119, 0, won ? 'yay' : up ? 'wow' : '', X.pick()); V.set(s);
     };
