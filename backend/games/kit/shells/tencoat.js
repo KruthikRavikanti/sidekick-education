@@ -75,7 +75,7 @@
         K.hot(X, 'pack', 50, 90, 9.600, 9.600, 'A meerkat', function () {
           if (all()) { sound('no'); return; } var i = d.k; d.k += 1; d.moved = true; last = i; sound(i % 10 === 9 ? 'ding' : 'pop'); fx.fly(st, '', F.at || [50, 90], top(i), { html: '<svg viewBox="-5 -11 10 12" style="width:100%;height:100%">' + kat(0, 0, 1, 'yay', { up: true }) + '</svg>', size: 9, ms: 340, high: 9 });
           if (X.teach >= 1 || X.help) fx.note(st, top(i)[0] + 9, top(i)[1], i % 10 + 1, '#ffffff'); if (i % 10 === 9) { fx.boom(st, 'star', top(i)[0], 45, { n: 14 }); fx.punch(st, top(i)[0], 55, 1.030); X.say('Ten! They button up. Now they are 1 tall guest.'); }
-          if (all()) X.sk.after(500, function () { if (!X.won()) X.say(r.ones ? 'Set the table! A big cake for a coat, a cupcake for a little one.' : 'Set the table! A big cake for each full coat.'); });
+          if (all()) X.sk.after(500, function () { if (!X.won()) X.say('Set the table! Big cakes for tall guests, cupcakes for little ones.'); });
         });
         var F = K.flock(X, 'pack', box, 34, { on: function () { return !all(); }, r: 6 });
         var plate = function (f, id, x, e, t, cap) { X.key(id, e, x, 27, true, 'One more ' + t, function () { if (!all()) { sound('no'); X.say('First everybody into the coats!'); return; } if (d[f] >= cap) { sound('no'); X.say('The table is full!'); return; } if (out) back(); d[f] += 1; d.log.push(f); sound('pop'); fx.boom(st, 'petal', x, 100, { n: 5, colors: ['#ffffff', '#ffd1dc'] }); if (X.teach >= 1 || X.help) fx.note(st, x, 96, d[f], '#ff5d73'); }, 7, 114, 12.500); };
@@ -84,7 +84,7 @@
         // the cakes on the long table
         var table = function () { var s = D.rect(2, 97.500, 96, 3.500, '#fffaf2', 1.200) + D.path('M2 100h96v5q-4 3 -8 0t-8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0z', '#ffd9e2'), i, gap = Math.min(10.500, 58 / Math.max(1, d.t)), g2 = Math.min(6.600, 30 / Math.max(1, d.o)); for (i = 0; i < d.t; i++) s += D.pic('🎂', 8.500 + i * gap, 92.200 - (d.t > 6 && i % 2 ? 5 : 0), 11); for (i = 0; i < d.o; i++) s += D.pic('🧁', 94 - i * g2, 94.200 - (d.o > 5 && i % 2 ? 4 : 0), 7); if (!d.t && !d.o) s += K.txt(50, 94.500, 'Who gets what?', 4.600, '#fffaf2'); return s; };
         var paint = function () {
-          var s = '', i, m, cnt = X.teach >= 1 || X.help || X.won(), dx = go * 60, busy = !all();
+          var s = '', i, m, cnt = X.help || X.demo || X.won(), dx = go * 60, busy = !all();
           s += giraffe(88, 80, 0.98, mood);
           for (i = 0; i < racks; i++) { m = Math.max(0, Math.min(10, d.k - i * 10)); if (fall && i === 0 && m === 10) { s += coat(CX[0], BY, 0, { hat: hat() }); continue; } s += '<g opacity="' + (go > 0.75 ? (1 - go) * 4 : 1) + '" transform="translate(' + (go ? (88 - CX[i]) * go : 0) + ' ' + (go ? -Math.abs(Math.sin(go * 16 + i)) * 2 : 0) + ')">' + coat(CX[i], BY, m, { hat: hat(), mood: mood, see: (X.help && !X.won() && m === 10) }) + '</g>'; if (all() && cnt && !go) s += P.plank(CX[i], 83, m === 10 ? 15 : 17, 5.200, m === 10 ? '1 ten' : some(m, 'one'), 3.500); }
           if (fall) for (i = 0; i < 10; i++) s += kat(CX[0] - 14 + (i % 5) * 7 + (i > 4 ? 3 : 0), 82 + Math.floor(i / 5) * 6 - (1 - fall) * (40 - i * 3), 0.85, 'wow', { turn: (i * 47) % 90 - 45 });
@@ -94,7 +94,7 @@
         // only when everybody is in a coat do the cakes come out
         var shown = null, keys = function () { var on = all(); if (on === shown) return; shown = on; ['cake', 'cup', 'undo'].forEach(function (id) { var q = st.sprites[id]; if (q && X.step() === 2) { q.el.style.opacity = on ? 1 : 0.35; } }); if (X.step() !== 2) shown = null; };
         return { draw: function () { paint(); keys(); },
-          point: function () { if (!(X.help || X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (!all()) { var a = F.list()[0]; return a ? [a[0] + 2, a[1] + 4] : null; } return d.t < r.tens ? [22, 118] : d.t > r.tens || d.o > r.ones ? [85, 118] : d.o < r.ones ? [54, 118] : null; },
+          point: function () { if (!(X.help || X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (!all()) { var a = F.list()[0]; return a ? [a[0] + 2, a[1] + 4] : null; } if (!X.help && !X.demo) return null; return d.t < r.tens ? [22, 118] : d.t > r.tens || d.o > r.ones ? [85, 118] : d.o < r.ones ? [54, 118] : null; },
           miss: function () {
             var many = d.t > r.tens; out = true; mood = 'wow'; if (many) { X.say(d.t + ' big cakes for ' + some(r.tens, 'tall guest') + '? Splat! They all tumble out.'); fx.shake(st, 1.200); for (var i = 0; i < 6; i++) (function (i) { X.sk.after(i * 80, function () { fx.fly(st, '🎂', [10 + i * 9, 92], [CX[0], 50], { size: 10, ms: 420, high: 16, spin: 1 }); }); })(i); X.sk.after(620, function () { if (X.won() || !out) return; d.t = d.o = 0; d.log = []; X.draw(); st.changed(); fx.boom(st, 'petal', CX[0], 50, { n: 40, colors: ['#ffffff', '#ffe3ea', '#ffd1dc'] }); if (stop) stop(); stop = tween(X, 600, function (k) { fall = Math.max(0.01, k * k); paint(); }); }); }
             else if (d.t < r.tens) X.say(d.t ? 'A tall guest got no cake. His tummy growls. All ten of them!' : 'No big cake? The tall guest looks so sad!'); else X.say(d.o > r.ones ? 'Too many cupcakes! The giraffe has to eat them.' : 'A little one got no cupcake. Sniff!'); X.later(5800, function () { back(); X.say(r.ones ? 'A big cake for a coat, a cupcake for a little one.' : 'A big cake for each full coat.'); });
@@ -117,11 +117,11 @@
       check: function (r, d) { return d.k === r.ones; }, trap: function (r, d) { return d.k === r.n; }, ready: function (r, d) { return d.moved; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, dy = 0, mood = 'calm', out = false, stop = null, cap = 20, last = -1, px = function (k) { return 24 + k * 3.550; }, seat = function (i) { return [54 + (i % 5) * 9, 82.500 - Math.floor(i / 5) * 12]; };
-        var back = function () { out = false; mood = 'calm'; if (stop) stop(); stop = null; dy = 0; }, move = function (k) { return function () { if (d.k + k < 0 || d.k + k > cap) { sound('no'); return; } if (out) back(); d.k += k; d.moved = true; last = k > 0 ? d.k - 1 : -1; sound(k > 0 ? 'pop' : 'tick'); if (X.teach >= 1 || X.help) { var q = seat(Math.max(0, d.k - 1)); fx.note(st, q[0], q[1] - 10, 10 + d.k, '#c23b5a'); } }; };
+        var back = function () { out = false; mood = 'calm'; if (stop) stop(); stop = null; dy = 0; }, move = function (k) { return function () { if (d.k + k < 0 || d.k + k > cap) { sound('no'); return; } if (out) back(); d.k += k; d.moved = true; last = k > 0 ? d.k - 1 : -1; sound(k > 0 ? 'pop' : 'tick'); if (X.teach >= 1 || X.help) { var q = seat(Math.max(0, d.k - 1)); fx.note(st, q[0], q[1] - 10, (X.help || X.demo ? 10 : 0) + d.k, '#c23b5a'); } }; };
         X.key('out', '−', 30, 24, false, 'One little one goes out', move(-1), 6.500, 114, 11); X.key('in', '+', 70, 24, true, 'One little one comes in', move(1), 6.500, 114, 11);
         K.touch(st, { x: 12, y: 88, w: 87, h: 19, z: 12, on: function () { return X.started() && !X.won(); }, value: function () { return d.k; }, want: function (x) { return Math.max(0, Math.min(cap, Math.round((x - 24) / 3.550))); }, inc: 'in', dec: 'out' });
         var paint = function () {
-          var s = '', i, q, see = X.teach >= 1 || X.help || X.won(), wood = P.grad(['#8fd0cc', '#5fb0ac']); s += wood.def;
+          var s = '', i, q, see = X.help || X.demo || X.won(), wood = P.grad(['#8fd0cc', '#5fb0ac']); s += wood.def;
           // the shaft, the number that must ride, and the cabin
           s += D.rect(24, 24, 75, 65, '#4a3a5c', 1.500) + D.line(61, 24, 61, 30 + dy, '#c9b7dc', 0.8) + '<clipPath id="tcs"><rect x="24" y="24" width="75" height="65"/></clipPath><g clip-path="url(#tcs)"><g transform="translate(0 ' + dy + ')">' + D.rect(27, 28, 69, 58, wood.url, 2, 'stroke="#ffe9d2" stroke-width="1.600"') + D.rect(29, 83, 65, 2.600, '#3f8784', 0.6); for (i = 0; i < 5; i++) s += D.line(40 + i * 11, 30, 40 + i * 11, 83, '#ffffff', 0.5, 'opacity=".35"');
           s += coat(39, 83.500, 10, { hat: X.pick(), mood: mood, s: 0.98, see: see && !X.won() }); for (i = 0; i < d.k; i++) { q = seat(i); s += kat(q[0], q[1], 1.050, mood, { up: X.won(), more: i === last && !fx.calm ? 'class="k-pop"' : '' }); } s += '</g></g>';
@@ -133,7 +133,7 @@
           V.set(s);
         };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.k < r.ones ? [px(d.k) + 4, 104] : d.k > r.ones ? [34, 118] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [px(d.k) + 4, 104] : null; return d.k < r.ones ? [px(d.k) + 4, 104] : d.k > r.ones ? [34, 118] : null; },
           miss: function () { out = true; mood = 'wow'; var t = 10 + d.k; if (d.k > r.ones) { X.say('Boing! ' + t + ' meerkats. The lift goes down, not up!'); fx.shake(st, 1.200); sound('chop'); stop = tween(X, 700, function (k) { dy = 34 * k * k; paint(); }, function () { fx.boom(st, 'dust', 61, 88, { n: 26 }); stop = tween(X, 700, function (k) { dy = 34 - Math.abs(Math.sin(k * 9)) * 7 * (1 - k); paint(); }); }); } else { X.say('Only ' + t + ' meerkats. The lift will not move!'); sound('toot'); } X.later(5200, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; dy = 0; sound('ding'); X.sk.after(500, function () { stop = tween(X, 1300, function (k) { dy = -70 * k * k; paint(); }, function () { X.memo.floor = (X.memo.floor || 1) + 1; fx.boom(st, 'confetti', 61, 40, { n: 40 }); stop = tween(X, 700, function (k) { dy = 60 * (1 - k) * (1 - k); paint(); }); }); }); } };
       }

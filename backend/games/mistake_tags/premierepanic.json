@@ -1,0 +1,138 @@
+{
+ "7.G.B.4-3": [
+  {
+   "id": "wedges_make_the_rim_formula",
+   "about": "Where the two circle formulas come from",
+   "belief": "Recites 2πr for the area, because nothing in the picture of the wedges is tied to the formula",
+   "from": "skill map",
+   "game": "frosting-factory-radius-squares",
+   "seenIn": "answer",
+   "comesFrom": "7.G.B.4-1",
+   "comesFromWhy": "2πr is the way round. The student has to know that before it can be told apart from what is inside.",
+   "examples": [
+    {
+     "problem": "A circle is cut into wedges and rearranged into a near-rectangle. What area does that give?",
+     "child": "2 x pi x r",
+     "answer": "pi x r^2",
+     "check": ""
+    },
+    {
+     "problem": "A circle with radius 5 is cut into wedges that line up into a near-rectangle. What is its area? Use 3.14 for π.",
+     "child": "31.4",
+     "answer": "78.5",
+     "check": ""
+    },
+    {
+     "problem": "Cut a circle with radius 6 into thin slices and line them up. They make almost a rectangle. What is its area?",
+     "child": "12π",
+     "answer": "36π",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "base_is_the_whole_way_round",
+   "about": "Half the way around goes on each long side",
+   "belief": "Takes the whole circumference as the base of the near-rectangle, although half of the wedges point the other way",
+   "from": "picked by hand",
+   "newWorld": "Premiere Panic",
+   "seenIn": "answer",
+   "comesFrom": "6.G.A.1-3",
+   "comesFromWhy": "Cutting a shape and moving the pieces keeps the area, and every edge has to end up somewhere.",
+   "examples": [
+    {
+     "problem": "A circle is cut into wedges and rearranged into a near-rectangle. What are its base and height, and what area does that give?",
+     "child": "Base is the circumference 2 x pi x r, height is r, area = 2 x pi x r^2",
+     "answer": "Base is half the circumference (pi x r), height is r, so area = pi x r^2",
+     "check": ""
+    },
+    {
+     "problem": "A circle with radius 3 is cut into wedges and rearranged into a near-rectangle. How long is the base? Use 3.14 for π.",
+     "child": "18.84",
+     "answer": "9.42",
+     "check": ""
+    },
+    {
+     "problem": "Cut a circle with radius 7 into thin slices and line them up. They make almost a rectangle. What is its area?",
+     "child": "98π",
+     "answer": "49π",
+     "check": ""
+    },
+    {
+     "problem": "The circumference of a circle is 31.4 cm. It is cut into thin slices that line up into almost a rectangle. How wide is the rectangle?",
+     "child": "31.4 cm",
+     "answer": "15.7 cm",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "7.G.B.4-2": [
+  {
+   "id": "mixes_up_the_circle_formulas",
+   "about": "Around is 2πr, inside is πr²",
+   "belief": "Mixes up the two formulas, so the area of a circle with radius 3 becomes 2 × 3.14 × 3 = 18.84",
+   "from": "skill map, Eedi 27267",
+   "game": "frosting-factory-frosting-or-sprinkles",
+   "seenIn": "answer",
+   "comesFrom": "7.G.B.4-3",
+   "comesFromWhy": "Who has seen the radius squares inside a circle knows which formula fills it.",
+   "examples": [
+    {
+     "problem": "Find the area of a circle with radius 3 (use 3.14).",
+     "child": "18.84",
+     "answer": "28.26",
+     "check": ""
+    },
+    {
+     "problem": "Find the circumference of a circle with radius 3.",
+     "child": "28.26",
+     "answer": "18.84",
+     "check": ""
+    },
+    {
+     "problem": "A round table has a diameter of 10 feet. What is its area? Leave π in your answer.",
+     "child": "10π",
+     "answer": "25π",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "whole_width_as_radius",
+   "about": "Halve the way across before you use a formula",
+   "belief": "Puts the whole width where the radius belongs, so a circle 6 across gets 3.14 × 6 × 6",
+   "from": "skill map, Eedi 17216",
+   "newWorld": "Premiere Panic",
+   "seenIn": "answer",
+   "comesFrom": "7.G.B.4-1",
+   "comesFromWhy": "The radius is half of the diameter: that comes before both formulas.",
+   "examples": [
+    {
+     "problem": "Find the area of a circle with diameter 6. Use 3.14 for π.",
+     "child": "113.04",
+     "answer": "28.26",
+     "check": ""
+    },
+    {
+     "problem": "A round pool is 10 m across. What is its area in terms of π?",
+     "child": "100π",
+     "answer": "25π",
+     "check": ""
+    },
+    {
+     "problem": "A circle has a diameter of 14 cm. What is its circumference? Use 3.14.",
+     "child": "87.92 cm",
+     "answer": "43.96 cm",
+     "check": ""
+    },
+    {
+     "problem": "Find the area of a circle with radius 3 (use 3.14).",
+     "child": "113.04",
+     "answer": "28.26",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

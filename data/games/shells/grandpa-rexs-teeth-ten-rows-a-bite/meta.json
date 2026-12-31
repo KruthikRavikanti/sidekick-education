@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.B.5-2",
+  "title": "Grandpa Rex's Teeth: Ten Rows a Bite",
+  "emoji": "🦖",
+  "premise": "Grandpa Rex's false teeth eat corn all by themselves. Get enough popcorn boxes ready!",
+  "idea": "A corn cob of 23 rows with 31 kernels in each is drawn kernel by kernel. The big false teeth eat 10 rows in one bite, the small ones a single row, so 23 is seen as 2 bites of ten and 3 rows. Before the teeth run off, the child pulls up stacks of tubs (100), bags (10) and cups (1) for each set of teeth. Whoever uses the 2 in 23 as a 2 orders 62 places for 620 kernels, and the popcorn buries Grandpa Rex up to his glasses.",
+  "author": "Claude (shell)",
+  "shell": "rexteeth",
+  "mistake": "tens_digit_used_as_ones"
+}

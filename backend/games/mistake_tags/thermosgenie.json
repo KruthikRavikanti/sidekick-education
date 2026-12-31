@@ -1,0 +1,138 @@
+{
+ "3.OA.B.6-2": [
+  {
+   "id": "small_number_divided_first",
+   "about": "Dividing starts with the biggest number of the family",
+   "belief": "Writes the three numbers in any order, so a small number is divided by the big one",
+   "from": "skill map",
+   "game": "parrot-and-the-crew-four-little-boats",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.2-3",
+   "comesFromWhy": "A division equation starts with the whole amount that is shared.",
+   "examples": [
+    {
+     "problem": "Write the fact family for 6, 7, 42.",
+     "child": "6 x 7 = 42, 7 x 6 = 42, 6 ÷ 42 = 7, 7 ÷ 42 = 6",
+     "answer": "6 x 7 = 42, 7 x 6 = 42, 42 ÷ 6 = 7, 42 ÷ 7 = 6",
+     "check": ""
+    },
+    {
+     "problem": "Which division fact goes with 5 × 9 = 45?",
+     "child": "5 ÷ 45 = 9",
+     "answer": "45 ÷ 5 = 9",
+     "check": ""
+    },
+    {
+     "problem": "Write a related division fact for 8 x 4 = 32.",
+     "child": "4 ÷ 32 = 8",
+     "answer": "32 ÷ 4 = 8",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "same_math_to_go_back",
+   "about": "Times and divide undo each other",
+   "belief": "Thinks × is undone by × again and ÷ by ÷ again",
+   "from": "skill map, Eedi 21209",
+   "newWorld": "Thermos Genie",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.B.6-1",
+   "comesFromWhy": "32 ÷ 8 has to be seen as 8 × ? = 32 before the facts can be turned around.",
+   "examples": [
+    {
+     "problem": "Write the fact family for 6, 7, 42.",
+     "child": "6 x 7 = 42, 7 x 6 = 42, 42 x 6 = 7, 42 x 7 = 6",
+     "answer": "6 x 7 = 42, 7 x 6 = 42, 42 ÷ 6 = 7, 42 ÷ 7 = 6",
+     "check": ""
+    },
+    {
+     "problem": "Write a multiplication fact that goes with 28 ÷ 4 = 7.",
+     "child": "7 ÷ 4 = 28",
+     "answer": "7 x 4 = 28",
+     "check": ""
+    },
+    {
+     "problem": "Which fact is in the same family as 9 × 3 = 27?",
+     "child": "27 x 3 = 9",
+     "answer": "27 ÷ 3 = 9",
+     "check": ""
+    },
+    {
+     "problem": "You know that 9 × 5 = 45. Write a division fact you know now.",
+     "child": "45 x 5 = 9",
+     "answer": "45 ÷ 5 = 9",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "3.OA.B.6-1": [
+  {
+   "id": "division_unrelated_to_times",
+   "about": "A times fact finds the missing number",
+   "belief": "Does not use 8 × ? = 32 and gives the 8 back as the answer",
+   "from": "skill map",
+   "game": "frog-hops-how-many-jumps",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.4-1",
+   "comesFromWhy": "The missing factor in 8 × ? = 48 comes first.",
+   "examples": [
+    {
+     "problem": "Use 8 x ? = 32 to find 32 ÷ 8.",
+     "child": "8",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "9 × ? = 63 helps with 63 ÷ 9. What is 63 ÷ 9?",
+     "child": "9",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "42 muffins go in boxes of 6. How many boxes?",
+     "child": "6 boxes",
+     "answer": "7",
+     "check": "42 ÷ 6 = 7"
+    }
+   ]
+  },
+  {
+   "id": "takes_away_once_to_divide",
+   "about": "Dividing asks how many groups fit",
+   "belief": "Takes the smaller number away one time and stops",
+   "from": "picked by hand",
+   "newWorld": "Thermos Genie",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.2-2",
+   "comesFromWhy": "56 ÷ 8 has to mean how many groups of 8 are in 56.",
+   "examples": [
+    {
+     "problem": "Use 8 x ? = 32 to find 32 ÷ 8.",
+     "child": "24",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "9 × ? = 63 helps with 63 ÷ 9. What is 63 ÷ 9?",
+     "child": "54",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "Find 24 ÷ 6. Think: 6 × ? = 24",
+     "child": "18",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "42 muffins go in boxes of 6. How many boxes?",
+     "child": "36",
+     "answer": "7",
+     "check": "42 ÷ 6 = 7"
+    }
+   ]
+  }
+ ]
+}

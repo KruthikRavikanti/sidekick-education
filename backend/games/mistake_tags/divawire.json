@@ -107,7 +107,7 @@
   {
    "id": "works_in_one_equation",
    "about": "Both equations have to be true at once",
-   "belief": "Thinks any pair that works in one of the equations solves the system",
+   "belief": "Stops at a pair that works in one of the equations and does not check the other one",
    "from": "skill map, Eedi 16315",
    "newWorld": "Diva on a Wire",
    "comesFrom": "8.EE.C.8-1",

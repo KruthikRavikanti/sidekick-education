@@ -117,7 +117,7 @@
     var photo = function (x, y, z, w, tone) { var p = r.k === 2 ? ways(r.sh, 2, w, w + 4) : ways(r.sh, 4, w === 'x' ? 1 : 0, w === 'x' ? 3 : 2); return P.at(x, y, 1, D.rect(-8, 0, 16, 15.4, '#ffffff', 1, 'stroke="#d8c9b8" stroke-width=".4"') + D.rect(-1, -1.4, 2, 3.4, '#c98a4a', 0.4) + (w == null ? K.txt(0, 11.4, '?', 9, '#ff7a94') : p.map(function (q, i) { var c = mid(q), l = Math.sqrt(c.x * c.x + c.y * c.y) || 1; return piece(q, [c.x / l * 0.55, 7.8 + c.y / l * 0.55, z], tone || r.c); }).join(''))); };
     var line = function (extra) { var s = D.path('M0 27.500Q50 33 100 27.500', 'none', 'stroke="#8a5f3a" stroke-width=".6"'), all = r.used.concat([extra]), n = all.length; all.forEach(function (w, i) { var x = 50 + (i - (n - 1) / 2) * 19.5, y = 30.2 - Math.pow((x - 50) / 50, 2) * 2.6; s += '<g transform="rotate(' + r2(wag && i < n - 1 ? Math.sin(wag * 16) * 9 : Math.sin(B.clock + i) * 1.2) + ' ' + r2(x) + ' ' + r2(y) + ')">' + photo(x, y, r.sh === 'rect' ? 0.25 : 0.27, w) + '</g>'; }); return s; };
     var still = function () {
-      var a = r.k === 2 ? d.a : d.a % 4, b = r.k === 2 ? d.b : d.b % 4, ps = ways(r.sh, r.k, a, b), s = line(null), i, help = X.teach >= 2 || X.help, same = fair(r, d);
+      var a = r.k === 2 ? d.a : d.a % 4, b = r.k === 2 ? d.b : d.b % 4, ps = ways(r.sh, r.k, a, b), s = line(null), i, help = X.help || X.demo, same = fair(r, d);
       s += ps.map(function (p, j) { return piece(p, [CX, CY, Z], j % 2 ? P.dark(r.c, 0.18) : r.c); }).join('');
       for (i = 0; i < 8; i++) { var q = at(i); s += D.circ(q[0], q[1], 1.5, '#fff8e8', 'stroke="#c98a4a" stroke-width=".6"'); }
       var str = function (u, v, c) { var p = at(u), z = at(v); return D.line(p[0], p[1], z[0], z[1], '#ffffff', 2.2) + D.line(p[0], p[1], z[0], z[1], c, 1.2, 'stroke-dasharray="2.200 1.700"'); }, head = function (u, c) { var p = at(u); return D.circ(p[0], p[1] + 0.5, 3.7, 'rgba(60,28,8,.25)') + D.circ(p[0], p[1], 3.6, c, 'stroke="#ffffff" stroke-width="1"') + D.circ(p[0] - 1, p[1] - 1.1, 0.9, '#ffffff', 'opacity=".75"'); };
@@ -131,7 +131,7 @@
     var jumpers = function () { var ps = ways(r.sh, r.k, r.k === 2 ? d.a : d.a % 4, r.k === 2 ? d.b : d.b % 4), n = r.k; return ps.map(function (p, i) { return { who: i, p: p.length > 2 && area(p) > 1 ? [p] : [], x: 50 + (i - (n - 1) / 2) * (n > 2 ? 23.5 : 44), share: share(r.sh, p), z: n > 2 ? 0.62 : 0.74, c: i % 2 ? P.dark(r.c, 0.18) : r.c }; }); };
     return {
       draw: function () { if (!X.started()) return; if (B.go) { top.set(''); if (fx.calm) B.V.set(line(X.won() ? wayOf(r, d) : null)); return; } cache = still(); var q = knobs(cache); B.V.set(q[1]); top.set(q[0]); },
-      point: function () { if (B.go || !(X.teach >= 2 || X.help || (X.teach && !d.moved))) return null; var w = r.free[0], t = r.k === 2 ? [w, w + 4] : w === 'x' ? [1, 3] : [0, 2]; if (r.k === 2) { if (fair(r, d) && r.used.indexOf(wayOf(r, d)) < 0) return null; var q = r.free.filter(function (u) { return u === d.a % 4; }).length; return q ? [79, 114] : [27, 114]; } if (d.a % 4 !== t[0] && d.a % 4 !== t[1]) return [27, 114]; return fair(r, d) ? null : [79, 114]; },
+      point: function () { if (B.go) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? [at(d.b)[0] + 2, at(d.b)[1] + 4] : null; var w = r.free[0], t = r.k === 2 ? [w, w + 4] : w === 'x' ? [1, 3] : [0, 2]; if (r.k === 2) { if (fair(r, d) && r.used.indexOf(wayOf(r, d)) < 0) return null; var q = r.free.filter(function (u) { return u === d.a % 4; }).length; return q ? [79, 114] : [27, 114]; } if (d.a % 4 !== t[0] && d.a % 4 !== t[1]) return [27, 114]; return fair(r, d) ? null : [79, 114]; },
       miss: function () { if (fair(r, d)) { B.home(); wag = 2.4; sound('no'); fx.shake(st, 0.4); return; } B.jump(jumpers(), 1 / r.k, false); },
       win: function () { B.jump(jumpers(), 1 / r.k, true, function () { if (!X.demo) X.memo.pigs = (X.memo.pigs || 0) + r.k; if (X.solo && !X.demo) fx.finale(X); }); },
       begin: function () { X.draw(); }
@@ -149,7 +149,7 @@
     // two blankets when it is more than one whole: the second one hangs a little lower
     var cloth = function (x, y, k, way, n, c) { return parts(k, way, n).map(function (p, i) { var lap = Math.floor(i / k), m = mid(p), l = Math.sqrt(m.x * m.x + m.y * m.y) || 1, gapx = k > 1 ? m.x / l * 0.5 : 0, gapy = k > 1 ? m.y / l * 0.5 : 0; return piece(p, [x + gapx + lap * 3.4, y + gapy - lap * 3.4, Z], c); }).join(''); };
     var still = function () {
-      var s = '', i, help = X.teach >= 2 || X.help, SZ = SIZE[r.sh];
+      var s = '', i, help = X.help || X.demo, SZ = SIZE[r.sh];
       [[26, 'Bruno'], [74, 'Pip']].forEach(function (q, j) {
         s += D.rect(q[0] - 23, 27, 46, 58.5, 'rgba(255,255,255,.5)', 4, 'stroke="#ffffff" stroke-width=".8"') + piece(arc(r.sh, 0, 8), [q[0], 45.5, Z], '#9fb6c9', 'opacity=".28"');
         s += D.line(q[0] - 4.2, 71.4, q[0] - SZ[0] * Z * 0.7, 45.5 + SZ[1] * Z * 0.75, '#7a5a48', 0.4) + D.line(q[0] + 4.2, 71.4, q[0] + SZ[0] * Z * 0.7, 45.5 + SZ[1] * Z * 0.75, '#7a5a48', 0.4);
@@ -165,7 +165,7 @@
     var fly = function (good) { var l = list(); B.jump(l, l[0].share, good, function () { if (!good) { B.go.note = d.n / r.k < r.n / r.b ? 'Pip has less cloth!' : 'Pip has more cloth!'; return; } if (!X.demo) X.memo.pigs = (X.memo.pigs || 0) + 2; if (X.solo && !X.demo) fx.finale(X); }); };
     return {
       draw: function () { if (!X.started()) return; drop(); B.V.set(B.go ? '' : still()); },
-      point: function () { if (B.go || !(X.teach >= 2 || X.help || (X.teach && !d.moved)) || d.n === r.ans) return null; return [sx(clamp(d.n > r.ans ? d.n - 1 : d.n, 0, 3)) + 2, 104]; },
+      point: function () { if (B.go || !(X.demo || X.help || (X.teach && !d.moved)) || d.n === r.ans) return null; return [sx(clamp(d.n > r.ans ? d.n - 1 : d.n, 0, 3)) + 2, 104]; },
       miss: function () { fly(false); }, win: function () { fly(true); }, begin: function () { X.draw(); }
     };
   }

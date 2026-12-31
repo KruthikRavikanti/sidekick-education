@@ -112,7 +112,7 @@
           if (r.from[1]) s += pane(px(r.from[0]), py(r.from[1]), true) + D.pic(who(r.from), px(r.from[0]), py(r.from[1]) + 0.600, 5.600);
           // soft lines that carry the numbers to her head
           if (pull && help) s += D.line(px(0), py(d.y), px(d.x), py(d.y), '#ffffff', 0.700, 'stroke-dasharray="1.400 1.400" opacity=".9"');
-          if (X.teach >= 2 && now && !show) s += D.circ(px(now[0]), py(now[1]), 6, 'none', 'stroke="#ffd23f" stroke-width="1.300" class="k-glow"');
+          if ((X.help || X.demo) && !X.solo && now && !show) s += D.circ(px(now[0]), py(now[1]), 6, 'none', 'stroke="#ffd23f" stroke-width="1.300" class="k-glow"');
           s += nelly(px(at[0]) + (show ? (d.x < 2 ? 9 : -9) : 0), py(at[1]), w, show ? mood : 'happy', { dish: show || full() ? '' : X.pick() });
           if (X.memo.duck && !show) s += D.pic('🦆', 94, w - 1.500, 6, 'class="k-bob"');
           s += D.rect(0, w + 0.500, 100, 9.500, dark ? '#24508c' : '#3f9fc9', 0, 'opacity=".72"') + D.line(0, w + 0.500, 100, w + 0.500, '#ffffff', 0.500, 'opacity=".8"');
@@ -140,7 +140,7 @@
         return {
           draw: function () { V0.set(X.step() === 0 ? P.at(48, 92, 1.300, nelly(0, -26, 0, 'happy', { dish: 'lid' })) + D.rect(0, 92.500, 100, 9, '#3f9fc9', 0, 'opacity=".6"') : ''); run(); paint(); if (X.step() === 2) { if (full() && !out) { serveSp.hide(); X.go([64, RY, 64, 12], 'Lids off!'); } else { X.go(null); if (!X.won()) serveSp.show(); } if (X.won()) serveSp.hide(); } },
           picked: function () { var s = st.sprites.play; if (s) s.set({ html: toy(0), w: 60, h: 66 }); },
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.at.length))) return null; if (full() || out) return null; var q = r.orders[d.at.length]; if (d.x === q[0] && d.y === q[1]) return [84, RY + 6]; if (pull) return [px(q[0]) + 3, py(q[1]) + 5]; if (d.x > q[0] || d.y > q[1] || (d.sx || d.sy)) return [22, 124]; return d.x < q[0] ? [55, 124] : [88, 124]; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? pull ? [px(d.x) + 4, py(d.y) + 2] : r.from[0] + r.from[1] ? null : [55, 124] : null; if (full() || out) return null; var q = r.orders[d.at.length]; if (d.x === q[0] && d.y === q[1]) return [84, RY + 6]; if (pull) return [px(q[0]) + 3, py(q[1]) + 5]; if (d.x > q[0] || d.y > q[1] || (d.sx || d.sy)) return [22, 124]; return d.x < q[0] ? [55, 124] : [88, 124]; },
           miss: function () { out = true; mood = 'wow'; var bad = d.at.filter(function (q, k) { return flat([q]) !== flat([r.orders[k]]); })[0] || [0, 1]; X.say(bad[1] ? 'Eek! Somebody is in the bath here.' : 'Quack! The duck wears the dinner now.'); if (!bad[1]) X.memo.duck = true; sound('toot'); fx.boom(st, bad[1] ? 'bubble' : 'splash', px(bad[0]), py(bad[1]), { n: 22 }); fx.shake(st, 1); X.later(6000, function () { tidy(); d.x = d.y = d.sx = d.sy = 0; X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; X.say(['Mmm! Thank you, Nelly!', 'Knock knock! Dinner by monster.', 'Five stars for the green waiter!'][X.index % 3]); r.orders.forEach(function (q, k) { X.sk.after(200 + k * 320, function () { sound('ding'); fx.boom(st, 'star', px(q[0]), py(q[1]), { n: 14 }); }); }); if (!X.demo) X.memo.lit = (X.memo.lit || []).concat(r.orders.map(function (q) { return [q[0], q[1]]; })); if (X.solo) fx.finale(X, ['#ffd23f', '#3fae83', '#e0325a', '#7cc7ee']); }
         };

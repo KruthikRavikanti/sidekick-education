@@ -127,19 +127,19 @@
     var start = function () { go = { t: 0, seen: {}, hit: {} }; sound('chop'); if (fx.calm) { fly(1.69); fly(9); sq = 0; bump(); } };
     return {
       draw: function () {
-        var s = B.board(27), i, help = X.teach >= 2 || X.help || X.won(), q, a, stepX = r.mx > 10 ? (r.X % 3 === 0 ? 3 : 2) : 1, stepY = r.my > 9 ? 2 : 1;
+        var s = B.board(27), i, help = X.help || X.demo || X.won(), q, a, stepX = r.mx > 10 ? (r.X % 3 === 0 ? 3 : 2) : 1, stepY = r.my > 9 ? 2 : 1;
         s += D.rect(1.5, 35, 84.5, 63, 'rgba(255,253,246,.93)', 2.4, 'stroke="#e2cfae" stroke-width=".4"'); for (i = 0; i <= r.mx; i++) s += D.line(px(i), y0, px(i), 37.5, i % stepX ? 'rgba(20,128,127,.12)' : 'rgba(20,128,127,.3)', 0.3) + (i && i % stepX === 0 || r.x.indexOf(i) >= 0 && i % stepX === 0 ? K.txt(px(i), y0 + 4.2, i, 3.5, INK) : ''); for (i = 0; i <= r.my; i++) s += D.line(x0, py(i), 85, py(i), i % stepY ? 'rgba(20,128,127,.12)' : 'rgba(20,128,127,.3)', 0.3) + (i && i % stepY === 0 ? K.txt(x0 - 1.6, py(i) + 1.2, i, 3.5, INK, 'end') : '');
         s += D.line(x0, y0, 85, y0, INK, 0.7) + D.line(x0, y0, x0, 37.5, INK, 0.7) + K.txt(x0 - 2, y0 + 4.2, '0', 3.5, INK) + K.txt(84.5, y0 + 7.8, words[0], 3.7, TEAL, 'end') + K.txt(x0 + 1.4, 40.6, words[1], 3.7, TEAL, 'start');
         r.x.forEach(function (x) { s += D.line(px(x), y0, px(x), 38, '#d0a86c', 0.45, 'stroke-dasharray="1 1"'); });
         // the radar dots, each with its letter
         if (r.job === 'dots') [0, 1].forEach(function (k) { s += D.circ(px(r.q[k][0]), py(r.q[k][1]), 2.9, PLANE[k], 'opacity=".25" class="k-glow"') + D.circ(px(r.q[k][0]), py(r.q[k][1]), 1.7, PLANE[k]) + K.txt(px(r.q[k][0]) - 3.4, py(r.q[k][1]) - 1.4, k ? 'B' : 'A', 4.4, PLANE[k]); });
-        // the steps of a plane: across, up, across, up. All of them while there is help, one step with a little help
+        // the steps of a plane: across, up, across, up. All of them after a miss, one step in rounds 1 and 2
         (X.help || X.won() ? [0, 1] : d.p >= 0 ? [d.p] : []).forEach(function (k) { if (!(help || X.teach >= 1)) return; q = r.q[k]; var n = help ? Math.floor(r.X / q[0] + 0.001) : 1; for (a = 0; a < n; a++) s += D.path('M' + r2(px(a * q[0])) + ' ' + r2(py(a * q[1])) + 'H' + r2(px((a + 1) * q[0])) + 'V' + r2(py((a + 1) * q[1])), 'none', 'stroke="' + PLANE[k] + '" stroke-width=".7" opacity=".75"') + D.circ(px((a + 1) * q[0]), py((a + 1) * q[1]), 1.1, PLANE[k]); });
         V.set(s); rings(); if (fx.calm || !clock) bump(); if (!go) { L.path.innerHTML = ''; L.plane.innerHTML = d.p >= 0 ? '<g transform="translate(' + r2(px(0)) + ' ' + r2(py(0)) + ') scale(.56)">' + P.at(0, 2, 1, plane(PLANE[d.p], d.p ? 'B' : 'A')) + '</g>' : ''; }
         [0, 1].forEach(function (k) { var on = d.p === k, w = 15.4; st.sprites['jet' + k].set({ html: '<svg viewBox="-18.500 -16 37 23" style="width:100%;height:100%;overflow:visible">' + D.rect(-18, -15.6, 36, 22, on ? '#fff3cf' : 'rgba(255,255,255,.28)', 2.4, 'stroke="' + (on ? RED : '#ffffff') + '" stroke-width="' + (on ? 0.8 : 0.4) + '"' + (on ? '' : ' stroke-dasharray="1.6 1.2"')) + P.at(1.5, -0.4, 0.82, plane(PLANE[k], k ? 'B' : 'A')) + (on ? P.at(-3, -7.6, 0.8, bird('pigeon', 0)) + P.at(1, -7.6, 0.8, bird('duck', 1)) + P.at(5, -7.6, 0.8, bird('flamingo', 2)) : '') + D.rect(-w - 1, 0.2, w * 2 + 2, 5.6, '#ffffff', 1.4) + K.txt(0, 4.2, card(k), 3.7, PLANE[k]) + '</svg>', w: 37, h: 23 }); });
         r.x.forEach(function (x, i2) { st.sprites['ring' + i2].moveTo(px(x), Math.min(88, py(d.y[i2]))); }); if (d.p >= 0) st.sprites.flock.hide(); else if (X.started()) st.sprites.flock.show();
       },
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || go) return null; if (d.p !== r.best) return [53, 116]; var i, k = -1; for (i = 0; i < r.x.length; i++) if (d.y[i] !== r.ys[i]) { k = i; break; } return k < 0 ? null : d.on !== k ? [px(r.x[k]) + 3, Math.min(88, py(d.y[k])) + 4] : [95, d.y[k] < r.ys[k] ? 58 : 74]; },
+      point: function () { if (go || !(X.help || X.demo || (X.teach && !d.moved))) return null; if (d.p !== r.best) return [53, 116]; var i, k = -1; for (i = 0; i < r.x.length; i++) if (d.y[i] !== r.ys[i]) { k = i; break; } return k < 0 ? null : d.on !== k ? [px(r.x[k]) + 3, Math.min(88, py(d.y[k])) + 4] : [95, d.y[k] < r.ys[k] ? 58 : 74]; },
       miss: function () { start(); X.later(5600, function () { home(); d.p = d.p === r.best ? d.p : -1; }); },
       win: function () { start(); X.sk.after(1500, function () { fx.boom(st, 'confetti', px(r.X), 60, { n: 40 }); }); if (X.solo) X.sk.after(1900, function () { fx.finale(X, [RED, TEAL, '#ffd34d']); }); },
       begin: function () { X.draw(); }
@@ -153,9 +153,9 @@
     var home = function () { go = null; };
     var inCabin = function (c) { return c < r.j ? r.per : d.w[c - r.j] || 0; };
     var jet = function () {
-      var g = P.grad(['#ffffff', '#fff6e4', '#e8d8bb']), s = g.def, c, i, help = X.teach >= 2 || X.help || X.won() || !!go, n, x;
+      var g = P.grad(['#ffffff', '#fff6e4', '#e8d8bb']), s = g.def, c, i, help = X.help || X.demo || X.won() || !!go, n, x;
       s += D.path('M9 50L1 33h9.500L21 48z', TEAL) + D.path('M6 ' + (FLOOR - 13) + 'Q5 48 18 47.500H84q11 1 14.500 13.500 -2.500 12.500 -15 13H20q-10 -.5 -14 -15z', g.url, 'stroke="#c9b695" stroke-width=".5"') + D.path('M88 52q6 1.500 8.300 7h-9.300z', '#9fd4e6', 'stroke="' + INK + '" stroke-width=".35"') + D.path('M9 ' + (FLOOR - 0.6) + 'Q14 74 20 74H83.500q8 -.4 11.500 -5H12z', RED);
-      for (c = 0; c < r.k; c++) { x = C0 + c * CW; n = inCabin(c); var shut = c < r.j && !help && X.teach < 2; s += D.rect(x + 0.25, 50.5, CW - 0.5, FLOOR - 50.5, c < r.j ? '#ffe9b8' : '#dff0ee', 0.9, 'stroke="' + (c < r.j ? '#e3b65c' : '#8fbdb9') + '" stroke-width=".35"');
+      for (c = 0; c < r.k; c++) { x = C0 + c * CW; n = inCabin(c); var shut = c < r.j && !help; s += D.rect(x + 0.25, 50.5, CW - 0.5, FLOOR - 50.5, c < r.j ? '#ffe9b8' : '#dff0ee', 0.9, 'stroke="' + (c < r.j ? '#e3b65c' : '#8fbdb9') + '" stroke-width=".35"');
         if (shut) { for (i = 0; i < 4; i++) s += D.path('M' + r2(x + 0.5 + (CW - 1) * i / 4) + ' 50.800v' + (FLOOR - 51.4) + 'q' + r2((CW - 1) / 8) + ' .9 ' + r2((CW - 1) / 4) + ' 0v-' + (FLOOR - 51.4) + 'z', i % 2 ? '#f0a63a' : '#e4472f', 'opacity=".9"'); continue; }
         if (help) for (i = 0; i < r.per; i++) { var a = spot(c, i); s += D.rect(a[0] - 1.6, a[1] - 3, 3.2, 3.3, c < r.j ? '#f2cf86' : '#b9dcd8', 0.9); }
         for (i = 0; i < n; i++) { var b = spot(c, i), over = i >= r.per && go; s += P.at(b[0], b[1], 0.98, bird(c < r.j ? r.who : FLOCK[(c + i) % 5], i), over && !fx.calm ? 'class="k-bob" style="animation-delay:-' + i * 0.17 % 1 + 's"' : c === fresh && !fx.calm ? 'class="k-pop" style="animation-delay:' + r2(0.25 + i * 0.02) + 's"' : ''); } }
@@ -177,7 +177,7 @@
         if (d.w.length) s += D.rect(66, 35.6, 32, 6.6, INK, 1.8) + K.txt(82, 40.4, r.b + ' + ' + sum(d.w) + ' = ' + n, 4, '#ffd34d'); if ((X.teach >= 1 || X.help) && !go) s += K.txt(C0 + (r.j + 0.5) * CW + 0.8, 45.9, r.c + '%', 3.1, INK);
         s += D.rect(0, 81, 100, 1, 'rgba(255,255,255,.35)') + K.txt(97, 84.4, d.g + (d.g === 1 ? ' bird' : ' birds') + ' in the group', 3.9, '#ffffff', 'end'); V.set(s); jet(); queue();
       },
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || go) return null; if (d.w.some(function (g) { return g !== r.per; })) return [94, 117]; return d.g < r.per ? [31, 117] : d.g > r.per ? [13, 117] : d.w.length < r.free ? [63, 117] : null; },
+      point: function () { if (go) return null; if (!X.help && !X.demo) return X.teach && !d.moved && d.g === 1 ? [31, 117] : null; if (d.w.some(function (g) { return g !== r.per; })) return [94, 117]; return d.g < r.per ? [31, 117] : d.g > r.per ? [13, 117] : d.w.length < r.free ? [63, 117] : null; },
       miss: function () { var over = sum(d.w) > r.per * r.free; go = { t: 0, good: false }; sound(over ? 'toot' : 'no'); if (over) { fx.shake(st, 1); X.sk.after(420, function () { fx.boom(st, 'petal', 60, 46, { n: 46, colors: ['#8894ad', '#ffd34d', '#ff86a8', '#ffffff'] }); fx.boom(st, 'smoke', 14, 74, { n: 14 }); }); } if (fx.calm) go.t = 2; X.later(6200, home); },
       win: function () { go = { t: 0, good: true }; sound('chop'); X.sk.after(600, function () { fx.boom(st, 'smoke', 12, 72, { n: 22, size: 1.2 }); }); if (fx.calm) go.t = 5; if (X.solo) X.sk.after(1500, function () { fx.finale(X, [RED, TEAL, '#ffd34d']); }); },
       begin: function () { X.draw(); }

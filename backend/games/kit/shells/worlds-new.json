@@ -1276,6 +1276,7 @@
    "hatch": {
     "does": "Slide a hatch open one space for everything in both cheeks, then he jumps: he fits, sticks, or brings snow.",
     "keys": [
+     "kind",
      "a",
      "b",
      "of",
@@ -1302,6 +1303,7 @@
    "tell": {
     "does": "Act a story out: put the first ones in, make some fly out or let more come, then wake a baby for each one now.",
     "keys": [
+     "kind",
      "first",
      "away",
      "come",
@@ -2155,6 +2157,7 @@
    "add": {
     "does": "Drag sacks to the right shelves, then send ten up to the camel until every place holds one digit.",
     "keys": [
+     "kind",
      "a",
      "b"
     ],
@@ -2178,6 +2181,7 @@
    "sub": {
     "does": "Pop balloons and bubbles into ten smaller ones until all the holes on an order can be filled.",
     "keys": [
+     "kind",
      "a",
      "b"
     ],
@@ -3101,6 +3105,7 @@
    "pull": {
     "does": "Pull her head along the water and up the wall to the point, also when one number is 0.",
     "keys": [
+     "kind",
      "orders"
     ],
     "actions": [
@@ -3120,6 +3125,7 @@
    "strokes": {
     "does": "In the fog, count strokes to the right and floors up, starting at the corner for every order.",
     "keys": [
+     "kind",
      "orders",
      "from"
     ],
@@ -3719,6 +3725,155 @@
    }
   }
  },
+ "premierepanic": {
+  "name": "Premiere Panic",
+  "oneLine": "A film premiere with one round rug: cut it into a runway for a star who never looks down, and paint round floors gold.",
+  "actions": [
+   "slide",
+   "build",
+   "aim"
+  ],
+  "models": [
+   "circle",
+   "area-model",
+   "array"
+  ],
+  "topics": [
+   "circles",
+   "area-perimeter"
+  ],
+  "numbers": [
+   "to-1000",
+   "decimals",
+   "letters"
+  ],
+  "places": [
+   "film-studio",
+   "city",
+   "night"
+  ],
+  "moods": [
+   "cool",
+   "silly"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "film star",
+   "stage crew"
+  ],
+  "things": [
+   "round rug",
+   "runway",
+   "limo",
+   "rope post",
+   "paint can",
+   "light tape",
+   "pallet",
+   "cinema"
+  ],
+  "shows": "A circle cut into wedges is half the rim long and one radius wide, and both formulas want the radius.",
+  "bestFor": "where πr² comes from, area and circumference from a radius or a diameter",
+  "notFor": "parts of a circle, radius over 12, finding the radius from the area",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "carpet": {
+    "does": "Park the limo where the runway of wedges will end, and set the ropes to its width.",
+    "keys": [
+     "r",
+     "wide",
+     "pi"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "circle",
+     "area-model"
+    ],
+    "topics": [
+     "circles",
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-100",
+     "decimals",
+     "letters"
+    ]
+   },
+   "trim": {
+    "does": "Pull out gold trim for the whole rim of a rug that lies there as a runway.",
+    "keys": [
+     "r",
+     "pi"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "circle",
+     "ruler"
+    ],
+    "topics": [
+     "circles"
+    ],
+    "numbers": [
+     "to-100",
+     "decimals"
+    ]
+   },
+   "floor": {
+    "does": "Drag out a pallet of paint cans, 3.14 square meters each, for a round floor.",
+    "keys": [
+     "across",
+     "r"
+    ],
+    "actions": [
+     "build",
+     "aim"
+    ],
+    "models": [
+     "circle",
+     "array"
+    ],
+    "topics": [
+     "circles",
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-1000",
+     "decimals"
+    ]
+   },
+   "edge": {
+    "does": "Drag out a pallet of light tape, 3.14 m on a roll, for the rim of a round stage.",
+    "keys": [
+     "across",
+     "r"
+    ],
+    "actions": [
+     "build",
+     "aim"
+    ],
+    "models": [
+     "circle",
+     "array"
+    ],
+    "topics": [
+     "circles"
+    ],
+    "numbers": [
+     "to-100",
+     "decimals"
+    ]
+   }
+  }
+ },
  "puppyhotel": {
   "name": "Puppy Hotel",
   "oneLine": "A strip of small pictures shows pups who come or go; the child acts it out and makes the number that fits.",
@@ -4069,6 +4224,244 @@
     "numbers": [
      "degrees",
      "letters"
+    ]
+   }
+  }
+ },
+ "rexteeth": {
+  "name": "Grandpa Rex's Teeth",
+  "oneLine": "A dinosaur's false teeth eat a corn cob like a typewriter, ten rows a bite, and every popped kernel needs a box.",
+  "actions": [
+   "stack",
+   "paint",
+   "group"
+  ],
+  "models": [
+   "area-model",
+   "place-value",
+   "array"
+  ],
+  "topics": [
+   "multiplication",
+   "place-value"
+  ],
+  "numbers": [
+   "to-1000",
+   "to-100"
+  ],
+  "places": [
+   "prehistoric",
+   "kitchen-food"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Grandpa Rex",
+   "his false teeth",
+   "his grandkids"
+  ],
+  "things": [
+   "corn cob",
+   "false teeth",
+   "glass of water",
+   "popcorn",
+   "tub",
+   "bag",
+   "cup",
+   "volcano"
+  ],
+  "shows": "A tens digit is that many bites of ten rows, and ten rows of ten are one hundred.",
+  "bestFor": "two-digit times two-digit, partial products, tens times tens",
+  "notFor": "one-digit factors, whole tens, factors over 49, more than 26 bites",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "big": {
+    "does": "Stack tubs, bags and cups for the ten-row bites. The small teeth are done already.",
+    "keys": [
+     "order",
+     "given"
+    ],
+    "actions": [
+     "stack"
+    ],
+    "models": [
+     "area-model",
+     "place-value"
+    ],
+    "topics": [
+     "multiplication",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "both": {
+    "does": "Stack boxes for the ten-row bites and for the single rows of the same cob.",
+    "keys": [
+     "order"
+    ],
+    "actions": [
+     "stack"
+    ],
+    "models": [
+     "area-model",
+     "place-value"
+    ],
+    "topics": [
+     "multiplication",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "square": {
+    "does": "Find the box that holds one 10 by 10 bite and dab it on every big square.",
+    "keys": [
+     "boxes",
+     "given"
+    ],
+    "actions": [
+     "paint"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "multiplication",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "four": {
+    "does": "Dab a tub, a bag or a cup on every bite of a cob cut at the tens.",
+    "keys": [
+     "boxes"
+    ],
+    "actions": [
+     "paint"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "multiplication",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   }
+  }
+ },
+ "rhinopea": {
+  "name": "Rhino and the Pea",
+  "oneLine": "A rhino princess feels a pea in her bed, so it grows to scale: a mattress is as high as ten pillows.",
+  "actions": [
+   "drag",
+   "swipe",
+   "write",
+   "stack"
+  ],
+  "models": [
+   "place-value",
+   "part-whole"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "place-value"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "castle-magic",
+   "home",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "rhino princess",
+   "bear butler",
+   "giggling pea"
+  ],
+  "things": [
+   "mattress",
+   "pillow",
+   "bed",
+   "ladder",
+   "photo frame",
+   "castle window",
+   "pea"
+  ],
+  "shows": "Ten ones are exactly as high as one ten, and two parts reach the height of the whole.",
+  "bestFor": "adding two-digit numbers with a new ten, checking a take-away by adding",
+  "notFor": "sums over 91, sums without a new ten, three numbers, fractions, decimals",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "jump": {
+    "does": "Pull tens to tens and ones to ones, bounce ten pillows into a mattress, then roll the sum.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "drag",
+     "swipe",
+     "write"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "back": {
+    "does": "Put two of three parts on the bed to check a take-away, and mend the number if it is ten off.",
+    "keys": [
+     "a",
+     "b",
+     "says"
+    ],
+    "actions": [
+     "drag",
+     "stack"
+    ],
+    "models": [
+     "part-whole"
+    ],
+    "topics": [
+     "subtraction",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
     ]
    }
   }
@@ -5127,6 +5520,7 @@
    "coat": {
     "does": "Sweep meerkats into coats of ten, then give each full coat one big cake and each little one a cupcake.",
     "keys": [
+     "kind",
      "n",
      "coats"
     ],
@@ -5149,6 +5543,7 @@
    "lift": {
     "does": "Pull a cupcake so little meerkats follow into a lift, until they and the coat of ten make 15.",
     "keys": [
+     "kind",
      "n",
      "have"
     ],
@@ -5165,6 +5560,107 @@
     ],
     "numbers": [
      "to-20"
+    ]
+   }
+  }
+ },
+ "thermosgenie": {
+  "name": "Thermos Genie",
+  "oneLine": "A sleepy genie in a forgotten school thermos: undo his wishes with × or ÷, or fold him up in equal layers.",
+  "actions": [
+   "turn",
+   "drag",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "array",
+   "equation",
+   "equal-groups"
+  ],
+  "topics": [
+   "division",
+   "multiplication",
+   "factors-multiples"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "school",
+   "night",
+   "castle-magic"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "genie",
+   "principal owl"
+  ],
+  "things": [
+   "thermos",
+   "chalk board",
+   "number tag",
+   "cookie",
+   "frog",
+   "ring",
+   "moon"
+  ],
+  "shows": "28 ÷ 4 = 7 and 7 × 4 = 28 undo each other, and 24 ÷ 6 is the missing number in 6 × ? = 24.",
+  "bestFor": "related multiplication and division facts, and division as an unknown factor",
+  "notFor": "remainders, products over 81, factors over 9, two equal factors in undo",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "undo": {
+    "does": "Read what the genie did, twist the cap to × or ÷, drop in a number and shake to bring everything back.",
+    "keys": [
+     "from",
+     "wish",
+     "of",
+     "smudge"
+    ],
+    "actions": [
+     "turn",
+     "drag"
+    ],
+    "models": [
+     "array",
+     "equation"
+    ],
+    "topics": [
+     "multiplication",
+     "division"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "fold": {
+    "does": "Pull the thermos up one ring for each layer until all of a long genie folds in.",
+    "keys": [
+     "long",
+     "wide"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups",
+     "equation"
+    ],
+    "topics": [
+     "division",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
     ]
    }
   }

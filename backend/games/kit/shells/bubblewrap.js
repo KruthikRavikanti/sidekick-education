@@ -74,7 +74,7 @@
     var r = X.r, d = X.d, st = X.stage, B = base(X), Q = 5.9, x0 = 11.5, y0 = 41, R = 2.7, V = K.view(X, 0, 24, 100, 80, 3), live = function () { return X.started() && !X.won(); }, hist = [], up = 0, open = 0, mood = '', at = function (i) { return [x0 + (i % 10) * Q, y0 + Math.floor(i / 10) * Q]; };
     var has = function (i) { return d.b.indexOf(i) >= 0; }, inRow = function (k) { return d.b.filter(function (i) { return Math.floor(i / 10) === k; }).length; }, full = function () { var o = [], k; for (k = 0; k < 10; k++) if (inRow(k) === 10) o.push(k); return o; };
     var calmDown = function () { up = 0; mood = ''; }, add = function (list, quiet) { list = list.filter(function (i) { return !has(i); }); if (!list.length) return false; calmDown(); d.b = d.b.concat(list); d.moved = true; hist.push(list); if (!quiet) { list.forEach(function (i, k) { X.sk.after(k * 28, function () { if (k % 2 === 0) sound('pop'); fx.boom(st, 'bubble', at(i)[0], at(i)[1], { n: 1, size: 0.7 }); }); }); } return true; };
-    var said = function (row) { var f = full(), k = f.indexOf(row); if (k >= 0) { sound('ding'); if (X.teach >= 1 || X.help) fx.note(st, 73, y0 + row * Q, (k + 1) * 10, '#ffe06b'); } };
+    var said = function (row) { var f = full(), k = f.indexOf(row); if (k >= 0) { sound('ding'); if (X.help || X.demo) fx.note(st, 73, y0 + row * Q, (k + 1) * 10, '#ffe06b'); } };
     var icon = function (n) { var s = DEFS, i; if (n === 10) for (i = 0; i < 10; i++) s += bub(i * 3 - 13.5, 0, 1.42); else s += bub(0, 0, 3.2); return '<svg viewBox="-16 -4 32 8" style="width:100%;height:100%;overflow:visible">' + s + '</svg>'; };
     var row = X.key('row', '', 31, 46, false, 'Pop one row of ten', function () { var k, l; for (k = 0; k < 10; k++) if (inRow(k) < 10) break; if (k === 10) { sound('no'); return; } l = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (c) { return k * 10 + c; }); add(l); said(k); }, 4.6, 110, 12), single = X.key('one', '', 66, 18, false, 'Pop one bubble', function () { var i; for (i = 0; i < 100; i++) if (!has(i)) break; if (i === 100) { sound('no'); return; } add([i]); said(Math.floor(i / 10)); }, 4.6, 110, 12);
     [[row, 10, 38], [single, 1, 14]].forEach(function (q) { var pic = X.g(st.sprite({ html: icon(q[1]), w: q[2], h: 9, x: q[0].x, y: 110, z: 10, label: 'Bubbles' })); pic.el.style.pointerEvents = 'none'; });
@@ -85,7 +85,7 @@
     if (el) el.addEventListener('pointerup', function () { if (first >= 0 && !moved && live() && has(first)) { calmDown(); d.b = d.b.filter(function (i) { return i !== first; }); hist = []; d.moved = d.b.length > 0; sound('tick'); X.draw(); st.changed(); } first = -1; });
     return {
       draw: function () {
-        var s = DEFS, i, f = full(), show = X.teach >= 1 || X.help || X.won(), W = 9 * Q, cx = x0 + W / 2, cy = y0 + W / 2, big = 50 + open * 6;
+        var s = DEFS, i, f = full(), show = X.help || X.demo || X.won(), W = 9 * Q, cx = x0 + W / 2, cy = y0 + W / 2, big = 50 + open * 6;
         // the numbers on the line, or the label on the parcel
         if (r.line) { s += D.path('M3 25.200Q50 27.600 97 25.200', 'none', 'stroke="#8a5a3c" stroke-width=".7"'); r.line.forEach(function (v, k) { s += paper(50 + (k - (r.line.length - 1) / 2) * 18, 30.6, v || (X.won() ? r.n : 0), 0.86, k === r.at && X.won()); }); }
         s += D.oval(cx, y0 + W + 5.4, 34, 2.6, 'rgba(60,25,10,.28)') + D.rect(x0 - 5, y0 - 5, W + 10, W + 10, '#d8a06c', 2.6, 'stroke="#a86f42" stroke-width=".8"') + D.rect(x0 - 3.4, y0 - 3.4, W + 6.8, W + 6.8, '#fff3dc', 1.8);
@@ -98,7 +98,7 @@
         s += B.shelf(87.6, 99.4, 8); if (mood) s += '<g class="k-pop">' + D.poly([[73, 63], [73, 69], [67, 68]], '#ffffff') + D.rect(71.5, 60, 27, 11, '#ffffff', 5, 'stroke="#c98a5a" stroke-width=".5"') + K.txt(85, 67.3, mood === 'stuck' ? 'Mmmpf!' : 'Whoops!', 5.4, '#e4472f') + '</g>';
         V.set(s);
       },
-      point: function () { return X.teach >= 2 || (X.teach >= 1 && !d.moved) ? d.b.length < r.n && d.b.length % 10 === 0 ? [36, 116] : d.b.length === r.n ? null : [91, 116] : null; },
+      point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [x0 + 3, y0 + 5] : null; return d.b.length < r.n && d.b.length % 10 === 0 ? [36, 116] : d.b.length === r.n ? null : [91, 116]; },
       miss: function () { var few = d.b.length < r.n; mood = few ? 'stuck' : 'whoops'; up = few ? 5 : 16; fx.shake(st, 0.8); sound('toot'); fx.boom(st, few ? 'smoke' : 'bubble', x0 + 4.5 * Q, y0, { n: 14 }); X.sk.after(700, function () { if (mood && !X.won()) { up = few ? 1 : 3; X.draw(); } }); X.later(5200, calmDown); },
       win: function () {
         mood = ''; var left = [], k, step = fx.calm ? 0 : 150, n = 0; for (k = 0; k < 10; k++) if (inRow(k) < 10) left.push(k); hist = [];
@@ -138,7 +138,7 @@
     var start = function (good) { go = { t: 0, n: num(), good: good }; last = 0; sound('chop'); if (fx.calm) { go.t = good ? 3 : 1.8; V.set(scene()); } else requestAnimationFrame(run); };
     return {
       draw: function () { V.set(scene()); },
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || go) return null; if (d.l === r.a && d.r === r.b) return null; var v = d.l !== r.a ? r.a : r.b, i = r.tiles.indexOf(v); return [28 + i * 22 + 2, 116]; },
+      point: function () { if (go) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? [H[0][0] + 2, H[0][1] + 5] : null; if (d.l === r.a && d.r === r.b) return null; var v = d.l !== r.a ? r.a : r.b, i = r.tiles.indexOf(v); return [28 + i * 22 + 2, 116]; },
       miss: function () { start(false); X.later(5600, function () { go = null; }); },
       win: function () { start(true); B.came(r.who); X.sk.after(1700, function () { X.say(hello(r.who)); fx.boom(st, 'confetti', HOME[0], 60, { n: 50 }); }); if (X.solo) X.sk.after(1900, function () { fx.finale(X); }); },
       begin: function () { X.draw(); }

@@ -1,0 +1,68 @@
+{
+  "4.NBT.B.5-2": [
+    {
+      "id": "two_partial_products_only",
+      "about": "Finding all four parts of a big product",
+      "belief": "Multiplies only tens by tens and ones by ones, and leaves the other two parts out",
+      "from": "skill map",
+      "game": "magic-carpet-loom-four-pieces",
+      "comesFrom": "3.OA.B.5-3",
+      "comesFromWhy": "Splitting a factor means that every part of it gets multiplied.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "23 x 45 = ?", "child": "815", "answer": "1,035", "check": "23 × 45 = 1,035" },
+        { "problem": "Find the product: 36 × 24", "child": "624", "answer": "864", "check": "" },
+        { "problem": "A hall has 28 rows with 33 chairs in each row. How many chairs are there?", "child": "624", "answer": "924", "check": "28 × 33 = 924" }
+      ]
+    },
+    {
+      "id": "tens_digit_used_as_ones",
+      "about": "The 2 in 23 means 20",
+      "belief": "Multiplies by the tens digit as if it were ones, so 23 × 45 becomes 3 × 45 and 2 × 45",
+      "from": "picked by hand",
+      "newWorld": "Grandpa Rex's Teeth",
+      "comesFrom": "3.NBT.A.3-1",
+      "comesFromWhy": "Twenty times a number is 2 times that number, and then ten times as much.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "23 x 45 = ?", "child": "207", "answer": "1,035", "check": "23 × 45 = 1,035" },
+        { "problem": "Multiply 36 × 24.", "child": "216", "answer": "864", "check": "" },
+        { "problem": "What is 45 times 23?", "child": "225", "answer": "1,035", "check": "" },
+        { "problem": "Each box holds 31 crayons. There are 23 boxes. How many crayons are there?", "child": "155", "answer": "713", "check": "23 × 31 = 713" }
+      ]
+    }
+  ],
+  "4.NBT.B.5-3": [
+    {
+      "id": "times_one_part_only",
+      "about": "Every part gets multiplied, not just one",
+      "belief": "Multiplies the tens and leaves the ones as they are, or skips the parts where tens meet ones",
+      "from": "skill map",
+      "game": "sticker-shop-two-piles",
+      "comesFrom": "3.OA.B.5-3",
+      "comesFromWhy": "Splitting a factor means that every part of it gets multiplied.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Write the four partial products for 23 x 45.", "child": "800 and 15", "answer": "800, 100, 120, 15", "check": "" },
+        { "problem": "What are the partial products for 4 × 23?", "child": "80, 3", "answer": "80, 12", "check": "" },
+        { "problem": "Use an area model to find 6 × 34.", "child": "184", "answer": "204", "check": "" }
+      ]
+    },
+    {
+      "id": "ten_tens_make_ten",
+      "about": "Ten tens make one hundred",
+      "belief": "Thinks tens times tens are still tens, so 20 × 40 is 80",
+      "from": "picked by hand",
+      "newWorld": "Grandpa Rex's Teeth",
+      "comesFrom": "2.NBT.A.1-1",
+      "comesFromWhy": "Ten rows of ten is ten tens, and that is one hundred.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Write the four partial products for 23 x 45.", "child": "80, 100, 120, 15", "answer": "800, 100, 120, 15", "check": "" },
+        { "problem": "Break up 15 × 27. Fill in the boxes.", "child": "20, 70, 100, 35", "answer": "200, 100, 70, 35", "check": "" },
+        { "problem": "One part of the area model is 20 by 40. How big is that part?", "child": "80", "answer": "800", "check": "" },
+        { "problem": "Partial products for 14 x 12.", "child": "10 + 20 + 40 + 8", "answer": "100, 20, 40, 8", "check": "" }
+      ]
+    }
+  ]
+}

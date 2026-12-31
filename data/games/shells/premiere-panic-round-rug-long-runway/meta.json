@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.G.B.4-3",
+  "title": "Premiere Panic: Round Rug, Long Runway",
+  "emoji": "🎬",
+  "premise": "The only red carpet in town is round. Cut it into wedges, zip them into a runway, and park the limo where it ends.",
+  "idea": "A round rug with radius 3 m and a rim of 18.84 m is cut into 16 wedges and zipped into a runway. Before that the student parks the limo where the runway will end. Whoever parks at 18.84, the whole rim, sees the runway stop halfway, and the star, who never looks down, steps into wet cement. The gold rim shows why: half of it lies on the top edge, half on the bottom. Later the student also sets the width, pulls out new trim for the whole rim, and does it with r alone and with π on the marks.",
+  "author": "Claude (shell)",
+  "shell": "premierepanic",
+  "mistake": "base_is_the_whole_way_round"
+}

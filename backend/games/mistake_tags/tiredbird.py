@@ -35,6 +35,7 @@ def _(w):
     if not q or any(b == 0 for a, b, _ in q.values()): return False
     # asked is the strongest one, not the weakest, the cheapest or the one with more water
     if not re.search(r'\bwhich\b', w.text) or re.search(r'\b(?:weak|less|least|light|lower|slow|cheap|water(?:y|ier))\w*\b', re.split(r'\bwhich\b', w.text)[-1]): return False
+    if re.search(r'\bwhich\b[^.?]*\b(?:uses?|has|have|needs?|takes?|contains?|with) (?:the )?(?:more|most|bigger|larger)\b', w.text): return False   # who simply has more juice? Then more is right
     (one, (a, b, _x)), (two, (c, d, _y)) = q.items()
     if a == c or a / b == c / d: return False
     more = one if a > c else two

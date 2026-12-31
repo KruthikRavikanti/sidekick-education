@@ -3,7 +3,7 @@
                                 Then he pulls a whole chain of rabbits out of every hat. Hats with 0 in each give one moth. The slip: 4 × 0 gets 4 carrots. The shell makes it.
                                 At least one trick needs a 0 (hats or rabbits). Hats 0 to 10, rabbits in each 0 to 10. A tap on a poster looks into a hat.
      hide: [42, 7]              42 rabbits have to vanish, 7 in every hat. Sweep just enough hats off the wall. The slip takes 7 away once and says 35: he is buried
-                                in hats. Rabbits up to 81, 2 to 10 in a hat, at most 10 hats. rows: true lines the rabbits up in rows of 7 (it does so by itself while there is help)
+                                in hats. Rabbits up to 81, 2 to 10 in a hat, at most 10 hats. rows: true lines the rabbits up in rows of 7 (it does so by itself after a miss)
    Round keys: pull or hide, rows; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), charms (six emoji that hang on his hat), rounds (3 to 6). */
 (function () {
@@ -56,7 +56,7 @@
         if (r.job === 'pull') { if (!Array.isArray(o.pull) || !o.pull.length || o.pull.length > 3 || o.pull.some(function (q) { return !Array.isArray(q) || !int(q[0], 0, 10) || !int(q[1], 0, 10); })) no('needs `pull`: 1 to 3 pairs [hats, rabbits in each], 0 to 10'); r.acts = o.pull.map(function (q) { return { n: q[0], m: q[1], ans: q[0] * q[1], slip: q[0] * q[1] || q[0] + q[1] }; }); if (!r.acts.some(function (a) { return a.slip !== a.ans; })) no('needs one trick with a 0 in it'); if (r.acts.every(function (a) { return !a.ans; })) no('needs one trick where rabbits come out'); return r; }
         if (!Array.isArray(o.hide) || !int(o.hide[0], 2, 81) || !int(o.hide[1], 2, 10) || o.hide[0] % o.hide[1]) no('needs `hide`: [rabbits, how many fit in a hat], and it must come out even'); r.all = o.hide[0]; r.m = o.hide[1]; r.ans = r.all / r.m; r.slip = r.all - r.m; r.rows = !!o.rows; if (r.ans > 10 || r.slip === r.ans || r.slip > 70) no('needs at most 10 hats, and another number when one hat is taken away'); return r;
       },
-      data: function (G) { return G.r.job === 'pull' ? { on: 0, v: G.r.acts.map(function () { return 0; }) } : { k: 0 }; },
+      data: function (G) { return G.r.job === 'pull' ? { on: 0, v: G.r.acts.map(function () { return 0; }), seen: G.r.acts.map(function (a, i) { return i ? 0 : 1; }) } : { k: 0 }; },
       say: function (G) { return G.r.job === 'pull' ? 'Toss carrots on every plate. One for each rabbit.' : 'Sweep hats off the wall. Every rabbit needs a spot.'; },
       ask: function (G) { var r = G.r; return r.job === 'pull' ? 'How many rabbits will come out? Each rabbit wants one carrot.' : r.all + ' rabbits must vanish, ' + r.m + ' in each hat. How many hats?'; },
       action: 'Abracadabra!',
@@ -74,7 +74,7 @@
       steps: function (G, slip) { var r = G.r, out = []; if (r.job === 'hide') { var k = slip ? r.slip : r.ans; if (k >= 5) out.push({ tap: 'five', times: Math.floor(k / 5) }); if (k % 5) out.push({ tap: 'one', times: k % 5 }); return out; } r.acts.forEach(function (a, i) { if (r.acts.length > 1) out.push({ tap: 'act' + i }); out = out.concat(presses(slip ? a.slip : a.ans)); }); return out; },
       check: function (r, d) { return r.job === 'hide' ? d.k === r.ans : r.acts.every(function (a, i) { return d.v[i] === a.ans; }); },
       trap: function (r, d) { return r.job === 'hide' ? d.k === r.slip : r.acts.every(function (a, i) { return d.v[i] === a.slip; }); },
-      ready: function (r, d) { return r.job === 'hide' ? d.k > 0 : d.moved && d.v.some(function (v) { return v > 0; }); },
+      ready: function (r, d) { return r.job === 'hide' ? d.k > 0 : d.moved && d.v.some(function (v) { return v > 0; }) && d.seen.every(function (v, i) { return v || d.v[i]; }); },
       scene: function (X) { return X.r.job === 'pull' ? pull(X) : hide(X); }
     });
   });
@@ -100,9 +100,9 @@
     var stop = function () { if (!go) return; go = null; ['chains', 'hats', 'who', 'front'].forEach(function (k) { L[k].innerHTML = ''; }); B.showKeys(true); acts.forEach(function (a) { a.show(); }); }, toss = function (n) { return function () { stop(); if (d.v[d.on] + n > 100) { sound('no'); return; } d.v[d.on] += n; d.moved = true; sound('pop'); fx.boom(st, 'dust', cx(d.on), 80, { n: 5, size: 0.6 }); }; };
     CR.forEach(function (q) { var k = K.hot(X, { 10: 'ten', 5: 'five', 1: 'one' }[q[1]], q[0], 101.5, 22, 20, q[1] === 1 ? 'One more carrot' : q[1] + ' more carrots', toss(q[1])); B.keys.push(k); });
     B.key('undo', '↩', 87.5, 20, false, 'Empty this plate', function () { stop(); if (!d.v[d.on]) { sound('no'); return; } d.v[d.on] = 0; d.moved = true; sound('tick'); }, 6, 101.5, 17);
-    var acts = r.acts.map(function (a, i) { return K.hot(X, 'act' + i, cx(i), 55, W, 55, 'Trick ' + (i + 1) + ': ' + many(a.n, 'hat') + ', ' + a.m + ' in each', function () { stop(); d.on = i; peek = { i: i, t: 0 }; sound('ding'); }); });
+    var acts = r.acts.map(function (a, i) { return K.hot(X, 'act' + i, cx(i), 55, W, 55, 'Trick ' + (i + 1) + ': ' + many(a.n, 'hat') + ', ' + a.m + ' in each', function () { stop(); d.on = i; d.seen[i] = 1; peek = { i: i, t: 0 }; sound('ding'); }); });
     var ghost = null, held = 0, drop = function () { if (ghost) { ghost.remove(); ghost = null; } }, area = K.touch(st, { x: 2, y: 91, w: 73, h: 21, z: 12, on: function () { return live() && !go; }, start: function (p) { held = CR.reduce(function (a, q) { return abs(q[0] - p[0]) < abs(a[0] - p[0]) ? q : a; }); },
-      tap: function (x, y) { drop(); var n = { 10: 'ten', 5: 'five', 1: 'one' }[held[1]]; if (y > 88) return abs(x - held[0]) < 12 ? n : null; if (y < 28) return null; var i = clamp(Math.floor((x - 1.5) / (W + 2)), 0, N - 1); d.on = i; return n; } });
+      tap: function (x, y) { drop(); var n = { 10: 'ten', 5: 'five', 1: 'one' }[held[1]]; if (y > 88) return abs(x - held[0]) < 12 ? n : null; if (y < 28) return null; var i = clamp(Math.floor((x - 1.5) / (W + 2)), 0, N - 1); d.on = i; d.seen[i] = 1; return n; } });
     if (area) area.addEventListener('pointermove', function (e) { if (!e.buttons || !held || go) return; var b = st.el.getBoundingClientRect(), u = b.width / 100; if (!ghost) { ghost = document.createElement('div'); ghost.setAttribute('aria-hidden', 'true'); ghost.style.cssText = 'position:absolute;z-index:30;pointer-events:none;width:14cqw;height:14cqw;margin:-9cqw 0 0 -7cqw'; ghost.innerHTML = '<svg viewBox="-5 -5 10 10" style="width:100%;height:100%;overflow:visible">' + bunch(held[1]) + '</svg>'; st.el.appendChild(ghost); } ghost.style.left = (e.clientX - b.left) / u + 'cqw'; ghost.style.top = (e.clientY - b.top) / u + 'cqw'; });
     if (area) area.addEventListener('pointercancel', drop);
 
@@ -111,8 +111,8 @@
       for (k = 0; k < a.n; k++) { var row = Math.floor(k / 5), c = Math.min(5, a.n - row * 5), hx = x + (k % 5 - (c - 1) / 2) * 9.6 * z, hy = 49 - (rows - 1) * 4.6 * z + row * 9.6 * z - (rows > 1 ? 0 : 2); s += P.at(hx, hy, z, hat(k + i, true, a.m)); }
       if (!a.n) s += D.rect(x - W * 0.32, 46, W * 0.64, 1.6, '#c98a3a', 0.5) + D.line(x - W * 0.2, 47.6, x - W * 0.2, 51, '#c98a3a', 1) + D.line(x + W * 0.2, 47.6, x + W * 0.2, 51, '#c98a3a', 1) + K.txt(x, 42, 'no hats', fs, '#a07a4a');
       s += K.txt(x, 59, many(a.n, 'hat') + (N > 2 ? '' : ', ' + a.m + ' in each'), fs, INK) + (N > 2 ? K.txt(x, 62.8, a.m + ' in each', fs, INK) : '') + K.txt(x, N > 2 ? 67.4 : 65.8, a.n + ' × ' + a.m, N > 2 ? 4.6 : 6, '#c02a4a');
-      if (open) { s += D.rect(x - W / 2 + 1.5, 28.6, W - 3, 25.5, '#2b2140', 2) + P.at(x, 53, 1.5, hat(i, true)); var per2 = Math.min(5, a.m), q = Math.min(1, (W - 8) / 5 / 6.4) * (a.m > 5 ? 0.78 : 1); for (k = 0; k < a.m; k++) { var rr = Math.floor(k / 5); s += P.at(x + (k % 5 - (Math.min(5, a.m - rr * 5) - 1) / 2) * 6.2 * q, 42.5 - (a.m > 5 ? rr * 8.2 * q - 0.6 : 0), 0.78 * q, rabbit(k)); } if (!a.m) s += P.at(x, 37, 1.3, moth(peek.t)) + K.txt(x, 33.4, '0 rabbits', fs * 0.95, '#ffe9a8'); }
-      s += plate(x, 80, W, d.v[i]) + D.circ(x + W / 2 - 5.6, 73.6, 4.3, '#3a2250', 'stroke="#ffd23f" stroke-width=".6"') + K.txt(x + W / 2 - 5.6, 75.5, d.v[i], d.v[i] > 99 ? 4 : 5.2, '#ffe27a'); if (on) s += D.oval(x, 83.4, W * 0.48, 2.6, 'none', 'stroke="#ffd23f" stroke-width=".9" class="k-glow"');
+      if (open) { s += D.rect(x - W / 2 + 1.5, 28.6, W - 3, 25.5, '#2b2140', 2) + P.at(x, 53, 1.5, hat(i, true)); var per2 = Math.min(5, a.m), q = Math.min(1, (W - 8) / 5 / 6.4) * (a.m > 5 ? 0.78 : 1); for (k = 0; k < a.m; k++) { var rr = Math.floor(k / 5); s += P.at(x + (k % 5 - (Math.min(5, a.m - rr * 5) - 1) / 2) * 6.2 * q, 42.5 - (a.m > 5 ? rr * 8.2 * q - 0.6 : 0), 0.78 * q, rabbit(k)); } if (!a.m) s += P.at(x, 37, 1.3, moth(peek.t)) + (X.help || X.demo ? K.txt(x, 33.4, '0 rabbits', fs * 0.95, '#ffe9a8') : ''); }
+      s += plate(x, 80, W, d.v[i]) + D.circ(x + W / 2 - 5.6, 73.6, 4.3, '#3a2250', 'stroke="#ffd23f" stroke-width=".6"') + K.txt(x + W / 2 - 5.6, 75.5, d.seen[i] || d.v[i] ? d.v[i] : '?', d.v[i] > 99 ? 4 : 5.2, '#ffe27a'); if (on) s += D.oval(x, 83.4, W * 0.48, 2.6, 'none', 'stroke="#ffd23f" stroke-width=".9" class="k-glow"');
       return s;
     };
     var crates = function () { return CR.map(function (q) { return D.rect(q[0] - 11, 92, 22, 20.5, '#6e3d1c', 2.4) + D.rect(q[0] - 11, 91, 22, 20.5, '#e2a765', 2.4, 'stroke="#8e5227" stroke-width=".6"') + D.line(q[0] - 10, 97.6, q[0] + 10, 97.6, '#c98a4a', 0.5) + '<g transform="translate(' + q[0] + ' 97.800) scale(1.250)">' + bunch(q[1]) + '</g>' + K.txt(q[0], 110, '+' + q[1], 5.4, '#4a2510'); }).join(''); };
@@ -141,7 +141,7 @@
     var still = function () { return r.acts.map(poster).join('') + crates(); };
     return {
       draw: function () { V.set(go ? B.fans() : still()); if (fx.calm && peek) peek = null; },
-      point: function () { if (go || !(X.teach >= 2 || X.help || (X.teach && !d.moved))) return null; var i, k = d.on, q; if (d.v[k] === r.acts[k].ans) { for (i = 0; i < N; i++) if (d.v[i] !== r.acts[i].ans) return [cx(i) + 2, 66]; return null; } if (d.v[k] > r.acts[k].ans) return [88, 108]; q = r.acts[k].ans - d.v[k]; return [q >= 10 ? 16 : q >= 5 ? 40 : 65, 107]; },
+      point: function () { if (go) return null; if (!X.help && !X.demo) return X.teach && !d.moved && r.acts[d.on].ans ? [65, 107] : null; var i, k = d.on, q; if (d.v[k] === r.acts[k].ans) { for (i = 0; i < N; i++) if (d.v[i] !== r.acts[i].ans) return [cx(i) + 2, 66]; return null; } if (d.v[k] > r.acts[k].ans) return [88, 108]; q = r.acts[k].ans - d.v[k]; return [q >= 10 ? 16 : q >= 5 ? 40 : 65, 107]; },
       miss: function () { start(r.acts.map(function (a, i) { return i; }).filter(function (i) { return d.v[i] !== r.acts[i].ans; }).slice(0, 2), false); },
       win: function () { if (!X.demo) X.memo.wins2 = (X.memo.wins2 || 0) + 1; start(r.acts.map(function (a, i) { return i; }), true); },
       begin: function () { X.draw(); }
@@ -150,7 +150,7 @@
 
   /* ---- hide: a wall of hats and a crowd that has to vanish */
   function hide(X) {
-    var r = X.r, d = X.d, st = X.stage, B = base(X), V = K.view(X, 0, 26, 100, 88, 3), L = B.box(['who', 'crowd', 'hats', 'front']), live = function () { return X.started() && !X.won(); }, go = null, clock = 0, MAX = 70, CW = 7.1, RH = 5.5, hx = function (i) { return 5.6 + (i % 10) * CW + (i % 10 > 4 ? 1.6 : 0); }, hy = function (i) { return 33 + Math.floor(i / 10) * RH; }, tidy = r.rows || X.teach >= 1, folk = [], els = [], i;
+    var r = X.r, d = X.d, st = X.stage, B = base(X), V = K.view(X, 0, 26, 100, 88, 3), L = B.box(['who', 'crowd', 'hats', 'front']), live = function () { return X.started() && !X.won(); }, go = null, clock = 0, MAX = 70, CW = 7.1, RH = 5.5, hx = function (i) { return 5.6 + (i % 10) * CW + (i % 10 > 4 ? 1.6 : 0); }, hy = function (i) { return 33 + Math.floor(i / 10) * RH; }, tidy = r.rows || X.demo, folk = [], els = [], i;
     // ---- the crowd: in rows while there is help, else all over the floor
     var place = function () { var rows = r.ans, z = Math.min(0.92, 26.5 / rows / 6.4, 62 / r.m / 6.6), neat = tidy || X.help; folk = []; for (var k = 0; k < r.all; k++) { var row = Math.floor(k / r.m), col = k % r.m, per = 15, rw = Math.floor(k / per), rn = Math.ceil(r.all / per); folk.push(neat ? { x: 7 + col * 6.4 * z + 1, y: 104 - (rows - 1 - row) * 6.3 * z - (row < 5 && rows > 5 ? 1.8 : 0), z: z * 0.72, row: row } : { x: 5 + (k % per) * 4.7 + (rw % 2 ? 2.2 : 0) + ((k * 29) % 7 - 3) * 0.25, y: 104 - (rn - 1 - rw) * Math.min(6, 21 / Math.max(1, rn - 1)) + ((k * 17) % 5 - 2) * 0.3, z: 0.56, row: row }); } };
     var build = function () { place(); var o = folk.map(function (f, k) { return k; }).sort(function (a, b) { return folk[a].y - folk[b].y; }); L.crowd.innerHTML = o.map(function (k) { return '<g data-r="' + k + '">' + rabbit(k) + '</g>'; }).join(''); els = []; Array.prototype.forEach.call(L.crowd.childNodes, function (e) { els[+e.getAttribute('data-r')] = e; }); }, helped = false;
@@ -178,13 +178,13 @@
     var launch = function (good) { home(); go = { t: 0, n: 0, good: good, t0: 0.9, gap: Math.min(0.55, 3.2 / Math.min(d.k, r.ans)) }; var s = '', j; for (j = 0; j < d.k; j++) s += '<g style="display:none">' + hat(j, j < 10, j < 10 ? r.m : null) + '</g>'; L.hats.innerHTML = s; go.h = L.hats.childNodes; B.showKeys(false); sound('toot'); X.draw(); if (fx.calm) { scene(3); scene(9); } };
     return {
       draw: function () {
-        if (!X.started()) return; var s = '', k, help = X.teach >= 2 || X.help; if (go) { V.set(B.fans()); return; }
+        if (!X.started()) return; var s = '', k, help = X.help || X.demo; if (go) { V.set(B.fans()); return; }
         s += D.rect(1, 27.6, 76, 41.4, '#7a4522', 2) + D.rect(2, 28.6, 74, 39.4, '#e0ad74', 1.6); for (k = 0; k < 7; k++) s += D.rect(2, 34 + k * RH - 0.8, 74, 0.8, '#b37a45');
         for (k = 0; k < MAX; k++) s += k < d.k ? D.circ(hx(k), hy(k) - 2.4, 0.5, '#5a3016') : P.at(hx(k), hy(k), 0.76, hat((Math.floor(k / 5) * 3 + Math.floor(k / 10)) % 5)); if (d.k) s += D.rect(79, 28, 19.5, 9.4, '#3a2250', 2.6, 'stroke="#ffd23f" stroke-width=".7"') + K.txt(88.7, 34.8, many(d.k, 'hat'), d.k > 9 ? 4.4 : 5, '#ffe27a');
-        s += D.rect(2, 69.8, 46, 6.4, '#fff1d6', 2) + K.txt(25, 74.4, help && d.k && d.k <= 10 ? many(d.k, 'hat') + ' × ' + r.m + ' = ' + d.k * r.m : '? × ' + r.m + ' = ' + r.all, 4.4, INK); if (help) for (k = 0; k < folk.length; k++) if (folk[k].row < d.k && d.k <= 10) s += D.oval(folk[k].x, folk[k].y + 0.2, 2.6 * folk[k].z * 1.3, 0.9, '#ffd23f');
+        s += D.rect(2, 69.8, 46, 6.4, '#fff1d6', 2) + K.txt(25, 74.4, help && d.k && d.k <= 10 ? many(d.k, 'hat') + ' × ' + r.m + ' = ' + d.k * r.m : help ? '? × ' + r.m + ' = ' + r.all : r.all + ' ÷ ' + r.m + ' = ?', 4.4, INK); if (help) for (k = 0; k < folk.length; k++) if (folk[k].row < d.k && d.k <= 10) s += D.oval(folk[k].x, folk[k].y + 0.2, 2.6 * folk[k].z * 1.3, 0.9, '#ffd23f');
         V.set(s); if (fx.calm) scene(0.01);
       },
-      point: function () { if (go || !(X.teach >= 2 || X.help || (X.teach && !d.moved))) return null; if (d.k === r.ans) return null; return d.k > r.ans ? [13, 116] : r.ans - d.k >= 5 ? [72, 116] : [40, 116]; },
+      point: function () { if (go) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? [40, 116] : null; if (d.k === r.ans) return null; return d.k > r.ans ? [13, 116] : r.ans - d.k >= 5 ? [72, 116] : [40, 116]; },
       miss: function () { launch(false); },
       win: function () { if (!X.demo) X.memo.wins2 = (X.memo.wins2 || 0) + 1; launch(true); },
       begin: function () { build(); X.draw(); }

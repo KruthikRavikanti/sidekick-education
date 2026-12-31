@@ -26,4 +26,4 @@ def _shares(w):
 @rule('takes_one_group_away')
 def _(w): q = _shares(w); return bool(q) and q[0] - q[1] != q[0] / q[1] and w.says(q[0] - q[1])
 @rule('skip_count_lost_track')
-def _(w): q = _shares(w); return bool(q) and w.says(q[0] / q[1] - 1, q[0] / q[1] + 1) and w.k != q[0] - q[1]
+def _(w): q = _shares(w); return bool(q) and w.says(q[0] / q[1] - 1, q[0] / q[1] + 1)

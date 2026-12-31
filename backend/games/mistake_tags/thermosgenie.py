@@ -1,0 +1,50 @@
+"""Thermos Genie: fact families and dividing by finding the missing factor. The family is read from the problem, the facts from what the child wrote."""
+import re
+
+from backend.games.mistakes import F, rule
+
+
+def _facts(text):
+    """Every fact in a text: [(6, '×', 7, 42), ...]."""
+    return [(int(a), '÷' if s in '÷/' else '×', int(b), int(c)) for a, s, b, c in re.findall(r'(?<![\d.])(\d+) ?([×x*÷/]) ?(\d+) ?= ?(\d+)(?![\d.])', text)]
+
+
+def family(w):
+    """(factor, factor, product) when the problem names one family, by a true fact or by its three numbers. Else None."""
+    for a, sign, b, c in _facts(w.text):
+        if sign == '×' and a * b == c or sign == '÷' and b * c == a:
+            return (a, b, c) if sign == '×' else (b, c, a)
+    if not re.search(r'famil|fact|related', w.text):
+        return None
+    found = sorted({int(x) for x in re.findall(r'\d+', w.text)})
+    return tuple(found) if len(found) == 3 and found[0] * found[1] == found[2] else None
+
+
+def _wrote(w, slip):
+    q = family(w)
+    return bool(q) and min(q[:2]) > 1 and any(slip(q, fact) for fact in _facts(w.words))
+
+
+@rule('small_number_divided_first')
+def _(w): return _wrote(w, lambda q, f: f[1] == '÷' and f[0] in q[:2] and f[2] == q[2] and f[3] in q[:2])
+@rule('same_math_to_go_back')
+def _(w): return _wrote(w, lambda q, f: f[3] in q[:2] and f[1] == '×' and q[2] in (f[0], f[2]) and (f[0] in q[:2] or f[2] in q[:2]) or f[1] == '÷' and f[3] == q[2] and f[0] in q[:2] and f[2] in q[:2])
+
+
+def division(w):
+    """(the whole amount, what it is divided by) for one division that comes out even, or None."""
+    pairs = {(int(a), int(b)) for a, b in re.findall(r'(?<![\d./])(\d+) ?[÷/] ?(\d+)(?![\d./])', w.text)}
+    if not pairs:
+        pairs = {(int(b), int(a)) for a, b in re.findall(r'(?<![\d./])(\d+) ?[×x*] ?[?_]+ ?= ?(\d+)(?![\d./])', w.text)}
+    if not pairs:
+        q = w.two('÷'); pairs = {(int(q[0]), int(q[2]))} if q and q[0].isdigit() and q[2].isdigit() else set()
+    if len(pairs) != 1:
+        return None
+    a, b = next(iter(pairs))
+    return (a, b) if b > 1 and a % b == 0 and (w.right is None or w.right == F(a // b)) else None
+
+
+@rule('division_unrelated_to_times')
+def _(w): q = division(w); return bool(q) and w.k == q[1] != q[0] // q[1]
+@rule('takes_away_once_to_divide')
+def _(w): q = division(w); return bool(q) and w.k == q[0] - q[1] != q[0] // q[1]

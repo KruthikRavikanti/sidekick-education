@@ -134,7 +134,7 @@
       };
       var tag = function (x, y, t, c) { var w = t.length * 2.3 + 3; return D.rect(x - w / 2, y - 3, w, 5.6, c || '#fff8ea', 1.6) + K.txt(x, y + 1.35, t, 4, '#2b0d1f'); };
       var paint = function () {
-        var s = '', i, k = show ? show.k : 0, help = X.teach >= 2 || X.help, gx = px(d.x), gy = py(d.y), mood = 'calm', hats = X.memo.wins || 0, fall = show ? show.fall || 0 : 0;
+        var s = '', i, k = show ? show.k : 0, help = X.help || X.demo, gx = px(d.x), gy = py(d.y), mood = 'calm', hats = X.memo.wins || 0, fall = show ? show.fall || 0 : 0;
         for (i = 0; i <= 10; i++) s += D.line(px(i), py(8), px(i), FL, '#ffffff', 0.22, 'opacity=".17"'); for (i = 0; i <= 8; i++) s += D.line(GX, py(i), px(10), py(i), '#ffffff', 0.22, 'opacity=".17"');
         // the cardboard moon
         if (!fall) s += D.line(MOON[0] - 1, 24, MOON[0] - 1, MOON[1] - 4, '#8c7aa3', 0.3) + D.line(MOON[0] + 1, 24, MOON[0] + 1, MOON[1] - 4, '#8c7aa3', 0.3) + '<g ' + (woke ? 'class="k-shake"' : '') + '>' + moon(MOON[0], MOON[1], 0.9, woke) + '</g>';
@@ -179,7 +179,7 @@
       X.play({ html: warm(0), w: 54, h: 70, x: 50, y: 68, label: 'Gloria', hand: [58, 80], onTap: function (n, sp) { sp.set({ html: warm(n), w: 54, h: 70 }); fx.boom(st, 'ring', 50, 60, { size: 1 + n * 0.5 }); fx.boom(st, 'star', 50, 58, { n: 8 + n * 6 }); if (n > 2) fx.shake(st, 1); } });
       return {
         draw: function () { hot.gloria.moveTo(d.home ? 94 : px(d.x), d.home ? FL - 8 : py(d.y), { jump: true }); r.hoops.forEach(function (h, j) { hot[h.id].moveTo(px(h.x), py(d.h[j]), { jump: true }); }); paint(); },
-        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.flown) || X.help)) return null; var j = r.hoops.map(function (h, i) { return d.h[i] === h.y; }).indexOf(false); if (j >= 0) return [px(r.hoops[j].x) + 3, py(d.h[j]) + 6]; if (r.par) return d.home ? null : [84, 119]; return LIGHTS.check(r, d) ? null : [px(d.x) + 3, py(d.y) + 7]; },
+        point: function () { if (!X.help && !X.demo) return !X.teach || d.moved ? null : r.hoops.length ? [px(r.hoops[0].x) + 3, py(d.h[0]) + 6] : [px(d.x) + 3, py(d.y) + 7]; var j = r.hoops.map(function (h, i) { return d.h[i] === h.y; }).indexOf(false); if (j >= 0) return [px(r.hoops[j].x) + 3, py(d.h[j]) + 6]; if (r.par) return d.home ? null : [84, 119]; return LIGHTS.check(r, d) ? null : [px(d.x) + 3, py(d.y) + 7]; },
         miss: function () {
           var ok = r.hoops.every(function (h, j) { return d.h[j] === h.y; }), lamps = [0, 1].map(function (i) { return r.hoops.every(function (h, j) { return h.i !== i || d.h[j] === h.y; }); }), on = [0, 1].map(function (i) { return !d.home && lamps[i] && Math.abs(at(r.q[i], d.x) - d.y) <= 0.51 * Math.max(1, Math.abs(r.q[i][0])); }); if (on[0] && on[1]) on[1] = false; home();
           show = { k: 0, on: on, lamps: lamps, bad: !ok, fall: 0 }; sound('toot'); lamps.forEach(function (v, i) { if (!v) { var e = ends(line(i))[1]; fx.boom(st, 'smoke', px(e[0]), py(e[1]), { n: 14 }); } });
@@ -237,7 +237,7 @@
       var box = function (x, y, w) { var g = P.grad(['#d13453', '#8f1636']); return g.def + D.path('M' + (x - w / 2) + ' ' + y + 'h' + w + 'v3q-' + w / 2 + ' 4.500 -' + w + ' 0z', g.url) + D.rect(x - w / 2 - 0.6, y - 1, w + 1.2, 1.7, '#e0a93c', 0.8); };
       var bar = function (a, b, y, c, t, out) { var x0 = Math.min(vx(a), vx(b)), w = Math.abs(vx(b) - vx(a)); return w < 0.5 ? '' : D.rect(x0 + 0.2, y, w - 0.4, 4.6, c, 0.9) + (!t ? '' : w > t.length * 1.9 ? K.txt(x0 + w / 2, y + 3.6, t, 3.7, '#2b0d1f') : out ? K.txt(out < 0 ? x0 - 1 : x0 + w + 1, y + 3.6, t, 3.7, c, out < 0 ? 'end' : 'start') : ''); };
       var paint = function () {
-        var s = '', i, k = show ? show.arm : 1, dk = dim(), help = X.teach >= 2 || X.help, x = vx(d.x), y = d.y * k, up = show && show.up ? show.up : 0, hit = show && show.hit ? show.hit : null;
+        var s = '', i, k = show ? show.arm : 1, dk = dim(), help = X.help || X.demo, x = vx(d.x), y = d.y * k, up = show && show.up ? show.up : 0, hit = show && show.hit ? show.hit : null;
         // boxes in the wall: the conductor on the left, Gloria on the right
         s += P.at(MAN[0], MAN[1], 1, maestro({ bald: show && show.bald })) + box(MAN[0], MAN[1], 15) + P.at(88.500, 47.500, 0.72, gloria({ mood: show && (X.won() || !show.hit) ? 'sing' : show ? 'mad' : 'calm', hats: X.memo.wins || 0, gift: X.pick() })) + box(88.500, MAN[1], 17);
         // the orchestra grows by one every time
@@ -255,7 +255,7 @@
         if (show && show.wig) s += wig(show.wig[0], show.wig[1]);
         // the two rules
         var live = X.teach >= 1 || X.help, a = r.rule && d.clip ? 'x + ' + NAME : 'x + y'; s += sheet(24.500, 30, 45, a + ' = ' + num(r.sum), SUN, { size: d.clip && NAME.length > 4 ? 4.300 : 5 }); s += r.rule ? D.rect(51, 25.700, 46, 8.600, '#fff8ea', 2, 'stroke="' + SKY + '" stroke-width="1"') + D.rect(51, 25.700, 3.200, 8.600, SKY, 1.200) + (d.clip ? K.txt(75.5, 31.800, 'y = ' + NAME, 5, '#2b0d1f') : K.txt(62.5, 31.800, 'y =', 5, '#2b0d1f') + D.rect(70, 26.200, 25, 7.600, '#e9dcc4', 1.600)) : sheet(74, 30, 46, 'x − y = ' + num(r.diff), SKY, { size: 5 });
-        if (live && !show) { var one = first(r, d), two = second(r, d), t1 = plus(d.x, d.y) + ' = ' + num(d.x + d.y), t2 = r.rule ? 'y is ' + num(d.y) : num(d.x) + ' − ' + num(d.y) + ' = ' + num(d.x - d.y); s += K.txt(24.500, 38.800, t1, 4, one ? '#7df0b4' : '#e6d2f7') + K.txt(74, 38.800, t2, 4, two ? '#7df0b4' : '#e6d2f7'); }
+        if (live && !show) { var one = first(r, d), two = second(r, d), t1 = plus(d.x, d.y) + ' = ' + num(d.x + d.y), t2 = r.rule ? 'y is ' + num(d.y) : num(d.x) + ' − ' + num(d.y) + ' = ' + num(d.x - d.y); s += K.txt(24.500, 38.800, t1, 4, one && help ? '#7df0b4' : '#e6d2f7') + K.txt(74, 38.800, t2, 4, two && help ? '#7df0b4' : '#e6d2f7'); }
         V.set(s + litter(X, FY + 0.4, 6, 94));
       };
       var home = function () { if (stop) stop(); stop = null; show = null; };
@@ -286,7 +286,7 @@
       };
       return {
         draw: function () { if (tile) { if (d.clip || X.won()) tile.hide(); else if (X.started()) tile.show(); } paint(); },
-        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; if (r.rule && !d.clip) return [85, 34]; if (d.x !== r.x) return [d.x < r.x ? 40 : 16, 119]; if (d.y !== r.y) return [d.y < r.y ? 89 : 65, 119]; return null; },
+        point: function () { if (!X.help && !X.demo) return !X.teach || d.moved ? null : r.rule ? [85, 34] : [vx(d.x) + 3, HH + 8]; if (r.rule && !d.clip) return [85, 34]; if (d.x !== r.x) return [d.x < r.x ? 40 : 16, 119]; if (d.y !== r.y) return [d.y < r.y ? 89 : 65, 119]; return null; },
         miss: function () { bang(false); X.later(7000, home); },
         win: function () { bang(true); X.sk.after(700, function () { cheer(X, 50, FY - 6); }); X.say(r.rule ? 'Both rules, one bang. They heard that in the parking lot.' : 'BOTH! They heard that in the parking lot.'); if (X.solo) X.sk.after(1500, function () { fx.finale(X, [SUN, SKY, '#ff7fb0', '#ffffff']); }); },
         begin: function () { X.draw(); }

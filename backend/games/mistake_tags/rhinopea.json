@@ -1,0 +1,132 @@
+{
+ "2.NBT.B.5-3": [
+  {
+   "id": "does_not_check",
+   "about": "Adding back to see if an answer is true",
+   "belief": "Says an answer looks right without adding",
+   "from": "skill map",
+   "game": "rewind-room-back-to-the-start",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.B.4-2",
+   "comesFromWhy": "Fact families show which plus belongs to a minus.",
+   "examples": [
+    {
+     "problem": "Is 70 - 26 = 54? Check by adding.",
+     "child": "Yes",
+     "answer": "No, 54 + 26 = 80; the answer is 44",
+     "check": ""
+    },
+    {
+     "problem": "Mia says 82 - 47 = 45. Is she right? Add to check.",
+     "child": "it looks right",
+     "answer": "No, 45 + 47 = 92",
+     "check": ""
+    },
+    {
+     "problem": "True or false: 61 - 24 = 47",
+     "child": "true",
+     "answer": "false",
+     "check": "61 - 24 = 37"
+    }
+   ]
+  },
+  {
+   "id": "checks_with_the_start_number",
+   "about": "Which two numbers go back together?",
+   "belief": "Checks a take-away by adding the number at the start, which is the whole already: 63 + 28 instead of 35 + 28",
+   "from": "picked by hand",
+   "newWorld": "Rhino and the Pea",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.B.4-2",
+   "comesFromWhy": "In a fact family the biggest number is the whole, and the other two are its parts.",
+   "examples": [
+    {
+     "problem": "Check that 42 − 24 = 18. Build a plus sentence with the same numbers.",
+     "child": "42 + 24 = 66",
+     "answer": "18 + 24 = 42",
+     "check": ""
+    },
+    {
+     "problem": "Ben says 63 - 28 = 35. Check with addition.",
+     "child": "63 + 28 = 91, so no",
+     "answer": "35 + 28 = 63, so it is correct",
+     "check": ""
+    },
+    {
+     "problem": "Is 70 - 26 = 54? Check by adding.",
+     "child": "No, 70 + 54 = 124",
+     "answer": "No, 54 + 26 = 80; the answer is 44",
+     "check": ""
+    },
+    {
+     "problem": "Write the addition that checks 52 - 17 = 35.",
+     "child": "17 + 52",
+     "answer": "35 + 17 = 52",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.NBT.B.5-1": [
+  {
+   "id": "leaves_out_the_new_ten",
+   "about": "The new ten counts too",
+   "belief": "Writes the 5 of 15 and leaves out the new ten: 47 + 38 is 75",
+   "from": "skill map",
+   "game": "candy-factory-seal-a-box",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.C.4-3",
+   "comesFromWhy": "Ten loose ones have to become a ten first.",
+   "examples": [
+    {
+     "problem": "47 + 38 = ?",
+     "child": "75",
+     "answer": "85",
+     "check": ""
+    },
+    {
+     "problem": "56 + 29",
+     "child": "75",
+     "answer": "85",
+     "check": ""
+    },
+    {
+     "problem": "Sam has 36 red and 27 blue marbles. How many marbles in all?",
+     "child": "53",
+     "answer": "63",
+     "check": "36 + 27 = 63"
+    }
+   ]
+  },
+  {
+   "id": "writes_two_digits_in_one_place",
+   "about": "Only one digit fits in a place",
+   "belief": "Writes both digits of 15 in the ones place, so 47 + 38 is 715",
+   "from": "skill map",
+   "newWorld": "Rhino and the Pea",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.C.4-3",
+   "comesFromWhy": "15 ones have to be seen as 1 ten and 5 ones.",
+   "examples": [
+    {
+     "problem": "47 + 38 = ?",
+     "child": "715",
+     "answer": "85",
+     "check": ""
+    },
+    {
+     "problem": "Add: 26 + 34",
+     "child": "510",
+     "answer": "60",
+     "check": ""
+    },
+    {
+     "problem": "Lena reads 59 pages, then 28 pages. How many pages is that altogether?",
+     "child": "717",
+     "answer": "87",
+     "check": "59 + 28 = 87"
+    }
+   ]
+  }
+ ]
+}

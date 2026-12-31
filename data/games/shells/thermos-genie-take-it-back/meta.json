@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.B.6-2",
+  "title": "Thermos Genie: Take It Back!",
+  "emoji": "🍪",
+  "premise": "A sleepy genie in an old thermos grants wishes that go too far. Undo them before the principal comes!",
+  "idea": "The genie said ÷ 4 to 28 cookies and 7 are left. The child writes the fact that goes back: twist the cap to × or ÷, drop a number in, shake. 7 × 4 lays the 4 rows of 7 again, 28. A child who goes back with the same math gets 7 ÷ 4, one cookie and crumbs. After × 5 it is louder: 9 frogs are 45 now, and × 5 again floods the classroom with 225 frogs. Later there is soup on the genie's number, and the child finds it from the family 63, 9 and 7.",
+  "author": "Claude (shell)",
+  "shell": "thermosgenie",
+  "mistake": "same_math_to_go_back"
+}

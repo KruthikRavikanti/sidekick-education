@@ -9,7 +9,7 @@ Sidekick.game(Sidekick.shell({
   hint: "How many hats? How many are in each one? Tap a poster to look inside.",
   tag: "times_zero_keeps_the_number",
   rounds: [
-    { pull: [[4, 0], [4, 2]] },
+    { pull: [[4, 2], [4, 0]] },
     { pull: [[6, 1], [6, 0]] },
     { pull: [[7, 5], [9, 0]] },
     { pull: [[0, 8], [8, 10]], ask: "Look, one poster has no hats! How many carrots for each trick?", hint: "No hats means no rabbits can come out." },
@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
       { pull: [[8, 0], [10, 1], [7, 2]] }] }
   ],
   spares: [
-    { pull: [[5, 0], [5, 2]] },
+    { pull: [[5, 2], [5, 0]] },
     { pull: [[8, 1], [8, 0]] },
     { pull: [[6, 5], [7, 0]] },
     { pull: [[0, 9], [7, 10]], ask: "Look, one poster has no hats! How many carrots for each trick?" }

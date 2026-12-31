@@ -9,7 +9,6 @@ _UNFAIR = r"not equal|n't equal|unequal|not the same size|different sizes?|\bone
 _SLANTED = r'corner to corner|\bslant|\bdiagonal|\btriangles?\b|\bsideways\b|\bacross\b'
 
 
-def _said_no(w): return w.answer.casefold().startswith('no')
 def _said_yes(w): return w.answer.casefold().startswith('yes')
 
 
@@ -19,7 +18,7 @@ def _(w): return bool(re.search(_UNFAIR, w.text) and re.search(r'\bhal(?:f|ves)\
 
 @rule('halves_only_one_way')
 def _(w):
-    if re.search(_UNFAIR, w.text) or not re.search(r'\bequal\b|same size', w.text) or _said_no(w):
+    if re.search(_UNFAIR, w.text) or not re.search(r'\bequal\b|same size', w.text) or not _said_yes(w):   # only when the key says yes: 'is this half a fourth?' is a real no
         return False
     more = re.search(r'(?:another|a different|more than one|a new) way', w.text)
     return bool(more or re.search(_SLANTED, w.text) and re.search(rf'\b{_UNIT}\b', w.text)) and w.no

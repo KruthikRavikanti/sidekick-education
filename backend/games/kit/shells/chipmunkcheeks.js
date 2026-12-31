@@ -104,7 +104,7 @@
         K.touch(st, { x: 4, y: 58, w: 94, h: 18, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, at: function () { return ph === 'hill' ? [Math.min(95, wide(d.n) + 4), 66] : null; }, value: function () { return d.n; }, want: function (x) { return Math.max(0, Math.min(10, Math.round((x - X0 - 2) / U))); }, set: function (v) { slide(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         if (r.pick) { K.hot(X, 'grab', 82, 48, 10, 10, 'Pick it up', function () { if (d.got >= r.b) { sound('no'); return; } if (ph !== 'hill') home(); var q = F.at || [80, 48]; d.got += 1; sound('pop'); fx.fly(st, IT[r.of[1]][0], q, [cx, 46], { size: 8, ms: 320, high: 12, spin: 200 }); fx.note(st, cx, 32, d.got, '#ffffff'); }); F = K.flock(X, 'grab', [66, 42, 32, 14], r.b, { r: 7, on: function () { return d.got < r.b; } }); }
         var paint = function () {
-          var s = '', i, n = d.n, won = X.won(), help = X.teach >= 2 || X.help, L = side(small), R = side(1 - small), a = L.length, ox = wide(n), bx = X0 + a * U, tot = a + R.length;
+          var s = '', i, n = d.n, won = X.won(), help = X.help || X.demo, L = side(small), R = side(1 - small), a = L.length, ox = wide(n), bx = X0 + a * U, tot = a + R.length;
           // the open hatch: light falls into the room, and every space has its own place on the rail
           if (n) s += D.poly([[X0, 63], [ox, 63], [ox + 5, 104], [X0 - 5, 104]], '#fff6d0', 'opacity=".34"') + D.rect(X0, 61, ox - X0, 8.500, '#a9d5f5');
           for (i = 0; i < n; i++) s += D.rect(X0 + i * U + 0.600, 63, U - 1.200, 6, 'rgba(255,255,255,.55)', 1.400, 'stroke="#ffffff" stroke-width=".5" stroke-dasharray="1.300 1"') + (help && ph === 'hill' && i < tot ? D.pic((i < a ? L : R)[0], X0 + (i + 0.500) * U, 66, 5) : '') + (X.teach >= 1 || X.help || won ? K.txt(X0 + (i + 0.500) * U, 74.500, i + 1, 4, '#fff3d6') : '');
@@ -126,7 +126,7 @@
         var jump = function (then) { var me = run += 1; ph = 'jump'; k = 0; sound('toot'); tween(X, 620, function (q) { if (me !== run) return; k = q; paint(); }, function () { if (me === run) then(me); }); };
         var drop = function (me, then) { ph = 'in'; k = 0; tween(X, 420, function (q) { if (me !== run) return; k = q * q; paint(); }, function () { if (me !== run) return; k = 1; paint(); then(); }); };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (r.pick && d.got < r.b) { var q = st.sprites.grab; return q ? [q.x + 3, q.y + 6] : null; } return d.n < r.ans ? [74, 120] : d.n > r.ans ? [23, 120] : null; },
+          point: function () { if (!X.help && !X.demo && (!X.teach || d.moved)) return null; if (r.pick && d.got < r.b) { var q = st.sprites.grab; return q ? [q.x + 3, q.y + 6] : null; } return d.n < r.ans ? [74, 120] : d.n > r.ans ? [23, 120] : null; },
           miss: function () {
             var n = d.n; jump(function (me) { if (n < r.ans) { ph = 'stuck'; splash = true; paint(); sound('no'); fx.shake(st, 1.200); fx.boom(st, 'dust', 40, 60, { n: 16, colors: ['#ffffff', '#e4f2ff'], size: 1.300 }); fx.boom(st, 'splash', Math.max(12, X0 + r.trap * U / 2), 79, { n: 30, colors: ['#ff9d4d', '#ffc48a', '#ffffff'] }); X.say('Stuck! His bottom is in Grandpa’s soup!'); } else drop(me, function () { snow = true; paint(); sound('no'); fx.shake(st, 1.200); fx.boom(st, 'smoke', X0 + n * U / 2, 96, { n: 26, size: 1.500 }); X.say('Brrr! Too wide. The snow came in too!'); }); });
             X.later(6200, function () { home(); X.say(X.askFor()); });
@@ -155,7 +155,7 @@
         var food = function () { return X.pick(); }, now = function (q) { return q.f + q.m - q.o; }, floor = function (i) { return [29 + i * 7, 79.500 + (i % 2) * 1.800]; }, bx = function (i) { return BX + i * BW; };
         var stop = function () { run += 1; film = null; shot = 0; bonk = 0; over = false; mood = 'calm'; gm = 'calm'; tilt = 0; };
         var act = function (fn) { return function () { if (film || over) stop(); fn(); }; };
-        var inn = function (key, from) { return act(function () { if (now(d) >= 10) { sound('no'); X.say('No more room in there!'); return; } if (key === 'm' && !d.f) { sound('no'); X.say('What was there first?'); return; } d[key] += 1; d.moved = true; sound('pop'); fx.fly(st, food(), from, [NX, NY - 3], { size: 8, ms: 300, high: 14, spin: 160 }); if (X.teach >= 1 || X.help) fx.note(st, NX, 34, now(d), '#ffffff'); }); };
+        var inn = function (key, from) { return act(function () { if (now(d) >= 10) { sound('no'); X.say('No more room in there!'); return; } if (key === 'm' && !d.f) { sound('no'); X.say('What was there first?'); return; } d[key] += 1; d.moved = true; sound('pop'); fx.fly(st, food(), from, [NX, NY - 3], { size: 8, ms: 300, high: 14, spin: 160 }); if (X.help || X.demo) fx.note(st, NX, 34, now(d), '#ffffff'); else if (X.teach) fx.note(st, NX, 34, d[key], '#ffffff'); }); };
         K.hot(X, 'first', 15, 91, 27, 15, 'Put one more in his cheeks. This was first', inn('f', [15, 88])); K.hot(X, 'more', 85, 91, 27, 15, IN[r.into][1] + ' brings one more', inn('m', [85, 88]));
         K.hot(X, 'out', 50, 91, 27, 15, 'Make one fly out', act(function () { if (now(d) < 1) { sound('no'); X.say(d.f ? 'His cheeks are empty!' : 'What was there first?'); return; } var i = d.o; d.o += 1; d.moved = true; sound('toot'); puff += 1; mood = 'wow'; var q = floor(i); fx.fly(st, food(), [NX, NY], q, { size: 8, ms: 420, high: 26, spin: 420 }); fx.boom(st, 'spark', NX, NY - 2, { n: 12, colors: ['#ffffff', '#ffe27a'] }); X.later(420, function () { mood = 'calm'; }); }));
         var next = K.hot(X, 'baby', BX + 4, 110, 10, 13, 'Pull the blanket off one more baby', act(function () { wake(d.n + 1); }));
@@ -173,7 +173,7 @@
         };
         var tool = function (x, e, w, on, extra) { return '<g opacity="' + (on ? 1 : 0.450) + '">' + D.oval(x, 98.500, 12, 1.500, 'rgba(40,15,5,.3)') + extra + D.rect(x - 11, 95.200, 22, 5.600, '#fff6df', 2, 'stroke="#7a4a2c" stroke-width=".5"') + K.txt(x, 99.400, w, 4.100, INK) + '</g>'; };
         var paint = function () {
-          next.moveTo(bx(Math.min(9, d.n)) + 4, 110, { jump: true }); var q = film || d, c = Math.max(0, now(q) - shot), e = food(), help = X.teach >= 2 || X.help, won = X.won(), s = '', i, L = rep(e, Math.ceil(c / 2)), R = rep(e, Math.floor(c / 2)), t = told();
+          next.moveTo(bx(Math.min(9, d.n)) + 4, 110, { jump: true }); var q = film || d, c = Math.max(0, now(q) - shot), e = food(), help = X.help || X.demo, won = X.won(), s = '', i, L = rep(e, Math.ceil(c / 2)), R = rep(e, Math.floor(c / 2)), t = told();
           var gp = gramps(87, 78, 0.780, gm, {}); s += (gm === 'sleep' ? K.txt(72, 40, 'z', 5, '#ffffff', 'middle', ' class="k-bob"') + K.txt(76, 34.500, 'z', 7, '#ffffff', 'middle', ' class="k-bob"') : ''); for (i = 0; i < bonk; i++) s += D.pic(e, 78 + (i % 3) * 7, 49 - Math.floor(i / 3) * 5, 6, 'class="k-shake"');
           for (i = 0; i < q.o; i++) s += D.pic(e, floor(i)[0], floor(i)[1], 6.600);
           s += nibs(NX + (L.length - R.length) / 2 * U * NS, NY, NS, L, R, { mood: film && r.away && q.o ? 'wow' : mood, see: help || film || won || over || X.teach >= 1, hx: -(L.length - R.length) / 2 * U }) + gp;
@@ -195,7 +195,7 @@
         };
         if (X.step() === 2) X.sk.after(60, function () { if (!d.moved) { show(); X.draw(); } });
         return { draw: paint, begin: function () { show(); },
-          point: function () { if (film || over || (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved)))) return null; if (d.f < r.first) return [17, 94]; if (r.away && d.o < r.k) return [52, 94]; if (!r.away && d.m < r.k) return [87, 94]; return d.n < r.ans ? [Math.min(90, bx(d.n) + 5), 114] : d.n > r.ans ? [93, 36] : null; },
+          point: function () { if (film || over || (!X.help && !X.demo && (!X.teach || d.moved))) return null; if (d.f < r.first) return [17, 94]; if (r.away && d.o < r.k) return [52, 94]; if (!r.away && d.m < r.k) return [87, 94]; return d.n < r.ans ? [Math.min(90, bx(d.n) + 5), 114] : d.n > r.ans ? [93, 36] : null; },
           miss: function () {
             var good = d.f === r.first && d.o === (r.away ? r.k : 0) && d.m === (r.away ? 0 : r.k); gm = 'wow';
             if (!good) { X.say('Hm, was it like that? Let us look again!'); X.later(1900, function () { d.f = d.o = d.m = d.n = 0; stop(); show(); if (!film) X.say(X.askFor()); }); return; }

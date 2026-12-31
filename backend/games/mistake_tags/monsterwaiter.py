@@ -74,5 +74,7 @@ def _(w):
     spots, kid = places(w.text), said(w)
     if len(spots) < 2 or not kid or not asks_pair(w) or re.search(r'\bfrom (?:there|point [a-z]|[a-z]\b|\()|midpoint|distance|translat|\bmoves?\b', w.text.replace('from a point', '')):
         return False
+    if len(pairs(w.text)) < len(spots) and 'origin' not in w.text or re.search(r'\b(?:starts?|starting|stands?|is now) (?:at|on) \((?!\s*0\s*,\s*0)', w.text):   # then it may really be counted from that point
+        return False
     (a, b), (c, d) = spots[-2:]
     return (a, b) != (0, 0) and kid == (a + c, b + d)

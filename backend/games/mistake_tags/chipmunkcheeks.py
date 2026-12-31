@@ -26,7 +26,7 @@ def together(w):
 def story(w):
     """(there first, came or went, there at the end) for a story where something happens, or None."""
     found, asked = _numbers(w), re.search(r'how many[^.?!]*', w.text)
-    if len(found) != 2 or re.search(_OTHER, w.text) or (asked and re.search(r'\b(?:came|come|joined|flew|swam|ran|went|ate|gave|took|lost|popped|at first|before|start)\b', asked[0])):
+    if len(found) != 2 or re.search(_OTHER, w.text) or (asked and re.search(r'\b(?:came|come|joined|flew|swam|ran|went|ate|gave|took|lost|popped|eat|fly|swim|leave|give|take|lose|pop|run|go|at first|before|start)\b', asked[0])):
         return None
     told = re.sub(r'how many[^.?!]*|^[^.?!\d]*:', '', w.text)
     parts = [p for p in re.split(r'[.!?,;]|\band\b|\bthen\b', told) if re.search(r'\d', p)]

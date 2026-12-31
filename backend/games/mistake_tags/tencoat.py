@@ -19,16 +19,16 @@ def _(w):
 @rule('calls_ten_ones_ten_tens')
 def _(w):
     q = re.search(r'\b(\d\d)\b(?! ?tens)', w.text)
-    if not q or not re.search(r'how many tens|[?_]+ tens?\b|groups of ten', w.text) or re.search(r'\d ?tens|[+×÷]', w.text): return False
+    if not q or not re.search(r'how many (?:tens|groups of ten)|[?_]+ tens?\b', w.text) or re.search(r'\d ?tens|[+×÷]', w.text): return False
     whole, said = int(q[1]), _numbers(w.words)
-    if not said or whole < 10 or len(_numbers(re.sub(r'groups of 10|bags of 10', '', w.text))) != 1: return False
+    if not said or whole < 10 or re.match(r'\d+ ones?\b', w.words) or len(_numbers(re.sub(r'groups of 10|bags of 10', '', w.text))) != 1: return False
     return said[0] in (whole, whole // 10 * 10) and (len(said) == 1 or (len(said) == 2 and said[1] in (0, whole % 10)))
 
 
 @rule('one_in_a_teen_is_just_one')
 def _(w):
     q = re.search(r'\bthe 1 in (?:the number )?(1\d)\b', w.text)
-    return bool(q) and q[1] != '11' and bool(re.fullmatch(r'(?:it means |just |only )?(?:1|one)(?: ones?| one)?\.?', w.words.strip()))
+    return bool(q) and q[1] != '11' and 'how many tens' not in w.text and bool(re.fullmatch(r'(?:it means |just |only )?(?:1|one)(?: ones?| one)?\.?', w.words.strip()))
 
 
 @rule('counts_the_ten_again')

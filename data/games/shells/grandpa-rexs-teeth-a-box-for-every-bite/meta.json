@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.B.5-3",
+  "title": "Grandpa Rex's Teeth: A Box for Every Bite",
+  "emoji": "🍿",
+  "premise": "The corn is cut into big, thin and tiny bites. Every bite pops, so every bite needs its box!",
+  "idea": "A corn cob is cut at the tens, so 21 by 14 falls into big squares of 10 by 10, thin strips of 10 and single kernels. The child picks a tub (100), a bag (10) or a cup (1) and dabs one on every bite, and each part of the cob adds up to its own partial product: 200, 10, 80 and 4. Whoever thinks ten times ten is ten puts little bags on the big squares, and hundreds of kernels bury Grandpa Rex.",
+  "author": "Claude (shell)",
+  "shell": "rexteeth",
+  "mistake": "ten_tens_make_ten"
+}

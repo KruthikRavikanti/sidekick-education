@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.NBT.B.5-1",
+  "title": "Rhino and the Pea: Ten Pillows, Boing!",
+  "emoji": "🫛",
+  "premise": "The rhino princess feels a pea in her bed. Pile it higher, bounce, and find a ladder that fits!",
+  "idea": "The bed is the number, drawn to scale: one mattress is as high as ten pillows. The child pulls the new mattresses to the mattresses and the pillows to the pillows. Now there are 13 pillows. Pull the princess up, let go, and ten of them are squashed into one mattress: the bed stays just as high, but now it says 6 and 3. Then the child rolls the number for her ladder. With 5 and 13 side by side the ladder has 513 rungs, goes through the roof, and she says hello to the moon.",
+  "author": "Claude (shell)",
+  "shell": "rhinopea",
+  "mistake": "writes_two_digits_in_one_place"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.NBT.B.5-3",
+  "title": "Rhino and the Pea: Put It Back",
+  "emoji": "🛏️",
+  "premise": "Bodo the butler took some of the bed away. Is his number true? Put the right two parts back!",
+  "idea": "The bed was 52 high. Bodo the bear butler took 17 away and says that 35 are left. Three things stand there: what he took, what is left, and a photo of the whole bed. The child pulls two of them onto the bed. Left and taken reach the old line at 52, so his number is true, or they end one mattress too high and he forgot a ten. Whoever checks with 52 and 17 puts the part on top of the whole: the bed is 69 high and the princess bonks her head on the ceiling.",
+  "author": "Claude (shell)",
+  "shell": "rhinopea",
+  "mistake": "checks_with_the_start_number"
+}
