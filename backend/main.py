@@ -167,6 +167,7 @@ async def lifespan(_app):
                 if stopped:
                     print(f"uploads stopped by a restart: {stopped}", flush=True)
                 after_upload.close_games(security, starting=True)
+                after_upload.release_lessons(security)
                 tasks.append(asyncio.create_task(after_upload.tend(security)))
     except Exception as error:   # it must never stop the server
         print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)

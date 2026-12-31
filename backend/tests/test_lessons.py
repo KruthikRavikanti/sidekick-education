@@ -1183,6 +1183,22 @@ def test_a_build_left_running_by_a_dead_server_is_picked_up_again(family, securi
     assert suggestion(client, upload_id)['state'] == 'ready'
 
 
+def test_a_lesson_cut_off_by_a_restart_is_started_again_at_once_a_few_times_at_most(family, security_context, lessons_on, clock):
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        library.enqueue(conn, child['id'], upload_id, clock.now())
+    for tries in range(1, library.MAX_ATTEMPTS + 1):
+        with security_context.db.transaction() as conn:
+            assert library.claim_next(conn, clock.now())['attempts'] == tries - 1
+            assert library.claim_next(conn, clock.now()) is None   # it is being made: nobody else starts it
+        after_upload.release_lessons(security_context)
+        clock.advance(1)
+    with security_context.db.transaction() as conn:   # a lesson that stops the server every time does not go on for ever
+        assert library.claim_next(conn, clock.now()) is None
+        assert conn.execute('SELECT status FROM lesson_jobs').fetchone()[0] == 'failed'
+
+
 def test_drain_runs_one_build_at_a_time_and_a_deleted_upload_leaves_nothing(family, security_context, lessons_on, clock):
     child, _ = family
     upload_id = upload(security_context, child)
@@ -2086,6 +2102,7 @@ def test_a_server_without_a_worker_makes_the_lesson_and_the_game_itself(family, 
     monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
     run(send(sent_by(security_context, upload(security_context, child), 'parent')))
     monkeypatch.setattr(after_upload, 'LOOK_SECONDS', .01)
+    monkeypatch.setattr(after_upload, 'FIRST_LOOK_SECONDS', .01)
 
     async def a_while():
         task = asyncio.create_task(after_upload.tend(security_context))

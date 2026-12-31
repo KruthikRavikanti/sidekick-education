@@ -70,6 +70,12 @@ def may_retry(job, now):
     return (decode(job['outcome_json'], {}) or {}).get('code') in TRANSIENT and now - job['updated_at'] >= RETRY_SECONDS
 
 
+def release(conn):
+    """Take every build that is still marked as running as stopped, so the next look puts it back in line (`job_for`). For a server
+    that makes lessons itself, when it starts: whatever was making them is gone. Returns how many there were."""
+    return conn.execute("UPDATE lesson_jobs SET lease_until=NULL WHERE status='running'").rowcount
+
+
 def is_waiting(job):
     """Whether this build is kept for the next day because the family's lessons for today are used up."""
     return bool(job) and job['status'] == 'queued' and job['outcome_json'] == encode(WAITS)
