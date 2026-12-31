@@ -148,7 +148,7 @@
             if (fits) s += fish(50, y, l, i, 'class="k-bob"') + (X.won() ? D.pic('💛', 58 + l / 6, y - 5, 4, 'class="k-pop"') : ''); else if (g > l) s += fish(50, y + 4.300, l, i, 'transform="rotate(172)"') + D.pic('💫', 59, y + 3, 5, 'class="k-shake"'); else s += fish(50, y - 1, l, i, 'class="k-shake"', 'mad') + D.pic('💥', 50 + g / 2 + 5, y - 2, 7, 'class="k-pop"');
             if (i === top) s += D.rect(77, y + 6.500, 20, 8.500, '#ffd23f', 2.500, 'stroke="#c98d10" stroke-width=".6"') + K.txt(82, y + 12.700, '1.', 5, INK) + D.pic(X.pick(), 90.500, y + 10.600, 7.500, 'class="k-pop"');
           }
-          if ((X.help || X.demo) && !X.solo && !show) s += '<g opacity=".8">' + proof(r.brag[i], y - 9.500) + '</g>';
+          if ((X.help || X.demo) && !X.solo && !show) s += '<g opacity=".8">' + proof(r.brag[i], y - (N > 2 ? 6.500 : 9.500)) + '</g>';
         });
         // the three things everybody knows, to scale
         var tag = function (x, y, t) { return names ? D.text(x, y, t, 3.700, INK, 'middle', '#fff3d6') : ''; };

@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.A.2-1",
+  "title": "Werewolf Wedding: Cover the Moon",
+  "emoji": "🌕",
+  "premise": "Best man Kevin turns fluffy in the moonlight! Pull a cloud that hides the moon just long enough.",
+  "idea": "Two sheep get married at full moon, and Kevin is a werewolf. The child pulls a cloud out of a chimney, hand over hand, until it is as many minutes long as the party part takes, told in hours and minutes. Then the evening is played out. A child who takes an hour as 100 minutes makes 120 minutes of cloud for 1 hour 20: everybody has gone home, and Kevin stands alone in the rain. Too short a cloud, and he goes POOF in the middle of the wedding. Later a song by Grandpa comes on top, or a part of the dance is over already.",
+  "author": "Claude (shell)",
+  "shell": "werewolfwedding",
+  "mistake": "hour_as_a_hundred_minutes"
+}

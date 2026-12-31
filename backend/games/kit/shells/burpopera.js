@@ -130,7 +130,7 @@
             // Bop waits in his own box until the burp. He is as big as he is loud
             s += D.rect(RX - 1, 58, RW + 2, FLOOR - 57, '#2a1228', 1.5) + (open > 0.02 && !C.off('R') ? bigBop(X, r.ans, CELL, look(q), 0) : '') + curtain(RX - 1, 58, FLOOR, RW + 2, open, 'Bop');
             if (!q) for (var i = 0; i < MAX * MAX; i++) if (i % MAX >= d.c || i / MAX >= d.r) s += D.circ(X0 + (i % MAX + 0.5) * CELL, FLOOR - (Math.floor(i / MAX) + 0.42) * CELL, 0.4, '#ffd9a0', 'opacity=".32"'); var bips = away(crowd(X0, FLOOR, n, d.c, CELL, { open: q && q.t > 0.9 && q.t < 2.6 }), C.off('L'), -1), offL = C.off('L'), offR = C.off('R'); if (!offL) s += bips; if (!q) s += D.rect(X0 - 0.6, FLOOR - d.r * CELL - 0.6, d.c * CELL + 1.2, d.r * CELL + 0.8, 'none', 1.2, 'stroke="#fff6dc" stroke-width=".5" stroke-dasharray="1.6 1.2"');
-            s += D.rect(X0 - 1, FLOOR, 41, 1.6, GOLD, 0.8) + (C.off('L') ? '' : sign(X0 + 19, 103.4, n + ' ' + (n === 1 ? 'Bip' : 'Bips'), '#ffffff', 5)) + D.rect(46, FLOOR - 2, 8, 3.6, '#6b3f28', 0.8);
+            s += D.rect(X0 - 1, FLOOR, 41, 1.6, GOLD, 0.8) + (C.off('L') ? '' : sign(X0 + 27, 103.4, n + ' ' + (n === 1 ? 'Bip' : 'Bips'), '#ffffff', 5)) + D.rect(46, FLOOR - 2, 8, 3.6, '#6b3f28', 0.8);
             V.set(s + C.svg(66, 94, FLOOR - 2, 72) + (offL && offL < 1 ? bips : '') + (offR && offR < 1 ? bigBop(X, r.ans, CELL, 'wow', offR) : ''));
           },
           point: function () { if (X.help || X.demo) { if (d.c * d.r === r.ans) return null; return d.c < 10 ? [40, 119] : d.c > 10 ? [16, 119] : d.r < r.ans / 10 ? [88, 119] : [64, 119]; } return X.teach && !d.moved ? [X0 + CELL + 4, FLOOR - CELL + 1] : null; },

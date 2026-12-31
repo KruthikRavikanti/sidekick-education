@@ -47,7 +47,7 @@
       r.a0 = r.sign * r.p; r.x = r.q - r.a0; r.eq = flip ? r.q + ' = ' + r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p : r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p + ' = ' + r.q; if (!int(r.p, 2, 12) || !int(r.q, 3, 44) || !int(r.x, 3, 40)) no('has a number that does not fit in the pool'); return r;
     },
     data: function (r) { return { a: r.a0, b: r.q }; },
-    say: function (r) { return 'Point at the last swimmer who may stay, or call more in. Then do the same in the other pool.'; },
+    say: function (r) { return 'Point at the last swimmer who may stay. With + you call more in.'; },
     ask: function (r) { return r.eq + '. How many are in the hut called ' + r.L + '?'; },
     win: function (r) { return r.L + ' = ' + r.x + '. ' + (r.sign > 0 ? r.p + ' out on both sides: ' + r.q + ' − ' + r.p : r.p + ' in on both sides: ' + r.q + ' + ' + r.p) + ' = ' + r.x + '.'; },
     why: function (r) { return r.p + (r.sign > 0 ? ' went out' : ' came in') + ' on one side only. Now the pools are not equal. Do the same move on both sides.'; },
@@ -69,7 +69,7 @@
         var s = pool(1.500, YA, 97, 32) + pool(1.500, YB, 97, 32), i, q, k = show ? show.k : 0, tot = r.x + d.a, both = Math.min(tot, d.b), out = clip(k * 2.500, 0, 1), leg = k > 0.45, wob = Math.sin(k * 26) * (k < 1 ? 1 : 0.300);
         [YA, YB].forEach(function (y) { s += D.rect(81.300, y + 0.200, 17.400, 31.600, '#fff3ea', 2); });
         // the pool with the hut
-        if (!show) { s += hut(14.500, YA + 3, r.L); for (i = 0; i < Math.max(d.a, 0) + (r.sign < 0 ? r.p : 0); i++) { q = at(XA, YA, i); s += P.at(q[0], q[1], 1.050, man(i, i < d.a + (r.sign < 0 ? r.p : 0) ? '' : 'ring', cap)); } if (d.a < 0) s += D.text(XA + 27, YA + 28, -d.a + ' still at breakfast', 3.600, '#ffffff', 'middle', '#0b7f90'); }
+        if (!show) { s += hut(14.500, YA + 3, r.L); for (i = 0; i < Math.max(d.a, 0) + (r.sign < 0 ? r.p : 0); i++) { q = at(XA, YA, i); s += P.at(q[0], q[1], 1.050, man(i, i < d.a + (r.sign < 0 ? r.p : 0) ? '' : 'ring', cap)); } if (d.a < 0) s += D.text(XA + Math.ceil(r.p / 4) * CW + 2.500, YA + 28.500, -d.a + ' still at breakfast', 3.400, '#ffffff', 'start', '#0b7f90'); }
         else { for (i = 0; i < tot; i++) { q = at(XB, YA, i); var hid = i < r.x, px = hid ? 14.500 + (q[0] - 14.500) * ease(out) : q[0], py = hid ? YA + 18 + (q[1] - YA - 18) * ease(out) : q[1]; s += P.at(px, py, 1.050, man(i, leg ? (i < both ? 'legs' : 'huh') : '', cap, wob)); } if (out < 1) s += '<g opacity="' + (1 - out).toFixed(2) + '" transform="translate(0 ' + (-14 * out).toFixed(1) + ')">' + hut(14.500, YA + 3, r.L, true) + '</g>'; }
         for (i = 0; i < d.b; i++) { q = at(XB, YB, i); s += P.at(q[0], q[1], 1.050, man(i + 2, show && leg ? (i < both ? 'legs' : 'huh') : '', cap, wob)); }
         s += strip(59.700, show ? (r.flip ? d.b + (tot === d.b ? ' = ' : ' ≠ ') + tot : tot + (tot === d.b ? ' = ' : ' ≠ ') + d.b) : r.flip ? d.b + ' = ' + side(d.a) : side(d.a) + ' = ' + d.b, show && tot !== d.b ? CORAL : TEAL);
@@ -111,7 +111,7 @@
       if (r.ans.s > 39 || r.slip.s > 39 || r.ans.s < 2) no('needs 2 to 39 in a ' + b[0]); return r;
     },
     data: function () { return { n: 0, m: 0, s: 0 }; },
-    say: function (r) { return 'Slide in the ' + r.b[1] + ' and the bikes of the story. Then pull one ' + r.b[0] + ' as long as it has to be.'; },
+    say: function (r) { return 'Slide in what belongs to the story. Then pull one ' + r.b[0] + ' as long as it has to be.'; },
     ask: function (r) { return r.many ? r.ans.n + ' equal ' + r.b[1] + ' bring all ' + r.all + ' swimmers. How many in each?' : 'One ' + r.b[0] + ' and ' + r.ans.m + ' bikes bring all ' + r.all + ' swimmers. How many in the ' + r.b[0] + '?'; },
     text: function (r, d) { return (d.n ? (d.n > 1 ? d.n : '') + r.L : '') + (d.n && d.m ? ' + ' : '') + (d.m || (d.n ? '' : '?')) + ' = ' + r.all; },
     win: function (r) { return RIDE.text(r, r.ans) + ', so ' + r.L + ' = ' + r.ans.s + '. ' + (r.many ? 'Equal groups are times.' : 'One group and some more is plus.'); },
@@ -161,7 +161,7 @@
   function toy(n) { return '<svg viewBox="-9 -12 18 18" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + D.rect(-12, 0.6, 24, 6, '#19a3b4', 1.500) + (n === 0 ? man(0, '', '#ff7f9f') : n === 1 ? D.oval(0, 0.9, 3, 0.8, '#ffffff') + [[-1, -1], [0.700, -2.200], [1.800, -0.700]].map(function (q) { return D.circ(q[0], q[1], 0.5, 'rgba(255,255,255,.6)', 'stroke="#ffffff" stroke-width=".2"'); }).join('') : man(0, n === 2 ? 'legs' : 'split')) + D.rect(-12, 1.600, 24, 5, '#19a3b4', 1.500, 'opacity=".55"') + '</svg>'; }
   function warmup(X) {
     X.play({ html: toy(0), w: 62, h: 62, x: 50, y: 64, label: 'A gentleman in the pool', hand: [58, 66], onTap: function (n, sp) { sp.set({ html: toy(n), w: 62, h: 62 }); sound(n > 2 ? 'ding' : 'pop'); fx.boom(X.stage, 'splash', 50, 68, { n: 18 }); } });
-    if (!X.gate) return; var V0 = K.view(X, 0, 24, 100, 74, 2, true); X.hall = function () { V0.set(X.step() === 0 ? pool(4, 46, 92, 42) + [[18, 60, 0], [39, 66, 1], [61, 60, 2], [82, 66, 3], [28, 80, 4], [72, 80, 5]].map(function (q) { return P.at(q[0], q[1], 2.700, man(q[2], '', CAPS[q[2]])); }).join('') + D.rect(4, 34, 40, 2.200, '#ffffff', 1) + D.rect(7, 36, 2.500, 12, '#c9ccd6') + P.at(40, 33.300, 1.700, D.path('M-2.500 0q0 -4.500 2.500 -4.500t2.500 4.500z', CORAL) + P.at(0, -5.500, 1, man(6, 'huh', '#5fc48f'))) : ''); }; X.hall();
+    if (!X.gate) return; var V0 = K.view(X, 0, 24, 100, 74, 2, true); X.hall = function () { V0.set(X.step() === 0 ? pool(4, 52, 92, 41) + [[18, 65, 0], [39, 71, 1], [61, 65, 2], [82, 71, 3], [28, 85, 4], [72, 85, 5]].map(function (q) { return P.at(q[0], q[1], 2.700, man(q[2], '', CAPS[q[2]])); }).join('') + D.rect(4, 45, 44, 2.200, '#ffffff', 1) + D.rect(7, 47, 2.500, 8, '#c9ccd6') + P.at(42, 45, 1.700, D.path('M-2.500 0q0 -4.500 2.500 -4.500t2.500 4.500z', CORAL) + P.at(0, -5.500, 1, man(6, 'huh', '#5fc48f'))) : ''); }; X.hall();
   }
 
   var KIND = { sync: SYNC, ride: RIDE }, of = function (r) { return KIND[r.kind]; };

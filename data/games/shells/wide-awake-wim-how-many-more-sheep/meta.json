@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.B.4-1",
+  "title": "Wide Awake Wim: How Many More Sheep?",
+  "emoji": "🐑",
+  "premise": "Wim is a giant, and he can not sleep. Send just enough sheep over his bed!",
+  "idea": "Wim the giant falls asleep at 10 sheep and 8 have jumped already, so 10 − 8 is the part that is still missing: 8 + ? = 10. The child pulls a line of sheep longer along a winding rug, then they leap over the bed and Wim counts on from 8. A child who sees a plus and adds the two numbers lines up 18: Wim is asleep at 10, and 16 more sheep land on his belly. In between some sheep hide under the bed and the child pulls up a stack of sleepy caps for them.",
+  "author": "Claude (shell)",
+  "shell": "awakewim",
+  "mistake": "adds_the_total_too"
+}

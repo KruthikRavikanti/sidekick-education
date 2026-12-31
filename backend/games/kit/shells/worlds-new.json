@@ -302,6 +302,109 @@
    }
   }
  },
+ "awakewim": {
+  "name": "Wide Awake Wim",
+  "oneLine": "A giant falls asleep at just the right number of sheep: line up only the ones that are still missing.",
+  "actions": [
+   "build",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "part-whole",
+   "counters",
+   "equation"
+  ],
+  "topics": [
+   "subtraction",
+   "addition",
+   "counting",
+   "equations"
+  ],
+  "numbers": [
+   "to-10",
+   "to-20"
+  ],
+  "places": [
+   "home",
+   "night",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "giant",
+   "sheep"
+  ],
+  "things": [
+   "bed",
+   "quilt",
+   "winding rug",
+   "sleepy cap",
+   "chalk board",
+   "thought cloud"
+  ],
+  "shows": "The big number is all of it and one part is there already. Taking away finds the part that is missing.",
+  "bestFor": "missing addends, 10 − 8 as 8 + ? = 10, how many more",
+  "notFor": "totals over 18, parts over 9, adding two known parts",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "jump": {
+    "does": "Pull a line of sheep longer until just enough are left to jump, then watch the giant count on.",
+    "keys": [
+     "a",
+     "c"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "part-whole",
+     "counters"
+    ],
+    "topics": [
+     "subtraction",
+     "addition",
+     "counting"
+    ],
+    "numbers": [
+     "to-10",
+     "to-20"
+    ]
+   },
+   "caps": {
+    "does": "Pull up a stack with one sleepy cap for every sheep that hides under the bed.",
+    "keys": [
+     "a",
+     "c"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "part-whole",
+     "counters"
+    ],
+    "topics": [
+     "subtraction",
+     "addition"
+    ],
+    "numbers": [
+     "to-10",
+     "to-20"
+    ]
+   }
+  }
+ },
  "babybeards": {
   "name": "Baby Beards",
   "oneLine": "Photo day for baby pirates: grow a beard 15 longer than Bo's, or clip on hair until two beards hang level.",
@@ -8980,7 +9083,7 @@
    "medal"
   ],
   "shows": "The same move on both sides keeps an equation true, and equal groups are times, not plus.",
-  "bestFor": "one-step equations with plus or minus, and writing 6b or b + 6 from a story",
+  "bestFor": "one-step equations with plus or minus, and equations from a story",
   "notFor": "fractions, decimals, dividing both sides, numbers over 47",
   "swap": {
    "numbers": true,
@@ -9945,6 +10048,100 @@
    }
   }
  },
+ "underpants": {
+  "name": "Underpants First",
+  "oneLine": "A mayor bear, always late, gets dressed in the order of a sum: what stands in brackets goes on first.",
+  "actions": [
+   "drag",
+   "order",
+   "slide"
+  ],
+  "models": [
+   "equation"
+  ],
+  "topics": [
+   "order-of-operations",
+   "expressions",
+   "multiplication",
+   "division"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "home",
+   "party"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "bear who is the mayor",
+   "crowd of animals"
+  ],
+  "things": [
+   "clothesline",
+   "laundry bag",
+   "underpants",
+   "coat",
+   "folding screen",
+   "red elastic",
+   "top hat"
+  ],
+  "shows": "Brackets go first, then times and dividing. In another order the trousers end up over the coat.",
+  "bestFor": "working out sums with brackets, and putting brackets in",
+  "notFor": "answers over 99, fractions, negatives, exponents, sums without brackets",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "dress": {
+    "does": "Pull the signs of a sum down in the right order, then set the size of the last answer.",
+    "keys": [
+     "dress"
+    ],
+    "actions": [
+     "drag",
+     "order"
+    ],
+    "models": [
+     "equation"
+    ],
+    "topics": [
+     "order-of-operations",
+     "expressions"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "band": {
+    "does": "Stretch an elastic around the part that must go first, so the sum gives the size.",
+    "keys": [
+     "band",
+     "size"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "equation"
+    ],
+    "topics": [
+     "order-of-operations",
+     "expressions"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "volcanocake": {
   "name": "Volcano Birthday",
   "oneLine": "Nana Lava, a very old volcano, turns as old as the candles on cakes of 100, loaves of 10 and cupcakes.",
@@ -10104,6 +10301,200 @@
     ],
     "numbers": [
      "to-1000"
+    ]
+   }
+  }
+ },
+ "werewolfwedding": {
+  "name": "Werewolf Wedding",
+  "oneLine": "Best man Kevin is a werewolf: hide the full moon as long as the wedding takes, or howl for just enough cousins.",
+  "actions": [
+   "slide",
+   "aim",
+   "share"
+  ],
+  "models": [
+   "bar-model",
+   "equal-groups",
+   "capacity"
+  ],
+  "topics": [
+   "time",
+   "word-problems",
+   "unit-conversion",
+   "fractions",
+   "division"
+  ],
+  "numbers": [
+   "to-1000",
+   "fractions",
+   "decimals"
+  ],
+  "places": [
+   "night",
+   "party",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "werewolf",
+   "sheep"
+  ],
+  "things": [
+   "cloud",
+   "moon",
+   "chimney",
+   "umbrella",
+   "shampoo bottle",
+   "ribbon",
+   "sausage",
+   "lantern"
+  ],
+  "shows": "An hour is 60 minutes, not 100. Each whole liter holds two halves, so halves are counted, not taken.",
+  "bestFor": "stories with hours and minutes, how many unit fractions fit in an amount",
+  "notFor": "times of day, spans over 5 hours, over 30 groups, fractions like three fourths",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "whole": {
+    "does": "Pull a cloud until it is as many minutes long as a party part told in hours and minutes.",
+    "keys": [
+     "kind",
+     "act",
+     "h",
+     "m"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "time",
+     "unit-conversion",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "then": {
+    "does": "The same with a second part right after the first: change to minutes and add.",
+    "keys": [
+     "kind",
+     "act",
+     "h",
+     "m",
+     "plus"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "bar-model",
+     "part-whole"
+    ],
+    "topics": [
+     "time",
+     "unit-conversion",
+     "addition",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "left": {
+    "does": "Some minutes of the part are over: change to minutes and take away.",
+    "keys": [
+     "kind",
+     "act",
+     "h",
+     "m",
+     "minus"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "bar-model",
+     "part-whole"
+    ],
+    "topics": [
+     "time",
+     "unit-conversion",
+     "subtraction",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "howl": {
+    "does": "Push a werewolf's nose up until the howl calls as many cousins as there are halves, thirds or fourths.",
+    "keys": [
+     "kind",
+     "goods",
+     "have",
+     "part"
+    ],
+    "actions": [
+     "slide",
+     "share"
+    ],
+    "models": [
+     "equal-groups",
+     "fraction-pieces",
+     "capacity"
+    ],
+    "topics": [
+     "fractions",
+     "division",
+     "decimals",
+     "word-problems"
+    ],
+    "numbers": [
+     "fractions",
+     "decimals"
+    ]
+   },
+   "first": {
+    "does": "Kevin takes some whole units himself, then the rest is shared out in parts.",
+    "keys": [
+     "kind",
+     "goods",
+     "have",
+     "gone",
+     "part"
+    ],
+    "actions": [
+     "slide",
+     "share"
+    ],
+    "models": [
+     "equal-groups",
+     "fraction-pieces",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions",
+     "division",
+     "subtraction",
+     "word-problems"
+    ],
+    "numbers": [
+     "fractions"
     ]
    }
   }

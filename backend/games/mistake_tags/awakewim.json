@@ -1,0 +1,76 @@
+{
+ "1.OA.B.4-1": [
+  {
+   "id": "miscounts_instead_of_adding_up",
+   "about": "Count up from the small number to the big one",
+   "belief": "Does not see that adding helps to take away, counts back instead and ends one too high or one too low",
+   "from": "skill map",
+   "game": "goat-climb-ladder-up",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.5-2",
+   "comesFromWhy": "Counting back goes one off when the number you start on is counted too.",
+   "examples": [
+    {
+     "problem": "Use 8 + ? = 10 to solve 10 - 8.",
+     "child": "3",
+     "answer": "2",
+     "check": ""
+    },
+    {
+     "problem": "15 − 9 = ___",
+     "child": "7",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "9 + ? = 13 helps with 13 − 9. What is 13 − 9?",
+     "child": "3",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "adds_the_total_too",
+   "about": "The number after the equals sign is all of it",
+   "belief": "Sees a plus sign and adds the two numbers that are there, so 8 + ? = 10 gives 18",
+   "from": "skill map, another skill",
+   "newWorld": "Wide Awake Wim",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.3-2",
+   "comesFromWhy": "The two parts together make the whole. The 10 is the whole, not one more part.",
+   "examples": [
+    {
+     "problem": "Use 8 + ? = 10 to solve 10 - 8.",
+     "child": "18",
+     "answer": "2",
+     "check": ""
+    },
+    {
+     "problem": "9 + ___ = 15",
+     "child": "24",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "7 + ? = 13 helps with 13 − 7. What is 13 − 7?",
+     "child": "20",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "What number goes with 5 to make 12? Think 5 + ? = 12.",
+     "child": "17",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "Find the missing number: __ + 6 = 14",
+     "child": "20",
+     "answer": "8",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

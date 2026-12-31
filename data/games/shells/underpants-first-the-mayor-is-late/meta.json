@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.OA.A.1-2",
+  "title": "Underpants First: The Mayor Is Late",
+  "emoji": "🩲",
+  "premise": "Mayor Bruno is late for his own parade. Hand him his clothes in the right order, before the screen falls!",
+  "idea": "Every sign in the sum is a laundry bag on a clothesline. The child pulls the bags down to a bear behind a screen in the order the sum says, and sets the size of the last one. If the minus goes before the times, the screen falls and his trousers are pulled up over his coat in front of the whole parade.",
+  "author": "Claude (shell)",
+  "shell": "underpants",
+  "mistake": "starts_left_after_the_brackets"
+}

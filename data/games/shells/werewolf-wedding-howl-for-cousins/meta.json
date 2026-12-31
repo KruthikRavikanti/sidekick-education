@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.A.2-2",
+  "title": "Werewolf Wedding: Howl for Cousins",
+  "emoji": "🐺",
+  "premise": "Kevin howls, and his cousins come running. Call just enough of them to use everything up!",
+  "idea": "There are 4 liters of shampoo and each werewolf cousin needs half a liter. The child pushes Kevin's nose up: the longer he howls, the more cousins come, one for every O. Then they really use up the bottles, each one its part. A child who takes half of 4 calls only 2 cousins, and the rest of the shampoo buries the hill in foam. Too many, and some stay stinky. The parts are halves, thirds and fourths of liters, yards and pounds, also written as 0.5, and sometimes Kevin takes his own share first.",
+  "author": "Claude (shell)",
+  "shell": "werewolfwedding",
+  "mistake": "takes_half_not_how_many_halves"
+}

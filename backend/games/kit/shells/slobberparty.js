@@ -190,6 +190,7 @@
     var hots = Q.map(function (q, i) { return K.hot(X, 'g' + i, q[0], q[1], 9.6, 10.5, nap ? 'Put a flower on this one' : 'Send this one to the log', function () {
       home(); var k = d.done.indexOf(i); if (k < 0) { var a = Q[i]; d.done = d.done.concat([i]); sound('pop'); fx.boom(st, nap ? 'petal' : 'dust', a[0], a[1] + 3, { n: 5, size: 0.7, colors: nap ? null : ['#d8f0c0', '#ffffff'] }); } else { d.done = d.done.filter(function (v) { return v !== i; }); sound('tick'); } d.moved = true;
     }); });
+    if (!nap) Q.forEach(function (q, i) { var id = 'g' + i; K.touch(st, { x: q[0] - 4.800, y: q[1] - 5.250, w: 9.600, h: 10.500, z: 11, on: function () { return live() && d.done.indexOf(i) < 0; }, tap: id, up: id, down: id, left: id, right: id }); });   // pulling one to the log sends it too, not only a tap
     var set = function (v) { if (v < 0 || v > MAX) { sound('no'); return false; } home(); sound(v > d.n ? 'pop' : 'tick'); d.n = v; d.moved = true; return true; };
     X.key('less', '◀', 8, 13, false, 'Close one umbrella', function () { set(d.n - 1); }, 5.600, 111, 16); X.key('more', '▶', 92, 13, true, 'Open one more umbrella', function () { set(d.n + 1); }, 5.600, 111, 16);
     K.touch(st, { x: 16, y: 98.500, w: 68, h: 23, z: 12, dir: 'h', on: live, value: function () { return d.n; }, want: function (x) { return Math.max(0, Math.min(MAX, Math.round((x - RX(0)) / 5.360 + 0.800))); }, set: function (v) { if (set(v)) { X.say(X.askFor()); X.draw(); st.changed(); } } });

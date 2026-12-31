@@ -1,0 +1,150 @@
+{
+ "5.OA.A.1-1": [
+  {
+   "id": "ignores_grouping",
+   "about": "What stands in brackets goes first",
+   "belief": "Works as if the brackets were not there",
+   "from": "skill map",
+   "game": "robot-chef-boxes-first",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "What brackets mean is learned right here.",
+   "examples": [
+    {
+     "problem": "(4 + 6) x 3 = ?",
+     "child": "22",
+     "answer": "30",
+     "check": ""
+    },
+    {
+     "problem": "20 - (8 + 5) = ?",
+     "child": "17",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "What is 5 × (3 + 8)?",
+     "child": "23",
+     "answer": "55",
+     "check": ""
+    },
+    {
+     "problem": "Find the value: 3 × [10 − (2 + 4)]",
+     "child": "32",
+     "answer": "12",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "brackets_change_nothing",
+   "about": "Brackets help only where something would have to wait",
+   "belief": "Puts the brackets around the part that goes first anyway, such as 4 + (6 x 3)",
+   "from": "picked by hand",
+   "newWorld": "Underpants First",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "What brackets do to a sum is learned right here.",
+   "examples": [
+    {
+     "problem": "Which part needs parentheses to make it true? 4 + 6 × 3 = 30",
+     "child": "(6 × 3)",
+     "answer": "(4 + 6)",
+     "check": ""
+    },
+    {
+     "problem": "Where do the parentheses go? 2 + 3 × 4 - 1 = 19",
+     "child": "(3 × 4)",
+     "answer": "(2 + 3) × 4 - 1",
+     "check": ""
+    },
+    {
+     "problem": "Put brackets in to make it true: 20 - 8 + 5 = 7",
+     "child": "(20 - 8)",
+     "answer": "(8 + 5)",
+     "check": ""
+    },
+    {
+     "problem": "Insert grouping symbols so the equation is true: 30 ÷ 3 + 2 × 5 = 30",
+     "child": "(2 × 5)",
+     "answer": "30 ÷ (3 + 2) × 5",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "5.OA.A.1-2": [
+  {
+   "id": "ignores_grouping",
+   "about": "What stands in brackets goes first",
+   "belief": "Works as if the brackets were not there",
+   "from": "skill map",
+   "game": "museum-heist-brackets-first",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Doing the brackets first is learned right here.",
+   "examples": [
+    {
+     "problem": "2 x [5 + (9 - 3)] = ?",
+     "child": "16",
+     "answer": "22",
+     "check": ""
+    },
+    {
+     "problem": "36 ÷ (4 + 2) + 5 = ?",
+     "child": "16",
+     "answer": "11",
+     "check": ""
+    },
+    {
+     "problem": "Evaluate 2 × (3 + 4).",
+     "child": "10",
+     "answer": "14",
+     "check": ""
+    },
+    {
+     "problem": "4 + 6 × (6 − 1)",
+     "child": "39",
+     "answer": "34",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "starts_left_after_the_brackets",
+   "about": "After the brackets, times still goes before plus",
+   "belief": "Works out the brackets and then goes from left to right, so 4 + 6 x 5 becomes 10 x 5",
+   "from": "picked by hand",
+   "newWorld": "Underpants First",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Brackets and times before plus meet for the first time right here.",
+   "examples": [
+    {
+     "problem": "4 + 6 × (6 − 1) = ?",
+     "child": "50",
+     "answer": "34",
+     "check": ""
+    },
+    {
+     "problem": "Evaluate 20 - (1 + 4) x 3.",
+     "child": "45",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "What is 18 − (9 − 3) ÷ 2?",
+     "child": "6",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "2 × [12 − (1 + 2) × 3]",
+     "child": "54",
+     "answer": "6",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

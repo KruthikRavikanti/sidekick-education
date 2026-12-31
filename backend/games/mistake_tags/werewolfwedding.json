@@ -1,0 +1,150 @@
+{
+ "4.MD.A.2-1": [
+  {
+   "id": "ignores_units",
+   "about": "Two units need to become one before you count",
+   "belief": "Works with the bare numbers, so 3 meters minus 120 centimeters is 117",
+   "from": "skill map",
+   "game": "turtle-trek-big-units-small-units",
+   "seenIn": "answer",
+   "comesFrom": "4.MD.A.1-1",
+   "comesFromWhy": "Whoever knows that 3 meters are 300 centimeters sees that 3 and 120 do not count the same thing.",
+   "examples": [
+    {
+     "problem": "A rope is 3 meters long. You cut off 120 centimeters. How many centimeters are left?",
+     "child": "117",
+     "answer": "180",
+     "check": "300 - 120 = 180"
+    },
+    {
+     "problem": "A bag holds 2 kilograms of rice. Mom uses 350 grams. How many grams of rice are left?",
+     "child": "348 grams",
+     "answer": "1650 grams",
+     "check": "2000 - 350 = 1650"
+    },
+    {
+     "problem": "A movie is 2 hours 15 minutes long. How many minutes is that?",
+     "child": "17",
+     "answer": "135",
+     "check": "120 + 15 = 135"
+    },
+    {
+     "problem": "Lena pours 4 liters of water and 250 milliliters of syrup into a bowl. How many milliliters is that together?",
+     "child": "254 mL",
+     "answer": "4250 mL",
+     "check": "4000 + 250 = 4250"
+    }
+   ]
+  },
+  {
+   "id": "hour_as_a_hundred_minutes",
+   "about": "One hour is 60 minutes, not 100",
+   "belief": "Takes an hour as 100 minutes, as if time went by hundreds like meters and dollars, so 2 hours 15 minutes are 215 minutes",
+   "from": "skill map, another skill",
+   "newWorld": "Werewolf Wedding",
+   "seenIn": "answer",
+   "comesFrom": "4.MD.A.1-2",
+   "comesFromWhy": "Time does not go by tens. Knowing that 1 hour is 60 minutes comes before any story with hours in it.",
+   "examples": [
+    {
+     "problem": "A movie is 2 hours 15 minutes long. How many minutes is that?",
+     "child": "215",
+     "answer": "135",
+     "check": "120 + 15 = 135"
+    },
+    {
+     "problem": "Soccer practice lasts 1 hour and 30 minutes. Sam has already practiced for 45 minutes. How many more minutes does Sam practice?",
+     "child": "85 minutes",
+     "answer": "45 minutes",
+     "check": "90 - 45 = 45"
+    },
+    {
+     "problem": "Ana read for 1 hr 20 min on Monday and 50 min on Tuesday. How many minutes did Ana read?",
+     "child": "170",
+     "answer": "130",
+     "check": "80 + 50 = 130"
+    },
+    {
+     "problem": "A train ride takes 4 hours. The train has been moving for 1 hour 30 minutes. How much time is left?",
+     "child": "2 hours 70 minutes",
+     "answer": "2 hours 30 minutes",
+     "check": ""
+    },
+    {
+     "problem": "What time is 1 hour 45 minutes after 8:40?",
+     "child": "9:85",
+     "answer": "10:25",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "4.MD.A.2-2": [
+  {
+   "id": "part_counted_once",
+   "about": "Every item brings its small part too",
+   "belief": "Multiplies only the whole part and adds the small part once, so 3 notebooks at $1.25 are $3.25",
+   "from": "skill map",
+   "game": "turtle-trek-equal-hops",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.B.4-3",
+   "comesFromWhy": "Taking a fraction 3 times makes 3 of it. Then the quarters of 3 notebooks cannot be only one quarter.",
+   "examples": [
+    {
+     "problem": "You buy 3 notebooks at $1.25 each. What is the total?",
+     "child": "$3.25",
+     "answer": "$3.75",
+     "check": "3 × 1.25 = 3.75"
+    },
+    {
+     "problem": "A bag of sand weighs 1.5 kilograms. How much do 4 bags weigh?",
+     "child": "4.5 kg",
+     "answer": "6 kg",
+     "check": "4 × 1.5 = 6"
+    },
+    {
+     "problem": "Each kite needs 2 1/4 yards of string. How many yards do 3 kites need?",
+     "child": "6 1/4",
+     "answer": "6 3/4",
+     "check": "3 × 2 1/4 = 6 3/4"
+    }
+   ]
+  },
+  {
+   "id": "takes_half_not_how_many_halves",
+   "about": "How many halves fit in, not half of it",
+   "belief": "Sees 2 liters and 1/2 liter and takes half of 2, so only 1 glass can be filled",
+   "from": "picked by hand",
+   "newWorld": "Werewolf Wedding",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.2-2",
+   "comesFromWhy": "Dividing can also ask how many of a size fit in. Without that meaning, 1/2 only looks like an order to halve.",
+   "examples": [
+    {
+     "problem": "A jug holds 2 liters. How many 1/2-liter glasses can you fill?",
+     "child": "1",
+     "answer": "4",
+     "check": "2 ÷ 1/2 = 4"
+    },
+    {
+     "problem": "Rosa has 6 yards of ribbon. Each bow takes 1/3 yard. How many bows can Rosa make?",
+     "child": "2 bows",
+     "answer": "18 bows",
+     "check": "6 × 3 = 18"
+    },
+    {
+     "problem": "How many 0.25-kilogram bags can you fill with 4 kilograms of nuts?",
+     "child": "1",
+     "answer": "16",
+     "check": "4 ÷ 0.25 = 16"
+    },
+    {
+     "problem": "Dad makes 3 liters of soup. A bowl holds half a liter. How many bowls does he fill?",
+     "child": "1 1/2",
+     "answer": "6",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}
