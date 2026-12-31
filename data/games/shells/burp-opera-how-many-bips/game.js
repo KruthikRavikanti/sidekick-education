@@ -12,15 +12,16 @@ Sidekick.game(Sidekick.shell({
     { kind: "crowd", num: "5,352", d: 5 },
     { kind: "seat", d: 3, from: -2, times: 100 },
     { kind: "crowd", num: "6.6", d: 6, tag: "stops_at_the_decimal_point" },
-    { kind: "crowd", pair: ["72,000", "3,745"], d: 7 },
+    { kind: "crowd", pair: ["7,200", "3,745"], d: 7, tag: "stops_at_the_decimal_point" },
     { alt: [
       { kind: "crowd", num: "74.7", d: 7 },
-      { kind: "crowd", num: "493.9", d: 9 },
+      { kind: "crowd", num: "49.93", d: 9, tag: "stops_at_the_decimal_point" },
       { kind: "crowd", num: "4,143", d: 4 }
     ] }
   ],
   spares: [
     { kind: "crowd", num: "2.808", d: 8 },
+    { kind: "crowd", pair: ["72,000", "3,745"], d: 7 },
     { kind: "crowd", pair: ["36,218", "4,357"], d: 3 },
     { kind: "crowd", num: "2,527", d: 2 },
     { kind: "crowd", num: "3.13", d: 3 },

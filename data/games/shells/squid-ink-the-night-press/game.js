@@ -16,10 +16,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { tank: "4", one: "?", many: "2/5", trap: ["2/5", "?", "4"], ask: "4 bottles print only {2/5} of a banner. How much for the whole banner?" },
       { tank: "3/4", one: "1/8", many: "?", trap: ["1/8", "3/4", "?"], ask: "There is {3/4} of a bottle in the tank. A flyer takes {1/8}. How many flyers?" },
-      { tank: "2", one: "3/4", many: "?", trap: ["3/4", "2", "?"], ask: "2 bottles in the tank, {3/4} of a bottle a poster. How many posters, exactly?" }
+      { tank: "?", one: "3/4", many: "5", trap: ["5", "3/4", "?"], ask: "5 posters, {3/4} of a bottle a poster. How much ink has to be in the tank?" }
     ] }
   ],
   spares: [
+    { tank: "2", one: "3/4", many: "?", trap: ["3/4", "2", "?"], ask: "2 bottles in the tank, {3/4} of a bottle a poster. How many posters, exactly?" },
     { tank: "3", one: "3/5", many: "?", trap: ["3/5", "3", "?"], ask: "3 bottles of ink. One poster takes {3/5} of a bottle. How many posters?" },
     { tank: "6", one: "2/3", many: "?", trap: ["2/3", "6", "?"], ask: "6 bottles of ink. One T-shirt takes {2/3} of a bottle. How many T-shirts?" },
     { tank: "?", one: "2/3", many: "5", trap: ["5", "2/3", "?"], ask: "5 posters, and each one takes {2/3} of a bottle. How much ink is that?" },

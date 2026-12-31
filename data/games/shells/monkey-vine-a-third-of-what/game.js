@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
       ask: "The vine is {5/6} meter. The snake naps on {1/2} of it. How long is he?" },
     { alt: [
       { more: [2, 3, 3, 4], ask: "The vine is {2/3} meter. It needs {3/4} meter more. How long will it be?" },
-      { off: [7, 8, 3, 4], ask: "The vine is {7/8} meter. Bo cuts off {3/4} meter. How long is it now?" },
+      { of: [2, 3, 1, 2], ask: "The vine is {2/3} meter. The snake naps on {1/2} of it. How long is he?" },
       { off: [4, 5, 1, 2], ask: "The vine is {4/5} meter. {1/2} meter falls into the river. How long is it now?" }
     ] }
   ],

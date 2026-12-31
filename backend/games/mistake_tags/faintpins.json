@@ -91,10 +91,10 @@
      "check": ""
     },
     {
-     "problem": "9 + 5 = ?",
+     "problem": "7 + 5 = ?",
      "child": "15",
-     "answer": "14",
-     "check": ""
+     "answer": "12",
+     "check": "7 + 5 = 12"
     },
     {
      "problem": "Make ten to add. 8 + 5 = 10 + __",

@@ -34,7 +34,7 @@ _M = r'\d+ \d+/\d+|\d+/\d+|\d+\.\d+|\d+'
 def _in_any_words(w):
     """(start, change, times) of a story in other words ("fell 1.5 degrees every hour for 4 hours", "3 drinks for $2.25 each"): three different numbers of the
     problem that make the answer key's number or expression as start + times × change, in one way only."""
-    text = _plain(w.text)
+    text = re.sub(r'\b(two|three|four|five|six|seven|eight|nine|ten)\b', lambda m: {'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9', 'ten': '10'}[m[1]], _plain(w.text))
     if not re.search(r'\b(?:every|each|per|times|a (?:minute|second|hour|day|week|month|year))\b', text): return None
     spots = [(-F(m[2]) if m[1] else F(m[2]), m.start()) for m in re.finditer(rf'(?<![\w./])(-?)({_M})(?![\w./]*\d)', text)]
     if not 3 <= len(spots) <= 5: return None
@@ -42,7 +42,7 @@ def _in_any_words(w):
     for i, (start, _a) in enumerate(spots):
         for j, (change, _b) in enumerate(spots):
             for k, (times, _c) in enumerate(spots):
-                if len({i, j, k}) < 3 or times.denominator > 1 or times < 2 or change <= 0 or not start: continue
+                if len({i, j, k}) < 3 or times.denominator > 1 or times < 2 or not change or not start: continue
                 for sign in (1, -1):
                     if goal is not None and start + sign * change * times == goal: found.add((start, sign * change, times))
                     elif goal is None and len(said) == 3 and re.search(r'[+-]', w.answer) and re.search(r'[×x*·(]', w.answer) and sorted(F(x) for x in said) == sorted((abs(start), change, times)) and sign == (-1 if '-' in w.answer else 1): found.add((start, sign * change, times))
@@ -73,6 +73,9 @@ def _(w):
 @rule('drops_a_negative_sign')
 def _(w):
     q = _story(w); k = _one(w.kid)
+    step = re.fullmatch(rf'\s*({_N}) ?([+-]) ?\(?({_N})\)?\s*', re.split('[=≈]', _plain(w.check))[0])   # one step: at -39, and 26 more down
+    if not q and step and k is not None and len(re.findall(r'[a-z]{2,}', w.text)) > 4:
+        a, b = F(step[1]), F(step[3]) * (1 if step[2] == '+' else -1); return (a < 0 or a + b < 0) and _one(w.answer) == a + b and k in ({b - a, -a - b} | ({a - b} if b < 0 else set())) - {a + b, a, b, -b}
     if not q or k is None: return False
     s, move = q[0], q[1] * q[2]; right = s + move
     lost = {-s + move, s - move} | ({-right} if right < 0 else set())      # one minus sign lost, at the start, in the change or at the end
@@ -117,6 +120,8 @@ def _which_way(w):
 
 @rule('times_grows_divide_shrinks')
 def _(w):
+    told = re.search(r'(\d+(?:\.\d+)?) ([×÷]) (\d*\.\d+) is (less|more|smaller|greater|bigger) than (\d+(?:\.\d+)?)', re.sub(r'(?<=\d) ?[x*] ?(?=[\d.])', ' × ', w.text))   # "Ruby says 7 ÷ 0.5 is less than 7. Is Ruby right?"
+    if told and F(told[1]) == F(told[5]) and 0 < F(told[3]) < 1 and re.search(r'\bright\b|\bcorrect\b|\btrue\b|\bagree', w.text): return (told[2] == '÷') == (told[4] in ('less', 'smaller')) and w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()) is not None
     way = _which_way(w)
     if way is not None and not re.search(r'reasonable|make sense', w.text): return way
     q = _sum(w)

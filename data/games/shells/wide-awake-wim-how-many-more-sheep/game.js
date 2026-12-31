@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "jump", a: 9, c: 16 },
       { kind: "jump", a: 8, c: 17 },
-      { kind: "jump", a: 7, c: 11 }
+      { kind: "jump", a: 7, c: 11, from: 4 }
     ] }
   ],
   spares: [

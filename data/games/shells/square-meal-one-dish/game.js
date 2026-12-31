@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "second", leg: 5, plate: 13 },
     { alt: [
       { kind: "plate", legs: [8, 15], cut: true },
-      { kind: "plate", legs: [9, 12], cut: true },
+      { kind: "second", leg: 15, plate: 17 },
       { kind: "plate", legs: [16, 12], cut: true }
     ] }
   ],

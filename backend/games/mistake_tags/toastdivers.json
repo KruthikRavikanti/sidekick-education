@@ -63,6 +63,18 @@
      "child": "It makes a big square.",
      "answer": "a rectangle",
      "check": ""
+    },
+    {
+     "problem": "Put 2 of the same triangles together. The long sides touch. What new shape do you make?",
+     "child": "a big triangle",
+     "answer": "square",
+     "check": ""
+    },
+    {
+     "problem": "True or false? 3 squares in a row make a big square.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
     }
    ]
   }
@@ -136,6 +148,18 @@
      "problem": "Which solids is the castle tower made of?",
      "child": "square and cone",
      "answer": "Cube and cone",
+     "check": ""
+    },
+    {
+     "problem": "This solid has 6 flat faces that are all squares. What is the solid called?",
+     "child": "a square",
+     "answer": "cube",
+     "check": ""
+    },
+    {
+     "problem": "Two cubes are put side by side. What solid do they make?",
+     "child": "rectangle",
+     "answer": "rectangular prism",
      "check": ""
     }
    ]

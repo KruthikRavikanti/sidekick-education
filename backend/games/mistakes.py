@@ -99,7 +99,7 @@ class Work:
         match = re.search(r'\b(\d+) (?:out )?of (?:the |its )?(\d+)\b', self.text)
         if match:
             return int(match[1]), int(match[2])
-        parts, colored = re.search(r'\b(\d+) (?:equal |same.size )?(?:parts|pieces|slices|rooms|squares)', self.text), re.search(r'\b(\d+)(?: parts?| pieces?| of them)? (?:is|are|was|were) (?:shaded|colou?red|lit|painted|eaten)', self.text)
+        parts, colored = re.search(r'\b(\d+) (?:equal |same.size )?(?:parts|pieces|slices|rooms|squares)', self.text), re.search(r'\b(\d+)(?: parts?| pieces?| slices?| rooms?| squares?| of them)? (?:is|are|was|were) (?:shaded|colou?red|lit|painted|eaten)', self.text)
         return (int(colored[1]), int(parts[1])) if parts and colored else None
 
     def swapped(self):
@@ -107,7 +107,7 @@ class Work:
         named = {'added': '+', 'subtracted': '-', 'multiplied': '×', 'divided': '÷', 'adding': '+', 'subtracting': '-', 'multiplying': '×', 'dividing': '÷'}
         plain = (str(self.k), str(self.right)) if None not in (self.k, self.right) else (self.kid, self.answer)   # without the units: "2 lb" is 2
         turned = re.fullmatch(r'(\d+) ?÷ ?(\d+)', re.split('[=≈]', self.check)[0].strip())
-        if turned and int(turned[1]) < int(turned[2]) and self.k == int(turned[2]) - int(turned[1]) != self.right: return '-', '÷'   # 3 pizzas for 4 friends: 4 take away 3
+        if turned and '/' not in self.kid and int(turned[1]) < int(turned[2]) and self.k == int(turned[2]) - int(turned[1]) != self.right: return '-', '÷'   # 3 pizzas for 4 friends: 4 take away 3
         for name, words in (intake.check_slips(self.check, *plain) if self.check else []) or intake.slips(self.raw, self.kid):
             match = re.match(r'(added|subtracted|multiplied|divided)\b.*?\b(?:instead of|where the problem needs) (adding|subtracting|multiplying|dividing)', words)
             if match and name.endswith('_instead'):
@@ -142,12 +142,20 @@ def _(w):
     return bool(match) and w.k is not None and w.k != Fraction(1, int(match[1])) and (w.k.numerator == 1 or w.k == int(match[1])) and w.right == Fraction(1, int(match[1]))
 @rule('top_and_bottom_swapped')
 def _(w):
+    seen, tells = w.shaded(), re.search(r'\bwhat does the (\d+) (?:in|of) (\d+)/(\d+) (?:tell|mean|show)', w.text)
+    if seen and seen[0] != seen[1] and w.wrote(f'{seen[1]}/{seen[0]}'): return True
+    if tells: return tells[1] == tells[3] != tells[2] and bool(re.search(r'\b(?:shaded|colou?red|eaten|taken|lit)\b', w.words)) and not re.search(r"\bnot\b|n't|\bun|\bleft\b", w.words)
     if not w.fractions: return False
     a, b = w.fractions[-1]
+    times = re.fullmatch(r'(\d+) ?[×x*] ?1/(\d+)', w.words), re.fullmatch(r'(\d+) ?[×x*] ?1/(\d+)', w.answer.replace(' of ', ' × '))
+    if all(times): return times[0][1] == times[1][2] and times[0][2] == times[1][1] != times[1][2]   # 8 × 1/4 for 4 × 1/8
+    if w.right and w.right.numerator > 1 and (1, w.right.denominator) in w.fractions and w.k == 1 / w.right: return w.k != w.right   # 4 slices of 1/5 as 5/4
     copies = re.search(r'\b(\d+) (?:copies|pieces) of 1/(\d+)', w.text)
     return w.says(Fraction(int(copies[2]), int(copies[1])) if copies else b if re.search('how many', w.text) or '?' in w.text else Fraction(b, a) if a else None)
 @rule('three_and_four')
 def _(w):
+    tells = re.search(r'\bwhat does the (\d+) (?:in|of) (\d+)/(\d+) (?:tell|mean|show)', w.text)
+    if tells: return tells[1] == tells[3] != tells[2] and bool(re.search(r'\bnot (?:shaded|colou?red|eaten|lit)\b|\bunshaded\b|\bwhite\b|\bplain\b|\bleft\b', w.words))
     seen = w.shaded(); plain = r'(?:white|plain|blank|unshaded|uncolou?red|dark|empty|not (?:shaded|colou?red|painted|lit)|left)'
     if len(set(w.fractions)) == 1:   # 3/4: three shaded and four not, so seven parts in all
         (a, b), said = w.fractions[0], [int(n) for n in re.findall(r'(?<![\d/])\d+(?![\d/])', w.words)]
@@ -170,7 +178,11 @@ def _(w): return bool(w.fractions) and w.fractions[-1][0] > 0 and w.says(Fractio
 @rule('cuts_by_the_top_number')
 def _(w): return bool(w.fractions and re.search(r'how many (?:equal )?(?:parts|spaces|pieces)', w.text)) and w.says(Fraction(w.fractions[-1][0])) and w.right == w.fractions[-1][1]
 @rule('fractions_stop_at_one')
-def _(w): return any(a > b for a, b in w.fractions) and (bool(re.search(r'less than 1|before 1|below 1|between 0 and 1', w.words)) or bool(re.search(r"not (?:possible|a number)|can't|cannot", w.words)))
+def _(w):
+    if len(w.fractions) == 1 and w.fractions[0][0] > w.fractions[0][1]:   # 7/6 between 0 and 1, or not on the line at all
+        if re.search(r'\bbetween which\b', w.text) and re.fullmatch(r'0 ?(?:and|&|,|-) ?1', w.words) and not re.match(r'0\b', w.answer): return True
+        if w.no and _YES.search(w.answer) and re.search(r'\bcan you put\b.*number line|\bto the right of 1\b|\b(?:greater|more|bigger) than 1\b', w.text): return True
+    return any(a > b for a, b in w.fractions) and (bool(re.search(r'less than 1|before 1|below 1|between 0 and 1', w.words)) or bool(re.search(r"not (?:possible|a number)|can't|cannot", w.words)))
 @rule('whole_line_is_one')
 def _(w):
     match = re.search(r'from 0 to (\d+)', w.text)
@@ -179,7 +191,7 @@ def _(w):
         return bool(match) and int(match[1]) > 1 and bool(re.search(r'\b(?:every|each) 1/\d+', w.text)) and bool(w.right) and w.right > 1 and '/' in w.kid and w.says(w.right / int(match[1]))
     if int(match[1]) < 2: return False
     size, aim = int(match[1]), [Fraction(a, b) for a, b in w.fractions] or ([w.right] if w.right else [])
-    return bool(aim) and w.says(aim[-1] * size, w.right / size if w.right else None)
+    return bool(aim) and w.says(*([aim[-1] * size] if w.fractions else []), w.right / size if w.right and w.right.denominator > 1 else None)   # with no fraction in the problem only the answer can be too small
 
 
 # ---- equal fractions and comparing
@@ -191,11 +203,29 @@ def _(w):
     if not pair or Fraction(*pair[0]) != Fraction(*pair[1]): return False
     big = max(pair, key=lambda f: f[1]); return w.no or w.wrote(f'{big[0]}/{big[1]}')
 @rule('look_alike_is_equal')
-def _(w): pair = _pair(w); return bool(pair) and pair[0][0] == pair[1][0] and pair[0][1] != pair[1][1] and w.yes
+def _(w):
+    pair = _pair(w)
+    asked = re.search(r'\b(?:equal to|same (?:point|size|amount) as|equivalent to) (\d+)/(\d+)', w.text)   # which fraction is equal to 2/3: 2/6 or 4/6?
+    if asked and re.search(r'\bwhich\b', w.text) and len(w.fractions) >= 3:
+        aim, said = (int(asked[1]), int(asked[2])), re.fullmatch(r'(\d+)/(\d+)\.?', w.words.replace(' ', ''))
+        return bool(said) and w.right == Fraction(*aim) and (int(said[1]), int(said[2])) in w.fractions and int(said[1]) == aim[0] and int(said[2]) != aim[1]
+    if pair and re.fullmatch(r'\s*=\s*', w.words) and re.search(r'[_○□]', w.text) and len(w.fractions) == 2: return pair[0][0] == pair[1][0] and pair[0][1] != pair[1][1]   # 2/8 ___ 2/6
+    return bool(pair) and pair[0][0] == pair[1][0] and pair[0][1] != pair[1][1] and w.yes
 @rule('whole_as_its_top')
 def _(w): return any(a == b and w.says(Fraction(a)) for a, b in w.fractions) or (any(a == b for a, b in w.fractions) and w.no)
 @rule('three_as_three_thirds')
-def _(w): match = re.search(r'\bwrite (\d+) as a fraction', w.text); return bool(match) and int(match[1]) > 1 and w.wrote(f'{match[1]}/{match[1]}', f'1/{match[1]}')
+def _(w):
+    claim = re.search(r'(?<![\d./])(\d+) ?= ?\1/\1(?!\d)|(?<![\d./])(\d+)/\2 ?= ?\2(?![\d./])', w.text)   # true or false: 5 = 5/5
+    if claim: return int(claim[1] or claim[2]) > 1 and w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold()))
+    match = re.search(r'\bwrite (\d+) as a fraction', w.text)
+    if match: return int(match[1]) > 1 and w.wrote(f'{match[1]}/{match[1]}', f'1/{match[1]}')
+    match = re.search(r'(?<![\d./])(\d+) ?= ?\1/ ?[?_]+', w.text)   # 6 = 6/__
+    if match: return int(match[1]) > 1 and w.right == 1 and w.says(Fraction(int(match[1])))
+    match = re.search(r'\bequal to (\d+)(?![\d./])', w.text)   # which fraction is equal to 4: 4/4, 4/1 or 1/4
+    if match: n = int(match[1]); return n > 1 and w.right == n and (n, n) in w.fractions and w.wrote(f'{n}/{n}')
+    match, said = re.search(r'\b(\d+) whole\b', w.text), dict(re.findall(r'\b([a-z]+) says[^.?]*?(\d+/\d+)', w.text))   # 5 whole pies: Ana says 5/1, Ben says 5/5
+    names = [next((name for name in said if re.search(rf'\b{name}\b', text)), None) for text in (w.words, w.answer.casefold())]
+    return bool(match) and int(match[1]) > 1 and len(said) == 2 and None not in names and said[names[0]] == f'{match[1]}/{match[1]}' and F(said[names[1]]) == int(match[1])
 def _picked(w):
     pair = _pair(w)
     if not pair or Fraction(*pair[0]) == Fraction(*pair[1]): return None
@@ -203,7 +233,9 @@ def _picked(w):
     right, other = (low, high) if asked_small else (high, low)
     return (right, other) if w.wrote(f'{other[0]}/{other[1]}') else None
 @rule('bigger_bottom_is_bigger')
-def _(w): p = _picked(w); return bool(p) and p[0][0] == p[1][0]
+def _(w):
+    p, c = _picked(w), _claim(w); a, b = map(_top_bottom, c) if c else (None, None)
+    return bool(p) and p[0][0] == p[1][0] or bool(a and b) and a[0] == b[0] and a[1] > b[1]
 _SMALLEST = r'\b(?:smaller|less|least|lesser|fewer|shorter|shortest|lighter|closer|nearer|smallest)\b'
 _COMPARE = r'\b(?:which|who|whose|compare|greater|greatest|more|most|bigger|larger|longer|farther|further|taller|heavier|faster)\b|' + _SMALLEST
 def _claim(w):
@@ -212,13 +244,14 @@ def _claim(w):
     number = r'(?<![\d./])(?:\d+/\d+|\d*\.\d+)(?![\d/])'; found = list(re.finditer(number, w.text)); names = [m[0] for m in found]
     if w.mixed or len(set(names)) != 2 or len(names) != 2: return None
     a, b = names; between = w.text[found[0].end():found[1].start()].strip(); said = w.words.strip(' .!')
-    if re.fullmatch(r'<|>|is (?:greater|more|less) than', between):
-        yes, no = re.fullmatch(r'(?:t|true|yes)\b.*', said), re.fullmatch(r'(?:f|false|no)\b.*', said); up = between == '>' or 'greater' in between or 'more' in between
+    if re.fullmatch(r'<|>|(?:is )?(?:greater|bigger|more|less|smaller) than', between):
+        yes, no = re.fullmatch(r'(?:t|true|yes)\b.*', said), re.fullmatch(r'(?:f|false|no)\b.*', said); up = between == '>' or 'greater' in between or 'more' in between or 'bigger' in between
+        if no and F(a) == F(b): return None
         return ((a, b) if up == bool(yes) else (b, a)) if yes or no else None
     whole = re.fullmatch(rf'({number}) ?([<>]) ?({number})', said)
     if whole and {whole[1], whole[3]} == {a, b}: return (whole[1], whole[3]) if whole[2] == '>' else (whole[3], whole[1])
     if re.fullmatch(r'[_○◯□◻?.\s]*(?:and|or|,)?[_○◯□◻?.\s]*', between) and re.fullmatch(r'<|>|(?:is )?(?:greater|less|more) than', said): return (a, b) if said == '>' or 'greater' in said or 'more' in said else (b, a)
-    if not re.search(_COMPARE, w.text): return None
+    if not re.search(_COMPARE, w.text) or re.search(r'\b(?:same|equal|both|neither|tie|no|not)\b', said): return None
     small = bool(re.search(_SMALLEST, w.text)); pick = None
     if said in names: pick = said
     elif re.fullmatch(r"[a-z][a-z' ]*(?: [a-z0-9])?", said) and len(said) < 30:
@@ -230,7 +263,7 @@ def _top_bottom(text): return tuple(map(int, text.split('/'))) if '/' in text el
 def _(w): p = _claim(w); a, b = map(_top_bottom, p) if p else (None, None); return bool(a and b) and a[1] == b[1] and a[0] < b[0]
 def _blank(w):
     """2/3 = ?/12 gives (2, 3, None, 12); 3/4 = 9/? gives (3, 4, 9, None)."""
-    m = re.search(r'(\d+)/(\d+) ?= ?(?:[?_]+/(\d+)|(\d+)/[?_]+)', w.text.replace(' / ', '/'))
+    m = re.search(r'(\d+)/(\d+) ?= ?(?:[?_□]+/(\d+)|(\d+)/[?_□]+)', w.text.replace(' / ', '/'))
     if m: return int(m[1]), int(m[2]), int(m[4]) if m[4] else None, int(m[3]) if m[3] else None
     n = re.search(r'\bhow many (fourths|sixths|eighths|ninths|tenths|twelfths|fifteenths|hundredths)\b', w.text)   # 1/3 of the cake is the same as how many twelfths?
     b = {'fourths': 4, 'sixths': 6, 'eighths': 8, 'ninths': 9, 'tenths': 10, 'twelfths': 12, 'fifteenths': 15, 'hundredths': 100}[n[1]] if n else 0
@@ -243,22 +276,28 @@ def _(w): q = _blank(w); return bool(q) and (2 * q[1] != q[3] if q[3] else 2 * q
 def _(w):
     pair = _pair(w)
     if not pair or Fraction(*pair[0]) != Fraction(*pair[1]): return False
-    many = max(pair, key=lambda f: f[1]); return w.wrote(f'{many[0]}/{many[1]}') or bool(re.search(rf'{many[0]}/{many[1]} (?:is )?(?:more|bigger|greater)', w.words)) or bool(re.search('more pieces', w.words) and not w.less)
+    many, few, p = max(pair, key=lambda f: f[1]), min(pair, key=lambda f: f[1]), _claim(w)
+    if p and _top_bottom(p[0]) == many: return True
+    if re.search(r'\b(?:cut|split|divided|folded)\b', w.text) and re.search(r'\bmore\b.*\bless\b|\bless\b.*\bmore\b', w.text) and w.fractions[-1] == many: return w.more and not w.less and not w.no
+    return w.wrote(f'{many[0]}/{many[1]}') or bool(re.search(rf'{many[0]}/{many[1]} (?:is )?(?:more|bigger|greater)', w.words)) or bool(re.search('more pieces', w.words) and not w.less)
 @rule('smaller_pieces_is_less')
 def _(w):
     pair = _pair(w)
     if not pair or Fraction(*pair[0]) != Fraction(*pair[1]): return False
     many, few = max(pair, key=lambda f: f[1]), min(pair, key=lambda f: f[1]); p = _claim(w)
     if p and _top_bottom(p[0]) == few: return True
-    if re.search(r'\b(?:cut|split|divided|folded)\b', w.text) and re.search(r'\bmore\b.*\bless\b|\bless\b.*\bmore\b', w.text) and few == pair[0]: return w.less and not w.more and not w.no   # 1/2 is cut again and is 4/8 now: more, less or the same?
+    if re.search(r'\b(?:cut|split|divided|folded)\b', w.text) and re.search(r'\bmore\b.*\bless\b|\bless\b.*\bmore\b', w.text) and w.fractions[-1] == many: return w.less and not w.more and not w.no   # 1/2 is cut again and is 4/8 now: more, less or the same?
     return w.wrote(f'{few[0]}/{few[1]}') or bool(re.search(rf'{many[0]}/{many[1]} (?:is )?(?:less|smaller)', w.words)) or bool(re.search('smaller pieces|pieces are smaller', w.words))
 @rule('compares_only_tops')
 def _(w):
     pair = _pair(w)
     if not pair or Fraction(*pair[0]) == Fraction(*pair[1]) or pair[0][1] == pair[1][1]: return False
-    return bool(_picked(w)) or w.yes
+    p = _claim(w); a, b = map(_top_bottom, p) if p else (None, None)
+    if a and b: return a[0] > b[0] and Fraction(*a) < Fraction(*b)   # by the tops 5/10 beats 4/5
+    return (w.yes or w.words.strip() == '=') and not re.search(r'\btrue\b', w.text) and all(d - n == 1 for n, d in pair)   # 2/3 and 5/6: both are one piece away
 @rule('cannot_change_the_bottom')
-def _(w): pair = _pair(w); return bool(pair) and pair[0][1] != pair[1][1] and w.no
+def _(w):   # a bare "no" or "false" only counts when the problem asks whether they CAN be compared or changed
+    pair = _pair(w); return bool(pair) and pair[0][1] != pair[1][1] and w.no and bool(re.search(r"\b(?:can't|cannot|can not|not possible|not allowed)\b", w.words) or re.search(r'\b(?:can|could|possible)\b', w.text))
 def _half(w):
     pair = [f for f in w.fractions if f != (1, 2)]
     return pair[0] if len(pair) == 1 and re.search(r'1/2|one half|half', w.text) and Fraction(*pair[0]) != Fraction(1, 2) else None
@@ -288,7 +327,7 @@ def _(w):
     if whole and w.yes and re.search(r'\b(?:finish(?:ed)?|all gone|empty|the whole|everything|all of (?:it|the|her|his))\b', re.split(r'(?<=[.!]) ', w.text)[-1]): return True
     amounts = [Fraction(n) for n in re.findall(r'(?<![\d/.])\d+(?![\d/]|\.\d)', w.text)]   # 24 cookies: half, then half of the rest
     if len(amounts) != 1: return False
-    n = amounts[0]; slip = {(1 - a - b) * n, (a + b) * n} - {a * n, b * n, (1 - a) * n, a * b * n}
+    n = amounts[0]; slip = {(1 - a - b) * n if re.search(r'\bleft\b|\bstill\b|\bnow\b', re.split(r'(?<=[.!]) ', w.text)[-1]) else (a + b) * n} - {n, a * n, b * n, (1 - a) * n, a * b * n}   # 16 for 16 cookies can be copied
     return w.right is not None and w.right != n and w.says(*slip)
 
 
@@ -319,6 +358,7 @@ def _(w):
         if q:
             real = [p[0] + Fraction(p[1], p[2]) for p in q]; run = [Fraction(int(f'{p[0]}{p[1]}'), p[2]) if p[0] and p[1] else r for p, r in zip(q, real)]
             make = (lambda x, y: x + y) if sign == '+' else (lambda x, y: x - y)
+            if sign == '-' and w.k == real[0] - real[1] + 1: return False   # 4 3/8 - 2 4/8 = 2 7/8: opened a whole and forgot that it is gone
             if w.says(*[make(x, y) for x, y in ((run[0], run[1]), (run[0], real[1]), (real[0], run[1])) if (x, y) != tuple(real)]): return True
     match = re.search(r'\b(\d+) (\d+)/(\d+)\b', w.text)
     return bool(match and re.search('improper|as a fraction|how many', w.text)) and w.says(Fraction(int(match[1] + match[2]), int(match[3])), Fraction(int(match[1] + match[2])))
@@ -333,10 +373,13 @@ def _(w):
 @rule('multiplies_top_and_bottom')
 def _(w): q = w.of(); return bool(q) and any('/' in x for x in q) and any(x.isdigit() for x in q) and w.says(next(F(x) for x in q if '/' in x))
 @rule('times_as_a_mixed_number')
-def _(w): q = w.two('×'); return bool(q) and any(re.fullmatch(r'\d+/\d+', x) for x in (q[0], q[2])) and any(x.isdigit() for x in (q[0], q[2])) and w.says(F(q[0]) + F(q[2]))
+def _(w):
+    claim = re.search(r'(?<![\d./])(\d+) ?[×x] ?(\d+/\d+) ?= ?\1 \2(?!\d)', w.text)   # true or false: 6 × 3/4 = 6 3/4
+    if claim: return w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold()))
+    q = w.two('×'); return bool(q) and any(re.fullmatch(r'\d+/\d+', x) for x in (q[0], q[2])) and any(x.isdigit() for x in (q[0], q[2])) and w.says(F(q[0]) + F(q[2]))
 @rule('a_whole_for_everyone')
 def _(w): q = w.two('×'); return bool(q) and w.says(next((F(x) for x in (q[0], q[2]) if x.isdigit()), None))
-def _tenths(w): m = re.search(r'(\d+)/10 ?= ?[?_]+/100', w.text); return int(m[1]) if m else None
+def _tenths(w): m = re.search(r'(\d+)/10 ?= ?[?_]+/100', w.text) or re.search(r'\bhow many hundredths (?:are |is )?(?:in|the same as|equal to) (\d+) tenths?\b', w.text); return int(m[1]) if m else None
 @rule('tenths_as_hundredths')
 def _(w): return _tenths(w) is not None and w.says(Fraction(_tenths(w)))
 @rule('thirty_is_more_than_three')
@@ -367,7 +410,7 @@ def _(w):
     n = re.findall(rf'(?<![\d/])(\d+) (?:\w+ )?{move}\b', w.text); return len(set(n)) == 1 and w.right == Fraction(int(n[0]), steps[0]) and w.says(Fraction(int(n[0]), m))
 def _named(w, name): return any(slip == name for slip, _ in intake.slips(w.raw, w.kid))
 @rule('longer_is_bigger')
-def _(w): return _named(w, 'longer_is_bigger')
+def _(w): p = _claim(w); return len(p[0].split('.')[1]) > len(p[1].split('.')[1]) and F(p[0]) < F(p[1]) if p and '/' not in ''.join(p) else _named(w, 'longer_is_bigger')
 @rule('shorter_is_bigger')
 def _(w):
     p = _claim(w)
@@ -380,7 +423,7 @@ def _(w):
 def _signs(w):
     found = re.findall(r'\d*\.\d+', w.text); return found[:2] if len(found) == 2 else None
 @rule('end_zero_makes_more')
-def _(w): q = _signs(w); return bool(q) and F(q[0]) == F(q[1]) and q[0] != q[1] and (w.more or w.less or w.no or w.wrote(max(q, key=len)))
+def _(w): q = _signs(w); p = _claim(w); return bool(q) and F(q[0]) == F(q[1]) and q[0] != q[1] and not w.yes and (p[0] == max(q, key=len) if p else w.no or w.wrote(max(q, key=len)))
 @rule('zeros_never_matter')
 def _(w): q = _signs(w); return bool(q) and F(q[0]) != F(q[1]) and q[0].replace('0', '') == q[1].replace('0', '') and (w.words.strip() in ('=', 'equal') or w.yes)
 
@@ -392,6 +435,14 @@ def _(w):
     return bool(pair) and len(said) == 2 and all(int(s[0]) == p[0] for s, p in zip(said, pair)) and said[0][1] == said[1][1] and any(int(s[1]) != p[1] for s, p in zip(said, pair))
 @rule('only_the_smallest_common_bottom')
 def _(w):
+    least = lcm(w.fractions[0][1], w.fractions[1][1]) if len(w.fractions) >= 2 else 0
+    if re.match(r'\s*(?:\d+[.)] )?true or false', w.text) and len(w.fractions) == 2:   # 24 is a common denominator of 3/4 and 1/6; both can be written with 48 on the bottom
+        n = re.search(r'(?<![\d/])(\d+) is a common (?:denominator|bottom)|\bboth\b[^.]*\bwith (\d+) (?:on the bottom|as)', w.text)
+        return bool(n) and int(n[1] or n[2]) % least == 0 and int(n[1] or n[2]) != least and w.no and bool(re.match(r'true\b', w.answer.casefold()))
+    n = re.search(r'\b(?:okay|ok|fine|allowed) to use (\d+)\b', w.text)   # she writes 6/12 + 4/12 for 1/2 + 1/3. Is it okay to use 12?
+    if n and least: return int(n[1]) % least == 0 and int(n[1]) != least and w.no and bool(re.match(r'yes\b', w.answer.casefold()))
+    n = re.search(r'\bcommon (?:denominator|bottom)s?\b[^:]*: ((?:\d+, )+(?:(?:or|and) )?\d+)\?', w.text)   # which of these work: 8, 16, 24? only 8
+    if n and least and len(w.fractions) == 2: right = [int(x) for x in re.findall(r'\d+', w.answer)]; return len(right) > 1 and least in right and all(x % least == 0 for x in right) and w.wrote(str(least))
     pair, asked = _pair(w), re.search(r'\b(?:is|can|could)\b.*?(?<![\d/])(\d+)(?![\d/])', w.text)
     return bool(pair and asked and w.no) and 'common' in w.text and int(asked[1]) % lcm(pair[0][1], pair[1][1]) == 0 and int(asked[1]) != lcm(pair[0][1], pair[1][1])
 def _swap(w, used, needed): s = w.swapped(); return bool(s) and s[0] in used and s[1] in needed
@@ -414,7 +465,7 @@ def _(w):
     pair, limit = _pair(w), re.search(r'(?:than|to) (\d+)\b(?!/)', w.text)
     parts = [Fraction(a, b) for a, b in w.fractions if (a, b) != (1, 2)]   # 1/2 is one of the numbers to round to
     if len(parts) == 2 and not w.mixed and max(parts) < 1 and re.search(r'\b(?:about|estimate|round)\b', w.text) and re.search(r'\+|\b(?:in all|altogether|total|how far|together|sum)\b', w.text) and w.right is not None and w.right <= Fraction(3, 2): return w.k == 2
-    return bool(pair and limit) and Fraction(*pair[0]) + Fraction(*pair[1]) < int(limit[1]) and (w.more or w.yes or w.says(Fraction(int(limit[1]))))
+    return bool(pair and limit) and Fraction(*pair[0]) + Fraction(*pair[1]) < int(limit[1]) and (w.more and not w.less or w.words.startswith(('yes', 'true')) and bool(re.search(r'\b(?:more|greater|bigger|over) than\b', w.text)) and not re.search(r'\bmore or less\b|\bless or more\b', w.text) or w.says(Fraction(int(limit[1]))))
 @rule('only_the_remainder')
 def _(w): q = w.two('÷'); a, b = (F(q[0]), F(q[2])) if q else (None, None); return bool(re.search(r'\br(?:emainder)?\.? ?\d', w.words)) or bool(b and a % b and a > b and w.says(Fraction(a // b)))
 @rule('shares_with_other_math')
@@ -430,7 +481,8 @@ def _scale(w):
     return (F(part[0]), int(whole[0])) if len(part) == len(whole) == 1 and F(part[0]) is not None else None
 def _size(w):
     """What the child says about the product next to the number itself: 'more', 'less' or None. Reads words, signs, and true or false."""
-    claim = re.search(r'\b(greater|bigger|more|larger|less|smaller)\b(?! than or)', w.text) if re.search(r'\btrue\b', w.text) else None
+    asked = re.search(r'\b(?:is|will|does)\b[^.?]*\b(?:greater|bigger|more|larger|less|smaller) than \d+ ?\?', w.text) and not re.search(r'\bor\b', w.text)   # Is 5/4 × 12 more than 12? No
+    claim = re.search(r'\b(greater|bigger|more|larger|less|smaller)\b(?! than or)', w.text) if asked or re.search(r'\btrue\b', w.text) else None
     if claim:
         up = claim[1] in ('greater', 'bigger', 'more', 'larger')
         return None if not (w.yes or w.no) or re.search(r"\bnot\b|n't", w.text) else 'more' if up == w.yes else 'less'
@@ -452,7 +504,12 @@ def _part_of_mixed(w):
 @rule('only_the_fraction_part')
 def _(w): q = _part_of_mixed(w); return bool(q) and w.says(q[1][0] + q[0] * Fraction(q[1][1], q[1][2]))
 @rule('mixed_number_as_times')
-def _(w): q = _part_of_mixed(w); return bool(q) and w.says(q[0] * q[1][0] * Fraction(q[1][1], q[1][2]))
+def _(w):
+    pair = w.two('×')   # 2 × 1 3/4, or 2 1/2 cups for 3 batches with 3 × 2 1/2 in the answer key
+    if pair and sum(x.isdigit() for x in (pair[0], pair[2])) == 1 and sum(' ' in x for x in (pair[0], pair[2])) == 1:
+        times, part = (pair[0], pair[2]) if pair[0].isdigit() else (pair[2], pair[0]); whole, rest = part.split(' '); slip = int(times) * int(whole) * F(rest)
+        return w.right == int(times) * F(part) and w.says(slip) and all(F(x) != slip for x in w.amounts)
+    q = _part_of_mixed(w); return bool(q) and w.says(q[0] * q[1][0] * Fraction(q[1][1], q[1][2]))
 @rule('part_of_the_wrong_whole')
 def _(w): q = w.of(); return bool(q) and all('/' in x for x in q) and w.says(F(q[0]))
 @rule('counts_every_colored_square')
@@ -465,16 +522,24 @@ def _(w): q = _unit(w); return bool(q) and q[0] > q[1] and (w.says(Fraction(1, q
 @rule('multiplies_to_divide')
 def _(w): return _swap(w, '×', '÷')
 @rule('divides_the_other_way')
-def _(w): return bool(w.right) and w.says(1 / w.right) and bool(re.search('[÷/]', w.check))
+def _(w):
+    said, true = (re.fullmatch(rf'({_AMOUNT}) ?÷ ?({_AMOUNT})', text.casefold().strip(' .')) for text in (w.kid, w.answer))   # which expression fits: 1/2 ÷ 6 for 6 ÷ 1/2
+    if said and true: return said[1] == true[2] and said[2] == true[1] and said[1] != said[2]
+    return bool(w.right) and w.says(1 / w.right) and bool(re.search('[÷/]', w.check))
 
 
 # ---- "which math is this?" for whole numbers
+def _bare(w):
+    """The same problem without the unit: '63 cm' for '27 cm' is 63 for 27."""
+    said, true = (re.fullmatch(rf'({_AMOUNT}) ?([a-z]+)\.?', text.casefold()) for text in (w.kid, w.answer))
+    return Work(w.raw, said[1] if said else w.kid, true[1], w.check) if true and (w.k is not None and (not said or said[2] == true[2])) else w
 @rule('wrong_math_for_the_story')
 def _(w):
+    w = _bare(w)
     turned = w.swapped()
     if turned:
         used, needed = turned; steps = len(re.findall(r'(?<=[\d)]) ?[-+×÷*] ?(?=[\d(])', re.split('[=≈]', w.check)[0]))
-        if steps < 2 and needed in '+-' and used not in '+-' or turned == ('-', '×'): return False   # 20 for 5 and 4 more: no story mistake that these games are about
+        if steps < 2 and needed in '+-' and used not in '+-' or turned == ('-', '×') or turned == ('÷', '×') and w.k == 1: return False   # 20 for 5 and 4 more: no story mistake that these games are about
         return not (used == '-' and w.k in {F(x) for x in w.amounts})   # 12 and 6 more, and the child writes 6: taken away, or only copied
     said = re.search(r'\b(\d+) times as (?:many|much) as (\d+) is (\d+)\b', w.text)   # true or false: 3 times as many as 25 is 28
     if said and w.yes and re.search(r'^(?:no|false)\b', w.answer.casefold()): return int(said[1]) + int(said[2]) == int(said[3]) != int(said[1]) * int(said[2])
@@ -535,6 +600,9 @@ def _is_right(kid, answer):
     plain = [re.sub(r'[^\w]', '', side) for side in (kid, answer)]
     if plain[0] == plain[1] and all(turned) and turned[0] != turned[1] and check_fact(f'{kid} = {answer}') is not True:   # 0.4 > 0.478 is not 0.4 < 0.478, -6x - 8 is not -6x + 8, 45 + 27 = ? is not 45 - ? = 27
         return False
+    below = [bool(re.match(r'(?:[a-z]\s*=\s*)?\(?-\s?\$?\d', side)) for side in (kid, answer)]
+    if plain[0] == plain[1] and below[0] != below[1] and re.search(r'\d', plain[0]):   # 24 m is not -24 m
+        return False
     inside = [bool(re.search(r'\([^()]*[-+×/][^()]*\)', side)) for side in (kid, answer)]
     if plain[0] == plain[1] and any(inside) and re.sub(r'\s', '', kid) != re.sub(r'\s', '', answer) and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)
         return False
@@ -545,13 +613,50 @@ def _is_right(kid, answer):
     return _num(kid) == _num(answer) if None not in (_num(kid), _num(answer)) else intake.same(kid, answer)
 
 
+def _fits(name, work):
+    """One rule on one problem. What a page says can be anything, and a rule that stumbles over it names nothing: a label is never worth a page that does not open."""
+    try:
+        return bool(RULES[name](work))
+    except (ArithmeticError, AttributeError, LookupError, TypeError, ValueError):
+        return False
+
+
 def spot(skill, problem, kid, answer='', check=''):
     """The mistake of this skill that gives exactly what the child wrote: [its id], or [] when none does or two would."""
-    if not str(kid or '').strip() or _right(kid, answer):
+    if not str(kid or '').strip() or re.search(r'/ ?0+(?![\d.])', f'{kid} {answer}') or _right(kid, answer):   # over 0 is no number, and intake.num stops at "3 4/0"
         return []
     work = Work(problem, kid, answer, check)
-    found = [tag['id'] for tag in tags().get(skill, []) if tag['id'] in RULES and RULES[tag['id']](work)]
+    found = [tag['id'] for tag in tags().get(skill, []) if tag['id'] in RULES and _fits(tag['id'], work)]
     return found if len(found) == 1 else []
+
+
+def _tries(problem, answer, check):
+    """Answers a child could give to this problem, right or not: its numbers put together in the usual ways, and the usual words."""
+    text = re.sub(r'(?<=\d),(?=\d{3})', '', f'{problem} {check} {answer}')
+    given = list(dict.fromkeys(value for value in map(_num, re.findall(_AMOUNT, text)) if value is not None))[:7]
+    made = set(given) | {Fraction(n) for n in range(31)}
+    for at, a in enumerate(given):
+        made |= {a + 1, a - 1, a + 10, a - 10, 2 * a, a / 2, a * 10, a / 10, a * 100, a / 100, Fraction(a.numerator), Fraction(a.denominator)} | ({1 / a} if a else set())
+        for b in given[at:]:
+            made |= {a + b, a - b, b - a, a * b, 2 * (a + b)} | ({a / b} if b else set()) | ({b / a} if a else set())
+    return [*map(str, sorted(made)), 'yes', 'no', 'true', 'false', '<', '>', '=', 'more', 'less', 'same', *re.findall(r'\d+/\d+|\d*\.\d+', text), *re.findall(r'\b[A-Z][a-z]+\b', str(problem))[:6]]
+
+
+def _could_show(name, problem, answer, check):
+    """Would this mistake have led to another answer that we know, on this problem?"""
+    return any(not _right(said, answer) and _fits(name, Work(problem, said, answer, check)) for said in _tries(problem, answer, check))
+
+
+def together(skill, missed):
+    """The mistakes behind all the missed problems of one page, [(problem, kid, answer, check), ...], most often first.
+
+    One answer can look like a mistake by luck, and the more a child misses the more often that happens. So a mistake that
+    is seen only once has to stand against the rest of the page: every other miss where it would have led to an answer we
+    know, and the child wrote something else, speaks against it. Seen twice, or with no more against it than for it, it counts."""
+    seen = [spot(skill, *row) for row in missed]
+    count = Counter(name for names in seen for name in names)
+    against = lambda name: sum(name not in names and _could_show(name, row[0], *row[2:]) for names, row in zip(seen, missed))
+    return [name for name, times in count.most_common() if times > 1 or len(missed) < 3 or against(name) <= times for _ in range(times)]
 
 
 @lru_cache(maxsize=1)
@@ -579,9 +684,8 @@ def misses(conn, kid_id, skill, upload_id=None, uploads=3):
         need = need_for_upload(conn, each)
         about = need['problemId'] if need and need['skillId'] == skill else None
         items = [item for item in page['items'] if item['ask'] and (item['subskill_id'] == skill or item['ref'] == about)]
-        for item in items:
-            key = page['keys'].get(item['ref']) or {}
-            seen += spot(skill, item['problem'], item['kid_answer'], str(key.get('answer') or ''), str(key.get('check') or ''))
+        keys = [page['keys'].get(item['ref']) or {} for item in items]
+        seen += together(skill, [(item['problem'], item['kid_answer'], str(key.get('answer') or ''), str(key.get('check') or '')) for item, key in zip(items, keys)])
         used += bool(items)
         if used >= uploads:
             break

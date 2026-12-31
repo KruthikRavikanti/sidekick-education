@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { share: [3, 4], purple: 9, hint: "3 purple ones must turn into 9. How many each?" },
     { share: [2, 3], ducks: 12, hint: "3 bubbles must turn into 12. How many each?" },
     { share: [3, 5], split: 4, hint: "Look at one purple bunch. Count its bubbles." },
-    { alt: [{ share: [5, 6], ducks: 18 }, { share: [4, 5], ducks: 25 }, { share: [2, 5], ducks: 30, hint: "Two wands work too. 5 times what makes 30?" }] }
+    { alt: [{ share: [5, 6], ducks: 18 }, { share: [3, 7], ducks: 14, double: true, tag: "doubles_too_often", hint: "7 bubbles must turn into 14. How many each?" }, { share: [2, 5], ducks: 30, hint: "Two wands work too. 5 times what makes 30?" }] }
   ],
   spares: [
     { share: [1, 3], ducks: 9, hint: "3 bubbles must turn into 9. How many each?" },

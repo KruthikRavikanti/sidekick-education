@@ -21,7 +21,7 @@ def _twins(w):
     pairs = list(dict.fromkeys(re.findall(rf'\b(\d) in (?:the number )?({_NUMBER})(?!\d)', text)))   # the same digit named again counts once
     if len(pairs) == 2 and pairs[0][0] == pairs[1][0]:
         a, b = (_worth(d, n) for d, n in pairs); return (a, b) if a and b else None
-    named, number = re.findall(r'\b(first|second) (\d)\b', text), re.findall(rf'\bin ({_NUMBER})(?!\d)', text)
+    named, number = re.findall(r'\b(first|second|last) (\d)\b', text), re.findall(rf'\bin ({_NUMBER})(?!\d)', text)
     if len(named) == 2 and len(number) == 1 and named[0][1] == named[1][1] and named[0][0] != named[1][0] and number[0].count(named[0][1]) == 2:
         a, b = (_worth(d, number[0], 0 if which == 'first' else 1) for which, d in named); return a, b
     return None
@@ -43,11 +43,18 @@ def _said(w):
     return F(found[0].replace(',', '')) if len(found) == 1 and not re.search(r'[-+*×÷^%]|less|smaller|fewer', rest) else None
 
 
+def _bare(w):
+    """9 is how many times as much as 0.9? The two numbers, when they are the same single digit in two places."""
+    m = re.search(rf'(?<![\d.])({_NUMBER}) is how many times (?:as (?:much|big|large) as |the value of )?({_NUMBER})(?![\d])', w.text)
+    if not m or len({re.sub(r'[0,.]', '', n) for n in m.groups()}) != 1 or len(re.sub(r'[0,.]', '', m[1])) != 1: return None
+    a, b = (F(n.replace(',', '')) for n in m.groups()); return (a, b) if a > b and w.right in (None, a / b) else None
+
+
 @rule('stops_at_the_decimal_point')
-def _(w): q = _times(w); return bool(q) and q[0] == 10 * q[1] and q[1] < 1 <= q[0] and (_said(w) == 1 or bool(re.search(r'\b(?:same|equal)\b', w.words)) and _said(w) is None and not re.search(r"\bnot\b|n't", w.words))
+def _(w): q = _times(w) or _bare(w); return bool(q) and q[0] == 10 * q[1] and q[1] < 1 <= q[0] and (_said(w) == 1 or bool(re.search(r'\b(?:same|equal)\b', w.words)) and _said(w) is None and not re.search(r"\bnot\b|n't", w.words))
 @rule('always_ten_times')
 def _(w):
-    q, claim = _times(w), _claims_ten(w)
+    q, claim = _times(w) or _bare(w), _claims_ten(w)
     return bool(q) and q[0] >= 100 * q[1] and _said(w) == 10 or bool(claim) and claim[0] >= 100 * claim[1] and w.yes
 
 
@@ -70,4 +77,7 @@ def _(w):
     if q: return q[1] == 10 * q[0] and q[0] < 1 and bool(re.search(r'what fraction|how much of|what part', w.text)) and w.right in (None, _TENTH) and _said(w) == 10
     return x is not None and x < 10 and _said(w) == 10 * x
 @rule('a_tenth_less')
-def _(w): x = _tenth_of(w); return x is not None and x > _TENTH and x != 2 * _TENTH and x - _TENTH != x / 10 and _said(w) == x - _TENTH
+def _(w):
+    back = re.search(rf'(?<![\d.])({_NUMBER}) is (?:1 ?/ ?10|one[- ]tenth) of (?:what|which)', w.text)   # 0.3 is 1/10 of what number? 0.4
+    if back: b = F(back[1].replace(',', '')); return w.right in (None, 10 * b) and _said(w) == b + _TENTH != 10 * b and b != _TENTH
+    x = _tenth_of(w); return x is not None and x > _TENTH and x != 2 * _TENTH and x - _TENTH != x / 10 and _said(w) == x - _TENTH

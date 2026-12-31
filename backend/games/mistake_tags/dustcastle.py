@@ -68,7 +68,10 @@ def _(w):
 
 @rule('off_by_a_power_of_ten')
 def _(w):
-    found = re.search(rf'(?<![\d.,/]){_N}\s*[x×*]\s*{_N}\s*(?:=|is|equals)\s*{_N}', w.text)
+    found = re.search(rf'(?<![\d.,/]){_N}\s*[x×*]\s*{_N}\s*(?:=|is|equals)\s*{_N}', w.text); q, said = _factors(w) if re.search(r'\bestimate\b', w.text) else None, _said(w)
+    if not found and q and said and min(q) >= 12:   # its own estimate, ten times too big or too small. One zero short where 6 × 5 brings a zero is the other mistake
+        (a, p), (b, r) = _front(q[0]), _front(q[1]); near = a * p * b * r
+        return said == near * 10 or said * 10 == near and a * b % 10 != 0
     if not found or not w.yes: return False
     a, b, claim = map(_int, found.groups())
     return claim > 0 and any(abs(claim * p - a * b) * 20 <= a * b or abs(claim - a * b * p) * 20 <= a * b * p for p in (10, 100))
@@ -85,6 +88,6 @@ def _(w):
     said = _said(w); pairs = [tuple(map(_int, x)) for x in re.findall(rf'(?<![\d.,/]){_N}\s*[x×*]\s*{_N}', w.text)]
     if len(pairs) < 2: q = _factors(w)   # "Estimate 612 × 48. Use 600 × 50." names the same estimate twice
     else: q = pairs[0] if len({tuple(map(_front, x)) for x in pairs}) == 1 else None
-    if not q or said is None or min(q) < 12 or not re.search(_ABOUT, w.text) or said in map(_int, re.findall(rf'=\s*{_N}', w.text)): return False
+    if not q or said is None or min(q) < 12 or not (re.search(_ABOUT, w.text) or all(n == _front(n)[0] * _front(n)[1] for n in q)) or said in map(_int, re.findall(rf'=\s*{_N}', w.text)): return False
     (a, p), (b, r) = _front(q[0]), _front(q[1]); near = a * p * b * r; right = _said_number(w.answer)
     return a * b % 10 == 0 and said * 10 == near and (right is None or abs(right - near) * 4 <= near)

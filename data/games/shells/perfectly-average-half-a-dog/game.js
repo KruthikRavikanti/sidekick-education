@@ -12,10 +12,10 @@ Sidekick.game(Sidekick.shell({
     { kind: "dogs", dogs: [0, 7, 2, 1] },
     { kind: "dogs", dogs: [4, 0, 6, 3] },
     { kind: "dogs", dogs: [9, 1, 0, 4, 2], order: true },
-    { kind: "dogs", dogs: [1, 4, 0, 2] },
+    { kind: "dogs", dogs: [7, 0, 4, 1], whole: true, tag: "one_dog_too_many" },
     { alt: [
       { kind: "dogs", dogs: [9, 0, 5, 1] },
-      { kind: "dogs", dogs: [4, 2, 9, 3, 5] },
+      { kind: "dogs", dogs: [8, 2, 1, 0, 9], whole: true, tag: "one_dog_too_many" },
       { kind: "dogs", dogs: [8, 3, 1, 2, 4] }
     ] }
   ],

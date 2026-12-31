@@ -107,7 +107,7 @@
     },
     // ------------------------------------------------------------------ write the price with a point: three stone wheels
     tag: {
-      read: function (o, no) { var n = o.den === 10 ? o.num * 10 : o.num, t = o.trap; if ((o.den !== 10 && o.den !== 100) || !int(n, 1, 99)) no('needs `num` and `den` (10 or 100), less than one gold coin'); if (!Array.isArray(t) || t.length !== 3 || !int(t[0], 0, 30) || !int(t[1], 0, 9) || !int(t[2], 0, 9) || t[0] * 100 + t[1] * 10 + t[2] === n) no('needs a `trap`: [gold up to 30, silver, copper]'); return { num: o.num, den: o.den, n: n, trap: t }; },
+      read: function (o, no) { var n = o.den === 10 ? o.num * 10 : o.num, t = o.trap; if ((o.den !== 10 && o.den !== 100) || !int(n, 1, 99)) no('needs `num` and `den` (10 or 100), less than one gold coin'); if (!Array.isArray(t) || t.length !== 3 || !int(t[0], 0, 99) || !int(t[1], 0, 9) || !int(t[2], 0, 9) || t[0] * 100 + t[1] * 10 + t[2] === n) no('needs a `trap`: [gold up to 99, silver, copper]'); return { num: o.num, den: o.den, n: n, trap: t }; },
       data: function () { return { g: 0, s: 0, c: 0 }; }, say: function () { return 'Spin the stone wheels to write the price. Watch the coins!'; }, action: 'Pay the toll!',
       ask: function (r) { return 'The toll is {' + r.num + '/' + r.den + '} of a gold coin. Write it with a point!'; },
       win: function (r) { return '{' + r.num + '/' + r.den + '} is ' + price(0, Math.floor(r.n / 10), r.n % 10) + '. That is ' + KIND.tag.words(r) + '.'; }, words: function (r) { var s = Math.floor(r.n / 10), c = r.n % 10; return (s ? s + ' silver' : '') + (s && c ? ' and ' : '') + (c ? c + ' copper' : ''); },
@@ -118,18 +118,18 @@
       steps: function (r, slip) { var v = slip ? r.trap : [0, Math.floor(r.n / 10), r.n % 10]; return ['gold', 'silver', 'copper'].map(function (id, i) { return { tap: id, times: v[i] }; }).filter(function (q) { return q.times; }); },
       check: function (r, d) { return d.g * 100 + d.s * 10 + d.c === r.n; }, trap: function (r, d) { return d.g === r.trap[0] && d.s === r.trap[1] && d.c === r.trap[2]; }, ready: function (r, d) { return d.g + d.s + d.c > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, KEY = [['gold', 'g', 20, 30], ['silver', 's', 52, 9], ['copper', 'c', 79, 9]], cart = 0, sink = 0, snap = 0, gate = 0, mood = 'calm', out = false, turn = {}, stop = null;
+        var r = X.r, d = X.d, st = X.stage, KEY = [['gold', 'g', 20, r.trap[0] > 24 ? 99 : 30], ['silver', 's', 52, 9], ['copper', 'c', 79, 9]], cart = 0, sink = 0, snap = 0, gate = 0, mood = 'calm', out = false, turn = {}, stop = null;
         var back = function () { out = false; cart = sink = snap = 0; mood = 'calm'; if (stop) { stop(); stop = null; } };
         KEY.forEach(function (q) {
           var id = q[0], f = q[1], x = q[2], big = id === 'gold';
           var up = function (k) { return function () { if (d[f] + k < 0 || d[f] + k > q[3]) { sound('no'); if (k > 0) X.say(big ? 'The cart is groaning!' : 'Nine is the most for one wheel.'); return; } if (out) back(); d[f] += k; d.moved = true; turn[f] = k; sound(big && k > 0 ? 'chop' : k > 0 ? 'ding' : 'tick'); if (k > 0) { if (big) { fx.shake(st, Math.min(1.600, 0.5 + d.g * 0.15)); fx.boom(st, 'dust', 23, 78, { n: 16, size: 1.300 }); } else fx.fly(st, '', [x, 94], [id === 'silver' ? 26 : 38, 72], { html: '<svg viewBox="-4 -4 8 8" style="width:100%">' + coin(id, 0, 0, id === 'silver' ? 3.600 : 1.600) + '</svg>', size: 8, ms: 340, high: 10 }); } stop2(f); }; };
           K.hot(X, id, x, 105, 23, 13, 'One ' + id + ' more', up(1)); X.key(id + 'Less', '−', x, 20, false, 'One ' + id + ' less', up(-1), 5, 118.200, 9.800);
-          K.touch(st, { x: x - 11.500, y: 98.500, w: 23, h: 13, z: 13, on: function () { return X.started() && !X.won(); }, scrub: { y: [id + 'Less', id] }, per: 5, tap: id });
+          K.touch(st, { x: x - 11.500, y: 98.500, w: 23, h: 13, z: 13, on: function () { return X.started() && !X.won(); }, scrub: { y: [id + 'Less', id] }, per: big && r.trap[0] > 19 ? 2 : 5, tap: id });
         });
         var spin = {}, stop2 = function (f) { var from = (turn[f] || 1) * 6; tween(X, 170, function (k) { spin[f] = from * (1 - k); if (k < 1) paint(); }); };
         // the toll: one gold coin cut in ten, and one of the tenths cut in ten again
         var wheel = function (x, y, R) { var s = coin('gold', x, y, R), i, w = function (a, b, c) { var p = function (k) { var q = k * Math.PI * 2 - Math.PI / 2; return [x + Math.cos(q) * R * 0.86, y + Math.sin(q) * R * 0.86]; }; return D.poly([[x, y], p(a), p((a + b) / 2), p(b)], c, 'stroke="#fffaf0" stroke-width=".18"'); }, te = Math.floor(r.n / 10), c0 = r.n % 10; for (i = 0; i < 10; i++) s += i < te ? w(i / 10, (i + 1) / 10, '#7f90ab') : D.line(x, y, x + Math.cos((i / 10 - 0.25) * 6.283) * R * 0.86, y + Math.sin((i / 10 - 0.25) * 6.283) * R * 0.86, '#a8690a', 0.25); for (i = 0; i < c0; i++) s += w(te / 10 + i / 100, te / 10 + (i + 1) / 100, '#c4602a'); return s; };
-        var load = function (x, y) { var s = '', i, gy, gx; for (i = 0; i < d.g; i++) { gy = Math.floor(i / 2); gx = i % 2; s += coin('gold', x - 9 + gx * 19 + (gy % 2) * 2, y - 10 - gy * 15.500, 10); } return s + stack('silver', d.s, x + (d.g ? 2 : -3), y, 3.160, 3) + stack('copper', d.c, x + 15, y, 1, 3); };
+        var load = function (x, y) { var s = '', i, gy, gx; for (i = 0; i < Math.min(d.g, 24); i++) { gy = Math.floor(i / 2); gx = i % 2; s += coin('gold', x - 9 + gx * 19 + (gy % 2) * 2, y - 10 - gy * 15.500, 10); } return s + stack('silver', d.s, x + (d.g ? 2 : -3), y, 3.160, 3) + stack('copper', d.c, x + 15, y, 1, 3); };
         var paint = function () {
           var s = '', x = 6 + cart, deck = P.grad(['#c98f57', '#8a5a34']), show = X.teach >= 1 || X.help || X.won(), i; s += deck.def + crowd(X, 32.600);
           s += D.path('M0 84h34q2 6 -2 12H0zM68 84h32v12H70q-4 -6 -2 -12z', '#5da45a') + D.path('M0 84h34l-.5 2.400H0zM68 84h32v2.400H68.500z', '#7cc266');

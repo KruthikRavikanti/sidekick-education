@@ -197,7 +197,7 @@
         };
         var val = function () { return r.w * 1000 + r.n * Math.pow(10, 4 - (d.p + r.len - 1)); };
         return { draw: function () { A.paint(); },
-          point: function () { return !(X.help || (X.teach >= 1 && !d.moved) || X.teach >= 2) || d.p === r.ans ? null : d.p < r.ans ? [74, 121] : [34, 121]; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [r.from ? 34 : 74, 121] : null; return d.p === r.ans ? null : d.p < r.ans ? [74, 121] : [34, 121]; },
           miss: function () { var v = val(), big = !r.w && v >= 1000; out = true; X.say('You wrote it so. Look what Gecko does!'); A.wash(v, function () { if (X.won()) return; if (big) { X.say(Math.floor(v / 1000) + (v < 2000 ? ' whole window! ' : ' whole windows! ') + 'What a flood!'); A.wave(); } else { X.say(v > r.v ? 'Way too clean! Now everybody can look in.' : 'Only that tiny bit? It is still dark!'); A.shock(v > r.v); } }); X.later(6800, function () { back(); X.say(X.askFor()); }); },
           win: function () { A.wash(r.v, function () { A.happy(); }); } };
       }
@@ -221,7 +221,7 @@
         A.slip = function () { return slip(r.num, { show: X.help || X.demo || X.won(), head: 'clean just' }); };
         A.extra = function () { return D.rect(63, 82, 35, 8, '#33415f', 3) + K.txt(80.500, 87.600, r.n + ' ×  ' + (d.tool ? '' : '?'), 5, '#ffffff') + (d.tool ? tool(d.tool, 90, 86, 0.6) : ''); };
         return { draw: function () { show(d.tool); A.paint(); },
-          point: function () { return (X.help || X.teach >= 1) && d.tool !== r.ans ? (X.help || X.teach >= 2 ? [16 + TOOLS.indexOf(r.ans) * 24.700, 106] : null) : null; },
+          point: function () { return (X.help || X.demo) && d.tool !== r.ans ? [16 + TOOLS.indexOf(r.ans) * 24.700, 106] : null; },
           miss: function () { var v = r.n * SIZE[d.tool], big = v >= 1000; out = true; X.say(r.n + ' ' + (d.tool === 'bucket' ? 'buckets' : d.tool === 'sponge' ? 'dabs' : d.tool === 'brush' ? 'tiny rubs' : 'wide swipes') + '. Here he goes!'); A.wash(v, function () { if (X.won()) return; if (big) { X.say((v % 1000 ? 'That is more than ' : 'That is ') + Math.floor(v / 1000) + (v < 2000 ? ' whole window! ' : ' whole windows! ') + 'A flood!'); A.wave(); } else { X.say(v > r.v ? 'Way too clean! Now everybody can look in.' : 'Only that tiny bit? It is still dark!'); A.shock(v > r.v); } }); X.later(6800, function () { back(); X.say(X.askFor()); }); },
           win: function () { A.wash(r.v, function () { A.happy(); }); } };
       }

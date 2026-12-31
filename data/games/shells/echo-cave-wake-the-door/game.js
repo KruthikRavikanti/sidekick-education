@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { bats: 8, less: 4, ask: "Luna has 8 bats. That is 4 more than Bruno has. Call his bats!" },
     { alt: [
       { bats: 8, times: 7, ask: "Luna has 8 bats. Bruno has 7 times as many. Call his bats!" },
-      { bats: 7, times: 5, ask: "Bruno has 5 times as many bats as Luna. She has 7. Call his bats!" },
+      { bats: 7, more: 5, ask: "Bruno has 5 more bats than Luna. She has 7. Call his bats!" },
       { bats: 12, times: 4, ask: "Luna has 12 bats. Bruno's group is 4 times as big. Call his bats!" }
     ] }
   ],

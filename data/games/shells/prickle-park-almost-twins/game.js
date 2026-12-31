@@ -13,16 +13,16 @@ Sidekick.game(Sidekick.shell({
     { kind: "twin", friend: "square", shape: "rect" },
     { kind: "twin", friend: "talltri", shape: "triangle" },
     { kind: "twin", friend: "square", shape: "lampshade" },
-    { kind: "twin", friend: "square", shape: "talltri", hint: "Count his sides. Now look: which of them are long?" },
+    { kind: "twin", friend: "rect", shape: "square" },
     { alt: [
       { kind: "twin", friend: "hexagon", shape: "longhex" },
       { kind: "twin", friend: "pentagon", shape: "house" },
-      { kind: "twin", friend: "pentagon", shape: "tallhouse" },
+      { kind: "twin", friend: "square", shape: "kite", tag: "other_look_so_other_sides" },
       { kind: "twin", friend: "hexagon", shape: "gem" }
     ] }
   ],
   spares: [
-    { kind: "twin", friend: "rect", shape: "square" },
+    { kind: "twin", friend: "pentagon", shape: "tallhouse" },
     { kind: "twin", friend: "triangle", shape: "flattri" },
     { kind: "twin", friend: "tallhouse", shape: "pentagon" },
     { kind: "twin", friend: "longhex", shape: "hexagon" }

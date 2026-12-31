@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "haul", n: 4, what: "sausage", from: 4, hint: "1 meter is 100 centimeters." },
     { alt: [
       { kind: "haul", n: 7, what: "leash" },
-      { kind: "haul", n: 6, what: "leash" },
+      { kind: "haul", n: 6, what: "sausage", from: 4 },
       { kind: "haul", n: 9, what: "leash" }
     ] }
   ],

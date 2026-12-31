@@ -14,7 +14,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "back", a: 80, b: 35, says: 45 },
     { kind: "back", a: 43, b: 16, says: 17 },
     { alt: [
-      { kind: "back", a: 72, b: 38, says: 44 },
+      { kind: "back", a: 72, b: 38, says: 34 },
       { kind: "back", a: 90, b: 47, says: 53 },
       { kind: "back", a: 54, b: 29, says: 15 }
     ] }

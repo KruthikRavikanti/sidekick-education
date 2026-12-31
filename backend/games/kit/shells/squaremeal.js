@@ -96,6 +96,8 @@
     var on = function () { return X.started() && !X.won() && ph === 'cook'; }, clip = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     if (two) K.touch(st, { x: 31, y: 26, w: 69, h: 64, z: 12, on: on, value: function () { return d.n; }, want: function (px) { return clip(Math.round((px - X0) / U) - r.a, 1, cap); }, inc: 'more', dec: 'less', at: function () { return [Math.min(95, X0 + (r.a + d.n) * U + 1), BY - Math.max(6, d.n * U / 2)]; } });
     else K.touch(st, { x: 31, y: 94, w: 69, h: 12.5, z: 12, on: on, value: function () { return d.n; }, want: function (px) { return clip(Math.round((px - X0) / (kind === 'sauce' ? SU : U)), 0, cap); }, inc: 'more', dec: 'less', at: function () { return [Math.min(95.5, X0 + d.n * (kind === 'sauce' ? SU : U) + 1), 99]; } });
+    // a poke at the food: the two cut pieces lift a little and fall back. So a child sees what will swing, and not how wide it gets
+    if (!two) K.touch(st, { x: 31, y: 28, w: 69, h: r.cut ? 33 : 62, z: 11, on: on, start: function () { var me = run; sound('chop'); tween(X, 800, function (t) { if (me !== run || ph !== 'cook') return; k = t < 1 ? Math.sin(t * Math.PI) * 0.17 : 0; paint(); }); } });
     if (r.cut) K.touch(st, { x: 31, y: 62, w: 69, h: 31.5, z: 12, on: on, value: function () { return d.p; }, want: function (px) { return clip(Math.round((px - X0) / U), 1, all - 1); }, inc: 'kr', dec: 'kl' });
     var wall = function () { var s = '', i, n = X.memo.meals || 0; for (i = 0; i < 4; i++) { var x = 3.5 + (i % 2) * 13, y = 27 + Math.floor(i / 2) * 11.5; s += D.rect(x, y, 10.6, 10, i < n ? '#fffdf6' : 'rgba(255,253,246,.45)', 0, 'stroke="' + BRASS + '" stroke-width=".8"'); if (i < n) s += D.poly([[x + 3.3, y + 2], [x + 8, y + 3], [x + 7, y + 7.8], [x + 2.300, y + 6.8]], i % 2 ? GREEN : RED, 'stroke="#fff" stroke-width=".4"'); } return s; };
     function paint() {
@@ -149,12 +151,17 @@
     var cell = function (i) { return [i % 2 ? 50.800 : 3.200, 27 + Math.floor(i / 2) * (CH + 0.800)]; }, foot = function (i) { var c = cell(i); return [c[0] + 3.400, c[1] + CH - 3]; }, FY = big ? 107 : 112;
     var back = function () { if (ph !== 'pack') { run += 1; ph = 'pack'; open = 0; } };
     var roll = function (i, to, then) { var from = spin[i], me = {}; spin.me = spin.me || []; spin.me[i] = me; tween(X, 230, function (t) { if (spin.me[i] !== me) return; spin[i] = from + (to - from) * ease(t); paint(); }, then); };
-    var bowl = [big ? 60 : 59, FY - 3];
+    var bowl = [big ? 60 : 59, FY - 3], carry = null, low = 29 + Math.ceil(n / 2) * (CH + 0.800);
     r.w.forEach(function (w, i) {
       var c = cell(i), q = foot(i), turn = function (by) { return function () { back(); var was = d.at[i]; if (was === -1) { d.at[i] = null; spin[i] = -0.75; sound('pop'); return; } var to = was === null ? (by > 0 ? 0 : 2) : (was + by + 3) % 3; d.at[i] = to; d.moved = true; sound('tick'); if (was === null && by < 0) spin[i] = 2.25; if (was !== null && by > 0 && to === 0) spin[i] -= 3; if (was !== null && by < 0 && to === 2) spin[i] += 3; roll(i, to); }; };
       K.hot(X, 'turn' + i, q[0] + 10, q[1] - 10, 17, 17, 'Turn the wedge ' + w.join(', '), turn(1)); K.hot(X, 'back' + i, q[0] + 24, q[1] - 12, 9.600, 9.600, 'Turn it the other way', turn(-1));
       K.hot(X, 'dog' + i, c[0] + 40, q[1] - 3.500, 10, 10, 'Give the wedge to the dog, or take it back', function () { back(); if (d.at[i] === -1) { d.at[i] = null; spin[i] = -0.75; sound('pop'); return; } d.at[i] = -1; d.moved = true; sound('chop'); fx.fly(st, '🧀', [q[0] + 11, q[1] - 11], bowl, { size: 11, ms: 420, high: 10 }); });
-      K.touch(st, { x: c[0], y: c[1], w: 46, h: CH, z: 12, on: function () { return X.started() && !X.won() && ph === 'pack'; }, left: 'back' + i, right: 'turn' + i, up: 'back' + i, down: 'dog' + i, tap: function (px, py) { if (d.at[i] === -1) return 'dog' + i; if (px > c[0] + 34 && py > q[1] - 10) return 'dog' + i; return px < q[0] + 28 && py > q[1] - 28 ? 'turn' + i : null; } });
+      var el = K.touch(st, { x: c[0], y: c[1], w: 46, h: CH, z: 12, on: function () { return X.started() && !X.won() && ph === 'pack'; }, left: 'back' + i, right: 'turn' + i, up: 'back' + i, down: 'dog' + i, tap: function (px, py) { if (d.at[i] === -1) return 'dog' + i; if (px > c[0] + 34 && py > q[1] - 10) return 'dog' + i; return px < q[0] + 28 && py > q[1] - 28 ? 'turn' + i : null; } });
+      // a wedge can be carried down to the dog, whichever way the finger goes
+      if (el) { var at = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
+        el.addEventListener('pointerdown', function (e) { carry = X.started() && !X.won() && ph === 'pack' && d.at[i] !== -1 ? { i: i, from: at(e), to: at(e) } : null; });
+        el.addEventListener('pointermove', function (e) { if (carry) { carry.to = at(e); paint(); } });
+        el.addEventListener('pointerup', function (e) { var c2 = carry; carry = null; if (c2 && at(e)[1] > low) { e.stopImmediatePropagation(); st.sprites['dog' + i].el.click(); } else if (c2) paint(); }, true); el.addEventListener('pointercancel', function () { carry = null; paint(); }); }
     });
     // a wedge in its paper: all three corners look the same. turn t: corner t points into the corner of the box
     var parcel = function (i, t) {
@@ -169,6 +176,7 @@
       s += g.def + '<g transform="translate(0 ' + f2((1 - o) * -10) + ')" opacity="' + f2(o) + '">' + D.poly([A, B, C], g.url, 'stroke="#b9741a" stroke-width=".7"') + [[0.3, 0.22, 1.300], [0.55, 0.18, 0.9], [0.25, 0.5, 0.9]].map(function (h) { return D.circ(A[0] + (B[0] - A[0]) * h[0] + (C[0] - A[0]) * h[1], A[1] + (C[1] - A[1]) * h[1], h[2], '#d98e1e', 'opacity=".55"'); }).join('') + '</g>';
       if (o < 1) return s; if (fit) return s + D.path('M' + q[0] + ' ' + (q[1] - 4) + 'h4v4', 'none', 'stroke="#ffffff" stroke-width=".9"'); if (co <= 0) return s; var ms = Math.max(0.6, Math.min(1, vx * sc / 9)), mx = Math.max(3.4 * ms, vx * sc * 0.8 - 3 * ms); return s + mouse(q[0] + mx, Math.max(q[1] - CH + 9, q[1] - Math.min(mx, vx * sc) * Math.tan(an)), ms);
     };
+    var held = function (i) { return carry && carry.i === i && Math.hypot(carry.to[0] - carry.from[0], carry.to[1] - carry.from[1]) > 3; };
     function paint() {
       if (X.step() < 2) { V.set(''); return; }
       var won = X.won(), help = X.help || X.demo, s = '', i, pack = ph === 'pack' && !won, seen = open >= 1, rows = Math.ceil(n / 2), H = rows * (CH + 0.800), given = d.at.filter(function (v) { return v === -1; }).length, lost = r.ans.some(function (v, j) { return v >= 0 && d.at[j] === -1; });
@@ -176,13 +184,13 @@
       for (i = 0; i < rows * 2; i++) {
         var c = cell(i), q = foot(i); s += D.rect(c[0], c[1], 46, CH, '#e9f0f1', 0.300) + D.path('M' + c[0] + ' ' + (c[1] + CH) + 'V' + c[1] + 'h46', 'none', 'stroke="#7f949b" stroke-width=".7"'); if (i >= n) { s += sir(c[0] + 23, c[1] + CH, 0.900, seen ? (won ? 'yay' : 'wow') : ''); continue; }
         s += D.path('M' + (q[0] - 0.700) + ' ' + (c[1] + 3) + 'V' + (q[1] + 0.700) + 'H' + (c[0] + 44), 'none', 'stroke="#2f6f62" stroke-width="1.400"') + D.path('M' + (q[0] - 0.7) + ' ' + (q[1] - 3) + 'h3.700v3.700', 'none', 'stroke="#2f6f62" stroke-width=".5"');
-        if (d.at[i] === -1) s += seen ? (r.ans[i] < 0 ? K.txt(c[0] + 21, c[1] + CH / 2 + 8, 'for the dog', 4, T.soft) : K.txt(c[0] + 23, c[1] + CH / 2 + 8, 'That one fits!', 4.200, RED)) : K.txt(c[0] + 21, c[1] + CH / 2 + 3, 'for the dog', 4, T.soft); else s += pack ? parcel(i, spin[i]) : real(i, ease(open));
+        if (d.at[i] === -1) s += seen ? (r.ans[i] < 0 ? K.txt(c[0] + 21, c[1] + CH / 2 + 8, 'for the dog', 4, T.soft) : K.txt(c[0] + 23, c[1] + CH / 2 + 8, 'That one fits!', 4.200, RED)) : K.txt(c[0] + 21, c[1] + CH / 2 + 3, 'for the dog', 4, T.soft); else s += pack ? (held(i) ? '' : parcel(i, spin[i])) : real(i, ease(open));
         s += card(c[0] + 17, c[1] + 1.300, 27.500, 6.600, seen ? (d.at[i] === r.ans[i] ? '#2f6f62' : RED) : BRASS) + K.txt(c[0] + 30.700, c[1] + 6.200, r.w[i].join(', '), 4.300, DARK);
         if (seen || (help && d.at[i] !== -1)) sums(r.w[i]).forEach(function (t, j) { s += D.text(c[0] + 45, c[1] + 11.800 + j * 4, t, 3.100, '#2f6f62', 'end', '#e9f0f1'); });
         if (pack) s += D.rect(c[0] + 35.500, q[1] - 8.500, 9.300, 8.600, '#fffdf6', 1.400, 'stroke="' + (d.at[i] === -1 ? RED : BRASS) + '" stroke-width=".7"') + cube(c[0] + 38, q[1] - 1.200, 0.480, '');
       }
       // the dog, his square bowl, and whoever waits
-      if (n !== 3) s += sir(big ? 22 : 20, FY + (big ? 2 : 1), big ? 1.050 : 0.560, seen ? (won ? 'yay' : 'wow') : ''); s += D.rect(bowl[0] - 8, FY - 5, 16, 5, '#2f6f62', 0.400) + K.txt(bowl[0], FY - 1.200, 'CUBE', 3.600, '#ffffff'); for (i = 0; i < given; i++) s += D.poly([[bowl[0] - 7.500 + i * 3.600, FY - 5], [bowl[0] - 1.500 + i * 3.600, FY - 5], [bowl[0] - 5 + i * 3.600 + (i % 2) * 2, FY - 10]], '#fff6e0', 'stroke="#b98a4a" stroke-width=".5"'); s += cube(big ? 80 : 78, FY, big ? 1.300 : 1.050, given || seen ? 'yay' : ''); V.set(s);
+      if (n !== 3) s += sir(big ? 22 : 20, FY + (big ? 2 : 1), big ? 1.050 : 0.560, seen ? (won ? 'yay' : 'wow') : ''); s += D.rect(bowl[0] - 8, FY - 5, 16, 5, '#2f6f62', 0.400) + K.txt(bowl[0], FY - 1.200, 'CUBE', 3.600, '#ffffff'); for (i = 0; i < given; i++) s += D.poly([[bowl[0] - 7.500 + i * 3.600, FY - 5], [bowl[0] - 1.500 + i * 3.600, FY - 5], [bowl[0] - 5 + i * 3.600 + (i % 2) * 2, FY - 10]], '#fff6e0', 'stroke="#b98a4a" stroke-width=".5"'); s += cube(big ? 80 : 78, FY, big ? 1.300 : 1.050, given || seen ? 'yay' : ''); if (pack && carry && held(carry.i)) s += '<g transform="translate(' + f2(carry.to[0] - carry.from[0]) + ' ' + f2(carry.to[1] - carry.from[1]) + ')">' + parcel(carry.i, spin[carry.i]) + '</g>'; V.set(s);
     }
     var close = function (then) { var me = run += 1; ph = 'open'; open = 0.001; sound('toot'); tween(X, 700, function (t) { if (me !== run) return; open = Math.max(0.001, t); paint(); }, function () { if (me !== run) return; open = 1; paint(); then(); }); };
     return { draw: paint,

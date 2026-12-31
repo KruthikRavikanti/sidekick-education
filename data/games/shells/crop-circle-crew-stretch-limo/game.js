@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "plank", len: 3, at: [1, 1], moves: [{ slide: 6 }, { flip: 4 }, { slide: 2 }] },
     { alt: [
       { kind: "plank", len: 7.5, at: [2, 3], hide: true, moves: [{ slide: 3 }] },
-      { kind: "plank", len: 4.5, at: [2, 4], hide: true, moves: [{ slide: 6.5 }] },
+      { kind: "plank", len: 24, each: 4, at: [1, 4], moves: [{ slide: 28 }] },
       { kind: "plank", len: 8.5, at: [1, 2], hide: true, moves: [{ slide: 4 }] }] }
   ],
   spares: [

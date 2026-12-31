@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "beam", guy: "boot", at: [1, 1], to: [9, 4], flip: true },
     { alt: [
       { kind: "beam", guy: "ell", at: [0, 4], to: [9, 1], flip: true },
-      { kind: "beam", guy: "flag", at: [10, 5], to: [2, 1], flip: true },
+      { kind: "beam", guy: "flag", at: [3, 1], to: [-5, -3], axes: [-7, -4] },
       { kind: "beam", guy: "tri", at: [1, 5], to: [8, 1], flip: true }
     ] }
   ],

@@ -134,6 +134,9 @@ def _(w):
     flat = re.search(rf'(?<![\d.(]){k} ?\* ?{a} ?{re.escape(between)} ?{b}(?![\d.)])', _plain(w.text)) if sign == '*' else None
     if flat and re.search(r'\bsame\b|\bequal\b|=|\bbigger\b|\bgreater\b|\bmore\b|\bcompare\b', w.text):
         return not re.search(r'^(?:yes|true|the same|same|equal|they are)\b', w.answer.casefold()) and (w.yes or w.words.strip() == '=') and not re.search(r'\bnot\b|\d', w.words)
+    # 3 x (1581 + 893) = 3 x 1581 + ___
+    if sign == '*' and re.search(rf'\) ?= ?{k} ?\* ?{a} ?{re.escape(between)} ?_+', _plain(w.text)):
+        return bool(re.fullmatch(_N, text)) and Fraction(text) == b and bool(re.search(rf'{k} ?\* ?{b}|^{b * k}$', _plain(w.answer)))
     # 4 x (135 + 48) pens in 4 boxes: how many of the second kind? 48
     if sign == '*' and between == '+' and w.k is not None and re.fullmatch(_N, text) and w.right == b * k and w.k == b and a != b:
         return bool(re.search(r'\bhow many\b', w.text)) and not re.search(r'\b(?:one|each|every|1) (?:box|bag|pack|set|basket|table|group)\b[^.]*\?', w.text)

@@ -33,6 +33,8 @@ def _(w):
 @rule('adds_the_widths_not_the_squares')
 def _(w):
     """Squares of 3 and 4 make a square of 7, so 49 (or, going back, 13 and 5 leave 8, so 64)."""
+    bare = re.search(rf'({_N}){_SQ} ?\+ ?({_N}){_SQ} ?= ?[?_]', w.text)
+    if bare: a, b = Fraction(bare[1]), Fraction(bare[2]); return w.right == a * a + b * b and w.k == (a + b) ** 2
     row = re.search(rf'side (?:length )?(?:of )?({_N})\b[^.?]*\bside (?:length )?(?:of )?({_N})\b[^.?]*\bsame area\b[^.?]*\bside (?:length )?(?:of )?({_N})\b', w.text)   # true or false: squares with side 5 and side 12 cover the same area as one with side 17
     if row and w.text.count('square') >= 3: return w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold())) and Fraction(row[1]) + Fraction(row[2]) == Fraction(row[3])
     key = [w.right] if w.right is not None else _nums(re.sub('(?:square|sq) .*', '', w.answer.casefold()))
@@ -78,6 +80,8 @@ def _(w):
 @rule('tests_the_sides_in_the_order_given')
 def _(w):
     """`Sides 13, 5, 12: right triangle?` No, 13 squared + 5 squared is not 12 squared. The child's own numbers must show it: a bare no can come from anything."""
+    alone = re.search(r'which (?:number|side|one) is c\b', w.text); three = _nums(_plain(w.text))
+    if alone: return len(three) == 3 and w.right == max(three) != three[2] and w.k == three[2]
     wrote, key = (re.fullmatch(rf'({_N}){_SQ} ?\+ ?({_N}){_SQ} ?= ?({_N}){_SQ}', re.sub(r'(?<=\d) ?(?:cm|in|ft|m|inches|feet)\b', '', text.strip(' .'))) for text in (w.words, w.answer.casefold()))
     if wrote and key and re.search(r'triang|\bsides\b', w.text):   # `Write the equation you test.`
         given, mine, real = _nums(_plain(w.text)), [Fraction(x) for x in wrote.groups()], [Fraction(x) for x in key.groups()]

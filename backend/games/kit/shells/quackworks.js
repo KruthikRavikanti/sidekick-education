@@ -6,7 +6,8 @@
      job: 'pipes', p: 3, bad: true      the plumber has hung the pots side by side already: mend it
      job: 'pool', of: [60, 100]         60 × 100 ducks come out of the cupboards. The pool has the 6 on it. Every puff of the pump writes one more 0 and makes it ten times as big.
                                         The slip only counts the zeros of the 100. Then the doors fly open: a pot was hiding in the 60, so 6,000 ducks come.
-   pipes: p 2 to 4, a 1 to 9 (default 1). pool: two or three numbers, the first (or any but the last) may start with other digits, all end in 0, at most 6 zeros together. The traps make themselves.
+     job: 'pool', of: [305, 100]        a first number with a 0 INSIDE: that one is no pot. The slip counts it too (305,000). Give the round its own tag, 'counts_the_zero_inside'
+   pipes: p 2 to 5, a 1 to 9 (default 1). pool: two or three numbers, the first (or any but the last) may start with other digits, all end in 0, at most 6 zeros together. The traps make themselves.
    Round keys: job, a, p, bad, of; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), rounds (3 to 6). */
 (function () {
@@ -62,11 +63,11 @@
   var JOB = {
     pipes: {
       read: function (o, no) {
-        var a = o.a == null ? 1 : o.a, p = o.p, i, l; if (!int(p, 2, 4) || !int(a, 1, 9)) no('needs `p` from 2 to 4 (and `a` from 1 to 9)'); if (a * 10 * p === a * Math.pow(10, p)) no('has a slip that is the answer');
+        var a = o.a == null ? 1 : o.a, p = o.p, i, l; if (!int(p, 2, 5) || !int(a, 1, 9)) no('needs `p` from 2 to 5 (and `a` from 1 to 9)'); if (a * 10 * p === a * Math.pow(10, p)) no('has a slip that is the answer');
         var ans = a * Math.pow(10, p), t = a * 10 * p; l = [a * p, a * 10, t, ans / 10, ans, ans * 10, t * 10, ans * 100, 10 * p + a].filter(function (v, k, q) { return v >= 3 && q.indexOf(v) === k; }).sort(function (x, y) { return x - y; });
-        i = 0; return { a: a, p: p, bad: !!o.bad, ans: ans, t: t, stops: l, sort: o.bad ? 'bad' : a > 1 ? 'times' : 'pow' };
+        i = 0; if (o.bad && p > 4) no('can mend up to 10⁴'); return { a: a, p: p, bad: !!o.bad, ans: ans, t: t, stops: l, sort: o.bad ? 'bad' : a > 1 ? 'times' : 'pow' };
       },
-      data: function (r) { var c = [0, 0, 0, 0], i; if (r.bad) for (i = 0; i < r.p; i++) c[i] = 1; return { c: c, k: 0 }; }, action: 'Let them quack!',
+      data: function (r) { var c = [0, 0, 0, 0], i; if (r.bad) for (i = 0; i < r.p && i < 4; i++) c[i] = 1; return { c: c, k: 0 }; }, action: 'Let them quack!',
       say: function (r) { return r.bad ? 'Pull the pots up and down until the pipes are right. Then slide the tub.' : 'Pull pots down out of the taps. Then slide the tub as big as the ducks.'; },
       ask: function (r) { return r.bad ? 'I want ' + order(r) + ' ducks! Who hung these pots like that? Mend it!' : r.a > 1 ? r.a + ' ducks wait in each tap. I want ' + order(r) + ' ducks!' : 'One duck waits in each tap. I want ' + order(r) + ' ducks!'; },
       win: function (r) { return order(r) + ' = ' + tens(r, '×') + ' = ' + fmt(r.ans) + ' ducks!'; },
@@ -74,22 +75,22 @@
       tell: function (r, d) { var n = total(r, d.c), b = r.stops[d.k]; if (JOB.pipes.trap(r, d)) return null; if (n === r.ans) return 'The pipes are right! Now count the ducks and fit the tub.'; if (b === r.ans) return 'The tub is right! But ' + (n ? fmt(n) + ' ducks came.' : 'no ducks came.') + ' Let one pot pour into the next.'; return n ? fmt(n) + ' ducks came. ' + order(r) + ' means ' + tens(r, '×') + '.' : 'No pots, no ducks! Pull some down.'; },
       how: function (r) { return ['Pull pots down out of a tap. Each pot turns 1 duck into 10.', { at: r.p, say: 'Then slide the tub. All the ducks must fit!' }]; },
       lesson: function (r) { var o = ['The small ' + r.p + ' says: ten times, ' + r.p + ' times in a row.', { at: 1, say: 'The first pot makes ' + fmt(r.a * 10) + '.' }, { at: 2, say: 'They pour into the next pot. Ten times that is ' + fmt(r.a * 100) + '.' }]; return r.p > 2 ? o.concat([{ at: r.p, say: 'And on to ' + fmt(r.ans) + '. Now the tub!' }]) : o; },
-      steps: function (r, slip) { var o = [], i, at = r.stops.indexOf(slip ? r.t : r.ans); if (slip) { if (!r.bad) for (i = 0; i < r.p; i++) o.push({ tap: 'c' + i }); } else { o.push({ tap: 'c0', times: r.p - (r.bad ? 1 : 0) }); if (r.bad) for (i = 1; i < r.p; i++) o.push({ tap: 'c' + i, times: 4 }); } return at ? o.concat([{ tap: 'more', times: at }]) : o; },
-      check: function (r, d) { return total(r, d.c) === r.ans && r.stops[d.k] === r.ans; }, trap: function (r, d) { return total(r, d.c) === r.t && r.stops[d.k] === r.t; }, ready: function (r, d) { return !!d.slid && total(r, d.c) > 0; }, scene: pipes
+      steps: function (r, slip) { var o = [], i, at = r.stops.indexOf(slip ? r.t : r.ans); if (slip) { if (!r.bad) for (i = 0; i < r.p; i++) o.push({ tap: 'c' + i % 4 }); } else { o.push({ tap: 'c0', times: r.p - (r.bad ? 1 : 0) }); if (r.bad) for (i = 1; i < r.p && i < 4; i++) o.push({ tap: 'c' + i, times: Math.max(4, r.p) }); } return at ? o.concat([{ tap: 'more', times: at }]) : o; },
+      check: function (r, d) { return total(r, d.c) === r.ans && r.stops[d.k] === r.ans; }, trap: function (r, d) { var n = d.c.reduce(function (s, v) { return s + v; }, 0); return (total(r, d.c) === r.t || r.p > 4 && n === r.p && d.c.every(function (v) { return v > 0; })) && r.stops[d.k] === r.t; }, ready: function (r, d) { return !!d.slid && total(r, d.c) > 0; }, scene: pipes
     },
     pool: {
       read: function (o, no) {
-        var l = o.of, z = 0, own = 0, lead = 1; if (!Array.isArray(l) || l.length < 2 || l.length > 3) no('needs `of`: two or three numbers'); l.forEach(function (n, i) { if (!int(n, 10, 900000) || n % 10) no('needs numbers that end in 0'); var k = zeros(n), q = n / Math.pow(10, k); z += k; if (q === 1) own += k; lead *= q; if (i && q !== 1) no('needs powers of ten after the first number'); });
-        if (lead === 1 || lead > 999) no('needs a first number like 60 or 470'); if (z > 6) no('has more than 6 zeros'); return { of: l, lead: lead, ans: z, t: own, sort: 'pool' + l.length };
+        var l = o.of, z = 0, own = 0, lead = 1; if (!Array.isArray(l) || l.length < 2 || l.length > 3) no('needs `of`: two or three numbers'); l.forEach(function (n, i) { if (!int(n, 10, 900000) || n % 10 && (i || !/0/.test(String(n)))) no('needs numbers that end in 0 (only the first may have its 0 inside, like 305)'); var k = zeros(n), q = n / Math.pow(10, k); z += k; if (q === 1) own += k; lead *= q; if (i && q !== 1) no('needs powers of ten after the first number'); });
+        if (lead === 1 || lead > 999) no('needs a first number like 60 or 470'); if (z > 6) no('has more than 6 zeros'); var inn = l[0] % 10 ? String(l[0]).split('0').length - 1 : 0; return { of: l, lead: lead, ans: z, t: inn ? z + inn : own, inn: inn, sort: inn ? 'inside' : 'pool' + l.length };
       },
       data: function () { return { z: 0 }; }, action: 'Open the doors!',
       say: function (r) { return 'The ' + r.lead + ' is on the pool. Every puff writes one more zero!'; },
       ask: function (r) { return prod(r) + ' ducks are coming! Make the pool just big enough.'; },
-      win: function (r) { return prod(r) + ' = ' + fmt(z0(r, r.ans)) + '. Every zero counts!'; },
-      why: function (r) { return 'You left out the zero' + (r.ans - r.t > 1 ? 's' : '') + ' in ' + fmt(r.of[0]) + '! ' + (r.ans - r.t > 1 ? 'They count' : 'It counts') + ' too.'; },
+      win: function (r) { return prod(r) + ' = ' + fmt(z0(r, r.ans)) + (r.inn ? '. The 0 inside ' + r.of[0] + ' just stays where it is.' : '. All the zeros at the end count!'); },
+      why: function (r) { return r.inn ? 'The 0 in the middle of ' + r.of[0] + ' is not a zero at the end. It is no pot.' : 'You left out the zero' + (r.ans - r.t > 1 ? 's' : '') + ' in ' + fmt(r.of[0]) + '! ' + (r.ans - r.t > 1 ? 'They count' : 'It counts') + ' too.'; },
       tell: function (r, d) { return d.z === r.t ? null : d.z < r.ans ? 'Too small for the ducks! Look in every cupboard for zeros.' : 'Way too big! One zero for each pot, and no more.'; },
       how: function (r) { return ['The ' + r.lead + ' is on the pool already.', 'Push the pump down. Every puff writes one more 0.', { at: 1, say: 'Pump until ' + prod(r) + ' ducks fit in.' }]; },
-      lesson: function (r) { var k = zeros(r.of[0]), m = r.of.slice(1), n = k, o = [fmt(r.of[0]) + ' is ' + r.lead + (k === 1 ? ' with one zero of its own.' : ' with ' + k + ' zeros of its own.'), { at: k, say: 'So write ' + (k === 1 ? 'that one' : 'those') + ' first.' }]; m.forEach(function (v) { n += zeros(v); o.push({ at: n, say: 'Then × ' + fmt(v) + ': ' + zeros(v) + ' more. That makes ' + fmt(z0(r, n)) + '.' }); }); return o.slice(-3); },
+      lesson: function (r) { var k = zeros(r.of[0]), m = r.of.slice(1), n = k, o = r.inn ? [r.of[0] + ' has a 0 inside, but none at the end.'] : [fmt(r.of[0]) + ' is ' + r.lead + (k === 1 ? ' with one zero of its own.' : ' with ' + k + ' zeros of its own.'), { at: k, say: 'So write ' + (k === 1 ? 'that one' : 'those') + ' first.' }]; m.forEach(function (v) { n += zeros(v); o.push({ at: n, say: 'Then × ' + fmt(v) + ': ' + zeros(v) + ' more. That makes ' + fmt(z0(r, n)) + '.' }); }); return o.slice(-3); },
       steps: function (r, slip) { return [{ tap: 'more', times: slip ? r.t : r.ans }]; },
       check: function (r, d) { return d.z === r.ans; }, trap: function (r, d) { return d.z === r.t; }, ready: function (r, d) { return d.z > 0; }, scene: pool
     }
@@ -114,12 +115,12 @@
 
   /* ---- pipes: chains of pots under four taps, and a glass tub that slides open */
   function pipes(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), TX = [15, 38.300, 61.700, 85], Y1 = 42.500, RH = 11.200, run = null, stop = null, live = function () { return X.started() && !X.won(); }, SX = function (k) { return 20 + k * 60 / (r.stops.length - 1); };
-    var home = function () { if (stop) stop(); stop = null; run = null; }, put = function (i, n) { if (n < 0 || n > 4 || n === d.c[i]) { if (n !== d.c[i]) sound('no'); return; } home(); sound(n > d.c[i] ? 'pop' : 'tick'); d.c = d.c.map(function (v, j) { return j === i ? n : v; }); d.moved = true; fx.boom(st, 'dust', TX[i], Y1 + Math.max(0, n - 1) * RH + 5, { n: 4, size: 0.6, colors: ['#ffe08a', '#ffffff'] }); };
-    var hots = TX.map(function (x, i) { return K.hot(X, 'c' + i, x, 32, 16, 10, 'One more pot under tap ' + (i + 1), function () { put(i, d.c[i] >= 4 ? 0 : d.c[i] + 1); }); });
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), TX = [15, 38.300, 61.700, 85], Y1 = 42.500, MOST = Math.max(4, r.p), RH = r.p > 4 ? 9 : 11.200, PK = r.p > 4 ? 0.8 : 1, run = null, stop = null, live = function () { return X.started() && !X.won(); }, SX = function (k) { return 20 + k * 60 / (r.stops.length - 1); };
+    var home = function () { if (stop) stop(); stop = null; run = null; }, put = function (i, n) { if (n < 0 || n > MOST || n === d.c[i]) { if (n !== d.c[i]) sound('no'); return; } home(); sound(n > d.c[i] ? 'pop' : 'tick'); d.c = d.c.map(function (v, j) { return j === i ? n : v; }); d.moved = true; fx.boom(st, 'dust', TX[i], Y1 + Math.max(0, n - 1) * RH + 5, { n: 4, size: 0.6, colors: ['#ffe08a', '#ffffff'] }); };
+    var hots = TX.map(function (x, i) { return K.hot(X, 'c' + i, x, 32, 16, 10, 'One more pot under tap ' + (i + 1), function () { put(i, d.c[i] >= MOST ? 0 : d.c[i] + 1); }); });
     // pull a chain down or push it up. A tap under a chain adds one, a tap on a pot takes it off with all that hang under it
     var col = 0, from = 0, y0 = 0, went = false, el = K.touch(st, { x: 3, y: 26.500, w: 94, h: 56, z: 12, on: live, relative: true, start: function (p) { col = TX.map(function (x, i) { return [Math.abs(x - p[0]), i]; }).sort(function (a, b) { return a[0] - b[0]; })[0][1]; from = d.c[col]; y0 = p[1]; went = false; }, value: function () { return d.c[col]; },
-      want: function (x, y) { if (Math.abs(y - y0) > 4) went = true; return went ? Math.max(0, Math.min(4, from + Math.round((y - y0) / RH))) : d.c[col]; }, set: function (v) { put(col, v); X.say(X.askFor()); X.draw(); st.changed(); } });
+      want: function (x, y) { if (Math.abs(y - y0) > 4) went = true; return went ? Math.max(0, Math.min(MOST, from + Math.round((y - y0) / RH))) : d.c[col]; }, set: function (v) { put(col, v); X.say(X.askFor()); X.draw(); st.changed(); } });
     if (el) el.addEventListener('pointerup', function () { if (went || !live()) return; var k = Math.floor((y0 - (Y1 - RH / 2)) / RH) + 1; if (y0 < Y1 - RH / 2 || k > d.c[col]) hots[col].el.click(); else { put(col, k - 1); X.say(X.askFor()); X.draw(); st.changed(); } });
     var size = function (k) { if (k < 0 || k >= r.stops.length) { sound('no'); return false; } home(); d.k = k; d.slid = true; d.moved = true; sound('tick'); return true; };
     X.key('less', '◀', 7.500, 12, false, 'A smaller tub', function () { size(d.k - 1); }, 5.400, 115.500, 12); X.key('more', '▶', 92.500, 12, true, 'A bigger tub', function () { size(d.k + 1); }, 5.400, 115.500, 12);
@@ -137,7 +138,7 @@
       var hold = 'holds ' + fmt(N), hw = hold.length * 2.050 + 4; s += D.rect(50 - hw / 2, by - Math.max(5.600, H * 0.500) - 0.300, hw, 5.800, '#fffdf5', 2, 'stroke="#c78a00" stroke-width=".5"') + K.txt(50, by - Math.max(5.600, H * 0.500) + 3.800, hold, 4, INK);
       // the pots
       TX.forEach(function (x, j) {
-        for (k = 0; k < d.c[j]; k++) { var y = Y1 + k * RH, on = run && t > 0.500 + k * LV, now = on && t < 0.500 + (k + 1) * LV; s += pot(x, y, 1, on, now ? Math.sin(t * 40) * 6 : 0); }
+        for (k = 0; k < d.c[j]; k++) { var y = Y1 + k * RH, on = run && t > 0.500 + k * LV, now = on && t < 0.500 + (k + 1) * LV; s += pot(x, y, PK, on, now ? Math.sin(t * 40) * 6 : 0); }
         if (run) for (k = 0; k <= d.c[j]; k++) { if (!d.c[j]) break; var a0 = (k ? 0.500 + (k - 1) * LV + 0.450 : 0.050), u = (t - a0) / 0.550, m = Math.min(14, r.a * Math.pow(10, k)); if (u > 0 && u < 1.300) for (i = 0; i < m; i++) { var v = u - (i % 5) * 0.070; if (v < 0 || v > 1) continue; var last = k === d.c[j], ya = k ? Y1 + (k - 1) * RH + 4 : 32, yb = last ? by - H * 0.600 : Y1 + k * RH - 3, xa = x + ((i * 37) % 11 - 5) * (k ? 0.750 : 0.200), xb = last ? 50 + ((i * 53) % 21 - 10) * W * 0.040 : x; s += duck(xa + (xb - xa) * (last ? v : 0), ya + (yb - ya) * v * v, 0.550, i % 2); } }
       });
       TX.forEach(function (x, j) { for (k = 0; k < d.c[j]; k++) if (show || (run && t > 0.500 + k * LV + 0.400)) s += badge(x + (j === 3 ? 6.200 : 8.800), Y1 + k * RH + 4.600, r.a * Math.pow(10, k + 1), run ? '#fff1a8' : '#ffffff'); });

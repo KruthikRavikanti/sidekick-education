@@ -57,6 +57,11 @@ def _(w):
         return False
     if not spans or len(spans) > 2 or not any(h for h, _m in spans):
         return False
+    if len(spans) == 2 and re.search(r'\b(?:longer|shorter|more time|less time|longest|shortest)\b', w.text) and re.search(r'\bor\b|\band\b', w.text) and not re.search(r'how (?:much|many)', w.text):   # "Which is longer, 130 minutes or 2 hours?"
+        kid = _spans(w.words)
+        if len(kid) != 1 or kid[0] not in spans: return False
+        other = spans[1 - spans.index(kid[0])]; true, slip = (lambda q: q[0] * 60 + q[1]), (lambda q: q[0] * 100 + q[1]); sign = -1 if re.search(r'shorter|less time|shortest', w.text) else 1
+        return (true(kid[0]) - true(other)) * sign < 0 < (slip(kid[0]) - slip(other)) * sign
     real, made = [h * 60 + m for h, m in spans], [h * 100 + m for h, m in spans]
     answer, kid = _spans(w.answer.casefold()), _spans(w.words)
     right = answer[0][0] * 60 + answer[0][1] if len(answer) == 1 else _one(w.answer)

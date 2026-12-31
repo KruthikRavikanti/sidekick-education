@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "box", naps: [50, 45, 30, 25, 20, 15, 5], hint: "This row is in order, but from long to short. Q1 belongs to the short naps." },
     { alt: [
       { kind: "box", naps: [35, 10, 50, 15, 5, 40, 20] },
-      { kind: "box", naps: [8, 30, 12, 55, 24, 18, 42] },
+      { kind: "box", only: "median", naps: [18, 42, 30, 12, 55, 24, 8, 36, 20] },
       { kind: "box", naps: [25, 45, 5, 15, 60, 30, 10] }
     ] }
   ],

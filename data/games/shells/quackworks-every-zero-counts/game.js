@@ -5,21 +5,23 @@ Sidekick.game(Sidekick.shell({
   title: "Quackworks: Every Zero Counts",
   emoji: "🦆",
   premise: "So many ducks are coming! Every puff of the pump writes one more zero on the Emperor's pool.",
-  outro: "60 is 6 × 10 already. Its own zero counts, and then the zeros of the 100.",
+  outro: "Only the zeros at the end come from times ten. 60 has one, 305 has none.",
   hint: "Look at both numbers. Which zeros are there before you multiply?",
   tag: "only_the_zeros_of_the_power",
   rounds: [
     { job: "pool", of: [60, 100] },
     { job: "pool", of: [470, 100] },
-    { job: "pool", of: [50, 10, 100] },
+    { job: "pool", of: [305, 100], tag: "counts_the_zero_inside", hint: "Is the 0 of 305 at the end, or inside?" },
     { job: "pool", of: [600, 1000] },
     { alt: [
       { job: "pool", of: [80, 1000] },
       { job: "pool", of: [700, 100] },
-      { job: "pool", of: [320, 1000] }
+      { job: "pool", of: [208, 1000], tag: "counts_the_zero_inside" }
     ] }
   ],
   spares: [
+    { job: "pool", of: [50, 10, 100] },
+    { job: "pool", of: [320, 1000] },
     { job: "pool", of: [30, 100] },
     { job: "pool", of: [250, 10] },
     { job: "pool", of: [400, 1000] },

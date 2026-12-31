@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "lights", a: [1, 1], b: [1, -3], rings: { b: [4, 8] }, hint: "Look at both slopes. Do the lights ever get closer?" },
     { alt: [
       { kind: "lights", a: [2, -3], b: [-1, 8], rings: { a: [2, 5], b: [1, 6] }, ask: "Both lights are loose. Aim them, then estimate the solution." },
-      { kind: "lights", a: [3, -6], b: [-1, 7], rings: { a: [2, 4], b: [1, 6] }, ask: "Both lights are loose. Aim them, then estimate the solution." },
+      { kind: "lights", a: [2, -1], b: [2, -5], rings: { a: [2, 4], b: [3, 6] }, ask: "Both lights are loose. Aim them. Is there a solution?" },
       { kind: "lights", a: [2, -4], b: [-1, 9], rings: { a: [3, 6], b: [2, 8] }, ask: "Both lights are loose. Aim them, then estimate the solution." }] }
   ],
   spares: [

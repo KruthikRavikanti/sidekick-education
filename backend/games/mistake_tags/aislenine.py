@@ -37,7 +37,8 @@ def _claim(w):
 def _kid(w):
     """What the child wrote (or said yes to), as (how many letters, plain number)."""
     claim = _claim(w)
-    return _sum(_terms(claim[1])) if claim else _sum(_terms(re.sub(r'^[^=]*=\s*', '', w.words)))
+    wrote = re.sub(r'(?<![\d/.])(\d+) (\d+)/(\d+)(?=\s?[a-z])', lambda m: f'{int(m[1]) * int(m[3]) + int(m[2])}/{m[3]}', re.sub(r'^[^=]*=\s*', '', w.words))   # 5 3/4 y
+    return _sum(_terms(claim[1])) if claim else _sum(_terms(wrote))
 
 
 def _said(w, *pairs):
@@ -82,7 +83,7 @@ def _(w):
 
 def _brackets(w):
     """`5 - 2(x + 3)` gives (5, -2, its terms) and `-2(3x - 4)` gives (0, -2, its terms)."""
-    found = re.finditer(rf'(?:^|[a-z]{{2,}}|\.\s|[:,?"])\s*(?:(-?{_NUMBER})\s?([+-])\s?|(-)\s?)?({_NUMBER})?\s?[*×]?\s?\(([^()]+)\)(?!\s?[-+*/×÷=<>(\d]|\s?[a-z](?![a-z]))', w.text)
+    found = re.finditer(rf'(?:^|[a-z]{{2,}}|\.\s|[:,?"])\s*(?:(-?{_NUMBER})\s?([+-])\s?|(-)\s?)?({_NUMBER})?\s?[*×]?\s?\(([^()]+)\)(?!\s?[-+*/×÷=<>(\d]|\s?[a-z](?![a-z]))', re.sub(r'\s*=\s*[?_\s]*$', '', w.text))
     found = {m[0].strip(' :,?"'): m for m in found}.values()
     front = [m for m in found if m[1]]   # "3 snacks that cost (x + 2) dollars each ... 20 - 3(x + 2)": the whole expression counts
     m = front[0] if len(front) == 1 else next(iter(found)) if len(found) == 1 else None

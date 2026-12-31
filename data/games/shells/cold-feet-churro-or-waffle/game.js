@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "rug", n: 5 },
       { kind: "floor", w: 3, h: 3 },
-      { kind: "rug", n: 7 },
+      { kind: "line", n: 5, for: "milk" },
       { kind: "floor", w: 5, h: 2 }
     ] }
   ],

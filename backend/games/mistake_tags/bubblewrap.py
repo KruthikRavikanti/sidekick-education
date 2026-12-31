@@ -20,7 +20,7 @@ def _missing(w, step):
         return [(v, v - step) for v, cell in zip(full, cells) if cell is None]
     after = re.search(r'\b(?:right |just |next )?after (\d+)\b', w.text)
     named = set(re.findall(r'\b(' + '|'.join(_NAMES) + r')\b', w.text))   # "Write the number seventeen."
-    if len(named) == 1 and re.search(r'\bwrite\b[^.]*\bnumber\b', w.text) and not re.findall(r'\d', w.text):
+    if len(named) == 1 and re.search(r'\bwrite\b[^.]*\b(?:number|digits?)\b', w.text) and not re.findall(r'\d', w.text):
         n = _NAMES[named.pop()]; return [(n, None)] if step == 1 or n % 10 == 0 else []
     if after and len(re.findall(r'\d+', w.text)) == 1: return [(int(after[1]) + step, int(after[1]))]
     return []
@@ -49,7 +49,12 @@ def _ones(w): return [q for q in _missing(w, 1) if 1 <= q[0] <= 20]
 
 
 @rule('skips_a_number')
-def _(w): q = _ones(w); return len(q) == 1 and q[0][1] is not None and _wrote_all(w, [q[0][0]], [q[0][0] + 1])
+def _(w):
+    whole = re.search(r'\bcount (?:on )?from (\d+) to (\d+)\b', w.text)   # count from 14 to 18: one number in the middle is left out
+    if whole and len(re.findall(r'\d+', w.text)) == 2 and 0 < int(whole[1]) < int(whole[2]) <= 20:
+        row, said = list(range(int(whole[1]), int(whole[2]) + 1)), [int(n) for n in re.findall(r'\d+', w.kid)]
+        return len(said) == len(row) - 1 and any(said == row[:i] + row[i + 1:] for i in range(1, len(row) - 1))
+    q = _ones(w); return len(q) == 1 and q[0][1] is not None and _wrote_all(w, [q[0][0]], [q[0][0] + 1])
 
 
 @rule('teen_digits_swapped')

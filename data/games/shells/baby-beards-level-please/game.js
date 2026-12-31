@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "grew", n: 52, d: 20 },
     { kind: "than", n: 64, d: 25, who: 1, find: true },
     { alt: [
-      { kind: "than", n: 45, d: 18, find: true },
+      { kind: "under", n: 45, d: 18, find: true },
       { kind: "than", n: 63, d: 34, who: 1, find: true },
       { kind: "than", n: 58, d: 22, find: true }
     ] }

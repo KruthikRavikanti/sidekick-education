@@ -16,10 +16,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { pull: 8, rivals: [6, 3], trap: 2 },
       { pull: 8, rivals: [2, 5], trap: 1 },
-      { pull: 8, rivals: [4, 3], trap: 2 }
+      { pull: 8, rivals: [5], under: true, trap: 6 }
     ] }
   ],
   spares: [
+    { pull: 8, rivals: [4, 3], trap: 2 },
     { pull: 8, rivals: [5], trap: 4 },
     { podium: ["5/6", "2/6", "3/6"], hint: "Same size parts. Who has the most of them?" },
     { pull: 6, rivals: [2], trap: 1 },

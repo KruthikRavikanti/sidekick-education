@@ -23,11 +23,12 @@ Sidekick.game(Sidekick.shell({
       hint: "The soup is there already. Now it has to be split." },
     { alt: [
       { each: [6, 3, 4], ask: "6 cold knights drink {3/4} liter each. How much do they drink?" },
-      { each: [4, 4, 5], ask: "4 knights pack {4/5} liter each for a trip. How much soup is that?" },
+      { mix: [5, 2, 3], ask: "Chili has 5 liters. A knight adds {2/3} liter of milk. How much now?" },
       { each: [5, 5, 6], ask: "5 hungry knights slurp {5/6} liter each. How much soup is gone?" }
     ] }
   ],
   spares: [
+    { each: [4, 4, 5], ask: "4 knights pack {4/5} liter each for a trip. How much soup is that?" },
     { each: [3, 2, 5], ask: "3 knights sip {2/5} liter each. How much soup do they sip?" },
     { each: [6, 2, 3], ask: "6 knights win {2/3} liter of soup each. How much soup is that?" },
     { mix: [3, 2, 5], ask: "Chili has 3 liters. He adds {2/5} liter of cream. How much now?" },

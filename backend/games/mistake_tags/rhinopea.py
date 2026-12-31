@@ -27,6 +27,9 @@ def _(w):
     if not q or 0 in q or not re.search(r'\bcheck|\badd|plus', w.text):
         return False
     whole, parts = q[0], set(q[1:]) - {q[0]}
+    if re.search(rf'\badd {q[2]} ?\+ ?_+|\b{q[2]} ?\+ ?_+ ?= ?_+', w.text): return w.k == whole and w.right in (None, q[1])   # to check it, add 41 + ___
+    two = re.fullmatch(r'\W*(\d+) and (\d+)\W*', w.words)
+    if two and re.search(r'\bwhat two numbers\b', w.text): return whole in (int(two[1]), int(two[2])) and bool({int(two[1]), int(two[2])} & parts)
     for a, b in re.findall(r'(\d+) ?\+ ?(\d+)', w.words):
         pair = (int(a), int(b))
         if whole in pair and (pair[0] if pair[1] == whole else pair[1]) in parts:

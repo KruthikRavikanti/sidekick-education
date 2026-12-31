@@ -51,6 +51,8 @@ def _(w):
 
 @rule('reads_tens_chunk_as_ones')
 def _(w):
+    digit = re.search(r'\bdigit (\d) (?:of|in) the quotient\b[^?]*\b(?:groups|stands? for|worth|mean)', w.text)
+    if digit: return w.right == 10 * int(digit[1]) and w.k == int(digit[1])
     q = division(w)
     if not q or not 10 < q[2] < 100 or q[2] % 10 == 0:
         return False

@@ -97,6 +97,7 @@ def _(w):
 def _(w):
     got = _read(w)
     if not got:   # the spots on the axis are named in the problem: "one line meets the x-axis at (1, 0)"
+        if re.search(r'\bsolution\b.*\b(?:meets?|cross(?:es)?|hits?|touch(?:es)?) the x-axis', w.text) and not _PAIR.search(w.text): return w.yes and bool(re.match(r'(?:no|false)\b', w.answer.casefold()))   # Is the solution where each line meets the x-axis? yes
         named, said, key = [(_value(a), _value(b)) for a, b in _PAIR.findall(w.text)], _pairs(w), _PAIR.findall(w.answer)
         axis = [p for p in named if p[1] == 0]
         return 'axis' in w.text and bool(axis) and len(key) == 1 and _value(key[0][1]) != 0 and len(said) > 0 and all(p in axis for p in said)

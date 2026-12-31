@@ -57,6 +57,24 @@
      "child": "3, 1, 2",
      "answer": "9, 4, 7",
      "check": ""
+    },
+    {
+     "problem": "You make a bar graph for 3, 5, 6 and 9 votes. What numbers do you write along the side?",
+     "child": "3, 5, 6, 9",
+     "answer": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9",
+     "check": ""
+    },
+    {
+     "problem": "Trees: oak 5, elm 7, fir 9. How many lines up from 0 does the fir bar go?",
+     "child": "3",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "True or false? You can skip 4 on the side of a bar graph when nothing has 4 votes.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
     }
    ]
   }
@@ -125,6 +143,12 @@
      "child": "11",
      "answer": "3",
      "check": "7 - 4 = 3"
+    },
+    {
+     "problem": "There were 9 rainy days and 3 snowy days. How many more rainy days were there?",
+     "child": "12",
+     "answer": "6",
+     "check": "9 - 3 = 6"
     }
    ]
   }

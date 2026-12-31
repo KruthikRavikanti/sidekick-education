@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { at: [5, 3], to: 3, hint: "One whole goes from 0 to 1. Then ride 5 parts." },
     { jump: [7, 4], to: 3, hint: "Four fourths make 1. Is 7 fourths more than that?" },
     { at: [3, 4], to: 2, hint: "Three fourths is not a whole yet. Where is 1?" },
-    { alt: [{ at: [5, 2], to: 3 }, { at: [8, 3], to: 3 }, { at: [7, 6], to: 2 }] }
+    { alt: [{ at: [5, 2], to: 3 }, { at: [8, 3], to: 3 }, { at: [4, 5], to: 2 }] }
   ],
   spares: [
     { at: [3, 2], to: 2, hint: "One whole goes from 0 to 1. Then ride 3 parts." },

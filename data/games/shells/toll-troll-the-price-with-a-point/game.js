@@ -14,9 +14,9 @@ Sidekick.game(Sidekick.shell({
     { kind: "tag", num: 14, den: 100, trap: [14, 1, 0], who: "🐐" },
     { kind: "tag", num: 20, den: 100, trap: [20, 1, 0], who: "🦆" },
     { alt: [
-      { kind: "tag", num: 17, den: 100, trap: [17, 1, 0], who: "🐢" },
-      { kind: "tag", num: 13, den: 100, trap: [13, 1, 0], who: "🐢" },
-      { kind: "tag", num: 18, den: 100, trap: [18, 1, 0], who: "🐢" }
+      { kind: "tag", num: 9, den: 100, trap: [9, 1, 0], who: "🐢" },
+      { kind: "tag", num: 36, den: 100, trap: [36, 1, 0], who: "🐢" },
+      { kind: "tag", num: 7, den: 10, trap: [7, 1, 0], who: "🐢" }
     ] }
   ],
   spares: [

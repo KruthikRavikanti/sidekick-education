@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "about", sum: "5 × 19 + 48", easy: "5 × 20 + 50", about: 150, step: 50, max: 300, claims: [143, 245, 72], ask: "5 packs of 19 cards and 48 more. Who is near?" },
     { alt: [
       { kind: "about", sum: "3 × 98 + 305", easy: "3 × 100 + 300", about: 600, step: 100, max: 1000, claims: [599, 406, 600], ask: "3 jars of 98 beads and 305 more. Who is near?" },
-      { kind: "about", sum: "907 − 2 × 98", easy: "900 − 2 × 100", about: 700, step: 100, max: 1000, claims: [711, 809, 700], ask: "907 stamps. Ben gives away 2 packs of 98. Who is near?" },
+      { kind: "about", sum: "907 − 2 × 98", easy: "900 − 2 × 100", about: 700, step: 100, max: 1000, claims: [711, 809, 415], ask: "907 stamps. Ben gives away 2 packs of 98. Who is near?" },
       { kind: "about", sum: "6 × 49 − 95", easy: "6 × 50 − 100", about: 200, step: 100, max: 1000, claims: [389, 199, 200], ask: "6 boxes of 49 eggs. 95 eggs break. Who is near?" }
     ] }
   ],

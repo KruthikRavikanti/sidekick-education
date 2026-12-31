@@ -7,12 +7,13 @@ from backend.games.mistakes import rule
 def ten(w, way):
     """The number a problem starts with when it asks for 10 more (way '+') or 10 less (way '-') than one two-digit number. Else None."""
     text = re.sub(r'^\s*\d+[.)]\s+', '', w.text); text = re.sub(r'\bten\b', '10', text); text = re.sub(r'\b(?:1|one|a) 10\b', '10', text)
+    if re.search(r'\bhundreds? chart\b', text): text = re.sub(r'\bdown (?:one|1) row\b', 'add 10', re.sub(r'\bup (?:one|1) row\b', 'take away 10', text))   # one row of the chart is ten
     numbers = [int(x) for x in re.findall(r'(?<![\d.,/])\d+(?![\d/]|[.,]\d)', text)]
     if len(numbers) != 2 or 10 not in numbers or re.search(r'10s\b|\btens\b|each|times|groups|how many (?:more|fewer|less)', text):
         return None
     n = numbers[1] if numbers[0] == 10 else numbers[0]
-    more = re.search(r'\b10 (?:more|greater|bigger)\b|\+|\b(?:add|adds|plus|gets|finds|buys|come|comes|join|joins)\b', text)
-    less = re.search(r'\b10 (?:less|fewer|smaller)\b|(?<=\d) ?- ?(?=\d)|\b(?:minus|subtract|take away|takes away|takes|gives|eats|loses|leave|leaves)\b', text)
+    more = re.search(r'\b10 (?:more|greater|bigger)\b|\+|\b(?:add|adds|plus|gets|got|finds|found|buys|bought|come|comes|join|joins)\b', text)
+    less = re.search(r'\b10 (?:less|fewer|smaller)\b|(?<=\d) ?- ?(?=\d)|\b(?:minus|subtract|take away|takes away|takes|gives|gave|eats|ate|loses|lost|sold|used|leave|leaves)\b', text)
     if bool(more) == bool(less) or bool(more) != (way == '+') or not 10 < n < 100:
         return None
     if re.search(r'(?<!\d)10 ?- ?\d', text) or (w.right is not None and w.right != n + (10 if way == '+' else -10)):

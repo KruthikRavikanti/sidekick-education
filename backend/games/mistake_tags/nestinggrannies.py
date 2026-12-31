@@ -24,6 +24,8 @@ def _rule(w):
 def _back(w):
     """The rule of a table, also when it takes away: ('-', 5) for `subtract 5`. `3 times as big` is × 3."""
     text = re.sub(r'\b(' + '|'.join(_WORDS) + r')\b', lambda m: str(_WORDS[m[1]]), w.text)
+    share = re.findall(r'\bdivid(?:e|ed|ing)(?: it)? by ?(\d+)|÷ ?(\d+)', text)
+    if len(set(share)) == 1 and not re.search(r'multipl|\badd|\bplus|times|subtract|minus|[×*+]', text): return '÷', int(max(share[0]))
     less = re.findall(r'(?:\bsubtract(?:ing)?|\btake away|\bminus) ?(\d+)', text); big = re.findall(r'\b(\d+) times as (?:big|many|much|large|long)\b', text)
     if len(set(less)) == 1 and not re.search(r'multipl|\badd|\bplus|divid|times|[×*÷+]', text): return '-', int(less[0])
     if len(set(big)) == 1 and not re.search(r'multipl|\badd|\bplus|divid|subtract|minus|[×*÷+]', text): return '×', int(big[0])
@@ -82,8 +84,8 @@ def _(w):
     n = found[1]
     slip, right = _run(start, max(len(said) + 1, 2), lambda v: v + n), _run(start, max(len(said) + 1, 2), lambda v: v * n)
     if len(said) == 1:   # `What is the 3rd number?`, `What comes next?`
-        m = re.search(r'\b(\d+)(?:st|nd|rd|th) (?:number|term)', w.text)
-        place = int(m[1]) if m else 2 if re.search(r'next number|comes next', w.text) else 0
+        m = re.search(r'\b(?:(\d+)(?:st|nd|rd|th)|(second|third|fourth|fifth|sixth)) (?:number|term)', w.text)
+        place = (int(m[1]) if m[1] else 2 + ['second', 'third', 'fourth', 'fifth', 'sixth'].index(m[2])) if m else 2 if re.search(r'next number|comes next', w.text) else 0
         return 2 <= place <= 12 and w.says(_run(start, place, lambda v: v + n)[-1]) and w.k != _run(start, place, lambda v: v * n)[-1]
     return (said == slip[1:] and slip != right) or (said == slip[:len(said)] and said != right[:len(said)])
 
@@ -103,6 +105,9 @@ def _(w):
     if not found or not given:
         return False
     (sign, n), (side, v) = found, given
+    if sign == '÷':
+        right, slip = (Fraction(v * n), Fraction(v, n)) if side == 'out' else (Fraction(v, n), Fraction(v * n))
+        return w.k not in (n, v) and w.right in (None, right) and w.says(slip)
     if sign == '-':
         right, slip = (v + n, v - n) if side == 'out' else (v - n, v + n)
         return w.k not in (n, v) and w.right in (None, right) and w.says(Fraction(slip))

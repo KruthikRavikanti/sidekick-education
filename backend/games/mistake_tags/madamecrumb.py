@@ -12,6 +12,7 @@ def _numbers(text): return {v.replace(',', '').rstrip() for v in re.findall(_NUM
 
 @rule('big_group_is_enough')
 def _(w):
+    if re.search(r'\bfalse\b', w.text) and re.search(r'\b(?:a lot of|many|large|big|enough) (?:people|students|sample)|\bbig(?:ger)? sample|\blarge(?:r)? sample', w.text) and re.search(r'\balways\b', w.text) and re.match(r'\s*false\b', w.answer, re.I): return w.yes   # a big sample is always a good one
     if not _NO.search(w.answer) or not w.yes or re.search(r'\brandom', w.text) or not re.search(r'\b(?:only|just)\b', w.text): return False
     reason = re.sub(r'^\s*(?:yes|yep|true)\b', '', w.words)
     return bool(re.search(r'\b(?:a lot|lots|many|enough|big|large|plenty|so much)\b', reason)) and not re.search(r"\bnot\b|n't\b", reason)

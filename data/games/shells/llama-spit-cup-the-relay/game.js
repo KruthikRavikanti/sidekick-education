@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "relay", set: "1/8 1/4 1/4 3/4 3/4", marks: "x" },
       { kind: "relay", set: "1/4 1/4 1/4 3/8 3/8 3/4", marks: "x" },
-      { kind: "relay", set: "1/8 1/8 1/2 1/2 1/2 3/4", marks: "x" }
+      { kind: "relay", set: "1/8 1/8 1/2 1/2 1/2 3/4", marks: "x", sits: "right" }
     ] }
   ],
   spares: [

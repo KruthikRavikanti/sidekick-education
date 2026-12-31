@@ -50,10 +50,12 @@ def _times(text, small, big):
 
 @rule('sets_up_backwards')
 def _(w):
-    q = _story(w)
-    if not q or not (_value(w.answer) == q[1] - q[0] or _writes(w.answer, *q)) or not re.search(r'\bnow\b|\bin the end\b|\bthen (?:has|had|have|there)\b|\bafter that\b|\bends? up\b', w.text): return False
+    q = _story(w); more = bool(re.search(r'\bcosts? \$?\d+(?:\.\d+)? more than\b', w.text)) and _value(w.answer) is not None
+    if q and more and _writes(w.answer, *q):   # the shirt costs $12 more than the hat: 12 + 33 = h
+        return bool(re.fullmatch(rf'(?:{q[0]}\+{q[1]}|{q[1]}\+{q[0]})=[a-z]|[a-z]=(?:{q[0]}\+{q[1]}|{q[1]}\+{q[0]})', re.sub(r'[\s$]', '', w.words)))
+    if not q or not (_value(w.answer) == q[1] - q[0] or _writes(w.answer, *q)) or not re.search(r'\bin all\b|\baltogether\b|\bnow\b|\bin the end\b|\bthen (?:has|had|have|there)\b|\bafter that\b|\bends? up\b', w.text): return False
     if re.search(r'\b(?:spen[dt]s?|los[et]s?|gave|gives|sold|sells|ate|eats|used|uses|left)\b', w.text): return False
-    kid = re.sub(r'[\s$]', '', w.words); turned = rf'(?:{q[0]}\+{q[1]}|{q[1]}\+{q[0]})=(?:[a-z]|{q[0] + q[1]})'
+    kid = re.sub(r'[\s$]', '', w.words); turned = rf'(?:{q[0]}\+{q[1]}|{q[1]}\+{q[0]})=(?:[a-z]|{q[0] + q[1]})|[a-z]=(?:{q[0]}\+{q[1]}|{q[1]}\+{q[0]})'
     return _value(w.kid) == q[0] + q[1] or bool(re.fullmatch(turned, kid))
 
 

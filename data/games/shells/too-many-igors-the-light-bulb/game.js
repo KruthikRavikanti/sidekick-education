@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "pull", pow: [4, 3] },
       { kind: "pull", pow: [3, 4] },
-      { kind: "pull", pow: [6, 2] }
+      { kind: "write", pow: [7, 4], hint: "Count the 7s, not the signs between them." }
     ] }
   ],
   spares: [

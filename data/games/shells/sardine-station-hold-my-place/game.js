@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "rush", fish: 1080, tin: 36 },
     { alt: [
       { kind: "rush", fish: 2898, tin: 14 },
-      { kind: "rush", fish: 4860, tin: 45 },
+      { kind: "rush", fish: 1152, tin: 48, tag: "zero_where_no_place_is_empty" },
       { kind: "rush", fish: 7000, tin: 35 }
     ] }
   ],

@@ -20,9 +20,15 @@ def _chance(w):
     return bool(re.search(_ASKS, w.text)) and w.right is not None and 0 < w.right < 1 and w.k is not None and '%' not in w.answer
 
 
+def _equal_parts(w):
+    """One plain chance on a die or a spinner with equal parts, and no two or more things are asked."""
+    return _chance(w) and bool(re.search(r'\b(?:die|number cube|equal (?:parts|sections)|same.size)\b', w.text)) and not re.search(r'\beven\b|\bodd\b|\bor\b|\bnot\b|\btwice\b|\bhalf\b', w.text)
+
+
 @rule('assumes_equal_chances')
 def _(w):
     kinds = _amounts(w)
+    if not kinds and _equal_parts(w): return 0 < w.right < 1 and w.right not in (Fraction(1, 2), Fraction(1, 3)) and bool(re.fullmatch(r'1/2|50 ?%|0?\.50?|50.50', w.words.strip()))
     if not kinds or not re.search(_ASKS, w.text) or not 0 < w.right < 1: return False
     half = Fraction(1, 2); said = half if re.search(r'^(?:50 ?%|0\.50?|fifty.fifty|50.50)', w.words) else w.k
     rest = w.right / (1 - w.right)
@@ -35,7 +41,8 @@ def _(w):
     if not _chance(w): return False
     kinds, rest = _amounts(w), w.right / (1 - w.right)
     equal = re.search(r'\b(?:die|dice|number cube|equal|same.size|fair|numbered)\b', w.text)
-    if not kinds and not equal: return False
+    some = re.search(r'(?<![\d./])(\d+) (?:[a-z]+ )?(?:tickets?|names?|cards?|marbles?|tiles?|balls?|pens?|socks?|coins?|cookies|candies|kids|students|songs|shirts)\b[^?]*?(?<![\d./])(\d+) (?:of (?:them|the)\b|(?:are|is|win|have)\b)', w.text)   # 20 tickets, 6 of them win
+    if not kinds and not equal and not (some and int(some[1]) and w.right == Fraction(int(some[2]), int(some[1]))): return False
     if re.search(r'\btwice\b|\btwo (?:dice|coins|cubes|spins)\b|\bnot\b|\btimes\b', w.text): return False
     other = [Fraction(x, sum(kinds)) for x in kinds] if kinds else [1 - w.right]
     return rest not in other + [Fraction(1, 2), Fraction(1)] + ([Fraction(1, len(kinds))] if kinds else []) and w.says(rest)   # 1/2 and 1/3 can also be 'one of the colors'
@@ -51,14 +58,16 @@ def _verdict(text):
 
 def _asked(w):
     """What a plain yes would mean: 'unfair' for 'Is the die unfair?', 'fair' for 'Is the coin fair?'."""
+    told = re.search(r'\btrue or false\b', w.text) and re.search(r'\b(?:unfair|not (?:a )?fair|loaded|rigged|biased)\b', w.text)   # "... so it is probably not a fair coin."
+    if told and re.search(r'\d', w.text): return 'unfair'
     question = [s for s in re.split(r'(?<=[.?!]) ', w.text) if s.endswith('?')]
     if not question or not re.search(r'\b\d+|never', w.text): return None
     q = question[-1]
-    return 'unfair' if re.search(r'\bunfair|\bbroken|\bloaded|\brigged|\bbiased|\bnot (?:a )?fair', q) else 'fair' if re.search(r'\bfair\b', q) else None
+    return 'unfair' if re.search(r'\bunfair|\bbroken|\bloaded|\brigged|\bbiased|\bnot (?:a )?fair|\bsomething (?:is )?(?:probably |maybe )?(?:wrong|off|strange)\b|\bsuspicious', q) else 'fair' if re.search(r'\bfair\b', q) else None
 
 
 def _says(text, asked):
-    text = text.casefold().strip(); no, yes = re.match(r"(?:no|nope|not)\b", text), re.match(r'(?:yes|yep|probably|likely|true)\b', text)
+    text = text.casefold().strip(); no, yes = re.match(r"(?:no|nope|not|false)\b", text), re.match(r'(?:yes|yep|probably|likely|true)\b', text)
     if no: return 'fair' if asked == 'unfair' else 'unfair'
     if yes: return asked
     return _verdict(text)
@@ -66,10 +75,13 @@ def _says(text, asked):
 
 def _pair(w):
     asked = _asked(w)
+    if not asked and re.search(r'\bluck\b', w.text) and re.search(r'\b(?:not (?:a )?fair|unfair|loaded|rigged|biased)\b', w.text) and re.search(r'\d', w.text): return _verdict(w.kid), _verdict(w.answer)   # "just luck, or probably not fair?"
     return (_says(w.kid, asked), _says(w.answer, asked)) if asked else (None, None)
 
 
 @rule('any_difference_is_broken')
-def _(w): return _pair(w) == ('unfair', 'fair')
+def _(w):
+    if re.search(r'\bfair\b[^.?]*\b(?:must|will always|has to|always)\b[^.?]*\bexactly \d+', w.text): return w.yes and re.match(r'(?:false|no)\b', w.answer.casefold()) is not None
+    return _pair(w) == ('unfair', 'fair')
 @rule('luck_explains_everything')
 def _(w): return _pair(w) == ('fair', 'unfair')

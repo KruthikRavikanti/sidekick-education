@@ -16,10 +16,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "more", graph: { cow: 3, hen: 5, bear: 8, duck: 6 }, big: "bear", small: "cow" },
       { kind: "more", graph: { mouse: 9, sheep: 4, frog: 7, cat: 2 }, big: "mouse", small: "cat" },
-      { kind: "more", graph: { pig: 5, dog: 1, cow: 9, hen: 3 }, big: "cow", small: "dog" }
+      { kind: "both", graph: { cow: 7, hen: 2, duck: 4 }, of: ["cow", "duck"], tag: "takes_away_to_put_together" }
     ] }
   ],
   spares: [
+    { kind: "more", graph: { pig: 5, dog: 1, cow: 9, hen: 3 }, big: "cow", small: "dog" },
     { kind: "more", graph: { sheep: 4, bear: 5, dog: 2 }, big: "bear", small: "sheep" },
     { kind: "more", graph: { frog: 8, pig: 6, mouse: 3 }, big: "frog", small: "pig", few: true },
     { kind: "both", graph: { hen: 5, cow: 6, cat: 2 }, of: ["cow", "hen"], tag: "takes_away_to_put_together" },

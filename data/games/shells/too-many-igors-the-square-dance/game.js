@@ -15,8 +15,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "ball", teams: [4, 2], says: "each", tag: "exponent_after_the_rest", hint: "The same numbers, but no brackets. Count the small 2s." },
     { alt: [
       { kind: "ball", teams: [3, 4], says: "whole" },
-      { kind: "ball", teams: [1, 3], says: "whole" },
-      { kind: "ball", teams: [2, 1], says: "whole" }
+      { kind: "ball", teams: [6, 2], says: "whole" },
+      { kind: "ball", teams: [4, 3], says: "each", tag: "exponent_after_the_rest" }
     ] }
   ],
   spares: [
@@ -24,7 +24,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "ball", teams: [5, 1], says: "whole" },
     { kind: "ball", teams: [2, 5], says: "whole" },
     { kind: "ball", teams: [1, 4], says: "one", tag: "exponent_after_the_rest" },
-    { kind: "ball", teams: [4, 3], says: "one", tag: "exponent_after_the_rest" },
+    { kind: "ball", teams: [5, 3], says: "one", tag: "exponent_after_the_rest" },
     { kind: "ball", teams: [1, 3], says: "each", tag: "exponent_after_the_rest" },
     { kind: "ball", teams: [2, 3], says: "each", tag: "exponent_after_the_rest" }
   ]

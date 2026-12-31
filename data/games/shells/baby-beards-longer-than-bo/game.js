@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "longer", a: 36, d: 28 },
     { alt: [
       { kind: "longer", a: 47, d: 26 },
-      { kind: "longer", a: 29, d: 34 },
+      { kind: "shorter", a: 64, d: 27 },
       { kind: "longer", a: 38, d: 45 }
     ] }
   ],

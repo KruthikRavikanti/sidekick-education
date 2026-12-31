@@ -75,6 +75,12 @@
      "child": "-3 1/4",
      "answer": "-4 3/4",
      "check": ""
+    },
+    {
+     "problem": "The temperature is 3 degrees. It drops 5 1/2 degrees. What is the temperature now?",
+     "child": "-1 1/2",
+     "answer": "-2 1/2",
+     "check": "3 - 5 1/2 = -2 1/2"
     }
    ]
   }

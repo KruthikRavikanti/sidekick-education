@@ -31,8 +31,10 @@ def equation(w):
     """`5x - 3 = 2x + 9` in the problem: (5, -3, 2, 9). None when there is none, two of them, two letters or several x-terms on one side."""
     found = []
     text = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', w.text)
-    for m in re.finditer(r'(?:(?<=^)|(?<=[ :"(]))([-\da-z(][-+*/().\da-z ]*?) ?= ?([-\da-z(][-+*/().\da-z ]*?)(?=[.,;?!"]?(?:$|\s(?![-+*/=])|["]))', text):
+    for m in re.finditer(r'(?:(?<=^)|(?<=[ :"(]))([-\da-z(][-+*/().\da-z ]*?) ?= ?([-\da-z(][-+*/().\da-z ]*?)(?=\)?[.,;?!"]?(?:$|\s(?![-+*/=])|["]))', text):
         left, right = m[1], m[2]
+        if left.startswith('(') and ')' not in left:   # the whole equation stands in brackets
+            left = left[1:]
         while left and _side(left) is None and ' ' in left:   # "solve 5x - 3": words before the equation
             left = left.split(' ', 1)[1]
         rest, more = text[m.start(2):], None
@@ -81,6 +83,8 @@ def _(w):
     if not q:
         return False
     a, b, c, d, right = q
+    wrote, key = _side(w.words.replace('×', '*')) if re.search(r'[a-z]', w.words) and '=' not in w.words else None, _side(w.answer.casefold())   # "take 4x off both sides: ____ = 14", and that side is as it was
+    if wrote and key and key[2]: return (wrote[0], wrote[1]) == ((a, b) if a > c else (c, d)) and (key[0], key[1]) == ((a - c, b) if a > c else (c - a, d))
     made = (d - b) / a if a > c else (b - d) / c   # the smaller x-term is gone from its own side, and nothing happened on the other
     return said(w) == made != right
 

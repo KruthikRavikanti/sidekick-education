@@ -16,7 +16,7 @@ def _only(text):
 def _data(w):
     """(the numbers, their mean) when the problem gives a list of three or more and asks for its mean, or to share it out. Else None."""
     text = re.sub(r'^\s*\d+[.)]\s+', '', w.text)
-    if not re.search(r'\bmean\b|\baverage\b|every ?\w* (?:has|gets|have|get) the same (?:number|amount)|every \w+ has the same|share(?:d)? (?:them |it )?(?:out )?equally', text) or re.search(r'\bmatch\b|\bmedian\b|\bmode\b|\brange\b|deviation|frequency|\btimes\b|%', text):
+    if not re.search(r'\bmean\b|\baverage\b|every ?\w* (?:has|gets|have|get) the same (?:number|amount)|every ?\w+ (?:has|gets) the same|share(?:d)? (?:them |it )?(?:out )?equally', text) or re.search(r'\bmatch\b|\bmedian\b|\bmode\b|\brange\b|deviation|frequency|\btimes\b|%', text):
         return None
     lists = re.findall(rf'(?:{_NUM})(?:(?:, and |, | and )(?:{_NUM})){{2,}}', text)
     if len(lists) == 1:
@@ -50,6 +50,8 @@ def _common(data):
 
 @rule('mean_as_most_common')
 def _(w):
+    if re.search(r'true or false', w.text) and re.search(r'\bmean\b[^?]*\b(?:is|are) (?:the )?most common\b|\bmean\b[^?]*\bmost common (?:score|number|value|one)?\b', w.text) and not re.search(r'\bnot\b', w.text) and re.search(r'^false\b', w.answer.casefold()):
+        return w.yes
     if re.search(r'\bmean\b.*(?:most|usually|exactly|common)', w.text) and re.search(r'^(?:does|do|did|is|are|can)\b|[.?!] (?:does|do|did|is it|are)\b', w.text) and re.search(r'^no\b', w.answer.casefold()):
         return w.yes
     if re.search(r'most common|most often', w.text) and re.search(r'^(?:the )?mode\b', w.answer.casefold()):

@@ -2962,7 +2962,8 @@
    "swipe",
    "add-one",
    "flip",
-   "group"
+   "group",
+   "match"
   ],
   "models": [
    "array",
@@ -3038,6 +3039,30 @@
     "actions": [
      "swipe",
      "flip",
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "equation"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "signs": {
+    "does": "A tower lies in 4 rows of 6. Drag the old sign that helps, 6 × 4 = 24, to it, then slide out the ice creams.",
+    "keys": [
+     "kind",
+     "from",
+     "old",
+     "towel"
+    ],
+    "actions": [
+     "match",
+     "drag",
      "add-one"
     ],
     "models": [
@@ -5429,7 +5454,7 @@
   ],
   "shows": "A power is one number multiplied again and again, and the small number belongs only to what it stands on.",
   "bestFor": "what an exponent counts, and brackets with a power",
-  "notFor": "fractions or decimals as a base, over 260 helpers, powers of ten, letters",
+  "notFor": "fractions or decimals as a base, letters, a minus in the brackets, brackets over 10, powers over 10,000",
   "swap": {
    "numbers": true,
    "story": false,
@@ -6532,7 +6557,7 @@
   ],
   "shows": "The water line is the x-axis, the tower is the y-axis, and every pair counts from their corner.",
   "bestFor": "ordered pairs, the axes and the origin in the first quadrant",
-  "notFor": "negative numbers, numbers over 8, fractions, scales that skip",
+  "notFor": "negative numbers, points past 10 across or 8 up, fractions, scales that skip",
   "swap": {
    "numbers": true,
    "story": true,
@@ -6870,7 +6895,7 @@
    "ladder"
   ],
   "shows": "Whole numbers and mixed numbers as equal slices of cheese, always drawn to scale.",
-  "bestFor": "mixed numbers, whole numbers as fractions, a number times a fraction",
+  "bestFor": "mixed numbers, whole numbers as fractions, a number times a fraction, slices with bottom numbers from 2 to 8",
   "notFor": "unlike bottoms, bottoms over 8, more than 45 slices, dividing fractions",
   "swap": {
    "numbers": true,
@@ -6926,9 +6951,11 @@
     ]
    },
    "hop": {
-    "does": "Slide a pillow to where a mouse lands after equal jumps of a fraction of a mile, then watch him jump.",
+    "does": "Slide a pillow to where a mouse lands after equal jumps of 2/5 or 2 1/2 miles, then watch him jump.",
     "keys": [
-     "hop"
+     "hop",
+     "laid",
+     "whole"
     ],
     "actions": [
      "slide",
@@ -7286,7 +7313,7 @@
   ],
   "shows": "Together means end to end; how many more means side by side, and the bit between them is the answer.",
   "bestFor": "choosing add or subtract in one-step stories, compare stories, lengths",
-  "notFor": "sums over 100, two-step stories, fractions, two equal numbers",
+  "notFor": "answers over 100, two-step stories, fractions, two equal numbers",
   "swap": {
    "numbers": true,
    "story": true,
@@ -8347,8 +8374,8 @@
    "wave of ducks"
   ],
   "shows": "Ten times, and ten times again, multiplies. Three tens side by side only add. Every zero is one more times ten.",
-  "bestFor": "powers of ten with exponents, zeros in products like 60 × 100",
-  "notFor": "decimals, dividing, exponents over 4, bases other than ten, more than 6 zeros",
+  "bestFor": "powers of ten up to 10⁵, a digit times a power of ten, zeros in products, also with a 0 inside (305 × 100)",
+  "notFor": "decimals, dividing, exponents over 5, bases other than ten, more than 6 zeros",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9657,7 +9684,7 @@
   ],
   "shows": "Putting together, copying the same amount and sharing fairly look different, even with the same numbers.",
   "bestFor": "choosing the operation in fraction stories, sharing equally as dividing",
-  "notFor": "more than 6 knights, over 7 liters, bottoms over 6, taking away a fraction",
+  "notFor": "more than 8 knights, over 7 liters, bottoms over 8, taking away a fraction",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9740,7 +9767,8 @@
     "keys": [
      "feast",
      "gulp",
-     "ask"
+     "ask",
+     "line"
     ],
     "actions": [
      "drag",
@@ -9785,10 +9813,11 @@
     ]
    },
    "feast": {
-    "does": "Hand out one liter jugs until every knight has the same and all the soup is gone.",
+    "does": "Hand out one liter jugs until every knight has the same and all the soup is gone. With line: true the child first says with a red line how much each will get.",
     "keys": [
      "feast",
-     "ask"
+     "ask",
+     "line"
     ],
     "actions": [
      "drag",
@@ -10995,7 +11024,7 @@
   ],
   "shows": "One minus sign turns the answer around, two turn it back, and an outside number goes to every part.",
   "bestFor": "signs of products, and a negative number before brackets",
-  "notFor": "answers over 24, letters, quarters or thirds, adding without multiplying",
+  "notFor": "answers over 96, both numbers over 12, sums in brackets over 14, letters, quarters or thirds, adding without multiplying",
   "swap": {
    "numbers": true,
    "story": false,
@@ -11131,7 +11160,7 @@
   ],
   "shows": "The minus counts for the whole mixed number, and a distance on one side of 0 never passes 0.",
   "bestFor": "sums of signed fractions and decimals, distance between two signed numbers",
-  "notFor": "levels beyond -4 to 2, tenths, fifths or sixths, multiplying",
+  "notFor": "sums that end above 0, levels beyond -6 to 4, distances over 44, tenths, fifths or sixths, multiplying",
   "swap": {
    "numbers": true,
    "story": true,
@@ -13016,7 +13045,7 @@
   ],
   "shows": "Every bar starts at 0 and one thing is one line, so the difference is the piece between two tops.",
   "bestFor": "drawing a bar graph on an even scale, comparing two bars",
-  "notFor": "bars over 10, scales where a line is worth more than 1",
+  "notFor": "bars over 10, two compared bars over 15 together, scales where a line is worth more than 1",
   "swap": {
    "numbers": true,
    "story": true,
@@ -13145,7 +13174,7 @@
   ],
   "shows": "What is there first goes on, what is subtracted comes off, and a number outside brackets works on everybody inside.",
   "bestFor": "sums from words like subtract from, and reading brackets without adding",
-  "notFor": "division in words, over 30 stripes, mirror factors over 4, fractions, decimals",
+  "notFor": "division in words, over 50 stripes, mirror factors over 4, fractions, decimals",
   "swap": {
    "numbers": true,
    "story": false,

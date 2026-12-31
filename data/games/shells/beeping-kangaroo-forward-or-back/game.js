@@ -10,12 +10,12 @@ Sidekick.game(Sidekick.shell({
   tag: "hops_forward_for_minus",
   rounds: [
     { kind: "hops", from: 17, legs: [-6] },
-    { kind: "hops", from: 52, legs: [-8] },
-    { kind: "ticket", from: 45, legs: [-7] },
+    { kind: "hops", from: 38, legs: [7], tag: "hops_back_for_plus" },
+    { kind: "ticket", from: 52, legs: [-8] },
     { kind: "hops", from: 63, legs: [-20] },
     { alt: [
       { kind: "hops", from: 26, legs: [9, -7] },
-      { kind: "hops", from: 31, legs: [4, -9] },
+      { kind: "hops", from: 45, legs: [9], tag: "hops_back_for_plus" },
       { kind: "hops", from: 42, legs: [-8, 3] }
     ] }
   ],
@@ -25,6 +25,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "hops", from: 7, legs: [6, -4] },
     { kind: "hops", from: 40, legs: [-6, 5] },
     { kind: "ticket", from: 32, legs: [-5] },
+    { kind: "ticket", from: 47, legs: [6], tag: "hops_back_for_plus" },
+    { kind: "hops", from: 31, legs: [4, -9] },
     { kind: "ticket", from: 78, legs: [-30] },
     { kind: "hops", from: 58, legs: [-30] }
   ]

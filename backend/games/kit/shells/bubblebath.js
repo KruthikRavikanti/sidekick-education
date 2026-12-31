@@ -3,9 +3,10 @@
    and EVERY bubble turns into that many small ones, purple ones too. So the share of purple stays the same: 2/5 = 6/15.
      share: [2, 5], ducks: 15          2 of 5 bubbles are purple. 15 rubber ducks want one bubble each, as a hat. Use the wand with 3 loops.
      share: [3, 4], purple: 9          9 purple ducks want a purple bubble each. The others make a beard for Hilda.
+     share: [3, 7], ducks: 14, double: true      the look-alike: here doubling IS right. Slip: doubling twice
      share: [3, 5], split: 4           somebody has split only the purple ones, into 4 each. Split the others the same way (20 ducks wait).
    Two wands after each other are fine: 2 and then 2 is 4. The slip is made by itself: only doubling, 5, 10, 20. Never more than 40 bubbles.
-   Round keys: share, one of ducks, purple, split; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: share, one of ducks, purple, split, double; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), friends (emoji that join the bath), room ('day' or 'night'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -46,14 +47,14 @@
       picks: ['🎀', '👑', '🎩', '🌸', '🍓', '🦋'], pickKey: 'hats', pickLabel: 'Hilda wears this in the tub', lines: ['Pick a hat for Hilda!', 'Tap the soap 3 times!'], intro: 'Pick a hat for Hilda. Then make bubbles!', host: '🦛', hostLabel: 'Hilda the hippo', emoji: '🫧', done: 'Squeaky clean!', last: 'Last bubbles. You can do it!', askSize: 4.300, cheerAt: [50, 36], finale: 3000,
       read: function (o, name) {
         var no = function (t) { fail('bubblebath', name + ' ' + t); }, q = o.share, r; if (!Array.isArray(q) || !whole(q[0], 1, 7) || !whole(q[1], 2, 8) || q[0] >= q[1]) no('needs `share`: [purple, all], with 2 to 8 bubbles'); r = { a: q[0], b: q[1] };
-        r.kind = o.ducks ? 'ducks' : o.purple ? 'purple' : o.split ? 'split' : no('needs `ducks`, `purple` or `split`'); r.x = r.kind === 'ducks' ? o.ducks / r.b : r.kind === 'purple' ? o.purple / r.a : o.split; if (!whole(r.x, 2, 10) || [2, 3, 4, 5, 6, 8, 9, 10].indexOf(r.x) < 0 || r.x === 2 || r.b * r.x > MAX) no('needs a number that is 3 to 10 times as many (not 7), and not more than ' + MAX + ' bubbles');
-        r.n = r.kind === 'purple' ? o.purple : r.b * r.x; if (r.n > 30) no('has more than 30 ducks'); r.slip = r.x !== 4 && r.b * 4 <= MAX && r.kind !== 'split' ? [2, 2] : [2]; return r;
+        r.kind = o.ducks ? 'ducks' : o.purple ? 'purple' : o.split ? 'split' : no('needs `ducks`, `purple` or `split`'); r.x = r.kind === 'ducks' ? o.ducks / r.b : r.kind === 'purple' ? o.purple / r.a : o.split; if (!whole(r.x, 2, 10) || [2, 3, 4, 5, 6, 8, 9, 10].indexOf(r.x) < 0 || (r.x === 2) !== (o.double === true) || r.b * r.x > MAX) no('needs a number that is 3 to 10 times as many (not 7), and not more than ' + MAX + ' bubbles');
+        r.n = r.kind === 'purple' ? o.purple : r.b * r.x; if (r.n > 30) no('has more than 30 ducks'); r.slip = r.x === 2 ? [2, 2] : r.x !== 4 && r.b * 4 <= MAX && r.kind !== 'split' ? [2, 2] : [2]; return r;
       },
       data: function () { return { rings: [], m: 1 }; }, say: function (G) { return G.r.kind === 'split' ? 'Pull a wand through the clear bubbles.' : 'Pull a wand through the bubbles. Every bubble splits!'; }, action: 'Hats on!',
       ask: function (G) { var r = G.r; return r.kind === 'ducks' ? r.a + ' of ' + r.b + ' bubbles are purple. We need exactly ' + r.n + ' bubbles!' : r.kind === 'purple' ? r.a + ' of ' + r.b + ' bubbles are purple. We need exactly ' + r.n + ' purple ones!' : 'Oh no, only the purple ones split! Make it ' + fr(r.a, r.b) + ' again.'; },
       win: function (G) { var r = G.r; return fr(r.a, r.b) + ' = ' + fr(r.a * r.x, r.b * r.x) + '. Top times ' + r.x + ', bottom times ' + r.x + '!'; },
-      why: function (G) { var r = G.r; return r.kind === 'split' ? 'Every purple one became ' + r.x + '. So every clear one must be ' + r.x + ' too.' : 'You can do more than double! What times ' + (r.kind === 'purple' ? r.a : r.b) + ' makes ' + r.n + '?'; },
-      tell: function (G, d) { var r = G.r, c = many(r, d); return r.kind === 'split' || d.rings.every(function (k) { return k === 2; }) ? null : 'That makes ' + c + '. We need ' + r.n + '.'; },
+      why: function (G) { var r = G.r; return r.kind === 'split' ? 'Every purple one became ' + r.x + '. So every clear one must be ' + r.x + ' too.' : r.x === 2 ? 'Once is enough here. What times ' + (r.kind === 'purple' ? r.a : r.b) + ' makes ' + r.n + '?' : 'You can do more than double! What times ' + (r.kind === 'purple' ? r.a : r.b) + ' makes ' + r.n + '?'; },
+      tell: function (G, d) { var r = G.r, c = many(r, d); return r.kind === 'split' || d.rings.every(function (k) { return k === 2; }) && r.x !== 2 ? null : 'That makes ' + c + '. We need ' + r.n + '.'; },
       how: function (G) { var r = G.r; return [r.kind === 'split' ? 'Every clear bubble must split like the purple ones.' : 'A wand with ' + (r.x > 5 ? 'loops' : r.x + ' loops') + ' makes every bubble into ' + (r.x > 5 ? 'more' : r.x) + '.', { at: 1, say: 'Count: ' + (r.kind === 'purple' ? r.a + ' × ' + r.x + ' = ' + r.n + ' purple.' : r.kind === 'split' ? r.x + ' in every bunch.' : r.b + ' × ' + r.x + ' = ' + r.n + '.') }]; },
       lesson: function (G) { var r = G.r, c = r.kind === 'purple' ? r.a : r.b; return r.kind === 'split' ? ['Each purple bubble became ' + r.x + '.', 'The clear ones must do the same: ' + r.x + ' each.', { at: 1, say: 'Now ' + r.a * r.x + ' of ' + r.b * r.x + ' are purple. Same share: ' + fr(r.a, r.b) + '.' }] : [c + ' times what makes ' + r.n + '? ' + c + ' × ' + r.x + ' = ' + r.n + '.', 'So every bubble must turn into ' + r.x + '.', { at: 1, say: 'Purple: ' + r.a + ' × ' + r.x + ' = ' + r.a * r.x + '. All: ' + r.b + ' × ' + r.x + ' = ' + r.b * r.x + '.' }]; },
       steps: function (G, slip) { var x = G.r.x, l = slip ? G.r.slip : x <= 5 ? [x] : x === 9 ? [3, 3] : [2, x / 2]; return l.map(function (k) { return { drag: 'w' + k, toXY: [52, 44] }; }); },

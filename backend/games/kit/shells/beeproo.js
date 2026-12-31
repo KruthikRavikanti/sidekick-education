@@ -4,6 +4,7 @@
                                               says. Then she hops it, and the passenger gets out. trap: 6 hops forward (a minus is hopped forward too)
      kind: 'hops', from: 8, legs: [5, -3]     two chains, one after the other: 8 + 5 - 3. trap: all of them forward
      kind: 'hops', from: 63, legs: [-20]      tens (20 or more): one hop is 10, and the road shows 23, 33, 43 ... trap: 2 tens forward, 83
+     kind: 'hops', from: 34, legs: [8]        a plain plus, so nobody can always pull to the left. Its slip is hopping back: give it its own tag, 'hops_back_for_plus'
      kind: 'ticket', from: 52, legs: [-8]     the other way round: the hops are on the road, the ticket is empty. Choose + or - and how many. trap: the same number with a plus
      kind: 'sign', step: 5, every: 20, at: 35 the road has a mark for every 5 and a number at 0, 20, 40, 60. The number at 35 is gone: roll the two wheels of the sign.
                                               trap: 23 (from 20 every mark is counted as one more)
@@ -88,13 +89,13 @@
       data: function (r) { return { h: r.legs.map(function () { return 0; }) }; },
       say: function (r) { return r.legs.length > 1 ? 'Pull a chain of hops out of her feet. Then pull a second one.' : 'Pull a chain of hops out of her feet.'; },
       ask: function (r) { return 'Rosie stands on ' + r.from + '. The ticket says ' + r.q + '. Pull her hops!'; },
-      win: function (r) { return r.q + ' = ' + r.ans + '. ' + (r.legs.length > 1 ? 'Plus hops forward, minus hops back.' : 'Minus hops back.'); },
-      why: function (r) { return 'Minus means less. So she hops back, to the smaller numbers.'; },
+      win: function (r) { return r.q + ' = ' + r.ans + '. ' + (r.legs.length > 1 ? 'Plus hops forward, minus hops back.' : r.plus ? 'Plus hops forward.' : 'Minus hops back.'); },
+      why: function (r) { return r.plus ? 'Plus means more. So she hops on, to the bigger numbers.' : 'Minus means less. So she hops back, to the smaller numbers.'; },
       tell: function (r, d) { if (KIND.hops.trap(r, d)) return null; if (r.H.some(function (v, i) { return Math.sign(v) !== Math.sign(d.h[i]) && d.h[i]; })) return 'Plus goes to the bigger numbers. Minus goes to the smaller ones.'; if (r.H.some(function (v, i) { return Math.abs(Math.abs(v) - Math.abs(d.h[i])) === 1; })) return r.by > 1 ? 'One hop is 10 here. How many tens does the ticket say?' : 'Count the hops, not the marks. The mark she stands on is no hop.'; return 'Look at the ticket again. How many hops, and which way?'; },
       how: function (r) { return ['Plus hops to bigger numbers. Minus hops to smaller ones.', { at: 1, say: r.by > 1 ? 'One hop is 10 here.' : 'Pull one arc for every hop.' }]; },
       lesson: function (r) { var a = 0, out = []; r.H.forEach(function (v, i) { out.push({ at: a + 1, say: (v < 0 ? 'Minus ' : 'Plus ') + Math.abs(r.legs[i]) + ': ' + Math.abs(v) + (r.by > 1 ? ' hops of ten ' : ' hops ') + (v < 0 ? 'back' : 'forward') + ', to ' + r.ends[i + 1] + '.' }); a += Math.abs(v); }); return ['She stands on ' + r.from + '. That is the start, not a hop.'].concat(out); },
-      steps: function (r, slip) { return r.H.map(function (v, i) { return { tap: (v > 0 || slip ? 'f' : 'b') + i, times: Math.abs(v) }; }); },
-      check: function (r, d) { return r.H.every(function (v, i) { return d.h[i] === v; }); }, trap: function (r, d) { return r.H.every(function (v, i) { return d.h[i] > 0 && Math.abs(d.h[i] - Math.abs(v)) < 2; }) && !KIND.hops.check(r, d); }, ready: function (r, d) { return d.h.every(function (v) { return v !== 0; }); },
+      steps: function (r, slip) { return r.H.map(function (v, i) { return { tap: ((slip ? !r.plus : v > 0) ? 'f' : 'b') + i, times: Math.abs(v) }; }); },
+      check: function (r, d) { return r.H.every(function (v, i) { return d.h[i] === v; }); }, trap: function (r, d) { return r.H.every(function (v, i) { var n = r.plus ? -d.h[i] : d.h[i]; return n > 0 && Math.abs(n - Math.abs(v)) < 2; }) && !KIND.hops.check(r, d); }, ready: function (r, d) { return d.h.every(function (v) { return v !== 0; }); },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, B = r.by, U = 90.700 / r.N, x = function (n) { return 4.600 + (n - r.lo) / B * U; }, Y = 73, two = r.legs.length > 1, LY = [83.500, 91.500], ny = function (n) { return U < 6.200 && n % 2 ? 100.800 : U < 6.200 ? 96.700 : 98.600; }, T = trip(X), who = rider(X), pull = 0;
         var end = function (i) { return r.from + B * d.h.slice(0, i + 1).reduce(function (a, b) { return a + b; }, 0); };
@@ -131,12 +132,12 @@
       data: function () { return { s: 0, n: 0 }; }, say: function () { return 'Choose plus or minus. Then roll the number.'; },
       ask: function () { return 'The rain washed the ticket. Look at the hops. What did it say?'; },
       win: function (r) { return r.q + ' = ' + r.ans + '. ' + (r.legs[0] < 0 ? 'Hops back are a minus.' : 'Hops forward are a plus.'); },
-      why: function (r) { return 'A plus goes to the bigger numbers. These hops end at ' + r.ans + '. That is less than ' + r.from + '.'; },
+      why: function (r) { return r.plus ? 'A minus goes to the smaller numbers. These hops end at ' + r.ans + '. That is more than ' + r.from + '.' : 'A plus goes to the bigger numbers. These hops end at ' + r.ans + '. That is less than ' + r.from + '.'; },
       tell: function (r, d) { if (KIND.ticket.trap(r, d)) return null; return d.s !== Math.sign(r.legs[0]) ? 'Which way do the hops go: to bigger numbers, or to smaller ones?' : r.by > 1 ? 'Every hop is 10 here. Count them by tens.' : 'Count the hops, not the marks.'; },
       how: function (r) { return ['The ball is the start. The arrow shows where the hops go.', { at: 2, say: r.by > 1 ? 'Every hop is 10. Count by tens.' : 'Now count the hops.' }]; },
       lesson: function (r) { return ['She starts at ' + r.from + '. The hops end at ' + r.ans + '.', r.legs[0] < 0 ? 'The numbers get smaller. That is a minus.' : 'The numbers get bigger. That is a plus.', { at: 2, say: r.by > 1 ? Math.abs(r.H[0]) + ' hops of ten are ' + Math.abs(r.legs[0]) + '.' : 'Count the hops: ' + Math.abs(r.H[0]) + '.' }]; },
-      steps: function (r, slip) { return [{ tap: r.legs[0] > 0 || slip ? 'plus' : 'minus' }, { tap: 'up', times: Math.abs(r.H[0]) }]; },
-      check: function (r, d) { return d.s * d.n * r.by === r.legs[0]; }, trap: function (r, d) { return r.legs[0] < 0 && d.s === 1 && d.n === -r.H[0]; }, ready: function (r, d) { return d.s !== 0 && d.n > 0; },
+      steps: function (r, slip) { return [{ tap: (r.legs[0] > 0) !== !!slip ? 'plus' : 'minus' }, { tap: 'up', times: Math.abs(r.H[0]) }]; },
+      check: function (r, d) { return d.s * d.n * r.by === r.legs[0]; }, trap: function (r, d) { return d.s === -Math.sign(r.legs[0]) && d.n === Math.abs(r.H[0]); }, ready: function (r, d) { return d.s !== 0 && d.n > 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, B = r.by, U = 90.700 / r.N, x = function (n) { return 4.600 + (n - r.lo) / B * U; }, Y = 73, T = trip(X), who = rider(X), y0 = 0, v0 = 0, most = Math.min(Math.abs(r.H[0]) + 2, r.from / B, (r.hi - r.from) / B);
         var set = function (k, v) { if (k === 'n') v = clamp(v, 0, Math.floor(most)); if (d[k] === v) return false; T.home(); d[k] = v; d.moved = true; sound('tick'); return true; };
@@ -229,10 +230,10 @@
   // the piece of road that a ticket needs: from r.lo to r.hi in r.N hops of r.by
   function trek(o, no, kind) {
     var l = o.legs, at = o.from, tr = o.from, ends = [o.from], all = [o.from]; if (!whole(o.from, 0, 99) || !Array.isArray(l) || l.length < 1 || l.length > (kind === 'hops' ? 2 : 1)) no('needs `from` (0 to 99) and `legs`, one or two of them');
-    var by = l.every(function (v) { return whole(Math.abs(v), 20, 60) && v % 10 === 0; }) ? 10 : 1; if (by === 1 && !l.every(function (v) { return whole(Math.abs(v), 2, 12); })) no('has a leg that is not 2 to 12 and not a whole ten from 20 to 60 (one kind in a ticket)'); if (kind === 'hops' && !l.some(function (v) { return v < 0; })) no('needs a leg below 0');
-    l.forEach(function (v) { at += v; ends.push(at); tr += Math.abs(v); all.push(at, tr); if (at < 0 || at > 100) no('leaves the road at ' + at); }); if (tr > 120) no('has a slip that ends at ' + tr);
+    var by = l.every(function (v) { return whole(Math.abs(v), 20, 60) && v % 10 === 0; }) ? 10 : 1; if (by === 1 && !l.every(function (v) { return whole(Math.abs(v), 2, 12); })) no('has a leg that is not 2 to 12 and not a whole ten from 20 to 60 (one kind in a ticket)'); var plus = l.every(function (v) { return v > 0; }); if (plus && l.length > 1) no('needs a leg below 0, or just one leg');
+    l.forEach(function (v) { at += v; ends.push(at); tr += plus ? -v : Math.abs(v); all.push(at, tr); if (at < 0 || at > 100) no('leaves the road at ' + at); }); if (tr > 120 || tr < 0) no('has a slip that ends at ' + tr);
     var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), N; lo = Math.max(o.from % by, lo - 2 * by); hi += 2 * by; while ((hi - lo) / by < (by > 1 ? 7 : 14)) { if (lo - by >= 0) lo -= by; hi += by; } N = (hi - lo) / by; if (N > 28) no('needs a road of ' + N + ' hops, 28 is the most');
-    return { from: o.from, legs: l, H: l.map(function (v) { return v / by; }), by: by, lo: lo, hi: hi, N: N, ans: at, t: tr, ends: ends, q: String(o.from) + l.map(function (v) { return (v < 0 ? ' − ' : ' + ') + Math.abs(v); }).join(''), sort: kind + l.length + by };
+    return { from: o.from, legs: l, H: l.map(function (v) { return v / by; }), by: by, lo: lo, hi: hi, N: N, ans: at, t: tr, ends: ends, q: String(o.from) + l.map(function (v) { return (v < 0 ? ' − ' : ' + ') + Math.abs(v); }).join(''), sort: kind + l.length + by + (plus ? 'plus' : ''), plus: plus };
   }
   // the road with its thirteen marks. Numbers only at every `every`. help: how big a hop is
   function marks(r, y, help, q) {

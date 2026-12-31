@@ -15,6 +15,8 @@ def _numbers(text):
 def pairs(w):
     """[(x, y), ...] of the one table or line in the problem. None when there is none, or more than one."""
     rows = re.findall(rf'\b([a-z])(?: values)?(?: ?=| ?:| is| are)? ({_ROW})', w.text)
+    if not rows:   # a table in words: "Hours worked: 2, 3, 5. Pay in dollars: 20, 30, 50." The first row is x
+        named = re.findall(rf'\b[a-z][a-z ]*: \$?({_ROW})', w.text); rows = [('x', named[0]), ('y', named[1])] if len(named) == 2 else []
     if rows:
         if len(rows) != 2 or rows[0][0] == rows[1][0]:
             return None
@@ -42,6 +44,9 @@ def _adding(words):
 
 @rule('any_straight_line')
 def _(w):
+    no = bool(re.match(r'\s*(?:no|not|false)\b', w.answer.casefold()))
+    if no and w.yes and 'proportional' in w.text and not pairs(w):   # in words: crosses the y-axis at 5, $3 to start and $5 for each mile, every straight line
+        return bool(re.search(r'\bstraight line\b[^?]*\b(?:crosses|hits|meets|starts)\b[^?]*\by-axis at [1-9]|\b(?:to start|start(?:ing|up)? fee|flat fee|just to get in)\b[^?]*\b(?:each|every|per)\b|\bevery (?:straight|line)|\bany straight line', w.text)) and not re.search(r"\bnot\b|n't\b", w.text)
     q = _judged(w)
     if not q:
         return False
@@ -54,9 +59,13 @@ def _(w):
 @rule('same_amount_added_is_proportional')
 def _(w):
     q = _judged(w)
-    if not q or not _adding(w.words):
+    if not q:
         return False
     p, proportional, _, says = q
+    # a bare "no" for y = 4x: the one who looks at the differences says it, the one who looks for a straight line would say yes
+    if re.fullmatch(r'(?:no|nope|not proportional|it is not proportional)\.?', w.words.strip()): return proportional and len({y - x for x, y in p}) == len(p) >= 3
+    if not _adding(w.words):
+        return False
     same = {y - x for x, y in p}
     if says and not proportional:
         given = _numbers(re.sub(r'\b[xy]\b', ' ', w.words))
@@ -73,6 +82,10 @@ def _units(text):
 
 @rule('point_read_backwards')
 def _(w):
+    dots = [(Fraction(a), Fraction(b)) for a, b in re.findall(rf'\( ?({_N}) ?, ?({_N}) ?\)', w.text)]
+    if len(dots) == 1 and re.search(r'\bwhat is y when x (?:=|is) 1\b', w.text) and dots[0][0] and dots[0][1]: return w.right == dots[0][1] / dots[0][0] != dots[0][0] / dots[0][1] and w.says(dots[0][0] / dots[0][1])
+    told = re.search(rf'\bwith ([a-z]+) across and ([a-z]+) up\b.*\(1, ?({_N})\) means \$?({_N}) ([a-z]+) for \$?1 ([a-z]+)', w.text)   # true or false: (1, 3) means 3 pounds for 1 dollar
+    if told: return told[3] == told[4] and told[5].rstrip('s') == told[1].rstrip('s') and told[6].rstrip('s') == told[2].rstrip('s') and w.yes and bool(re.match(r'\s*(?:false|no)\b', w.answer.casefold()))
     m = re.search(rf'\( ?1 ?, ?({_N}) ?\)', w.text)
     if not m or Fraction(m[1]) == 1:
         return False

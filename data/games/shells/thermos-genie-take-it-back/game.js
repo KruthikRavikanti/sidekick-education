@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "undo", from: 63, wish: "÷ 7", of: "donut", smudge: true },
       { kind: "undo", from: 48, wish: "÷ 6", of: "banana", smudge: true },
-      { kind: "undo", from: 27, wish: "÷ 9", of: "duck", smudge: true }
+      { kind: "undo", from: 9, wish: "× 6", of: "duck", smudge: true }
     ] }
   ],
   spares: [

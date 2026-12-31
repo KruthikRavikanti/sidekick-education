@@ -124,6 +124,23 @@ def test_another_operation_is_only_named_when_the_child_really_used_it():
     assert mistakes.spot('6.NS.A.1-3', 'How many 2/3-cup servings are in 6 cups of yogurt?', '4', '9', '6 ÷ 2/3 = 9') == ['multiplies_to_divide']
 
 
+def test_odd_text_on_a_page_names_nothing_and_stops_nothing(monkeypatch):
+    assert mistakes.spot('5.NF.B.3-2', '3 pies are shared by 4 friends. How much each?', '3 4/0', '3/4', '3 ÷ 4 = 3/4') == []
+    monkeypatch.setitem(mistakes.RULES, 'leaves_out_the_new_ten', lambda work: work.nothing.here)
+    assert mistakes.spot('2.NBT.B.5-1', '47 + 38 = ?', '75', '85', '47 + 38 = 85') == []
+
+
+def test_one_lucky_hit_on_a_page_full_of_other_misses_names_nothing():
+    row = lambda a, b, said: (f'{a} + {b} = ?', said, str(a + b), f'{a} + {b} = {a + b}')
+    lucky, others = row(47, 38, '75'), [row(56, 27, '84'), row(68, 15, '29'), row(29, 44, '74')]   # 47 + 38 = 75 loses the new ten, the others are other slips
+    assert mistakes.together('2.NBT.B.5-1', [lucky]) == ['leaves_out_the_new_ten']
+    assert mistakes.together('2.NBT.B.5-1', [lucky, others[0]]) == ['leaves_out_the_new_ten']      # one for it, one against it
+    assert mistakes.together('2.NBT.B.5-1', [lucky, *others]) == []                                # one for it, three against it
+    assert mistakes.together('2.NBT.B.5-1', [lucky, row(26, 57, '73'), *others]) == ['leaves_out_the_new_ten'] * 2   # twice is no luck
+    unread = [('Tell how you know that 47 + 38 is more than 80.', 'I counted', '', '')] * 3
+    assert mistakes.together('2.NBT.B.5-1', [lucky, *unread]) == ['leaves_out_the_new_ten']       # a problem the finder can not read says nothing
+
+
 def test_the_file_holds_plain_text():
     raw = Path(mistakes.FILE).read_text(encoding='utf-8')
     assert '—' not in raw and json.loads(raw)['skills']

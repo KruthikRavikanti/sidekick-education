@@ -10,10 +10,30 @@
    "comesFrom": "6.NS.C.6-1",
    "comesFromWhy": "The opposite of a number below 0 is above 0. Times a negative number asks for just that opposite.",
    "examples": [
-    { "problem": "-4 x -6 = ?", "child": "-24", "answer": "24", "check": "" },
-    { "problem": "What is (−9)(−7)?", "child": "-63", "answer": "63", "check": "" },
-    { "problem": "Multiply: -2.5 × (-4)", "child": "-10", "answer": "10", "check": "" },
-    { "problem": "−15 ÷ (−5) = ?", "child": "-3", "answer": "3", "check": "" }
+    {
+     "problem": "-4 x -6 = ?",
+     "child": "-24",
+     "answer": "24",
+     "check": ""
+    },
+    {
+     "problem": "What is (−9)(−7)?",
+     "child": "-63",
+     "answer": "63",
+     "check": ""
+    },
+    {
+     "problem": "Multiply: -2.5 × (-4)",
+     "child": "-10",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "−15 ÷ (−5) = ?",
+     "child": "-3",
+     "answer": "3",
+     "check": ""
+    }
    ]
   },
   {
@@ -26,10 +46,42 @@
    "comesFrom": "7.NS.A.1-5",
    "comesFromWhy": "3 × (-6) is -6 and -6 and -6. A child who can add below 0 can see that it only goes down.",
    "examples": [
-    { "problem": "-7 x 3 = ?", "child": "21", "answer": "-21", "check": "" },
-    { "problem": "6 × (−7) = ?", "child": "42", "answer": "-42", "check": "" },
-    { "problem": "Find the product: (-3)(8)", "child": "24", "answer": "-24", "check": "" },
-    { "problem": "What is -4 times 2 1/2?", "child": "10", "answer": "-10", "check": "" }
+    {
+     "problem": "-7 x 3 = ?",
+     "child": "21",
+     "answer": "-21",
+     "check": ""
+    },
+    {
+     "problem": "6 × (−7) = ?",
+     "child": "42",
+     "answer": "-42",
+     "check": ""
+    },
+    {
+     "problem": "Find the product: (-3)(8)",
+     "child": "24",
+     "answer": "-24",
+     "check": ""
+    },
+    {
+     "problem": "What is -4 times 2 1/2?",
+     "child": "10",
+     "answer": "-10",
+     "check": ""
+    },
+    {
+     "problem": "A submarine sinks 4 meters every minute. What is its change after 6 minutes?",
+     "child": "24 m",
+     "answer": "-24 m",
+     "check": "-4 × 6 = -24"
+    },
+    {
+     "problem": "True or false? -7 × 3 is positive.",
+     "child": "true",
+     "answer": "false",
+     "check": "-7 × 3 = -21"
+    }
    ]
   }
  ],
@@ -44,9 +96,24 @@
    "comesFrom": "7.NS.A.2-1",
    "comesFromWhy": "The second part is a negative times a negative. That has to be a plus before the brackets can go.",
    "examples": [
-    { "problem": "-2(3 - 5) = ?", "child": "-16", "answer": "4", "check": "" },
-    { "problem": "Work out −4 × (2 − 6).", "child": "-32", "answer": "16", "check": "" },
-    { "problem": "Write −3 × (6 − 9) without brackets.", "child": "-18 - 27", "answer": "-18 + 27", "check": "" }
+    {
+     "problem": "-2(3 - 5) = ?",
+     "child": "-16",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "Work out −4 × (2 − 6).",
+     "child": "-32",
+     "answer": "16",
+     "check": ""
+    },
+    {
+     "problem": "Write −3 × (6 − 9) without brackets.",
+     "child": "-18 - 27",
+     "answer": "-18 + 27",
+     "check": ""
+    }
    ]
   },
   {
@@ -59,10 +126,36 @@
    "comesFrom": "6.EE.A.3-1",
    "comesFromWhy": "Going to every part inside is learned with 3(2 + x) first. With a minus outside the idea is the same.",
    "examples": [
-    { "problem": "-2(3 - 5) = ?", "child": "-11", "answer": "4", "check": "" },
-    { "problem": "Multiply: -3 × 2 1/2", "child": "-6 1/2", "answer": "-7 1/2", "check": "" },
-    { "problem": "Write −2 × (9 + 7) without brackets.", "child": "-18 + 7", "answer": "-18 + (-14)", "check": "" },
-    { "problem": "(8 - 6) ÷ (-2) = ?", "child": "-10", "answer": "-1", "check": "" }
+    {
+     "problem": "-2(3 - 5) = ?",
+     "child": "-11",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "Multiply: -3 × 2 1/2",
+     "child": "-6 1/2",
+     "answer": "-7 1/2",
+     "check": ""
+    },
+    {
+     "problem": "Write −2 × (9 + 7) without brackets.",
+     "child": "-18 + 7",
+     "answer": "-18 + (-14)",
+     "check": ""
+    },
+    {
+     "problem": "(8 - 6) ÷ (-2) = ?",
+     "child": "-10",
+     "answer": "-1",
+     "check": ""
+    },
+    {
+     "problem": "A drill goes down 2 1/2 feet every hour, a change of -2 1/2 feet. What is the change after 5 hours?",
+     "child": "-10 1/2 ft",
+     "answer": "-12 1/2 ft",
+     "check": "5 × -2 1/2 = -12 1/2"
+    }
    ]
   }
  ]

@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { pot: [2, 1, 2], of: [1, 2] },
     { pot: [1, 1, 2], of: [1, 3] },
-    { pot: [2, 1, 3], of: [1, 2] },
+    { hop: [3, 1, 2], whole: 2 },
     { pot: [2, 1, 2], of: [2, 3], words: ["full tank", "burns"], ask: "The buggy runs on 2 {1/2} cheeses. A trip burns {2/3} of the tank." },
-    { alt: [{ pot: [1, 3, 4], of: [1, 2] }, { pot: [2, 2, 3], of: [1, 2] }, { pot: [2, 1, 2], of: [1, 4] }] },
+    { alt: [{ pot: [1, 3, 4], of: [1, 2] }, { pot: [2, 2, 3], of: [1, 2] }, { hop: [2, 1, 2], whole: 3 }] },
   ],
-  spares: [{ pot: [3, 1, 2], of: [1, 2] }, { pot: [2, 1, 2], of: [1, 3] }, { pot: [1, 1, 2], of: [3, 4] }],
+  spares: [{ hop: [2, 3, 4], whole: 1 }, { pot: [2, 1, 3], of: [1, 2] }, { pot: [2, 1, 2], of: [1, 3] }, { pot: [1, 1, 2], of: [3, 4] }],
 }));

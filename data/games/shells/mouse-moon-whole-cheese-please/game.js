@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { feed: 2, cut: 4 },
     { feed: 1, cut: 6 },
     { feed: 5 },
-    { alt: [{ feed: 4 }, { feed: 6 }, { feed: 2 }] },
+    { alt: [{ feed: 4, cut: 3 }, { feed: 3, cut: 4 }, { feed: 2, cut: 6 }] },
   ],
   spares: [{ feed: 4, cut: 2 }, { feed: 3, cut: 3 }, { feed: 1, cut: 8 }, { feed: 2, cut: 5 }],
 }));

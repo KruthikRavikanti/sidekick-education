@@ -11,7 +11,8 @@
      feast: [3, 4]              3 liters shared equally by 4 knights. Any fair way counts.      trap: one jug each as far as they go
      feast: [5, 4], drinks: 1   5 liters, each of the 4 knights drinks 1. What is left?         trap: sharing it all
      feast: [5, 4], gulp: 2     the dragon drinks 2 first, then 4 knights share the rest.       trap: sharing it all, no gulp
-   Limits: 2 to 6 knights, 2 to 7 liters, bottoms of a fraction 2 to 6, an answer up to 6 liters.
+     line: true                 (feast, also with gulp) first the child slides a red line to where the soup will end in every glass, then pours. So it says 7/4 before it sees it.
+   Limits: 2 to 8 knights (share: 2 to 6), 2 to 7 liters, bottoms of a fraction 2 to 8, an answer up to 6 liters.
    Round keys: one of the lines above; teach, ask (the story, needed), why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), place ('kitchen' or 'hall'), greens (six emoji), rounds (3 to 6). */
 (function () {
@@ -108,6 +109,9 @@
     st.zone({ id: 'shelf', x: 2, y: 27, w: 36, h: 66, look: 'ghost', layout: 'free', label: 'The counter', showLabel: false, z: 1, accepts: 'tool', onDrop: drop });
     var tools = {}; ['pot', 'scoop', 'bowls'].forEach(function (t, i) { tools[t] = X.g(st.sprite({ id: t, html: toolFace(t, c()), w: 27, h: 19.300, x: 15 + i * 28.500, y: 113.500, z: 9, drag: true, kind: 'tool', label: TOOL[t][1] })); });
     var A = X.g(st.sprite({ id: 'one', html: '', w: 34, h: 30, x: 20, y: 44, z: 9, drag: true, kind: 'thing', value: 'a', label: folk ? 'The knights' : 'The kettle' })), B = X.g(st.sprite({ id: 'two', html: '', w: 28, h: 28, x: 20, y: 78, z: 9, drag: true, kind: 'thing', value: 'b', label: 'The soup' }));
+    // a tap does the same as carrying it to the stove, there is only one place to go
+    [tools.pot, tools.scoop, tools.bowls, A, B].forEach(function (sp) { var from = null, slid = false; sp.el.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; slid = false; }); sp.el.addEventListener('pointermove', function (e) { if (from && Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 7) slid = true; });
+      sp.el.addEventListener('click', function () { if (slid || st.locked || !X.started() || X.won()) return; if (st.picked) st._pick(null); if (sp.kind !== 'tool' && !d.tool) { X.say('First a tool! Which one fits the story?'); sound('no'); return; } drop(sp); st.changed(); }); });
     X.key('back', '↩', 94.500, 10.500, false, 'Take the last one back', function () { if (!d.log.length) { if (!d.tool) sound('no'); d.tool = ''; d.moved = false; return; } d.log = d.log.slice(0, -1); d.moved = d.log.length > 0; sound('tick'); }, 5, 113.500);
     function drop(sp) {
       sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () {
@@ -119,10 +123,10 @@
     // what can still go in: the scoop never runs out, everything else is there once
     function can(v) { if (!d.tool) return false; if (v === 'a') return !count(d, 'a') && (d.tool === 'pot' || (d.tool === 'bowls' && !folk)); return d.tool === 'scoop' ? count(d, 'b') < 9 : count(d, 'b') < (d.tool === 'bowls' && r.kind === 'share' ? r.w : 1); }
     var box = function (w, h, s) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:100%;overflow:visible">' + s + '</svg>'; };
-    var crowd = function (x, y, w, mood, s) { var per = folk > 4 ? 3 : folk > 3 ? 2 : folk, rows = Math.ceil(folk / per), o = '', i, z = s || (rows > 1 ? 0.78 : 1); for (i = 0; i < folk; i++) { var row = Math.floor(i / per), m = Math.min(per, folk - row * per); o += knight(x + ((i % per) - (m - 1) / 2) * w / per, y + (row - rows + 1) * 15, z, i, { mood: mood(i) }); } return o; };
+    var crowd = function (x, y, w, mood, s) { var per = folk > 6 ? 4 : folk > 4 ? 3 : folk > 3 ? 2 : folk, rows = Math.ceil(folk / per), o = '', i, z = folk > 6 ? 0.62 : s || (rows > 1 ? 0.78 : 1); for (i = 0; i < folk; i++) { var row = Math.floor(i / per), m = Math.min(per, folk - row * per); o += knight(x + ((i % per) - (m - 1) / 2) * w / per, y + (row - rows + 1) * 15, z, i, { mood: mood(i) }); } return o; };
     var things = function () {
       var u = unit(), col = c(), b = count(d, 'b'), a = count(d, 'a'), fed = d.tool === 'scoop' && (X.teach >= 1 || X.help || X.won()), s = '', i;
-      if (folk) A.set({ html: box(34, 30, crowd(17, 29.500, 33, function (i) { return X.won() ? 'happy' : fed ? (i < b ? 'happy' : 'sad') : 'happy'; }) + (fed ? times(Math.min(b, folk), function (k) { var per = folk > 4 ? 3 : folk > 3 ? 2 : folk, rows = Math.ceil(folk / per), row = Math.floor(k / per), m = Math.min(per, folk - row * per), x = 17 + ((k % per) - (m - 1) / 2) * 33 / per, y = 29.500 + (row - rows + 1) * 15; return D.path('M' + (x - 3) + ' ' + (y - 3.200) + 'h6q0 4 -3 4t-3 -4z', '#fff7e8', 'stroke="#b98a55" stroke-width=".4"') + D.oval(x, y - 3.200, 3, 0.9, col); }).join('') : '')), w: 34, h: 30 });
+      if (folk) A.set({ html: box(34, 30, crowd(17, 29.500, 33, function (i) { return X.won() ? 'happy' : fed ? (i < b ? 'happy' : 'sad') : 'happy'; }) + (fed ? times(Math.min(b, folk), function (k) { var per = folk > 6 ? 4 : folk > 4 ? 3 : folk > 3 ? 2 : folk, rows = Math.ceil(folk / per), row = Math.floor(k / per), m = Math.min(per, folk - row * per), x = 17 + ((k % per) - (m - 1) / 2) * 33 / per, y = 29.500 + (row - rows + 1) * 15; return D.path('M' + (x - 3) + ' ' + (y - 3.200) + 'h6q0 4 -3 4t-3 -4z', '#fff7e8', 'stroke="#b98a55" stroke-width=".4"') + D.oval(x, y - 3.200, 3, 0.9, col); }).join('') : '')), w: 34, h: 30 });
       else A.set({ html: box(34, 30, pan(17, 29, 24, 17) + D.oval(17, 11.500, 11, 1.600, col) + D.rect(7.500, 16, 19, 8.500, '#fff8ea', 1.600) + K.txt(17, 22.200, r.w + ' liters', 4.600, INK)), w: 34, h: 30 });
       if (r.kind === 'share') { var left = d.tool === 'scoop' ? r.w : r.w - (d.tool === 'bowls' ? b : b * r.w), per2 = r.w > 4 ? 4 : 3, z2 = r.w > 3 ? 1 : 1.250; for (i = 0; i < left; i++) { var rw = Math.floor(i / per2), rows2 = Math.ceil(left / per2), mm = Math.min(per2, left - rw * per2); s += jug(14 + ((i % per2) - (mm - 1) / 2) * 7.600 * z2 - 0.8, 27.300 - (rows2 - 1 - rw) * 13.200, 5.200 * z2, 11.800 * z2, 1, 1, col, K.txt(14 + ((i % per2) - (mm - 1) / 2) * 7.600 * z2 - 0.8, 23.300 - (rows2 - 1 - rw) * 13.200, '1 L', 2.900 * z2, '#ffffff')); } B.set({ html: box(28, 28, s), w: 28, h: 28 }); }
       else B.set({ html: box(28, 28, (d.tool === 'scoop' ? D.path('M20 8l6 -8', 'none', 'stroke="#b8743d" stroke-width="2.200"') : '') + jug(12.500, 27.300, 15, 25, u[0], u[1], col, D.rect(8, 11.700, 9.400, 10.600, '#fff8ea', 1.600, 'opacity=".94"') + D.frac(12.700, 16.900, u[0], u[1], 4.600, INK))), w: 28, h: 28 });
@@ -167,7 +171,7 @@
     var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 26, 100, 96, 3), L = K.view(X, 0, 26, 100, 96, 5), F = K.view(X, 0, 26, 100, 96, 6), c = function () { return SOUP[X.memo.kind]; }, n = r.n, W = 87 / n, kx = function (i) { return 1 + W * (i + 0.5); }, cap = Math.max(2, Math.ceil(r.w / n) + (r.w > n ? 1 : 0)), GT = 74, GB = 110, gw = Math.min(16, W - 4), uh = (GB - GT - 1.500) / cap, rain = null;
     var pour = glide(L, function (v) { var s = '', col = c(), g = P.grad([P.light(col, 0.28), col, P.dark(col, 0.12)]), i; if (!X.started()) return; s += g.def; for (i = 0; i < n; i++) { var h = Math.min(cap + 0.02, v[i] / n) * uh; if (h > 0.02) s += D.rect(kx(i) - gw / 2 + 0.8, GB - 0.9 - h, gw - 1.600, h, g.url, 1) + D.oval(kx(i), GB - 0.9 - h, gw / 2 - 0.9, 1, P.light(col, 0.45)); } L.set(s); });
     var add = function (v) { return function (sp) { sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () {
-      if (sp.used) return; if (v.charAt(0) === 'k' && cups(r, d)[+v.slice(1)] + n > cap * n) { X.say('That glass is full!'); sound('no'); return; } if (v === 'rain' && Math.max.apply(null, cups(r, d)) + 1 > cap * n) { X.say('A glass is full already!'); sound('no'); return; }
+      if (sp.used) return; if (r.line && !d.g) { X.say('First the red line! How high will the soup come for each?'); sound('no'); return; } if (v.charAt(0) === 'k' && cups(r, d)[+v.slice(1)] + n > cap * n) { X.say('That glass is full!'); sound('no'); return; } if (v === 'rain' && Math.max.apply(null, cups(r, d)) + 1 > cap * n) { X.say('A glass is full already!'); sound('no'); return; }
       sp.used = true; d.log = d.log.concat([v]); d.who = d.who.concat([sp.value]); d.moved = true; var i, k = +v.slice(1);
       if (v === 'maw') { sound('chop'); fx.boom(st, 'splash', 87, 44, { colors: [c(), '#ffffff'], n: 18 }); fx.note(st, 82, 34, 'Gulp!', '#ffffff'); } else if (v === 'rain') { sound('pop'); for (i = 0; i < n; i++) fx.boom(st, 'splash', kx(i), 88, { n: 7, size: 0.6, colors: [c(), P.light(c(), 0.5)] }); rain = Date.now(); X.sk.after(520, function () { if (Date.now() - rain >= 500) { rain = null; X.draw(); } }); } else { sound('ding'); fx.boom(st, 'splash', kx(k), 82, { n: 20, colors: [c(), '#ffffff'] }); }
     })(sp); }; };
@@ -176,10 +180,14 @@
     times(n, function (i) { st.zone({ id: 'k' + i, x: 1 + W * i + 0.8, y: 63, w: W - 1.600, h: 50, look: 'ghost', layout: 'free', label: 'Knight ' + (i + 1), showLabel: false, z: 2, accepts: 'jug', onDrop: add('k' + i) }); });
     var step = Math.min(11, 70 / r.w), jugs = times(r.w, function (i) { return X.g(st.sprite({ id: 'jug' + (i + 1), html: '', w: 10, h: 14, x: 4 + step * (i + 0.5), y: 36.500, z: 12, drag: true, kind: 'jug', value: i, label: 'One liter of soup' })); });
     X.key('back', '↩', 94, 10.500, false, 'Take the last jug back', function () { if (!d.log.length) { sound('no'); return; } jugs[d.who[d.who.length - 1]].used = false; d.log = d.log.slice(0, -1); d.who = d.who.slice(0, -1); d.moved = d.log.length > 0; sound('tick'); }, 5, 104);
+    // the red line: the child says how much each one gets, before there is any soup to look at
+    var WL = r.w - (r.gulp || 0), ly = function (g) { return GB - 0.9 - g * uh / n; }, setLine = function (g) { if (d.log.length) { X.say('The soup is in already. Take it back first.'); sound('no'); return; } g = Math.max(0, Math.min(cap * n, g)); if (g === d.g) { sound('no'); return; } d.g = g; sound('tick'); };
+    if (r.line) { X.key('gup', '▲', 94, 10.500, false, 'The red line one part up', function () { setLine(d.g + 1); }, 5, 74, 12); X.key('gdn', '▼', 94, 10.500, false, 'The red line one part down', function () { setLine(d.g - 1); }, 5, 88, 12);
+      K.touch(st, { x: 0.500, y: GT - 1, w: 87, h: GB - GT + 3, z: 8, dir: 'v', on: function () { return X.started() && !X.won() && !d.log.length; }, at: function () { return d.g ? null : [kx(0), GB - 3]; }, value: function () { return d.g; }, want: function (x, y) { return Math.max(0, Math.min(cap * n, Math.round((GB - 0.9 - y) * n / uh))); }, set: function (v) { setLine(v); X.say(X.askFor()); X.draw(); st.changed(); } }); }
     X.warm(st);
     return {
       draw: function () {
-        X.before(); if (!X.started()) return; var done = X.won(), show = X.teach >= 2 || X.help || done, a = cups(r, d), left = leftOf(r, d), col = c(), s = '', f = '', i, k, fed = count(d, 'maw'), fair = even(a);
+        X.before(); if (!X.started()) return; var done = X.won(), show = !r.line && X.teach >= 2 || X.help || done, a = cups(r, d), left = leftOf(r, d), col = c(), s = '', f = '', i, k, fed = count(d, 'maw'), fair = even(a);
         jugs.forEach(function (j, q) { if (d.who.indexOf(q) >= 0) j.hide(); else j.show(); var key = col; if (j.was !== key) { j.was = key; j.set({ html: '<svg viewBox="0 0 10 14" style="width:100%;height:100%;overflow:visible">' + jug(4.400, 13.400, 7, 12.600, 1, 1, col, K.txt(4.400, 9, '1 L', 3.500, '#ffffff')) + '</svg>', w: 10, h: 14 }); } });
         s += D.rect(1, 43.300, 73, 1.900, '#c98d58', 0.8) + drake(87, 37, 0.400, done ? (X.index > 1 ? 'open' : 'yay') : r.gulp && fed < r.gulp ? 'open' : fed ? 'yay' : 'happy');
         // the rain pan: one spout over every knight, so it can only be fair
@@ -188,15 +196,16 @@
         for (i = 0; i < n; i++) { var most = Math.max.apply(null, a), mood = done ? 'happy' : !d.log.length ? 'happy' : a[i] < most ? 'sad' : a[i] ? 'happy' : 'happy'; s += (done ? '<g class="k-bob" style="animation-delay:' + i * -0.4 + 's">' : '<g>') + knight(kx(i), 77, Math.min(1.080, W / 14), i, { mood: mood }) + '</g>' + D.rect(kx(i) - gw / 2, GT, gw, GB - GT, 'rgba(255,255,255,.66)', 2.200, 'stroke="#ffffff" stroke-width="1"'); }
         s += D.rect(-1, GB, 102, 3, '#c98d58', 1) + D.rect(-1, GB + 2.600, 102, 9, '#8a5430', 0);
         for (i = 0; i < n; i++) {
-          for (k = 1; k < cap * n; k++) if (k % n === 0 || show || X.teach >= 1) f += D.line(kx(i) - gw / 2 + 0.7, GB - 0.9 - k * uh / n, kx(i) - gw / 2 + (k % n ? gw * 0.3 : gw - 0.7), GB - 0.9 - k * uh / n, INK, k % n ? 0.4 : 0.6, 'opacity=".7"');
+          for (k = 1; k < cap * n; k++) if (k % n === 0 || show || r.line || X.teach >= 1) f += D.line(kx(i) - gw / 2 + 0.7, GB - 0.9 - k * uh / n, kx(i) - gw / 2 + (k % n ? gw * 0.3 : gw - 0.7), GB - 0.9 - k * uh / n, INK, k % n ? 0.4 : 0.6, 'opacity=".7"');
           for (k = 1; k < cap; k++) f += K.txt(kx(i) + gw / 2 - 1.200, GB - 1.900 - k * uh, k + ' L', 3.700, INK, 'end'); f += D.path('M' + (kx(i) + gw / 2 - 1.800) + ' ' + (GT + 3) + 'v9', 'none', 'stroke="#ffffff" stroke-width=".9" opacity=".7"');
-          if (a[i] && show) f += D.rect(kx(i) - 5.500, GB + 3.200, 11, 8, '#fff8ea', 1.600) + amount(kx(i), GB + 7.200, a[i], n, 5, INK); else if (!a[i] && d.log.length && !done && a.some(function (v) { return v; })) f += D.pic('🥄', kx(i), GB - 9, Math.min(9, gw), 'class="k-shake"');
+          if (a[i] && show) f += D.rect(kx(i) - 5.500, GB + 3.200, 11, 8, '#fff8ea', 1.600) + amount(kx(i), GB + 7.200, a[i], n, 5, INK); else if (a[i] && r.line) f += D.rect(kx(i) - 4, GB + 3.200, 8, 8, '#fff8ea', 1.600) + K.txt(kx(i), GB + 9, '?', 5.600, INK); else if (!a[i] && d.log.length && !done && a.some(function (v) { return v; })) f += D.pic('🥄', kx(i), GB - 9, Math.min(9, gw), 'class="k-shake"');
         }
         if (r.kind === 'left' && done) f += D.rect(1, 27.500, 72, 17, 'none', 3, 'stroke="#ffe27a" stroke-width="1.200" class="k-glow"');
+        if (r.line && d.g) f += D.line(1.500, ly(d.g), 87.500, ly(d.g), '#e8402f', 1, 'stroke-dasharray="2.200 1.300"') + D.rect(kx(0) - 6, Math.max(GT - 8, ly(d.g) - 9.200), 12, 8.200, '#e8402f', 2, 'stroke="#ffffff" stroke-width=".6"') + amount(kx(0), Math.max(GT - 3.900, ly(d.g) - 5.100), d.g, n, 4.800, '#ffffff');
         if (done) f += fire(87, 42, X.index);
         V.set(s); F.set(f); pour(a);
       },
-      point: function () { var a = cups(r, d), left = leftOf(r, d), q = jugs.filter(function (j) { return !j.used; })[0]; if (good(r, d)) return null; if (!q || (r.kind !== 'left' && !even(a))) return [94, 109]; return [q.homeX + 3, 43]; },
+      point: function () { var a = cups(r, d), left = leftOf(r, d), q = jugs.filter(function (j) { return !j.used; })[0]; if (r.line && d.g !== WL && (X.help || !d.g)) return d.log.length ? [94, 109] : X.help && d.g > WL ? [95, 92] : [95, 78]; if (good(r, d)) return null; if (!q || (r.kind !== 'left' && !even(a))) return [94, 109]; return [q.homeX + 3, 43]; },
       miss: function () { fx.boom(st, 'smoke', 87, 40, { n: 8 }); fx.shake(st, 0.5); }, win: function () { party(X, 87, 44); }
     };
   }
@@ -215,14 +224,14 @@
       height: function (G) { return G.r.w && G.r.table ? 122 : 125; },
       read: function (o, name) {
         var no = function (t) { fail('soupdragon', name + ' ' + t); }, r; if (!o.ask) no('needs `ask`: the story');
-        if (o.feast) { r = { table: true, w: o.feast[0], n: o.feast[1], drinks: o.drinks || 0, gulp: o.gulp || 0 }; r.kind = o.drinks ? 'left' : o.gulp ? 'gulp' : 'feast'; if (!int(r.w, 2, 7) || !int(r.n, 2, 6)) no('needs `feast`: [2 to 7 liters, 2 to 6 knights]'); if (o.drinks && !(r.w > r.n * r.drinks)) no('needs soup left over'); if (o.gulp && !(r.w - r.gulp > 0 && (r.w - r.gulp) % r.n)) no('needs a rest that does not come out whole'); if (r.kind === 'feast' && r.w % r.n === 0) no('needs a share that is not whole'); return r; }
+        if (o.feast) { r = { table: true, w: o.feast[0], n: o.feast[1], drinks: o.drinks || 0, gulp: o.gulp || 0, line: !!o.line && !o.drinks }; r.kind = o.drinks ? 'left' : o.gulp ? 'gulp' : 'feast'; if (!int(r.w, 2, 7) || !int(r.n, 2, 8)) no('needs `feast`: [2 to 7 liters, 2 to 8 knights]'); if (o.drinks && !(r.w > r.n * r.drinks)) no('needs soup left over'); if (o.gulp && !(r.w - r.gulp > 0 && (r.w - r.gulp) % r.n)) no('needs a rest that does not come out whole'); if (r.kind === 'feast' && r.w % r.n === 0) no('needs a share that is not whole'); return r; }
         if (o.share) { r = { kind: 'share', w: o.share[0], n: o.share[1] }; if (!int(r.w, 2, 6) || !int(r.n, 2, 6) || r.w % r.n === 0) no('needs `share`: [2 to 6 liters, 2 to 6 knights], not a whole share'); return r; }
-        var q = o.each || o.mix; if (!Array.isArray(q) || !int(q[0], 2, 6) || !int(q[2], 2, 6) || !int(q[1], 1, q[2] - 1)) no('needs one of `each`, `mix` ([2 to 6, top, bottom]), `share` or `feast`'); r = { kind: o.each ? 'each' : 'mix', n: q[0], w: q[0], a: q[1], b: q[2] }; if (o.each && r.n * r.a / r.b > 6) no('makes more than 6 liters'); return r;
+        var q = o.each || o.mix; if (!Array.isArray(q) || !int(q[0], 2, o.each ? 8 : 6) || !int(q[2], 2, 8) || !int(q[1], 1, q[2] - 1)) no('needs one of `each`, `mix` ([2 to 8, top, bottom up to 8]), `share` or `feast`'); r = { kind: o.each ? 'each' : 'mix', n: q[0], w: q[0], a: q[1], b: q[2] }; if (o.each && r.n * r.a / r.b > 6) no('makes more than 6 liters'); return r;
       },
-      data: function () { return { tool: '', log: [], who: [] }; },
-      say: function (G) { return G.r.table ? 'Drag every jug where the story sends it.' : 'Drag the tool that fits the story to the stove, then use it.'; }, action: function (G) { return G.r.table ? 'Dinner!' : 'Serve it!'; }, ask: '',
+      data: function () { return { tool: '', log: [], who: [], g: 0 }; },
+      say: function (G) { return G.r.line ? 'First the red line: how high will the soup come? Then pour the jugs.' : G.r.table ? 'Drag every jug where the story sends it.' : 'Drag the tool that fits the story to the stove, then use it.'; }, action: function (G) { return G.r.table ? 'Dinner!' : 'Serve it!'; }, ask: '',
       win: function (G) {
-        var r = G.r; if (r.kind === 'each') return r.n + ' scoops of ' + each(r) + ' make {' + r.n * r.a + '/' + r.b + '}. That is ' + liters(r.n * r.a, r.b) + '.'; if (r.kind === 'mix') return r.w + ' liters and ' + each(r) + ' liter together are ' + liters(r.w * r.b + r.a, r.b) + '.';
+        var r = G.r; if (r.kind === 'each') return r.n + ' × ' + each(r) + ' = {' + r.n * r.a + '/' + r.b + '}. That is ' + liters(r.n * r.a, r.b) + '.'; if (r.kind === 'mix') return r.w + ' liters and ' + each(r) + ' liter together are ' + liters(r.w * r.b + r.a, r.b) + '.';
         if (r.kind === 'left') return r.n * r.drinks + ' liters are gone. ' + r.w + ' − ' + r.n * r.drinks + ' = ' + (r.w - r.n * r.drinks) + ' left.'; var w = r.w - (r.gulp || 0); return (r.gulp ? r.w + ' − ' + r.gulp + ' = ' + w + '. Then ' : '') + w + ' ÷ ' + r.n + ' = {' + w + '/' + r.n + '}. ' + 'Each knight gets ' + liters(w, r.n) + '.';
       },
       why: function (G) { var r = G.r; return r.kind === 'mix' ? 'That scoops ' + each(r) + ' again and again. The story has it only once.' : r.kind === 'left' ? 'You shared all of it. But each knight drinks just ' + r.drinks + (r.drinks > 1 ? ' liters.' : ' liter.') : r.kind === 'gulp' ? 'The dragon is still thirsty! He drinks ' + r.gulp + ' first.' : r.kind === 'feast' ? 'That is not fair yet. Everybody gets the same!' : BATH; },
@@ -231,6 +240,7 @@
         if (r.table) {
           c = cups(r, d); left = leftOf(r, d); var m = count(d, 'maw'); if (r.kind === 'left') return m ? 'The dragon drank some! This soup was for the knights.' : !left ? null : !even(c) ? 'Each knight drinks ' + r.drinks + '. Is that true for all of them?' : 'Each knight drinks just ' + r.drinks + (r.drinks > 1 ? ' liters.' : ' liter.');
           if (r.gulp && m !== r.gulp) return m > r.gulp ? 'Whoa, he drank too much! Only ' + r.gulp + ' for the dragon.' : null; if (!r.gulp && m) return 'The dragon drank it! This soup is for the knights.';
+          if (r.line && good(r, d)) return 'Your line said ' + liters(d.g, r.n) + '. It comes to {' + (r.w - r.gulp) + '/' + r.n + '}: ' + (r.w - r.gulp) + ' shared by ' + r.n + '.';
           return !even(c) ? 'Look at the glasses. Not the same! Give a jug to everybody at once.' : left ? (left === 1 ? 'One jug is' : left + ' jugs are') + ' still full. Share all of it! A jug can be split.' : null;
         }
         if (d.tool === 'pot') return r.kind === 'mix' ? 'Something is still on the counter.' : a ? BATH : r.kind === 'each' ? 'That is only one scoop. ' + r.n + ' knights are hungry!' : 'Now it is all in one pot. How do ' + r.n + ' knights share it?';
@@ -239,23 +249,24 @@
       },
       how: function (G) {
         var r = G.r; if (r.kind === 'each') return ['Each knight wants ' + each(r) + '. So take the copy scoop.', { at: 2, say: 'One scoop for every knight.' }]; if (r.kind === 'mix') return ['It all goes together. That is the big pot.']; if (r.kind === 'share') return ['They share. So take the fair bowls.', { at: 1, say: 'Pour every liter. All bowls get the same.' }];
-        return r.kind === 'left' ? ['Each knight gets ' + r.drinks + ' and no more.'] : [r.gulp ? 'First the dragon drinks ' + r.gulp + '.' : 'Everybody gets the same.', { at: r.gulp || 1, say: 'The pan splits a jug fairly, one part for each knight.' }];
+        return r.kind === 'left' ? ['Each knight gets ' + r.drinks + ' and no more.'] : [r.line ? 'First say it with the red line: how much will each one get?' : r.gulp ? 'First the dragon drinks ' + r.gulp + '.' : 'Everybody gets the same.', { at: (r.line ? r.w - r.gulp : 0) + (r.gulp || 1), say: 'The pan splits a jug fairly, one part for each knight.' }];
       },
       lesson: function (G) {
         var r = G.r; if (r.kind === 'each') return ['Each knight gets ' + each(r) + '. The same scoop, ' + r.n + ' times.', { at: 2, say: r.a + ' parts, ' + r.n + ' times: ' + r.n * r.a + ' parts. That is {' + r.n * r.a + '/' + r.b + '}.' }, { at: r.n, say: '{' + r.n * r.a + '/' + r.b + '} is ' + liters(r.n * r.a, r.b) + '.' }];
         if (r.kind === 'mix') return ['Soup and more soup, in one pot. Put it together.', { at: 2, say: r.w + ' and ' + each(r) + ' make ' + mixed(r.w * r.b + r.a, r.b) + '.' }];
         if (r.kind === 'left') return [r.n + ' knights drink ' + r.drinks + ' each. That is ' + r.n * r.drinks + '.', { at: r.n * r.drinks - 1, say: r.w + ' take away ' + r.n * r.drinks + ' leaves ' + (r.w - r.n * r.drinks) + '.' }];
-        var w = r.w - (r.gulp || 0), out = r.gulp ? ['First ' + r.gulp + ' for the dragon. ' + w + ' are left to share.'] : []; return out.concat([{ at: r.gulp || (r.table ? 0 : 1), say: 'Split 1 liter for ' + r.n + ' knights: {1/' + r.n + '} each.' }, { at: (r.gulp || 0) + (r.table ? 1 : 2), say: 'Do that ' + w + ' times: {' + w + '/' + r.n + '} each. Sharing is dividing!' }]);
+        var w = r.w - (r.gulp || 0), out = r.gulp ? ['First ' + r.gulp + ' for the dragon. ' + w + ' are left to share.'] : []; if (r.line) return out.concat([{ at: 0, say: 'Split 1 liter for ' + r.n + ' knights: {1/' + r.n + '} each.' }, { at: w, say: w + ' liters, so ' + w + ' of those: {' + w + '/' + r.n + '}. The line goes there.' }, { at: w + r.w - 1, say: 'And there it is. ' + w + ' ÷ ' + r.n + ' = {' + w + '/' + r.n + '}.' }]); return out.concat([{ at: r.gulp || (r.table ? 0 : 1), say: 'Split 1 liter for ' + r.n + ' knights: {1/' + r.n + '} each.' }, { at: (r.gulp || 0) + (r.table ? 1 : 2), say: 'Do that ' + w + ' times: {' + w + '/' + r.n + '} each. Sharing is dividing!' }]);
       },
       steps: function (G, slip) {
         var r = G.r, to = function (v, z) { return function (i) { return { drag: v || 'jug' + (i + 1), to: z }; }; }, hang = function (t) { return [{ drag: t, to: 'stove' }]; };
+        if (r.line) { var pre = [{ tap: 'gup', times: slip ? 1 : r.w - r.gulp }]; return pre.concat(times(slip && !r.gulp ? Math.min(r.w, r.n) : r.w, function (i) { return { drag: 'jug' + (i + 1), to: slip ? (r.gulp ? 'rain' : 'k' + i) : i < r.gulp ? 'maw' : 'rain' }; })); }
         if (r.table) { if (r.kind === 'left') return slip ? times(r.w, to('', 'rain')) : times(r.n * r.drinks, function (i) { return { drag: 'jug' + (i + 1), to: 'k' + (i % r.n) }; }); if (r.gulp) return times(r.w, function (i) { return { drag: 'jug' + (i + 1), to: !slip && i < r.gulp ? 'maw' : 'rain' }; }); return slip ? times(Math.min(r.w, r.n), function (i) { return { drag: 'jug' + (i + 1), to: 'k' + i }; }) : times(r.w, to('', 'rain')); }
         if (slip) return hang(SLIP[r.kind]).concat(r.kind === 'mix' ? times(3, to('two', 'stove')) : [{ drag: 'one', to: 'stove' }, { drag: 'two', to: 'stove' }]); var n = need(r); return hang(RIGHT[r.kind]).concat(n.a ? [{ drag: 'one', to: 'stove' }] : [], times(n.b, to('two', 'stove')));
       },
-      check: function (r, d) { if (r.table) return good(r, d); var n = need(r); return d.tool === RIGHT[r.kind] && count(d, 'a') === n.a && count(d, 'b') === n.b; },
+      check: function (r, d) { if (r.table) return good(r, d) && (!r.line || d.g === r.w - r.gulp); var n = need(r); return d.tool === RIGHT[r.kind] && count(d, 'a') === n.a && count(d, 'b') === n.b; },
       // the slip: at the stove the other tool, at the feast a way of handing out that is not "all of it, the same for each"
       trap: function (r, d) { if (!r.table) return d.tool === SLIP[r.kind] && d.log.length > (r.kind === 'mix' ? 0 : 1); var a = cups(r, d), left = leftOf(r, d); return r.kind === 'feast' ? !count(d, 'maw') && (!even(a) || (left > 0 && a[0] > 0 && a[0] % r.n === 0)) : r.kind === 'left' ? !left : !count(d, 'maw') && !left; },
-      ready: function (r, d) { return d.log.length > 0; },
+      ready: function (r, d) { return d.log.length > 0 && (!r.line || d.g > 0); },
       scene: function (X) { X.warm = warm(X); return X.r.table ? feast(X) : kitchen(X); }
     });
   });

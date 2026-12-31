@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "mirror", sum: [915, 1830], who: ["cat", "mimi"], op: "× 2" },
     { alt: [
       { kind: "mirror", sum: [2136, 1068, 712], op: "× 3" },
-      { kind: "mirror", sum: [1956, 978, 652], op: "÷ 2" },
+      { kind: "mirror", sum: [1380, 690], op: "× 3", only: 0, tag: "sees_brackets_that_are_not_there" },
       { kind: "mirror", sum: [870, 2175, 725], who: ["cat", "mimi", "mouse"], op: "× 4", turn: true }
     ] }
   ],

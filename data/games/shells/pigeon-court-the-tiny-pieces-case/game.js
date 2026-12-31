@@ -17,7 +17,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { scales: [[1, 2, 4, 8], [2, 5, 6, 10]], ask: "Two cases! How will each scale stand?" },
       { scales: [[1, 4, 3, 8], [2, 3, 8, 12]], ask: "Two new cases! How will each scale stand?" },
-      { scales: [[3, 4, 6, 8], [1, 2, 4, 6]], ask: "Two loud cases! How will each scale stand?" }
+      { scales: [[3, 4, 6, 8], [2, 3, 3, 6]], ask: "Two loud cases! How will each scale stand?" }
     ] }
   ],
   spares: [

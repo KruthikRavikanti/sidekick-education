@@ -51,7 +51,7 @@ def _one(text):
 def _two_groups(w):
     """8 play a sport but have no job, and 12 play a sport and have a job. How many play a sport in all? (8, 12)"""
     seen = _parts(w)
-    if not seen or not re.search(r'\bin all\b|\btotal\b|\baltogether\b', seen[1]) or not re.search(r'how many|number', seen[1]) or re.search(_NOT + r'|\bboth\b|\bneither\b|percent|%', seen[1]) or re.search(r'\d/\d|\d\.\d|%', w.text): return None
+    if not seen or not re.search(r'how many|number|total', seen[1]) or re.search(_NOT + r'|\bboth\b|\bneither\b|percent|%', seen[1]) or re.search(r'\d/\d|\d\.\d|%', w.text): return None
     facts = [(int(n), c) for n, c in re.findall(r'(?<!\d)(\d+)\s+([^\d.,;:]+)', re.sub(r',? (?:and )(?=\d)', ', ', seen[0]))]
     if len(facts) != 2: return None
     only, both = ([f for f in facts if bool(re.search(_NOT, f[1])) == no] for no in (True, False))

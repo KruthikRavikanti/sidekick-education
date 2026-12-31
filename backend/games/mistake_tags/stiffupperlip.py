@@ -27,7 +27,10 @@ def _one(text):
 
 def _pair(w):
     """The one product or quotient of two numbers in the problem: (a, sign, b). None when there is more to do."""
-    text = re.sub(r'^\s*\d+[.)]\s+', '', _clean(w.text)); found = re.findall(rf'(?<![\d.)(/] )(?<![\w.)(/])({_S}) ?([×÷]) ?({_S})(?! ?[×÷+*/(-]|\w)', text)
+    text = re.sub(r'^\s*\d+[.)]\s+', '', _clean(w.text)); signs = r'[×÷*]|\)\s*\(|\d\s*\('
+    if not re.search(signs, text) and len(re.findall('[×÷]', _clean(w.check))) == 1: text = _clean(w.check).split('=')[0].strip()   # a story: the key's own working says what is multiplied
+    text = re.sub(r'^(.*?) is (?:a )?(?:positive|negative)(?: number)?\b.*$', r'\1', re.sub(r'^true or false[?:.\s]*', '', text))
+    found = re.findall(rf'(?<![\d.)(/] )(?<![\w.)(/])({_S}) ?([×÷]) ?({_S})(?! ?[×÷+*/(-]|\w)', text)
     if not found:
         found = [(a, '×', b) for a, b in re.findall(rf'(?<![\w.)])(\( ?-? ?(?:{_U}) ?\)|- ?(?:{_U})|(?:{_U}))(\( ?-? ?(?:{_U}) ?\))(?! ?[×÷+*/(-]|\w)', text)]
     if len(found) != 1 or len(re.findall(_U, text)) != 2:
@@ -36,8 +39,14 @@ def _pair(w):
     return (a, sign, b) if a and b else None
 
 
+def _sign_asked(w):
+    """'positive' or 'negative', when that is all the problem asks and all the child wrote."""
+    m = re.fullmatch(r'(?:it is |it\'s )?(positive|negative)\.?', w.words); return m[1] if m and re.search(r'\bpositive or (?:a )?negative\b|\bnegative or (?:a )?positive\b', w.text) else None
+
+
 @rule('negative_times_negative_is_negative')
 def _(w):
+    if _sign_asked(w): q = _pair(w); return bool(q) and q[0] < 0 and q[2] < 0 and _sign_asked(w) == 'negative'
     q, k = _pair(w), _one(w.kid)
     return bool(q) and k is not None and q[0] < 0 and q[2] < 0 and k == -(q[0] * q[2] if q[1] == '×' else q[0] / q[2])
 
@@ -45,6 +54,9 @@ def _(w):
 @rule('one_minus_still_makes_plus')
 def _(w):
     q, k = _pair(w), _one(w.kid)
+    if _sign_asked(w): return bool(q) and q[0] * q[2] < 0 and _sign_asked(w) == 'positive'
+    claim = re.search(r'\bis (?:a )?(positive|negative)\b', w.text)
+    if q and claim and 'true' in w.text: return q[0] * q[2] < 0 and (w.yes if claim[1] == 'positive' else w.no)
     return bool(q) and k is not None and q[0] * q[2] < 0 and k == -(q[0] * q[2] if q[1] == '×' else q[0] / q[2])
 
 
@@ -60,7 +72,8 @@ def _parts(w):
     q = _pair(w)
     if not q or q[1] != '×' or (q[0] < 0) == (q[2] < 0): return None
     minus, other = (q[0], q[2]) if q[0] < 0 else (q[2], q[0])
-    if len(w.mixed) != 1 or minus.denominator != 1 or other.denominator == 1: return None
+    if minus.denominator != 1 and other.denominator == 1: minus, other = -other, -minus   # 6 × -4 1/2 is -6 × 4 1/2
+    if len(set(w.mixed)) != 1 or minus.denominator != 1 or other.denominator == 1: return None
     whole = Fraction(other.numerator // other.denominator); return (lambda v: v * minus), whole, other - whole, True
 
 

@@ -14,8 +14,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "dress", card: "Multiply 9 by 2, then subtract 5.", on: "2 × 9", off: "5", rolls: [9, 2, 5], heard: true, tag: "turns_every_subtraction_round" },
     { kind: "dress", card: "Subtract 3 from 15, then multiply by 2.", on: "15", off: "3", then: 2, rolls: [3, 15, 2] },
     { alt: [
-      { kind: "dress", card: "Subtract the sum of 2 and 5 from 16.", on: "16", off: "2 + 5", rolls: [2, 5, 16] },
-      { kind: "dress", card: "Take 2 times 7 away from 25.", on: "25", off: "2 × 7", rolls: [2, 7, 25] },
+      { kind: "dress", card: "15 less than 40.", on: "40", off: "15", rolls: [15, 40] },
+      { kind: "dress", card: "Multiply 3 by 6, then subtract 4.", on: "3 × 6", off: "4", rolls: [3, 6, 4], heard: true, tag: "turns_every_subtraction_round" },
       { kind: "dress", card: "Subtract 8 from 14, then multiply by 3.", on: "14", off: "8", then: 3, rolls: [8, 14, 3] }
     ] }
   ],

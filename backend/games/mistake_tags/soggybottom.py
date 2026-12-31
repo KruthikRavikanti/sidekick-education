@@ -34,6 +34,10 @@ def _(w):
     solid = _shape(w.text)
     if not solid or not re.search(r'\bnet\b|\bfaces?\b', w.text) or re.search(_OPEN + r'|\bedges?\b|vert|corner|area', w.text): return False
     kind, n = solid
+    ends = re.search(r'how many (triangles?|squares?|pentagons?|hexagons?|octagons?)\b', w.text); word = ends[1].rstrip('s') if ends else ''
+    if word and kind == 'prism' and n == {'triangle': 3, 'pentagon': 5, 'hexagon': 6, 'octagon': 8}.get(word) and w.right == 2: return w.says(Fraction(1))      # one end is not in the picture
+    if word and kind == 'pyramid' and n == {'square': 4, 'pentagon': 5, 'hexagon': 6, 'octagon': 8}.get(word) and w.right == 1: return w.says(Fraction(0))
+    if kind == 'box' and re.search(r'\b(?:5|five) (?:rectangles|squares|faces|pieces)\b', w.text) and re.search(r'\bclosed\b', w.text) and re.search(r'\bfold|\bcan\b', w.text): return w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()) is not None
     if re.search(r'\bhow many\b', w.text) and re.search(r'how many (?:\w+ )?(?:faces|sides|pieces|panels|squares|shapes|polygons)\b', w.text):
         if kind == 'box' and not re.search('rectangles', w.text): return w.says(Fraction(5)) and w.right in (None, 6)
         # a prism with one face too few has as many as the pyramid on the same base, so a bare number can not tell which
@@ -49,11 +53,16 @@ def _sizes(w):
     if not re.search(r'surface area|wrapping paper|\bcover|\bpaint|\bmaterial|\bcardboard', w.text) or re.search(_OPEN + r'|triang|pyramid|cylinder|volume|\d/\d', w.text): return None
     got = [Fraction(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', w.text)]
     if re.search(r'\bcube\b', w.text): return got * 3 if len(got) == 1 else None
+    if len(got) == 3 and w.right == 2 * sum(got): return None   # the three numbers are faces already
     return got if len(got) == 3 and re.search(r'\bbox\b|prism|cuboid|\bcrate\b|\bpackage\b|\bcarton\b', w.text) else None
 
 
 def _three_ways(w):
     """(what fits in, the three faces in a picture, all six faces). None when two of them are the same number."""
+    pairs = re.findall(r'(?<![\d.])(\d+(?:\.\d+)?) (?:by|×|x) (\d+(?:\.\d+)?)(?![\d.])', w.text)
+    if len(pairs) == 3 and re.search(r'two of each|pairs|\b2 of each', w.text) and re.search(r'\barea\b|\bcover', w.text):   # faces 9 by 6, 9 by 5 and 6 by 5, two of each
+        faces = [Fraction(a) * Fraction(b) for a, b in pairs]; sides = sorted({Fraction(x) for p in pairs for x in p}); half = sum(faces); fits = sides[0] * sides[1] * sides[2] if len(sides) == 3 else -1
+        return (fits, half) if fits not in (half, 2 * half) else None
     q = _sizes(w)
     if not q: return None
     fits, half = q[0] * q[1] * q[2], q[0] * q[1] + q[0] * q[2] + q[1] * q[2]
@@ -65,4 +74,8 @@ def _(w): q = _three_ways(w); return bool(q) and w.k == q[0]
 
 
 @rule('only_the_sides_in_the_picture')
-def _(w): q = _three_ways(w); return bool(q) and w.k == q[1]
+def _(w):
+    q = _three_ways(w)
+    if q: return w.k == q[1]
+    got = [Fraction(x) for x in re.findall(r'(?<![\d.])\d+(?:\.\d+)?', w.text)]   # three sizes of face in a closed box: 24, 18 and 12
+    return len(got) == 3 and bool(re.search(r'\bfaces?\b', w.text) and re.search(r'\bbox\b|\bprism\b', w.text) and re.search(r'surface area|total area|\bcover', w.text)) and not re.search(_OPEN, w.text) and w.right == 2 * sum(got) and w.k == sum(got)

@@ -84,5 +84,7 @@ def _(w):
 
 @rule('writes_the_number_twice')
 def _(w):
+    twin = re.search(r'\bwhat number plus itself (?:makes|is|equals) (\d+)\b', w.text)
+    if twin: return w.k == int(twin[1]) and w.right in (None, int(twin[1]) / 2)
     q = _addends(w)
     return bool(q) and q[1] == q[2] == q[0]

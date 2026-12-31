@@ -50,6 +50,11 @@ def _(w):
 @rule('zero_picks_the_wrong_axis')
 def _(w):
     spots, kid = pairs(w.text), said(w)
+    axis, walk = asked_axis(w), re.search(r'\b(\d+) (?:(?:blocks?|units?|steps?|spaces?) )?(?:to the )?(?:east|right|across)[^.?!]*?\b(\d+) (?:(?:blocks?|units?|steps?|spaces?) )?(?:north|up)', w.text)
+    if len(spots) == 1 and axis and w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()) and re.search(r'\b(?:on|lies|is)\b', w.text):   # true or false: (0, 7) is on the x-axis
+        return sorted(spots[0])[0] == 0 != sorted(spots[0])[1] and axis == ('x' if spots[0][0] == 0 else 'y')
+    if walk and not kid and re.search(r'x[- ]axis', w.text) and re.search(r'y[- ]axis', w.text) and spots in ([], [(0, 0)]):   # 0 blocks east and 6 blocks north: on which axis?
+        spots = [(int(walk[1]), int(walk[2]))]
     if len(spots) == 1 and not kid and sorted(spots[0])[0] == 0 != sorted(spots[0])[1]:   # (0, 4): which axis?
         named = re.fullmatch(r'(?:it is |on )*(?:the )?([xy])(?:[- ]axis)?\.?', w.words.strip())
         return bool(re.search(r'\baxis\b|\baxes\b', w.text)) and bool(named) and named[1] == ('x' if spots[0][0] == 0 else 'y')
@@ -72,6 +77,10 @@ def _(w):
 @rule('counts_from_the_last_point')
 def _(w):
     spots, kid = places(w.text), said(w)
+    if len(spots) == 2 and kid == spots[0] != (0, 0) and re.search(r'where do(?:es)? (?:you|he|she|they|\w+) start', w.text): return bool(re.search(r'origin|\(0, ?0\)|corner', w.answer.casefold()))   # it starts at the last point
+    if len(spots) == 2 and not kid and spots[0] != (0, 0) and w.k is not None and w.right is not None and re.search(r'\baxis\b|\borigin\b', w.text) and not re.search(r'distance|\bfrom (?:point )?[a-z]\b|how many units (?:is it )?between', w.text):
+        (a, b), (c, d) = spots   # how many units is C to the right of the y-axis? 1 + 5
+        across = w.right == c != d or bool(re.search(r'right of the (?:y|origin)|from the y-axis', w.text)); return w.k == (a + c if across else b + d) and w.right == (c if across else d) and w.k not in (a, b)
     if len(spots) < 2 or not kid or not asks_pair(w) or re.search(r'\bfrom (?:there|point [a-z]|[a-z]\b|\()|midpoint|distance|translat|\bmoves?\b', w.text.replace('from a point', '')):
         return False
     if len(pairs(w.text)) < len(spots) and 'origin' not in w.text or re.search(r'\b(?:starts?|starting|stands?|is now) (?:at|on) \((?!\s*0\s*,\s*0)', w.text):   # then it may really be counted from that point

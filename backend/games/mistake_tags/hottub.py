@@ -42,6 +42,9 @@ def _(w):
     return _center_said(w) == half
 
 
+_ALONE = r"\boutlier|\bunusual\b|\bfar (?:away )?from (?:all )?(?:of )?(?:the )?(?:others?|rest|everybody|everyone)\b"
+
+
 def _far(s):
     """Values that stand alone, at least four usual steps from the nearest other one."""
     steps = sorted(b - a for a, b in zip(s, s[1:]) if b > a)
@@ -53,13 +56,14 @@ def _far(s):
 @rule('says_there_is_no_outlier')
 def _(w):
     s = _data(w)
-    return bool(s and _far(s)) and 'outlier' in w.text and (w.no or bool(re.search(r"\bnone\b|\bno outliers?\b|\b(?:isn't|is not) (?:an outlier|one)\b", w.words)))
+    return bool(s and _far(s)) and re.search(_ALONE, w.text) is not None and (w.no or bool(re.search(r"\bnone\b|\bno outliers?\b|\b(?:isn't|is not) (?:an outlier|one)\b", w.words)))
 
 
 @rule('outlier_is_always_the_biggest')
 def _(w):
+    if re.search(r'\b(?:biggest|largest|highest|greatest)\b[^.?]*\bis always (?:an|the) outlier', w.text): return w.yes and re.match(r'(?:false|no)\b', w.answer.casefold()) is not None
     s = _data(w)
-    if not s or not re.search(r"\boutlier|\bunusual\b|\bfar (?:away )?from (?:all )?(?:of )?(?:the )?(?:others?|rest|everybody|everyone)\b", w.text) or re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) or s[-1] in _far(s): return False
+    if not s or not re.search(_ALONE, w.text) or re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) or s[-1] in _far(s): return False
     steps = [b - a for a, b in zip(s, s[1:])]
     said = re.search(rf'({_ONE}) is (?:an|the) outlier', w.text)   # "True or false? 20 is an outlier." and the child says true
     if said: return F(said[1]) == s[-1] and w.yes and re.match(r'(?:false|no|f)\b', w.answer.casefold()) is not None and steps[-1] <= sorted(steps)[len(steps) // 2]

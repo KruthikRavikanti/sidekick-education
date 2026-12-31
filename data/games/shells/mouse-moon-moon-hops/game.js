@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { hop: [3, 2, 5] },
     { hop: [4, 3, 8] },
-    { hop: [5, 1, 2] },
+    { hop: [5, 1, 2], laid: true },
     { hop: [2, 5, 6] },
-    { alt: [{ hop: [3, 3, 4] }, { hop: [4, 2, 3] }, { hop: [2, 4, 5] }] },
+    { alt: [{ hop: [3, 3, 4] }, { hop: [4, 2, 3] }, { hop: [2, 4, 5], laid: "right" }] },
   ],
-  spares: [{ hop: [2, 2, 3] }, { hop: [5, 3, 4] }, { hop: [3, 4, 7] }],
+  spares: [{ hop: [2, 2, 3] }, { hop: [5, 3, 4], laid: true }, { hop: [3, 4, 7] }],
 }));

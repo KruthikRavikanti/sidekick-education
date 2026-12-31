@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "copy", n: 6, size: 5, blank: true, what: "bug", ask: "6 bags. Every bag gets 5 bugs. Make the sheets!" },
       { kind: "copy", n: 7, size: 3, blank: true, what: "octopus", ask: "7 tanks. Every tank gets 3 octopuses. Make the sheets!" },
-      { kind: "copy", n: 5, size: 8, blank: true, what: "bee", ask: "5 hives. Every hive gets 8 bees. Make the sheets!" }
+      { kind: "copy", n: 4, size: 8, have: 6, what: "bee", ask: "4 hives. Every hive gets 8 bees. 6 sheets hang here." }
     ] }
   ],
   spares: [

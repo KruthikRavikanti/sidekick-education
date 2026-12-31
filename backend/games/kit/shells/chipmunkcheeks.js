@@ -143,7 +143,7 @@
       data: function () { return { f: 0, o: 0, m: 0, n: 0 }; }, action: 'Dinner time!',
       say: function () { return 'Show Grandpa what happened. Then wake one baby for everything in his cheeks.'; },
       ask: function (r, G) { var w = SNACK[G.PICKS[G.memo.kind]] || 'nuts'; return 'First ' + r.first + ' ' + w + '. ' + (r.away ? OUT[r.by][1] + ' ' + r.k + ' flew out!' : 'Then ' + IN[r.by][1] + ' brought ' + r.k + ' more.'); },
-      win: function (r) { return 'First ' + r.first + ', then ' + r.k + (r.away ? ' flew out. Now ' : ' more came. Now ') + r.ans + '!'; },
+      win: function (r) { return 'First ' + r.first + ', then ' + r.k + (r.away ? ' flew out. Now ' : ' more came. Now ') + r.ans + '! ' + r.first + (r.away ? ' − ' : ' + ') + r.k + ' = ' + r.ans + '.'; },
       why: function (r) { return r.away ? r.k + ' flew out. How many are in his cheeks now?' : r.k + ' came. How many are in his cheeks now, all together?'; },
       tell: function (r, d) { if (KIND.tell.trap(r, d)) return null; if (d.f !== r.first) return 'How did it start? Put in ' + r.first + ' first.'; if (d.o !== (r.away ? r.k : 0) || d.m !== (r.away ? 0 : r.k)) return r.away ? 'Then some flew out. Show Grandpa ' + r.k + '!' : 'Then some more came. Show Grandpa ' + r.k + '!'; return 'You told it well! Now one baby for everything in his cheeks.'; },
       how: function (r) { return ['First: put ' + r.first + ' in his cheeks.', { at: r.first, say: r.away ? 'Then: make ' + r.k + ' fly out.' : 'Then: ' + r.k + ' more come.' }, { at: r.first + r.k, say: 'Now: pull the blanket. One baby for each!' }]; },

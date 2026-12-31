@@ -78,7 +78,7 @@
           if (all()) X.sk.after(500, function () { if (!X.won()) X.say('Set the table! Big cakes for tall guests, cupcakes for little ones.'); });
         });
         var F = K.flock(X, 'pack', box, 34, { on: function () { return !all(); }, r: 6 });
-        var plate = function (f, id, x, e, t, cap) { X.key(id, e, x, 27, true, 'One more ' + t, function () { if (!all()) { sound('no'); X.say('First everybody into the coats!'); return; } if (d[f] >= cap) { sound('no'); X.say('The table is full!'); return; } if (out) back(); d[f] += 1; d.log.push(f); sound('pop'); fx.boom(st, 'petal', x, 100, { n: 5, colors: ['#ffffff', '#ffd1dc'] }); if (X.teach >= 1 || X.help) fx.note(st, x, 96, d[f], '#ff5d73'); }, 7, 114, 12.500); };
+        var plate = function (f, id, x, e, t, cap) { X.key(id, e, x, 27, true, 'One more ' + t, function () { if (!all()) { sound('no'); X.say('First everybody into the coats!'); return; } if (d[f] >= cap) { sound('no'); X.say('The table is full!'); return; } if (out) back(); d[f] += 1; d.log.push(f); sound('pop'); fx.boom(st, 'petal', x, 100, { n: 5, colors: ['#ffffff', '#ffd1dc'] }); if (X.teach >= 1 || X.help) fx.note(st, x, 96, d[f], '#ff5d73'); }, 7, 114, 12.500); K.touch(st, { x: x - 13.500, y: 107.750, w: 27, h: 12.500, z: 14, on: function () { return X.started() && !X.won() && all(); }, tap: id, up: id, down: id, left: id, right: id }); };   // a cake may be pulled up to the table as well
         plate('t', 'cake', 18, '🎂 +', 'big cake', 30); plate('o', 'cup', 50, '🧁 +', 'cupcake', 20);
         X.key('undo', '↩', 82, 20, false, 'Take the last cake back', function () { var q = d.log.pop(); if (!q) { sound('no'); return; } if (out) back(); d[q] -= 1; sound('tick'); }, 6, 114, 12.500);
         // the cakes on the long table

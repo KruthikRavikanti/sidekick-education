@@ -149,6 +149,24 @@
      "child": "7308",
      "answer": "Twice as big",
      "check": ""
+    },
+    {
+     "problem": "True or false: 4 × (320 + 45) is the same as 4 × 320 + 45.",
+     "child": "true",
+     "answer": "false",
+     "check": "4 × (320 + 45) > 4 × 320 + 45"
+    },
+    {
+     "problem": "Which is bigger: 2 × (640 + 90), or 2 × 640 + 90, or are they the same?",
+     "child": "same",
+     "answer": "2 × (640 + 90)",
+     "check": ""
+    },
+    {
+     "problem": "A box has 125 red pens and 36 blue pens. 3 × (125 + 36) is the number of pens in 3 boxes. How many blue pens are in the 3 boxes?",
+     "child": "36",
+     "answer": "108",
+     "check": "3 × 36 = 108"
     }
    ]
   }

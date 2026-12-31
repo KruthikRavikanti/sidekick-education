@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "hooks", small: 8, big: 24, ask: "Luna has 8 bats, Bruno 24. How many must she find to match?" },
     { alt: [
       { kind: "beds", small: 7, big: 56, ask: "Luna has 7 bats. Bruno has 56. He has how many times as many?" },
-      { kind: "beds", small: 6, big: 42, ask: "Bruno has 42 bats, Luna has 6. His group is how many times as big?" },
+      { kind: "hooks", small: 6, big: 42, ask: "Bruno has 42 bats, Luna has 6. How many more does he have?" },
       { kind: "beds", small: 8, big: 48, ask: "Luna has 8 bats. Bruno has 48. He has how many times as many?" }
     ] }
   ],

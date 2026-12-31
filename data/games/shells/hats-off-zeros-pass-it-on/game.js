@@ -13,10 +13,10 @@ Sidekick.game(Sidekick.shell({
     { kind: "lend", a: 4003 },
     { kind: "minus", a: 6004, b: 1958 },
     { kind: "lend", a: 70006 },
-    { kind: "minus", a: 80004, b: 35268 },
+    { kind: "minus", a: 80004, b: 35268, done: true },
     { alt: [
       { kind: "minus", a: 70003, b: 46518 },
-      { kind: "minus", a: 40102, b: 18365 },
+      { kind: "minus", a: 40102, b: 18365, done: "right" },
       { kind: "minus", a: 50000, b: 27384 }
     ] }
   ],

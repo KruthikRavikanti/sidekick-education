@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "lift", n: 16, have: 2, ask: "The lift needs 16 meerkats. Ten are in the coat, 2 stand next to it." },
     { alt: [
       { kind: "lift", n: 15, ask: "15 is 1 ten and how many ones?" },
-      { kind: "lift", n: 18, ask: "18 is 1 ten and how many ones?" },
+      { kind: "lift", n: 13, have: 8 },
       { kind: "lift", n: 19, ask: "19 is 1 ten and how many ones?" }
     ] }
   ],

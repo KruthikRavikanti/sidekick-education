@@ -63,6 +63,18 @@
      "child": "4 crayons",
      "answer": "14",
      "check": "10 + 4 = 14"
+    },
+    {
+     "problem": "1 bundle of ten sticks and 4 single sticks. How many sticks?",
+     "child": "4",
+     "answer": "14",
+     "check": "10 + 4 = 14"
+    },
+    {
+     "problem": "1 ten and 7 ones make ____",
+     "child": "7",
+     "answer": "17",
+     "check": "10 + 7 = 17"
     }
    ]
   }
@@ -131,6 +143,12 @@
      "child": "14",
      "answer": "4",
      "check": ""
+    },
+    {
+     "problem": "Write 15 as a ten and some ones. 15 = ____ + ____",
+     "child": "10 + 15",
+     "answer": "10 + 5",
+     "check": "15 = 10 + 5"
     }
    ]
   }

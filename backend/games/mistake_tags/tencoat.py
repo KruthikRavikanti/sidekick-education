@@ -10,6 +10,10 @@ def _numbers(text):
 
 @rule('loses_an_opened_ten')
 def _(w):
+    tens = re.search(r'\b(\d) tens? ?(?:=|is|are) ?(\d) tens? (?:and|\+) [?_]+ ones?', w.text)
+    if tens: return int(tens[1]) > int(tens[2]) and w.right == 10 * (int(tens[1]) - int(tens[2])) and w.k == 0
+    opened = re.search(r'\bopen(?:s|ed)? (?:1|one|a) ten (?:in|of|from) (\d\d)\b[^?_]*\b(\d) tens? (?:and|\+) [?_]+ ones?', w.text)
+    if opened: whole, left = int(opened[1]), int(opened[2]); return left == whole // 10 - 1 and w.right == whole - 10 * left and w.k == whole % 10
     q = re.search(r'\b(\d\d) ?(?:is|=|has|equals|as) ?(\d) tens? (?:and|\+) (?:how many|[?_]+)(?: more)? ones?', w.text)
     if not q: return False
     whole, tens = int(q[1]), int(q[2])

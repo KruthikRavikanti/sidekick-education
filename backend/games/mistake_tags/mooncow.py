@@ -5,7 +5,7 @@ from backend.games.mistakes import rule
 
 _COUNT = {'three': 3, 'four': 4, 'five': 5, 'six': 6, '3': 3, '4': 4, '5': 5, '6': 6}
 _SHAPE = r'\b(?:triangle|quadrilateral|square|rectangle|rhombus|parallelogram|trapezoid|pentagon|hexagon|octagon|heptagon|polygon|cube|circle|diamond|kite)s?\b'
-_THING = r'\b(?:house|home|barn|roof|arrow|tent|crown|star|stop sign|sign|honeycomb|nut|bolt|envelope|block|box|dice|die|plate|slice)\b'
+_THING = r'\b(?:house|home|barn|roof|arrow|tent|crown|star|stop sign|sign|honeycomb|nut|bolt|envelope|block|box|dice|die|plate|slice|door|window|picture frame|book)\b'
 _FACES = {'cube': (6, 4), 'rectangular prism': (6, 4), 'square pyramid': (5, 4), 'triangular prism': (5, 3)}
 
 
@@ -49,6 +49,7 @@ def _(w):
 @rule('hidden_faces_left_out')
 def _(w):
     names = [name for name in _FACES if re.search(rf'\b{name}s?\b', w.text)]
+    if re.search(r'\bis a cube\b[^?]*\bhow many (?:flat )?(?:sides|faces)\b[^?]*\b(?:it|the cube|the die)\b', w.text) and not re.search(r'\b(?:see|seen|two|both|cubes)\b|\d', w.text): return w.right in (None, 6) and w.k in {4, 3}
     one_each = re.search(r'\b(?:every|each|all the|all) faces? of (?:a|an|the|her|his|one) (?:[a-z]+ )?(cube|box)\b[^?]*\bhow many (?!faces)[a-z]+', w.text)   # a sticker on every face of a cube: how many stickers?
     if one_each and w.right == 6 and not re.search(r'\b(?:two|both|cubes|boxes|same|open|lid|except|but)\b|\d', w.text): return w.k in {4, 3}
     if names == ['cube'] and re.search(r'\bhow many (?:flat |square )?faces does (?:the|this|a) cube have (?:in all|altogether|in total)\b', w.text) and not re.search(r'\b(?:see|seen|visible|hidden|two|both|cubes)\b|\d', w.text): return w.right in (None, 6) and w.k in {4, 3}

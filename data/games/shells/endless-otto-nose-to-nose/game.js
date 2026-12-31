@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "corner", make: "same", angle: 60, size: 12, model: { angle: 100, size: 32 } },
       { kind: "corner", make: "same", angle: 40, size: 12, model: { angle: 75, size: 28 } },
-      { kind: "corner", make: "same", angle: 85, size: 12, model: { angle: 130, size: 32 } }] }
+      { kind: "corner", make: "acute", angle: 110, size: 32 }] }
   ],
   spares: [
     { kind: "corner", make: "obtuse", angle: 35, size: 20, win: "Wider than the square box: that is an obtuse angle." },

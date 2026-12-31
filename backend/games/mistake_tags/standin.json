@@ -91,7 +91,7 @@
      "check": ""
     },
     {
-     "problem": "What is the opposite of -7?",
+     "problem": "Simplify: -(-7)",
      "child": "-7",
      "answer": "7",
      "check": ""

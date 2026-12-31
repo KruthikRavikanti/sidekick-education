@@ -30,6 +30,8 @@ def ten_of(w):
             n = _int(found[0])
             if n % 10: return (n * 10, None) if bigger else None
             return (n * 10, n // 10) if bigger else (n // 10, n * 10)
+    gap = re.search(rf'^\D*{_N} ?= ?10 ?[×x*] ?(?:\?|_+)', text) or re.search(rf'^\D*10 ?[×x*] ?(?:\?|_+) ?= ?{_N}', text)
+    if gap and _int(gap[1]) % 10 == 0: return _int(gap[1]) // 10, _int(gap[1]) * 10
     told = re.findall(rf'{_N}(?: [a-z]+){{0,3}}[.,;] (?:and )?(?:that|this|it|which) is {_TIMES}\b([^\d]*)$', re.sub(r'\bas an? \d (?:that|which)\b', 'as one that', text))   # a truck holds 2,000. That is 10 times as many as a crate holds
     if len(told) == 1 and _int(told[0][0]) % 10 == 0 and re.search(r'_|\?|\bhow (?:many|much)\b', told[0][1]):
         n = _int(told[0][0]); return n // 10, n * 10
@@ -49,10 +51,11 @@ def how_many_times(w):
 
 def whole_division(w):
     """(a, b) for a ÷ b in whole numbers with zeros at the end of both, from the problem or its answer key."""
-    text = _text(w); found = re.search(rf'{_N} ?(?:÷|/) ?{_N}', re.sub(r'(\d) / (\d)', r'\1÷\2', text)) or re.search(rf'quotient of {_N} and {_N}', text)
+    text = _text(w); found = re.search(rf'{_N} ?(?:÷|/) ?{_N}', re.sub(r'(\d) / (\d)', r'\1÷\2', text)) or re.search(rf'quotient of {_N} and {_N}', text) or re.search(rf'\bdivide {_N} by {_N}', text)
     if found: a, b = _int(found[1]), _int(found[2])
     else:
-        many = re.search(r"\bhow many (\d[\d,]*)'?s\b.*?\b(?:in|make|equal)\b\D*(\d[\d,]*\d)", text)
+        gap = re.search(rf'^\D*{_N} ?[×x*] ?(?:\?|_+) ?= ?{_N}\D*$', text) or re.search(rf'^\D*(?:\?|_+) ?[×x*] ?{_N} ?= ?{_N}\D*$', text)   # 40 × ? = 4,000 is 4,000 ÷ 40
+        many = gap or re.search(r"\bhow many (\d[\d,]*)'?s\b.*?\b(?:in|make|equal)\b\D*(\d[\d,]*\d)", text)
         if not many: return None
         a, b = _int(many[2]), _int(many[1])
     return (a, b) if b and a > b and a % 10 == 0 and b % 10 == 0 and a % b == 0 else None

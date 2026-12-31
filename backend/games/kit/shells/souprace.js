@@ -180,7 +180,7 @@
     if (CALL) { X.key('dC', '▼', 9, 12, false, 'One rower less', less('c'), 4.600, 109.500, 11); X.key('uC', '▲', 91, 12, false, 'One rower more', more('c', 'Nobody else wants to row!'), 4.600, 109.500, 11); K.touch(st, { x: 22, y: 92, w: 58, h: 11, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return d.c; }, want: function (x) { return Math.max(0, Math.min(CAP, Math.round((x - 27) / 2.350))); }, inc: 'uC', dec: 'dC' }); }
     else [['l', 'L', 8, 13, 'left'], ['r', 'R', 80, 87, 'right']].forEach(function (q) {
       X.key('d' + q[1], '▼', q[2], 11, false, 'One spoon less on the ' + q[4], less(q[0]), 4.600, 109.500, 11); X.key('u' + q[1], '▲', q[2] + 12, 11, false, 'One spoon more on the ' + q[4], more(q[0], 'The drawer is empty!'), 4.600, 109.500, 11);
-      K.touch(st, { x: q[3] - 11, y: 38, w: 22, h: 55, z: 11, dir: 'v', on: function () { return X.started() && !X.won() && !phase(); }, value: function () { return d[q[0]]; }, want: function (x, y) { return Math.max(0, Math.min(CAP, Math.round((STERN - y) / SP))); }, inc: 'u' + q[1], dec: 'd' + q[1] });
+      K.touch(st, { x: q[3] < 50 ? 0 : 65, y: 30, w: 35, h: 66, z: 11, dir: 'v', on: function () { return X.started() && !X.won() && !phase(); }, value: function () { return d[q[0]]; }, want: function (x, y) { return Math.max(0, Math.min(CAP, Math.round((STERN - y) / SP))); }, inc: 'u' + q[1], dec: 'd' + q[1] });
     });
     // the boat with ten benches, always the same, so its size tells nothing
     var ship = function (o) {

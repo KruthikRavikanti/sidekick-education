@@ -6,6 +6,7 @@
                                                     one too many and the balloon carries him up into the sky. The trap (one corner left out) makes itself.
      kind: 'twin', friend: 'square', shape: 'rect'  a friend, best with just as many sides, already has his row. Lay short and long porcupines for the other one, any order.
                                                     Too short and his long side still itches. The trap (the friend's row again, or all short) makes itself.
+                                                    square and kite (a rhombus) need the SAME row: a good last round (give it another tag)
    Shapes: triangle, talltri, flattri, square, rect, lampshade, kite, pentagon, house, tallhouse, hexagon, longhex, gem. (All sides are short or long: long is 1.6 times short.)
    Round keys: kind, shape, friend; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), park ('day' or 'evening'), rounds (3 to 6). */
@@ -164,17 +165,17 @@
   // ------------------------------------------------------------------ as many sides as his friend, but not the same sides
   var twin = {
     read: function (o, no) {
-      var a = SH[o.friend], b = SH[o.shape]; if (!a || !b) no('needs `friend` and `shape`: two of ' + Object.keys(SH).join(', ')); var eq = a.n === b.n; if (eq && a.long === b.long) no('needs two shapes that do not need the same row'); if (!eq && !b.long) no('needs a `shape` with a long side when the two do not have as many sides');
-      return { kind: 'twin', friend: o.friend, shape: o.shape, l: b.long, s: b.n - b.long, tl: eq ? a.long : 0, ts: eq ? a.n - a.long : b.n, n: b.n, eq: eq, fn: a.n };
+      var a = SH[o.friend], b = SH[o.shape]; if (!a || !b) no('needs `friend` and `shape`: two of ' + Object.keys(SH).join(', ')); var eq = a.n === b.n; if (eq && a.long === b.long && (a === b || a.long)) no('needs two shapes that do not need the same row, or two different ones with all sides short'); if (!eq && !b.long) no('needs a `shape` with a long side when the two do not have as many sides');
+      return { kind: 'twin', friend: o.friend, shape: o.shape, l: b.long, s: b.n - b.long, same: eq && a.long === b.long, tl: eq && a.long === b.long ? 2 : eq ? a.long : 0, ts: eq && a.long === b.long ? b.n - 2 : eq ? a.n - a.long : b.n, n: b.n, eq: eq, fn: a.n };
     },
     data: function () { return { row: [] }; }, action: 'Roll!',
     say: function () { return 'Lay short or long porcupines. Each side needs one that fits.'; },
     ask: function (r) { return 'The ' + SH[r.friend].name + ' has his row. What does the ' + SH[r.shape].name + ' need?'; },
-    win: function (r) { var q = SH[r.shape]; if (!r.eq) return 'The ' + SH[r.friend].name + ' has ' + r.fn + ' sides. The ' + q.name + ' has ' + r.n + ', and ' + r.l + (r.l === 1 ? ' is long.' : ' are long.'); return 'Both have ' + r.n + ' sides. ' + (r.l ? 'But the ' + q.name + ' has ' + r.l + ' long ' + (r.l === 1 ? 'one.' : 'ones.') : 'But the ' + q.name + ' has all sides the same.'); },
-    why: function (r) { return (r.eq ? 'Yes, both have ' + r.n + ' sides!' : 'Yes, he has ' + r.n + ' sides!') + ' But look how long his sides are.'; },
+    win: function (r) { var q = SH[r.shape]; if (r.same) return 'The same row fits both! Same sides, but the ' + q.name + ' leans over.'; if (!r.eq) return 'The ' + SH[r.friend].name + ' has ' + r.fn + ' sides. The ' + q.name + ' has ' + r.n + ', and ' + r.l + (r.l === 1 ? ' is long.' : ' are long.'); return 'Both have ' + r.n + ' sides. ' + (r.l ? 'But the ' + q.name + ' has ' + r.l + ' long ' + (r.l === 1 ? 'one.' : 'ones.') : 'But the ' + q.name + ' has all sides the same.'); },
+    why: function (r) { return r.same ? 'He looks different, yes! But look how long his sides are.' : (r.eq ? 'Yes, both have ' + r.n + ' sides!' : 'Yes, he has ' + r.n + ' sides!') + ' But look how long his sides are.'; },
     tell: function (r, d) { if (twin.trap(r, d)) return null; var n = d.row.length; return n < r.n ? 'Not all sides got a scratch. Count his sides.' : n > r.n ? 'Too many porcupines. Count his sides.' : 'Just as many as his sides! But are they all as long as his sides?'; },
     how: function (r) { return ['Look at each side. Is it short or long?', { at: 1, say: 'Lay one porcupine that fits each side.' }]; },
-    lesson: function (r) { var q = SH[r.shape]; return [r.eq ? 'Both have ' + r.n + ' sides. That is the same!' : 'His friend has ' + r.fn + ' sides. He has ' + r.n + '.', { at: r.s, say: r.s === r.n ? 'All ' + r.n + ' sides here are short. No long ones!' : 'Here ' + r.s + (r.s === 1 ? ' side is' : ' sides are') + ' short.' }, { at: r.n, say: r.l ? 'And ' + r.l + (r.l === 1 ? ' is' : ' are') + ' long. That is different!' : 'All the same. That is how they are different.' }]; },
+    lesson: function (r) { var q = SH[r.shape]; return [r.eq ? 'Both have ' + r.n + ' sides. That is the same!' : 'His friend has ' + r.fn + ' sides. He has ' + r.n + '.', { at: r.s, say: r.s === r.n ? 'All ' + r.n + ' sides here are short. No long ones!' : 'Here ' + r.s + (r.s === 1 ? ' side is' : ' sides are') + ' short.' }, { at: r.n, say: r.l ? 'And ' + r.l + (r.l === 1 ? ' is' : ' are') + ' long. That is different!' : r.same ? 'The same row as his friend. Only his corners lean.' : 'All the same. That is how they are different.' }]; },
     steps: function (r, slip) { var o = []; if (slip ? r.ts : r.s) o.push({ tap: 'short', times: slip ? r.ts : r.s }); if (slip ? r.tl : r.l) o.push({ tap: 'long', times: slip ? r.tl : r.l }); return o; },
     check: function (r, d) { return cnt(d.row, 0) === r.s && cnt(d.row, 1) === r.l; }, trap: function (r, d) { var s = cnt(d.row, 0), l = cnt(d.row, 1); return s === r.ts && l === r.tl; }, ready: function (r, d) { return d.row.length > 0; },
     scene: function (X, V) {

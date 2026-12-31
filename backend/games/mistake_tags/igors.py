@@ -44,6 +44,15 @@ def _(w):
 @rule('counts_times_signs_not_numbers')
 def _(w):
     q, line, kid = _power(w), _chain(w), _said(w.kid)
+    row = re.search(r'(?<![\w*])([a-z]|\d+)((?:\*\1)+)(?![\w*])', _plain(w.text))
+    if row and w.k is not None and re.search(r'\bfactor\b|\^ ?(?:_|\?)|\bexponent (?:is|=)|what is the exponent|missing exponent', _plain(w.text)):   # n x n x n x n = n^___
+        n = row[2].count('*') + 1; return n > 2 and w.k == n - 1 and w.right in (None, n)
+    long = re.fullmatch(r'(\d+)(?:\*(\d+))+', _plain(w.kid).strip(' .'))
+    if q and long: return q[1] > 1 and _plain(w.kid).strip(' .').split('*') == [str(q[0])] * (q[1] + 1)   # 3^4 written as 3 x 3 x 3 x 3 x 3
+    both = re.search(r'(\d+(?:\*\d+)+) ?= ?(\d+)\^(\d+)|(\d+)\^(\d+) ?= ?(\d+(?:\*\d+)+)', _plain(w.text))
+    if both and w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()):   # true or false: 8 x 8 x 8 = 8^2
+        each, base, n = (both[1] or both[6]).split('*'), both[2] or both[4], int(both[3] or both[5])
+        return set(each) == {base} and (len(each) == n + 1 if both[1] else len(each) in (n - 1, n + 1))
     if q and kid is None: return q[0] not in (0, 1) and q[0] ** (q[1] + 1) != q[0] * q[1] and w.says(q[0] ** (q[1] + 1))
     return bool(line and kid) and line[1] > 2 and kid == (line[0], line[1] - 1) and line[0] != line[1] - 1
 

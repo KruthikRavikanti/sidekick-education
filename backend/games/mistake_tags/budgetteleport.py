@@ -22,7 +22,7 @@ def _(w):
 
 @rule('mirror_image_is_another_shape')
 def _(w):
-    if 'congruent' not in w.text or not re.search(_FLIP + r'|\bturn(?:s|ed)? (?:[a-z]+ ){0,3}over\b(?! (?:the )?point)|\bbackwards?\b', w.text) or re.search(r'\bnot\b|n\'t\b|dilat|enlarg|shr[iu]nk|stretch|scal|\bdoubl|\btwice\b|\bhalf\b|bigger|smaller|larger', w.text): return False
+    if 'congruent' not in w.text or not re.search(_FLIP + r'|\bturn(?:s|ed)? (?:[a-z]+ ){0,3}over\b(?! (?:the )?point)|\bbackwards?\b|\bother way\b', w.text) or re.search(r'\bnot\b|n\'t\b|dilat|enlarg|shr[iu]nk|stretch|scal|\bdoubl|\btwice\b|\bhalf\b|bigger|smaller|larger', w.text): return False
     if w.answer and not re.match(r'(?:yes|true|congruent|they are)\b', w.answer.casefold()): return False
     if re.search(r'\b(?:size|bigger|smaller|longer|shorter|sides|angles?)\b', w.words): return False
     return w.no or bool(re.match(r'not congruent\b', w.words))
@@ -34,6 +34,9 @@ def _exact(text): return bool(re.search(r'\d|axis|line [a-z]\b|y ?= ?x', text))
 @rule('vague_or_wrong_line')
 def _(w):
     key = w.answer.casefold()
+    if re.search(r'\b(?:enough|exact(?:ly)?|precise(?:ly)?)\b', w.text) and not _exact(w.text) and _names(w.text): return w.yes and bool(re.match(r'no\b', key))   # is "reflect it" enough? yes
+    axis = [re.fullmatch(r'(?:the )?([xy])[- ]?axis\.?', text.strip()) for text in (key, w.words)]
+    if all(axis) and 'flip' in _names(w.text): return axis[0][1] != axis[1][1]
     if not _exact(key): return False
     if not _exact(w.words): return bool(_names(w.words)) and (not _names(key) or bool(_names(w.words) & _names(key)))
     lines = [re.findall(r'\b([xy])[- ]?axis', text) for text in (key, w.words)]

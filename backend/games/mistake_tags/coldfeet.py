@@ -22,6 +22,7 @@ def _unit_square(w):
 @rule('square_unit_same_as_unit')
 def _(w):
     said = w.words.strip().rstrip('.!')
+    if re.search(rf'\b(?:an?|one) ({_LONG}) and (?:an?|one) square \1\b', w.text) and re.search(r'\bsame\b', w.text) and re.search(r'^(?:no|false)\b', w.answer.casefold()): return w.yes and not re.search(r'\bnot\b', w.words)
     # "8 inches and 8 square inches measure the same thing. True or false?"
     if re.search(rf'\b(\d+) {_LONG} and \1 square {_LONG}\b', w.text) and re.search(r'\bsame\b', w.text) and re.search(r'^(?:no|false)\b', w.answer.casefold()): return w.yes and not re.search(r'\bnot\b', w.words)
     if re.search(r'square|\bsq\b|²|\^2', said) or w.answer and not re.search(r'square|\bsq\b|²|\^2', w.answer.casefold()): return False
@@ -65,7 +66,7 @@ def _(w):
         if len(two) == 2 and re.search(r'\bhalf\b|\bhalves\b|\bbig|\blarge', w.text): return w.k == int(two[0]) + int(two[1])
         if len(two) == 1 and re.search(r'\b\d+ half (?:unit )?squares\b', w.text): return w.k == int(two[0]) and int(right[0]) * 2 == int(two[0])
     # "5 big tiles, each larger than a unit square. She says: the area is 5 square units." True or false?
-    says = re.search(r'\b(\d+) (?:big|large|bigger|larger|small|half|different)[^.]*\b(?:tiles|squares|pieces)\b.*\barea is \1 square units?\b', w.text)
+    says = re.search(r'\b(\d+) (?:big|large|bigger|larger|small|half|different)[^.]*\b(?:tiles|squares|pieces)\b.*\barea (?:is|of) \1 square units?\b', w.text) or re.search(r'\b(\d+) (?:tiles|squares|pieces) of different sizes\b.*\barea (?:is|of) \1 square units?\b', w.text)
     if says and re.search(r'true or false|\bright\b|\bcorrect\b|\bagree\b', w.text) and re.search(r'^(?:no|false)\b', w.answer.casefold()): return w.yes or w.words.strip('. ') == 'right'
     if not re.search(r'\barea\b', w.text) or not _yes_no(w) or not w.yes: return False
     return bool(re.search(_SIZES, w.text)) and not re.search(r"\bdo(?:es)?n't\b|\bnot count\b|\bmust\b|\bhave to\b|\bneed to\b|\bsame area\b", w.text)

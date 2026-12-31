@@ -6,9 +6,9 @@
    number the other math gives, and ask. ans makes itself. `why` is said when the child made the trap, so write it for that number.
      kind: 'mat'   a + b up to 20. The loose noodle b is dragged next to a or to its end, then an orange noodle is pulled out by hand.
                    { kind: 'mat', a: 11, b: 7, lay: 'side', who: ['🦊', '🐻'], top: '🍤', trap: 18, ask: '...' }     flagB: '7 more' writes other words on its flag
-     kind: 'flo'   a + b up to 100. Noodles hang from the drying pole, in bands of ten. Hang b beside a, or clip it to the end of a. Then Flo the flamingo
+     kind: 'flo'   a + b up to 100, or with lay 'side' both numbers up to 100 and a + b up to 180 (81 take away 36). Noodles hang from the drying pole, in bands of ten. Hang b beside a, or clip it to the end of a. Then Flo the flamingo
                    slurps up the answer from below, ten at a time or one at a time, and her neck gets longer and longer.   { kind: 'flo', a: 45, b: 27, lay: 'side', trap: 72, ask }
-     kind: 'box'   a + b up to 100, with unit 'feet' or 'inches'. One giant noodle in the street. The scissors take b off its end, the dough sticks b on to it.
+     kind: 'box'   the same numbers, with unit 'feet', 'inches', 'yards', 'meters' or 'centimeters'. One giant noodle in the street. The scissors take b off its end, the dough sticks b on to it.
                    Then the child pulls out a box that fits.   { kind: 'box', a: 45, b: 18, lay: 'side', unit: 'feet', pal: '🐐', trap: 63, ask }
    Round keys: kind, a, b, lay, trap, who, top, flagB, unit, pal; ask, why, win, say, hint or hints, teach, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toppings (six emoji), place ('bar' | 'loft' | 'street'), rounds (3 to 6). */
@@ -69,6 +69,7 @@
   var truth = function (r, n) { var hi = Math.max(r.a, r.b), lo = Math.min(r.a, r.b), cHi = r.a >= r.b ? EGG : GREEN, cLo = r.a >= r.b ? GREEN : EGG; return r.lay === 'side' ? [[[hi, cHi]], [[lo, cLo], [n, ANS]]] : [[[r.a, EGG], [r.b, GREEN]], [[n, ANS]]]; };
   var lane = function (parts, u, w, top) { var x = 0, s = ''; parts.forEach(function (q) { s += '<g transform="translate(' + (x * u).toFixed(2) + ' 0)">' + noodle(q[0], u, w, q[1], top) + '</g>'; x += q[0]; }); return s; };
 
+  var SHORT = { feet: 'ft', inches: 'in', yards: 'yd', meters: 'm', centimeters: 'cm' };
   var MODES = {
     // ---------------------------------------------------------------- the bamboo mat, up to 20
     mat: {
@@ -143,7 +144,7 @@
         var keys = [X.key('undo', '↩', 11, 15, false, 'Give the last bit back', function () { if (!hist.length) { sound('no'); return; } d.n -= hist.pop(); d.moved = d.n > 0; shown = false; sound('chop'); }, 5, 112, 11),
           X.key('ten', 'Slurp 10', 42, 42, true, 'Slurp up ten', slurp(10), 5, 112, 11), X.key('one', 'Slurp 1', 81.5, 33, false, 'Slurp up one', slurp(1), 4.8, 112, 11)];
         // a finger that pushes Flo up slurps too, a finger that pulls her down gives some back
-        K.touch(st, { x: 22, y: 34, w: 54, h: 70, z: 8, dir: 'v', relative: true, start: function (p) { this.y0 = p[1]; this.n0 = d.n; }, on: function () { return X.started() && !X.won() && !!d.lay; }, value: function () { return d.n; }, want: function (px, py) { return Math.max(0, Math.min(most(), this.n0 + Math.round((this.y0 - py) / v))); }, set: function (n) { if (n === d.n) return; X.wave += 1; shown = false; hist = []; for (var k = n; k > 0; k -= k >= 10 ? 10 : 1) hist.push(k >= 10 ? 10 : 1); d.n = n; d.moved = n > 0; sound('tick'); X.draw(); st.changed(); } });
+        K.touch(st, { x: 22, y: 34, w: 54, h: 70, z: 8, dir: 'v', relative: true, start: function (p) { this.y0 = p[1]; this.n0 = d.n; }, on: function () { return X.started() && !X.won() && !!d.lay; }, value: function () { return d.n; }, want: function (px, py) { return Math.max(0, Math.min(most(), this.n0 + Math.round((this.y0 - py) / v))); }, set: function (n) { if (n === d.n) return; X.wave += 1; shown = false; hist = n ? [n] : []; d.n = n; d.moved = n > 0; sound('tick'); X.draw(); st.changed(); } });
         return {
           draw: function () {
             var s = '', help = X.teach >= 1 || X.help, done = shown || X.won(), g = P.grad(['#e2a866', '#9a5f2c']);
@@ -177,14 +178,14 @@
       say: 'Drag a tool onto the noodle. Then pull out a box that fits.', action: 'Pack it!',
       steps: function (G, slip) { var r = G.r, side = (r.lay === 'side') !== !!slip; return [{ drag: side ? 'snip' : 'dough', to: 'noodle' }].concat(K.dialSteps(slip ? r.trap : r.ans)); },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, x0 = 5, u = 90 / (r.a + r.b), Y = 55, B = 77, W = 9.4, shown = false, hist = [], short = r.unit === 'inches' ? 'in' : 'ft', tools = {};
-        var hold = function () { return { side: r.a - r.b, end: r.a + r.b }[d.lay] || r.a; }, cap = 100;
+        var r = X.r, st = X.stage, d = X.d, x0 = 5, u = 90 / (r.a + r.b), Y = 55, B = 77, W = 9.4, shown = false, hist = [], short = SHORT[r.unit], tools = {};
+        var hold = function () { return { side: r.a - r.b, end: r.a + r.b }[d.lay] || r.a; }, cap = Math.max(100, r.a + r.b);
         st.zone({ id: 'noodle', x: 2, y: 44, w: 96, h: 22, look: 'ghost', layout: 'free', label: 'The giant noodle', showLabel: false, onDrop: function (sp) { var id = sp.id; sp.home(); d.lay = id === 'snip' ? 'side' : 'end'; d.n = 0; d.moved = false; hist = []; shown = false; sound('chop'); var x = x0 + (id === 'snip' ? r.a - r.b : r.a) * u; fx.boom(st, id === 'snip' ? 'spark' : 'dust', x, Y, { n: 16 }); fx.shake(st, 0.4); X.say(X.askFor()); X.draw(); } }).el.style.opacity = 0;
-        var card = function (inner, t) { return '<svg viewBox="-19 -9 38 18" style="width:100%;height:100%;overflow:visible">' + D.rect(-18.5, -8, 37, 17, '#3d2a5c', 3.4) + D.rect(-18.5, -9, 37, 17, '#fffaf0', 3.4, 'stroke="#e9c98a" stroke-width=".8"') + inner + K.txt(8.6, 1.6, t, 6.4, INK) + '</svg>'; };
+        var card = function (inner, t) { return '<svg viewBox="-19 -9 38 18" style="width:100%;height:100%;overflow:visible">' + D.rect(-18.5, -8, 37, 17, '#3d2a5c', 3.4) + D.rect(-18.5, -9, 37, 17, '#fffaf0', 3.4, 'stroke="#e9c98a" stroke-width=".8"') + inner + K.txt(8.2, 1.4, t, t.length > 4 ? 5.600 : 6.4, INK) + '</svg>'; };
         [['snip', 27, D.pic('✂', -8.6, -0.6, 13)], ['dough', 73, D.oval(-8.6, 2.6, 7.4, 4, P.dark(GREEN, 0.25)) + D.oval(-8.6, 1, 7, 4.4, GREEN) + D.oval(-10.4, -0.8, 2.6, 1.2, '#d5f5c0')]].forEach(function (q) { tools[q[0]] = X.g(st.sprite({ id: q[0], kind: 'tool', html: card(q[2], r.b + ' ' + short), w: 38, h: 18, x: q[1], y: 104, z: 14, drag: true, label: q[0] === 'snip' ? 'Scissors: take ' + r.b + ' ' + r.unit + ' off' : 'Dough: stick ' + r.b + ' ' + r.unit + ' on' })); });
         var pull = function (k) { return function () { if (d.n + k > cap) { sound('no'); return; } hist.push(k); shown = false; d.n += k; d.moved = true; sound(k > 1 ? 'chop' : 'pop'); }; }, keys = [
           X.key('undo', '↩', 11, 15, false, 'Push the last bit back in', function () { if (hist.length) { d.n -= hist.pop(); d.moved = d.n > 0; shown = false; sound('tick'); } else { d.lay = ''; d.moved = false; sound('chop'); } }, 5, 106, 12), X.key('ten', '+10 ' + short, 42, 42, true, 'Ten longer', pull(10), 5, 106, 12), X.key('one', '+1 ' + short, 81.5, 33, false, 'One longer', pull(1), 4.8, 106, 12)];
-        K.touch(st, { x: 1, y: B - 9, w: 98, h: 19, z: 8, dir: 'h', on: function () { return X.started() && !X.won() && !!d.lay; }, value: function () { return d.n; }, want: function (px) { return Math.max(0, Math.min(cap, Math.round((px - x0) / u))); }, set: function (n) { X.wave += 1; shown = false; hist = []; for (var k = n; k > 0; k -= k >= 10 ? 10 : 1) hist.push(k >= 10 ? 10 : 1); d.n = n; d.moved = n > 0; sound('tick'); X.draw(); st.changed(); }, at: function () { return shown ? null : [Math.min(96, x0 + d.n * u + 2.4), B]; } });
+        K.touch(st, { x: 1, y: B - 9, w: 98, h: 19, z: 8, dir: 'h', on: function () { return X.started() && !X.won() && !!d.lay; }, value: function () { return d.n; }, want: function (px) { return Math.max(0, Math.min(cap, Math.round((px - x0) / u))); }, set: function (n) { X.wave += 1; shown = false; hist = n ? [n] : []; d.n = n; d.moved = n > 0; sound('tick'); X.draw(); st.changed(); }, at: function () { return shown ? null : [Math.min(96, x0 + d.n * u + 2.4), B]; } });
         var box = function (n, open) { var L = n * u, s = '', i, h = 14; if (n <= 0) return ''; s += D.rect(x0, B - h / 2 + 1, L, h, 'rgba(20,10,40,.35)', 1); for (i = 0; i < n; i += 10) { var w = Math.min(10, n - i) * u, c = Math.floor(i / 10) % 2 ? '#fff3df' : '#ff9f6e'; s += D.rect(x0 + i * u, B - h / 2, w, h, c) + (open ? D.rect(x0 + i * u, B - h / 2, w, h * 0.72, P.dark(c, 0.3)) : ''); if (n - i >= 10) s += D.line(x0 + (i + 10) * u, B - h / 2, x0 + (i + 10) * u, B + h / 2, '#a8443f', 0.4); if (n - i >= 10 && (X.teach >= 1 || X.help)) s += K.txt(x0 + (i + 5) * u, B + h / 2 - 0.9, '10', Math.min(3.4, 7 * u), '#a8443f'); } return s + D.rect(x0, B - h / 2, L, h, 'none', 0.8, 'stroke="#a8443f" stroke-width=".8"'); };
         var piles = function () { var s = '', i, k = X.memo.packed || 0; for (i = 0; i < k; i++) s += D.rect(62 + (i % 2) * 14, 39.6 - Math.floor(i / 2) * 4.2, 13, 4, i % 3 ? '#ff9f6e' : '#fff3df', 0.6, 'stroke="#a8443f" stroke-width=".4"') + D.pic('🍜', 68.5 + (i % 2) * 14, 41.6 - Math.floor(i / 2) * 4.2, 3.4); return s; };
         return {
@@ -200,7 +201,7 @@
             }
             // packed: the noodle of the story in the box of the child
             var b = x0 + d.n * u; s += box(d.n, true) + P.at(x0, B - 1, 1, noodle(r.ans, u, W, d.lay === 'end' && r.lay === 'end' ? '#cfe36a' : EGG)) + pill(x0 + r.ans * u / 2, B - 1, (X.won() ? r.ans : '?') + ' ' + short);
-            if (d.n > r.ans) s += D.pic('🐈', Math.min(90, (e + b) / 2), B - 7, 17, 'class="k-bob"') + (b - e > 24 ? D.rect(e + 2, Y - 6, Math.min(b - e, 44) - 4, 9, '#fffaf0', 2) + K.txt(e + Math.min(b - e, 44) / 2, Y + 0.2, 'Room for me!', Math.min(5, (b - e) / 7), INK) : '') + pill(Math.min(86, x0 + d.n * u - 9), B + 11.4, 'box ' + d.n, '#d9480f');
+            if (d.n > r.ans) s += D.pic('🐈', Math.min(90, (e + b) / 2), B - 7, 17, 'class="k-bob"') + (b - e > 24 ? D.rect(e + Math.min(b - e, 44) / 2 - 19, Y - 6, 38, 9, '#fffaf0', 2) + K.txt(e + Math.min(b - e, 44) / 2, Y + 0.2, 'Room for me!', 5, INK) : '') + pill(Math.min(86, x0 + d.n * u - 9), B + 11.4, 'box ' + d.n, '#d9480f');
             if (d.n < r.ans) s += D.path('M' + e + ' ' + (B - 1) + 'q6 -9 0 -12t-7 3', 'none', 'stroke="' + EGG + '" stroke-width="4"') + D.pic('🐔', Math.min(90, e + 5), B - 16, 11, 'class="k-shake" style="animation-iteration-count:6"') + pill(Math.max(12, b - 6), B + 11.4, 'box ' + d.n, '#d9480f');
             if (X.won()) s += P.ribbon(50, Y - 1, 44, r.a + (r.lay === 'side' ? ' − ' : ' + ') + r.b + ' = ' + r.ans, '#e8590c', 5.4);
             return s;
@@ -223,7 +224,7 @@
       like: function (r) { return r.kind + r.lay; },
       read: function (o, name) {
         var m = MODES[o.kind], bad = function (t) { K.fail('noodlebar', name + ' ' + t); }, ok = function (v) { return typeof v === 'number' && v % 1 === 0 && v >= 2; }; if (!m) bad('needs `kind`: mat, flo or box');
-        if (!ok(o.a) || !ok(o.b) || o.a === o.b || o.a + o.b > m.max) bad('needs `a` and `b`, two different whole numbers with a sum up to ' + m.max); if (o.lay !== 'side' && o.lay !== 'end') bad('needs `lay`: side or end'); if (o.kind === 'box' && o.b >= o.a) bad('needs `a` over `b`'); if (!o.ask) bad('needs `ask`, the story');
+        if (!ok(o.a) || !ok(o.b) || o.a === o.b || o.a + o.b > (m.max > 20 && o.lay === 'side' && Math.max(o.a, o.b) <= 100 ? 180 : m.max)) bad('needs `a` and `b`, two different whole numbers with a sum up to ' + m.max + (m.max > 20 ? ' (lay side: both up to 100, sum up to 180)' : '')); if (o.unit && !SHORT[o.unit]) bad('needs `unit`: feet, inches, yards, meters or centimeters'); if (o.lay !== 'side' && o.lay !== 'end') bad('needs `lay`: side or end'); if (o.kind === 'box' && o.b >= o.a) bad('needs `a` over `b`'); if (!o.ask) bad('needs `ask`, the story');
         var ans = o.lay === 'side' ? Math.abs(o.a - o.b) : o.a + o.b; if (o.trap !== (o.lay === 'side' ? o.a + o.b : Math.abs(o.a - o.b))) bad('needs `trap`: what the other math gives');
         return { kind: o.kind, a: o.a, b: o.b, lay: o.lay, ans: ans, trap: o.trap, who: o.who || ['🦊', '🐻'], top: o.top || '🍤', flagB: o.flagB || '', unit: o.unit || 'feet', pal: o.pal || '🐐' };
       },

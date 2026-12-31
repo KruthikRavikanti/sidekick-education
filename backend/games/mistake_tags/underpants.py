@@ -68,6 +68,8 @@ def asked(w):
 @rule('ignores_grouping')
 def _(w):
     """As if the brackets were not there: from left to right, or times before plus. Silent when brackets first and then left to right gives the same."""
+    two = [p for p in (tokens(run.strip()) for run in _SUM.findall(w.raw)) if p]
+    if len(two) == 2 and re.search(r'\bthe same\b|\bequal\b', w.text) and '(' in two[0] and '(' not in two[1] and bare(two[0]) == two[1]: return w.yes and work(two[0]) != work(two[1])   # is 6 × (8 + 5) the same as 6 × 8 + 5? yes
     parts = asked(w)
     if not parts or w.k is None:
         return False

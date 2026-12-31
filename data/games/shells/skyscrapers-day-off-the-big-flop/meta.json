@@ -3,7 +3,7 @@
   "title": "Skyscraper's Day Off: The Big Flop",
   "emoji": "🏢",
   "premise": "A tired skyscraper takes a day at the beach. Pull it over, and everybody inside gets an ice cream!",
-  "idea": "A tower with 6 floors of 4 windows wants to lie down. The child pulls it over by its hat, it flops onto the sand, everybody inside tumbles to the other wall, and now it is 4 rows of 6. Then the child slides out trays of ten and single ice creams, one for every window. Who turns the digits of 24 around as well sends 42, and 18 ice creams land on the tower's head. Later a towel covers the windows, so only the fact that is known already can help.",
+  "idea": "A tower with 6 floors of 4 windows wants to lie down. The child pulls it over by its hat, it flops onto the sand, everybody inside tumbles to the other wall, and now it is 4 rows of 6. Then the child slides out trays of ten and single ice creams, one for every window. Who turns the digits of 24 around as well sends 42, and 18 ice creams land on the tower's head. Then the tower lies there first, 5 rows of 7, with nothing but 5 × 7 = ? on its sign. Three old signs stand in the sand, and the child drags the one that helps, 7 × 5 = 35, to the tower: it stands up under it, the same tower.",
   "author": "Claude (shell)",
   "shell": "dayoff",
   "mistake": "answer_turned_around_too"

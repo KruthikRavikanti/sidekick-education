@@ -3,12 +3,12 @@
                                                      Drag one frog for each card onto the line where her pit will land. Frogs pile up: a line plot. Then they spit, and the pits land where they really land.
                                                      The trap makes itself: 3/4 on the third mark, though the marks are eighths
      kind: 'plot', set: '...', bare: true            the marks have no numbers, only 0 and 1
-     kind: 'plot', set: '...', seated: true          the mayor put the frogs there already, by the top numbers. The child moves the ones who will miss their pit
+     kind: 'plot', set: '...', seated: true          the mayor put the frogs there already, by the top numbers. The child moves the ones who will miss their pit. seated: 'right': all sit right
      kind: 'relay', set: '1/4 1/4 1/2'               the plot is there. Now the whole team spits in a row, each from where the last pit fell. Drag the frog king to the place where the last pit
                                                      comes down (4 yards at most). The trap makes itself: every place on the plot only once, 1/4 + 1/2
      kind: 'relay', set: '1/2 1/2 1/2', back: '1/4 1/4'      the ones in `back` face the other way and spit it back
      kind: 'relay', set: '...', marks: 'x'           the plot is drawn with plain X marks, like in a book
-     kind: 'relay', set: '...', sits: true           the frog king chose his place already, every place on the plot only once. The child mends it
+     kind: 'relay', set: '...', sits: true           the frog king chose his place already, every place on the plot only once. The child mends it. sits: 'right': he is right
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), rounds (3 to 6). */
 (function () {
@@ -58,17 +58,17 @@
   var KIND = {
     // ------------------------------------------------------------------ one frog for each llama, at the very place where her pit lands
     plot: {
-      read: function (o, no) { var c = read(o.set, no); if (c.length < 3 || c.length > 7) no('needs `set` with 3 to 7 cards'); if (!c.some(function (q) { return q.b === 2 || q.b === 4; })) no('needs a card in halves or fourths'); var want = [0, 0, 0, 0, 0, 0, 0, 0, 0], slip = want.slice(); c.forEach(function (q) { want[q.v] += 1; slip[q.b === 1 ? 8 : q.a] += 1; }); if (Math.max.apply(0, want.concat(slip)) > 5) no('has more than 5 frogs in one tower'); return { c: c, want: want, slip: slip, n: c.length, bare: !!o.bare, seated: !!o.seated, sort: o.bare ? 'bare' : 'plot' }; },
-      data: function (r, demo) { return { c: r.seated && !demo ? r.slip.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0] }; }, height: 116, action: 'Spit!',
-      say: function (r) { return r.seated ? 'Drag a frog to another mark. Tap it to take it back.' : 'Drag a frog to the place where each pit will land. Tap a frog to take it back.'; },
-      ask: function (r) { return r.seated ? 'The mayor seated the frogs. Move everybody who will miss the pit!' : 'One frog for each score card. The line is 1 yard, cut in eighths.'; },
+      read: function (o, no) { var c = read(o.set, no); if (c.length < 3 || c.length > 7) no('needs `set` with 3 to 7 cards'); if (!c.some(function (q) { return q.b === 2 || q.b === 4; })) no('needs a card in halves or fourths'); var want = [0, 0, 0, 0, 0, 0, 0, 0, 0], slip = want.slice(); c.forEach(function (q) { want[q.v] += 1; slip[q.b === 1 ? 8 : q.a] += 1; }); if (Math.max.apply(0, want.concat(slip)) > 5) no('has more than 5 frogs in one tower'); return { c: c, want: want, slip: slip, n: c.length, bare: !!o.bare, seated: o.seated || '', sort: o.bare ? 'bare' : 'plot' }; },
+      data: function (r, demo) { return { c: r.seated === 'right' && !demo ? r.want.slice() : r.seated && !demo ? r.slip.slice() : [0, 0, 0, 0, 0, 0, 0, 0, 0] }; }, height: 116, action: 'Spit!',
+      say: function (r) { return r.seated ? 'Drag a frog to another mark if you like.' : 'Drag a frog to the place where each pit will land. Tap a frog to take it back.'; },
+      ask: function (r) { return r.seated ? 'The mayor seated the frogs. Will everybody catch a pit?' : 'One frog for each score card. The line is 1 yard, cut in eighths.'; },
       win: function (r) { return 'Gulp! ' + r.want.map(function (n, i) { return n ? n + ' at ' + pretty(i) : ''; }).filter(Boolean).join(', ') + '.'; },
       why: function (r) { return notYet(r.c); },
       tell: function (r, d) { var e = early(r, d.c); if (e) return notYet(e); var n = d.c.reduce(function (a, b) { return a + b; }, 0); return n < r.n ? 'Every llama needs her own frog. ' + r.n + ' cards, ' + some(n, 'frog') + '.' : 'Check each card again. The marks are eighths of a yard.'; },
       how: function () { return ['Every score card gets one frog.', { at: 1, say: 'Same place? Then the frogs pile up.' }]; },
       lesson: function (r) { var q = r.c.filter(function (c) { return c.b === 4; })[0] || r.c.filter(function (c) { return c.b === 2; })[0]; return ['The marks are eighths. One ' + (q.b === 4 ? 'fourth is 2' : 'half is 4') + ' of them.', 'So {' + q.a + '/' + q.b + '} is at {' + q.v + '/8}.', 'Two cards the same? Two frogs, one on top of the other.']; },
-      steps: function (r, slip, demo) { if (r.seated && !demo) { var off = [], on = [], i, k; for (i = 1; i <= 8; i++) { k = r.slip[i] - r.want[i]; for (; k > 0; k--) off.push({ tap: 'c' + i }); for (; k < 0; k++) on.push({ drag: 'frog', to: 'm' + i }); } return slip ? [off[0], { drag: 'frog', to: 'm' + off[0].tap.slice(1) }] : off.concat(on); } return r.c.map(function (q) { return { drag: 'frog', to: 'm' + (slip ? (q.b === 1 ? 8 : q.a) : q.v) }; }); },
-      check: function (r, d) { return r.want.every(function (v, i) { return v === d.c[i]; }); }, trap: function (r, d) { return !!early(r, d.c); }, ready: function (r, d) { return d.c.some(Boolean) && (!r.seated || d.moved); },
+      steps: function (r, slip, demo) { if (r.seated && !demo) { var off = [], on = [], i, k, s0 = r.seated === 'right' ? r.want : r.slip, s1 = slip ? r.slip : r.want; for (i = 1; i <= 8; i++) { k = s0[i] - s1[i]; for (; k > 0; k--) off.push({ tap: 'c' + i }); for (; k < 0; k++) on.push({ drag: 'frog', to: 'm' + i }); } if (!off.length) for (i = 1; i <= 8; i++) if (s0[i]) return [{ tap: 'c' + i }, { drag: 'frog', to: 'm' + i }]; return off.concat(on); } return r.c.map(function (q) { return { drag: 'frog', to: 'm' + (slip ? (q.b === 1 ? 8 : q.a) : q.v) }; }); },
+      check: function (r, d) { return r.want.every(function (v, i) { return v === d.c[i]; }); }, trap: function (r, d) { return !!early(r, d.c); }, ready: function (r, d) { return d.c.some(Boolean); },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, LY = 82, shot = -1, fly = 0, over = false, stop = null, last = -1, dragged = false, carry = null, i, used = function () { return d.c.reduce(function (a, b) { return a + b; }, 0); }, live = false;
         var back = function () { live = false; if (stop) stop(); stop = null; shot = -1; fly = 0; over = false; };
@@ -123,19 +123,19 @@
       read: function (o, no) {
         var a = read(o.set, no), b = read(o.back, no), sum = function (l) { return l.reduce(function (t, q) { return t + q.v; }, 0); }, once = function (l) { var seen = {}; return l.filter(function (q) { if (seen[q.v]) return false; seen[q.v] = true; return true; }); }; if (a.length < 2 || a.length + b.length > 7) no('needs `set` with 2 to 7 llamas');
         var by = function (x, y) { return x.v - y.v; }; a.sort(by); b.sort(by); if (a.some(function (q) { return b.some(function (z) { return z.v === q.v; }); })) no('has the same place in `set` and in `back`'); var n = sum(a) - sum(b), slip = sum(once(a)) - sum(once(b)); if (n < 1 || sum(a) > 32) no('must end between 0 and 4 yards'); if (slip === n) no('needs a place with more than one llama'); if (slip < 1) no('has a slip that ends before 0');
-        return { a: a, b: b, all: a.map(function (q) { return { v: q.v, d: 1 }; }).concat(b.map(function (q) { return { v: q.v, d: -1 }; })), n: n, slip: slip, len: sum(a) > 24 ? 32 : 24, sits: !!o.sits, x: o.marks === 'x', sort: b.length ? 'back' : 'team' };
+        return { a: a, b: b, all: a.map(function (q) { return { v: q.v, d: 1 }; }).concat(b.map(function (q) { return { v: q.v, d: -1 }; })), n: n, slip: slip, len: sum(a) > 24 ? 32 : 24, sits: o.sits || '', x: o.marks === 'x', sort: b.length ? 'back' : 'team' };
       },
-      data: function (r, demo) { return { v: r.sits && !demo ? r.slip : 0 }; }, height: 116, action: 'Spit!',
+      data: function (r, demo) { return { v: r.sits === 'right' && !demo ? r.n : r.sits && !demo ? r.slip : 0 }; }, height: 116, action: 'Spit!',
       say: function () { return 'Pull the frog king to the place where the last pit comes down.'; },
-      ask: function (r) { return r.sits ? 'The king sits here already. Will he get the last pit? Mend it!' : r.b.length ? 'A relay! But the ' + some(r.b.length, 'llama') + ' at ' + pretty(r.b[0].v) + ' spit it back. Where does it end?' : 'A relay! The whole team spits, one after the other. Where does it end?'; },
+      ask: function (r) { return r.sits ? 'The king sits here already. Will he get the last pit?' : r.b.length ? 'A relay! But the ' + some(r.b.length, 'llama') + ' at ' + pretty(r.b[0].v) + ' spit it back. Where does it end?' : 'A relay! The whole team spits, one after the other. Where does it end?'; },
       sum: function (r) { var one = function (l) { return l.map(function (q) { return pretty(q.v); }).join(' + '); }; return one(r.a) + r.b.map(function (q) { return ' − ' + pretty(q.v); }).join(''); },
       win: function (r) { return KIND.relay.sum(r) + ' = ' + pretty(r.n) + (r.n > 8 ? ' yards.' : ' yard.'); },
       why: function (r) { var c = {}, m = null; r.all.forEach(function (q) { c[q.v] = (c[q.v] || 0) + 1; if (c[q.v] > 1 && !m) m = q.v; }); return 'There are ' + c[m] + ' llamas at ' + pretty(m) + '. Every one of them spits!'; },
       tell: function (r, d) { return d.v === r.slip ? null : 'Count every ' + (r.x ? 'X' : 'llama') + ' on the plot, one jump for each.'; },
       how: function () { return ['The first llama spits. The next one stands where the pit fell.', { at: 1, say: 'Pull the frog king to the very end.' }]; },
       lesson: function (r) { var c = {}, out = []; r.all.forEach(function (q) { c[q.v] = (c[q.v] || 0) + 1; }); var m = Object.keys(c).filter(function (v) { return c[v] > 1; })[0]; return [c[m] + ' llamas at ' + pretty(+m) + ' means ' + pretty(+m) + ' comes ' + c[m] + ' times.', { at: 1, say: KIND.relay.sum(r) + '.' }, 'Think in eighths. That makes ' + pretty(r.n) + '.']; },
-      steps: function (r, slip, demo) { var n = slip ? r.slip : r.n, out = []; if (r.sits && !demo) { if (slip) return [{ tap: 'more' }, { tap: 'less' }]; n -= r.slip; if (n < 0) return [{ tap: 'less', times: -n }]; } if (n >= 8) out.push({ tap: 'yard', times: Math.floor(n / 8) }); if (n % 8) out.push({ tap: 'more', times: n % 8 }); return out; },
-      check: function (r, d) { return d.v === r.n; }, trap: function (r, d) { return d.v === r.slip; }, ready: function (r, d) { return d.v > 0 && (!r.sits || d.moved); },
+      steps: function (r, slip, demo) { var n = slip ? r.slip : r.n, out = []; if (r.sits && !demo) { n -= r.sits === 'right' ? r.n : r.slip; if (!n) return [{ tap: 'more' }, { tap: 'less' }]; if (n < 0) return [{ tap: 'less', times: -n }]; } if (n >= 8) out.push({ tap: 'yard', times: Math.floor(n / 8) }); if (n % 8) out.push({ tap: 'more', times: n % 8 }); return out; },
+      check: function (r, d) { return d.v === r.n; }, trap: function (r, d) { return d.v === r.slip; }, ready: function (r, d) { return d.v > 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, PY = 50, FY = 90, u1 = 84 / X.r.len, fx1 = function (v) { return 8 + v * u1; }, shot = -1, fly = 0, over = false, live = false, stop = null, back = function () { live = false; if (stop) stop(); stop = null; shot = -1; fly = 0; over = false; };
         var put = function (k) { return function () { var v = d.v + k; if (v < 0 || v > r.len) { sound('no'); return; } back(); d.v = v; d.moved = v > 0; sound(k > 0 ? 'pop' : 'tick'); }; };
@@ -180,7 +180,7 @@
       like: function (r) { return r.kind + ' ' + r.sort; }, finale: 5200,
       data: function (G) { return of(G).data(G.r, G.demo); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, tell: function (G, d) { return of(G).tell(G.r, d); }, height: function (G) { return of(G).height; },
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip, G.demo); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
-      scene: function (X) {
+      scene: function (X) { if ((X.r.seated || X.r.sits) && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); });
         var V = K.view(X, 0, 24, 100, 92, 3), H = KIND[X.r.kind].scene(X, V), win = H.win, draw = H.draw, toy = function (n) { return '<svg viewBox="-12 -26 26 28" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + llama(-1, 0, 1, 0, n ? 'puff' : 'calm', { hat: X.pick() }) + (n > 1 ? D.oval(6.500, -18.500, 3.200, 2.600, '#fff4e2') + D.circ(7.500, -18, 0.8, '#ffb0a8') : '') + '</svg>'; };
         X.play({ html: toy(0), w: 56, h: 60, x: 50, y: 74, label: 'Your llama', hand: [64, 66], onTap: function (k, sp) { if (k < 3) sp.set({ html: toy(k), w: 56, h: 60 }); sound('pop'); fx.fly(X.stage, '🍒', [84, 96], [66, 48], { size: 11, ms: 320, high: 14 }); if (k === 3) { for (var i = 0; i < 9; i++) (function (i) { X.sk.after(i * 45, function () { fx.fly(X.stage, '', [66, 48], [70 + i * 4, 34 + (i * 17) % 50], { html: '<svg viewBox="-2 -2 4 4">' + pit(0, 0, 1.500) + '</svg>', size: 5, ms: 460, high: 16 }); }); })(i); sound('toot'); } } });
         var V0 = K.view(X, 0, 24, 100, 92, 3, true); H.draw = function () { V0.set(X.step() === 0 ? llama(47, 94, 3, 0, 'calm') + frog(15, 95, 1.900, 'wait') + frog(87, 95, 1.900, 'wait', { crown: true }) : ''); draw(); };

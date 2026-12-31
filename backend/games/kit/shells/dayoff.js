@@ -5,12 +5,14 @@
                                 the digits turned around too, 42, and the tower is buried in ice cream
      kind: 'up', from: [3, 9]          it lies there already, 3 rows of 9. Pull it up again: 9 floors of 3
        towel: true              a beach towel covers the windows, so nobody can count them. For big towers, up to 14 floors
+     kind: 'signs', from: [6, 4], old: [[6, 5], [5, 4]]     it lies there, 4 rows of 6: 4 × 6 = ? Three old signs stand in the sand, 6 × 4 = 24 and the two in old. Drag the one that helps to the tower:
+                                it stands up under that sign, and then the ice creams come. Another sign (6 × 5 = 30) is allowed, and then there are 6 cones too many
      kind: 'swim', nums: [3, 5, 2]     3 floors, 5 windows on each, 2 friends in every window. Sweep along a floor, up the windows, or slantwise (one friend in every window): that
                                 ties a rope of swim rings just as long. Then throw in whole ropes and loose rings until there is one for everybody. Every pair may go first.
                                 The trap makes itself: 3 × 5 and then only 2 more, 17
        done: true               somebody else tied a rope for 3 × 5 and then threw in only 2 rings more. The child mends it (say who in the ask)
      kind: 'twins', nums: [2, 3, 4]    2 towers, 3 floors each, 4 windows on a floor, 1 friend in a window
-   Round keys: kind; from (two numbers from 2 to 14, a product from 10 to 98 that is another number of two digits when it is read from the other end, so not 20), towel; nums (swim: up to 4 floors, 9 windows,
+   Round keys: kind; old (signs: two other facts); from (two numbers from 2 to 14, a product from 10 to 98 that is another number of two digits when it is read from the other end, so not 20), towel; nums (swim: up to 4 floors, 9 windows,
                5 friends; twins: up to 3 towers, 5 floors, 5 windows; at most 80 in all); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), time ('noon' or 'sunset'), rounds (3 to 6). */
 (function () {
@@ -97,6 +99,20 @@
       scene: function (X, V) { return swim(X, V); }
     }
   };
+  KIND.signs = Object.assign({}, KIND.flop, {
+    read: function (o, no) {
+      var r = KIND.flop.read({ from: (o.from || []).slice().reverse(), towel: o.towel }, no, true), old = o.old || []; if (old.length !== 2 || !old.every(function (q) { return int(q[0], 2, 14) && int(q[1], 2, 14) && q[0] * q[1] < 100 && q[0] * q[1] !== r.ans && q[0] * q[1] !== r.trap; })) no('needs `old`: two other facts such as [[6, 5], [5, 4]]');
+      var at = (r.a + r.b) % 3; r.signs = old.slice(); r.signs.splice(at, 0, [r.b, r.a]); r.right = at; r.sort = 'signs'; return r;
+    },
+    data: function () { return { over: false, n: 0, sign: -1 }; },
+    say: function () { return 'Drag the old sign that helps to the tower. Then slide out the ice cream.'; },
+    ask: function (r) { return r.a + ' rows of ' + r.b + '. Which old sign tells you how many ice creams?'; },
+    win: function (r) { return r.b + ' × ' + r.a + ' = ' + r.ans + ' helps with ' + r.a + ' × ' + r.b + '. Same tower, so ' + r.ans + '.'; },
+    tell: function (r, d) { var q = r.signs[d.sign]; return d.n === r.trap ? null : d.sign !== r.right && q ? q[0] + ' × ' + q[1] + ' is another tower. Look for the same two numbers.' : 'The sign says ' + r.b + ' × ' + r.a + ' = ' + r.ans + '. It is still the same tower!'; },
+    how: function () { return ['You know old facts. Which one is this tower?', { at: 1, say: 'Now slide out just as many.' }]; },
+    lesson: function (r) { return ['It lies there: ' + r.a + ' rows of ' + r.b + '.', { at: 1, say: 'Stand it up, and it is ' + r.b + ' floors of ' + r.a + '. That sign helps!' }, { at: 1 + Math.floor(r.ans / 10), say: 'No window came or went. So it is ' + r.ans + ' again.' }]; },
+    steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = [{ drag: 'sg' + r.right, to: 'tower' }]; if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; }
+  });
   KIND.up = Object.assign({}, KIND.flop, { read: function (o, no) { return KIND.flop.read(o, no, true); } });
   KIND.twins = Object.assign({}, KIND.swim, { read: function (o, no) { return KIND.swim.read(o, no, true); } });
 
@@ -108,7 +124,7 @@
     var hatAt = function () { return spot(W * s / 2, -F * s - 9); }, live = function () { return X.started() && !X.won(); };
     var back = function () { if (ph !== 'set') { if (stop) stop(); ph = 'set'; served = 0; mood = 'calm'; } };
     var fall = function () {
-      if (busy || d.over) return; busy = true; d.over = true; var a0 = A; sound('whoosh'); mood = 'wow'; if (stop) stop();
+      if (busy || d.over) return; if (r.signs && d.sign < 0) { sound('no'); X.say('It wants a sign. Which old one helps?'); return; } busy = true; d.over = true; var a0 = A; sound('whoosh'); mood = 'wow'; if (stop) stop();
       stop = tween(X, 760, function (k) { var e = r.up ? 1 - Math.pow(1 - k, 2) : k * k; A = mixd(a0, goal, e); spin = 360 * e * (r.up ? 1 : -1); paint(); }, function () {
         A = goal; spin = 0; sound('chop'); fx.shake(st, 1.300); var q = spot(W * s / 2, -F * s / 2); fx.boom(st, 'dust', q[0] - 16, BY, { n: 20, size: 1.500 }); fx.boom(st, 'dust', q[0] + 16, BY, { n: 20, size: 1.500 }); var t = spot((W - 0.5) * s, -(F - 0.5) * s); fx.boom(st, 'splash', t[0], t[1], { n: 22 });
         stop = tween(X, 420, function (k) { wob = Math.sin(k * 9) * (1 - k) * 3; paint(); }, function () { busy = false; wob = 0; mood = 'calm'; X.draw(); });
@@ -116,12 +132,18 @@
     };
     var add = function (v) { return function () { if (!d.over) { sound('no'); X.say('First pull its hat!'); return; } back(); if (d.n + v > 99) { sound('no'); X.say('The van is empty!'); return; } d.n += v; d.moved = true; sound(v === 10 ? 'ding' : 'pop'); fx.boom(st, 'spark', v === 10 ? 66 : 70, v === 10 ? 101 : 112, { n: v === 10 ? 12 : 5, colors: FLAV }); }; };
     var less = function (v) { return function () { back(); if (d.n < v) { sound('no'); return; } d.n -= v; d.moved = d.n > 0; sound('tick'); }; };
+    // three old signs in the sand. The child takes one to the tower, by hand or with a tap
+    var olds = []; if (r.signs) {
+      var choose = function (i) { if (d.over || busy) return; d.sign = i; d.moved = true; fall(); };
+      st.zone({ id: 'tower', x: 6, y: 34, w: 88, h: 56, look: 'ghost', layout: 'free', label: 'The tower', showLabel: false, accepts: 'sign', onDrop: function (q) { q.home(); X.act(function () { choose(q.value); })(q); } }).el.style.opacity = 0;
+      r.signs.forEach(function (q, i) { olds.push(X.g(st.sprite({ id: 'sg' + i, html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border-radius:1.600cqw;background:linear-gradient(#f3cf9a,#d29a5c);border:.5cqw solid #8a5a2e;box-shadow:0 .8cqw 0 #8a5a2e;font:700 5.200cqw/1 Fredoka,sans-serif;color:#3d2a1a;white-space:nowrap">' + q[0] + ' × ' + q[1] + ' = ' + q[0] * q[1] + '</div>', w: 42, h: 8.200, x: 25, y: 97.200 + i * 9.300, z: 14, drag: true, kind: 'sign', value: i, label: 'The old sign ' + q[0] + ' × ' + q[1] + ' = ' + q[0] * q[1], tap: X.act(function () { choose(i); }) }))); });
+    }
     var h0 = hatAt(); K.hot(X, 'push', Math.max(12, Math.min(88, h0[0])), Math.max(31, h0[1]), 22, 15, r.up ? 'Pull the tower up by its hat' : 'Pull the tower over by its hat', fall);
     K.hot(X, 'ten', 81, 100.500, 36, 11, 'Slide out a tray of 10', add(10)); K.hot(X, 'one', 81, 113, 36, 11, 'Slide out one ice cream', add(1)); K.hot(X, 'back10', 26, 105.500, 48, 27, 'Put a tray back', less(10), 6); K.hot(X, 'back1', 56, 105.500, 10, 27, 'Put one ice cream back', less(1), 6);
     // the finger takes the tower by the hat, or anywhere on its body
     var on = function (x, y) { var q = pivot(), a = [W * s, F * s + 16], b = A > 45 ? [q - a[1], BY - a[0] - 5, q + 3, BY + 3] : [q - 4, BY - a[1] - 6, q + a[0] + 4, BY + 3]; return x > b[0] - 3 && x < b[2] + 3 && y > b[1] - 3 && y < b[3]; };
     var AR = r.up ? [lx - F * s - 17, Math.min(BY - W * s - 3, BY - W * s / 2 - 11), F * s + 21, Math.max(W * s + 6, W * s / 2 + 14)] : [Math.min(sx - 4, sx + W * s / 2 - 13), 24.500, Math.max(W * s + 8, 26), 65];
-    var held = false, el = K.touch(st, { x: AR[0], y: AR[1], w: AR[2], h: AR[3], z: 12, on: function () { return live() && !d.over; }, relative: true, start: function (p) { p0 = p; far = 0; held = on(p[0], p[1]); if (!held) K.nope(st, p[0], p[1]); }, value: function () { return -99; }, want: function (x, y) { return r.up ? Math.max(x - p0[0], p0[1] - y) : p0[0] - x; },
+    var held = false, el = K.touch(st, { x: AR[0], y: AR[1], w: AR[2], h: AR[3], z: 12, on: function () { return live() && !d.over && !r.signs; }, relative: true, start: function (p) { p0 = p; far = 0; held = on(p[0], p[1]); if (!held) K.nope(st, p[0], p[1]); }, value: function () { return -99; }, want: function (x, y) { return r.up ? Math.max(x - p0[0], p0[1] - y) : p0[0] - x; },
       set: function (v) { if (!held || d.over || busy) return; far = Math.max(far, Math.abs(v)); lean = Math.max(0, Math.min(40, v * 1.500)); mood = lean > 8 ? 'wow' : 'calm'; A = r.up ? 90 - lean : lean; paint(); if (lean >= 36) { held = false; press('push'); } } });
     var press = function (id) { var sp = st.sprites[id]; if (sp) sp.el.click(); };
     if (el) el.addEventListener('pointerup', function () { if (!held || d.over) return; held = false; if (far < 2.500) { press('push'); return; } var l = lean; sound('no'); stop = tween(X, 420, function (k) { var e = l * Math.cos(k * 8) * (1 - k); A = r.up ? 90 - Math.abs(e) : Math.abs(e); paint(); }, function () { A = from; mood = 'calm'; paint(); }); X.say('Pull a bit farther!'); });
@@ -142,7 +164,7 @@
       S1 += '</g>';
       // too much ice cream has to go somewhere
       for (i = 0; i < Math.min(over, 54); i++) if (ph === 'done') { var hx = lying ? pivot() - F * s - 10 + (i * 0.618 % 1) * (F * s + 12) : pivot() - 4 + (i * 0.618 % 1) * (W * s + 8), hy = lying ? BY - W * s - 1 - (i * 0.382 % 1) * 8 : BY - F * s - 14 - (i * 0.382 % 1) * 5 + (i % 3) * 9; S1 += cone(hx, hy, 1.350, FLAV[i % 5], i % 2); } if (over && ph === 'done') S1 += D.pic('🕊️', 14, 50, 9, 'class="k-bob"') + D.pic('🕊️', 90, 46, 9, 'class="k-bob"');
-      S1 += sign(2, 25.500, 41, r.a + ' × ' + r.b + ' = ' + r.ans); if (d.over && !busy) S1 += sign(r.up ? 2 : 57, r.up ? 38 : 25.500, 41, r.b + ' × ' + r.a + ' = ' + (out ? d.n : '?'), '#fff3a8'); if (d.n && !out) S1 += D.text(56.500, 96.500, d.n, 6.200, '#c22a55', 'middle', '#ffffff');
+      olds.forEach(function (q) { if (d.over || won) q.hide(); else if (X.step() === 2) q.show(); }); if (r.signs) S1 += sign(2, 25.500, 41, r.a + ' × ' + r.b + ' = ' + (out ? d.n : '?'), '#fff3a8') + (d.sign >= 0 && !busy ? sign(2, 38, 41, r.signs[d.sign][0] + ' × ' + r.signs[d.sign][1] + ' = ' + r.signs[d.sign][0] * r.signs[d.sign][1]) : ''); else S1 += sign(2, 25.500, 41, r.a + ' × ' + r.b + ' = ' + r.ans); if (d.over && !busy && !r.signs) S1 += sign(r.up ? 2 : 57, r.up ? 38 : 25.500, 41, r.b + ' × ' + r.a + ' = ' + (out ? d.n : '?'), '#fff3a8'); if (d.n && !out) S1 += D.text(56.500, 96.500, d.n, 6.200, '#c22a55', 'middle', '#ffffff');
       // the van: a tray of ten in the hatch, one big cone in the drawer
       var vg = P.grad(['#ffffff', '#ffe3ee']); S1 += vg.def + D.oval(81, 120.300, 19, 1.300, 'rgba(90,50,20,.25)') + D.rect(62, 91.500, 37, 28, vg.url, 3, 'stroke="#e07a9f" stroke-width=".6"'); for (i = 0; i < 7; i++) S1 += D.path('M' + (62 + i * 5.286) + ' 90.500h5.286v3.200q-2.643 2.600 -5.286 0z', i % 2 ? '#ffffff' : '#ff6f91');
       S1 += D.rect(64, 96, 33, 10, '#7a4a8c', 1.200) + D.rect(63, 103.600, 26, 2.600, '#c98f57', 0.800); for (i = 0; i < 10; i++) S1 += cone(66 + (i % 5) * 4.600 + (i > 4 ? 1.300 : 0), i > 4 ? 101.700 : 99.200, 0.950, FLAV[i % 5]); S1 += K.txt(92.500, 103.500, '10', 5.800, '#ffffff');
@@ -153,8 +175,8 @@
     };
     var serve = function (then) { if (stop) stop(); busy = false; A = goal; spin = 0; wob = 0; ph = 'go'; served = 0; mood = 'yay'; var m = Math.min(d.n, r.ans), was = -1; stop = tween(X, 300 + 26 * m, function (k) { served = Math.round(m * k); if (served !== was) { if (served % 4 === 0) sound('pop'); was = served; paint(); } }, function () { ph = 'done'; then(); paint(); }); };
     return { draw: paint,
-      point: function () { if (!d.over) return X.teach >= 1 || X.help ? [hatAt()[0] + 3, hatAt()[1] + 5] : null; if (busy) return null; if (X.help) return d.n > r.ans ? (d.n - r.ans >= 10 ? [TX(0)[0] + 8, TX(0)[1] + 8] : [OX(0)[0] + 2, OX(0)[1] + 5]) : d.n === r.ans ? null : r.ans - d.n >= 10 ? [74, 106] : [78, 118]; return X.teach >= 2 && !d.moved ? [74, 106] : null; },
-      miss: function () { var n = d.n; serve(function () { if (n > r.ans) { mood = 'wow'; fx.shake(st, 1.200); sound('no'); fx.boom(st, 'splash', 50, 50, { n: 40, size: 1.300, colors: FLAV }); } else { mood = 'wow'; sound('no'); } }); X.say(n > r.ans ? (n - r.ans) + ' too many! They land on its head. Brrr!' : (r.ans - n) + (r.ans - n === 1 ? ' window gets' : ' windows get') + ' no ice cream!'); X.later(6200, function () { back(); X.say(X.askFor()); }); },
+      point: function () { if (r.signs && !d.over) return X.help || X.demo ? [38, 101 + r.right * 9.300] : null; if (!d.over) return X.teach >= 1 || X.help ? [hatAt()[0] + 3, hatAt()[1] + 5] : null; if (busy) return null; if (X.help) return d.n > r.ans ? (d.n - r.ans >= 10 ? [TX(0)[0] + 8, TX(0)[1] + 8] : [OX(0)[0] + 2, OX(0)[1] + 5]) : d.n === r.ans ? null : r.ans - d.n >= 10 ? [74, 106] : [78, 118]; return X.teach >= 2 && !d.moved ? [74, 106] : null; },
+      miss: function () { var n = d.n; serve(function () { if (n > r.ans) { mood = 'wow'; fx.shake(st, 1.200); sound('no'); fx.boom(st, 'splash', 50, 50, { n: 40, size: 1.300, colors: FLAV }); } else { mood = 'wow'; sound('no'); } }); X.say(n > r.ans ? (n - r.ans) + ' too many! They land on its head. Brrr!' : (r.ans - n) + (r.ans - n === 1 ? ' window gets' : ' windows get') + ' no ice cream!'); X.later(6200, function () { back(); if (r.signs && d.sign !== r.right) { d.over = false; d.sign = -1; d.n = 0; A = from; } X.say(X.askFor()); }); },
       win: function () { X.memo.pals = (X.memo.pals || 0) + 1; serve(function () { mood = 'yay'; sound('toot'); fx.boom(st, 'confetti', 50, 60, { n: 50, colors: FLAV }); fx.punch(st, 50, 66, 1.050); if (X.index === X.total - 1) fx.finale(X, FLAV); }); } };
   }
 

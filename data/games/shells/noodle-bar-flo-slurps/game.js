@@ -17,10 +17,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "flo", a: 26, b: 63, lay: "side", who: ["🐷"], trap: 89, ask: "There were 26 corns. More came. Now there are 63. How many came?", why: "89 came? Now there are only 63!" },
       { kind: "flo", a: 71, b: 19, lay: "side", who: ["🐰"], trap: 90, ask: "Panda has 71 beans, 19 more than Frog. How many does Frog have?", why: "Panda has more than Frog. So Frog cannot have 90!" },
-      { kind: "flo", a: 64, b: 29, lay: "side", who: ["🦆"], trap: 93, ask: "64 rolls! Flo ate some. Now there are 29. How many did Flo eat?", why: "Flo ate 93? There were only 64!" }
+      { kind: "flo", a: 34, b: 28, lay: "end", who: ["🐷"], trap: 6, ask: "Flo ate 34 beans. Now there are 28. How many were there at first?", why: "Flo ate 34 of them. So there were more than 6!" }
     ] }
   ],
   spares: [
+    { kind: "flo", a: 64, b: 29, lay: "side", who: ["🦆"], trap: 93, ask: "64 rolls! Flo ate some. Now there are 29. How many did Flo eat?", why: "Flo ate 93? There were only 64!" },
     { kind: "flo", a: 56, b: 31, lay: "side", who: ["🦉"], trap: 87, ask: "56 eggs! Flo ate some. Now there are 31. How many did Flo eat?", why: "Flo ate 87? The bar only had 56!" },
     { kind: "flo", a: 57, b: 28, lay: "side", who: ["🐧"], trap: 85, ask: "Pig has 57 shrimp, 28 more than Duck. How many does Duck have?", why: "Pig has more than Duck. So Duck cannot have 85!" },
     { kind: "flo", a: 34, b: 47, lay: "end", who: ["🐭"], trap: 13, ask: "Flo ate 34 eggs. Now there are 47. How many were there at first?", why: "47 are still there. So there were more than 13!" },

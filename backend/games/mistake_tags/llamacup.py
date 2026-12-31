@@ -46,7 +46,7 @@ def _(w):
     if not re.search(r'fourths|quarters|sixteenths', w.text):
         only = [f for f in w.fractions if f != (1, 8)]
         # "3/4 inch. On which mark does it go?" with the answer 6, or "above ___/8": the key itself says that the marks are eighths
-        if len(only) == 1 and only[0][1] in (2, 4) and re.search(r'\b(?:which|what) mark\b|[_?]+ ?/ ?8\b', w.text) and w.right == Fraction(8 * only[0][0], only[0][1]): return w.says(Fraction(only[0][0]))
+        if len(only) == 1 and only[0][1] in (2, 4) and re.search(r'\b(?:which|what) (?:mark|eighth)\b|\bhow many (?:marks|eighths|spaces)\b|[_?]+ ?/ ?8\b', w.text) and w.right == Fraction(8 * only[0][0], only[0][1]): return w.says(Fraction(only[0][0]))
         # "Ben puts the X for 3/4 above 3/8. Is he right?"
         if len(only) == 2 and only[0][1] in (2, 4) and only[1] == (only[0][0], 8) and re.search(r'\b(?:above|over|at|on)\b', w.text) and re.search(r'\b(?:right|correct)\b[^?]*\?', w.text) and re.match(r'\s*no\b', w.answer.casefold()): return w.yes
     if not re.search(r'eighths|/8', w.text) or re.search(r'fourths|quarters|sixteenths', w.text): return False
@@ -78,7 +78,11 @@ def _groups(w):
 
 @rule('counts_each_place_once')
 def _(w):
-    if not re.search(r'total|all together|altogether|in all|sum|combined|end to end|how long are', w.text): return False
+    if not re.search(r'total|all together|altogether|in all|sum\b|combined|end to end|how long are', w.text): return False
+    alone = re.search(rf"\b(\d+) x'?s? (?:above|over|at) ({_AMOUNT})\b[^.?]*\bnone (?:above|over|at) any other", w.text)   # 4 Xs above 1 1/2 and none above any other number
+    if alone: return int(alone[1]) > 1 and _right(w) == int(alone[1]) * F(alone[2]) and w.says(F(alone[2]))
+    listed = [F(x) for x in _listed(w)]   # leaves: 1/8, 1/8, 3/8, 3/8, 3/8
+    if listed and len(set(listed)) < len(listed) and not re.search(r"\bx'?s?\b", w.text): return _right(w) == sum(listed) and w.says(sum(set(listed)))
     groups, lengths = _groups(w)
     if not groups or len(groups) != lengths or len({a for _, a in groups}) != len(groups) or all(n == 1 for n, _ in groups): return False
     return _right(w) == sum(n * a for n, a in groups) and w.says(sum(a for _, a in groups))

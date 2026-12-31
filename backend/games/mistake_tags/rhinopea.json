@@ -63,6 +63,12 @@
      "child": "17 + 52",
      "answer": "35 + 17 = 52",
      "check": ""
+    },
+    {
+     "problem": "Nia had 80 beads. She used 26 and has 54 left. Write the addition that shows she is right.",
+     "child": "80 + 26",
+     "answer": "54 + 26 = 80",
+     "check": "54 + 26 = 80"
     }
    ]
   }

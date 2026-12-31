@@ -63,6 +63,12 @@
      "child": "20",
      "answer": "16 square inches",
      "check": "8 × 2 = 16"
+    },
+    {
+     "problem": "True or false: a 4 by 7 rectangle has an area of 22 square units.",
+     "child": "true",
+     "answer": "false",
+     "check": "4 × 7 = 28"
     }
    ]
   }
@@ -131,6 +137,18 @@
      "child": "42",
      "answer": "26 square cm",
      "check": ""
+    },
+    {
+     "problem": "An L-shape is 9 cm tall and 5 cm wide. A corner of 4 cm by 2 cm is missing. What is the area of the L-shape in square cm?",
+     "child": "45",
+     "answer": "37",
+     "check": "45 - 8 = 37"
+    },
+    {
+     "problem": "An L-shape is made of two rectangles. One is 9 ft by 2 ft. The other is 4 ft by 5 ft. The longest sides of the L are 9 ft and 6 ft. What is its area in square feet?",
+     "child": "54",
+     "answer": "38",
+     "check": "18 + 20 = 38"
     }
    ]
   }

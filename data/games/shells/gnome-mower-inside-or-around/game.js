@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "rows", a: 5, b: 9, want: "vase", trap: "rows", who: "🦉", ask: "Owl got 5 red flowers and 9 yellow ones, all for her table.", oops: "Owl has only two bunches. She needs one vase, not a whole field!" },
     { alt: [
       { kind: "rows", a: 6, b: 8, want: "rows", trap: "fence", who: "🦆", ask: "6 boats go by with 8 ducks in every boat. Each duck gets a flower!", oops: "That is only the edge: 28. The ducks in the middle get nothing!" },
-      { kind: "rows", a: 4, b: 9, want: "rows", trap: "fence", who: "🐻", ask: "A marching band is 9 bears wide and 4 bears deep. A flower for each bear!", oops: "That is only the edge: 26. The bears in the middle get nothing!" },
+      { kind: "rows", a: 6, b: 8, want: "fence", trap: "rows", who: "🐶", ask: "A pool is 6 steps by 8. Dog must not fall in! One post for each step.", oops: "That fills the inside with flowers. Dog jumps right in!" },
       { kind: "rows", a: 6, b: 7, want: "rows", trap: "fence", who: "🐰", ask: "For 6 days, 7 new rabbits come every day. A flower for each rabbit!", oops: "That is only the edge: 26. The rabbits in the middle get nothing!" }
     ] }
   ],

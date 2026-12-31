@@ -6,6 +6,7 @@ With the tags here, the child's own answer decides.
 - `mistakes.json` (fractions, the first 23 worlds) and `mistake_tags/<world>.json` (the other 77 worlds, one file each): for 205 skills, each mistake with a few plain words, where it comes from, which earlier skill it grows out of (`comesFrom`), and examples (problem, what a child with it writes, the right answer).
 - `mistake_tags/<world>.py`: the rules for those worlds. A new world brings its own two files, so nobody has to edit a shared one.
 - `mistakes.py`: `spot` finds the mistake that gives exactly what the child wrote. No model call and no guessing: when none fits, or two would, nothing changes.
+- `together` reads all the misses of one page at once, and `misses` (which the app asks) uses it. A mistake seen twice counts. A mistake seen once counts only when no more of the other misses speak against it: a miss where that mistake would have led to another answer we know. This halves the names given to a child who is only careless.
 - A new game names its mistake in `meta.json` with `"mistake"`. The older game of each skill is named in `mistakes.json`, so its own files did not change.
 - `backend/tests/test_game_mistakes.py` runs every example, and checks that no right answer in the skill map or the question bank is ever called a mistake.
 
@@ -39,3 +40,4 @@ Until step 2 is done, `test_game_shelf.py` says that some worlds have no tags. T
     same('-6x - 8', '-6x + 8')        True
     same('2 x 8 + 7', '2 x (8 + 7)')  True
     num('-1 1/2')                     -1/2
+    num('3 4/0')                      stops with ZeroDivisionError

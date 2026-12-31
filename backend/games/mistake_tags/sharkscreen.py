@@ -29,7 +29,10 @@ def _legs(w):
 
 
 @rule('forgets_to_take_half')
-def _(w): legs = _legs(w); return bool(legs) and w.says(legs[0] * legs[1])
+def _(w):
+    cut = re.search(rf'(?<![\d.])({_N}){_UNIT} by ({_N})', w.text) if re.search(r'corner to corner|\bdiagonal', w.text) and re.search(r'\brectang', w.text) and 'triangle' in w.text else None
+    if cut: a, b = F(cut[1]), F(cut[2]); return w.right in (None, a * b / 2) and w.says(a * b)   # a rectangle cut in two
+    legs = _legs(w); return bool(legs) and w.says(legs[0] * legs[1])
 
 
 @rule('counts_only_whole_squares')

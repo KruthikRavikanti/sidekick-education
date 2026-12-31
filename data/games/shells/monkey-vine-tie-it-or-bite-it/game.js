@@ -22,7 +22,7 @@ Sidekick.game(Sidekick.shell({
       hint: "It was {1/6} already. Only the new part is the answer." },
     { alt: [
       { take: [9, 3, 10], ask: "Bo’s vine is {9/10} meter, {3/10} meter more than Kiki’s. How long is hers?" },
-      { take: [7, 4, 8], ask: "The vine was {7/8} meter. Bo cut {4/8} meter for a belt. How long is it now?" },
+      { add: [5, 3, 10], ask: "Bo’s vine is {5/10} meter. Kiki’s is {3/10} meter longer. How long is hers?" },
       { take: [5, 3, 6], ask: "Kiki needs {5/6} meter. She has {3/6} already. How much more does she need?" }
     ] }
   ],

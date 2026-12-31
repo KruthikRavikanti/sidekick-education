@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { crank: [1, 3, 4] },
     { crank: [2, 3, 5], more: [1, 4] },
     { crank: [3, 1, 4], less: [1, 3] },
-    { alt: [{ crank: [2, 1, 3], more: [1, 2] }, { crank: [1, 5, 6], more: [2, 2] }, { crank: [1, 2, 4], more: [1, 3] }] },
+    { alt: [{ crank: [2, 1, 3], more: [1, 2] }, { crank: [1, 5, 6], more: [2, 2] }, { crank: [3, 1, 3], less: [1, 2] }] },
   ],
   spares: [{ crank: [2, 1, 6] }, { crank: [3, 2, 3] }, { crank: [1, 2, 5] }, { crank: [3, 2, 5], less: [1, 4] }, { crank: [4, 1, 3], less: [1, 2] }, { crank: [1, 3, 8], more: [1, 7] }, { crank: [2, 5, 8], more: [1, 6] }],
 }));

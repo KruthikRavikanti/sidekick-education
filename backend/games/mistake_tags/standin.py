@@ -34,6 +34,13 @@ def _(w):
 
 @rule('fraction_between_its_numbers')
 def _(w):
+    told = re.search(r'(-?)(\d+)/(\d+) is between (-?\d+) and (-?\d+)', w.text)   # "True or false? -1/2 is between -1 and -2."
+    if told and int(told[3]) and w.yes and re.match(r'(?:false|no)\b', w.answer.casefold()):
+        s = -1 if told[1] else 1; return sorted((s * int(told[2]), s * int(told[3]))) == sorted((int(told[4]), int(told[5]))) and not min(int(told[4]), int(told[5])) <= Fraction(s * int(told[2]), int(told[3])) <= max(int(told[4]), int(told[5]))
+    picks = re.findall(r'(-?\d+) and (-?\d+)', w.text)   # two answers to choose from: -6 and -5, or -1 and 0
+    one = re.findall(r'(?<![\d/])(-?)(\d+)/(\d+)(?![\d/])', w.text)
+    if len(picks) == 2 and len(one) == 1 and int(one[0][2]) and _pair(w):
+        s = -1 if one[0][0] else 1; v = Fraction(s * int(one[0][1]), int(one[0][2])); two = sorted((s * int(one[0][1]), s * int(one[0][2]))); return sorted(_pair(w)) == two != [floor(v), floor(v) + 1] and sorted(map(int, picks[0])) != sorted(map(int, picks[1])) and _pair(w) in [tuple(map(int, p)) for p in picks]
     q, said = _place(w), _pair(w)
     if not q or not said or '/' not in q: return False
     sign = -1 if q.startswith('-') else 1
@@ -52,10 +59,15 @@ def _opposite(w):
 @rule('double_minus_stays_minus')
 def _(w):
     x = _opposite(w)
+    if not re.search(r'-\(', w.text): return False   # "the opposite of -15" and -15: that can be a copied number
     return x is not None and x < 0 and w.says(x)
 
 
 @rule('opposite_as_flipped_fraction')
 def _(w):
+    told = re.search(r'(-?\d+)/(\d+) and (-?\d+)/(\d+) are opposites', w.text)   # "True or false? 2/3 and 3/2 are opposites."
+    if told: a, b, c, d = map(int, told.groups()); return bool(b and d) and a * c == b * d and a * d != -c * b and w.yes and re.match(r'(?:false|no)\b', w.answer.casefold()) is not None
     x = _opposite(w)
+    if x is None and re.search(r'other side|opposite', w.text) and re.search(r'\bjust as far\b|same distance|as far from 0|equally far', w.text):   # a point at 4/7, and one as far from 0 on the other side
+        found = re.findall(r'(?<![\d/.])-?\d+/\d+(?![\d/])', w.text); x = Fraction(found[0]) if len(found) == 1 and not found[0].endswith('/0') and w.right == -Fraction(found[0]) else None
     return x is not None and abs(x) not in (0, 1) and w.says(1 / x, -1 / x)

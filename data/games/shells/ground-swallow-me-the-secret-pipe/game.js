@@ -12,8 +12,8 @@ Sidekick.game(Sidekick.shell({
     { whisper: [-7, -2] },
     { whisper: [2.5, 6], hint: "They are both up on lamp posts. Does the pipe have to touch the street?" },
     { whisper: [-4, 3.5], tag: "signed_distance_slip", hint: "One is under the street, one is above it. The pipe passes 0." },
-    { whisper: [-2, -6.5] },
-    { alt: [{ whisper: [-8, -1.5] }, { whisper: [7, 1] }, { whisper: [-3, -5.5] }] }
+    { whisper: [-6, -18] },
+    { alt: [{ whisper: [-28, -9] }, { whisper: [-5, 2.5], tag: "signed_distance_slip", hint: "One is under the street, one is above it. The pipe passes 0." }, { whisper: [-15, -4] }] }
   ],
   spares: [
     { whisper: [-7.5, -0.5] },

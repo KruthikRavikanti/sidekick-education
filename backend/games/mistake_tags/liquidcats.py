@@ -29,6 +29,8 @@ def rectangle(w):
     if not found:
         text, size = re.sub(r'^\s*\d+[.)]\s+', '', w.text), rf'(\d+){_U}'
         said = [(m[0] or m[2]) + (m[1] or m[3]) for m in re.findall(rf'\b(length|width|height|long side|short side)s?(?: is| of| =|:)? {size}|(?<![\d.])(\d+){_U} (long|wide|tall|high)\b', text)]
+        sides = re.search(rf'\bsides (?:of |are )?(\d+){_U} and (\d+)(?![\d/]|\.\d)', text)
+        if sides: return (int(sides[1]), int(sides[2])) if w.right in (None, int(sides[1]) * int(sides[2])) else None
         rows = re.search(r'\b(\d+) rows (?:of|with|and) (\d+)\b', text)
         sizes = [int(re.sub(r'\D', '', one)) for one in said]
         found = [tuple(sizes)] if len(sizes) == 2 and len({re.sub(r'\d', '', one) for one in said}) == 2 else [(int(rows[1]), int(rows[2]))] if rows else []
@@ -46,7 +48,7 @@ def bent(w):
     text = re.sub(r'^\s*\d+[.)]\s+', '', w.text)
     if not re.search(r'\barea\b|how many (?:unit )?squares|square (?:units?|feet|inches|cm|meters?)', text) or 'perimeter' in text:
         return None
-    if re.search(r'\bl[- ]?shape', text) or re.search(r'\bcorner|\bcut (?:out|off|away)|missing', text):
+    if re.search(r'\bl[- ]?shape|\ban l\b', text) or re.search(r'\bcorner|\bcut (?:out|off|away)|missing', text):
         six = re.search(rf'(?<![\d./])(\d+){_U}(?:, (?:and )?| and )(\d+){_U}(?:, (?:and )?| and )(\d+){_U}(?:, (?:and )?| and )(\d+){_U}(?:, (?:and )?| and )(\d+){_U}(?:, (?:and )?| and )(\d+)(?![\d/]|\.\d)', text)
         found = None
         if six:
@@ -63,7 +65,10 @@ def bent(w):
                 two = [(int(size[1]), int(size[2])), *two] if size else two
             if len(two) == 2 and max(two[0]) >= max(two[1]) and min(two[0]) >= min(two[1]) and two[0] != two[1]:
                 (a, b), (c, d) = two; found = (a * b, a * b - c * d, None)
-        long = re.search(rf'\b(?:two )?longest sides\b[^.]*?\b(\d+){_U} and (\d+)(?![\d/]|\.\d)', text)
+        long = re.search(rf'\b(?:two )?long(?:est)? sides\b[^.]*?\b(\d+){_U} and (\d+)(?![\d/]|\.\d)', text)
+        arm = re.search(rf'\beach (?:arm|part|strip|leg) is (\d+){_U} (?:wide|thick)', text)
+        if not found and long and arm:
+            a, b, k = int(long[1]), int(long[2]), int(arm[1]); found = (a * b, a * k + (b - k) * k, k * k) if k < min(a, b) else None
         if not found and long and re.search(r'\bl[- ]?shape', text):   # the longest sides are named. The real area comes from the two parts, or from the key
             whole, parts = int(long[1]) * int(long[2]), pairs(w)
             real = sum(a * b for a, b in parts) if len(parts) == 2 else w.right

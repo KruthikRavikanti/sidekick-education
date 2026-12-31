@@ -109,7 +109,7 @@
             s += o + door(19, 'in', d.door === 'in') + door(81, 'out', d.door === 'out') + boss(50, 104, 0.62, X.won() ? 'sleep' : shown ? 'wow' : 'happy') + D.rect(37, 96.6, 26, 7.6, '#8a4b2c', 1.4) + D.rect(36, 95.4, 28, 2, '#ffd98a', 0.8) + D.pic(X.pick(), 41, 92.8, 5) + D.pic('🛎', 59, 93, 5);
             if (d.door && (X.teach >= 1 || X.help || done)) s += D.circ(50, 100.8, 3.4, '#ffffff') + K.txt(50, 102.7, d.n, 5, INK); return s;
           },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.door !== r.way) return X.teach >= 2 ? [r.way === 'in' ? 22 : 84, 104] : null; for (var i = 0; i < 10; i++) if (i < r.ans && !d.lit[i]) return [WX(i) + 3, WY(i) + 7]; return null; },
+          point: function () { if (!X.help && !X.demo) return X.teach < 1 || d.moved ? null : d.door ? [WX(0) + 3, WY(0) + 7] : null; if (d.door !== r.way) return [r.way === 'in' ? 22 : 84, 104]; for (var i = 0; i < 10; i++) if (i < r.ans && !d.lit[i]) return [WX(i) + 3, WY(i) + 7]; return null; },
           miss: function () { shown = true; if (d.n > r.ans) { sound('toot'); X.say('Hello? Nobody sleeps in these beds!'); } else X.say('Uh oh! Some pups sit in the dark.'); fx.shake(st, 0.6); X.later(6200, function () { shown = false; X.say(X.askFor()); }); },
           win: function () { fx.punch(st, 50, 72, 1.06); for (var i = 0; i < 10; i++) if (d.lit[i]) (function (k) { X.sk.after(80 + k * 90, function () { sound('tick'); fx.boom(st, 'star', WX(k), WY(k), { n: 6, size: 0.7 }); }); })(i); X.say('Sweet dreams, everybody!'); }
         };
@@ -143,7 +143,7 @@
             if (d.n && (help || done)) s += D.circ(50, 72, 6.4, '#fffaf0', 'stroke="#d8304a" stroke-width="1"') + K.txt(50, 74.6, d.n, 7, INK); return s;
           },
           fit: function () { if (!X.started()) return; ['bone', 'ball'].forEach(function (id) { if (!d.door && !X.won()) sp[id].show(); else sp[id].hide(); }); keys.forEach(function (q) { if (d.door && !X.won()) q.show(); else q.hide(); }); },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.door !== r.way) return X.teach >= 2 ? (d.door ? [14, 121] : [r.way === 'in' ? 24 : 70, 107]) : null; return d.n < r.ans ? [84, 121] : d.n > r.ans ? [45, 121] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach < 1 || d.moved ? null : d.door ? [84, 121] : null; if (d.door !== r.way) return d.door ? [14, 121] : [r.way === 'in' ? 24 : 70, 107]; return d.n < r.ans ? [84, 121] : d.n > r.ans ? [45, 121] : null; },
           miss: function () { shown = true; if (d.n > r.ans) { sound('toot'); X.say('Those are not pups! Too many collars.'); } else X.say('Oh no! Some pups have no collar.'); fx.shake(st, 0.6); fx.boom(st, 'dust', 50, 84, { n: 16 }); X.later(6400, function () { shown = false; X.say(X.askFor()); }); },
           win: function () { fx.punch(st, 50, 92, 1.05); sound('toot'); fx.boom(st, 'confetti', 50, 80, { n: 40 }); X.say('Off they go! ' + many(r.ans) + ' on one leash.'); }
         };
@@ -178,7 +178,7 @@
             if (d.n && (help || done)) s += D.circ(93.6, 87.4, 4.6, '#fffaf0', 'stroke="#d8437f" stroke-width="1"') + K.txt(93.6, 89.4, d.n, 5.4, INK); return s;
           },
           fit: function () { if (!X.started()) return; ['blanket', 'basket'].forEach(function (id) { if (!d.door && !X.won()) sp[id].show(); else sp[id].hide(); }); keys.forEach(function (q) { if (d.door && !X.won()) q.show(); else q.hide(); }); },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.door !== r.way) return X.teach >= 2 ? (d.door ? [14, 121] : [r.way === 'cover' ? 24 : 70, 107]) : null; return d.n < r.ans ? [84, 121] : d.n > r.ans ? [45, 121] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach < 1 || d.moved ? null : d.door ? [84, 121] : null; if (d.door !== r.way) return d.door ? [14, 121] : [r.way === 'cover' ? 24 : 70, 107]; return d.n < r.ans ? [84, 121] : d.n > r.ans ? [45, 121] : null; },
           miss: function () { shown = true; if (d.n > r.ans) X.say('So many empty seats! The cats like it.'); else X.say('Too short! Some pups ride on the roof.'); sound('toot'); fx.shake(st, 0.6); fx.boom(st, 'smoke', 5, 102, { n: 12 }); X.later(6400, function () { shown = false; X.say(X.askFor()); }); },
           win: function () { fx.punch(st, 50, 96, 1.05); sound('toot'); fx.boom(st, 'smoke', 4, 102, { n: 10 }); fx.boom(st, 'confetti', 50, 84, { n: 40 }); X.say('Honk! ' + many(r.ans) + ', and a seat for each.'); }
         };

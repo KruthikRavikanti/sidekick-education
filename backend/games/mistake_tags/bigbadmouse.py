@@ -28,6 +28,8 @@ def reads(w):
         return None
     found = re.findall(rf'\b(\d+) {_AS}\b', t)
     numbers = [int(x) for x in re.findall(r'(?<![\d.])\d+(?!\.\d)', t)]
+    if len(found) == 1 and len(numbers) == 2 and numbers[1] == int(found[0]) and w.right is not None and numbers[0] == numbers[1] * w.right and re.search(rf'\b{numbers[0]} is {found[0]} {_AS} as (?:what|which|_+|\?)', t):   # "18 is 3 times as many as what number?"
+        return numbers[1], int(w.right), numbers[0], 'one'
     if len(found) == 1 and len(numbers) == 2 and w.right == numbers[0] * numbers[1] and re.search(rf'\b(?:what|which) (?:number|amount) is {found[0]} {_AS} as {numbers[1]}\b|\b{found[0]} {_AS} as {numbers[1]} is (?:_+|\?|what)', t):   # "What number is 5 times as many as 8?"
         return numbers[0], numbers[1], numbers[0] * numbers[1], 'big'
     if not found and len(numbers) == 2 and re.search(rf'(?:_+|\?|how many) ?{_AS}', t) and min(numbers) > 1 and w.right == max(numbers) / min(numbers):   # "36 is ___ times as many as 9", or a story with both amounts
@@ -85,7 +87,7 @@ def _(w):
 
 @rule('writes_plus_for_times')
 def _(w):
-    q, e = sentence(w), equation(w, '+'); return bool(q and e) and sorted(e[:2]) == sorted(q[1:]) and e[2] == q[0] and sum(q[1:]) != q[0]
+    q, e = sentence(w) or _told(w), equation(w, '+'); return bool(q and e) and sorted(e[:2]) == sorted(q[1:]) and e[2] == q[0] and sum(q[1:]) != q[0]
 
 
 def _told(w):

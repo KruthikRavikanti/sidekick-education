@@ -50,7 +50,7 @@
     },
     data: function (r) { return { c: r.fix ? r.trap.slice() : r.marks.map(function () { return 0; }) }; },
     say: function () { return 'Pull a post up to add beds. Down takes them away. He never uses a bed twice.'; },
-    ask: function (r) { return r.fix ? 'Your neighbor built this dot plot of ' + r.what + '. Is it right? Fix it!' : 'Make a dot plot of ' + r.what + '. One bed is one dot.'; },
+    ask: function (r) { return r.fix ? 'Your neighbor made a dot plot of ' + r.what + '. Some beds are missing!' : 'Make a dot plot of ' + r.what + '. One bed is one dot.'; },
     win: function (r) { return r.many + ' days, ' + r.many + ' beds. The most are over ' + r.top + ': ' + Math.max.apply(null, r.ans) + ' days.'; },
     why: function (r) { return 'You made one bed for each number. But ' + r.top + ' is in the diary ' + r.ans[r.marks.indexOf(r.top)] + ' times. Every day needs its own bed.'; },
     tell: function (r, d) { if (TREE.trap(r, d)) return null; var i = 0; while (d.c[i] === r.ans[i]) i += 1; return 'Look at ' + r.marks[i] + '. It is in the diary ' + (r.ans[i] === 0 ? '0 times' : r.ans[i] === 1 ? 'once' : r.ans[i] + ' times') + ', and you have ' + d.c[i] + ' bed' + (d.c[i] === 1 ? '' : 's') + ' there.'; },

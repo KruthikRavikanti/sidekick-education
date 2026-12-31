@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "form", n: 4, size: 6, what: "chick" },
       { kind: "form", n: 5, size: 4, what: "bug" },
-      { kind: "form", n: 3, size: 8, what: "frog" }
+      { kind: "form", n: 3, size: 8, wrote: "right", what: "frog" }
     ] }
   ],
   spares: [

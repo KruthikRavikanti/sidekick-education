@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "yard", across: 9, down: 3, want: "tunnel", trap: "roses", who: "🦔", ask: "Hedgehog walks 9 meters, turns, then 3 more to his house. He hates rain!", oops: "That goes all the way around. Hedgehog only walks two sides!" },
     { alt: [
       { kind: "yard", across: 7, down: 6, want: "mower", trap: "roses", who: "🐭", ask: "The mice play soccer on Sunday, and nobody can find the ball!", oops: "Roses only cover the edge: 26. The field inside is still tall!" },
-      { kind: "yard", across: 9, down: 5, want: "mower", trap: "roses", who: "🐻", ask: "Bear rolls when he sleeps. He wants short grass wherever he rolls!", oops: "Roses only cover the edge: 28. Ouch! Bear rolls on the inside." },
+      { kind: "yard", across: 7, down: 6, want: "roses", trap: "mower", who: "🐔", ask: "Hen's chicks run off every night. Prickly roses would keep them home!", oops: "Now the grass is short and the chicks run faster. Only the edge can stop them!" },
       { kind: "yard", across: 7, down: 5, want: "mower", trap: "roses", who: "🦆", ask: "Duck has a picnic rug as big as the yard. Tall grass tickles!", oops: "Roses only cover the edge: 24. Under the rug it still tickles!" }
     ] }
   ],

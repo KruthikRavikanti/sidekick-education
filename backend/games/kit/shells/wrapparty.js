@@ -4,7 +4,7 @@
                                 a sum told in words. Drop linen rolls on Mimi and she spins into them, one stripe for each. Drop rolls on the plate of Morris the moth
                                 and he eats that many off her. The papyrus writes down what the hands did: 20 − 4. The trap makes itself, 4 − 20: Mimi puts on 4, Morris
                                 wants 20, so she spins on in her duck pajamas and drills through the floor
-       on, off                  '20', '4 × 5' (drop the 5 four times, or the 4 five times), '2 + 5' or '2 × 4 + 3'. At most 30 stripes on Mimi
+       on, off                  '20', '4 × 5' (drop the 5 four times, or the 4 five times), '2 + 5' or '2 × 4 + 3'. At most 50 stripes on Mimi (over 30 they are thinner)
        then: 2                  "then multiply by 2": drop the 2 on the coffin and 2 dancers come out, dressed the same: (9 − 3) × 2
        heard: true              the words already come in the order you write them (twice 9, then subtract 5). The trap is turned round all the same
      kind: 'mirror', sum: [1846, 615], who: ['mimi', 'cat'], op: '× 3'            3 × (1,846 + 615), and nobody adds. Rub the panes of a fun house mirror awake, then slide
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#3a2342', NIGHT = false, serial = 0, MAX = 30, BAND = 1.330;
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#3a2342', NIGHT = false, serial = 0, MAX = 50, FULL = 39.900;   // the linen reaches up to her chin: 30 stripes, or 50 thinner ones
   var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, com = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }, sum = function (l) { return l.reduce(function (a, b) { return a + b; }, 0); }, f2 = function (v) { return Math.round(v * 100) / 100; };
   var tween = function (X, ms, fn, then) { var t0 = 0; if (fx.calm) { fn(1); if (then) then(); return; } var go = function (t) { if (!X.stage.el.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(go); else if (then) then(); }; window.requestAnimationFrame(go); };
 
@@ -30,11 +30,11 @@
     t += D.poly(pts.concat(back), g.url, 'stroke="#c96f8d" stroke-width=".5"');
     // duck pajamas: the ducks go round with her
     for (i = 0; i < 9; i++) { k = a + i * 2.400; if (Math.cos(k) > 0.150) t += D.pic('🦆', Math.sin(k) * girth(i / 9) * 0.800, -5 - i * 4, 5.800 * Math.cos(k) + 0.800); }
-    if (wraps < 30 && c > 0) t += D.circ(n * 7, -34, 0.700, '#ffffff', 'stroke="#c96f8d" stroke-width=".3"') + D.circ(n * 7.500, -29, 0.700, '#ffffff', 'stroke="#c96f8d" stroke-width=".3"');
+    var cap = o.cap || 30, BAND = FULL / cap; if (wraps < cap && c > 0) t += D.circ(n * 7, -34, 0.700, '#ffffff', 'stroke="#c96f8d" stroke-width=".3"') + D.circ(n * 7.500, -29, 0.700, '#ffffff', 'stroke="#c96f8d" stroke-width=".3"');
     // arms
-    [-1, 1].forEach(function (q) { t += D.path('M' + q * 8.500 + ' -36q' + q * 6 + ' ' + (yay || o.arms ? '-2 ' + q * 7 + ' -12' : '3 ' + q * 6 + ' 11'), 'none', 'stroke="' + (wraps >= 26 ? '#ead9b0' : '#f7a8bd') + '" stroke-width="4"') + D.circ(q * (yay || o.arms ? 15.500 : 14.500), yay || o.arms ? -48.500 : -24.500, 2.300, '#fff3d6'); });
+    [-1, 1].forEach(function (q) { t += D.path('M' + q * 8.500 + ' -36q' + q * 6 + ' ' + (yay || o.arms ? '-2 ' + q * 7 + ' -12' : '3 ' + q * 6 + ' 11'), 'none', 'stroke="' + (wraps >= cap * 0.860 ? '#ead9b0' : '#f7a8bd') + '" stroke-width="4"') + D.circ(q * (yay || o.arms ? 15.500 : 14.500), yay || o.arms ? -48.500 : -24.500, 2.300, '#fff3d6'); });
     // the linen: one stripe for every one
-    for (i = 0; i < Math.floor(wraps + 1e-6); i++) { k = (i + 0.500) / 30; w = girth(k) + 1.100; t += D.path('M' + f2(-w) + ' ' + f2(-i * BAND - 0.100) + 'q' + f2(w) + ' ' + 1.300 + ' ' + f2(2 * w) + ' 0v' + f2(-BAND + 0.050) + 'q' + f2(-w) + ' 1.300 ' + f2(-2 * w) + ' 0z', l.url, 'stroke="#a88c56" stroke-width=".28"'); }
+    for (i = 0; i < Math.floor(wraps + 1e-6); i++) { k = (i + 0.500) / cap; w = girth(k) + 1.100; t += D.path('M' + f2(-w) + ' ' + f2(-i * BAND - 0.100) + 'q' + f2(w) + ' ' + 1.300 + ' ' + f2(2 * w) + ' 0v' + f2(-BAND + 0.050) + 'q' + f2(-w) + ' 1.300 ' + f2(-2 * w) + ' 0z', l.url, 'stroke="#a88c56" stroke-width=".28"'); }
     if (wraps > 0.500 && c > -0.300) t += D.path('M' + f2(n * 8) + ' ' + f2(-wraps * BAND + 1) + 'q3 1 2.500 4.500l1.800 .4', 'none', 'stroke="#fff8e4" stroke-width="1.300"');
     // the head is always wrapped, and the eyes go round with her
     t += D.circ(0, -48.500, 8.600, h.url, 'stroke="#a88c56" stroke-width=".4"'); [-4.800, -2, 1.800, 4.600].forEach(function (q, j) { t += D.path('M' + f2(-Math.sqrt(73 - q * q)) + ' ' + (-48.500 + q) + 'q' + f2(Math.sqrt(73 - q * q)) + ' ' + (j % 2 ? 2 : -1.500) + ' ' + f2(2 * Math.sqrt(73 - q * q)) + ' 0', 'none', 'stroke="#b99c64" stroke-width=".4"'); });
@@ -101,7 +101,7 @@
       read: function (o, no) {
         var on = parts(o.on), off = parts(o.off), rolls = o.rolls; if (!on || !off) no('needs `on` and `off`, like "20", "4 × 5" or "2 + 5"'); if (typeof o.card !== 'string') no('needs `card`, the words'); var A = sum(on), B = sum(off), m = o.then || 1; if (A <= B || A > MAX) no('needs `on` bigger than `off` and at most ' + MAX); if (!int(m, 1, 4)) no('can only copy her 2 to 4 times');
         if (!Array.isArray(rolls) || rolls.length < 2 || rolls.length > 5 || !rolls.every(function (v) { return int(v, 2, MAX); }) || !on.concat(off, m > 1 ? [m] : []).every(function (v) { return rolls.indexOf(v) >= 0; })) no('needs `rolls`, 2 to 5 different numbers with every number of the sum');
-        var wrap = function (q) { return /\+/.test(q) ? '(' + q + ')' : q; }, t = o.on + ' − ' + wrap(o.off); return { card: o.card, on: on, off: off, A: A, B: B, m: m, rolls: rolls, text: m > 1 ? '(' + t + ') × ' + m : t, onT: o.on, offT: o.off, heard: !!o.heard, sort: o.heard ? 'heard' : m > 1 ? 'then' : /\+/.test(o.off) ? 'sum' : /×/.test(o.on + o.off) ? 'group' : 'from' };
+        var wrap = function (q) { return /\+/.test(q) ? '(' + q + ')' : q; }, t = o.on + ' − ' + wrap(o.off); return { cap: Math.max(A, B) > 30 ? 50 : 30, card: o.card, on: on, off: off, A: A, B: B, m: m, rolls: rolls, text: m > 1 ? '(' + t + ') × ' + m : t, onT: o.on, offT: o.off, heard: !!o.heard, sort: o.heard ? 'heard' : m > 1 ? 'then' : /\+/.test(o.off) ? 'sum' : /×/.test(o.on + o.off) ? 'group' : 'from' };
       },
       data: function () { return { a: [], b: [], m: 1 }; }, action: 'Showtime!',
       say: 'Drop a roll on Mimi: she puts it on. Give one to Morris: he eats it off her.', ask: function (r) { return r.card; },
@@ -120,7 +120,7 @@
     // ------------------------------------------------------------------ a sum nobody adds: which numbers does the number outside work on?
     mirror: {
       read: function (o, no) {
-        var v = o.sum, m = /^([×÷]) ?([2-4])$/.exec(String(o.op || '')), who = o.who || ['mimi', 'cat', 'mouse'].slice(0, (v || []).length); if (!Array.isArray(v) || v.length < 2 || v.length > 3 || !v.every(function (x) { return int(x, 100, 9999); })) no('needs `sum`, 2 or 3 numbers from 100 to 9,999'); if (!m) no('needs `op`, "× 2" to "× 4" or "÷ 2" to "÷ 4"');
+        var v = o.sum, m = /^([×÷]) ?([2-4])$/.exec(String(o.op || '')), who = o.who || ['mimi', 'cat', 'mouse'].slice(0, (v || []).length); if (!Array.isArray(v) || v.length < 2 || v.length > 3 || !v.every(function (x) { return int(x, 20, 9999); })) no('needs `sum`, 2 or 3 numbers from 20 to 9,999'); if (!m) no('needs `op`, "× 2" to "× 4" or "÷ 2" to "÷ 4"');
         if (who.length !== v.length || !who.every(function (w) { return TALL[w]; })) no('needs `who`, one of mimi, cat, mouse for each number'); var big = Math.max.apply(null, v); if (Math.min.apply(null, v) < big * 0.120) no('needs numbers that are not too far apart, or somebody is too small to see');
         var one = o.only != null, k = +m[2], w = m[1] === '÷', all = v.map(function (x, i) { return i; }), on = one ? [o.only] : all, t = v.map(com), txt; if (one && !int(o.only, 0, v.length - 1)) no('`only` is the place of one number');
         txt = one ? t.map(function (x, i) { return i !== o.only ? x : w ? x + ' ÷ ' + k : k + ' × ' + x; }).join(' + ') : w || o.turn ? '(' + t.join(' + ') + ') ' + m[1] + ' ' + k : k + ' × (' + t.join(' + ') + ')';
@@ -144,13 +144,13 @@
   // ==================================================================== getting dressed
   function dress(X, V) {
     var r = X.r, d = X.d, st = X.stage, FY = 100, HX = 47, run = 0, seen = 0, turn = 0, busy = false, ph = 'wait', eaten = 0, sink = 0, mood = '', mm = '', box = r.m > 1 || X.index > 2, out = 0, W = r.rolls.length, TOP = K.view(X, 0, 24, 100, 98, 16);
-    var home = function () { if (ph !== 'wait') { run += 1; ph = 'wait'; eaten = 0; sink = 0; mood = ''; mm = ''; out = 0; seen = Math.min(MAX, sum(d.a)); } };
+    var home = function () { if (ph !== 'wait') { run += 1; ph = 'wait'; eaten = 0; sink = 0; mood = ''; mm = ''; out = 0; seen = Math.min(r.cap, sum(d.a)); } };
     // she spins until she wears what lies on her
     var ease = function () { var to = sum(d.a); if (fx.calm) { seen = to; return; } if (busy) return; busy = true; window.requestAnimationFrame(function go() { if (!st.el.isConnected || ph !== 'wait') { busy = false; return; } var a = sum(d.a), k = a - seen; if (Math.abs(k) < 0.050) { seen = a; turn = Math.round(turn / 6.2832) * 6.2832; busy = false; paint(); return; } var v = Math.max(-0.600, Math.min(0.600, k * 0.140)); if (Math.abs(v) < 0.060) v = 0.060 * (k > 0 ? 1 : -1); if (Math.abs(v) > Math.abs(k)) v = k; seen += v; turn += v * 0.800; paint(); window.requestAnimationFrame(go); }); };
     var drop = function (where, sp) {
       var v = sp.value; sp.home(); if (X.won() || !X.started() || X.busy) return; home(); d.hist = d.hist || [];
       if (where === 'box') { if (v > 4) { sound('no'); X.say('Only 4 dancers fit in there!'); return; } d.hist.push(['m', d.m]); d.m = v; sound('chop'); fx.boom(st, 'dust', 12, 98, { n: 14 }); }
-      else { var l = where === 'her' ? d.a : d.b; if (sum(l) + v > MAX) { sound('no'); X.say(where === 'her' ? 'Oof! ' + MAX + ' stripes are all she can wear.' : 'Oof! ' + MAX + ' is all Morris can eat.'); return; } l.push(v); d.hist.push([where === 'her' ? 'a' : 'b']); sound(where === 'her' ? 'toot' : 'pop'); if (where === 'her') { fx.boom(st, 'dust', HX, 80, { n: 12, colors: ['#fff8e4', '#f3e3bd'] }); ease(); } else { mm = 'yay'; X.later(900, function () { mm = ''; }); fx.boom(st, 'star', 83, 92, { n: 8 }); } }
+      else { var l = where === 'her' ? d.a : d.b; if (sum(l) + v > r.cap) { sound('no'); X.say(where === 'her' ? 'Oof! ' + r.cap + ' stripes are all she can wear.' : 'Oof! ' + r.cap + ' is all Morris can eat.'); return; } l.push(v); d.hist.push([where === 'her' ? 'a' : 'b']); sound(where === 'her' ? 'toot' : 'pop'); if (where === 'her') { fx.boom(st, 'dust', HX, 80, { n: 12, colors: ['#fff8e4', '#f3e3bd'] }); ease(); } else { mm = 'yay'; X.later(900, function () { mm = ''; }); fx.boom(st, 'star', 83, 92, { n: 8 }); } }
       d.moved = true; X.say(X.askFor()); X.draw(); st.changed();
     };
     st.zone({ id: 'her', x: 29, y: 38, w: 36, h: 63, look: 'ghost', layout: 'free', label: 'Mimi', showLabel: false, accepts: 'num', onDrop: function (sp) { drop('her', sp); } }).el.style.opacity = 0;
@@ -160,9 +160,9 @@
     X.key('undo', '↩', 10, 14, false, 'Take the last roll back', function () { home(); var q = (d.hist || []).pop(); if (!q) { sound('no'); return; } if (q[0] === 'm') d.m = q[1]; else d[q[0]].pop(); sound('tick'); ease(); }, 5.600, 111.500, 11.500);
     function paint() {
       if (X.step() < 2) { V.set(''); TOP.set(''); return; }
-      var s = '', i, won = X.won(), t = papyrus(d), A = Math.min(MAX, seen), wears = ph === 'wait' ? A : Math.max(0, A - eaten), line = X.memo.line || [], fat = ph === 'wait' ? 0 : Math.min(1, eaten / 22), help = X.help || X.demo;
+      var s = '', i, won = X.won(), t = papyrus(d), A = Math.min(r.cap, seen), BAND = FULL / r.cap, wears = ph === 'wait' ? A : Math.max(0, A - eaten), line = X.memo.line || [], fat = ph === 'wait' ? 0 : Math.min(1, eaten / 22), help = X.help || X.demo;
       // everybody who is dressed already dances along the back wall
-      line.forEach(function (q, j) { s += '<g class="k-bob" style="animation-delay:' + j * 0.300 + 's">' + mimi(6 + j * 8.200, 58 - (j % 2) * 1.500, 0.270, q[0], { mood: 'yay', hat: q[1] }) + '</g>'; });
+      line.forEach(function (q, j) { s += '<g class="k-bob" style="animation-delay:' + j * 0.300 + 's">' + mimi(6 + j * 8.200, 58 - (j % 2) * 1.500, 0.270, q[0], { mood: 'yay', hat: q[1], cap: q[2] }) + '</g>'; });
       // the papyrus writes down what the hands did
       s += D.rect(15, 26.300, 70, 9.600, '#fff3cf', 0.800, 'stroke="#c99a4e" stroke-width=".5"') + D.rect(12.500, 25.200, 4, 11.800, '#d9ab5b', 1.800) + D.rect(83.500, 25.200, 4, 11.800, '#d9ab5b', 1.800) + (t ? K.txt(50, 33.600, t, t.length > 16 ? 5.800 : 7, INK) : K.txt(50, 32.800, 'Mimi writes along ...', 4.400, '#b08a5c'));
       if (box) { var dn = d.m > 1; s += coffin(12.500, FY, 1.120, out > 0) + D.rect(4.500, 85.500, 16, 8.600, '#fff3cf', 1.200, 'stroke="#c99a4e" stroke-width=".5"') + (dn ? K.txt(12.500, 92, '× ' + d.m, 6.600, INK) : K.txt(12.500, 91.300, '1 dancer', 3.700, '#8a6238')); }
@@ -171,9 +171,9 @@
       // the strand from her to him
       if (ph === 'eat' && wears > 0) s += D.path('M' + (HX + 8) + ' ' + f2(FY - 3 - wears * BAND) + 'Q' + (HX + 22) + ' ' + f2(FY - wears * BAND + 6 * Math.sin(turn * 2)) + ' 83 78.500', 'none', 'stroke="#fff3d6" stroke-width="1.700"');
       serial += 1; s += '<clipPath id="wpc' + serial + '"><rect x="0" y="20" width="100" height="' + (sink > 0 ? FY - 20 : 100) + '"/></clipPath>'; if (sink > 0) s += D.oval(HX, FY, 13.500, 2.600, '#2a1638') + D.oval(HX, FY + 0.300, 11, 1.800, '#160a22');
-      s += '<g clip-path="url(#wpc' + serial + ')">' + mimi(HX, FY + sink, 1, wears, { turn: turn, mood: mood || (won ? 'yay' : ''), hat: X.pick(), arms: won && ph === 'done' }) + '</g>';
+      s += '<g clip-path="url(#wpc' + serial + ')">' + mimi(HX, FY + sink, 1, wears, { cap: r.cap, turn: turn, mood: mood || (won ? 'yay' : ''), hat: X.pick(), arms: won && ph === 'done' }) + '</g>';
       if (sink > 50) s += D.path('M' + (HX - 3) + ' ' + (FY + 0.500) + 'q-1 -9 2 -13', 'none', 'stroke="#f7a8bd" stroke-width="4" class="k-shake"') + D.circ(HX - 1, FY - 14, 2.600, '#fff3d6', 'class="k-shake"') + D.pic(X.pick(), HX + 13, FY - 4, 8);
-      if (out > 0) for (i = 1; i < d.m; i++) s += mimi(HX - 15 - i * 9.500 * out, FY - 0.500 + i * 0.300, 0.860, wears, { mood: 'yay', hat: X.pick(), arms: true });
+      if (out > 0) for (i = 1; i < d.m; i++) s += mimi(HX - 15 - i * 9.500 * out, FY - 0.500 + i * 0.300, 0.860, wears, { cap: r.cap, mood: 'yay', hat: X.pick(), arms: true });
       if ((sum(d.a) || ph !== 'wait') && sink < 3) s += D.rect(HX + 12.500, FY - 4.800 - wears * BAND, 9.500, 6.600, ph !== 'wait' && wears <= 0 ? '#ff9d5c' : '#ffffff', 1.500, 'stroke="#a88c56" stroke-width=".4"') + K.txt(HX + 17.250, FY + 0.200 - wears * BAND, Math.round(wears), 5.200, INK) + D.line(HX + 9.500, FY - 1.500 - wears * BAND, HX + 12.500, FY - 1.500 - wears * BAND, '#a88c56', 0.500);
       if (help && ph === 'wait' && !won) s += D.rect(32, 37.500, 30, 5.800, '#ffffff', 2, 'opacity=".9"') + K.txt(47, 41.800, 'on first', 4.200, '#a5602b') + D.rect(70, 48.500, 28, 5.800, '#ffffff', 2, 'opacity=".9"') + K.txt(84, 52.800, 'comes off', 4.200, '#7a4fae');
       V.set(s);
@@ -192,7 +192,7 @@
         X.later(7600, function () { home(); X.say(X.askFor()); });
       },
       win: function () {
-        show(function () { mood = 'yay'; if (d.m > 1) tween(X, 600, function (k) { out = k; paint(); }); fx.boom(st, 'confetti', HX, 60, { n: 50 }); fx.boom(st, 'star', HX, 50, { n: 18 }); sound('yes'); if (!X.demo) X.memo.line = (X.memo.line || []).concat([[r.A - r.B, X.PICKS[(X.memo.kind + X.index) % 6]]]).slice(-8); X.say(['Ta-da! Morris says thank you.', 'What a dress! On with the dance.', 'Burp! Excuse me, says Morris.'][X.index % 3]); paint(); });
+        show(function () { mood = 'yay'; if (d.m > 1) tween(X, 600, function (k) { out = k; paint(); }); fx.boom(st, 'confetti', HX, 60, { n: 50 }); fx.boom(st, 'star', HX, 50, { n: 18 }); sound('yes'); if (!X.demo) X.memo.line = (X.memo.line || []).concat([[r.A - r.B, X.PICKS[(X.memo.kind + X.index) % 6], r.cap]]).slice(-8); X.say(['Ta-da! Morris says thank you.', 'What a dress! On with the dance.', 'Burp! Excuse me, says Morris.'][X.index % 3]); paint(); });
         if (X.solo) X.sk.after(2600, function () { fx.finale(X, ['#ffd23f', '#ff7aa2', '#5cc6cf', '#ffffff']); });
       } };
   }

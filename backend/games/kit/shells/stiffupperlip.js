@@ -1,7 +1,7 @@
 /* Sidekick game shell: stiffupperlip. Stiff Upper Lip: a barber shop for moustaches that are waxed until they are one straight bar (grades 6 to 8). It sits on core.js, look.js, pieces.js.
    The nose is 0. Along the bar are places: 1, 2, 3 on one side, −1, −2, −3 on the other. What place 1 does, place k does k times, and on the other side of the nose it goes the other way.
      kind: 'bar', at: -3, one: 8        the barber holds place 1 at height 8, under a hot towel. Pull the end, at place −3, to its height: −3 × 8 = −24. Then the towel comes off.
-                                        at: −4 to 4, not −1, 0 or 1. one: up to 11 in steps of 0.5. The answer a whole number, no more than 24 up or down.
+                                        at: −8 to 8, not −1, 0 or 1. one: up to 12 in steps of 0.5. The answer a whole number, no more than 96 up or down (the pole grows with it), so −7 × 6 and 5 × (−12) fit.
                                         The trap makes itself, the sign the other way: both ends up is a smile (CRACK), both ends down a walrus, down and up on one side a noodle.
      kind: 'two', at: [-2, -3], one: 4  two men nose to nose: the end of the first moustache (place −3) holds place 1 of the second. −2 × (−3) × 4 = 24.
      kind: 'sign', at: -2, chew: [3, -4]        he signs with the inked end while he chews: place 1 goes 3 up, then 4 down. Draw both strokes of the pen: −6, then +8. −2(3 − 4) = 2.
@@ -76,9 +76,9 @@
     bar: {
       height: 118, action: 'Towel off!',
       read: function (o, no, two) {
-        var at = two ? o.at : [o.at]; if (!Array.isArray(at) || at.length !== (two ? 2 : 1) || !at.every(function (v) { return typeof v === 'number' && v % 1 === 0 && Math.abs(v) >= 2 && Math.abs(v) <= 4; })) no(two ? 'needs `at`, two places like [-2, -3]' : 'needs `at`, a place from -4 to 4, not -1, 0 or 1');
-        if (two && (at[0] > 0 || at[1] > 0 || at[0] < -2 - (at[1] < -2 ? 0 : 1) || at[1] < -3)) no('needs `at` like [-2, -3], [-2, -2] or [-3, -2]'); if (!half(o.one) || !o.one || Math.abs(o.one) > 11) no('needs `one`, a height up to 11 in steps of 0.5, not 0');
-        var r = { kind: two ? 'two' : 'bar', at: at, k: at[0], one: o.one }; r.ans = TRUE(r); r.trap = -r.ans; r.minus = at.concat([o.one]).filter(function (v) { return v < 0; }).length; if (r.ans % 1 || Math.abs(r.ans) > 24) no('needs a whole answer from -24 to 24, this is ' + r.ans); if (two && Math.abs(at[1] * o.one) > 24) no('goes too high in the middle'); return r;
+        var at = two ? o.at : [o.at]; if (!Array.isArray(at) || at.length !== (two ? 2 : 1) || !at.every(function (v) { return typeof v === 'number' && v % 1 === 0 && Math.abs(v) >= 2 && Math.abs(v) <= (two ? 4 : 8); })) no(two ? 'needs `at`, two places like [-2, -3]' : 'needs `at`, a place from -8 to 8, not -1, 0 or 1');
+        if (two && (at[0] > 0 || at[1] > 0 || at[0] < -2 - (at[1] < -2 ? 0 : 1) || at[1] < -3)) no('needs `at` like [-2, -3], [-2, -2] or [-3, -2]'); if (!half(o.one) || !o.one || Math.abs(o.one) > 12) no('needs `one`, a height up to 12 in steps of 0.5, not 0');
+        var r = { kind: two ? 'two' : 'bar', at: at, k: at[0], one: o.one }; r.ans = TRUE(r); r.trap = -r.ans; r.minus = at.concat([o.one]).filter(function (v) { return v < 0; }).length; if (r.ans % 1 || Math.abs(r.ans) > (two ? 24 : 96)) no('needs a whole answer from ' + (two ? '-24 to 24' : '-96 to 96') + ', this is ' + r.ans); r.M = Math.abs(r.ans) > 48 ? 96 : Math.abs(r.ans) > 24 ? 48 : 24; r.big = r.M > 48 ? 10 : 5; if (two && Math.abs(at[1] * o.one) > 24) no('goes too high in the middle'); return r;
       },
       like: function (r) { return r.kind === 'two' ? 'two' : r.minus === 2 ? 'both' : r.k < 0 ? 'other side' : 'same side'; },
       data: function () { return { n: 0 }; },
@@ -86,14 +86,15 @@
       ask: function (r) { return r.kind === 'two' ? 'Two men, nose to nose. Pull the last end! ' + eq(r, 1) + '\u00a0=\u00a0?' : 'Place 1 is at ' + W(r.one) + '. Where is place\u00a0' + N(r.k) + '? ' + eq(r, 1) + '\u00a0=\u00a0?'; },
       win: function (r) { return eq(r, 1) + ' = ' + N(r.ans) + '. ' + (r.kind === 'two' ? 'Two noses turn it around twice.' : r.minus === 2 ? 'The other side of down is up.' : r.k < 0 ? 'The other side of up is down.' : 'Same side, so it goes the same way.'); },
       why: function (r) { return r.kind === 'two' ? (r.minus === 2 ? 'It turns around at both noses. Turned twice, it goes the first way again.' : 'Three minus signs: it is turned around one more time.') : r.minus === 2 ? 'Place 1 goes down, so the other side goes up. Two minus signs turn it around twice.' : r.k < 0 ? 'Place 1 goes up, so the other side goes down. One minus sign turns it around once.' : 'Place 1 is at ' + W(r.one) + '. On the same side it goes on down: ' + W(r.one) + ', ' + r.k + ' times.'; },
-      tell: function (r, d) { if (d.n === r.trap) return null; return d.n * r.ans > 0 ? 'The right way. Now the height: place ' + (r.kind === 'two' ? 'by place, each one is as big as place 1.' : '1 is at ' + W(r.one) + ', and every place adds as much again.') : 'Look at the other side of the nose first. Then count the places.'; },
+      tell: function (r, d) { if (KIND.bar.trap(r, d)) return null; return d.n * r.ans > 0 ? 'The right way. Now the height: place ' + (r.kind === 'two' ? 'by place, each one is as big as place 1.' : '1 is at ' + W(r.one) + ', and every place adds as much again.') : 'Look at the other side of the nose first. Then count the places.'; },
       how: function (r) { return ['Which way does this end go? Up or down?', { at: 0, say: 'Then how far. Pull it there!' }]; },
       lesson: function (r) {
         var n = KIND.bar.steps(r).reduce(function (a, q) { return a + q.times; }, 0), i, l = []; if (r.kind === 'two') return ['First man: ' + N(r.at[1]) + ' × ' + B(r.one) + ' = ' + N(r.at[1] * r.one) + '. His end is there.', { at: 0, say: 'It holds place 1 of the second man, so again: ' + N(r.at[0]) + ' × ' + B(r.at[1] * r.one) + '.' }, { at: n, say: 'That is ' + N(r.ans) + '. Turned around twice.' }];
         for (i = 1; i <= Math.abs(r.k); i++) l.push(N(r.one * i * (r.k < 0 ? -1 : 1))); return [r.k < 0 ? 'It is one straight bar. ' + (r.one > 0 ? 'Up' : 'Down') + ' on one side is ' + (r.one > 0 ? 'down' : 'up') + ' on the other.' : 'It is one straight bar. On this side everything goes ' + (r.one > 0 ? 'up' : 'down') + '.', { at: 0, say: 'Place by place: ' + l.join(', ') + '.' }, { at: n, say: 'So ' + eq(r, 1) + ' = ' + N(r.ans) + '.' }];
       },
-      steps: function (r, slip) { var v = slip ? r.trap : r.ans, a = Math.abs(v), w = v > 0 ? 'up' : 'dn', o = []; if (a >= 5) o.push({ tap: w + '5', times: Math.floor(a / 5) }); if (a % 5) o.push({ tap: w + '1', times: a % 5 }); return o; },
-      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n !== 0; },
+      steps: function (r, slip) { var v = slip ? r.trap : r.ans, a = Math.abs(v), w = v > 0 ? 'up' : 'dn', o = []; if (a >= r.big) o.push({ tap: w + '5', times: Math.floor(a / r.big) }); if (a % r.big) o.push({ tap: w + '1', times: a % r.big }); return o; },
+      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return Math.abs(d.n - r.trap) <= Math.max(1, Math.abs(r.ans) * 0.150); },   // a finger that stops at 44 for 42 still went the other way
+      ready: function (r, d) { return d.n !== 0; },
       scene: function (X) { return bar(X); }
     },
     sign: {
@@ -121,19 +122,19 @@
   var of = function (r) { return KIND[r.kind]; };
 
   function bar(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 94, 3), two = r.kind === 'two', Y0 = 64, u = 1.400, show = null, run = 0, mood = 'calm', eye = 0;
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 94, 3), two = r.kind === 'two', Y0 = 64, M = r.M, T5 = M / 24 * 5, u = 1.400 * 24 / M, show = null, run = 0, mood = 'calm', eye = 0;
     // every man: where his nose is, how wide a place is, which place is held for the next one (or is the end)
-    var q = two ? 38 / (1 - r.at[1]) : 10.500, men = two ? [{ x: 68, U: q, k: r.at[1], h: r.one, m: who(X.index) }, { x: 30, U: q, k: r.at[0], h: r.at[1] * r.one, m: who(X.index + 1) }] : [{ x: 50, U: q, k: r.k, h: r.one, m: who(X.index) }], z = two ? 0.620 : 0.920, L = men[men.length - 1], TX = L.x + L.k * L.U, side = L.k < 0 ? -1 : 1;
-    var y = function (v) { return Y0 - v * u; }, home = function () { if (show) { run += 1; show = null; mood = 'calm'; } }, set = function (v) { home(); v = clip(v, -24, 24); if (v === d.n) { sound('no'); return; } sound(v > d.n ? 'pop' : 'tick'); d.n = v; d.moved = v !== 0; };
-    [['dn5', '▼ 5', -5, 13], ['dn1', '▼ 1', -1, 37.500], ['up1', '▲ 1', 1, 62.500], ['up5', '▲ 5', 5, 87]].forEach(function (b) { X.key(b[0], b[1], b[3], 22, false, (b[2] > 0 ? 'Up ' : 'Down ') + Math.abs(b[2]), function () { set(d.n + b[2]); }, 5, 111.500, 11); });
+    var q = two ? 38 / (1 - r.at[1]) : Math.abs(r.k) > 4 ? 42 / Math.abs(r.k) : 10.500, men = two ? [{ x: 68, U: q, k: r.at[1], h: r.one, m: who(X.index) }, { x: 30, U: q, k: r.at[0], h: r.at[1] * r.one, m: who(X.index + 1) }] : [{ x: 50, U: q, k: r.k, h: r.one, m: who(X.index) }], z = two ? 0.620 : 0.920, L = men[men.length - 1], TX = L.x + L.k * L.U, side = L.k < 0 ? -1 : 1;
+    var y = function (v) { return Y0 - v * u; }, home = function () { if (show) { run += 1; show = null; mood = 'calm'; } }, set = function (v) { home(); v = clip(v, -M, M); if (v === d.n) { sound('no'); return; } sound(v > d.n ? 'pop' : 'tick'); d.n = v; d.moved = v !== 0; };
+    [['dn5', '▼ ' + r.big, -r.big, 13], ['dn1', '▼ 1', -1, 37.500], ['up1', '▲ 1', 1, 62.500], ['up5', '▲ ' + r.big, r.big, 87]].forEach(function (b) { X.key(b[0], b[1], b[3], 22, false, (b[2] > 0 ? 'Up ' : 'Down ') + Math.abs(b[2]), function () { set(d.n + b[2]); }, 5, 111.500, 11); });
     if (!two) K.hot(X, 'face', L.x, 48, 20, 14, 'Tap him on the head', function () { eye += 1; sound('tick'); mood = 'wow'; X.say(['“Do not touch the customer.”', '“I felt that.”', '“I am a serious man.”'][eye % 3]); X.later(1600, function () { mood = 'calm'; X.say(X.askFor()); }); }, 7);
-    K.touch(st, { x: side < 0 ? 0.500 : 66, y: 27, w: side < 0 ? Math.min(33.500, TX + 14) : 33.500, h: 71.500, z: 11, on: function () { return X.started() && !X.won() && !show; }, value: function () { return d.n; }, want: function (x, py) { return clip(Math.round((Y0 - py) / u), -24, 24); }, set: function (v) { X.wave += 1; set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+    K.touch(st, { x: side < 0 ? 0.500 : 66, y: 27, w: side < 0 ? Math.min(33.500, TX + 14) : 33.500, h: 71.500, z: 11, on: function () { return X.started() && !X.won() && !show; }, value: function () { return d.n; }, want: function (x, py) { return clip(Math.round((Y0 - py) / u), -M, M); }, set: function (v) { X.wave += 1; set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
 
     function ruler() {      // the pole the end slides along
-      var s = D.rect(TX - 0.900, y(25), 1.800, 50 * u, BRASS, 0.900), i, o = two || Math.abs(r.k) === 4 ? -side : side; for (i = -24; i <= 24; i++) if (i % 5 === 0 || i % 1 === 0) s += D.line(TX - (i % 5 ? 1.300 : 2.600), y(i), TX + (i % 5 ? 1.300 : 2.600), y(i), i % 5 ? '#8a6424' : INK, i % 5 ? 0.250 : 0.500);
-      [-20, -10, 0, 10, 20].forEach(function (v) { s += D.text(TX + o * 6.400, y(v) + 1.500, N(v), 4, v ? INK : RED, o < 0 ? 'end' : 'start', '#ffffff'); }); return s;
+      var s = D.rect(TX - 0.900, y(M * 25 / 24), 1.800, M * 50 / 24 * u, BRASS, 0.900), i, o = two || Math.abs(r.k) >= 4 ? -side : side; for (i = -24; i <= 24; i++) { var iv = i * M / 24; if (M < 96 || i % 5 === 0 || i % 5 === 2) s += D.line(TX - (i % 5 ? 1.300 : 2.600), y(iv), TX + (i % 5 ? 1.300 : 2.600), y(iv), i % 5 ? '#8a6424' : INK, i % 5 ? 0.250 : 0.500); }
+      [-4, -2, 0, 2, 4].forEach(function (v) { v *= T5; s += D.text(TX + o * 6.400, y(v) + 1.500, N(v), 4, v ? INK : RED, o < 0 ? 'end' : 'start', '#ffffff'); }); return s;
     }
-    function places() { var s = D.rect(1, 99.500, 98, 4.600, '#ffffff', 1.200, 'stroke="' + BRASS + '" stroke-width=".5"'); men.forEach(function (m, j) { var i, a = two ? (j ? m.k : m.k) : -4, b = two ? 1 : 4; for (i = a; i <= b; i++) { if (two && j && i === 1) continue; var x = m.x + i * m.U, me = (j === men.length - 1 && i === m.k), one = !j && i === 1; s += D.circ(x, 101.800, me || one ? 2.700 : 0, me ? RED : NAVY) + K.txt(x, 103.200, N(i), 3.900, me || one ? '#ffffff' : i ? '#6b7280' : RED); } }); return s; }
+    function places() { var s = D.rect(1, 99.500, 98, 4.600, '#ffffff', 1.200, 'stroke="' + BRASS + '" stroke-width=".5"'); men.forEach(function (m, j) { var i, a = two ? (j ? m.k : m.k) : -Math.max(4, Math.abs(m.k)), b = two ? 1 : Math.max(4, Math.abs(m.k)); for (i = a; i <= b; i++) { if (two && j && i === 1) continue; var x = m.x + i * m.U, me = (j === men.length - 1 && i === m.k), one = !j && i === 1; s += D.circ(x, 101.800, me || one ? 2.700 : 0, me ? RED : NAVY) + K.txt(x, 103.200, N(i), 3.900, me || one ? '#ffffff' : i ? '#6b7280' : RED); } }); return s; }
     function paint() {
       var s = '', k = show ? show.k : 0, off = ease(k * 3), ok = d.n === r.ans, i, out = show && k > 0.330, j2 = clip((k - 0.330) / 0.250, 0, 1), fall = !ok && show ? clip((k - 0.620) / 0.300, 0, 1) : 0;
       s += wall(X, side < 0 ? 73 : 5, 31.500);

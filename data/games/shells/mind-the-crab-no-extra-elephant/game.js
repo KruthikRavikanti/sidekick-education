@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "join", a: 418, b: 365 },
       { kind: "join", a: 572, b: 264 },
-      { kind: "join", a: 529, b: 153 }
+      { kind: "join", a: 476, b: 258, tag: "leaves_out_the_new_ten" }
     ] }
   ],
   spares: [

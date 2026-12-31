@@ -16,12 +16,12 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "photo", a: 5, b: 40, of: ["night", "flash"], per: "night", ask: "In 5 nights he made 40 flashes. How many flashes per night?" },
       { kind: "photo", a: 48, b: 4, of: ["sock", "line"], per: "line", ask: "48 socks hung on 4 clotheslines. He soaked them all. Socks per clothesline?" },
-      { kind: "photo", a: 3, b: 30, of: ["month", "umbrella"], per: "month", ask: "In 3 months he ate 30 umbrellas. How many umbrellas per month?" }
+      { kind: "load", per: 8, b: 3, one: "cactus", hint: "8 liters is for one cactus. How many cacti are waiting?" }
     ] }
   ],
   spares: [
     { kind: "photo", a: 4, b: 36, of: ["storm", "chicken"], per: "storm", ask: "4 storms soaked 36 chickens. How many chickens per storm?" },
-    { kind: "load", per: 8, b: 3, one: "cactus", hint: "8 liters is for one cactus. How many cacti are waiting?" },
+    { kind: "photo", a: 3, b: 30, of: ["month", "umbrella"], per: "month", ask: "In 3 months he ate 30 umbrellas. How many umbrellas per month?" },
     { kind: "photo", a: 10, b: 2, of: ["umbrella", "day"], per: "day" },
     { kind: "photo", a: 20, b: 5, of: ["flash", "storm"], per: "storm" },
     { kind: "photo", a: 7, b: 14, of: ["week", "picnic"], per: "week", ask: "In 7 weeks he ruined 14 picnics. How many picnics per week?" },

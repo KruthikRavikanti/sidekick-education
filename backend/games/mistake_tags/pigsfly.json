@@ -63,6 +63,12 @@
      "child": "not a half",
      "answer": "Yes",
      "check": ""
+    },
+    {
+     "problem": "A square is cut from corner to corner, both ways. It has 4 parts of the same size. True or false: each part is a fourth.",
+     "child": "false",
+     "answer": "true",
+     "check": ""
     }
    ]
   }
@@ -131,6 +137,18 @@
      "child": "Ivy has more",
      "answer": "It is the same",
      "check": ""
+    },
+    {
+     "problem": "Ann cuts her pie into 2 equal shares. Bob cuts his pie into 4 equal shares. The pies are the same size. Who has more pie in all: Ann, Bob, or the same?",
+     "child": "Bob",
+     "answer": "the same",
+     "check": ""
+    },
+    {
+     "problem": "True or false: 2 fourths of a cake is more than 1 half of the same cake.",
+     "child": "true",
+     "answer": "false",
+     "check": "2/4 = 1/2"
     }
    ]
   }

@@ -49,7 +49,7 @@
   S.shell.add('tiredbird', function (spec) {
     var W = function (r) { return r.job === 'fuel' ? ['water', 'syrup'] : ['across', 'up']; };
     return K.build('tiredbird', spec, {
-      picks: ['🧳', '🎧', '🥨', '☕', '🕶', '📖'], pickKey: 'bags', pickLabel: 'Pack this for the flight', lines: ['What goes in the hand luggage?', 'Wake up a passenger. Tap 3 times.'], intro: 'Pack one thing. Then wake up a passenger.', host: '✈', hostLabel: 'The purser', emoji: '✈', done: 'All flights gone. Nobody flapped once.', last: 'Last flight tonight. No help this time.', askSize: 4, cheerAt: [50, 34],
+      picks: ['🧳', '🎧', '🥨', '☕', '🕶', '📖'], pickKey: 'bags', pickLabel: 'Pack this for the flight', lines: ['What goes in the hand luggage?', 'Wake up a passenger. Tap 3 times.'], intro: 'Pick one thing to pack. Then wake up a passenger.', host: '✈', hostLabel: 'The purser', emoji: '✈', done: 'All flights gone. Nobody flapped once.', last: 'Last flight tonight. No help this time.', askSize: 4, cheerAt: [50, 34],
       like: function (r) { return r.job; },
       read: function (o, name) {
         var no = function (t) { fail('tiredbird', name + ' ' + t); }, int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };

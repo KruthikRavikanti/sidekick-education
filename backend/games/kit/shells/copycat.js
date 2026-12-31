@@ -7,7 +7,7 @@
      kind: 'copy', n: 1, size: 8, have: 2         one sheet too many: feed it to the shredder
      kind: 'form', n: 4, size: 6                  the sheets are there. Stamp the order that makes them: 4 × 6 = 24. Then the copier does what the form says. The
                                                   trap is 6 × 4 = 24: six sheets of 4, and nobody has the right one. size may be 0 and 1
-     kind: 'form', n: 4, size: 6, wrote: true     Copy Cat filled the form in already, the other way round. The child mends it
+     kind: 'form', n: 4, size: 6, wrote: true     Copy Cat filled the form in already, the other way round. The child mends it. wrote: 'right': he had it right
    Round keys: kind, n (sheets, 1 to 8), size (on each, 0 to 9), blank, have, wrote, what (mouse, fish, frog, chick, bug, octopus, duck, bee); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), ties (six emoji the cat likes), rounds (3 to 6). */
 (function () {
@@ -116,17 +116,17 @@
     },
     // ------------------------------------------------------------------ write the order that makes just these sheets
     form: {
-      read: function (o, no) { if (!int(o.n, 2, 8) || !int(o.size, 0, 9) || o.n === o.size) no('needs `n` (sheets, 2 to 8) and `size` (on each, 0 to 9), not the same'); var a = [o.n, o.size, o.n * o.size, o.n + o.size], t = [], more = [10, 12, 8, 2, 15, 1]; a.concat(more).forEach(function (v) { if (t.length < 5 && t.indexOf(v) < 0) t.push(v); }); t.sort(function (p, q) { return p - q; }); return { n: o.n, size: o.size, all: o.n * o.size, stamps: t, wrote: !!o.wrote, sort: o.wrote ? 'wrote' : o.size === 0 ? 'none' : o.size === 1 ? 'one' : 'plain' }; },
-      data: function (r) { return { v: r.wrote ? [r.size, r.n, r.all] : [-1, -1, -1] }; }, height: 121, action: 'Copy that!',
+      read: function (o, no) { if (!int(o.n, 2, 8) || !int(o.size, 0, 9) || o.n === o.size) no('needs `n` (sheets, 2 to 8) and `size` (on each, 0 to 9), not the same'); var a = [o.n, o.size, o.n * o.size, o.n + o.size], t = [], more = [10, 12, 8, 2, 15, 1]; a.concat(more).forEach(function (v) { if (t.length < 5 && t.indexOf(v) < 0) t.push(v); }); t.sort(function (p, q) { return p - q; }); return { n: o.n, size: o.size, all: o.n * o.size, stamps: t, wrote: o.wrote || '', sort: o.wrote ? 'wrote' : o.size === 0 ? 'none' : o.size === 1 ? 'one' : 'plain' }; },
+      data: function (r) { return { v: r.wrote === 'right' ? [r.n, r.size, r.all] : r.wrote ? [r.size, r.n, r.all] : [-1, -1, -1] }; }, height: 121, action: 'Copy that!',
       say: function () { return 'Stamp the form so that the copier makes just these sheets.'; },
-      ask: function (r) { return r.wrote ? 'Copy Cat wrote this order. Does it make these sheets? Mend it!' : 'Write the order that makes these sheets again!'; },
+      ask: function (r) { return r.wrote ? 'Copy Cat wrote this order. Will it make just these sheets?' : 'Write the order that makes these sheets again!'; },
       win: function (r) { return sheets(r.n) + ' with ' + r.size + ' on each: ' + r.n + ' × ' + r.size + ' = ' + r.all + '.'; },
       why: function (r) { return r.size + ' × ' + r.n + ' makes ' + sheets(r.size) + ' of ' + r.n + '. We need ' + sheets(r.n) + ' of ' + r.size + '!'; },
       tell: function (r, d) { var v = d.v; return KIND.form.trap(r, d) ? null : v[0] === r.n && v[1] === r.size ? 'The order is right. Now count everything on the sheets!' : 'First how many sheets, then how many on each one.'; },
       how: function (r) { return ['Drag a stamp to the first box: how many sheets?', { at: 1, say: 'Second box: how many on one sheet?' }, { at: 2, say: 'Last box: how many in all?' }]; },
       lesson: function (r) { return ['Count the sheets first: ' + r.n + '.', { at: 1, say: 'Now look at one sheet: ' + r.size + ' on it.' }, { at: 2, say: r.n + ' × ' + r.size + ' is ' + (r.size ? Array(r.n + 1).join(r.size + ' + ').slice(0, -3) + ' = ' + r.all : 'nothing at all: 0') + '.' }]; },
       steps: function (r, slip) { return (slip ? [r.size, r.n, r.all] : [r.n, r.size, r.all]).map(function (v, i) { return { drag: 's' + r.stamps.indexOf(v), to: 'box' + i }; }); },
-      check: function (r, d) { return d.v[0] === r.n && d.v[1] === r.size && d.v[2] === r.all; }, trap: function (r, d) { return d.v[0] === r.size && d.v[1] === r.n && d.v[2] === r.all; }, ready: function (r, d) { return d.v.every(function (q) { return q >= 0; }) && (!r.wrote || d.moved); },
+      check: function (r, d) { return d.v[0] === r.n && d.v[1] === r.size && d.v[2] === r.all; }, trap: function (r, d) { return d.v[0] === r.size && d.v[1] === r.n && d.v[2] === r.all; }, ready: function (r, d) { return d.v.every(function (q) { return q >= 0; }); },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, e = WHAT[r.what][0], BX = [20, 50, 80], BY = 86, out = false, mood = 'calm', back = function () { out = false; mood = 'calm'; };
         BX.forEach(function (x, k) { st.zone({ id: 'box' + k, x: x - 12, y: BY - 10, w: 24, h: 20, look: 'ghost', layout: 'free', label: ['How many sheets', 'How many on each', 'How many in all'][k], showLabel: false, accepts: 'stamp', onDrop: function (sp) { sp.home(); if (X.won() || !X.started()) return; X.act(function () { if (out) back(); d.v[k] = sp.value; d.moved = true; sound('chop'); fx.shake(st, 0.6); fx.boom(st, 'dust', x, BY + 6, { n: 10, colors: ['#5b6fd6', '#8b9bf0'] }); })(); } }).el.style.opacity = 0; });
@@ -157,7 +157,7 @@
       like: function (r) { return r.kind + ' ' + r.sort; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, tell: function (G, d) { return of(G).tell(G.r, d); }, height: function (G) { return of(G).height; },
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
-      scene: function (X) {
+      scene: function (X) { if ((X.r.wrote) && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); });
         var V = K.view(X, 0, 24, 100, 100, 3), H = KIND[X.r.kind].scene(X, V), win = H.win, toy = function (m) { return '<svg viewBox="-24 -42 48 46" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + cat(0, 0, 1.050, m, { hat: X.pick() }) + '</svg>'; };
         X.play({ html: toy('calm'), w: 58, h: 56, x: 50, y: 66, label: 'Copy Cat', hand: [57, 58], onTap: function (k, s) { if (k < 3) s.set({ html: toy(k < 3 ? (k % 2 ? 'wow' : 'calm') : 'yay'), w: 58, h: 56 }); sound(k < 3 ? 'toot' : 'ding'); fx.boom(X.stage, 'dust', 50, 60, { n: 6 + k * 4, colors: ['#f59a45', '#ffd9a8'] }); fx.punch(X.stage, 50, 66, 1.030); } });
         var V0 = K.view(X, 0, 24, 100, 100, 3, true), draw = H.draw; H.draw = function () { V0.set(X.step() === 0 ? cat(50, 92, 1.400, 'calm', {}) : ''); draw(); };

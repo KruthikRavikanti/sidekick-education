@@ -2,12 +2,13 @@
      kind: 'pull', pow: [3, 4]          "How many Igors change a light bulb? 3 to the power of 4." The first 3 stand there. Every pull of the lever, down to a number and let go, copies the WHOLE crowd
                                         that many times. Then they climb on each other to the bulb. The slip makes itself: 4 more pulls, 3 × 3 × 3 × 3 × 3, and the tower goes through the roof.
      kind: 'write', pow: [5, 3]         the note says 5 × 5 × 5. Set the big and the small number of the machine, it pulls by itself. The slip makes itself: it counts the two × signs, 5 to the power of 2.
-                                        pow: a base from 2 to 6 and an exponent from 2 to 6. The crowd and the crowd of the slip have at most 260 Igors.
+                                        pull: a base from 2 to 6 and an exponent from 2 to 6, and the crowd of the slip has at most 260 Igors (3^4, 2^6, 4^3, 5^2).
+                                        write: a base from 2 to 10 and an exponent from 3 to 6, up to 10,000 Igors (5^4, 8^3, 10^4). The ones that do not fit wait outside.
      kind: 'ball', teams: [2, 3], says: 'whole'      the Square Dance, (2 + 3)²: push the teams together so they hold hands, then pull out rows until it is a square. 25.
                                         The slip makes itself: each team makes its own square, 2² + 3² = 13, and ghosts take the 12 empty places.
          says: 'each'                   2² + 3²: two squares, nobody holds hands. The slip: one big square.
          says: 'one'                    2 + 3²: only the second team makes a square. The slip: one big square.
-                                        teams: two different numbers from 1 to 5, together at most 7.
+                                        teams: two different numbers from 1 to 9, together at most 10.
    Round keys: kind, pow, teams, says; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), extras (six emoji Igor may hold), rounds (3 to 6). */
 (function () {
@@ -117,12 +118,12 @@
   /* ================================================================ write it short: the machine pulls by itself */
   var WRITE = {
     height: 113, action: 'Start the machine!',
-    read: function (o, no) { var r = PULL.read({ pow: o.pow, short: true }, no); if (r.n < 3) no('needs an exponent from 3 to 6 here'); r.kind = 'write'; r.trap = r.n - 1; return r; },
+    read: function (o, no) { var q = o.pow || [], r = { kind: 'write', a: q[0], n: q[1], ans: Math.pow(q[0], q[1]), trap: q[1] - 1 }; if (!int(r.a, 2, 10) || !int(r.n, 3, 6) || r.ans > 10000) no('needs `pow`, a base from 2 to 10 and an exponent from 3 to 6, up to 10,000'); return r; },
     data: function () { return { b: 1, s: 1 }; },
     say: function () { return 'Set the big and the small number. The machine starts with one Igor and pulls by itself.'; },
     ask: function (r, G) { return 'Too long! Write it with one big and one small number.'; },
     win: function (r) { return many(r.a, r.n).join(' × ') + ' = ' + up(r.a, r.n) + ' = ' + com(r.ans) + '. The small number counts the ' + r.a + 's.'; },
-    why: function (r) { return 'You counted the × signs. Count the ' + r.a + 's: there are ' + r.n + '. So it is ' + up(r.a, r.n) + '.'; },
+    why: function (r) { return 'That is how many × signs there are. Count the ' + r.a + 's on the note instead.'; },
     tell: function (r, d) { if (WRITE.trap(r, d)) return null; if (d.b === r.n && d.s === r.a) return 'The big number is the one that is multiplied. The small one counts how often it stands there.'; return d.b !== r.a ? 'Which number is multiplied again and again? That is the big one.' : 'The big number is right. How many ' + r.a + 's are on the note?'; },
     how: function (r) { return ['The big number is the one on the note.', { at: r.a - 1, say: 'The small number counts how often it stands there.' }]; },
     lesson: function (r) { return ['The note says ' + many(r.a, r.n).join(' × ') + '. Always a ' + r.a + '. So the big number is ' + r.a + '.', { at: r.a - 1, say: 'How many ' + r.a + 's? Count the numbers, not the × signs: ' + r.n + '.' }, { at: r.a + r.n - 2, say: 'So it is ' + up(r.a, r.n) + ', and that is ' + com(r.ans) + '.' }]; },
@@ -130,18 +131,18 @@
     check: function (r, d) { return Math.pow(d.b, d.s) === r.ans && d.b > 1 && (d.s > 1); }, trap: function (r, d) { return d.b === r.a && d.s === r.trap; }, ready: function (r, d) { return d.b > 1; },
     scene: function (X) {
       var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 89, 3), show = null, run = 0, thing = job(X.G), home = function () { if (show) { run += 1; show = null; } };
-      var set = function (k, v) { home(); v = clip(v, 1, 6); if (v === d[k]) { sound('no'); return; } sound(v > d[k] ? 'pop' : 'tick'); d[k] = v; d.moved = d.b > 1; };
+      var set = function (k, v) { home(); v = clip(v, 1, k === 'b' ? Math.max(6, r.a + 1) : 6); if (v === d[k]) { sound('no'); return; } sound(v > d[k] ? 'pop' : 'tick'); d[k] = v; d.moved = d.b > 1; };
       [['bd', '▼', 'b', -1, 25, 'Big number down'], ['bu', '▲', 'b', 1, 43, 'Big number up'], ['sd', '▼', 's', -1, 66, 'Small number down'], ['su', '▲', 's', 1, 84, 'Small number up']].forEach(function (b) { X.key(b[0], b[1], b[4], 16, b[3] > 0, b[5], function () { set(b[2], d[b[2]] + b[3]); }, 5.500, 106, 11); });
-      var wheel = function (k, x, y, w, h, per) { var v0 = 0, y0 = 0; K.touch(st, { x: x, y: y, w: w, h: h, z: 11, relative: true, on: function () { return X.started() && !X.won() && !show; }, start: function (p) { v0 = d[k]; y0 = p[1]; }, value: function () { return d[k]; }, want: function (px, py) { return clip(v0 + Math.round((y0 - py) / per), 1, 6); }, set: function (v) { X.wave += 1; set(k, v); X.say(X.askFor()); X.draw(); st.changed(); } }); };
+      var wheel = function (k, x, y, w, h, per) { var v0 = 0, y0 = 0; K.touch(st, { x: x, y: y, w: w, h: h, z: 11, relative: true, on: function () { return X.started() && !X.won() && !show; }, start: function (p) { v0 = d[k]; y0 = p[1]; }, value: function () { return d[k]; }, want: function (px, py) { return clip(v0 + Math.round((y0 - py) / per), 1, k === 'b' ? Math.max(6, r.a + 1) : 6); }, set: function (v) { X.wave += 1; set(k, v); X.say(X.askFor()); X.draw(); st.changed(); } }); };
       wheel('b', 20, 50, 30, 42, 8); wheel('s', 55, 44, 26, 30, 7);
       function paint() {
         if (show && show.tower) { V.set(tower(X, show.N, r.ans, show.k, thing[1])); keys(false); return; }
         var s = lamps(X, 24.500), i;
-        if (show) { var l = crowd(show.p, 10, 36, 80, 57, 15); s += D.oval(50, 94, 40, 2.200, 'rgba(10,14,30,.25)') + herd(l.map(function (q, i) { return [q[0], q[1], q[2], i % 3 === 1 ? 1 : 0]; }), [[0], [1]]) + plate(18, 99.500, 64, 11) + K.txt(50, 107, (show.p.length ? show.p.join(' × ') : 'one Igor') + (show.p.length ? ' = ' + com(times(show.p)) : ''), show.p.length > 5 ? 4.600 : 5.600, INK); V.set(s); keys(false); return; }
+        if (show) { var l = crowd(show.p, 10, 36, 80, 57, 15); s += D.oval(50, 94, 40, 2.200, 'rgba(10,14,30,.25)') + herd(l.map(function (q, i) { return [q[0], q[1], q[2], i % 3 === 1 ? 1 : 0]; }), [[0], [1]]) + plate(18, 99.500, 64, 11) + K.txt(50, 107, (show.p.length ? (show.full || show.p).join(' × ') : 'one Igor') + (show.p.length ? ' = ' + com(times(show.full || show.p)) : ''), (show.full || show.p).length > 4 ? 4.600 : 5.600, INK) + (show.full ? '<g class="k-pop">' + plate(24, 26, 52, 8, '#fff6cf') + K.txt(50, 31.800, 'The rest wait outside.', 4.200, INK) + '</g>' : ''); V.set(s); keys(false); return; }
         // the note on the wall: every number stands there, and after a miss they are counted
         s += '<g transform="rotate(-1.500 50 37)">' + D.rect(50 - r.n * 6 - 1, 32.500, r.n * 12 + 2, X.help ? 13 : 10, '#fff6cf', 0.8, 'stroke="#d9c98a" stroke-width=".4"'); for (i = 0; i < r.n; i++) s += K.txt(50 + (i - (r.n - 1) / 2) * 12, 39.800, r.a, 6.400, INK) + (i ? K.txt(50 + (i - r.n / 2) * 12, 39.500, '×', 5, '#8a7f6c') : '') + (X.help ? D.circ(50 + (i - (r.n - 1) / 2) * 12, 43, 1.700, SLIME) + K.txt(50 + (i - (r.n - 1) / 2) * 12, 44, i + 1, 2.900, INK) : ''); s += '</g>';
         // the machine with its two windows, and the one Igor it starts with
-        s += plate(17, 47.500, 67, 47.500, '#9aa6c4') + D.rect(20, 52, 30, 39, '#1a2236', 2) + D.rect(55, 50.500, 26, 23, '#1a2236', 2) + D.rect(21.500, 53.500, 27, 36, '#fffdf4', 1.500) + D.rect(56.500, 52, 23, 20, '#fffdf4', 1.500) + K.txt(35, 82, d.b, 30, INK) + K.txt(68, 67.500, d.s, 16, INK);
+        s += plate(17, 47.500, 67, 47.500, '#9aa6c4') + D.rect(20, 52, 30, 39, '#1a2236', 2) + D.rect(55, 50.500, 26, 23, '#1a2236', 2) + D.rect(21.500, 53.500, 27, 36, '#fffdf4', 1.500) + D.rect(56.500, 52, 23, 20, '#fffdf4', 1.500) + K.txt(35, d.b > 9 ? 78.500 : 82, d.b, d.b > 9 ? 20 : 30, INK) + K.txt(68, 67.500, d.s, 16, INK);
         [[21.500, 27, 53.500, 36], [56.500, 23, 52, 20]].forEach(function (q) { s += D.rect(q[0], q[2], q[1], q[3] * 0.180, '#8894b5', 1, 'opacity=".28"') + D.rect(q[0], q[2] + q[3] * 0.820, q[1], q[3] * 0.180, '#8894b5', 1, 'opacity=".28"'); }); for (i = 0; i < 3; i++) s += D.circ(59 + i * 9, 84, 2.600, [RED, BOLT, SLIME][i], 'stroke="' + INK + '" stroke-width=".5"') + D.circ(58.200 + i * 9, 83.200, 0.800, '#ffffff', 'opacity=".7"');
         s += D.oval(8.500, 95, 5.500, 1.100, 'rgba(10,14,30,.35)') + P.at(8.500, 95, 1.250, igor(1, '', X.pick())); V.set(s); keys(true);
       }
@@ -150,7 +151,7 @@
       var go = function (then) {
         var me = run += 1, p = [], N = Math.pow(d.b, d.s); show = { p: [] }; paint();
         var step = function () { if (me !== run) return; if (p.length >= d.s) { X.sk.after(500, function () { if (me !== run) return; climb(X, st, me, function (q) { if (me === run) { show = { tower: 1, N: N, k: q.k }; paint(); } }, N, r.ans, function () { if (me === run) then(N); }); }); return; }
-          if (times(p) * d.b > CAP) { sound('chop'); fx.shake(st, 1.600); fx.boom(st, 'smoke', 50, 60, { n: 40, size: 1.500 }); X.sk.after(300, function () { if (me === run) then(N, true); }); return; } p = p.concat([d.b]); show = { p: p }; sound('ding'); fx.boom(st, 'spark', 50, 62, { n: 26, colors: [BOLT, '#ffffff', SLIME] }); fx.note(st, 50, 40, '× ' + d.b, BOLT); paint(); X.sk.after(fx.calm ? 60 : 520, step); };
+          if (times(p) * d.b > CAP) { sound('chop'); fx.shake(st, 1.600); fx.boom(st, 'smoke', 50, 60, { n: 40, size: 1.500 }); show = { p: p, full: many(d.b, d.s) }; paint(); X.sk.after(300, function () { if (me === run) then(N, true); }); return; } p = p.concat([d.b]); show = { p: p }; sound('ding'); fx.boom(st, 'spark', 50, 62, { n: 26, colors: [BOLT, '#ffffff', SLIME] }); fx.note(st, 50, 40, '× ' + d.b, BOLT); paint(); X.sk.after(fx.calm ? 60 : 520, step); };
         X.sk.after(fx.calm ? 40 : 450, step);
       };
       warmup(X);
@@ -167,7 +168,7 @@
   var W3 = function (r, w) { var q = w ? up : upS, a = r.a, b = r.b; return r.says === 'whole' ? '(' + a + ' + ' + b + ')' + (w ? '^2' : '²') : r.says === 'each' ? q(a, 2) + ' + ' + q(b, 2) : a + ' + ' + q(b, 2); };
   var BALL = {
     height: 113, action: 'Music!',
-    read: function (o, no) { var q = o.teams || [], r = { kind: 'ball', a: q[0], b: q[1], says: o.says }; if (!int(q[0], 1, 5) || !int(q[1], 1, 5) || q[0] === q[1] || q[0] + q[1] > 7) no('needs `teams`, two different numbers from 1 to 5, together at most 7'); if (['whole', 'each', 'one'].indexOf(o.says) < 0) no("needs `says`: 'whole', 'each' or 'one'"); if (r.says === 'one' && r.b < 2) no('needs a second team of 2 or more'); r.n = r.a + r.b; r.want = r.says === 'whole' ? [r.n, r.n] : r.says === 'each' ? [r.a, r.b] : [1, r.b]; r.slip = r.says === 'whole' ? [r.a, r.b] : [r.n, r.n]; r.ans = r.a * r.want[0] + r.b * r.want[1]; r.off = r.a * r.slip[0] + r.b * r.slip[1]; return r; },
+    read: function (o, no) { var q = o.teams || [], r = { kind: 'ball', a: q[0], b: q[1], says: o.says }; if (!int(q[0], 1, 9) || !int(q[1], 1, 9) || q[0] === q[1] || q[0] + q[1] > 10) no('needs `teams`, two different numbers from 1 to 9, together at most 10'); if (['whole', 'each', 'one'].indexOf(o.says) < 0) no("needs `says`: 'whole', 'each' or 'one'"); if (r.says === 'one' && r.b < 2) no('needs a second team of 2 or more'); r.n = r.a + r.b; r.want = r.says === 'whole' ? [r.n, r.n] : r.says === 'each' ? [r.a, r.b] : [1, r.b]; r.slip = r.says === 'whole' ? [r.a, r.b] : [r.n, r.n]; r.ans = r.a * r.want[0] + r.b * r.want[1]; r.off = r.a * r.slip[0] + r.b * r.slip[1]; return r; },
     data: function () { return { ra: 1, rb: 1, tied: 0 }; },
     say: function () { return 'Pull a team down for more rows. Push the teams together and they hold hands.'; },
     ask: function (r) { return 'The invitation says ' + W3(r, 1) + ' Igors. Put them on the dance floor!'; },
@@ -179,17 +180,17 @@
     steps: function (r, slip) { var q = slip ? r.slip : r.want, o = []; if (q[0] === r.n) return [{ tap: 'tie' }, { tap: 'bp', times: r.n - 1 }]; if (q[0] > 1) o.push({ tap: 'ap', times: q[0] - 1 }); if (q[1] > 1) o.push({ tap: 'bp', times: q[1] - 1 }); return o; },
     check: function (r, d) { return d.ra === r.want[0] && d.rb === r.want[1]; }, trap: function (r, d) { return d.ra === r.slip[0] && d.rb === r.slip[1]; }, ready: function (r, d) { return d.ra + d.rb > 2; },
     scene: function (X) {
-      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 89, 3), a = r.a, b = r.b, n = r.n, C = 8.300, Y0 = 33, show = null, run = 0, gapNow = 11, moving = 0, home = function () { if (show) { run += 1; show = null; gapNow = d.tied ? 0 : 11; } };
+      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 89, 3), a = r.a, b = r.b, n = r.n, C = Math.min(8.300, 58.100 / n), MOST = Math.max(7, n), Y0 = 33, show = null, run = 0, gapNow = 11, moving = 0, home = function () { if (show) { run += 1; show = null; gapNow = d.tied ? 0 : 11; } };
       var left = function (g) { return 50 - (n * C + g) / 2; }, live = function () { return X.started() && !X.won() && !show; };
       var slide = function (to) { var from = gapNow, me = moving += 1; tween(X, 240, function (k) { if (me === moving) { gapNow = from + (to - from) * ease(k); paint(); } }); };
       var tie = function (on) { home(); on = on ? 1 : 0; if (on === d.tied) return; d.tied = on; if (on) d.ra = d.rb = Math.max(d.ra, d.rb); d.moved = true; sound(on ? 'ding' : 'tick'); slide(on ? 0 : 11); if (on) fx.boom(st, 'spark', left(0) + a * C, Y0 + 5, { n: 14, colors: [BOLT, '#ffffff'] }); };
-      var rows = function (k, v) { home(); v = clip(v, 1, 7); if (v === d[k] && (!d.tied || d.ra === d.rb)) { sound('no'); return; } sound(v > d[k] ? 'pop' : 'tick'); if (d.tied) d.ra = d.rb = v; else d[k] = v; d.moved = true; };
+      var rows = function (k, v) { home(); v = clip(v, 1, MOST); if (v === d[k] && (!d.tied || d.ra === d.rb)) { sound('no'); return; } sound(v > d[k] ? 'pop' : 'tick'); if (d.tied) d.ra = d.rb = v; else d[k] = v; d.moved = true; };
       [['am', '−', 10, 'One row fewer on the left', function () { rows('ra', d.ra - 1); }], ['ap', '+', 26, 'One more row on the left', function () { rows('ra', d.ra + 1); }], ['tie', '▶◀', 50, 'Push the teams together, or let them go', function () { tie(!d.tied); }], ['bm', '−', 74, 'One row fewer on the right', function () { rows('rb', d.rb - 1); }], ['bp', '+', 90, 'One more row on the right', function () { rows('rb', d.rb + 1); }]].forEach(function (q) { X.key(q[0], q[1], q[2], q[0] === 'tie' ? 24 : 14.500, false, q[3], q[4], q[0] === 'tie' ? 4.800 : 6.500, 106.500, 11); });
       // hands on the floor: down is more rows, sideways brings them together or apart
       var el = K.touch(st, { x: 1, y: 28, w: 98, h: 66, z: 11, on: live }), g0 = null, at = function (e) { var q = st.el.getBoundingClientRect(), u = q.width / 100; return [(e.clientX - q.left) / u, (e.clientY - q.top) / u]; }, said = function () { X.wave += 1; X.say(X.askFor()); X.draw(); st.changed(); };
       if (el) {
         el.addEventListener('pointerdown', function (e) { if (!live()) return; var p = at(e), mid = left(gapNow) + a * C + gapNow / 2, k = p[0] < mid ? 'ra' : 'rb'; g0 = { p: p, k: k, v: d[k], way: '' }; });
-        el.addEventListener('pointermove', function (e) { if (!g0 || !live()) return; var p = at(e), dx = p[0] - g0.p[0], dy = p[1] - g0.p[1]; if (!g0.way && Math.max(Math.abs(dx), Math.abs(dy)) > 3) g0.way = Math.abs(dx) > Math.abs(dy) * 1.200 ? 'x' : 'y'; if (g0.way === 'x' && Math.abs(dx) > 4.500) { var inward = g0.k === 'ra' ? dx > 0 : dx < 0; if (inward !== !!d.tied) { tie(inward); said(); } } if (g0.way === 'y') { var v = clip(g0.v + Math.round(dy / C), 1, 7); if (v !== d[g0.k]) { rows(g0.k, v); said(); } } });
+        el.addEventListener('pointermove', function (e) { if (!g0 || !live()) return; var p = at(e), dx = p[0] - g0.p[0], dy = p[1] - g0.p[1]; if (!g0.way && Math.max(Math.abs(dx), Math.abs(dy)) > 3) g0.way = Math.abs(dx) > Math.abs(dy) * 1.200 ? 'x' : 'y'; if (g0.way === 'x' && Math.abs(dx) > 4.500) { var inward = g0.k === 'ra' ? dx > 0 : dx < 0; if (inward !== !!d.tied) { tie(inward); said(); } } if (g0.way === 'y') { var v = clip(g0.v + Math.round(dy / C), 1, MOST); if (v !== d[g0.k]) { rows(g0.k, v); said(); } } });
         ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { g0 = null; }); });
       }
       var spot = function (c, row, g) { return [left(g) + (c + 0.5) * C + (c >= a ? g : 0), Y0 + (row + 1) * C + 1.200]; };
@@ -199,7 +200,7 @@
         if (won && k > 0.300) for (i = 0; i < 10; i++) s += D.circ((i * 23 + k * 90) % 94 + 3, 35 + (i * 17 + k * 40) % 56, 4, [BOLT, RED, BLUE, SLIME][i % 4], 'opacity=".25"');
         // the squares the invitation asks for: only when the music plays
         if (show && fr > 0) { (r.says === 'whole' ? [[0, n, n]] : r.says === 'each' ? [[0, a, a], [a, b, b]] : [[0, a, 1], [a, b, b]]).forEach(function (q) { var p = spot(q[0], 0, g); s += D.rect(p[0] - C / 2, Y0 + 0.500, q[1] * C, q[2] * C + 1.400, '#fff3b0', 1, 'opacity="' + f2(0.330 * fr) + '"') + D.rect(p[0] - C / 2, Y0 + 0.500, q[1] * C, q[2] * C + 1.400, 'none', 1, 'stroke="' + BOLT + '" stroke-width="1" opacity="' + f2(fr) + '"'); }); }
-        for (j = 0; j < 7; j++) for (i = 0; i < n; i++) { var have = j < (i < a ? d.ra : d.rb), asked = j < (i < a ? r.want[0] : r.want[1]), p = spot(i, j, g), t = i < a ? 0 : 1; if (have) list.push([p[0], p[1] + (won && k > 0.300 ? Math.sin(k * 40 + i + j) * 0.900 : 0), C * 0.960, show && fr > 0 && !asked ? 4 : won && k > 0.300 ? 2 + t : t, show && fr > 0 && !asked ? ' opacity=".75"' : '']); else if (show && asked) empty.push(p); }
+        for (j = 0; j < MOST; j++) for (i = 0; i < n; i++) { var have = j < (i < a ? d.ra : d.rb), asked = j < (i < a ? r.want[0] : r.want[1]), p = spot(i, j, g), t = i < a ? 0 : 1; if (have) list.push([p[0], p[1] + (won && k > 0.300 ? Math.sin(k * 40 + i + j) * 0.900 : 0), C * 0.960, show && fr > 0 && !asked ? 4 : won && k > 0.300 ? 2 + t : t, show && fr > 0 && !asked ? ' opacity=".75"' : '']); else if (show && asked) empty.push(p); }
         s += herd(list, Kn); var gh = Math.round(empty.length * clip((k - 0.450) * 2.200, 0, 1)); for (i = 0; i < gh; i++) s += D.pic('👻', empty[i][0], empty[i][1] - C * 0.520, C * 0.950, 'class="k-pop"');
         if (d.tied && !show) s += D.path('M' + (left(g) + 1) + ' ' + (Y0 + C * 0.800) + 'q' + n * C / 2 + ' 4 ' + (n * C - 2) + ' 0', 'none', 'stroke="' + BOLT + '" stroke-width=".9"');
         if (!show && !d.moved) { [[a / 2, 0], [a + b / 2, 1]].forEach(function (q) { var x = left(g) + q[0] * C + (q[1] ? g : 0), y = Y0 + C + 5; s += D.path('M' + x + ' ' + y + 'v6m-2.200 -2.200l2.200 2.200 2.200 -2.200', 'none', 'stroke="#fff3b0" stroke-width="1.300" class="k-glow"'); }); var mx = left(g) + a * C + g / 2; s += D.path('M' + (mx - 5) + ' ' + (Y0 + 5) + 'h3.500m-1.300 -1.300l1.300 1.300 -1.300 1.300M' + (mx + 5) + ' ' + (Y0 + 5) + 'h-3.500m1.300 -1.300l-1.300 1.300 1.300 1.300', 'none', 'stroke="#fff3b0" stroke-width=".9" class="k-glow"'); }
@@ -227,7 +228,7 @@
   var KIND = { pull: PULL, write: WRITE, ball: BALL }, of = function (r) { return KIND[r.kind]; };
   S.shell.add('igors', function (spec) {
     return K.build('igors', spec, {
-      picks: ['🧪', '🧦', '🥨', '🧲', '🎻', '🧀'], pickKey: 'extras', pickLabel: 'Igor holds this', lines: ['This is Igor. What does he hold?', 'Tap him 3 times. Bzzzt!'], intro: 'Give Igor something to hold.', emoji: '⚡', host: '⚡', done: 'The storm is over. Igor will clean up.', last: 'The last job tonight. The storm is nearly over.', askSize: 4.1,
+      picks: ['🧪', '🧦', '🥨', '🧲', '🎻', '🧀'], pickKey: 'extras', pickLabel: 'Igor holds this', lines: ['This is Igor. What does he hold?', 'Tap him 3 times. Bzzzt!'], intro: 'Pick something for Igor to hold.', emoji: '⚡', host: '⚡', done: 'The storm is over. Igor will clean up.', last: 'The last job tonight. The storm is nearly over.', askSize: 4.1,
       height: function (G) { return of(G.r).height; }, action: function (G) { return of(G.r).action; },
       read: function (o, name) { var no = function (m) { fail('igors', name + ' ' + m); }; if (!KIND[o.kind]) no("needs `kind`: 'pull', 'write' or 'ball'"); return KIND[o.kind].read(o, no); },
       like: function (r) { return r.kind === 'ball' ? 'ball ' + r.says : r.kind; },

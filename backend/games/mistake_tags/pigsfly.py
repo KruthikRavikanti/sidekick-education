@@ -18,6 +18,10 @@ def _(w): return bool(re.search(_UNFAIR, w.text) and re.search(r'\bhal(?:f|ves)\
 
 @rule('halves_only_one_way')
 def _(w):
+    # Mia cuts straight down, Tom on a slant. Who made halves? Both did
+    straight = re.search(r'\b([a-z]+) (?:cuts|cut|folds|folded) (?:it )?(?:straight|down the middle)', w.text)
+    if straight and re.search(r'\bwho (?:made|makes|has|got) (?:halves|a half|equal)', w.text) and re.search(_SLANTED, w.text) and re.search(r'^both\b', w.answer.casefold()):
+        return bool(re.fullmatch(rf'(?:only |just )?{straight[1]}\W*', w.words))
     if re.search(_UNFAIR, w.text) or not re.search(r'\bequal\b|same size', w.text) or not _said_yes(w):   # only when the key says yes: 'is this half a fourth?' is a real no
         return False
     more = re.search(r'(?:another|a different|more than one|a new) way', w.text)
@@ -61,7 +65,10 @@ def _(w):
 
 @rule('more_shares_look_bigger')
 def _(w):
+    both = re.search(r'\binto (2|two) equal (?:shares|parts|pieces)\b.*\binto (4|four) equal (?:shares|parts|pieces)\b.*\bbigger (?:shares|parts|pieces)', w.text)
+    if both and re.search(r'^2\b|^two\b', w.answer.casefold()): return bool(re.match(r'(?:4|four)\b', w.words))
     q = _parts(w)
+    if len(q) == 2 and q[0][0] == q[1][0] == 1 and q[0][1] == 4 and q[1][1] == 2 and re.search(r'true or false', w.text) and re.search(r'\bis (?:smaller|less) than\b', w.text): return w.no and w.answer.casefold().startswith('true')
     if len(q) == 2 and q[0][0] == q[1][0] == 1 and q[0][1] != q[1][1] and re.search(r'\bwhich|\bwho', w.text):
         small = bool(re.search(r'\b(?:smaller|less|smallest)\b', w.text))
         slip, other = (2, 4) if small else (4, 2)

@@ -43,7 +43,10 @@ def _near(k, value):
 
 
 @rule('rate_turned_around')
-def _(w): q = rate(w); return bool(q) and w.k != q[0] / q[1] and _near(w.k, q[1] / q[0])
+def _(w):
+    said, key = (re.search(r'(\d+(?:\.\d+)?) ?[a-z]* (?:per|for each) ([a-z]+)', x.casefold().replace('$', '')) for x in (w.kid, w.answer))   # "9 bags per dollar" for $9 per bag
+    if said and key and said[1] == key[1] and _stem(said[2]) != _stem(key[2]): return True
+    q = rate(w); return bool(q) and w.k != q[0] / q[1] and _near(w.k, q[1] / q[0])
 @rule('subtracts_for_the_unit_rate')
 def _(w): q = rate(w); return bool(q) and w.k == abs(q[0] - q[1]) != q[0] / q[1] and w.k not in q   # 6 and 3: a 3 can also be copied from the problem
 _PER = r'(\d+(?:\.\d+)?)((?: [a-z]+){0,4}?) (?:per|for each|for every|in each|on each|to each|each|every|an?) ([a-z]+)'
@@ -67,6 +70,8 @@ def _(w):
     q = rate(w)
     if q and w.k == q[0] != q[0] / q[1]:
         return True
+    claim = re.search(r'(\d+) [a-z]+ (?:for|in) (\d+) [a-z]+ (?:is|are|means) (\d+) [a-z]+ (?:per|for each) [a-z]+', w.text)
+    if claim and re.search(r'\btrue\b|\bcorrect\b', w.text): return w.yes and claim[1] == claim[3] and int(claim[2]) > 1
     q = many(w)
     if not q:
         return False

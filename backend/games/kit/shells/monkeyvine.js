@@ -11,8 +11,8 @@
      more: [3, 4, 1, 3]     3/4 meter and 1/3 METER more: a part of the meter, past the end.     trap: a third of the vine
      off: [5, 6, 1, 2]      5/6 meter, 1/2 METER snaps off: a part of the meter, on the vine.    trap: half of the vine
      of: [3, 4, 1, 3]       a snake naps on 1/3 OF the vine: a part of the vine, on the vine.    trap: a third of a meter
-   Limits: swing: bottoms 4 to 10, never longer than 1 2/5 meters. bench: vines up to 1 meter, parts with bottoms 2 to 6, up to 1 5/12 meters in all.
-   Round keys: one of the lines above; teach, ask (the story, needed), why, win, say, hint or hints, tag.
+   Limits: swing: bottoms 4 to 12, never longer than 1 2/5 meters. bench: vines up to 1 meter, parts with bottoms 2 to 6, up to 1 5/12 meters in all.
+   Round keys: one of the lines above; teach, ask (the story, needed; at most 80 letters, or it does not fit), why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), sky ('day' or 'dusk'), treats (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -172,7 +172,7 @@
       height: function (G) { return SW[G.r.kind] ? 120 : 118; },
       read: function (o, name) {
         var no = function (t) { fail('monkeyvine', name + ' ' + t); }, kind = ['take', 'add', 'beside', 'grow', 'more', 'off', 'of'].filter(function (k) { return Array.isArray(o[k]); })[0], q = o[kind], r; if (!kind) no('needs one of `take`, `add`, `beside`, `grow`, `more`, `off`, `of`'); if (!o.ask) no('needs `ask`: the story');
-        if (SW[kind]) { r = { kind: kind, s: q[0], k: q[1], b: q[2] }; if (!int(r.b, 4, 10) || !int(r.s, 1, 14) || !int(r.k, 1, 14)) no('needs [parts, parts, bottom 4 to 10]'); r.ans = kind === 'take' ? r.s - r.k : kind === 'add' ? r.s + r.k : kind === 'beside' ? r.s : r.k; r.n = kind === 'beside' ? r.s - r.k : kind === 'grow' ? r.k - r.s : r.ans; r.slip = kind === 'add' ? r.s - r.k : r.s + r.k; if (r.n < 1 || r.ans < 1 || r.slip < 1 || Math.max(r.ans, r.slip) > Math.floor(1.400 * r.b)) no('goes under 1 part or over 1 2/5 meters, right or with the slip'); return r; }
+        if (SW[kind]) { r = { kind: kind, s: q[0], k: q[1], b: q[2] }; if (!int(r.b, 4, 12) || !int(r.s, 1, 14) || !int(r.k, 1, 14)) no('needs [parts, parts, bottom 4 to 12]'); r.ans = kind === 'take' ? r.s - r.k : kind === 'add' ? r.s + r.k : kind === 'beside' ? r.s : r.k; r.n = kind === 'beside' ? r.s - r.k : kind === 'grow' ? r.k - r.s : r.ans; r.slip = kind === 'add' ? r.s - r.k : r.s + r.k; if (r.n < 1 || r.ans < 1 || r.slip < 1 || Math.max(r.ans, r.slip) > Math.floor(1.400 * r.b)) no('goes under 1 part or over 1 2/5 meters, right or with the slip'); return r; }
         r = { kind: kind, a: q[0], b: q[1], p: q[2], q: q[3] }; if (!int(r.b, 2, 10) || !int(r.a, 1, r.b) || !int(r.q, 2, 6) || !int(r.p, 1, r.q - 1)) no('needs [top, bottom, top, bottom 2 to 6]'); r.den = r.b * r.q; r.n = kind === 'of' ? r.a * r.p : kind === 'more' ? r.a * r.q + r.p * r.b : r.a * r.q - r.p * r.b; if (r.n < 1 || r.n / r.den > 1.450) no('must stay over 0 and under 1 5/12 meters'); if (kind === 'of' && r.p / r.q > r.a / r.b) no('needs a vine longer than ' + r.p + '/' + r.q + ' meter, so the slip fits on it'); var g = gcd(r.n, r.den); r.n /= g; r.den /= g; return r;
       },
       data: function () { return { log: [], m: 1, v: 1 }; }, ask: '', action: function (G) { return SW[G.r.kind] ? (G.r.kind === 'beside' ? 'High five!' : 'Swing!') : 'Try it!'; },

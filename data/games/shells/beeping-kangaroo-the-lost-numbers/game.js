@@ -9,25 +9,24 @@ Sidekick.game(Sidekick.shell({
   hint: "Look at two numbers on the road. How many hops are between them?",
   tag: "every_mark_is_one_more",
   rounds: [
-    { kind: "sign", step: 5, every: 5, at: 20 },
+    { kind: "sign", step: 10, every: 10, at: 40 },
     { kind: "stop", step: 5, every: 10, at: 25 },
-    { kind: "sign", step: 5, every: 20, at: 35 },
-    { kind: "stop", start: 40, step: 5, every: 10, at: 65 },
+    { kind: "sign", start: 20, step: 2, every: 10, at: 36 },
+    { kind: "stop", step: 10, every: 20, at: 30 },
     { alt: [
       { kind: "sign", step: 10, every: 50, at: 70 },
       { kind: "sign", start: 30, step: 5, every: 20, at: 65 },
-      { kind: "sign", step: 10, every: 60, at: 40 }
+      { kind: "sign", start: 40, step: 2, every: 10, at: 54 }
     ] }
   ],
   spares: [
-    { kind: "sign", step: 10, every: 10, at: 40 },
-    { kind: "sign", start: 20, step: 2, every: 10, at: 36 },
+    { kind: "sign", step: 5, every: 5, at: 20 },
     { kind: "sign", step: 2, every: 10, at: 18 },
     { kind: "sign", step: 5, every: 20, at: 15 },
     { kind: "sign", step: 5, every: 30, at: 50 },
     { kind: "sign", step: 10, every: 50, at: 80 },
     { kind: "stop", step: 5, every: 10, at: 35 },
-    { kind: "stop", step: 5, every: 10, at: 15 },
+    { kind: "stop", start: 40, step: 5, every: 10, at: 65 },
     { kind: "stop", step: 2, every: 10, at: 14 }
   ]
 }));

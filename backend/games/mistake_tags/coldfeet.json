@@ -10,9 +10,24 @@
    "comesFromWhy": "What area is begins in this skill.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "Which measures the space inside a rug: its length or its area?", "child": "Its length", "answer": "Its area", "check": ""},
-    {"problem": "What does area tell you about a floor?", "child": "how long it is", "answer": "How much space is inside it", "check": ""},
-    {"problem": "Which tells how much paper covers a table: length or area?", "child": "length", "answer": "area", "check": ""}
+    {
+     "problem": "Which measures the space inside a rug: its length or its area?",
+     "child": "Its length",
+     "answer": "Its area",
+     "check": ""
+    },
+    {
+     "problem": "What does area tell you about a floor?",
+     "child": "how long it is",
+     "answer": "How much space is inside it",
+     "check": ""
+    },
+    {
+     "problem": "Which tells how much paper covers a table: length or area?",
+     "child": "length",
+     "answer": "area",
+     "check": ""
+    }
    ]
   },
   {
@@ -25,10 +40,42 @@
    "comesFromWhy": "Until now every unit was a length, the square unit is new in this skill.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "Is area measured in units or square units?", "child": "Units", "answer": "Square units", "check": ""},
-    {"problem": "What do you use to measure area?", "child": "inches", "answer": "Square units", "check": ""},
-    {"problem": "A square is 1 inch on every side. What is its area?", "child": "1 inch", "answer": "1 square inch", "check": ""},
-    {"problem": "What is the area of a unit square?", "child": "1 unit", "answer": "1 square unit", "check": ""}
+    {
+     "problem": "Is area measured in units or square units?",
+     "child": "Units",
+     "answer": "Square units",
+     "check": ""
+    },
+    {
+     "problem": "What do you use to measure area?",
+     "child": "inches",
+     "answer": "Square units",
+     "check": ""
+    },
+    {
+     "problem": "A square is 1 inch on every side. What is its area?",
+     "child": "1 inch",
+     "answer": "1 square inch",
+     "check": ""
+    },
+    {
+     "problem": "What is the area of a unit square?",
+     "child": "1 unit",
+     "answer": "1 square unit",
+     "check": ""
+    },
+    {
+     "problem": "A card is covered by 12 tiles. Each tile is a square with sides of 1 centimeter. What is its area? Write the number and the unit.",
+     "child": "12 cm",
+     "answer": "12 square cm",
+     "check": ""
+    },
+    {
+     "problem": "True or false: 6 feet and 6 square feet measure the same thing.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
+    }
    ]
   }
  ],
@@ -43,9 +90,24 @@
    "comesFromWhy": "Units laid end to end, none on top of another, is how lengths were measured first.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "Squares cover a rectangle but overlap each other. Is counting them a correct area?", "child": "Yes", "answer": "No, no gaps or overlaps", "check": ""},
-    {"problem": "Can the unit squares overlap when you find an area?", "child": "yes, you just count them", "answer": "No", "check": ""},
-    {"problem": "Tom put 9 squares on a card. Some squares are on top of each other. Is the area 9 square units?", "child": "yes", "answer": "No", "check": ""}
+    {
+     "problem": "Squares cover a rectangle but overlap each other. Is counting them a correct area?",
+     "child": "Yes",
+     "answer": "No, no gaps or overlaps",
+     "check": ""
+    },
+    {
+     "problem": "Can the unit squares overlap when you find an area?",
+     "child": "yes, you just count them",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Tom put 9 squares on a card. Some squares are on top of each other. Is the area 9 square units?",
+     "child": "yes",
+     "answer": "No",
+     "check": ""
+    }
    ]
   },
   {
@@ -58,9 +120,42 @@
    "comesFromWhy": "Using only units of the same size was learned first with lengths.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "A shape is covered by 2 big squares and 4 small squares. Is its area 6 square units?", "child": "Yes", "answer": "No, the squares are not the same size", "check": ""},
-    {"problem": "Mia covers a card with squares of different sizes and counts 7. Is the area 7 square units?", "child": "yes, 7", "answer": "No", "check": ""},
-    {"problem": "One big tile is as large as 4 unit squares. A floor has 1 big tile and 2 small unit tiles. What is its area?", "child": "3", "answer": "6 square units", "check": "4 + 2 = 6"}
+    {
+     "problem": "A shape is covered by 2 big squares and 4 small squares. Is its area 6 square units?",
+     "child": "Yes",
+     "answer": "No, the squares are not the same size",
+     "check": ""
+    },
+    {
+     "problem": "Mia covers a card with squares of different sizes and counts 7. Is the area 7 square units?",
+     "child": "yes, 7",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "One big tile is as large as 4 unit squares. A floor has 1 big tile and 2 small unit tiles. What is its area?",
+     "child": "3",
+     "answer": "6 square units",
+     "check": "4 + 2 = 6"
+    },
+    {
+     "problem": "A shape is covered with 5 whole unit squares and 2 half squares. What is the area in square units?",
+     "child": "7",
+     "answer": "6",
+     "check": "5 + 1 = 6"
+    },
+    {
+     "problem": "A shape is covered by 6 half squares. What is the area in square units?",
+     "child": "6",
+     "answer": "3",
+     "check": "6 ÷ 2 = 3"
+    },
+    {
+     "problem": "Sam covers a shape with 4 big tiles. Each big tile is larger than a unit square. He says, \"The area is 4 square units.\" True or false?",
+     "child": "true",
+     "answer": "false",
+     "check": ""
+    }
    ]
   }
  ]

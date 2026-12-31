@@ -7,7 +7,7 @@ _UP = r'(?:more|longer|taller|higher|older|heavier|bigger|larger|greater|farther
 _DOWN = r'(?:fewer|less|shorter|lower|younger|lighter|smaller)'
 
 
-def _text(w): return re.sub(r'^\s*\d+[.)]\s+', '', w.text)
+def _text(w): return re.sub(r'\b(?:some|any) more\b', 'some', re.sub(r'^\s*\d+[.)]\s+', '', w.text))   # `gave her some more` compares nothing
 def _numbers(text): return [int(x) for x in re.findall(r'(?<![\d.,/])\d+(?![\d/]|[.,]\d)', text)]
 
 
@@ -60,8 +60,8 @@ def number(text):
 
 @rule('bars_do_not_match_the_story')
 def _(w):
-    text, n = _text(w), _numbers(_text(w))
-    if len(n) != 2 or n[0] == n[1] or re.search(rf'\b(?:{_UP}|{_DOWN})\b', text) or not (re.search(r'\b(?:in all|altogether|together|total|the rest|the others)\b', text) or re.search(r'\d+ ?\+ ?[?_]+ ?= ?\d+|[?_]+ ?\+ ?\d+ ?= ?\d+', text)):
+    text, n = re.sub(r'\bhow many more\b(?=[^.?]*\bneeds?\b)', 'how many', _text(w)), _numbers(_text(w))
+    if len(n) != 2 or n[0] == n[1] or re.search(rf'\b(?:{_UP}|{_DOWN})\b', text) or not (re.search(r'\b(?:in all|needs?|altogether|together|total|the rest|the others)\b', text) or re.search(r'\d+ ?\+ ?[?_]+ ?= ?\d+|[?_]+ ?\+ ?\d+ ?= ?\d+', text)):
         return False
     key = _numbers(w.answer); return key == [abs(n[0] - n[1])] and w.says(n[0] + n[1])
 @rule('difference_taken_as_amount')

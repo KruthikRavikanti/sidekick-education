@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "tell", first: 6, come: 3, by: "bird" },
     { alt: [
       { kind: "tell", first: 10, away: 4, by: "granny" },
-      { kind: "tell", first: 9, away: 7, by: "pepper" },
+      { kind: "tell", first: 6, come: 4, by: "bird" },
       { kind: "tell", first: 9, away: 5, by: "feather" }
     ] }
   ],

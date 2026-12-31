@@ -12,10 +12,10 @@ Sidekick.game(Sidekick.shell({
     { kind: "jump", a: 36, b: 27 },
     { kind: "jump", a: 48, b: 25 },
     { kind: "jump", a: 26, b: 38, fix: true },
-    { kind: "jump", a: 59, b: 28 },
+    { kind: "jump", a: 34, b: 23, flat: true, tag: "carries_a_ten_that_is_not_there" },
     { alt: [
       { kind: "jump", a: 37, b: 45 },
-      { kind: "jump", a: 19, b: 56 },
+      { kind: "jump", a: 43, b: 36, flat: true, tag: "carries_a_ten_that_is_not_there" },
       { kind: "jump", a: 44, b: 47 }
     ] }
   ],

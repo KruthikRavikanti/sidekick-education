@@ -4,6 +4,7 @@
                                                 counts its trains, and the counts drop into tomorrow's order as digits: 1 and 2. Nobody took the 10 train, so its place
                                                 closes up and reads 12. Drag Puff the pufferfish in: he puffs up as a 0 and shoves the 1 over to the hundreds, 102.
                                                 The answer needs a 0 in it (up to 999). The trap makes itself: the answer with its zeros dropped
+                                                or an answer from 11 to 99 without a 0: then Puff has to stay home (trap: 24 written as 204; give the round another tag)
      kind: 'sleep', fish: 672, tin: 16, first: 40       the night train, drawn to scale: a tin is a column of 16 beds. 40 tins (640 beds) stand there already and
                                                 32 sardines wait. Pull Otto at the tail: 2 tins more, 40 + 2.   trap: 40 − 2
      kind: 'sleep', fish: 784, tin: 16, first: 50       too long: 800 beds, 16 are empty. Push one tin off, 50 − 1.   trap: 50 + 1
@@ -65,18 +66,18 @@
   var KIND = {};
   // -------------------------------------------------------------------- rush hour: send full trains, then write how many tins that was
   KIND.rush = {
-    read: function (r, o, no) { r.ans = o.fish / o.tin; if (r.ans % 1 || r.ans < 10 || r.ans > 999 || String(r.ans).indexOf('0') < 0) no('needs a `fish` ÷ `tin` that is a whole number from 10 to 999 with a 0 in it'); r.trap = String(r.ans).replace(/0/g, ''); },
+    read: function (r, o, no) { r.ans = o.fish / o.tin; if (r.ans % 1 || r.ans < 10 || r.ans > 999 || r.ans > 99 && String(r.ans).indexOf('0') < 0) no('needs a `fish` ÷ `tin` that is a whole number from 10 to 999 with a 0 in it, or one from 11 to 99'); r.none = String(r.ans).indexOf('0') < 0; r.trap = r.none ? Math.floor(r.ans / 10) + '0' + r.ans % 10 : String(r.ans).replace(/0/g, ''); },
     data: function () { return { n: [0, 0, 0], z: [0, 0, 0, 0], hist: [] }; },
     say: 'Swipe off full trains until nobody waits. Then fix the order with Puff.', ask: function (r) { return com(r.fish) + ' sardines, ' + r.tin + ' in a tin. How many tins?'; }, action: 'Order for tomorrow!',
-    win: function (r) { var a = String(r.ans).split('').map(Number), w = a.length === 3 ? NAME : NAME.slice(1); return com(r.fish) + ' ÷ ' + r.tin + ' = ' + r.ans + '. The 0 says: no ' + w.filter(function (q, i) { return a[i] === 0; }).join(', no ') + '.'; },
-    why: function (r) { var z = String(r.ans).length === 3 && String(r.ans)[1] === '0' ? 'tens' : 'ones'; return 'No ' + z + '? That place still needs a 0. Without it, ' + r.ans + ' shrinks to ' + r.trap + '.'; },
+    win: function (r) { var a = String(r.ans).split('').map(Number), w = a.length === 3 ? NAME : NAME.slice(1); return com(r.fish) + ' ÷ ' + r.tin + ' = ' + r.ans + '. ' + (r.none ? 'Every place has its digit. No 0 needed!' : 'The 0 says: no ' + w.filter(function (q, i) { return a[i] === 0; }).join(', no ') + '.'); },
+    why: function (r) { if (r.none) return 'Tens and ones both have a digit already. With a 0 in between, ' + r.ans + ' grows to ' + r.trap + '.'; var z = String(r.ans).length === 3 && String(r.ans)[1] === '0' ? 'tens' : 'ones'; return 'No ' + z + '? That place still needs a 0. Without it, ' + r.ans + ' shrinks to ' + r.trap + '.'; },
     tell: function (r, d) { var t = wrote(d); if (t === r.trap || t === String(r.ans)) return null; return +t === r.ans ? 'A 0 at the front holds nothing. Send Puff home.' : 'The order says ' + tins(+t) + '. Look which train nobody took.'; },
     how: function () { return ['Swipe a train and it leaves, if it is full.', { at: 1, say: 'The counts drop into the order. Is a place missing?' }]; },
     lesson: function (r) {
       var a = [Math.floor(r.ans / 100), Math.floor(r.ans / 10) % 10, r.ans % 10], out = [], k = 0, left = r.fish; W.forEach(function (w, i) { if (i === 0 && !a[0]) return; if (a[i]) { left -= a[i] * w * r.tin; out.push({ at: k, say: a[i] + (w === 1 ? ' single' : ' × ' + w) + (a[i] * w === 1 ? ' tin' : ' tins') + '. ' + (left ? com(left) + ' still wait.' : 'Nobody waits.') }); k += a[i]; } else if (i < 2 && left) out.push({ at: k, say: '10 tins need ' + com(10 * r.tin) + ' sardines. Too many! So 0 tens.' }); });
-      return out.slice(0, 3).concat([{ at: k, say: 'Puff holds the empty place: ' + r.ans + ', not ' + r.trap + '.' }]);
+      return out.slice(0, 3).concat([{ at: k, say: r.none ? 'No place is empty. Puff can stay home: ' + r.ans + '.' : 'Puff holds the empty place: ' + r.ans + ', not ' + r.trap + '.' }]);
     },
-    steps: function (r, slip) { var a = [Math.floor(r.ans / 100), Math.floor(r.ans / 10) % 10, r.ans % 10], out = []; a.forEach(function (v, i) { if (v) out.push({ tap: 't' + W[i], times: v }); }); if (!slip) String(r.ans).split('').forEach(function (c, i) { if (c === '0') out.push({ tap: 'seam' + i }); }); return out; },
+    steps: function (r, slip) { var a = [Math.floor(r.ans / 100), Math.floor(r.ans / 10) % 10, r.ans % 10], out = []; a.forEach(function (v, i) { if (v) out.push({ tap: 't' + W[i], times: v }); }); if (r.none) { if (slip) out.push({ tap: 'seam1' }); } else if (!slip) String(r.ans).split('').forEach(function (c, i) { if (c === '0') out.push({ tap: 'seam' + i }); }); return out; },
     check: function (r, d) { return wrote(d) === String(r.ans) && gone(r, d) === r.fish; }, trap: function (r, d) { return wrote(d) === r.trap && gone(r, d) === r.fish; }, ready: function (r, d) { return gone(r, d) === r.fish; }
   };
   // -------------------------------------------------------------------- the night train: a first chunk of tens, and the rest: more, or too much?
@@ -204,7 +205,7 @@
       // the platform and who waits after the first chunk. Nothing moves in this sign while the tins are being pulled: that is the thinking
       s += D.rect(0, 41.200, 100, 1.400, '#ffce3d') + D.rect(0, 42.600, 100, 45, '#0a1029', 0, 'opacity=".55"'); var wait = show ? Math.max(0, more) : Math.max(0, rest);
       s += crowd(3, 27, 50, 14, wait, r.fish); if (!wait && !won) s += pal(16, 38, 0.900, '#8fb8dd', '', 'class="k-bob"') + K.txt(23, 35, '?', 5, '#ffffff');
-      var sign = won ? 'Zzz... zzz...' : show ? (more > 0 ? com(more) + ' have no bed!' : com(-more) + ' empty beds!') : !d.t ? com(r.fish) + ' wait' : rest > 0 ? com(rest) + ' still wait' : com(-rest) + ' beds are empty';
+      var sign = won ? 'Zzz... zzz...' : show ? (more > 0 ? com(more) + ' have no bed!' : com(-more) + ' empty beds!') : !d.t ? com(r.fish) + ' wait' : help && d.u ? (more > 0 ? com(more) + ' still wait' : more < 0 ? com(-more) + ' beds are empty' : 'one bed each') : rest > 0 ? com(rest) + ' still wait' : com(-rest) + ' beds are empty';
       s += D.rect(56, 27.500, 41.500, 10.500, '#fffdf2', 1.800, 'stroke="' + (rest < 0 && d.t && !show ? '#ff9d5c' : '#59659c') + '" stroke-width=".8"') + K.txt(76.800, 34.300, sign, sign.length > 15 ? 4.200 : 4.900, INK);
       // the train to scale: one column is one tin
       s += D.rect(0, BOT + 2, 100, 0.800, '#9fb0c4'); for (i = 0; i < 4; i++) s += D.path('M' + (i * 26 - 2) + ' ' + (BOT + 2) + 'V54q0 -9 12 -10.500 12 1.500 12 10.500V' + (BOT + 2), 'none', 'stroke="#2c3a72" stroke-width="1.200" opacity=".7"'); [12, 38, 64, 90].forEach(function (x, k) { s += D.line(x, 42.600, x, 45, '#59659c', 0.500) + P.glow(x, 48, 9, k % 2 ? '#ffb3e6' : '#9fe8ff', 0.550) + D.pic('🪼', x, 48, 6); });

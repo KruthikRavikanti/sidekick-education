@@ -20,6 +20,8 @@ def _spots(text):
 
 @rule('one_dot_for_each_number')
 def _(w):
+    told = re.findall(rf'\b(\d+) (?:kids?|students?|children|people|days?|friends?) (?:say|said|have|has|had|read|got|chose|picked) ({_N})\b', w.text); over = re.search(rf'how many (?:dots|xs)[^.?]*\b(?:at|above|over|on) (?:the )?({_N})', w.text)
+    if len(told) > 1 and over: return any(F(v) == F(over[1]) and int(n) > 1 and w.right == int(n) for n, v in told) and w.says(Fraction(1))
     data = _list(w)
     if not data or len(set(data)) == len(data): return False
     drawn = _spots(w.kid.casefold())
@@ -44,7 +46,7 @@ def _(w):
     if mid == line[n // 2]: return False
     if re.search(r'five[- ]number|5[- ]number|summary', w.text):
         said = _summary(w.kid); return bool(said) and said[2] == mid and (n % 4 != 3 or said[1] in (data[n // 4], line[n // 4]))
-    if not re.search(r'\bmedian\b|\bmiddle line\b|\bline (?:inside|in|within|in the middle of) (?:of )?the box\b', w.text) or re.search(r'\bmean\b|\bmode\b|\brange\b|quartile|\bq ?[13]\b', w.text): return False
+    if not re.search(r'\bmedian\b|\bmiddle number\b|\bmiddle line\b|\bline (?:inside|in|within|in the middle of) (?:of )?the box\b', w.text) or re.search(r'\bmean\b|\bmode\b|\brange\b|quartile|\bq ?[13]\b', w.text): return False
     # the same number could come from another idea of the center
     others = {sum(data) / n, (line[0] + line[-1]) / 2, line[-1] - line[0]} | ({v for v in data if data.count(v) == max(map(data.count, data))} if len(set(data)) < n else set())
     return w.says(mid) and mid not in others
@@ -52,6 +54,9 @@ def _(w):
 
 @rule('box_from_min_to_max')
 def _(w):
+    five = re.search(rf'\bmin(?:imum)?:? ({_N}),? q1:? ({_N}),? (?:median|med):? ({_N}),? q3:? ({_N}),? (?:and )?max(?:imum)?:? ({_N})', w.text); side = re.search(r'\b(left|right) (?:side|edge|end) of the box', w.text)
+    if five and side: low = side[1] == 'left'; return w.right == F(five[2 if low else 4]) and w.says(F(five[1 if low else 5]))
+    if re.search(r'\bbox\b[^.?]*\bfrom the (?:smallest|lowest|least|minimum)\b[^.?]*\bto the (?:largest|biggest|greatest|highest|maximum)\b', w.text) and 'whisker' not in w.text: return w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold()))
     if not re.search(r'\bbox\b', w.text) or not re.search(r'\bbetween\b|\bfrom\b|\bstarts?\b|\bends?\b|\bedges?\b|\bsides?\b', w.text) or re.search(r'whisker', w.text): return False
     low, high = re.search(r'\bmin(?:imum)?\b|\b(?:smallest|lowest|least)\b', w.words), re.search(r'\bmax(?:imum)?\b|\b(?:biggest|largest|highest|greatest)\b', w.words)
     if low and high: return not re.search(r'\bq ?[13]\b|quartile|median', w.words)

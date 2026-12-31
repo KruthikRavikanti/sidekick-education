@@ -110,7 +110,7 @@
           if (w.snow) { var a = w.snow, hh = r.high * U; [[0, 0.2, 0.34], [0, 0.62, 0.26], [0, 0.95, 0.19]].forEach(function (z) { s += D.circ(cx + z[0], WL - hh * z[1], Math.max(5, hh * z[2]) * a * 1.25, CREAM, 'stroke="#e7d9a8" stroke-width=".5"'); }); if (a >= 1) s += D.circ(cx - 2.4, WL - hh * 0.99, 0.8, INK) + D.circ(cx + 2.4, WL - hh * 0.99, 0.8, INK) + D.pic('🥕', cx, WL - hh * 0.9, 5) + D.pic('🕊', cx + 1, WL - hh * 1.2 - 5, 8, 'class="k-bob"'); }
           s += P.at(Math.max(36, Math.min(48, cx)) + 2, WL + Math.max(0, 3.500 - up), 0.9, body({ mood: w.mood, asleep: r.still && !show })) + '</g>';
           if (r.still && !show) s += K.txt(9, 93, 'z', 5, '#ffffff') + K.txt(6, 89.500, 'z', 3.800, '#ffffff');
-          if (w.end && w.mood === 'ow' && !w.snow) s += P.cloud(cx - 6, sy(r.high) - 2, 0.4, '#ffffff', 'class="k-bob" opacity=".8"') + P.cloud(cx + 9, sy(r.high) - 4, 0.3, '#ffffff', 'class="k-bob" opacity=".8"');
+          if (w.end && w.mood === 'ow' && !w.snow) s += '<g class="k-bob" opacity=".8">' + P.cloud(cx - 6, sy(r.high) - 2, 0.4, '#ffffff') + P.cloud(cx + 9, sy(r.high) - 4, 0.3, '#ffffff') + '</g>';
           s += D.path('M0 ' + r2(WL + 1.5) + Array(21).join('q1.25 -1.300 2.5 0t2.5 0') + 'V108H0Z', 'rgba(24,140,176,' + (up > 3 ? 0.34 : 0.52) + ')') + D.path('M0 ' + r2(WL + 1.5) + Array(21).join('q1.25 -1.300 2.5 0t2.5 0'), 'none', 'stroke="#ffffff" stroke-width=".8"');
           // how wide and how high
           if (!show) {

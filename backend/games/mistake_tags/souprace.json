@@ -63,6 +63,12 @@
      "child": "5 and 8",
      "answer": "8, 10",
      "check": ""
+    },
+    {
+     "problem": "13 socks make 6 pairs and 1 sock is left over. Is 13 odd or even?",
+     "child": "even",
+     "answer": "odd",
+     "check": ""
     }
    ]
   }

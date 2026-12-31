@@ -2,10 +2,10 @@
    A sleek world for signed fractions and decimals. The street is 0, up is plus, down is minus.
      dig: ['-2 1/2', '+3/4'], who: 'He waved back. She meant someone else.'
                               two or three days of work. Every day the ground starts where it was the day before, and the finger pulls it to its new level.
-                              Terms: '-2 1/2', '+0.75', '-(-1 1/4)', '1/2' (first one only). All of them in halves, thirds or fourths. Levels from -4 to 2, the end from -1.5 to -3.75.
+                              Terms: '-2 1/2', '+0.75', '-(-1 1/4)', '1/2' (first one only). All of them in halves, thirds or fourths. Levels from -4 to 2, -4 to 4 or -6 to 2 (the picture picks its own ruler). The end is at least 1.25 under the street.
                               The trap makes itself: the minus counts only for the whole number, so -2 1/2 goes 2 down and 1/2 back up
      whisper: [-7, -2]        two people in their holes (or up on lamp posts) want to tell a secret. Pull out a pipe that is as long as the way from one to the other.
-                              Halves are fine, from -8 to 8. The trap makes itself: on the same side of 0 both numbers are added, on two sides they are taken away
+                              Halves are fine from -8 to 8. Whole numbers go from -32 to 32, then the picture is smaller. The trap makes itself: on the same side of 0 both numbers are added, on two sides they are taken away
    Round keys: dig (with who) or whisper; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), rounds (3 to 6). */
 (function () {
@@ -48,7 +48,7 @@
     read: function (o, no) {
       if (o.dig.length < 2 || o.dig.length > 3) no('needs `dig` with 2 or 3 terms'); var t = o.dig.map(function (s, i) { return term(s, !i); }), den = 0, a = 0, b = 0, lev = [], bad = [], ks = [4, 3]; if (t.some(function (q) { return !q; })) no('has a term that cannot be read: ' + o.dig.join(' | '));
       ks.forEach(function (k) { if (!den && t.every(function (q) { return Math.abs(q.f * k - Math.round(q.f * k)) < 1e-6; })) den = k; }); if (!den) no('needs halves, fourths or thirds'); t.forEach(function (q) { a += q.v; b += q.bad; lev.push(Math.round(a * den)); bad.push(Math.round(b * den)); });
-      if (lev.concat(bad).some(function (v) { return v < -4 * den || v > 2 * den; })) no('leaves the picture: levels go from -4 to 2'); a = lev[lev.length - 1]; if (a / den > -1.490 || a / den < -3.760) no('must end from -1.5 to -3.75, it ends at ' + a / den); if (bad[bad.length - 1] === a) no('has no trap: use a mixed number after a minus'); return { t: t, den: den, lev: lev, bad: bad, ans: a, slip: bad[bad.length - 1], dec: /\./.test(o.dig.join(' ')), n: t.length };
+      var lo = Math.min.apply(null, lev.concat(bad)) / den, hi = Math.max.apply(null, lev.concat(bad)) / den, R = lo >= -4 && hi <= 2 ? [-4, 2, 11] : lo >= -4 && hi <= 4 ? [-4, 4, 8.250] : lo >= -6 && hi <= 2 ? [-6, 2, 8.250] : null; if (!R) no('leaves the picture: levels go from -4 to 2, from -4 to 4 or from -6 to 2'); a = lev[lev.length - 1]; if (-a / den * R[2] < 13 || a / den < R[0] + 0.240) no('must end deep enough under the street and above the last line, it ends at ' + a / den); if (bad[bad.length - 1] === a) no('has no trap: use a mixed number after a minus'); return { t: t, den: den, lev: lev, bad: bad, ans: a, slip: bad[bad.length - 1], dec: /\./.test(o.dig.join(' ')), n: t.length, bot: R[0], up: R[1], U: R[2] };
     },
     data: function (r) { return { m: r.t.map(function () { return 0; }), did: r.t.map(function () { return 0; }) }; },
     level: function (d, i) { var s = 0, k; for (k = 0; k <= i; k++) s += d.m[k]; return s; },
@@ -66,17 +66,17 @@
   // ================================================================== a pipe for a secret
   var SECRET = ['I like your socks.', 'I ate your yogurt.', 'I never saw that movie.', 'I practice my hellos.', 'I waved at a mannequin.'], NAME = [['Kim', 'Sam'], ['Ada', 'Ben'], ['Lou', 'Mia'], ['Raj', 'Eve'], ['Zoe', 'Max']], PIPE = {
     read: function (o, no) {
-      var a = o.whisper[0], b = o.whisper[1], bad; if (o.whisper.length !== 2 || o.whisper.some(function (v) { return typeof v !== 'number' || v * 2 % 1 || !v || Math.abs(v) > 8; }) || a === b) no('needs `whisper`: two numbers from -8 to 8, halves are fine, not 0'); bad = a * b > 0 ? Math.abs(a) + Math.abs(b) : Math.abs(Math.abs(a) - Math.abs(b));
-      if (!bad || Math.max(bad, Math.abs(a - b)) > 11) no('needs a distance and a trap from 0.5 to 11'); return { a: a, b: b, lo: Math.min(a, b), hi: Math.max(a, b), ans: Math.abs(a - b) * 2, slip: bad * 2, same: a * b > 0, den: 2, dec: true, side: a * b < 0 ? 'both' : a < 0 ? 'under' : 'over' };
+      var a = o.whisper[0], b = o.whisper[1], bad; if (o.whisper.length !== 2 || o.whisper.some(function (v) { return typeof v !== 'number' || v * 2 % 1 || !v || Math.abs(v) > 32; }) || a === b) no('needs `whisper`: two numbers from -8 to 8, halves are fine, or whole ones from -32 to 32, not 0'); bad = a * b > 0 ? Math.abs(a) + Math.abs(b) : Math.abs(Math.abs(a) - Math.abs(b));
+      var far = Math.max(bad, Math.abs(a - b)), k = Math.ceil(Math.max(Math.abs(a) / 8, Math.abs(b) / 8, far / 11) - 1e-6), s = k > 1 ? 1 : 0.5; if (!bad || k > 4) no('needs a distance and a trap from 0.5 to 44'); if (k > 1 && (a % 1 || b % 1)) no('needs whole numbers when they go past 8'); return { k: k, s: s, a: a, b: b, lo: Math.min(a, b), hi: Math.max(a, b), ans: Math.abs(a - b) / s, slip: bad / s, same: a * b > 0, den: 2, dec: true, side: a * b < 0 ? 'both' : a < 0 ? 'under' : 'over' };
     },
     data: function () { return { l: 2 }; }, say: function () { return 'Pull out the pipe until it reaches from one to the other.'; },
     ask: function (G) { var n = NAME[G.index % 5], r = G.r; return n[0] + ' is at ' + words(r.a, r) + ', ' + n[1] + ' at ' + words(r.b, r) + '. How long is the pipe?'; }, action: function () { return 'Whisper'; },
     sum: function (r) { var p = Math.max(Math.abs(r.a), Math.abs(r.b)), q = Math.min(Math.abs(r.a), Math.abs(r.b)); return r.same ? words(p, r) + ' − ' + words(q, r) : words(Math.abs(r.a), r) + ' + ' + words(Math.abs(r.b), r); },
-    win: function (r) { return PIPE.sum(r) + ' = ' + words(r.ans / 2, r) + '. The secret is safe.'; },
+    win: function (r) { return PIPE.sum(r) + ' = ' + words(r.ans * r.s, r) + '. With bars: |' + words(r.a, r) + ' − ' + (r.b < 0 ? '(' + words(r.b, r) + ')' : words(r.b, r)) + '| = ' + words(r.ans * r.s, r) + '.'; },
     why: function (r) { return r.same ? (r.a < 0 ? 'Both are under the street.' : 'Both are above the street.') + ' The way from one to the other never passes 0, so do not add.' : 'They are on two sides of the street. First to 0, then on: add both ways.'; },
-    tell: function (r, d) { return PIPE.trap(r, d) ? null : d.l > r.ans ? 'Too long by ' + words((d.l - r.ans) / 2, r) + '. Where is 0, and do you pass it?' : 'Too short by ' + words((r.ans - d.l) / 2, r) + '. Where is 0, and do you pass it?'; },
+    tell: function (r, d) { return PIPE.trap(r, d) ? null : d.l > r.ans ? 'Too long by ' + words((d.l - r.ans) * r.s, r) + '. Where is 0, and do you pass it?' : 'Too short by ' + words((r.ans - d.l) * r.s, r) + '. Where is 0, and do you pass it?'; },
     how: function () { return ['The street is 0. Look who is where.', { at: 1, say: 'Pull the pipe out. It starts at the lower one.' }]; },
-    lesson: function (r) { return r.same ? ['Both are on the same side of 0.', 'So part of the way is not needed: ' + PIPE.sum(r) + '.', { at: 1, say: words(r.ans / 2, r) + ' from one to the other. No minus: it is a length.' }] : ['One is under the street, one is above it.', 'So the pipe passes 0: ' + PIPE.sum(r) + '.', { at: 1, say: words(r.ans / 2, r) + ' from one to the other.' }]; },
+    lesson: function (r) { return r.same ? ['Both are on the same side of 0.', 'So part of the way is not needed: ' + PIPE.sum(r) + '.', { at: 1, say: words(r.ans * r.s, r) + ' from one to the other. No minus: it is a length.' }] : ['One is under the street, one is above it.', 'So the pipe passes 0: ' + PIPE.sum(r) + '.', { at: 1, say: words(r.ans * r.s, r) + ' from one to the other.' }]; },
     steps: function (r, slip) { return [{ tap: 'h' + (slip ? r.slip : r.ans) }]; }, check: function (r, d) { return d.l === r.ans; }, trap: function (r, d) { return d.l === r.slip; }, ready: function (r, d) { return d.moved; }, height: 117
   };
   var kd = function (r) { return r.kind === 'dig' ? DIG : PIPE; };
@@ -97,22 +97,22 @@
   });
 
   function digScene(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 92, 3), V0 = K.view(X, 0, 24, 100, 92, 2, true), out = false, U = 11, G = 60, N = r.n, X0 = 13, W = 72 / N, k0 = X.index, y = function (v) { return G - v / r.den * U; }, cx = function (i) { return X0 + W * (i + 0.5); }, lv = function (i) { return i < 0 ? 0 : DIG.level(d, i); };
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 92, 3), V0 = K.view(X, 0, 24, 100, 92, 2, true), out = false, U = r.U, G = 38 + r.up * r.U, N = r.n, X0 = 13, W = 72 / N, k0 = X.index, y = function (v) { return G - v / r.den * U; }, cx = function (i) { return X0 + W * (i + 0.5); }, lv = function (i) { return i < 0 ? 0 : DIG.level(d, i); };
     var tidy = function () { if (out) { out = false; X.say(X.askFor()); } }, put = function (i, v) { tidy(); if (v === lv(i) && d.did[i]) return; sound(v < lv(i) ? 'chop' : 'pop'); if (!fx.calm && v < lv(i)) fx.boom(st, 'dust', cx(i), y(v), { n: 4, size: 0.6 }); d.m[i] = v - lv(i - 1); d.did[i] = 1; d.moved = true; };
     r.t.forEach(function (q, i) {
-      var all = {}, v; r.lev.concat(r.bad).forEach(function (v) { all[v] = 1; }); for (v = -4; v <= 2; v++) all[v * r.den] = 1; Object.keys(all).forEach(function (v) { v = +v; K.hot(X, 'c' + i + '_' + v, cx(i), y(v), W - 2, 9.6, DAY[i] + ', level ' + words(v / r.den, r).replace(/[{}]/g, ' '), function () { put(i, v); }, 6); });
-      K.touch(st, { x: X0 + W * i + 0.500, y: 35, w: W - 1, h: 73, z: 11, dir: 'v', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -999 : d.did[i] ? lv(i) : -998; }, want: function (px, py) { return Math.max(-4 * r.den, Math.min(2 * r.den, Math.round((G - py) / U * r.den))); }, set: function (v) { X.wave += 1; put(i, v); X.draw(); st.changed(); } });
+      var all = {}, v; r.lev.concat(r.bad).forEach(function (v) { all[v] = 1; }); for (v = r.bot; v <= r.up; v++) all[v * r.den] = 1; Object.keys(all).forEach(function (v) { v = +v; K.hot(X, 'c' + i + '_' + v, cx(i), y(v), W - 2, 9.6, DAY[i] + ', level ' + words(v / r.den, r).replace(/[{}]/g, ' '), function () { put(i, v); }, 6); });
+      K.touch(st, { x: X0 + W * i + 0.500, y: 35, w: W - 1, h: 73, z: 11, dir: 'v', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -999 : d.did[i] ? lv(i) : -998; }, want: function (px, py) { return Math.max(r.bot * r.den, Math.min(r.up * r.den, Math.round((G - py) / U * r.den))); }, set: function (v) { X.wave += 1; put(i, v); X.draw(); st.changed(); } });
     });
     return {
       draw: function () {
         V0.set(X.step() < 2 ? '' : town(G, 2 + X.index * 2)); if (X.step() < 2) { V.set(''); return; }
         var s = earth(0, 100, G, 116), show = out || X.won(), i, k, v, ps, x, w, b, h = Math.abs(r.ans) / r.den * U - 0.500, end = lv(N - 1), last = cx(N - 1), help = (X.help || X.demo) && !X.solo && !show, off = r.t.findIndex(function (q, j) { return !d.did[j] || d.m[j] !== DIG.move(q, r); });
         // the ruler at the left
-        s += D.rect(0, 35, 12, 81, '#171c48'); for (k = -4 * r.den; k <= 2 * r.den; k++) { b = k % r.den === 0; s += D.line(b ? 8.800 : 10.400, y(k), 12, y(k), b ? WHITE : '#9aa3d8', b ? 0.7 : 0.4); if (b) s += K.txt(4.600, y(k) + 1.700, (k < 0 ? '−' : '') + Math.abs(k / r.den), 4.700, k ? WHITE : SUN); }
+        s += D.rect(0, 35, 12, 81, '#171c48'); for (k = r.bot * r.den; k <= r.up * r.den; k++) { b = k % r.den === 0; s += D.line(b ? 8.800 : 10.400, y(k), 12, y(k), b ? WHITE : '#9aa3d8', b ? 0.7 : 0.4); if (b) s += K.txt(4.600, y(k) + 1.700, (k < 0 ? '−' : '') + Math.abs(k / r.den), 4.700, k ? WHITE : SUN); }
         for (i = 0; i < N; i++) {
           v = lv(i); x = X0 + W * i; w = W; ps = lv(i - 1);
           if (v < 0) s += D.rect(x, G, w, y(v) - G, NIGHT) + D.rect(x, G, w, 2.500, '#000000', 0, 'opacity=".25"'); else if (v > 0) s += D.rect(x, y(v), w, G - y(v) + 0.200, '#6b4a5e');
-          for (k = -4; k <= 2; k++) s += D.line(x, y(k * r.den), x + w, y(k * r.den), '#ffffff', 0.200, 'opacity=".22"');
+          for (k = r.bot; k <= r.up; k++) s += D.line(x, y(k * r.den), x + w, y(k * r.den), '#ffffff', 0.200, 'opacity=".22"');
           // yesterday's level goes on as a dotted line
           s += D.line(x + 0.500, y(ps), x + w - 0.500, y(ps), SUN, 0.700, 'stroke-dasharray="1.200 1.600"');
           if (d.did[i] && v !== ps) s += D.arrow(x + 5, y(ps), x + 5, y(v), v < ps ? CORAL : MINT, 0.900);
@@ -140,10 +140,11 @@
   }
 
   function pipeScene(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 94, 3), out = false, U = 5, G = 41 + U * Math.max(0, r.hi), y = function (v) { return G - v * U; }, low = r.lo, high = r.hi, HX = 8, HY = 104, PX = 49, who = X.index % 5, first = r.a < r.b;
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 94, 3), out = false, U = 5 / r.k, TOP = Math.round(11 * r.k / r.s), G = 41 + U * Math.max(0, r.hi), y = function (v) { return G - v * U; }, low = r.lo, high = r.hi, HX = 8, HY = 104, PX = 49, who = X.index % 5, first = r.a < r.b;
     var tidy = function () { if (out) { out = false; X.say(X.askFor()); } }, put = function (l) { tidy(); if (l === d.l) return; sound(l > d.l ? 'tick' : 'pop'); d.l = l; d.moved = true; };
-    for (var j = 1; j <= 22; j++) (function (j) { K.hot(X, 'h' + j, HX + j * U / 2, HY, 9.6, 9.6, 'Pipe of ' + j / 2, function () { put(j); }, 6); })(j);
-    K.touch(st, { x: 1, y: HY - 9, w: 98, h: 20, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -1 : d.l; }, want: function (x) { return Math.max(1, Math.min(22, Math.round((x - HX) / U * 2))); }, set: function (v) { X.wave += 1; put(v); X.draw(); st.changed(); } });
+    for (var j = 1; j <= TOP; j++) (function (j) { K.hot(X, 'h' + j, HX + j * U * r.s, HY, 9.6, 9.6, 'Pipe of ' + j * r.s, function () { put(j); }, 6); })(j);
+    if (r.k > 1) [['less', '−', 80, -1], ['more', '+', 92, 1]].forEach(function (q) { X.key(q[0], q[1], q[2], 11, false, q[3] < 0 ? 'Pipe 1 shorter' : 'Pipe 1 longer', function () { put(Math.max(1, Math.min(TOP, d.l + q[3]))); }, 6, 111.500, 9.600); });   // a small picture needs a finer hand
+    K.touch(st, { x: 1, y: HY - 9, w: r.k > 1 ? 72 : 98, h: 20, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return out ? -1 : d.l; }, want: function (x) { return Math.max(1, Math.min(TOP, Math.round((x - HX) / U / r.s))); }, set: function (v) { X.wave += 1; put(v); X.draw(); st.changed(); } });
     // one of the two: a hole under the street or a lamp post above it. Their mouth is at the level
     var spot = function (x, v, k, mood, t) {
       var yy = y(v), s = v < 0 ? D.rect(x - 7, G, 14, yy + 9 - G, NIGHT, 0.5) + D.rect(x - 7, yy + 8.400, 14, 1, '#8e96c8') + person(x, yy + 8.600, 12, k, mood) : D.rect(x - 0.800, yy + 8.500, 1.600, G - yy - 8.500, '#8e96c8') + D.rect(x - 6, yy + 7.800, 12, 1.400, '#8e96c8', 0.5) + person(x, yy + 8, 12, k, mood), left = x < 49, tx = left ? x - 16 : x + 16;
@@ -151,11 +152,11 @@
     };
     return {
       draw: function () {
-        if (X.step() < 2) { V.set(''); return; } var s = town(G, 2 + X.index * 2) + earth(0, 100, G, 95) + D.rect(0, G - 0.400, 100, 1.400, MINT), show = out || X.won(), ok = d.l === r.ans, top = low + d.l / 2, i, k, L = d.l / 2, help = X.help || X.demo; s += D.text(94, G - 1.600, '0', 5, SUN, 'middle', '#171c48');
-        if (help) for (k = Math.ceil(Math.min(low, 0)); k <= Math.max(high, 0); k++) s += D.line(PX - 1.500, y(k), PX + 1.500, y(k), k ? WHITE : SUN, 0.6) + (k % 2 && k ? '' : K.txt(PX + 5, y(k) + 1.200, (k < 0 ? '−' : '') + Math.abs(k), 3.300, k ? WHITE : SUN));
+        if (X.step() < 2) { V.set(''); return; } var s = town(G, 2 + X.index * 2) + earth(0, 100, G, 95) + D.rect(0, G - 0.400, 100, 1.400, MINT), show = out || X.won(), ok = d.l === r.ans, top = low + d.l * r.s, i, k, L = d.l * r.s, help = X.help || X.demo; s += D.text(94, G - 1.600, '0', 5, SUN, 'middle', '#171c48');
+        if (help) for (k = Math.ceil(Math.min(low, 0) / r.k) * r.k; k <= Math.max(high, 0); k += r.k) s += D.line(PX - 1.500, y(k), PX + 1.500, y(k), k ? WHITE : SUN, 0.6) + (k / r.k % 2 && k ? '' : K.txt(PX + 5, y(k) + 1.200, (k < 0 ? '−' : '') + Math.abs(k), 3.300, k ? WHITE : SUN));
         s += spot(31, low, who, show ? (ok ? 'calm' : 'oh') : 'shy', words(low, r)) + spot(67, high, who + 2, show ? (ok ? 'calm' : 'oh') : 'shy', words(high, r));
         if (show) {
-          var a = y(low), b = y(top), c = '#ffb27a', px = function (p, w2) { return D.path(p, 'none', 'stroke="#8a4a2c" stroke-width="' + (w2 + 0.9) + '"') + D.path(p, 'none', 'stroke="' + c + '" stroke-width="' + w2 + '"'); }, pp = 'M35 ' + f2(a) + 'H' + (PX - 2) + 'Q' + PX + ' ' + f2(a) + ' ' + PX + ' ' + f2(a - Math.min(2, L * 2.500)) + 'V' + f2(b + Math.min(2, L * 2.500)) + 'Q' + PX + ' ' + f2(b) + ' ' + (PX + 2) + ' ' + f2(b) + 'H' + (ok ? 62.500 : 55), say = SECRET[who];
+          var a = y(low), b = y(top), c = '#ffb27a', px = function (p, w2) { return D.path(p, 'none', 'stroke="#8a4a2c" stroke-width="' + (w2 + 0.9) + '"') + D.path(p, 'none', 'stroke="' + c + '" stroke-width="' + w2 + '"'); }, pp = 'M35 ' + f2(a) + 'H' + (PX - 2) + 'Q' + PX + ' ' + f2(a) + ' ' + PX + ' ' + f2(a - Math.min(2, L * U / 2)) + 'V' + f2(b + Math.min(2, L * U / 2)) + 'Q' + PX + ' ' + f2(b) + ' ' + (PX + 2) + ' ' + f2(b) + 'H' + (ok ? 62.500 : 55), say = SECRET[who];
           s += px(pp, 2.400) + D.poly([[ok ? 62 : 55, b - 1.200], [ok ? 64.500 : 59, b - 3], [ok ? 64.500 : 59, b + 3], [ok ? 62 : 55, b + 1.200]], c, 'stroke="#8a4a2c" stroke-width=".6"');
           if (ok) s += bubble(30, y(low) - 13, say, [32, y(low) - 6], 3.500) + bubble(74, y(high) - 12, 'Me too.', [69, y(high) - 5], 3.700);
           else if (top > high && top >= 0) s += bubble(62, Math.max(29.500, b - 8), say.toUpperCase(), [58, b - 1], 3.800, SUN) + (r.a < 0 && r.b < 0 ? bubble(13, G - 6, 'Aww!', [10, G - 1]) : bubble(84, G - 6, 'Aww!', [81, G - 1]));
@@ -163,10 +164,10 @@
         }
         // the pipe in the yard, one step for every meter
         s += D.rect(0, 95.500, 100, 22, '#1d2356') + D.line(0, 95.500, 100, 95.500, '#8e96c8', 0.6); if (!show) { for (i = 0; i < L; i++) { k = Math.min(1, L - i); s += D.rect(HX + i * U, HY - 2.600 + (i % 2) * 0.400, k * U, 5.200 - (i % 2) * 0.800, i % 2 ? '#ff9a63' : '#ffb27a', 0.5, 'stroke="#8a4a2c" stroke-width=".4"'); } s += D.poly([[HX, HY - 2.600], [HX - 3, HY - 4.400], [HX - 3, HY + 4.400], [HX, HY + 2.600]], '#ffb27a', 'stroke="#8a4a2c" stroke-width=".5"') + D.rect(HX + L * U - 1, HY - 4, 4.200, 8, CORAL, 2, 'stroke="#ffffff" stroke-width=".7"') + (d.moved ? '' : D.path('M' + (HX + L * U + 6) + ' ' + (HY - 3) + 'l3 3 -3 3', 'none', 'stroke="#ffffff" stroke-width="1.300" class="k-glow"')); }
-        s += show ? K.txt(50, HY + 2, 'Pipe: ' + words(L, r), 5.500, WHITE) : D.rect(78, HY - 5, 19, 10, '#fffaf0', 2, 'stroke="' + CORAL + '" stroke-width=".7"') + K.txt(87.500, HY + 2.300, words(L, r), 6.400, '#1c1430'); V.set(s);
+        s += show ? K.txt(50, HY + 2, 'Pipe: ' + words(L, r), 5.500, WHITE) : D.rect(r.k > 1 ? 76.500 : 78, HY - (r.k > 1 ? 7.600 : 5), r.k > 1 ? 19.500 : 19, 10, '#fffaf0', 2, 'stroke="' + CORAL + '" stroke-width=".7"') + K.txt(r.k > 1 ? 86.200 : 87.500, HY + (r.k > 1 ? -0.300 : 2.300), words(L, r), 6.400, '#1c1430'); V.set(s);
       },
-      point: function () { if (out) return null; if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [HX + d.l * U / 2 + 3, HY + 4] : null; return d.l === r.ans ? null : [HX + r.ans * U / 2 + 2, HY + 4]; },
-      miss: function () { out = true; var top = low + d.l / 2, loud = top > high && top >= 0; X.say(loud ? (r.a < 0 ? 'The pipe sticks out. Now everybody knows.' : 'Way too high up. Now everybody knows.') : 'The secret got lost on the way.'); sound(loud ? 'toot' : 'thud'); fx.shake(st, loud ? 1.200 : 0.500); if (loud) fx.boom(st, 'ring', 58, Math.max(30, y(top)), { colors: [SUN], size: 2 }); X.later(6500, tidy); },
+      point: function () { if (out) return null; if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [HX + d.l * U * r.s + 3, HY + 4] : null; return d.l === r.ans ? null : [HX + r.ans * U * r.s + 2, HY + 4]; },
+      miss: function () { out = true; var top = low + d.l * r.s, loud = top > high && top >= 0; X.say(loud ? (r.a < 0 ? 'The pipe sticks out. Now everybody knows.' : 'Way too high up. Now everybody knows.') : 'The secret got lost on the way.'); sound(loud ? 'toot' : 'thud'); fx.shake(st, loud ? 1.200 : 0.500); if (loud) fx.boom(st, 'ring', 58, Math.max(30, y(top)), { colors: [SUN], size: 2 }); X.later(6500, tidy); },
       win: function () { X.say(['Psst. It worked.', 'Nobody else heard a thing.', 'Best talk they had all year.'][X.index % 3]); fx.boom(st, 'spark', 49, y((low + high) / 2), { n: 24, colors: [SUN, CORAL, '#ffffff'] }); if (X.solo) fx.finale(X, [CORAL, MINT, SUN, '#ffffff']); }
     };
   }

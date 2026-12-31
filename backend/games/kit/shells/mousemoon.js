@@ -7,10 +7,12 @@
      crank: [2, 3, 5], more: [1, 4]    2 3/5 lie there already. Crank in 1 4/5 more: 22 fifths.                trap: 14 more clicks
      crank: [3, 1, 4], less: [1, 3]    crank 1 3/4 back into the machine: 6 fourths stay.                      trap: 13 clicks back
      hop: [3, 2, 5]                Pip jumps 3 times, 2/5 of a mile each. Put the pillow where he lands: 6/5.  trap: 3 2/5
+                                   laid: true   the pillow lies at the trap already, the child mends it. laid: 'right': it lies right
+     hop: [3, 1, 2], whole: 2      each jump is 2 1/2 miles: 7 1/2.                                        trap: 3 × 2 × 1/2
      pot: [2, 1, 2], of: [1, 2]    a recipe of 2 1/2 cheeses, make 1/2 of it: melt 2 wholes and a half, then pull the ladder of 2 equal steps to fit: 5/4.
                                    trap: two halves in the pot, so half of that is 1/2
                                    words: ['full tank', 'burns']   the two words on the card, for another story
-   Limits: feed 1 to 6, cut 2 to 8. crank: bottoms 2 to 8, at most 45 slices. hop: up to 5 jumps, top + times x bottom at most 44. pot: up to 3 wholes and a part, shares up to fourths.
+   Limits: feed 1 to 6, cut 2 to 8. crank: bottoms 2 to 8, at most 45 slices. hop: up to 5 jumps, top + times x bottom at most 44, with whole (1 to 5) at most 44 small steps in all. pot: up to 3 wholes and a part, shares up to fourths.
    Round keys: one of the four above with its extras; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), badges (six emoji), sky ('deep', 'rose', 'teal' or 'gold'), rounds (3 to 6). */
 (function () {
@@ -115,7 +117,7 @@
             if (jam && n && !done) { var w = Math.ceil(n / d.d), q = Math.min(9, 40 / w); s += '<g class="' + (calm ? '' : 'k-pop') + '">' + D.rect(50 - w * (q + 1) - 3, 26.6, w * (q + 1) * 2 + 6, q * 2 + (n % d.d ? 3 : 8.400), 'rgba(20,12,50,.86)', 3, 'stroke="#ffd84d" stroke-width=".600"'); for (i = 0; i < w; i++) s += ghost(50 + (i - (w - 1) / 2) * (q + 1) * 2, 28 + q, q) + wheel(50 + (i - (w - 1) / 2) * (q + 1) * 2, 28 + q, q, d.d, Math.min(d.d, n - i * d.d)); if (n % d.d === 0) s += K.txt(50, 33.200 + q * 2, '= ' + n / d.d, 5, '#ffd84d'); s += '</g>'; }
             V.set(s + fans(X, 126));
           },
-          point: function () { if (!(X.teach >= 2 || X.help || X.teach >= 1 && !d.moved)) return null; if (X.help && !r.cut && d.d !== 1 && !sum()) return [9, 108]; for (var i = 0; i < r.n; i++) if (d.p[i] < (X.help ? d.d : 1)) return [at(i) + 3, 80]; return d.p.some(function (k) { return k > d.d; }) ? [69, 108] : null; },
+          point: function () { if (!X.help && !X.demo && !(X.teach >= 1 && !d.moved)) return null; if (X.help && !r.cut && d.d !== 1 && !sum()) return [9, 108]; for (var i = 0; i < r.n; i++) if (d.p[i] < (X.help ? d.d : 1)) return [at(i) + 3, 80]; return d.p.some(function (k) { return k > d.d; }) ? [69, 108] : null; },
           miss: function () { var n = sum(), full = d.p.filter(function (k) { return k === d.d; }).length; jam = true; fresh = -1; fx.shake(st, 0.7); fx.boom(st, 'smoke', 50, 60, { n: 14 }); X.say(n === d.d && r.n > 1 ? 'One cheese for ' + r.n + ' mice? They squabble!' : n < d.d ? 'Not even one whole cheese. Rumble, says a tummy.' : full ? 'Only ' + full + (full === 1 ? ' plate is' : ' plates are') + ' just right.' : 'No plate is just right yet.'); soon(X, 5600, function () { jam = false; }); },
           win: function () { ['piece', 'back', 'more', 'fewer'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); for (var i = 0; i < r.n; i++) fx.boom(st, 'spark', at(i), PY, { n: 12 }); X.say(['Munch! Nobody squabbles tonight.', 'So full they float.', 'Burp. That echoed off the Earth.', 'Dinner is served. All of it.', 'A feast! The moon has one more hole now.'][X.index % 5]); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#ffd84d', '#ff6b6b', '#8fe0ff']); }); }
         };
@@ -163,7 +165,7 @@
             if (over) for (i = 0; i < Math.min(16, n - r.ans); i++) s += wedge(62 + (i % 5) * 6.6 + (Math.floor(i / 5) % 2) * 2, 98.500 - Math.floor(i / 5) * 4.400, 1.15, (i * 53) % 50 - 25, calm ? '' : 'class="k-fall" style="animation-delay:' + (0.2 + i * 0.05).toFixed(2) + 's"');
             V.set(s + fans(X, 126));
           },
-          point: function () { if (!(X.teach >= 1 || X.help)) return null; var v = r.ans - d.n; return !v ? null : v >= r.d ? [89, 115] : v > 0 ? [64, 115] : v <= -r.d ? [16, 115] : [40, 115]; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [64, 115] : null; var v = r.ans - d.n; return !v ? null : v >= r.d ? [89, 115] : v > 0 ? [64, 115] : v <= -r.d ? [16, 115] : [40, 115]; },
           miss: function () { var v = d.n - r.ans; show = v > 0 ? 'over' : 'under'; if (v > 0) { X.later(300, function () { fx.shake(st, 1); sound('chop'); }); X.say(v > 2 ? 'Cheese avalanche! Where is Crumb?' : 'Oops, a slice on the head.'); } else X.say(d.n ? 'That is all? Crumb looks sad.' : 'All gone! Crumb got nothing.'); soon(X, 5600, function () { show = null; }); },
           win: function () { ['turn', 'click', 'unturn', 'unclick'].forEach(function (id) { st.sprites[id].hide(); }); fx.boom(st, 'spark', 74, 50, { n: 34 }); fx.punch(st, 74, 60, 1.05); X.say(['Just what Crumb ordered!', 'Yum. Not one slice too many.', 'The crank only squeaked twice.', 'Back in the machine. Squeeeak!', 'Crumb gives it five whiskers.'][X.index % 5]); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#ffd84d', '#ff6b6b', '#8fe0ff']); }); }
         };
@@ -172,18 +174,19 @@
     /* -------------------------------------------------------------- three jumps of two fifths */
     hop: {
       ground: 77,
-      read: function (o, no) { var q = o.hop; if (!Array.isArray(q) || !int(q[0], 2, 5) || !int(q[2], 2, 8) || !int(q[1], 1, q[2] - 1) || q[0] * q[2] + q[1] > 44) no('needs `hop`: [jumps, top, bottom], such as [3, 2, 5]'); return { kind: 'hop', t: q[0], a: q[1], d: q[2], ans: q[0] * q[1], trap: q[0] * q[2] + q[1], W: q[0] + 1 }; },
-      data: function () { return { n: 0 }; },
+      read: function (o, no) { var q = o.hop; if (!Array.isArray(q) || !int(q[0], 2, 5) || !int(q[2], 2, 8) || !int(q[1], 1, q[2] - 1) || q[0] * q[2] + q[1] > 44) no('needs `hop`: [jumps, top, bottom], such as [3, 2, 5]'); if (o.whole != null) { var A = o.whole * q[2] + q[1], W = Math.ceil(q[0] * A / q[2]) + 1; if (!int(o.whole, 1, 5) || W * q[2] > 44) no('needs `whole` from 1 to 5, and at most 44 small steps on the line'); return { kind: 'hopmixed', w: o.whole, top: q[1], t: q[0], a: A, d: q[2], ans: q[0] * A, trap: q[0] * o.whole * q[1], W: W, laid: o.laid || '' }; } return { laid: o.laid || '', kind: 'hop', t: q[0], a: q[1], d: q[2], ans: q[0] * q[1], trap: q[0] * q[2] + q[1], W: q[0] + 1 }; },
+      data: function (r, demo) { return { n: r.laid === 'right' && !demo ? r.ans : r.laid && !demo ? r.trap : 0 }; }, ready: function (r, d) { return d.moved || !!r.laid; },
       say: function () { return 'Slide the pillow to the spot where Pip will land.'; },
-      ask: function (r) { return 'Pip jumps ' + r.t + ' times. Each jump is {' + r.a + '/' + r.d + '} of a mile. Where does he land?'; },
+      one: function (r) { return r.w ? r.w + ' {' + r.top + '/' + r.d + '}' : '{' + r.a + '/' + r.d + '}'; },
+      ask: function (r) { return r.laid ? 'Crumb put the pillow down for ' + r.t + ' × ' + JOBS.hop.one(r) + '. Will Pip land on it?' : r.w ? 'Pip jumps ' + r.t + ' times, ' + JOBS.hop.one(r) + ' miles each. Where does he land?' : 'Pip jumps ' + r.t + ' times. Each jump is {' + r.a + '/' + r.d + '} of a mile. Where does he land?'; },
       action: 'Jump, Pip!',
-      win: function (r) { return r.t + ' jumps of ' + parts(r.a, r.d) + ' are ' + parts(r.ans, r.d) + ': {' + r.ans + '/' + r.d + '}' + (r.ans > r.d ? ', or ' + asMix(r.ans, r.d) + '.' : '.'); },
-      why: function (r) { return 'That is ' + r.t + ' whole miles and {' + r.a + '/' + r.d + '}. But every jump is only {' + r.a + '/' + r.d + '}!'; },
-      how: function (r) { return ['One jump is {' + r.a + '/' + r.d + '} of a mile: ' + r.a + (r.a === 1 ? ' small step.' : ' small steps.'), r.t + ' jumps like that. Put the pillow at the end.']; },
+      win: function (r) { return r.w ? r.t + ' × ' + JOBS.hop.one(r) + ' = ' + asMix(r.ans, r.d) + '. The ' + r.w + ' and the {' + r.top + '/' + r.d + '} both count ' + r.t + ' times.' : r.t + ' jumps of ' + parts(r.a, r.d) + ' are ' + parts(r.ans, r.d) + ': {' + r.ans + '/' + r.d + '}' + (r.ans > r.d ? ', or ' + asMix(r.ans, r.d) + '.' : '.'); },
+      why: function (r) { return r.w ? 'That is ' + r.t + ' × ' + r.w + ' × {' + r.top + '/' + r.d + '}. But ' + JOBS.hop.one(r) + ' is ' + r.w + ' AND {' + r.top + '/' + r.d + '}!' : 'That is ' + r.t + ' whole miles and {' + r.a + '/' + r.d + '}. But every jump is only {' + r.a + '/' + r.d + '}!'; },
+      how: function (r) { return [r.w ? 'One jump is ' + r.w + (r.w > 1 ? ' whole miles' : ' whole mile') + ' and {' + r.top + '/' + r.d + '} more.' : 'One jump is {' + r.a + '/' + r.d + '} of a mile: ' + r.a + (r.a === 1 ? ' small step.' : ' small steps.'), r.t + ' jumps like that. Put the pillow at the end.']; },
       lesson: function (r) { var l = [], i; for (i = 1; i <= r.t; i++) l.push(i * r.a); return ['Every jump is ' + r.a + (r.a === 1 ? ' step' : ' steps') + ' of {1/' + r.d + '}.', { at: Math.ceil(r.ans / 2), say: 'Count the jumps: ' + l.join(', ') + '.' }, { at: r.ans, say: r.t + ' × {' + r.a + '/' + r.d + '} = {' + r.ans + '/' + r.d + '}.' }]; },
-      steps: function (r, slip) { var v = slip ? r.trap : r.ans, o = []; if (Math.floor(v / 5)) o.push({ tap: 'far', times: Math.floor(v / 5) }); if (v % 5) o.push({ tap: 'on', times: v % 5 }); return o; },
+      steps: function (r, slip, demo) { var v = slip ? r.trap : r.ans, o = []; if (r.laid && !demo) { v -= r.laid === 'right' ? r.ans : r.trap; if (!v) return [{ tap: 'off' }, { tap: 'on' }]; var back = v < 0; v = Math.abs(v); if (v > 4) o.push({ tap: back ? 'near' : 'far', times: Math.floor(v / 5) }); if (v % 5) o.push({ tap: back ? 'off' : 'on', times: v % 5 }); return o; } if (Math.floor(v / 5)) o.push({ tap: 'far', times: Math.floor(v / 5) }); if (v % 5) o.push({ tap: 'on', times: v % 5 }); return o; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
-      tell: function (r, d) { return d.n === r.trap ? null : 'Pip lands at {' + r.ans + '/' + r.d + '}. Count ' + r.a + (r.a === 1 ? ' step' : ' steps') + ' for every jump.'; },
+      tell: function (r, d) { return d.n === r.trap ? null : r.w ? 'Every jump is ' + r.w + (r.w > 1 ? ' miles' : ' mile') + ' and {' + r.top + '/' + r.d + '}. He makes ' + r.t + ' of them.' : 'Pip lands at {' + r.ans + '/' + r.d + '}. Count ' + r.a + (r.a === 1 ? ' step' : ' steps') + ' for every jump.'; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, x0 = 7, u = 86 / (r.W * r.d), GY = 81, px = function (n) { return x0 + n * u; }, jumps = 0, fly = false, landed = '', live = function () { return X.started() && !X.won(); }, hi = Math.min(30, 17 + r.a * u * 0.6);
         var stop = function () { jumps = 0; fly = false; landed = ''; }, set = function (v) { d.n = v; d.moved = v > 0; stop(); sound(v % r.d ? 'tick' : 'pop'); }, by = function (k) { return function () { var v = Math.max(0, Math.min(r.W * r.d, d.n + k)); if (v === d.n) { sound('no'); return; } set(v); }; };
@@ -194,22 +197,22 @@
         var go = function (when, then) { stop(); var one = function () { if (jumps >= r.t) { fly = false; then(); X.draw(); return; } fly = true; sound('toot'); X.draw(); var a = px(jumps * r.a), b = px((jumps + 1) * r.a), mine = X.wave; fx.boom(st, 'dust', a, GY, { n: 8, colors: ['#ffe9a6', '#f6bd3a'] }); fx.fly(st, '', [a, GY - 10], [b, GY - 10], { html: svg('-9 -21 18 22', pip('yay', 'up')), size: 18, high: hi, ms: fx.calm ? 1 : 560, then: function () { if (mine !== X.wave) return; jumps += 1; fx.note(st, b, GY - 27, jumps, '#ffd84d'); when(90, one); } }); }; one(); };
         return {
           draw: function () {
-            var s = '', i, done = X.won(), calm = fx.calm, all = X.teach >= 2 || X.help || done, x, mx = px(jumps * r.a);
+            var s = '', i, done = X.won(), calm = fx.calm, all = X.demo || X.help || done, x, mx = px(jumps * r.a);
             // the order, and one jump drawn to scale
-            s += pad(27, 27, 46, 15) + K.txt(43.500, 38, r.t + ' ×', 9.5, INK) + D.frac(56, 33.800, r.a, r.d, 7, INK);
+            s += pad(27, 27, 46, 15) + (r.w ? K.txt(39, 38, r.t + ' ×', 9.5, INK) + K.txt(52.5, 38, r.w, 9.5, INK) + D.frac(60.5, 33.800, r.top, r.d, 7, INK) : K.txt(43.500, 38, r.t + ' ×', 9.5, INK) + D.frac(56, 33.800, r.a, r.d, 7, INK));
             // miles along the ground, cut in equal steps
             for (i = 0; i < r.W; i++) s += D.rect(px(i * r.d), GY, r.d * u, 5, i % 2 ? '#fff3c4' : '#ffe08a', 0) ; s += D.rect(x0, GY, r.W * r.d * u, 5, 'none', 0.6, 'stroke="#7a4a1a" stroke-width=".700"');
             for (i = 0; i <= r.W * r.d; i++) { x = px(i); s += D.line(x, GY, x, GY + (i % r.d ? 2.600 : 5), '#7a4a1a', i % r.d ? 0.350 : 0.800); if (i % r.d === 0) s += D.text(x, GY + 11.200, String(i / r.d), 5.200, INK, 'middle', '#ffe9a6'); } s += D.text(93, GY - 1.600, 'miles', 3.400, INK, 'end', '#ffe9a6');
             // the arcs: the first one always, the others while there is help. Jumps that are done stay on
-            for (i = 0; i < r.t; i++) { var on = i < jumps, a = px(i * r.a), b = px((i + 1) * r.a); if (on || i === 0 || all) s += D.path('M' + a + ' ' + (GY - 1) + 'Q' + (a + b) / 2 + ' ' + (GY - 1 - hi * 1.900) + ' ' + b + ' ' + (GY - 1), 'none', 'stroke="' + (on ? '#ff6b6b' : '#ffffff') + '" stroke-width="' + (on ? 1.100 : 0.700) + '"' + (on ? '' : ' stroke-dasharray="1.500 1.400" opacity=".800"')); }
+            for (i = 0; i < r.t; i++) { var on = i < jumps, a = px(i * r.a), b = px((i + 1) * r.a); if (on || (i === 0 && !r.w) || all) s += D.path('M' + a + ' ' + (GY - 1) + 'Q' + (a + b) / 2 + ' ' + (GY - 1 - hi * 1.900) + ' ' + b + ' ' + (GY - 1), 'none', 'stroke="' + (on ? '#ff6b6b' : '#ffffff') + '" stroke-width="' + (on ? 1.100 : 0.700) + '"' + (on ? '' : ' stroke-dasharray="1.500 1.400" opacity=".800"')); }
             // the pillow and its flag
             x = px(d.n); s += '<g class="' + (landed === 'soft' && !calm ? 'k-pop' : '') + '">' + D.path('M' + (x - 6.500) + ' ' + GY + 'q-1.500 -1.500 0 -3 -1.500 -2.500 1.500 -2.500 5 -1.500 10 0 3 0 1.500 2.500 1.500 1.500 0 3 -6.500 1.200 -13 0z', '#ff9ec4', 'stroke="#d8638f" stroke-width=".500"') + D.path('M' + (x - 4) + ' ' + (GY - 3.900) + 'q4 -1 8 0', 'none', 'stroke="#ffd9e8" stroke-width=".800"') + '</g>' + D.line(x, GY, x, GY + 5, '#d8434e', 1.200);
-            if (d.n && (X.teach >= 1 || X.help || done || landed)) s += pad(Math.max(1, Math.min(87, x - 6)), GY - 21, 12, 13, '#ffe9a6') + D.frac(Math.max(7, Math.min(93, x)), GY - 15, d.n, r.d, 4.600, INK);
+            if (d.n && (X.teach >= 1 || X.help || done || landed)) s += pad(Math.max(1, Math.min(87, x - 6)), GY - 21, 12, 13, '#ffe9a6') + (r.w ? (function (cx, w, a) { return (w ? K.txt(cx - (a ? 2.600 : 0), GY - 12.600, w, 6.600, INK) : '') + (a ? D.frac(cx + (w ? 2.200 : 0), GY - 15, a, r.d, 4.200, INK) : ''); })(Math.max(7, Math.min(93, x)), Math.floor(d.n / r.d), d.n % r.d) : D.frac(Math.max(7, Math.min(93, x)), GY - 15, d.n, r.d, 4.600, INK));
             if (!fly) s += '<g transform="translate(' + mx.toFixed(2) + ' ' + (GY - (landed === 'soft' ? 4 : 0.500)) + ')' + (landed === 'hard' ? ' rotate(82)' : '') + '">' + pip(landed === 'hard' ? 'wow' : landed === 'soft' ? 'yay' : 'happy', landed === 'soft' ? 'up' : '') + '</g>';
             if (landed === 'hard') s += D.pic('⭐', mx + 8, GY - 15, 4) + D.pic('⭐', mx + 14, GY - 17, 5);
             V.set(s + fans(X, 126));
           },
-          point: function () { if (!(X.teach >= 1 || X.help)) return null; var v = r.ans - d.n; return !v ? null : v >= 5 ? [88, 116] : v > 0 ? [64, 116] : v <= -5 ? [16, 116] : [40, 116]; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [64, 116] : null; var v = r.ans - d.n; return !v ? null : v >= 5 ? [88, 116] : v > 0 ? [64, 116] : v <= -5 ? [16, 116] : [40, 116]; },
           miss: function () { var far = Math.abs(d.n - r.ans) > r.d; X.say('Boing...'); go(function (ms, fn) { X.later(ms, fn); }, function () { landed = 'hard'; sound('chop'); fx.shake(st, 0.9); fx.boom(st, 'dust', px(r.ans) + 5, GY - 2, { n: 20, size: 1.3, colors: ['#ffe9a6', '#f6bd3a', '#ffffff'] }); X.say(far ? 'Splat! The pillow is way over there.' : 'Splat! So close to the pillow.'); soon(X, 5200, stop); }); },
           win: function () { ['near', 'off', 'on', 'far'].forEach(function (id) { st.sprites[id].hide(); }); go(function (ms, fn) { X.sk.after(ms, fn); }, function () { landed = 'soft'; sound('ding'); fx.boom(st, 'petal', px(r.ans), GY - 6, { n: 26, colors: ['#ffffff', '#ffd9e8', '#ff9ec4'] }); X.say(['Pomf! Right on the pillow.', 'Feathers everywhere. Worth it.', 'Pip bows. The Earth claps.', 'Perfect landing, tail and all.', 'Pip is the champion of the moon!'][X.index % 5]); if (X.index === X.total - 1) X.sk.after(600, function () { fx.finale(X, ['#ffd84d', '#ff9ec4', '#8fe0ff']); }); }); }
         };
@@ -234,8 +237,8 @@
       how: function (r) { return ['It takes ' + r.w + ' whole and {' + r.a + '/' + r.b + '}. Drop them in the pot.', { at: r.w + 1, say: 'The ladder has ' + r.y + ' equal steps. Pull it to the top of the cheese.' }]; },
       lesson: function (r) { return [mixed(r.w, r.a, r.b) + ' means ' + r.w + ' whole ' + (r.w === 1 ? 'cheese' : 'cheeses') + ' AND {' + r.a + '/' + r.b + '} more.', { at: r.w + 1, say: 'Now ' + r.y + ' equal steps must reach the top.' }, { at: r.w + 2, say: (r.x === 1 ? 'One step' : r.x + ' steps') + ' of ' + r.y + ' is ' + JOBS.pot.name(r.ans, r.u) + '.' }]; },
       steps: function (r, slip) { var o = slip ? [{ tap: 'part', times: r.w }] : [{ tap: 'whole', times: r.w }, { tap: 'part' }], v = slip ? r.trap : r.ans; o.push({ tap: 'up', times: v }); return o; },
-      check: function (r, d) { return d.w * r.u + d.h * r.piece === r.amount && d.m === r.ans; }, trap: function (r, d) { return d.w * r.u + d.h * r.piece === r.slipIn && d.m === r.trap; }, ready: function (r, d) { return d.w + d.h > 0 && d.m > 0; },
-      tell: function (r, d) { var v = d.w * r.u + d.h * r.piece; return v === r.slipIn ? null : v !== r.amount ? 'The card says ' + mixed(r.w, r.a, r.b) + '. The pot holds ' + JOBS.pot.name(v, r.u) + '.' : 'The cheese is right! Pull the ladder until ' + r.y + ' steps just reach the top.'; },
+      check: function (r, d) { return d.w * r.u + d.h * r.piece === r.amount && d.m === r.ans; }, trap: function (r, d) { return d.w * r.u + d.h * r.piece === r.slipIn && d.h > 0; }, ready: function (r, d) { return d.w + d.h > 0 && d.m > 0; },
+      tell: function (r, d) { var v = d.w * r.u + d.h * r.piece; return JOBS.pot.trap(r, d) ? null : v !== r.amount ? 'The card says ' + mixed(r.w, r.a, r.b) + '. The pot holds ' + JOBS.pot.name(v, r.u) + '.' : 'The cheese is right! Pull the ladder until ' + r.y + ' steps just reach the top.'; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, tx = 50, tw = 25, by = 93, th = 60, u = th / (r.H * r.u), cap = r.H * r.u, hist = [], dip = false, last = '', live = function () { return X.started() && !X.won(); }, amount = function () { return d.w * r.u + d.h * r.piece; };
         var add = function (f, v) { return function () { if (amount() + v > cap) { sound('no'); X.say('The pot is full!'); return; } d[f] += 1; hist.push(f); last = f; d.moved = true; dip = false; sound('chop'); fx.boom(st, 'splash', tx, by - amount() * u, { n: 16, colors: ['#ffd84d', '#ffb52e', '#fff3b0'] }); }; };
@@ -267,7 +270,7 @@
             if (last && !calm) s += wheel(tx, by - v * u - 3, 5, last === 'w' ? 1 : r.b, last === 'w' ? 1 : r.a, { more: 'class="k-fall"' });
             V.set(s + fans(X, 126));
           },
-          point: function () { if (!(X.teach >= 1 || X.help)) return null; if (d.w > r.w || d.h > 1) return [20, 114]; return d.w < r.w ? [21, 63] : d.h < 1 ? [21, 89] : d.m < r.ans ? [82, 115] : d.m > r.ans ? [52, 115] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [21, 63] : null; if (d.w > r.w || d.h > 1) return [20, 114]; return d.w < r.w ? [21, 63] : d.h < 1 ? [21, 89] : d.m < r.ans ? [82, 115] : d.m > r.ans ? [52, 115] : null; },
           miss: function () { var v = amount(); dip = true; last = ''; fx.boom(st, 'smoke', tx, by - v * u, { n: 10 }); X.say(v < r.amount ? 'Clonk. The cracker hit the bottom of the pot!' : v > r.amount ? 'Blub! Way too much cheese in there.' : 'The cheese is right. But the steps do not fit yet.'); if (v < r.amount) X.later(300, function () { sound('chop'); }); soon(X, 5600, function () { dip = false; }); },
           win: function () { ['whole', 'part', 'back', 'up', 'down'].forEach(function (id) { st.sprites[id].hide(); }); fx.boom(st, 'splash', tx, by - d.m * u, { n: 40, size: 1.3, colors: ['#ffd84d', '#ffb52e', '#fff3b0'] }); X.say(['Dip, drip, yum!', 'Crumb licks the ladder too.', 'The best fondue on the moon.', 'Not one drop over.', 'Even the Earth smells it!'][X.index % 5]); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#ffd84d', '#ff6b6b', '#8fe0ff']); }); }
         };
@@ -281,12 +284,12 @@
     return K.build('mousemoon', spec, {
       picks: ['🚀', '⭐', '🍓', '🪐', '🌶', '🎈'], pickKey: 'badges', pickLabel: 'A badge for the space suit', lines: ['Pick a badge for the space suit!', 'Take 3 bites of the moon!'], intro: 'Pick a badge. Then take 3 bites!', host: '🐭', hostLabel: 'Captain Crumb', emoji: '🧀', done: 'Mission yum!', last: 'Last one. You can do it!', askSize: 4.2, cheerAt: [50, 32],
       read: function (o, name) { var job = jobOf(o), r = JOBS[job].read(o, function (m) { fail('mousemoon', name + ' ' + m); }); r.job = job; return r; },
-      data: function (G) { return J(G).data(G.r); }, say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), how: via('how'), lesson: via('lesson'),
-      tell: function (G, d) { return J(G).tell(G.r, d); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
+      data: function (G) { return J(G).data(G.r, G.demo); }, say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), how: via('how'), lesson: via('lesson'),
+      tell: function (G, d) { return J(G).tell(G.r, d); }, steps: function (G, slip) { return J(G).steps(G.r, slip, G.demo); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready ? JOBS[r.job].ready(r, d) : d.moved; },
-      scene: function (X) {
+      scene: function (X) { if ((X.r.laid) && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); });
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), n = 0, bite = function () { return svg('0 0 60 60', wheel(30, 30, 27, 3, 3, { from: n }) + (n ? '' : '') + mouse(30, 59, 1.7, ['happy', 'chew', 'chew', 'yay'][n], { suit: SUITS[X.memo.kind], badge: X.pick(), arms: n === 3 ? 'up' : '' })); };
-        X.play({ html: bite(), w: 58, h: 58, x: 50, y: 62, label: 'A cheese', hand: [66, 50], onTap: function (k, sp) { n = k; sp.set({ html: bite(), w: 58, h: 58 }); fx.boom(st, 'dust', 50, 52, { n: 16, colors: ['#ffd84d', '#fff3b0', '#f0a22e'] }); } });
+        var toy = function () { return '<div style="pointer-events:none;width:100%;height:100%">' + bite() + '</div>'; }; X.play({ html: toy(), w: 58, h: 58, x: 50, y: 62, label: 'A cheese', hand: [66, 50], onTap: function (k, sp) { n = k; sp.set({ html: toy(), w: 58, h: 58 }); fx.boom(st, 'dust', 50, 52, { n: 16, colors: ['#ffd84d', '#fff3b0', '#f0a22e'] }); } });
         var H = JOBS[X.r.job].scene(X, V), draw = H.draw; H.draw = function () { if (X.started()) draw(); else V.set(X.step() === 0 ? P.at(21, 34, 0.970, wheel(30, 30, 27, 3, 3, { from: 0 }) + mouse(30, 59, 1.7, 'happy', { suit: SUITS[X.memo.kind], badge: X.pick() })) : ''); }; H.begin = function () { X.draw(); }; return H;
       }
     });

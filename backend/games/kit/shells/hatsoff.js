@@ -3,7 +3,7 @@
    are worth ONE hat of the next size. The child pushes each door up, one step for each hat (0 to 9), and the doors write the answer on the board under the sum. Then it is played out,
    from the right: a door too low, and hats go BONK and fly off. A door too high, and a pigeon moves in.
      kind: 'plus', a: 4576, b: 2851       hats rain down: a and then b. Ten in one place pop into one big hat next door. trap: that hat is forgotten everywhere, 6,327
-                                          done: true, also for 'minus': the goat has set the doors already, with just that mistake. The child mends them
+                                          done: true, also for 'minus': the goat has set the doors already, with just that mistake. The child mends them. done: 'right': all doors are right
      kind: 'minus', a: 6004, b: 1958      the goat eats b of the a hats. Somebody has too few: a bigger hat is opened. trap: a 0 that gets ten and gives one on keeps ten, 4,156
      kind: 'lend', a: 4003                only the opening: the mouse needs ten more, how many has everybody then? 3, 9, 9 (and 13). The ones may not be 9, the tens must be 0. trap: 3, 10, 10
    Numbers: 100 to 99,999, answers too. In 'minus' the trap must differ from the answer: some 0 must lend.
@@ -161,13 +161,13 @@
         var no = function (t) { fail('hatsoff', name + ' ' + t); }, k = o.kind, whole = function (v) { return typeof v === 'number' && v % 1 === 0 && v > 0 && v < 100000; }; if (!KIND[k]) no('needs `kind`: plus, minus or lend'); if (!whole(o.a) || o.a < 100 || (k !== 'lend' && !whole(o.b))) no('needs `a` (100 to 99999)' + (k === 'lend' ? '' : ' and `b`'));
         var r = { kind: k, a: o.a, b: k === 'lend' ? 0 : o.b }; r.sum = k === 'plus' ? r.a + r.b : r.a - r.b; if (r.sum < 1 || r.sum > 99999) no('has an answer below 1 or over 99,999'); r.w = String(Math.max(r.a, r.sum)).length; r.A = digits(r.a, r.w); r.B = k === 'lend' ? null : digits(r.b, r.w);
         if (k === 'lend') { if (r.A[0] > 8 || r.A[1] !== 0 || r.A.slice(1, -1).some(function (v) { return v; })) no('needs a number like 4003: zeros between the first and the last digit'); r.B = digits(0, r.w); r.D = r.A.slice(); r.D[0] += 10; for (var i = 1; i < r.w - 1; i++) r.D[i] = 9; r.D[r.w - 1] -= 1; } else r.D = digits(r.sum, r.w);
-        r.T = slip(r); if (same(r, r.T, r.D)) no('has nothing to ' + (k === 'plus' ? 'carry' : 'open across a 0')); r.done = !!o.done && k !== 'lend'; return r;
+        r.T = slip(r); if (same(r, r.T, r.D)) no('has nothing to ' + (k === 'plus' ? 'carry' : 'open across a 0')); r.done = k !== 'lend' && o.done || ''; r.S = r.done === 'right' ? r.D : r.T; return r;
       },
-      data: function (G) { return { n: G.r.A.map(function (v, i) { return G.r.done && !G.demo ? G.r.T[i] || 0 : 0; }) }; }, like: function (r) { return r.kind; },
+      data: function (G) { return { n: G.r.A.map(function (v, i) { return G.r.done && !G.demo ? G.r.S[i] || 0 : 0; }) }; }, like: function (r) { return r.kind; },
       say: on('say'), ask: on('ask'), action: on('action'), win: on('win'), why: on('why'), how: on('how'), lesson: on('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); },
-      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i, k; if (r.done && !G.demo) { if (bad) return Array(11).join('x').split('').map(function () { return { tap: 'd0' }; }).slice(0, 10); for (i = 0; i < r.w; i++) for (k = ((l[i] || 0) - (r.T[i] || 0) + 10) % 10; k > 0; k--) out.push({ tap: 'd' + i }); return out; } if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
-      check: function (r, d) { return same(r, d.n, r.D); }, trap: function (r, d) { return same(r, d.n, r.T); }, ready: function (r, d) { return d.moved; },
-      scene: function (X) {
+      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i, k; if (r.done && !G.demo) { for (i = 0; i < r.w; i++) for (k = ((l[i] || 0) - (r.S[i] || 0) + 10) % 10; k > 0; k--) out.push({ tap: 'd' + i }); if (!out.length) for (k = 0; k < 10; k++) out.push({ tap: 'd0' }); return out; } if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
+      check: function (r, d) { return same(r, d.n, r.D); }, trap: function (r, d) { return same(r, d.n, r.T); }, ready: function (r, d) { return d.moved || !!r.done; },
+      scene: function (X) { if ((X.r.done) && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); });
         var n = 0, E = play(X);
         // the warm-up: a goat, three taps, three hats
         var toy = function () { return '<svg viewBox="-30 -34 60 62" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + goat(-3, 24, 2.7, n > 0 && n < 3, n) + (n === 3 ? '<g transform="translate(13 -21) scale(2)">' + hat(0, 0, 4, 4) + '</g>' : '') + [0, 1, 2].slice(n).map(function (k) { return '<g transform="translate(' + (18 + (k % 2) * 6) + ' ' + (26 - k * 6) + ') scale(1.700)">' + hat(0, 0, k) + '</g>'; }).join('') + '</svg>'; };

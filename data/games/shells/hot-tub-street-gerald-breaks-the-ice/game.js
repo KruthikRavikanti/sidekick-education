@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { job: "split", homes: [13, 4, 20, 5, 19, 5, 21, 19], axis: [2, 23], from: 21.5, dark: true, ask: "Two clusters and one outlier. Break the ice on both sides of it." },
       { job: "split", homes: [11, 1, 10, 20, 11, 12, 10], axis: [0, 22], from: 20.5, dark: true, ask: "Two outliers on this list. Let both of them float off." },
-      { job: "split", homes: [18, 10, 2, 9, 19, 9, 17, 10], axis: [0, 21], from: 19.5, dark: true, ask: "One outlier, two clusters. Break the ice at every long empty stretch." }] }
+      { job: "split", homes: [18, 10, 3, 11, 19, 2, 10, 18, 3], axis: [0, 21], from: 19.5, dark: true, ask: "Any outlier on this list? Break the ice at every long empty stretch." }] }
   ],
   spares: [
     { job: "split", homes: [2, 11, 12, 12, 13, 14, 15], axis: [0, 17], from: 15.5, ask: "The outlier wants some peace. Break the ice and let it float off." },

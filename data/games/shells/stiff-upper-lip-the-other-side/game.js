@@ -12,14 +12,16 @@ Sidekick.game(Sidekick.shell({
     { kind: "bar", at: -2, one: 7 },
     { kind: "bar", at: 3, one: -6, hint: "This end is on the same side as place 1. Does the bar change its mind halfway?" },
     { kind: "bar", at: -3, one: -5, tag: "negative_times_negative_is_negative", hint: "Place 1 goes down. So what does the other side do?" },
-    { kind: "bar", at: -4, one: 2.5, hint: "First up or down. Then four times two and a half." },
+    { kind: "bar", at: -6, one: 7, hint: "First up or down. Then six times seven." },
     { alt: [
       { kind: "bar", at: -3, one: 8 },
       { kind: "bar", at: 4, one: -5 },
-      { kind: "bar", at: -4, one: 3 }
+      { kind: "bar", at: -3, one: -6, tag: "negative_times_negative_is_negative" }
     ] }
   ],
   spares: [
+    { kind: "bar", at: -4, one: 2.5, hint: "First up or down. Then four times two and a half." },
+    { kind: "bar", at: 5, one: -8, hint: "First up or down. Then five times eight." },
     { kind: "bar", at: -3, one: 7 },
     { kind: "bar", at: -2, one: 8 },
     { kind: "bar", at: 2, one: -11 },

@@ -6,7 +6,10 @@ from backend.games.mistakes import rule
 
 def _sum(w):
     """(a, sign, b) when the problem is one sum or one take away with two whole numbers under 20, else None."""
-    text = re.sub(r'\bmake (?:a )?(?:10|ten)\b(?: first)?(?: to (?:add|help|find))?', ' ', w.text)
+    text = re.sub(r'^(?:what is )?(\d+) plus (\d+)', r'\1 + \2', re.sub(r'^add (\d+) and (\d+)', r'\1 + \2', w.text))
+    for first in (re.match(r'(\d+) ?\+ ?(\d+) ?=.*[?_]', text),):   # 7 + 8 = 7 + 3 + ___ = ___ : the last blank is the sum
+        if first and w.right == int(first[1]) + int(first[2]) and (text.count('=') > 1 or re.search(rf'what is {first[1]} ?\+ ?{first[2]}\b', text)): return int(first[1]), '+', int(first[2])
+    text = re.sub(r'\bmake (?:a )?(?:10|ten)\b(?: first)?(?: to (?:add|help|find))?', ' ', text)
     if len(re.findall(r'\d+', text)) not in (2, 3): return None
     found = re.fullmatch(r'\D*?(\d+) ?([+-]) ?(\d+)(?: ?=? ?[?_.]*)?\s*', text)
     if found: return int(found[1]), found[2], int(found[3])
@@ -41,10 +44,11 @@ def _(w):
 def _(w):
     blank = re.search(r'(?<!\d)([6-9]) ?\+ ?([2-9]) ?= ?10 ?\+ ?(?:[?_]|$)', w.text)
     parts = re.search(r'(?<!\d)([6-9]) ?\+ ?([2-9]) ?= ?\1 ?\+ ?([1-4]) ?\+ ?(?:[?_]|$)', w.text)
-    if parts: return int(parts[1]) + int(parts[3]) == 10 and w.says(int(parts[2]))
-    if blank: return int(blank[1]) + int(blank[2]) > 11 and w.says(int(blank[2]))
+    whole = _sum(w); whole = whole if whole and w.right == whole[0] + whole[2] else None
+    if parts and not whole: return int(parts[1]) + int(parts[3]) == 10 and w.says(int(parts[2]))
+    if blank and not whole: return int(blank[1]) + int(blank[2]) > 11 and w.says(int(blank[2]))
     q = _sum(w)
-    return bool(q) and q[1] == '+' and 6 <= q[0] <= 9 and 2 <= q[2] <= 9 and q[0] + q[2] > 10 and 10 + q[2] != 2 * q[0] and w.says(10 + q[2])
+    return bool(q) and q[1] == '+' and 6 <= q[0] <= 8 and 2 <= q[2] <= 9 and q[0] + q[2] > 10 and 10 + q[2] != 2 * q[0] and w.says(10 + q[2])
 
 
 @rule('stops_at_ten')

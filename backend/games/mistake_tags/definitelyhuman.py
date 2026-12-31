@@ -13,6 +13,7 @@ def _points(text): return [(F(x), F(y)) for x, y in re.findall(_POINT, text)]
 @rule('ignores_the_outlier')
 def _(w):
     there, told = _points(w.text), _points(w.answer)
+    if 'outlier' in w.text and not there and re.search(r'\b(?:one (?:dot |point |of them )?(?:does not|doesn\'t|is far|lies far))\b', w.text): return bool(re.search(_NONE, w.words) and re.search(r'^\s*yes\b', w.answer.casefold()))   # nine follow the pattern and one does not
     if 'outlier' not in w.text or len(there) < 4 or len(told) != 1 or told[0] not in there: return False
     return not re.search(rf'\bis (?:the point )?{_POINT}', w.text) and bool(re.search(_NONE, w.words))
 
@@ -21,7 +22,7 @@ def _(w):
 def _(w):
     if 'outlier' not in w.text: return False
     there, told, said = _points(w.text), _points(w.answer), _points(w.kid)
-    claim = re.search(rf'(?:the point |point )?{_POINT} is (?:an|the) outlier', w.text)   # true or false: (10, 100) is an outlier. It is the highest dot, on the line of the others
+    claim = re.search(rf'(?:the point |point )?{_POINT} is (?:an|the) outlier', re.sub(rf'\bis (?:the point |point )?({_POINT}) (an|the) outlier', r'\1 is \4 outlier', w.text))   # true or false: (10, 100) is an outlier. It is the highest dot, on the line of the others
     if claim: q = F(claim[1]), F(claim[2]); return bool(w.yes and re.search(r'^\s*(?:no|false|not)\b', w.answer.casefold())) and len(there) > 2 and all(q[1] > p[1] for p in there if p != q)
     no = bool(re.search(r'^\s*(?:no\b|none\b|there (?:is|are) (?:no|none|not)\b|false\b)', w.answer.casefold()))
     if len(there) < 4:   # is the biggest always one?

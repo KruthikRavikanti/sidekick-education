@@ -63,6 +63,18 @@
      "child": "no",
      "answer": "Yes, for example the mean of 1 and 3 is 2",
      "check": ""
+    },
+    {
+     "problem": "The mean number of pets in 6 homes is 1.5. True or false: this mean is possible.",
+     "child": "false",
+     "answer": "true",
+     "check": ""
+    },
+    {
+     "problem": "A class has a mean of 2.4 books each. Lee says that must be a mistake, because nobody can have 2.4 books. Is Lee right?",
+     "child": "yes",
+     "answer": "no",
+     "check": ""
     }
    ]
   }
@@ -131,6 +143,12 @@
      "child": "15 km",
      "answer": "5 km",
      "check": ""
+    },
+    {
+     "problem": "Four friends found 11, 5, 8 and 12 shells. They share them so everyone has the same number. How many does each friend get?",
+     "child": "36",
+     "answer": "9",
+     "check": "36 ÷ 4 = 9"
     }
    ]
   }
