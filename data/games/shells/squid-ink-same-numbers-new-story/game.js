@@ -25,7 +25,7 @@ Sidekick.game(Sidekick.shell({
     { job: "share", bottles: 5, part: 2, ask: "{1/2} bottle of ink is left for 5 thirsty squids. How much for each?" },
     { job: "share", bottles: 3, part: 5, ask: "{1/5} bottle of ink is left for 3 thirsty squids. How much for each?" },
     { job: "bring", bottles: 2, part: 5, ask: "2 squids come in. Each one brings {1/5} bottle. How much ink is that?" },
-    { job: "bring", bottles: 5, part: 6, ask: "5 squids come in. Each one brings {1/6} bottle. How much ink is that?" },
+    { job: "bring", bottles: 3, part: 4, ask: "3 squids come in. Each one brings {1/4} bottle. How much ink is that?" },
     { job: "spill", bottles: 2, part: 6, ask: "2 bottles stood here. Then {1/6} bottle got spilled. How much ink now?" },
     { job: "spill", bottles: 4, part: 3, ask: "4 bottles stood here. Then {1/3} bottle got spilled. How much ink now?" }
   ],

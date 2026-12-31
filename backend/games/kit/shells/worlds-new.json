@@ -6491,6 +6491,109 @@
    }
   }
  },
+ "napcat": {
+  "name": "Cat on the Keyboard",
+  "oneLine": "Steve the cat keeps a nap diary: build a cat tree with one bed for each day, or order a box for the middle half.",
+  "actions": [
+   "build",
+   "slide",
+   "order",
+   "find"
+  ],
+  "models": [
+   "dot-plot",
+   "box-plot",
+   "number-line"
+  ],
+  "topics": [
+   "statistics",
+   "data-graphs"
+  ],
+  "numbers": [
+   "to-100",
+   "decimals"
+  ],
+  "places": [
+   "home",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Steve the cat",
+   "a raccoon",
+   "a boss who gets emails"
+  ],
+  "things": [
+   "cat tree",
+   "cat bed",
+   "laptop",
+   "diary page",
+   "cardboard box",
+   "clip",
+   "very long cat"
+  ],
+  "shows": "Every piece of data gets its own dot, and the median and the quartiles come from data in order.",
+  "bestFor": "making a dot plot or a box plot from a list",
+  "notFor": "histograms, even lists of data, over 11 numbers, numbers below 0",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "tree": {
+    "does": "Pull up posts over a number line until there is one bed for each day: a dot plot.",
+    "keys": [
+     "kind",
+     "days",
+     "what",
+     "step"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-20",
+     "decimals"
+    ]
+   },
+   "box": {
+    "does": "Stroke a row of naps into order and clip on Q1, the median and Q3: a box plot folds itself.",
+    "keys": [
+     "kind",
+     "naps"
+    ],
+    "actions": [
+     "order",
+     "find"
+    ],
+    "models": [
+     "box-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "nestinggrannies": {
   "name": "Nesting Grannies",
   "oneLine": "Grannies pop open like nesting dolls and the same number hops out of each, so everybody needs a seat at tea.",

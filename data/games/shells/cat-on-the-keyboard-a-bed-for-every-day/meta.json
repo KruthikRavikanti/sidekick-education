@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.B.4-1",
+  "title": "Cat on the Keyboard: A Bed for Every Day",
+  "emoji": "🐈",
+  "premise": "Steve never uses a bed twice. Build a cat tree with a bed for each day, or he sleeps on your keyboard.",
+  "idea": "The cat's diary says how many naps he took on each day. The child pulls the posts of a cat tree up over a number line, one bed for each day above its number, and that is a dot plot. Then the week plays: every day the cat takes a new bed. If a number that comes three times got only one bed, he lies down on the keyboard on the other days and your boss gets an email.",
+  "author": "Claude (shell)",
+  "shell": "napcat",
+  "mistake": "one_dot_for_each_number"
+}

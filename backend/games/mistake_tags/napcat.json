@@ -1,0 +1,61 @@
+{
+ "6.SP.B.4-1": [
+  {
+   "id": "uneven_number_line",
+   "about": "Numbers nobody has keep their place on the line",
+   "belief": "Leaves a number out of the line when nobody has it, so 4 and 6 stand next to each other",
+   "from": "skill map",
+   "game": "track-meet-dot-plot-photo",
+   "seenIn": "drawing",
+   "comesFrom": "2.MD.B.6-1",
+   "comesFromWhy": "A number line has equal steps, also where no dot is needed."
+  },
+  {
+   "id": "one_dot_for_each_number",
+   "about": "Every piece of data gets its own dot",
+   "belief": "Draws one dot for each different number, so 4, 4, 4 gets one dot over the 4",
+   "from": "picked by hand",
+   "newWorld": "Cat on the Keyboard",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.D.9-2",
+   "comesFromWhy": "A line plot in grade 2 is the first time that every measured thing gets its own mark.",
+   "examples": [
+    { "problem": "Make a dot plot for 2, 3, 3, 4, 4, 4, 6. How many dots does it have?", "child": "4", "answer": "7", "check": "" },
+    { "problem": "The scores are 3, 9, 6, 7, 9, 3 and 2. Make the dot plot.", "child": "1 at 2, 1 at 3, 1 at 6, 1 at 7, 1 at 9", "answer": "1 at 2, 2 at 3, 1 at 6, 1 at 7, 2 at 9", "check": "" },
+    { "problem": "Ben read 5, 8, 8, 6, 8, 5 pages. How many dots go above 8 on a dot plot?", "child": "1", "answer": "3", "check": "" }
+   ]
+  }
+ ],
+ "6.SP.B.4-3": [
+  {
+   "id": "box_from_min_to_max",
+   "about": "The box holds only the middle half",
+   "belief": "Draws the box around all the data, from the smallest to the biggest number",
+   "from": "skill map",
+   "game": "track-meet-box-of-runners",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "It is about this very skill: what the box in a box plot is for.",
+   "examples": [
+    { "problem": "In a box plot, what does the box go between?", "child": "the min and the max", "answer": "Q1 and Q3", "check": "" },
+    { "problem": "Data: 2, 4, 5, 7, 8, 10, 12. Where does the box start and end?", "child": "2 and 12", "answer": "4 and 10", "check": "" },
+    { "problem": "Which numbers are the two sides of the box in a box plot?", "child": "smallest and biggest", "answer": "Q1 and Q3", "check": "" }
+   ]
+  },
+  {
+   "id": "middle_of_the_messy_list",
+   "about": "Put the numbers in order before you find the middle",
+   "belief": "Takes the number in the middle of the list as it is written, without putting it in order",
+   "from": "skill map, another skill",
+   "newWorld": "Cat on the Keyboard",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Putting numbers in order is not the problem. Knowing that the median needs it is new here.",
+   "examples": [
+    { "problem": "Find the median of 20, 5, 30, 10, 45, 15, 25 for a box plot.", "child": "10", "answer": "20", "check": "" },
+    { "problem": "What is the median? 9, 3, 12, 4, 7", "child": "12", "answer": "7", "check": "" },
+    { "problem": "Find the five-number summary of 8, 2, 10, 4, 12, 7, 5.", "child": "Min 8, Q1 2, median 4, Q3 7, max 5", "answer": "Min 2, Q1 4, median 7, Q3 10, max 12", "check": "" }
+   ]
+  }
+ ]
+}

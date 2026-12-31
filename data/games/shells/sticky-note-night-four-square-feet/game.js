@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
-    { kind: "order", n: 6, unit: "foot", thing: "bed" },
+    { kind: "order", n: 6, unit: "foot", thing: "door" },
     { kind: "order", n: 5, unit: "cm", thing: "phone" },
     { kind: "side", n: 5, unit: "inch", thing: "laptop" },
     { kind: "side", n: 6, unit: "inch", thing: "book" }

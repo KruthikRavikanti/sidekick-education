@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.B.4-3",
+  "title": "Cat on the Keyboard: A Box That Fits",
+  "emoji": "📦",
+  "premise": "Steve wants a box for the middle half of his naps. Clip on three naps, and it folds itself.",
+  "idea": "Every nap in the cat's diary is a cat as long as the nap. The child strokes the row so it stands in order, clips Q1, the median and Q3 onto naps, and a cardboard box folds itself over a number line: a box plot with a cat in it. If the clips go on the middle of the messy row, the strings cross, the box folds inside out and Steve is tangled up in it.",
+  "author": "Claude (shell)",
+  "shell": "napcat",
+  "mistake": "middle_of_the_messy_list"
+}
