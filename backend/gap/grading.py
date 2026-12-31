@@ -97,7 +97,14 @@ def _solve_question(question: str) -> Fraction | None:
     return solved[0] if solved and len(solved) == 1 else None
 
 
+def undashed(answer: str) -> str:
+    """An answer with a mixed number written with a dash, "1-1/2", as 1 1/2. Only for answers: in a question the dash takes away."""
+    found = re.fullmatch(r"(\s*-?\d+)-(\d+)/(\d+)(?![\d./])(.*)", answer, re.S)
+    return f"{found[1]} {found[2]}/{found[3]}{found[4]}" if found and int(found[2]) < int(found[3]) else answer
+
+
 def split_quantity(value: str) -> tuple[Fraction | None, str | None]:
+    value = undashed(value)
     match = re.fullmatch(r"\s*([\d.\s+*/()\-−×÷]+?)\s*([A-Za-z°²³%]+)?\s*", value)
     if not match:
         return None, None
@@ -169,6 +176,7 @@ def grade_spec(spec: dict, response: Any) -> GradeDecision:
             correct = all(results)
         else:
             text = str(response.get("value", "")) if isinstance(response, dict) else str(response)
+            text = undashed(text)
             actual, actual_unit = split_quantity(text)
             target = rational(spec.get("exactFraction"))
             if actual is None or target is None:

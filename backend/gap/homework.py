@@ -479,13 +479,31 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
 
 
 def _numbers(review: WorkCheck, problem):
-    """Three plain numbers, or None for each that is not one (units aside): the reader's own answer, the child's answer
-    as the page was first read, and the child's answer as the reader sees it on the page now."""
+    """Three plain numbers, each with the word after it if there is one, or (None, None) for each that is not one: the
+    reader's own answer, the child's answer as the page was first read, and the child's answer as the reader sees it on
+    the page now."""
     work = problem.get("student_work", {})
     if work.get("selected_choice", {}).get("text"):
-        return None, None, None
-    number = lambda text: split_quantity(text or "")[0]
-    return number(review.own_answer), number(work.get("final_answer", {}).get("text")), number(review.seen_answer)
+        return (None, None), (None, None), (None, None)
+    return tuple(split_quantity(text or "") for text in (review.own_answer, work.get("final_answer", {}).get("text"), review.seen_answer))
+
+
+# Words that change how much the number before them is worth, or which time it is.
+WORTH = re.compile(r"ones?|tens?|hundreds?|thousands?|millions?|tenths?|hundredths?|thousandths?|half|halves|thirds?|fourths?|quarters?|fifths?|sixths?|eighths?|dozens?|pairs?|%|percent|am|pm")
+
+
+def _numbers_can_decide(own, child) -> bool:
+    """Whether the two numbers may be compared without the words after them. "7 tens" is not "7 hundreds", and 2 feet is
+    24 inches, so with two different words only the reader can tell. A unit the child left off, or added to the same
+    number, changes nothing."""
+    (value, word), (childs_value, childs_word) = own, child
+    if value is None or childs_value is None:
+        return False
+    if word == childs_word:
+        return True
+    if any(WORTH.fullmatch(each or "") for each in (word, childs_word)) or (word and childs_word):
+        return False
+    return childs_word is None or value == childs_value
 
 
 def _in_doubt(problem) -> bool:
@@ -515,7 +533,8 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
     wrong: it is only right or not checked.
 
     When the problem has one right answer and both answers are plain numbers, the numbers decide: a different number is
-    never called right, and the same number is right unless the page asks for one form of it. A problem with many right
+    never called right, and the same number is right unless the page asks for one form of it. Two numbers with different
+    words after them ("7 tens" and "7 hundreds") are left to the reader. A problem with many right
     answers ("a number between 3 and 5") is left to the reader. The child's number is what is on the page: when the first
     reading was unsure, the check's own look at the photo settles it, and when two sure readings disagree and the verdict
     hangs on which one is right, nobody is told anything. The verdict carries a short label of how it was reached, for the log."""
@@ -530,13 +549,13 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
         return unchecked(review.explanation or "The answer could not be read.", "cannot_read")
     verdict, how, doubt = review.verdict, "reading", _in_doubt(problem)
     own, read, seen = _numbers(review, problem)
-    child = seen if doubt and seen is not None else read
-    if review.one_answer and own is not None and child is not None:
-        if own != child and verdict == "correct":
-            if seen == own and not doubt:
+    child = seen if doubt and seen[0] is not None else read
+    if review.one_answer and _numbers_can_decide(own, child):
+        if own[0] != child[0] and verdict == "correct":
+            if seen[0] == own[0] and not doubt:
                 return unchecked("This answer was read two different ways.", "readings_differ")
             verdict, how = "incorrect", "numbers_differ"
-        elif own == child and verdict == "incorrect" and not _asks_for_form(problem, context):
+        elif own[0] == child[0] and verdict == "incorrect" and not _asks_for_form(problem, context):
             verdict, how = "correct", "numbers_match"
     if doubt and verdict == "incorrect":
         return unchecked("This answer was hard to read.", "hard_to_read")
