@@ -1,0 +1,138 @@
+{
+ "3.MD.C.7-1": [
+  {
+   "id": "adds_length_and_width",
+   "about": "Area counts the squares inside: rows times columns",
+   "belief": "Adds the two sides, so a 4 by 6 rectangle has an area of 10",
+   "from": "skill map, Eedi 25820",
+   "game": "art-gallery-rows-and-columns",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.6-1",
+   "comesFromWhy": "Whoever has counted the squares in rows sees that 4 and 6 alone are not all of them.",
+   "examples": [
+    {
+     "problem": "A rectangle is 4 units by 6 units. Tile it or multiply to find the area.",
+     "child": "10 square units",
+     "answer": "24 square units",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "3 units by 7 units: area?",
+     "child": "10",
+     "answer": "21 square units",
+     "check": "3 × 7 = 21"
+    },
+    {
+     "problem": "What is the area of a rectangle that is 5 cm long and 8 cm wide?",
+     "child": "13 square cm",
+     "answer": "40 square cm",
+     "check": "5 × 8 = 40"
+    }
+   ]
+  },
+  {
+   "id": "goes_around_the_box",
+   "about": "Area is the inside, not the way around",
+   "belief": "Adds all four sides, so a 4 by 6 rectangle has an area of 20",
+   "from": "picked by hand",
+   "newWorld": "Cats Are Liquid",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-1",
+   "comesFromWhy": "Area is measured in squares that cover, and length in steps along a line. Without that, any number about the shape will do.",
+   "examples": [
+    {
+     "problem": "A rectangle is 4 units by 6 units. Tile it or multiply to find the area.",
+     "child": "20",
+     "answer": "24 square units",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "What is the area of a rectangle with length 9 cm and width 5 cm?",
+     "child": "28 square cm",
+     "answer": "45 square cm",
+     "check": "9 × 5 = 45"
+    },
+    {
+     "problem": "A rug is 3 feet by 7 feet. How many square feet does it cover?",
+     "child": "20 square feet",
+     "answer": "21 square feet",
+     "check": "3 × 7 = 21"
+    },
+    {
+     "problem": "Find the area: 8 in. × 2 in.",
+     "child": "20",
+     "answer": "16 square inches",
+     "check": "8 × 2 = 16"
+    }
+   ]
+  }
+ ],
+ "3.MD.C.7-4": [
+  {
+   "id": "counts_corner_twice",
+   "about": "Two pieces of an L must not overlap",
+   "belief": "Lets both rectangles run the whole way, so the corner they share is counted twice",
+   "from": "skill map",
+   "game": "magic-carpet-loom-l-shaped-floors",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-2",
+   "comesFromWhy": "Squares that cover a shape may not lie on top of each other. Neither may two rectangles.",
+   "examples": [
+    {
+     "problem": "An L-shape has sides 6, 5, 2, 3, 4 and 2 units, going around. What is its area?",
+     "child": "22 square units",
+     "answer": "18 square units",
+     "check": ""
+    },
+    {
+     "problem": "Going around, the sides of an L-shape are 7 cm, 6 cm, 3 cm, 4 cm, 4 cm and 2 cm. Find the area.",
+     "child": "32",
+     "answer": "26 square cm",
+     "check": ""
+    },
+    {
+     "problem": "Find the area of the L-shaped room. Its sides in order are 8 ft, 5 ft, 5 ft, 2 ft, 3 ft, 3 ft.",
+     "child": "49 square feet",
+     "answer": "34 square feet",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "fills_the_missing_corner",
+   "about": "Only count the squares that are really there",
+   "belief": "Multiplies the two longest sides, as if the L was a whole rectangle",
+   "from": "skill map",
+   "newWorld": "Cats Are Liquid",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.6-1",
+   "comesFromWhy": "The area is the squares inside the shape. A corner outside of it has none.",
+   "examples": [
+    {
+     "problem": "An L-shape has sides 6, 5, 2, 3, 4 and 2 units, going around. What is its area?",
+     "child": "30 square units",
+     "answer": "18 square units",
+     "check": ""
+    },
+    {
+     "problem": "A 6 by 5 rectangle has a 2 by 3 piece cut out of one corner. What is the area of the shape?",
+     "child": "30",
+     "answer": "24 square units",
+     "check": "6 × 5 - 2 × 3 = 24"
+    },
+    {
+     "problem": "A garden is 8 feet by 4 feet. A corner that is 3 feet by 2 feet is missing. What is the area of the garden?",
+     "child": "32 square feet",
+     "answer": "26 square feet",
+     "check": "32 - 6 = 26"
+    },
+    {
+     "problem": "Going around, the sides of an L-shape are 7 cm, 6 cm, 3 cm, 4 cm, 4 cm and 2 cm. Find the area.",
+     "child": "42",
+     "answer": "26 square cm",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1047,6 +1047,112 @@
    }
   }
  },
+ "budgetteleport": {
+  "name": "Budget Teleport",
+  "oneLine": "The cheapest teleporter in the world turns, flips or stretches its passengers, and beams them exactly as far as you say.",
+  "actions": [
+   "turn",
+   "flip",
+   "slide",
+   "sort"
+  ],
+  "models": [
+   "transformation",
+   "coordinate-grid",
+   "flat-shape"
+  ],
+  "topics": [
+   "transformations",
+   "coordinate-plane",
+   "shapes"
+  ],
+  "numbers": [
+   "to-20"
+  ],
+  "places": [
+   "arcade-tech",
+   "space"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "a triangle with a mustache",
+   "Uncle Ramp",
+   "an arrivals officer"
+  ],
+  "things": [
+   "teleporter",
+   "passport",
+   "gate",
+   "vending machine",
+   "fish tank",
+   "cactus",
+   "suitcase",
+   "tape"
+  ],
+  "shows": "Turned and flipped shapes still match their old outline, and every corner of a slide moves equally far.",
+  "bestFor": "congruent or not, and how far a slide goes from corner to corner",
+  "notFor": "turns by other angles, mirror lines, negative coordinates, distances over 14",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "same": {
+    "does": "Turn and flip a glass passport until it covers the passenger, or send the stretched one back.",
+    "keys": [
+     "kind",
+     "who"
+    ],
+    "actions": [
+     "turn",
+     "flip",
+     "sort"
+    ],
+    "models": [
+     "transformation",
+     "flat-shape"
+    ],
+    "topics": [
+     "transformations",
+     "shapes"
+    ],
+    "numbers": [
+     "none"
+    ]
+   },
+   "beam": {
+    "does": "Pull a tape from one corner to the same corner of the gate, after a flip if needed.",
+    "keys": [
+     "kind",
+     "guy",
+     "at",
+     "to",
+     "flip"
+    ],
+    "actions": [
+     "measure",
+     "slide",
+     "flip"
+    ],
+    "models": [
+     "coordinate-grid",
+     "transformation"
+    ],
+    "topics": [
+     "transformations",
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "cablecar": {
   "name": "Cable Car",
   "oneLine": "A fruit gondola rides a number line over snowy peaks, and a yeti turns the wheel.",
@@ -1738,6 +1844,189 @@
     ],
     "numbers": [
      "degrees"
+    ]
+   }
+  }
+ },
+ "dennisisfine": {
+  "name": "Dennis Is Fine",
+  "oneLine": "A stunt double falls down a building in his armchair: haul the mattress to where he lands, or check the intern's order.",
+  "actions": [
+   "slide",
+   "add-one",
+   "drag"
+  ],
+  "models": [
+   "number-line",
+   "open-jumps",
+   "equal-groups"
+  ],
+  "topics": [
+   "negative-numbers",
+   "word-problems",
+   "order-of-operations",
+   "rounding-estimating",
+   "decimals"
+  ],
+  "numbers": [
+   "negatives",
+   "decimals",
+   "to-100"
+  ],
+  "places": [
+   "city",
+   "film-studio",
+   "underground"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "stunt double in an armchair",
+   "an intern"
+  ],
+  "things": [
+   "mattress",
+   "ruler",
+   "awning",
+   "crane",
+   "pit",
+   "order slip",
+   "shredder",
+   "ladder"
+  ],
+  "shows": "The start happens once and the change repeats. A pit drawn to scale shows if an answer is far too big.",
+  "bestFor": "stories with rational numbers across zero, rough guesses for decimals under 1",
+  "notFor": "fractions with thirds, answers beyond 30 m, more than 6 repeats, estimating sums",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "fall": {
+    "does": "Haul a mattress to where equal falls or lifts from a start above or below 0 end.",
+    "keys": [
+     "job",
+     "s",
+     "c",
+     "t"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "negative-numbers",
+     "word-problems",
+     "order-of-operations"
+    ],
+    "numbers": [
+     "negatives",
+     "decimals"
+    ]
+   },
+   "share": {
+    "does": "Cut one long fall into equal drops and haul the mattress to the first stop.",
+    "keys": [
+     "job",
+     "s",
+     "all",
+     "t"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "negative-numbers",
+     "word-problems",
+     "division"
+    ],
+    "numbers": [
+     "negatives",
+     "decimals"
+    ]
+   },
+   "mats": {
+    "does": "Guess how many thin mattresses fill a deep pit, then send or shred the order slip.",
+    "keys": [
+     "job",
+     "d",
+     "h",
+     "slip"
+    ],
+    "actions": [
+     "add-one",
+     "drag"
+    ],
+    "models": [
+     "equal-groups"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "decimals",
+     "division"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   },
+   "ladder": {
+    "does": "Guess how many rungs of a small negative size reach a floor below 0, then check the slip.",
+    "keys": [
+     "job",
+     "d",
+     "h",
+     "slip"
+    ],
+    "actions": [
+     "add-one",
+     "drag"
+    ],
+    "models": [
+     "equal-groups"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "negative-numbers",
+     "division"
+    ],
+    "numbers": [
+     "negatives",
+     "decimals"
+    ]
+   },
+   "part": {
+    "does": "Guess how many meters of foam fill a part of a pit, then check the slip.",
+    "keys": [
+     "job",
+     "d",
+     "h",
+     "slip"
+    ],
+    "actions": [
+     "add-one",
+     "drag"
+    ],
+    "models": [
+     "part-whole"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "decimals",
+     "multiplication"
+    ],
+    "numbers": [
+     "decimals"
     ]
    }
   }
@@ -3549,6 +3838,158 @@
    }
   }
  },
+ "liquidcats": {
+  "name": "Cats Are Liquid",
+  "oneLine": "Cats are liquid: pull one long enough to fill every square of a box, or fill an L and spare the dog.",
+  "actions": [
+   "slide",
+   "split",
+   "pour"
+  ],
+  "models": [
+   "area-model",
+   "array",
+   "ten-frame"
+  ],
+  "topics": [
+   "area-perimeter",
+   "multiplication"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "kitchen-food",
+   "home"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "cat",
+   "dog",
+   "mouse"
+  ],
+  "things": [
+   "cardboard box",
+   "rug",
+   "glass",
+   "cardboard wall",
+   "milk bar shelf"
+  ],
+  "shows": "The squares inside a box are rows times columns; the way around only hugs it, and a missing corner holds nothing.",
+  "bestFor": "area of rectangles and L-shapes, area against perimeter",
+  "notFor": "areas over 50 squares, fractions of a square, shapes with slanted sides",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull a cat along a rug until he has as many squares as the box, then he pours in row by row.",
+    "keys": [
+     "kind",
+     "rows",
+     "cols"
+    ],
+    "actions": [
+     "slide",
+     "pour"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "area-perimeter",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "box": {
+    "does": "The cat's size is given. Pull the wall of the box until he just fills it.",
+    "keys": [
+     "kind",
+     "cat",
+     "cols"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "area-perimeter",
+     "multiplication",
+     "division"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "wall": {
+    "does": "Slide a wall into an L to make two rooms, then pull up a glass of cat for each room.",
+    "keys": [
+     "kind",
+     "w",
+     "h",
+     "bite",
+     "at"
+    ],
+    "actions": [
+     "split",
+     "slide",
+     "pour"
+    ],
+    "models": [
+     "area-model",
+     "part-whole"
+    ],
+    "topics": [
+     "area-perimeter",
+     "multiplication",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "bite": {
+    "does": "A dog keeps one corner of a box. Pull up cat for the rest of it.",
+    "keys": [
+     "kind",
+     "w",
+     "h",
+     "bite",
+     "at"
+    ],
+    "actions": [
+     "slide",
+     "pour"
+    ],
+    "models": [
+     "area-model",
+     "part-whole"
+    ],
+    "topics": [
+     "area-perimeter",
+     "multiplication",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "madamecrumb": {
   "name": "Madame Crumb",
   "oneLine": "Crack a few cookies to know the whole tray, or give everyone a raffle ticket before a blind drum draws.",
@@ -3969,6 +4410,102 @@
     ],
     "numbers": [
      "to-10"
+    ]
+   }
+  }
+ },
+ "moosemovie": {
+  "name": "Moose Movie Night",
+  "oneLine": "Ten moose squeeze into one tiny car, the others ride on the roof or on skateboards, on the way to the drive-in.",
+  "actions": [
+   "drag",
+   "add-one",
+   "slide"
+  ],
+  "models": [
+   "ten-frame",
+   "counters",
+   "part-whole",
+   "equation"
+  ],
+  "topics": [
+   "place-value",
+   "counting",
+   "addition"
+  ],
+  "numbers": [
+   "to-20"
+  ],
+  "places": [
+   "roads-vehicles",
+   "film-studio",
+   "night"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "moose",
+   "ducks"
+  ],
+  "things": [
+   "tiny car",
+   "milkshake",
+   "straw",
+   "skateboard",
+   "movie screen",
+   "road"
+  ],
+  "shows": "A full ten sits in the car and counts, and the ones outside make it a teen number.",
+  "bestFor": "teen numbers as ten and some ones, both ways",
+  "notFor": "numbers under 11 or over 19",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "shake": {
+    "does": "Put a straw in one giant milkshake for every moose, the ten in the car and the ones on the roof.",
+    "keys": [
+     "more"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "ten-frame",
+     "counters"
+    ],
+    "topics": [
+     "place-value",
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "tow": {
+    "does": "Ten fit in the car. Pull out a line of skateboards for the others, and the sign says 16 = 10 + 6.",
+    "keys": [
+     "n"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "part-whole",
+     "counters",
+     "equation"
+    ],
+    "topics": [
+     "place-value",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
     ]
    }
   }

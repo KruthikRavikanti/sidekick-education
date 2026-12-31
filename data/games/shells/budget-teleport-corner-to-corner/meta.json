@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.A.2-2",
+  "title": "Budget Teleport: Corner to Corner",
+  "emoji": "🌵",
+  "premise": "Tell the beam exactly how far and which way. It does what you say, not what you mean.",
+  "idea": "A passenger stands on a grid and his gate is somewhere else. The child pulls a tape out of one of his corners, across and then up or down, and the tape counts: 5 right. The beam moves every point of him exactly that far. Only from a corner to the same corner of the gate does he arrive on it. Whoever measures the space between the two figures gets 3, and there stands a vending machine, a fish tank or a cactus, and he is in it. In the last rounds the gate shows his mirror picture, so first a flip, then the slide.",
+  "author": "Claude (shell)",
+  "shell": "budgetteleport",
+  "mistake": "measures_the_space_between"
+}

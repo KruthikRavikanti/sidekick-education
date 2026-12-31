@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.3-2",
+  "title": "Dennis Is Fine: About Right?",
+  "emoji": "🎬",
+  "premise": "The intern orders the mattresses for Dennis. Make a rough guess first, then send the slip or shred it.",
+  "idea": "Before a stunt somebody has to check the order slip of the intern: 9.6 ÷ 0.4 = 24 mattresses for a pit of 9.6 m. The student rounds, loads a rough guess onto a trolley, and drags the slip to the phone or into the shredder. Then exactly what was ordered arrives, drawn to scale. A student who thinks that dividing always makes less loads 4 and shreds a good slip, and Dennis drops onto four thin mattresses. A slip of -49 rungs grows a ladder into the sky, and 59.4 m of foam for 0.3 of a pit lifts him up to a bird.",
+  "author": "Claude (shell)",
+  "shell": "dennisisfine",
+  "mistake": "times_grows_divide_shrinks"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.NS.A.3-1",
+  "title": "Dennis Is Fine: He Starts Once",
+  "emoji": "🎬",
+  "premise": "Dennis falls off buildings for a living, in his armchair. Haul the mattress to where he really lands.",
+  "idea": "A stunt double starts at 8 m and falls 2.5 m from awning to awning, 4 times, past the street at 0 and into the sewer. The student hauls a mattress along a ruler to where he ends up, and can leave chalk marks to count along. Then the stunt is played out for real. A student who lets the start in every time, (8 - 2.5) × 4 = 22, has a mattress on the roof above him, where a pigeon takes a nap, while Dennis lands at -2. Later a crane lifts him from below zero, and one long fall is cut into equal drops, so all four operations are used.",
+  "author": "Claude (shell)",
+  "shell": "dennisisfine",
+  "mistake": "start_goes_in_every_time"
+}

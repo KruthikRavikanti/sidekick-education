@@ -1,0 +1,138 @@
+{
+ "8.G.A.2-1": [
+  {
+   "id": "turns_when_it_needs_a_flip",
+   "about": "Telling a turn from a flip",
+   "belief": "Calls a mirror picture a turned one, or a turned one a mirror picture",
+   "from": "picked by hand",
+   "game": "back-in-place-turn-and-flip",
+   "comesFrom": "",
+   "comesFromWhy": "It is this skill itself: a flip swaps left and right, a turn never does.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Figure B is a mirror image of figure A. Which rigid motion takes A to B?",
+     "child": "a rotation",
+     "answer": "a reflection",
+     "check": ""
+    },
+    {
+     "problem": "Triangle P is flipped over a line to make triangle Q. Name the transformation.",
+     "child": "turn",
+     "answer": "Reflection",
+     "check": ""
+    },
+    {
+     "problem": "A shape makes a quarter turn around a point. Which transformation is this?",
+     "child": "Reflection",
+     "answer": "Rotation",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "mirror_image_is_another_shape",
+   "about": "A flipped copy is still the same shape",
+   "belief": "Thinks a flipped figure is not congruent any more, because it faces the other way",
+   "from": "skill map",
+   "newWorld": "Budget Teleport",
+   "comesFrom": "8.G.A.1-1",
+   "comesFromWhy": "A flip keeps every length, so nothing about the shape has changed.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Triangle B is Triangle A slid right and then flipped. Are they congruent?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Figure M is reflected over a line to make figure N. Are the two figures congruent? Explain.",
+     "child": "No, N faces the other way",
+     "answer": "Yes, a reflection keeps all side lengths and angles",
+     "check": ""
+    },
+    {
+     "problem": "True or false: The mirror image of a shape is congruent to the shape.",
+     "child": "False",
+     "answer": "True",
+     "check": ""
+    },
+    {
+     "problem": "A flag is rotated 90° and then reflected. Is the new flag congruent to the old one?",
+     "child": "not congruent because it is backwards",
+     "answer": "yes",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.G.A.2-2": [
+  {
+   "id": "vague_or_wrong_line",
+   "about": "Saying exactly how far, or over which line",
+   "belief": "Names the move but not how far, or flips over the other line",
+   "from": "skill map",
+   "game": "choreo-copy-the-steps",
+   "comesFrom": "",
+   "comesFromWhy": "It is this skill itself: a move is only complete with its distance, line or center.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Triangle A has corners (1, 1), (3, 1), (1, 4). Triangle B has corners (5, 1), (7, 1), (5, 4). Describe the move from A to B.",
+     "child": "It moved over",
+     "answer": "Translate 4 units right",
+     "check": ""
+    },
+    {
+     "problem": "A point (2, 3) goes to (2, -3). Describe the move.",
+     "child": "reflect over the y-axis",
+     "answer": "Reflect over the x-axis",
+     "check": ""
+    },
+    {
+     "problem": "Describe the translation that takes (0, 2) to (0, 7).",
+     "child": "It slides up",
+     "answer": "5 units up",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "measures_the_space_between",
+   "about": "Measuring from a corner to the same corner",
+   "belief": "Counts only the space between the two figures, from the edge of one to the edge of the other",
+   "from": "picked by hand",
+   "newWorld": "Budget Teleport",
+   "comesFrom": "8.G.A.1-1",
+   "comesFromWhy": "In a slide every point moves equally far, so one corner and its partner are enough.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Triangle A has corners (1, 1), (3, 1), (1, 4). Triangle B has corners (5, 1), (7, 1), (5, 4). Describe the move from A to B.",
+     "child": "2 units right",
+     "answer": "Translate 4 units right",
+     "check": ""
+    },
+    {
+     "problem": "Rectangle ABCD has vertices A(0, 0), B(3, 0), C(3, 2), D(0, 2). Its image has vertices A'(0, 6), B'(3, 6), C'(3, 8), D'(0, 8). What translation was used?",
+     "child": "up 4",
+     "answer": "up 6",
+     "check": ""
+    },
+    {
+     "problem": "A square with corners (8, 3), (10, 3), (10, 5), (8, 5) slides to (1, 3), (3, 3), (3, 5), (1, 5). How far and which way did it slide?",
+     "child": "5 left",
+     "answer": "7 units left",
+     "check": ""
+    },
+    {
+     "problem": "Triangle F: (2, 1), (4, 1), (2, 3). Triangle G: (7, 6), (9, 6), (7, 8). Describe the translation from F to G.",
+     "child": "3 right and 3 up",
+     "answer": "5 units right and 5 units up",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

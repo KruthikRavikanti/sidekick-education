@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.7-1",
+  "title": "Cats Are Liquid: Hug or Fill?",
+  "emoji": "🐱",
+  "premise": "Puddle the cat is liquid. Pull him long enough to fill every square of the box!",
+  "idea": "One square of box holds one square of cat. The child pulls Puddle out over a rug with ten squares in a row until he is as long as a 4 by 6 box has squares, and then he pours himself in, row by row. A child who adds all four sides makes him 20 long, and 20 is just the way around: he hugs the box from outside while a mouse has a swim inside. In between the cat is 30 long already and the child pulls the wall of the box until he fits.",
+  "author": "Claude (shell)",
+  "shell": "liquidcats",
+  "mistake": "goes_around_the_box"
+}

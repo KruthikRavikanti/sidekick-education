@@ -1,0 +1,68 @@
+"""Budget Teleport: congruent after slides, turns and flips (8.G.A.2), and how a move is described exactly."""
+import re
+
+from backend.games.mistakes import rule
+
+_FLIP, _TURN, _SLIDE = r'reflect|\bflip|mirror', r'rotat|\bturn', r'translat|\bslid|\bshift|\bmoved?\b|\bmoves\b'
+_WAY = r'right|left|up|down'
+
+
+def _names(text):
+    """Which rigid motions a text names."""
+    return {name for name, words in (('flip', _FLIP), ('turn', _TURN), ('slide', _SLIDE)) if re.search(words, text)}
+
+
+@rule('turns_when_it_needs_a_flip')
+def _(w):
+    key, said = _names(w.answer.casefold()), _names(w.words)
+    if re.search(r'\bnot\b|\bor\b|n\'t\b', w.words): return False
+    return (key, said) in (({'flip'}, {'turn'}), ({'turn'}, {'flip'}))
+
+
+@rule('mirror_image_is_another_shape')
+def _(w):
+    if 'congruent' not in w.text or not re.search(_FLIP, w.text) or re.search(r'\bnot\b|n\'t\b|dilat|enlarg|shr[iu]nk|stretch|scal|\bdoubl|\btwice\b|\bhalf\b|bigger|smaller|larger', w.text): return False
+    if w.answer and not re.match(r'(?:yes|true|congruent|they are)\b', w.answer.casefold()): return False
+    if re.search(r'\b(?:size|bigger|smaller|longer|shorter|sides|angles?)\b', w.words): return False
+    return w.no or bool(re.match(r'not congruent\b', w.words))
+
+
+def _exact(text): return bool(re.search(r'\d|axis|line [a-z]\b|y ?= ?x', text))
+
+
+@rule('vague_or_wrong_line')
+def _(w):
+    key = w.answer.casefold()
+    if not _exact(key): return False
+    if not _exact(w.words): return bool(_names(w.words)) and (not _names(key) or bool(_names(w.words) & _names(key)))
+    lines = [re.findall(r'\b([xy])[- ]?axis', text) for text in (key, w.words)]
+    return _names(w.words) == {'flip'} and all(len(set(x)) == 1 for x in lines) and lines[0][0] != lines[1][0]
+
+
+def _vector(text):
+    """`3 units right and 2 up` or `up 4` as (3, 2) or (0, 4). None when a direction has no number, or comes twice."""
+    text = re.sub(r'\b(?:units?|squares?|spaces?|places?|boxes|to the|by)\b', ' ', text.casefold())
+    found = [(way, int(n)) for n, way in re.findall(rf'(?<![\d.(,])(\d+) *({_WAY})\b', text)] or [(way, int(n)) for way, n in re.findall(rf'\b({_WAY}) *(\d+)(?![\d.])', text)]
+    ways = [way for way, _ in found]
+    if not found or len(ways) != len(re.findall(rf'\b(?:{_WAY})\b', text)) or len({way in ('up', 'down') for way in ways}) != len(ways): return None
+    out = [0, 0]
+    for way, n in found: out[way in ('up', 'down')] = n if way in ('right', 'up') else -n
+    return tuple(out)
+
+
+@rule('measures_the_space_between')
+def _(w):
+    spots = [(int(x), int(y)) for x, y in re.findall(r'\( ?(-?\d+) ?, ?(-?\d+) ?\)', w.text)]
+    half = len(spots) // 2
+    said = _vector(w.words)
+    if said is None or half < 3 or len(spots) != 2 * half: return False
+    old, new = spots[:half], spots[half:]
+    moves = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(old, new)}
+    if len(moves) != 1: return False
+    move, between = next(iter(moves)), []
+    if w.answer and _vector(w.answer) not in (None, move): return False
+    for i in (0, 1):
+        size = max(p[i] for p in old) - min(p[i] for p in old)
+        # a figure that is 1 wide: then one less can also be a slip in counting
+        between.append(move[i] - (size if move[i] > 0 else -size) if abs(move[i]) >= size > 1 else move[i])
+    return said != move and all(s in (b, m) for s, b, m in zip(said, between, move))

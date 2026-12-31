@@ -1,0 +1,138 @@
+{
+ "7.NS.A.3-1": [
+  {
+   "id": "drops_a_negative_sign",
+   "about": "Keep the minus sign through every step",
+   "belief": "Works with the amounts and loses a minus sign on the way, so -40 and 45 more down gives 5 or -5",
+   "from": "skill map",
+   "game": "food-truck-night-close-the-till",
+   "seenIn": "answer",
+   "comesFrom": "7.NS.A.1-5",
+   "comesFromWhy": "Adding below 0 has to be safe before a story asks for it in the middle of other steps.",
+   "examples": [
+    {
+     "problem": "A diver is at -40 feet and goes down 15 feet 3 more times. Where is the diver now?",
+     "child": "5",
+     "answer": "-85 feet",
+     "check": ""
+    },
+    {
+     "problem": "The temperature is 6 degrees and falls 2.5 degrees per hour for 4 hours. What is it now?",
+     "child": "16",
+     "answer": "-4 degrees",
+     "check": ""
+    },
+    {
+     "problem": "A submarine is at -45 meters. It sinks 14 meters, 2 times. Where is it?",
+     "child": "-17",
+     "answer": "-73 meters",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "start_goes_in_every_time",
+   "about": "The start happens once, only the change repeats",
+   "belief": "Adds the start and one change first and multiplies both, so 6 degrees and 4 falls of 2.5 is (6 - 2.5) × 4",
+   "from": "picked by hand",
+   "newWorld": "Dennis Is Fine",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.2-4",
+   "comesFromWhy": "In 6 - 2.5 × 4 the multiplying comes first. Working from left to right takes the 6 along.",
+   "examples": [
+    {
+     "problem": "A diver is at -40 feet and goes down 15 feet 3 more times. Where is the diver now?",
+     "child": "-165",
+     "answer": "-85 feet",
+     "check": ""
+    },
+    {
+     "problem": "The temperature is 6 degrees and falls 2.5 degrees per hour for 4 hours. What is it now?",
+     "child": "14 degrees",
+     "answer": "-4 degrees",
+     "check": ""
+    },
+    {
+     "problem": "A bird sits at 12 meters. It climbs 3 meters a minute for 5 minutes. How high is it?",
+     "child": "75",
+     "answer": "27 meters",
+     "check": ""
+    },
+    {
+     "problem": "Mia owes 20 dollars, so she has -20. She pays back 4.50 each week for 3 weeks. What does she have now?",
+     "child": "-46.50",
+     "answer": "-6.50",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "7.NS.A.3-2": [
+  {
+   "id": "accepts_unreasonable_sign_or_size",
+   "about": "Check the sign and the size of an answer",
+   "belief": "Trusts an answer when the digits look right, also with the other sign or ten times too big",
+   "from": "skill map",
+   "game": "food-truck-night-salsa-on-the-receipt",
+   "seenIn": "answer",
+   "comesFrom": "7.NS.A.2-1",
+   "comesFromWhy": "The sign of a product has to be known before a sign can look odd.",
+   "examples": [
+    {
+     "problem": "A student says -3.9 x 5.2 is about 20. Reasonable?",
+     "child": "Yes",
+     "answer": "No, about -20",
+     "check": ""
+    },
+    {
+     "problem": "Leo says that 6.1 × 4.9 = 299. Is that reasonable?",
+     "child": "yes",
+     "answer": "No, about 30",
+     "check": ""
+    },
+    {
+     "problem": "Is -32 a reasonable answer for -8.1 × -3.9?",
+     "child": "Yes, 8 times 4 is 32",
+     "answer": "No, it should be positive",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "times_grows_divide_shrinks",
+   "about": "Dividing by less than 1 gives a bigger answer",
+   "belief": "Thinks that times always makes more and divided by always makes less, so 9.6 ÷ 0.4 must be smaller than 9.6",
+   "from": "picked by hand",
+   "newWorld": "Dennis Is Fine",
+   "seenIn": "answer",
+   "comesFrom": "5.NF.B.5-2",
+   "comesFromWhy": "A part of a number is smaller than the number. The same idea says that many small parts fit into it.",
+   "examples": [
+    {
+     "problem": "Estimate 9.6 ÷ 0.4.",
+     "child": "about 4",
+     "answer": "about 24",
+     "check": ""
+    },
+    {
+     "problem": "About how much is -7.8 ÷ 0.2?",
+     "child": "-1.6",
+     "answer": "about -40",
+     "check": ""
+    },
+    {
+     "problem": "A student says 12 ÷ 0.5 = 24. Is that reasonable?",
+     "child": "No, it must be less than 12",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Is 5.9 a reasonable answer for 19.8 × 0.3?",
+     "child": "No, too small",
+     "answer": "Yes, about 6",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.NBT.A.1-3",
+  "title": "Moose Movie Night: One Giant Milkshake",
+  "emoji": "🥤",
+  "premise": "Ten moose sit in one tiny car, and more sit on the roof. They all share one giant milkshake!",
+  "idea": "Ten moose are squeezed into a tiny car, so only antlers and a full ten frame on the door can be seen. 4 more sit on the roof. The child puts a straw in one giant milkshake for every moose: a pack of ten and 4 more, or 14 one by one. Who gives straws only to the 4 on the roof sees the ten jump out of the car and dive into the glass headfirst.",
+  "mistake": "forgets_the_full_ten",
+  "author": "Claude (shell)",
+  "shell": "moosemovie"
+}

@@ -119,7 +119,7 @@
         s += card(38, 107.500, 17, 11.500, RED) + (kind === 'second' ? K.txt(46.500, 112, 'plate', 3.200, T.soft) + K.txt(46.500, 117.300, r.c + ' wide', 4.200, DARK) : K.txt(46.500, 112, kind === 'sauce' ? 'scoops' : 'plate', 3.200, T.soft) + K.txt(46.500, 117.300, (d.n || '?') + (kind === 'sauce' ? '' : ' wide'), kind === 'sauce' ? 5 : 4.200, RED));
       } else if (k >= 1) {
         var ok = p === b; if (ok) s += D.poly([at(b, 0), at(0, r.a), at(r.a, r.a + b), at(r.a + b, b)], 'none', 'stroke="#fff3c4" stroke-width="1" class="k-pop"');
-        if (kind === 'sauce' && ok) { if (d.n > r.ans) { var m = Math.min(1, (d.n - r.ans) / r.ans); var fy = 97 - 6 * m; s += cube(14, fy + 5, 1.1, 'yay') + D.path('M-2 ' + f2(fy) + 'q8 -4 17 0t17 0 17 0 17 0 17 0 17 0v30h-104z', '#fff1c4', 'stroke="#d8b45a" stroke-width=".6"') + D.text(66, 99, d.n - r.ans + ' scoops too many', 4.200, DARK, 'middle', '#fff1c4'); } else s += card(48, 95.500, 36, 8) + K.txt(66, 101.200, d.n < r.ans ? r.ans - d.n + ' squares are dry' : sq(r.a) + ' + ' + sq(b) + ' = ' + r.ans, 4.400, DARK); }
+        if (kind === 'sauce' && ok) { if (d.n > r.ans) { var m = Math.min(1, (d.n - r.ans) / r.ans); var fy = 97 - 6 * m; s += cube(14, fy + 2, 1.1, 'yay') + D.path('M-2 ' + f2(fy) + 'q8 -4 17 0t17 0 17 0 17 0 17 0 17 0v30h-104z', '#fff1c4', 'stroke="#d8b45a" stroke-width=".6"') + D.text(66, 99, d.n - r.ans + ' scoops too many', 4.200, DARK, 'middle', '#fff1c4'); } else s += card(48, 95.500, 36, 8) + K.txt(66, 101.200, d.n < r.ans ? r.ans - d.n + ' squares are dry' : sq(r.a) + ' + ' + sq(b) + ' = ' + r.ans, 4.400, DARK); }
       }
       V.set(s);
     }

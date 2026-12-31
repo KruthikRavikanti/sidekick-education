@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.NBT.A.1-2",
+  "title": "Moose Movie Night: Hook Them On",
+  "emoji": "🛹",
+  "premise": "The tiny car takes ten moose. Hook on a skateboard for every moose that does not fit!",
+  "idea": "16 moose want to see the movie and the sign says 16 = 10 + ?. Ten squeeze into the car, and the child pulls a line of skateboards out along the road for the others. Then they climb in and count themselves. Six boards are just right. Who writes the whole 16 again gets 16 boards, ten of them stay empty, and ten ducks ride off on them: the ten in the car are part of the 16.",
+  "mistake": "writes_the_whole_teen_again",
+  "author": "Claude (shell)",
+  "shell": "moosemovie"
+}

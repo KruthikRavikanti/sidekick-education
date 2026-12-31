@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.7-4",
+  "title": "Cats Are Liquid: The Dog's Corner",
+  "emoji": "🐶",
+  "premise": "One corner of the box belongs to Biscuit the dog. Fill the rest with cat!",
+  "idea": "A box has the shape of an L, because Biscuit the dog sleeps in one corner. The child slides a cardboard wall in, and it only stands where it makes two real rooms. Then two liquid cats are pulled up in their glasses, one square of cat for each square of room. A child who multiplies the two longest sides pulls cat for the whole box, and the dog wakes up wearing a cat. Once there is no wall, and the corner is taken off the whole box.",
+  "author": "Claude (shell)",
+  "shell": "liquidcats",
+  "mistake": "fills_the_missing_corner"
+}

@@ -1,0 +1,138 @@
+{
+ "K.NBT.A.1-3": [
+  {
+   "id": "counts_all_by_ones",
+   "about": "One ten and some ones make one number",
+   "belief": "Does not see the ten as one group: counts from 1 again, or writes 10 and 5 next to each other as 105",
+   "from": "skill map",
+   "game": "moving-day-teen-numbers",
+   "comesFrom": "K.NBT.A.1-2",
+   "comesFromWhy": "In 15 the 5 takes the place of the 0 in 10, and 10 + 5 shows it.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A full ten frame and 5 more dots. What number is that?",
+     "child": "105",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "10 and 9 more is what number?",
+     "child": "109",
+     "answer": "19",
+     "check": ""
+    },
+    {
+     "problem": "What number is 1 ten and 3 ones?",
+     "child": "103",
+     "answer": "13",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "forgets_the_full_ten",
+   "about": "The full ten counts too",
+   "belief": "Counts only the loose ones, because the ten is one closed thing: a full ten frame and 5 more is 5",
+   "from": "picked by hand",
+   "newWorld": "Moose Movie Night",
+   "comesFrom": "K.CC.A.2-1",
+   "comesFromWhy": "To count on, a child starts at 10 and does not begin again at 1.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A full ten frame and 5 more dots. What number is that?",
+     "child": "5",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "10 and 9 more is what number?",
+     "child": "9",
+     "answer": "19",
+     "check": ""
+    },
+    {
+     "problem": "What number is 1 ten and 3 ones?",
+     "child": "3",
+     "answer": "13",
+     "check": ""
+    },
+    {
+     "problem": "Sam has a box of 10 crayons and 4 more crayons. How many crayons?",
+     "child": "4 crayons",
+     "answer": "14",
+     "check": "10 + 4 = 14"
+    }
+   ]
+  }
+ ],
+ "K.NBT.A.1-2": [
+  {
+   "id": "writes_teen_as_one_plus_ones",
+   "about": "The 1 in a teen number is a ten",
+   "belief": "Splits the two digits: 16 is 1 and 6",
+   "from": "skill map",
+   "game": "firefly-night-ten-plus-some",
+   "comesFrom": "K.NBT.A.1-1",
+   "comesFromWhy": "With 16 dots in ten frames the 1 is seen as a full frame.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Write 16 as a ten and some ones: 16 = __ + __",
+     "child": "1 + 6",
+     "answer": "10 + 6",
+     "check": ""
+    },
+    {
+     "problem": "13 = __ + __",
+     "child": "1 and 3",
+     "answer": "10 and 3",
+     "check": ""
+    },
+    {
+     "problem": "Break 18 into ten and ones.",
+     "child": "18 = 1 + 8",
+     "answer": "18 = 10 + 8",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "writes_the_whole_teen_again",
+   "about": "The ten is part of the teen number",
+   "belief": "Writes all of 16 again after the ten, 16 = 10 + 16, and does not see that the ten is already in it",
+   "from": "picked by hand",
+   "newWorld": "Moose Movie Night",
+   "comesFrom": "K.OA.A.3-1",
+   "comesFromWhy": "In 5 = 3 + 2 the 3 is part of the 5 in the same way.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Finish it: 16 = 10 + __",
+     "child": "16",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "13 = 10 + __",
+     "child": "10 + 13",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "Fill in the blank. __ + 10 = 18",
+     "child": "18",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "14 is 10 and __ more",
+     "child": "14",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

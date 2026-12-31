@@ -237,7 +237,7 @@
     check: function (r, d) { return r.c.every(function (c, i) { return !!d.o[i] === !c.ok; }); }, trap: function (r, d) { return r.c.every(function (c, i) { return c.why === 'over' ? !d.o[i] : c.ok ? d.o[i] : true; }); }, ready: function (r, d) { return d.o[0] + d.o[1] + d.o[2] > 0; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, xs = [18, 50, 82], fall = 0, FY = 92, live = function () { return X.started() && !X.won(); };
-      xs.forEach(function (x, i) { K.hot(X, 'b' + i, x, 80, 28, 34, 'Bird ' + (i + 1) + ': open or close its trapdoor', function () { if (fall) { X.wave += 1; fall = 0; } d.o[i] = d.o[i] ? 0 : 1; d.moved = true; sound(d.o[i] ? 'chop' : 'tick'); fx.boom(st, 'dust', x, FY + 2, { n: 6 }); }); });
+      xs.forEach(function (x, i) { K.hot(X, 'b' + i, x, 80, 28, 34, 'Bird ' + (i + 1) + ': open or close its trapdoor', function () { if (fall) { X.wave += 1; fall = 0; } d.o[i] = d.o[i] ? 0 : 1; d.moved = true; sound(d.o[i] ? 'chop' : 'tick'); fx.boom(st, 'dust', x, FY + 2, { n: 6 }); }); var id = 'b' + i; K.touch(st, { x: x - 14, y: 63, w: 28, h: 34, z: 11, on: function () { return X.started() && !X.won(); }, tap: id, up: id, down: id, left: id, right: id }); });   // a pull opens it too, not only a tap
       return {
         draw: function () {
           var s = crowd(X), done = X.won(), help = X.teach >= 1 || X.help || done, i, H = 22, go = done ? 1 : fall;

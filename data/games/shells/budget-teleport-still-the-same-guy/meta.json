@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.A.2-1",
+  "title": "Budget Teleport: Still the Same Guy",
+  "emoji": "🧳",
+  "premise": "The cheapest teleporter in the world. People arrive upside down, flipped, or in XXL.",
+  "idea": "Two or three passengers come out of a cheap teleporter: turned, flipped, or stretched. Each has a passport on glass with his old outline. The child turns the glass with a tap and flips it with a swipe, and the scan slides it down onto the passenger. If it lies on him exactly, he is congruent, and the moves the child made are the proof. A stretched one can never be covered and is sent back. Whoever thinks that a flipped shape is another shape sends the right man home, with his suitcase packed for two weeks.",
+  "author": "Claude (shell)",
+  "shell": "budgetteleport",
+  "mistake": "mirror_image_is_another_shape"
+}
