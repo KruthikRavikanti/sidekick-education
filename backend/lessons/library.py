@@ -51,6 +51,23 @@ def lesson_for(conn, kid_id, upload_id, practice_test_id=None):
     return conn.execute(f'SELECT * FROM lessons WHERE kid_id=? AND {column}=? ORDER BY created_at DESC, id LIMIT 1', (kid_id, value)).fetchone()
 
 
+def recent(conn, kid_id, limit=3):
+    """The last lessons made for this child, newest first: the skill, the main picture and the shape. Names from our own kit only."""
+    def picture(script):
+        for part in script.get('parts') or []:
+            for step in part.get('steps') or []:
+                for action in step.get('do') or []:
+                    if isinstance(action, dict) and action.get('op') == 'put' and action.get('piece') not in ('write', 'column'):
+                        return action.get('piece')
+        return next((action['piece'] for clip in (script.get('clips') or {}).values() for said in clip.get('s') or [] for action in said.get('do') or []
+                     if isinstance(action, dict) and action.get('op') == 'put' and action.get('piece') not in ('write', 'column')), None)
+    out = []
+    for row in conn.execute('SELECT subskill_id,lesson_json FROM lessons WHERE kid_id=? ORDER BY created_at DESC,id LIMIT ?', (kid_id, limit)).fetchall():
+        script = decode(row['lesson_json'], {}) or {}
+        out.append({'skill': row['subskill_id'], 'picture': picture(script), **({'shape': script['shape']} if script.get('shape') else {})})
+    return out
+
+
 def owned_lesson(conn, kid_id, lesson_id):
     return conn.execute('SELECT * FROM lessons WHERE id=? AND kid_id=?', (lesson_id, kid_id)).fetchone()
 

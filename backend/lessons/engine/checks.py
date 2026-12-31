@@ -447,6 +447,33 @@ def structure_errors(L):
             if yours is not None and not any(pi == yours for pi, _ in lit_steps): errs.append(f'part {yours + 1} "{parts[yours].get("name", "")}" is a step of the plan: light the step the child does there')
     return errs
 
+def alone_errors(L):
+    """A lesson ends with one new problem the child does alone: that is how anyone finds out whether it worked. Only the child's own
+    problem taken a step further ("right") does without, because its last part is a new problem already."""
+    parts, source = L.get('parts') or [], L.get('source') or {}
+    if source.get('right') or not parts: return []
+    turns = [(pi, si, st['turn']) for pi, part in enumerate(parts) for si, st in enumerate(part.get('steps') or []) if 'turn' in st]
+    alone = [entry for entry in turns if entry[2].get('alone')]
+    if len(alone) != 1 or alone[0] is not turns[-1] or alone[0][0] != len(parts) - 1:
+        return ['end the lesson with one new problem the child does alone: in the last part, after their own problem is solved and the board is cleared, add one last turn with "alone": true, the same kind of problem with new numbers, all of it in "ask"']
+    part, at, turn = alone[0]; errs = []
+    if not any(entry[0] == part and entry[1] < at for entry in turns): errs.append('in the last part the child first finds the answer to their own problem, and only then gets the new one ("alone")')
+    if turn.get('type') not in ('number', 'choose', 'word'): errs.append('the turn the child does alone is a number, choose or word turn: there is no picture left to work on')
+    if turn.get('type') == 'choose' and not turn.get('must'): errs.append('the turn the child does alone needs "must": true, so only the right answer counts')
+    numbers = lambda text: re.findall(r'\d+(?:\.\d+)?', ungroup(str(text or '')))
+    if not str(turn.get('ask') or '').strip(): errs.append('put the whole new problem in "ask" on the turn the child does alone')
+    elif numbers(turn['ask']) and set(numbers(turn['ask'])) <= set(numbers(source.get('problem'))):
+        errs.append('the problem the child does alone needs new numbers, not the ones from their own problem')
+    up = {}
+    for pi, one in enumerate(parts):
+        for kind, item, _ in _events({**L, 'parts': parts}, {**one, 'steps': one['steps'][:at]} if pi == part else one):
+            if kind != 'act': continue
+            if item.get('op') == 'put': up[item.get('id')] = item.get('piece')
+            elif item.get('op') == 'putaway': up.pop(item.get('id'), None)
+            elif item.get('op') == 'wipe': up.clear()
+    if up: errs.append(f'clear the board before the problem the child does alone: put away {", ".join(sorted(str(key) for key in up))}')
+    return errs
+
 # ---------------------------------------------------------------- timing without sound
 def silent_timing(L):
     """Give every clip the timing the player needs when there is no recorded voice: about 15 characters a second,

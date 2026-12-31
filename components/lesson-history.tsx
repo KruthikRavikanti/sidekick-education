@@ -33,6 +33,7 @@ export function watchedLine(item: LessonHistoryItem) {
           ? `with ${item.hints === 1 ? "a hint" : "a few hints"}`
           : "every turn on the first try",
     );
+  if (item.alone) parts.push(item.alone.firstTry ? "then got a new one right alone" : "then worked a new one out alone");
   if (item.minutesWatched) parts.push(`about ${item.minutesWatched} min`);
   return parts.join(" · ");
 }

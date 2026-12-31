@@ -2395,3 +2395,55 @@ def test_behind_is_allowed_only_as_a_position_word():
         return [error for error in checks.validate(checks.normalise(changed))[0] if 'behind' in error]
     assert says('The cat hides behind the box.') == [] and says('Now it is behind it.') == []
     assert says('You are behind.') and says('Behind means at the back.') and says('Nobody is behind on this.')
+
+
+# ------------------------------------------------------------------ one more, alone, and a shape for each kind of mistake
+
+def test_a_lesson_ends_with_one_new_problem_the_child_does_alone():
+    whole = checks.normalise(script())
+    assert checks.alone_errors(whole) == []
+
+    def off(change):
+        lesson = copy.deepcopy(script())
+        change(lesson['parts'][-1]['steps'])
+        return ' '.join(checks.alone_errors(checks.normalise(lesson)))
+    at = next(index for index, step in enumerate(script()['parts'][-1]['steps']) if (step.get('turn') or {}).get('alone'))
+    assert 'one new problem the child does alone' in off(lambda steps: steps.pop(at))
+    assert 'new numbers' in off(lambda steps: steps[at]['turn'].update(ask='Area of a 5 by 3 rectangle = ?'))
+    assert 'clear the board' in off(lambda steps: steps.pop(at - 2))
+    assert 'no picture left' in off(lambda steps: steps[at]['turn'].update(type='tap', on='g'))
+    taken_further = {**whole, 'source': {**whole['source'], 'right': True}}
+    taken_further['parts'] = whole['parts'][:-1]
+    assert checks.alone_errors(taken_further) == []   # its last part is a new problem already
+
+
+def test_the_new_problem_is_asked_for_twice_and_never_costs_the_child_the_lesson():
+    without = script()
+    without['parts'][-1]['steps'] = [step for step in without['parts'][-1]['steps'] if not (step.get('turn') or {}).get('alone')]
+    result, adapter = make(adapter=FakeAdapter([copy.deepcopy(without) for _ in range(4)]))
+    assert result.outcome == 'built' and [call for call in adapter.calls if call.startswith('repair')] == ['repair:checks'] * 2
+    assert all('one new problem the child does alone' in ' '.join(told) for told in adapter.told)
+
+
+def test_the_shape_follows_the_kind_of_mistake_and_the_writer_hears_what_the_child_saw_last():
+    source = (Path(intake.__file__).read_text() + Path(need.__file__).read_text())
+    assert all(f"'{slip}'" in source for slips in need._SHAPE_OF.values() for slip in slips) and set(need._SHAPE_OF) < set(need.SHAPES)
+    assert need.shape_for(need.slips_in('403 - 187 =', '384')[0])['name'] == 'blocks and paper'
+    assert need.shape_for(need.slips_in('3/8 + 2/8 =', '5/16')[0])['name'] == 'does it fit'
+    assert need.shape_for(('swap', 'subtracted where the problem needs dividing'))['name'] == 'what is the story asking'
+    assert need.shape_for(('zeros_on_the_end', 'put zeros on the end')) is None
+    found = page(item('4', '403 - 187 =', '384', 'not right', skill='3.NBT.A.2-3'))
+    result, adapter = make({**found, 'recent': [{'skill': SKILL, 'picture': 'grid'}]}, FakeAdapter(answer='216', check='403 - 187 = 216'))
+    brief = adapter.sent[1]['brief']
+    assert brief['shape']['name'] == 'blocks and paper' and brief['recent'] == [{'skill': SKILL, 'picture': 'grid'}] and '384' not in json.dumps(brief['recent'])
+
+
+def test_the_last_lessons_a_child_was_given_are_known_by_skill_picture_and_shape(family, security_context, lessons_on):
+    child, client = family
+    upload_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        assert library.recent(conn, child['id']) == []
+    stand_ins()
+    ask(client, upload_id)
+    with security_context.db.transaction() as conn:
+        assert library.recent(conn, child['id']) == [{'skill': SKILL, 'picture': 'grid', 'shape': 'does it fit'}]

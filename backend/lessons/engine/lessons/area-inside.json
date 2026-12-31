@@ -23,7 +23,8 @@
  "facts": [
   "3 × 5 = 15",
   "5 + 3 + 5 + 3 = 16",
-  "5 + 5 + 5 = 15"
+  "5 + 5 + 5 = 15",
+  "4 × 6 = 24"
  ],
  "trick": "Area is the inside. Count the squares.",
  "end": "15 squares! You fixed number 4.",
@@ -365,6 +366,33 @@
         ]
        },
        "You fixed number four all by yourself."
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "do": [
+      {
+       "op": "wipe"
+      }
+     ]
+    },
+    {
+     "say": "Now you try one, all by yourself."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "alone": true,
+      "ask": "Area of a 6 by 4 rectangle = ?",
+      "right": 24,
+      "proof": "4 × 6 = 24",
+      "hint": "Area is all the space inside. Think of the rows, and how many squares are in each row.",
+      "not_yet": "Not quite yet. Remember, area is the space inside, not the walk around the edge.",
+      "after": [
+       "Twenty-four! You filled the whole inside on your own."
       ]
      }
     },

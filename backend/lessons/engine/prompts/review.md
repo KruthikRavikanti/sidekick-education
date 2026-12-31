@@ -14,12 +14,12 @@ The rest (questions 4 to 9, 11 and 12, and question 3 when no mistake is confirm
 4. With the sound off and captions hidden, would the board alone show the idea?
 5. Does the first kid turn let the child try before anything is explained?
 6. Does the child do the key move with their own hands at least once?
-7. Does the last part return to the child's own problem, and does the child give the final step?
+7. Does the last part return to the child's own problem, and does the child give the final step? And is the new problem after it (the turn marked "alone") really the same kind of problem, about as hard, readable from the card alone, with nothing left on the board that gives it away?
 8. Would a child at this grade understand every word? Is any line longer than it needs to be?
 9. In the screenshots: is anything crowded, tiny, cut off or overlapping? Is it clear what to tap?
 10. Is anything here discouraging to a child who got this problem wrong on their page?
 11. Does part 1, the introduction, make clear what we are finding ("find") and what each number or key word stands for, picture it on the main piece, and explain any word a child might not know, without solving it or showing the child's answer?
-12. Could a child who could not do this problem follow every step of the plan to the end on the one main picture, with nothing skipped, assumed or switched to another problem, and then do a problem like it on their own?
+12. Could a child who could not do this problem follow every step of the plan to the end on the one main picture, with nothing skipped, assumed or switched to another problem before theirs is solved, and then do a problem like it on their own?
 
 When the brief has "mode": "got_it", the child got this problem right on their page and the lesson takes it one step further. Read three questions this way:
 - 3. Does the lesson show why their answer works, rather than re-teach the skill from the start?
@@ -28,7 +28,7 @@ When the brief has "mode": "got_it", the child got this problem right on their p
 
 When the brief has "mode": "from_start", the page has no answer of the child's for this problem, and the lesson works it out with them from the start. Read three questions this way:
 - 3. Does the lesson build the idea step by step, with the child trying each step, rather than only show the answer?
-- 7. Does the last part return to the child's own problem, and does the child give its final answer?
+- 7. Does the last part return to the child's own problem, does the child give its final answer, and is the new problem after it the same kind?
 - 10. Does anything suggest the child skipped, forgot or got this problem wrong? Any doubt is a note.
 
 Return {"notes": [{"question": 4, "fix": "part 3: ..."}]}, or {"notes": []} when every answer is yes.

@@ -62,6 +62,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
+            with db.transaction() as conn:
+                found['recent'] = library.recent(conn, job['kid_id'])
             if adapter is None:
                 from .writer import ModelLessonAdapter
                 adapter = ModelLessonAdapter(settings)

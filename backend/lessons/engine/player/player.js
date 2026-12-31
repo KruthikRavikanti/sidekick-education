@@ -659,7 +659,7 @@ function ask(t, tk) {
 async function doTurn(t, x) {
   const v = await x.ask(t);
   const missed = t.type === 'choose' && t.right !== undefined && t.right !== null && String(v) !== String(t.right);   // an opening question goes on whatever is picked
-  S.log.push({ type: t.type, tries: t._shown || missed ? Math.max(1, t._tries || 0) : t._tries || 0, hints: Math.min(t._hints || 0, 200) }); S.helped = !!t._shown;   // the last turn decides what the end card says
+  S.log.push({ type: t.type, tries: t._shown || missed ? Math.max(1, t._tries || 0) : t._tries || 0, hints: Math.min(t._hints || 0, 200), ...(t.alone ? { alone: true } : {}) }); S.helped = !!t._shown;   // the last turn decides what the end card says
   act(t.then);
   await x.wait(450);
   const reply = t.type === 'choose' && t.reply && t.reply[v] ? t.reply[v] : t.after;

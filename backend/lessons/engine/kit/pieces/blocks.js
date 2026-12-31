@@ -1,5 +1,5 @@
 KIT.piece('blocks', {
-  spec: {"what": "Base-ten blocks: hundreds flats, tens rods and ones.", "use": "Place value, regrouping in addition and subtraction, comparing numbers.", "params": {"hundreds": "0 to 4", "tens": "0 to 9", "ones": "0 to 19", "chips": "false hides the count labels"}, "ops": {"lift": {}, "trade": {"from": "tens (one ten becomes 10 ones) or hundreds"}, "join": {"to": "tens (10 ones become one ten) or hundreds"}, "take": {"what": "ones|tens|hundreds", "n": "how many to take away"}, "give": {"what": "", "n": ""}, "settle": {}}, "taps": "ones, tens, hundreds (a tap takes one away, a second tap puts it back)", "parts": "count.ones, count.tens, count.hundreds", "sample": {"params": {"tens": 4, "ones": 7}, "ops": [{"op": "lift"}, {"op": "trade", "from": "tens"}, {"op": "settle"}, {"op": "take", "what": "ones", "n": 9}, {"op": "take", "what": "tens", "n": 1}]}, "group": "Place value", "version": 1},
+  spec: {"what": "Base-ten blocks: hundreds flats, tens rods and ones.", "use": "Place value, regrouping in addition and subtraction, comparing numbers.", "params": {"hundreds": "0 to 4", "tens": "0 to 9", "ones": "0 to 19", "chips": "false hides the count labels"}, "ops": {"lift": {}, "trade": {"from": "tens (one ten becomes 10 ones) or hundreds"}, "join": {"to": "tens (10 ones become one ten) or hundreds"}, "take": {"what": "ones|tens|hundreds", "n": "how many to take away"}, "give": {"what": "", "n": ""}, "settle": {}}, "knobs": "trade a ten for ten ones, put that ten back; the value is how many ones there are. So the kid makes the trade: an adjust turn whose right is the ones after it", "taps": "ones, tens, hundreds (a tap takes one away, a second tap puts it back)", "parts": "count.ones, count.tens, count.hundreds", "sample": {"params": {"tens": 4, "ones": 7}, "ops": [{"op": "lift"}, {"op": "trade", "from": "tens"}, {"op": "settle"}, {"op": "take", "what": "ones", "n": 9}, {"op": "take", "what": "tens", "n": 1}]}, "group": "Place value", "version": 1},
   init(p) { let id = 0; const mk = (n) => rng(n).map(() => ({ id: id++, x: false })); return { H: mk(p.hundreds), T: mk(p.tens), O: mk(p.ones), nid: 500, chips: p.chips !== false }; },
   u(s) { return s.H.length ? 15 : 24; },
   width(s) { const u = this.u(s); return Math.max(300, s.H.length * (u * 10 + 12) + s.T.length * (u + 10) + Math.min(5, Math.max(1, s.O.length)) * 44 + (s.O.some((o) => o.f) ? 250 : 0) + 110); },
@@ -30,6 +30,10 @@ KIT.piece('blocks', {
     give(s, a) { const L = s[BK[a.what || 'ones']]; rng(a.n).forEach(() => L.push({ id: s.nid++, x: false })); },
     settle(s) { s.O.forEach((o) => { o.f = false; }); s.T.forEach((t) => { t.lift = false; }); }
   },
+  knobs(s) { const P = PIECES.blocks; return [
+    { t: 'Trade a ten', f() { if (s.T.some((v) => !v.x) && s.O.length < 20) P.ops.trade(s, { from: 'tens' }); } },
+    { t: 'Put it back', f() { const L = s.O.filter((o) => o.f && !o.x); if (L.length < 10) return; L.slice(0, 10).forEach((v) => s.O.splice(s.O.indexOf(v), 1)); s.T.push({ id: s.nid++, x: false }); } }]; },
+  value(s) { return s.O.filter((v) => !v.x).length; },
   tap(s, g, i) { const v = s[BK[g]][i]; if (v) v.x = !v.x; },
   picked(s, g) { return s[BK[g || 'ones']].map((v, i) => v.x ? i : -1).filter((i) => i >= 0); }
 });

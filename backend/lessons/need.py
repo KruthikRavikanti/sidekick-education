@@ -54,6 +54,30 @@ _LABELS = {
 }
 
 
+# How the lesson is built, picked by the kind of mistake, so two lessons on two kinds of mistake do not feel the same. Each goes to
+# the writer as {name, how}. The parts of a lesson stay as they are; this says what happens in them.
+SHAPES = {
+    'does it fit': "The child's answer can't be right, and the picture can show it. In the first turn put their answer on the main piece beside the problem's own numbers and let them compare: is it big enough, is it too big? Everything after that finds the answer that does fit.",
+    'blocks and paper': 'The trade happens on the picture and in the written working at the same moment. Keep the written sum beside the picture all lesson (column at left, or a write line). The child makes the trade with their own hands at least once (an adjust turn on blocks or mixed, or a tap).',
+    'what is the story asking': 'The working is fine and the choice of what to do is not. In the first turn the child picks the picture that matches the story, before any sign is named. The sign comes after the picture, and the sum itself stays short.',
+    'use every number': 'A number or a step of the problem was left out. In the first turn the child finds every number the story needs. Each step of the plan then uses one of them, and the picture shows which are still waiting.',
+    'fix one fact': 'The method is right and one fact is off. Build that fact from one the child is sure of: one group more, one group fewer, or a double. Everything they already do right gets one short line.',
+}
+_SHAPE_OF = {
+    'does it fit': {'added_tops_and_bottoms', 'subtracted_tops_and_bottoms', 'bigger_denominator', 'smaller_numerator', 'longer_is_bigger', 'shorter_is_bigger', 'lined_up_on_the_right', 'perimeter_instead', 'area_instead', 'added_two_sides', 'added_the_sides', 'did_not_halve', 'percent_as_whole_number', 'took_the_percent_away'},
+    'blocks and paper': {'smaller_from_larger', 'tens_not_reduced', 'no_carry', 'wrote_both_digits', 'wrote_each_product', 'smaller_fraction_first', 'place_value_dropped'},
+    'use every number': {'left_an_amount_out', 'two_sides_only', 'did_not_share_out'},
+    'fix one fact': {'one_group_off'},
+}
+
+
+def shape_for(slip):
+    """The shape a lesson on this mistake takes, as {name, how}, or None when code has no reason to pick one. `slip` is (name, words)."""
+    name, words = slip
+    picked = 'what is the story asking' if _SWAP.match(words) else next((shape for shape, slips in _SHAPE_OF.items() if name in slips), None)
+    return {'name': picked, 'how': SHAPES[picked]} if picked else None
+
+
 def label_for(slip, problem=''):
     """The mistake as what to learn, in a few plain words, or None when code has no words for it. `slip` is (name, words)."""
     name, words = slip

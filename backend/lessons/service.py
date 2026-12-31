@@ -301,7 +301,8 @@ def history(security, kid_id, active, limit=50):
                             watched=len(views), lastWatchedAt=last['created_at'] if last else None,
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
                             turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0),
-                            hints=sum(int(turn.get('hints') or 0) for turn in turns)))
+                            hints=sum(int(turn.get('hints') or 0) for turn in turns),
+                            alone=next((dict(firstTry=int(turn.get('tries') or 0) == 0 and not turn.get('hints')) for turn in turns if turn.get('alone')), None)))
         return dict(enabled=settings.enabled, lessons=out, **dict(totals), today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
 
 

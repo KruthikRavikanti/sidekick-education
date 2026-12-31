@@ -48,6 +48,8 @@ export type LessonHistoryItem = LessonCard & {
   turns: number;
   firstTry: number;
   hints: number;
+  // The new problem at the end that the child did without the picture. null for a lesson without one.
+  alone?: { firstTry: boolean } | null;
 };
 // How many new lessons the family has left today. `tomorrow`: one of this child's is kept for the next day.
 export type LessonsToday = { limit: number; made: number; left: number; tomorrow: boolean };

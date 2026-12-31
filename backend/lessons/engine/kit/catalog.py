@@ -38,16 +38,16 @@ TURNS = {
  "word": {"what": "The kid drags a word tile (or a picture tile) into a blank on a piece. Like a number turn, but for words, so there is no proof.", "fields": {"ask": "", "tiles": "list of words to offer (\"icon:name\" for a picture)", "right": "the tile that fits", "into": "{id, slot}: the blank it lands in"}},
  "adjust": {"what": "The kid presses the piece's own knobs (more, less, later, earlier) until it shows the right value, then presses Check.", "fields": {"ask": "", "on": "piece id (the piece must list knobs)", "right": "the value the piece must show", "knobs": "optional list of knob numbers to offer"}},
 }
-TURN_COMMON = {"hint": "what Sidekick says when the kid presses Hint", "not_yet": "what Sidekick says after a miss", "then": "board actions to run once the kid is right", "after": "what Sidekick says once the kid is right"}
+TURN_COMMON = {"hint": "what Sidekick says when the kid presses Hint", "not_yet": "what Sidekick says after a miss", "then": "board actions to run once the kid is right", "after": "what Sidekick says once the kid is right", "alone": "true on the last turn of the lesson only: a new problem of the same kind that the kid does without the picture"}
 
 RECIPE = [
  {"name": "What it asks", "kid": False, "intro": True, "job": "The introduction, marked \"intro\": true. Greet the kid (by name only when the brief gives one). Show their problem with slip \"ask\": the lesson's \"find\" shows above the board. Say what we are finding, put up the main piece with their problem on it, name what each number or key word stands for, explain any word a kid might not know, and say what kind of answer it wants. Do not solve it and never show the kid's answer. No kid turn: a kid may skip this part."},
  {"name": "Your page", "kid": False, "job": "Show the kid's own answer next to their problem (slip \"big\"), in one or two lines, then pin it. A kid who skipped the introduction starts here, so it must make sense alone. Never say the answer was wrong."},
  {"name": "You try", "kid": True, "job": "Before any explaining, one think-first question about the key idea, on the main piece, that walks straight into the known slip. Either answer moves on; the reply differs."},
  {"name": "Watch", "kid": False, "job": "Say the plan in one sentence, then do step 1 on the main piece (light it with {\"op\": \"now\", \"step\": 1}): say the step, show it on the piece, say why it works. Do the next step the same way if there are three or four. Stop one step before the answer: never say or show the answer here."},
- {"name": "Your turn", "kid": True, "job": "Light the next step. The kid does it with their own hands on the same main piece, on their own problem. No new piece and never a different problem."},
+ {"name": "Your turn", "kid": True, "job": "Light the next step. The kid does it with their own hands on the same main piece, on their own problem. No new piece, and not a different problem yet."},
  {"name": "A trick", "kid": False, "job": "The lime friend gives one short rule of thumb to keep. It goes into the trick book."},
- {"name": "Finish it", "kid": True, "job": "Light the last step. Still on the same picture, the kid does it and gives the answer to their own problem. Celebrate, show the fixed problem, offer the game."},
+ {"name": "Finish it", "kid": True, "job": "Light the last step. Still on the same picture, the kid does it and gives the answer to their own problem. Celebrate and show the fixed problem. Then clear the board and give one new problem of the same kind, new numbers, no picture (a turn with \"alone\": true). End on what they did, and offer the game."},
 ]
 
 RULES = {
