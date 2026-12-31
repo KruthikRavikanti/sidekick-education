@@ -1204,6 +1204,33 @@ def test_a_lesson_cut_off_by_a_restart_is_started_again_at_once_a_few_times_at_m
         assert conn.execute('SELECT status FROM lesson_jobs').fetchone()[0] == 'failed'
 
 
+def test_a_lesson_an_outage_stopped_is_tried_again_without_anyone_asking(family, security_context, lessons_on, clock, monkeypatch):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    upload_id = upload(security_context, child)
+
+    class NoVoice(ToneVoice):
+        async def speak(self, text, who):
+            raise voice.VoiceError('voice_unavailable', 'down')
+    stand_ins(speaker=NoVoice())
+    ask(client, upload_id)
+
+    def look(speaker=None):
+        return run(jobs.drain(security_context.db, clock, FakeAdapter(), speaker or NoVoice(), FakeRobot()))
+
+    def tries():
+        with security_context.db.transaction() as conn:
+            return tuple(conn.execute('SELECT status,attempts FROM lesson_jobs').fetchone())
+    assert tries() == ('failed', 1) and look() == 0
+    clock.advance(library.RETRY_SECONDS)
+    assert look() == 1 and tries() == ('failed', 2)
+    clock.advance(3600)
+    assert look() == 0   # the next try is later, so an outage of an hour does not use them all up
+    clock.advance(3600)
+    assert look(ToneVoice()) == 1 and tries() == ('done', 3)
+    assert suggestion(client, upload_id)['state'] == 'ready'
+
+
 def test_drain_runs_one_build_at_a_time_and_a_deleted_upload_leaves_nothing(family, security_context, lessons_on, clock):
     child, _ = family
     upload_id = upload(security_context, child)

@@ -94,8 +94,8 @@ def release_lessons(security):
 
 
 async def tend(security):
-    """Without a separate worker: make the lessons that wait, also when no child is there to ask (those a restart cut off and
-    those kept for a new day), and close games that nobody is building any more."""
+    """Without a separate worker: make the lessons that wait, also when no child is there to ask (those a restart cut off, those
+    kept for a new day and those an outage stopped), and close games that nobody is building any more."""
     wait = FIRST_LOOK_SECONDS
     while True:
         await asyncio.sleep(wait)

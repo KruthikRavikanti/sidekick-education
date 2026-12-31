@@ -632,6 +632,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .skill-map-panel .skill-status.skill-new_to_them { background: var(--sand-deep); }
 .skill-map-panel .skill-card h4 { grid-column: 1; margin: 14px 0 6px; color: var(--ink); font: 500 26px/1.14 var(--display); letter-spacing: -0.03em; }
 .skill-map-panel .skill-card code { grid-column: 1; color: var(--muted); font: 400 14px/1.4 var(--text); }
+.skill-map-panel .skill-last { grid-column: 1; margin: 4px 0 0; color: var(--muted); font: 400 14px/1.4 var(--text); }
 /* A skill with nothing to tell yet is one short row. */
 .skill-map-panel .skill-card:not(:has(.skill-story)) { grid-template-columns: 136px minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; column-gap: 24px; padding: 16px 0; }
 .skill-map-panel .skill-card:not(:has(.skill-story)) :is(h4, code) { grid-column: auto; margin: 0; }
