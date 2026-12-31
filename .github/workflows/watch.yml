@@ -1,0 +1,39 @@
+name: Watch the app
+
+# Asks the live app every ten minutes whether it is well (deploy/watch.py). GitHub may start a run some minutes late, and
+# switches schedules off in a public repository that had no activity for 60 days.
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Only open a test issue, to see whether the emails arrive
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Is the app well
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy
+      - if: ${{ !inputs.test }}
+        run: python3 deploy/watch.py site https://app.sidekickedu.com
+      - if: ${{ inputs.test }}
+        run: python3 deploy/watch.py test

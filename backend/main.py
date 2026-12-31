@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import warnings
 from pathlib import Path
 from types import SimpleNamespace
@@ -167,9 +168,19 @@ async def lifespan(_app):
                 if stopped:
                     print(f"uploads stopped by a restart: {stopped}", flush=True)
                 after_upload.close_games(security, starting=True)
+                after_upload.release_lessons(security)
                 tasks.append(asyncio.create_task(after_upload.tend(security)))
     except Exception as error:   # it must never stop the server
         print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)
+    try:   # a copy of the families' data every night, kept away from this server's disk (backend/offsite.py)
+        if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
+            from . import offsite
+            storage = offsite.Storage.from_env()
+            print(f"nightly backups: {'on' if storage else 'off'}", flush=True)
+            if storage:
+                tasks.append(asyncio.create_task(offsite.nightly(get_security(SimpleNamespace(app=_app)), storage)))
+    except Exception as error:   # it must never stop the server
+        print(f"nightly backups: could not start ({type(error).__name__})", flush=True)
     yield
     for task in tasks:
         task.cancel()
@@ -282,14 +293,26 @@ async def health():
                         headers={"Cache-Control": "no-store"})
 
 
+DISK_NEARLY_FULL = .8
+
+
+def needs_attention(security):
+    """What the founders should be told about although the app still works (deploy/watch.py asks every few minutes). Only
+    labels: anyone can read this page."""
+    from . import offsite
+    disk = shutil.disk_usage(security.db.path.parent)
+    return ['disk'] * (disk.used > DISK_NEARLY_FULL * disk.total) + ['backup'] * offsite.is_late(security.clock.now())
+
+
 @app.get('/api/ready')
 def readiness(request: Request):
     from .processing import processing_mode, status
     security = get_security(request)
     security.db.assert_migrated()
     ready = processing_mode(security) != 'worker' or status(security)['workerReady']
-    return JSONResponse({'status': 'ready' if ready else 'not_ready'}, status_code=200 if ready else 503,
-                        headers={'Cache-Control': 'no-store'})
+    attention = needs_attention(security) if security.settings.app_env not in {'development', 'test'} else []
+    return JSONResponse({'status': 'ready' if ready else 'not_ready', **({'attention': attention} if attention else {})},
+                        status_code=200 if ready else 503, headers={'Cache-Control': 'no-store'})
 
 
 @app.post("/api/images/preview")

@@ -491,6 +491,7 @@ def test_only_games_nobody_is_building_are_closed_while_the_server_runs(security
     assert states() == {'6.RP.A.3-1': 'failed', '3.OA.A.3-2': 'queued'}
     clock.advance(library.JOB_LEASE_SECONDS)
     monkeypatch.setattr(after_upload, 'LOOK_SECONDS', .01)
+    monkeypatch.setattr(after_upload, 'FIRST_LOOK_SECONDS', .01)
 
     async def a_while():   # the server looks by itself
         task = asyncio.create_task(after_upload.tend(security_context))
