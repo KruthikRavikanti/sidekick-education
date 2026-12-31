@@ -97,7 +97,7 @@
   S.shell.add('deli', function (spec) {
     SHELF = [];
     var fmt = function (n) { if (spec.decimal) return String(Math.round(n * 10) / 10); var w = Math.floor(n + 1e-9), f = Math.round((n - w) * 4), part = ['', '¼', '½', '¾'][f]; return (w || !part ? String(w) : '') + part; };
-    var units = function (n, unit) { return fmt(n) + ' ' + unit + (n === 1 ? '' : unit === 'inch' ? 'es' : 's'); };
+    var units = function (n, unit) { return n < 1 ? fmt(n) + ' of ' + (/^[aeiou]/.test(unit) ? 'an ' : 'a ') + unit : fmt(n) + ' ' + unit + (n === 1 ? '' : unit === 'inch' ? 'es' : 's'); };
     var ASKS = ['One {n} sub, please!', 'I am SO hungry. A {n} sub, please!', 'Just a {n} one for me.', 'My tummy wants a {n} sub!', 'A {n} sub, and not a crumb more!', 'Could I have a {n} sub?'];
     var list = function (n) { for (var l = [], i = 1; i <= n; i++) l.push(i); return l.join(', '); };
     return K.build('deli', spec, {

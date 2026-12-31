@@ -73,6 +73,13 @@ def rounding_answer(problem):
     lo = (n // u) * u; right = lo + u if n - lo >= Fraction(u) / 2 else lo
     return str(right.numerator) if right.denominator == 1 else str(float(right))
 
+def with_directions(problem, directions):
+    """A bare "467" under "Round to the nearest ten." as the whole question, "Round 467 to the nearest ten". Anything else comes back as it was,
+    also when the page asks for two kinds of rounding and code cannot tell which one this is."""
+    number = re.fullmatch(r'\s*(?:\(?\w{1,2}[.)]\s+)?(\d[\d,]*(?:\.\d+)?)\s*(?:[=≈→]?\s*[_?□.\s]*)?', str(problem))
+    asked = {found.lower() for text in directions for found in re.findall(r'round\b[^.?!]*?\bto the nearest\s+(ten|hundred|thousand|whole number|tenth|hundredth)\b', str(text), re.I)}
+    return f'Round {number[1]} to the nearest {asked.pop()}' if number and len(asked) == 1 else problem
+
 def more_slips(problem, kid):
     """Slips beyond whole-number sums: rounding, order of operations, decimals, fractions, negatives, powers,
     percents, one-step equations, the mean and its cousins. Same rule as before: a slip counts only when it

@@ -52,7 +52,7 @@ function seeds(o) {
       stage.label({ text: 'Order: ' + o.a + ' × ' + o.b, x: 30, y: 8, size: 5.6, card: true });
       const pour = plot(stage, o.a, o.b, !o.covered);
       const cover = o.covered ? stage.label({ text: '🚜 The plot is not dug yet', x: 30, y: 38, size: 3.6, card: true }) : null;
-      stage.keypad({ id: 'bag', x: 80, y: 44 });
+      stage.keypad({ id: 'bag', ask: 'Type the seeds', x: 80, y: 44 });
       if (!o.covered) stage.on('change', () => pour(typed(stage) || 0));
       stage.data = { pour, cover };
     },

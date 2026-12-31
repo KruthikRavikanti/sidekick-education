@@ -413,8 +413,10 @@ def _save_decision(security,kid_id,upload_id,lease,problem_id,column,value,expec
         connection.execute(f"UPDATE homework_problems SET {column}=? WHERE id=? AND kid_id=?", (_json(value.model_dump()),problem_id,kid_id))
 
 
-def retrieve_candidates(security,subject,grade,problem,topic=None):
-    """Up to ten subskills to choose from: those under the page's skills first, then keyword matches."""
+def retrieve_candidates(security,subject,grade,problem,topic=None,context=()):
+    """Up to ten subskills to choose from: those under the page's skills first, then keyword matches. A problem that is only two
+    numbers and a sign also brings the skill code would pick for it (facts.py)."""
+    from . import facts
     from .catalog import search_candidates, subskills_of
     if subject not in {"math","ela"}:
         return []
@@ -422,7 +424,11 @@ def retrieve_candidates(security,subject,grade,problem,topic=None):
     topical=[{**item,"page_skill":True} for item in subskills_of(security,subject,list(topic or ()),limit=TOPIC_CANDIDATES)]
     seen={item["id"] for item in topical}
     keyword=[item for item in search_candidates(security,subject,grade,problem.get("question",{}).get("text") or "",limit=10) if item["id"] not in seen]
-    return (topical+keyword)[:10]
+    found=(topical+keyword)[:10]
+    fact=facts.skill_for(problem,context,grade) if subject == "math" else None
+    if fact and fact not in {item["id"] for item in found}:
+        found=found[:9]+subskills_of(security,subject,[fact],limit=1)
+    return found
 
 
 TOPIC_CANDIDATES = 8
@@ -639,6 +645,7 @@ async def grade_content(problem,context,subject,adapter,picture=None):
 
 
 async def map_content(problem,context,grade,candidates,adapter):
+    from . import facts
     from .config import CONFIG
     if candidates and not problem.get("question",{}).get("uncertain"):
         mapping=await _decide(lambda: adapter.map_problem(problem,grade,candidates,context),MappingDecision(subskill_id=None,confidence=0,explanation="The skill match reply could not be read."))
@@ -647,6 +654,10 @@ async def map_content(problem,context,grade,candidates,adapter):
     mapping=MappingDecision.model_validate(mapping.model_dump() if hasattr(mapping,"model_dump") else mapping)
     if mapping.subskill_id not in {item.get("subskill_id",item.get("id")) for item in candidates} or mapping.confidence < CONFIG.mapping_confidence:
         mapping=MappingDecision(subskill_id=None,confidence=mapping.confidence,explanation="The candidate mapping did not meet the routing threshold.")
+    offered={item.get("subskill_id",item.get("id")):item for item in candidates}
+    fact=facts.skill_for(problem,context,grade)
+    if fact in offered and (mapping.subskill_id is None or facts.about_another_sign(problem,offered[mapping.subskill_id])):
+        mapping=MappingDecision(subskill_id=fact,confidence=1,explanation="The problem is two numbers and a sign, so code picked its skill.")
     return mapping
 
 
@@ -712,7 +723,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         # How each answer's verdict was reached, as labels only, so "why was this not checked" can be answered from the log.
         note(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
-    candidates = retrieve_candidates(security,subject,grade,problem,topic)
+    candidates = retrieve_candidates(security,subject,grade,problem,topic,context)
     revision = candidates[0].get("revision","") if candidates else ""
     if stored["mapping_json"]:
         mapping = MappingDecision.model_validate_json(stored["mapping_json"])

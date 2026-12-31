@@ -246,7 +246,10 @@ def findings(conn, kid_id, test_id):
         miss = check.missed(question, decode(row['answer_json']))
         note = check.plain(question.get('pictureNote') or '')
         items.append(item(f"puzzle {row['position']}", f"{test_id}:{row['position']}", miss['problem'], miss['kid_answer'], miss['answer'], [note[:600]] if note else [], False))
-    for index, starter in enumerate(bank.starters().get(skill) or [], 1):
+    # The plain problems this child has already had a lesson on come last, the oldest of them first, so asking twice brings another one.
+    had = [row['problem_id'].rpartition(':start')[2] for row in conn.execute(
+        "SELECT problem_id FROM lessons WHERE kid_id=? AND subskill_id=? AND problem_id LIKE '%:start%' ORDER BY created_at,id", (kid_id, skill))]
+    for index, starter in sorted(enumerate(bank.starters().get(skill) or [], 1), key=lambda one: max((at for at, number in enumerate(had) if number == str(one[0])), default=-1)):
         items.append(item(f'practice problem {index}', f'{test_id}:start{index}', check.plain(starter['problem']), '', check.plain(starter['answer']), [], True))
     return {'kid': {'grade': str(kid['grade']) if kid else ''}, 'page': {'title': 'Practice puzzles', 'subject': 'Math'}, 'items': items, 'private': private,
             'keys': {}, 'pending': {}, 'practice': True}

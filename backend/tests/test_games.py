@@ -837,3 +837,18 @@ def test_the_locked_frame_blocks_network_even_when_static_checks_are_bypassed():
     report = robot_or_skip(play, sneaky)
     names = {item['name'] for item in report['checks'] if not item['ok']}
     assert not report['passed'] and names & {'no_errors', 'no_network'}, failures(report)
+
+
+def test_after_five_tries_an_older_game_shows_how_step_by_step(tmp_path):
+    """"Show me how" (kit.js) ends on the right answer, never shows the round that counts, and gives the child's own round back."""
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to open the games')
+    for slug in ('factor-or-multiple', 'cube-builder', 'germ-lab'):
+        html, _ = build_document(LIBRARY[slug]['code'], LIBRARY[slug]['css'], seed=7)
+        (tmp_path / f'{slug}.html').write_text(html, encoding='utf-8')
+    done = subprocess.run(['node', 'scripts/game-show-how.mjs', str(tmp_path)], cwd=str(ROOT), capture_output=True, text=True, timeout=240)
+    if done.returncode != 0 and 'Executable doesn' in done.stderr:
+        pytest.skip('no browser here')
+    assert done.returncode == 0, done.stderr[-800:]
+    report = json.loads(done.stdout)
+    assert report['games'] == 3 and report['rounds'] >= 9 and report['bad'] == []

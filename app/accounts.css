@@ -340,7 +340,7 @@ html[data-session-paused="true"] body {
   transform: translateY(-3px);
   border-color: var(--forest);
 }
-.profile-tile > span:not(.kid-avatar):not(.parent-avatar) {
+.profile-name {
   font-family: var(--display);
   font-size: 26px;
   overflow-wrap: anywhere;
@@ -991,7 +991,7 @@ html[data-session-paused="true"] body {
     border-radius: 20px;
     gap: 13px;
   }
-  .profile-tile > span:not(.kid-avatar):not(.parent-avatar) {
+  .profile-name {
     font-size: 23px;
   }
   .profile-tile small {

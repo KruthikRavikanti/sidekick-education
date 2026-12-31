@@ -570,6 +570,25 @@ def test_a_child_who_only_said_not_learned_gets_a_problem_worked_from_the_start(
     assert brief['mode'] == 'from_start' and brief['item']['kid_answer'] == '' and 'has not seen this problem' in brief['practice']
 
 
+def test_asking_twice_about_one_skill_brings_the_next_example(family, security_context, monkeypatch):
+    child, client = family
+    test_id = begin(client)
+    with security_context.db.transaction() as conn:
+        conn.execute("UPDATE practice_tests SET state='finished',result_json=? WHERE id=?", (json.dumps({'lessonSkill': SKILL}), test_id))
+        order = lambda: [item['ref'].rpartition(':start')[2] for item in followup.findings(conn, child['id'], test_id)['items'] if ':start' in item['ref']]
+
+        def had(number, at):
+            conn.execute("INSERT INTO lessons(id,kid_id,practice_test_id,problem_id,subskill_id,title,lesson_json,kit_js,frame_version,message_token,model,prompt_version,voice,report_json,created_at) "
+                         "VALUES(?,?,?,?,?,'t','{}','','1',?,'m','1','','{}',?)", (f'l{at}', child['id'], test_id, f'{test_id}:start{number}', SKILL, f'token{at}', at))
+        assert order() == ['1', '2', '3']
+        had(1, 1)
+        assert order() == ['2', '3', '1']
+        had(2, 2)
+        assert order() == ['3', '1', '2']
+        had(3, 3)
+        assert order() == ['1', '2', '3']
+
+
 def test_a_lesson_is_held_back_when_its_answer_key_disagrees_with_the_bank(family, security_context, lessons_on, monkeypatch, capsys):
     _, client = family
     teach_the_stand_in(monkeypatch)

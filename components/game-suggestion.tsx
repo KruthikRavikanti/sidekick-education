@@ -177,6 +177,7 @@ function GameSuggestionContent({ uploadId, initial, hardToRead = false }: GameSu
         <div className="game-suggestion-copy">
           <h2>{suggestion.game.title}</h2>
           <p>{suggestion.game.premise}</p>
+          {suggestion.targetSkill && <p className="game-suggestion-topic">You practice: {suggestion.targetSkill.name}</p>}
           <FormError message={error} />
           <div className="game-suggestion-actions">
             <button className="button primary" disabled={busy} onClick={() => void play()}>

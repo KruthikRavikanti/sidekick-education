@@ -35,7 +35,7 @@ button { font: inherit; color: inherit; }
 sup { font-size: .62em; line-height: 0; vertical-align: super; font-weight: 600; margin-left: .04em; }
 
 /* ---- the stage: a fixed coordinate box, 100 units wide */
-.sk-stage-wrap { border-radius: 26px; border: 3px solid var(--sk-forest); box-shadow: 0 6px 0 var(--sk-forest); overflow: hidden; background: var(--sk-cream); }
+.sk-stage-wrap { position: relative; border-radius: 26px; border: 3px solid var(--sk-forest); box-shadow: 0 6px 0 var(--sk-forest); overflow: hidden; background: var(--sk-cream); }
 .sk-stage { position: relative; width: 100%; container-type: inline-size; overflow: hidden; touch-action: none; background: linear-gradient(#e9f7ff, #fff9f0); }
 .sk-stage > * { position: absolute; }
 .sk-scene-meadow { background: linear-gradient(#bfe9ff 0 46%, #a5dc7b 46% 100%); }
@@ -111,8 +111,11 @@ sup { font-size: .62em; line-height: 0; vertical-align: super; font-weight: 600;
 .sk-chip { min-height: min(11cqw, 58px); padding: 1cqw 3cqw; border-radius: 2.6cqw; border: .5cqw solid var(--sk-forest); background: #fff; color: var(--sk-forest); font: 600 clamp(14px, 3.8cqw, 24px)/1.1 "Fredoka", sans-serif; box-shadow: 0 .8cqw 0 var(--sk-forest); cursor: pointer; }
 .sk-chip[aria-pressed="true"] { background: var(--sk-sun); transform: translateY(.4cqw); box-shadow: 0 .4cqw 0 var(--sk-forest); }
 .sk-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1cqw; padding: 1.6cqw; background: rgba(255,255,255,.95); border: .5cqw solid var(--sk-forest); border-radius: 3cqw; box-shadow: 0 .9cqw 0 rgba(5,74,41,.2); color: var(--sk-forest); }
-.sk-keypad output { grid-column: 1 / -1; min-height: 9cqw; border-radius: 1.8cqw; background: var(--sk-cream); display: grid; place-items: center; font: 600 clamp(20px, 6cqw, 38px)/1 "Fredoka", sans-serif; letter-spacing: .04em; }
-.sk-keypad output:empty::before { content: attr(data-empty); opacity: .35; }
+.sk-keypad small { grid-column: 1 / -1; text-align: center; font: 600 clamp(13px, 3.3cqw, 20px)/1.1 "Fredoka", sans-serif; }
+.sk-keypad output { grid-column: 1 / -1; min-height: 7.2cqw; border-radius: 1.8cqw; background: var(--sk-cream); display: grid; place-items: center; font: 600 clamp(20px, 6cqw, 38px)/1 "Fredoka", sans-serif; letter-spacing: .04em; }
+.sk-keypad output:empty { outline: .5cqw dashed var(--sk-leaf); outline-offset: -.5cqw; animation: sk-typehere 1.8s ease-in-out infinite; }
+.sk-keypad output:empty::before { content: attr(data-empty); opacity: .75; font-size: clamp(14px, 3.7cqw, 22px); letter-spacing: 0; text-align: center; }
+@keyframes sk-typehere { 50% { background: #fff; outline-color: var(--sk-orange); } }
 .sk-key { min-width: min(10.5cqw, 66px); min-height: min(9.5cqw, 60px); border-radius: 1.8cqw; border: none; background: var(--sk-forest); color: #fff; font: 600 clamp(17px, 4.6cqw, 28px)/1 "Fredoka", sans-serif; cursor: pointer; }
 .sk-key.alt { background: var(--sk-orange); }
 .sk-key:active { transform: scale(.94); }
@@ -137,6 +140,9 @@ sup { font-size: .62em; line-height: 0; vertical-align: super; font-weight: 600;
 .sk-check.sk-shake { animation: sk-shake .4s ease-in-out; }
 .sk-hint { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 15px; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--sk-forest); background: #fff; color: var(--sk-forest); cursor: pointer; }
 .sk-hint[hidden] { display: none; }
+/* "Show me how": the hand that plays the round, over a cover that keeps the child's own taps out */
+.sk-hand { position: absolute; z-index: 90; margin: -4px 0 0 -10px; font-size: 40px; line-height: 1; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 3px rgba(5,74,41,.35)); }
+.sk-cover { position: absolute; inset: 0; z-index: 80; }
 .sk-stop { border-color: var(--sk-border, #e8e4d4); color: var(--sk-muted); }
 .sk-back { flex: 1 1 200px; min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 16px; line-height: 1.3; padding: 8px 14px; border-radius: 16px; background: transparent; color: var(--sk-forest); }
 .sk-back.good { background: var(--sk-lime); }
@@ -163,7 +169,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: super; font-weight: 600;
 
 @media (prefers-reduced-motion: reduce) {
   .sk-sprite, .sk-zone, .sk-dot { transition: none !important; }
-  .sk-sprite.sk-pop, .sk-sprite.sk-shake, .sk-sprite.sk-float, .sk-sprite.sk-spin, .sk-sprite.sk-picked, .sk-zone.sk-target, .sk-cell.on, .sk-check.sk-shake { animation: none !important; }
+  .sk-sprite.sk-pop, .sk-sprite.sk-shake, .sk-sprite.sk-float, .sk-sprite.sk-spin, .sk-sprite.sk-picked, .sk-zone.sk-target, .sk-cell.on, .sk-check.sk-shake, .sk-keypad output:empty { animation: none !important; }
 }
 
 /* ---- play patterns (play.js): wrapped cards, picked things, grid points, pictures */

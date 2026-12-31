@@ -15,7 +15,7 @@ function plan(o) {
       stage.block({ x: 6, y: 28 + cell, w: o.d * cell, h: 1.4, color: 'orange', round: 0, z: 3 });
       stage.label({ text: 'wall: ' + o.d + ' squares long', x: 31, y: 22.5, size: 3.2 });
       const site = stage.label({ text: '🧱 real wall: ? ft', x: 31, y: 56, size: 3.6, w: 54, card: true });
-      stage.keypad({ id: 'feet', x: 80, y: 44 });
+      stage.keypad({ id: 'feet', ask: 'Type the feet', x: 80, y: 44 });
       // The world reacts: the builder says how that many feet would look back on the plan.
       if (o.helped) stage.on('change', () => { const n = typed(stage); site.set(!n ? '🧱 real wall: ? ft' : '🧱 ' + n + ' ft would be ' + Math.round((n / o.k) * 10) / 10 + ' squares on the plan'); });
       stage.data = { site };

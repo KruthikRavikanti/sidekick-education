@@ -2488,3 +2488,18 @@ def test_misses_that_have_nothing_in_common_get_no_sentence(family, security_con
     assert shared(security_context, child, [('12 × 4 =', '50', True), ('9 × 3 =', '20', True)])[0] is None   # nothing code can name
     # A key that does not hold proves nothing about the child's answer.
     assert shared(security_context, child, [(question, wrote, True) for question, wrote, _, _ in WORDS], [('3', check) for *_, check in WORDS])[0] is None
+
+
+def test_a_bare_number_under_round_to_the_nearest_ten_is_that_question(family, security_context):
+    assert intake.with_directions('467', ['Round to the nearest ten.']) == 'Round 467 to the nearest ten'
+    assert intake.with_directions('3) 1,467 ≈ ___', ['Round each number to the nearest hundred.']) == 'Round 1,467 to the nearest hundred'
+    for left_alone, said in (('467', ['Part A: round to the nearest ten. Part B: round to the nearest hundred.']), ('467 + 12', ['Round to the nearest ten.']), ('467', ['Write the number in words.'])):
+        assert intake.with_directions(left_alone, said) == left_alone
+    child, _ = family
+    upload_id = upload(security_context, child, [('467', '460', 'incorrect', '3.NBT.A.1-1', {'directions': 'Round to the nearest ten.'})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    ref = found['items'][0]['ref']
+    assert found['items'][0]['problem'] == 'Round 467 to the nearest ten'
+    assert findings.apply_key(found, [{'id': ref, 'answer': '470', 'check': '467 ≈ 470', 'slip': ''}]) == [] and found['items'][0]['answer'] == '470' and not found['items'][0]['hold']
+    assert need.slips_in(found['items'][0]['problem'], '460')[0][0] == 'rounded_down'

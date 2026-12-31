@@ -20,7 +20,7 @@ function sail(o) {
       stage.add(art, { x: 6 + (W - w) / 2, y: 16 + (34 - h) / 2, w, h });
       if (o.twin) stage.label({ text: 'Two sails make one ' + o.b + ' by ' + o.h + ' rectangle', x: 31, y: 58, size: 3.2, card: true });
       stage.label({ text: 'squares of cloth', x: 31, y: 67, size: 3.4, card: true });
-      stage.keypad({ id: 'cloth', x: 80, y: 44 });
+      stage.keypad({ id: 'cloth', ask: 'Type the squares', x: 80, y: 44 });
     },
     check: (stage) => typed(stage) === need,
     solution: () => [{ type: 'cloth', text: String(need) }],

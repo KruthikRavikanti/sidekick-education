@@ -25,7 +25,7 @@ function yard(o) {
       for (let r = o.w - 1; r >= 0; r--) panel(X0, Y0 + r * CELL, false);
       stage.sprite({ id: 'pup', emoji: '🐶', x: X0 + (o.l * CELL) / 2, y: Y0 + (o.w * CELL) / 2, size: 7, z: 12 });
       const note = stage.label({ text: o.job === 'fence' ? '🪵 fence panels' : '🟩 grass squares', x: 30, y: 66, size: 3.6, card: true });
-      stage.keypad({ id: 'order', x: 80, y: 44 });
+      stage.keypad({ id: 'order', ask: 'Type how many', x: 80, y: 44 });
       const pieces = o.job === 'fence' ? panels : grass, what = o.job === 'fence' ? 'panels' : 'squares';
       const build = (n) => pieces.forEach((piece, i) => (i < n ? piece.show() : piece.hide()));
       // The world reacts: what was ordered is laid down, piece by piece.

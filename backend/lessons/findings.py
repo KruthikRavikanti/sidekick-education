@@ -24,7 +24,7 @@ from backend.gap.homework import WORTH
 from backend.gap.targets import subject_for
 from backend.gap.vision import redact
 
-from .engine.intake import bare, num, rounding_answer, same
+from .engine.intake import bare, num, rounding_answer, same, with_directions
 
 
 def _decode(value, default=None):
@@ -69,7 +69,7 @@ def item_from_row(conn, row, index, private, subjects):
     steps = [_text(step) for step in work.get('steps') or [] if _text(step) and not step.get('uncertain')]
     item = {
         'n': _text(problem.get('label')) or str(row['printed_id'] or index), 'ref': row['id'],
-        'problem': _text(question)[:600], 'choices': [c[:200] for c in choices if c][:8], 'context': [c[:600] for c in context if c][:3],
+        'problem': with_directions(_text(question), context)[:600], 'choices': [c[:200] for c in choices if c][:8], 'context': [c[:600] for c in context if c][:3],
         'kid_answer': '' if work.get('status') == 'blank' else answer[:200], 'kid_work': ' ; '.join(steps)[:600],
         'answer': '', 'check': '', 'slip': '', 'subskill_id': subskill['subskill_id'], 'marked': marked,
         'confidence': 'clear' if not unsure else 'partial', 'unsure': ' and '.join(unsure),

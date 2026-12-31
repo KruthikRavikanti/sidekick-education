@@ -19,7 +19,7 @@ function crate(o) {
         for (let r = 0; r < o.w; r++) for (let c = 0; c < o.l; c++) cubes.push(stage.block({ x: X0 + c * C + 0.2, y: y + r * C + 0.2, w: C - 0.4, h: C - 0.4, color: layer % 2 ? 'orange' : 'sun', round: 0.5, border: 'night', z: 3 }).hide());
       }
       const note = stage.label({ text: '', x: 31, y: 72, size: 3.6, card: true }).hide();
-      stage.keypad({ id: 'cubes', x: 80, y: 46 });
+      stage.keypad({ id: 'cubes', ask: 'Type the cubes', x: 80, y: 46 });
       const pack = (n) => cubes.forEach((cube, i) => (i < n ? cube.show() : cube.hide()));
       // The world reacts: the cubes ordered are packed in, bottom layer first.
       if (o.helped) stage.on('change', () => {

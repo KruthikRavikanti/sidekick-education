@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { LockKeyhole, Plus, ShieldCheck } from "lucide-react";
 import { api, errorMessage } from "@/lib/account-api";
@@ -9,6 +9,9 @@ import { AccountShell, Avatar, FormError, FormSuccess, LogoutButton } from "./ac
 import { RequireMode, useAccountSession } from "./account-session";
 import { PieceShape, useNarrow } from "./puzzle-piece";
 import { startTour, useTourOn } from "./tour";
+
+/** How many letters the longest word of a name has. A long one is set smaller, so it is never cut in two. */
+const longestWord = (name: string) => Math.max(1, ...name.split(/[\s-]+/).map((word) => word.length));
 
 function PickerContent() {
   const { session, chooseKid, notice, reconnecting } = useAccountSession();
@@ -79,8 +82,10 @@ function PickerContent() {
               knob={narrow ? 38 : 56}
             />
             <Avatar avatar={profile.avatarKey} size="large" />
-            <span>{profile.firstName}</span>
-            <small>Let’s learn</small>
+            <span className="profile-words">
+              <span className="profile-name" style={{ "--longest": longestWord(profile.firstName) } as CSSProperties}>{profile.firstName}</span>
+              <small>Let’s learn</small>
+            </span>
           </button>
         ))}
         <button
@@ -97,11 +102,13 @@ function PickerContent() {
           <span className="parent-avatar">
             <ShieldCheck size={39} aria-hidden="true" />
           </span>
-          <span>Parent</span>
-          <small>
-            <LockKeyhole size={12} aria-hidden="true" />
-            PIN protected
-          </small>
+          <span className="profile-words">
+            <span className="profile-name">Parent</span>
+            <small>
+              <LockKeyhole size={12} aria-hidden="true" />
+              PIN protected
+            </small>
+          </span>
         </button>
       </div>
       {loaded && profiles.length === 0 && !touring && (
