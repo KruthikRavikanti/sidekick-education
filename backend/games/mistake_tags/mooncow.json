@@ -1,0 +1,65 @@
+{
+ "2.G.A.1-1": [
+  {
+   "id": "names_by_look",
+   "about": "Count the sides, then say the name",
+   "belief": "Names a shape after the thing it looks like and does not count: 5 sides is a house",
+   "from": "skill map",
+   "game": "shape-safari-paint-the-tortoise",
+   "comesFrom": "1.G.A.1-1",
+   "comesFromWhy": "Sides and corners make a shape what it is, not what it looks like.",
+   "seenIn": "answer",
+   "examples": [
+    {"problem": "A shape has 5 sides and 5 angles. What is it called?", "child": "a house", "answer": "Pentagon", "check": ""},
+    {"problem": "What is the name of a shape with six sides?", "child": "honeycomb", "answer": "Hexagon", "check": ""},
+    {"problem": "I have 5 straight sides and 5 corners. What shape am I?", "child": "House", "answer": "pentagon", "check": ""}
+   ]
+  },
+  {
+   "id": "mixes_up_pentagon_and_hexagon",
+   "about": "Pentagon has 5 sides, hexagon has 6",
+   "belief": "Knows both names but swaps them: 5 sides is a hexagon and 6 sides is a pentagon",
+   "from": "skill map",
+   "newWorld": "Moon Cow",
+   "comesFrom": "",
+   "comesFromWhy": "The two names are new in this skill, and nothing in them sounds like 5 or 6 to a child.",
+   "seenIn": "answer",
+   "examples": [
+    {"problem": "A shape has 5 sides and 5 angles. What is it called?", "child": "Hexagon", "answer": "Pentagon", "check": ""},
+    {"problem": "A shape has 6 sides. What is it called?", "child": "pentagon", "answer": "Hexagon", "check": ""},
+    {"problem": "Which shape has six angles?", "child": "a pentagon", "answer": "A hexagon", "check": ""},
+    {"problem": "I have five straight sides. What shape am I?", "child": "hexagon", "answer": "pentagon", "check": ""},
+    {"problem": "Match each shape to what it has.", "child": "Hexagon has 5 sides, pentagon has 6 sides", "answer": "Hexagon has 6 sides, pentagon has 5 sides", "check": ""}
+   ]
+  }
+ ],
+ "2.G.A.1-2": [
+  {
+   "id": "miscounts_the_sides",
+   "about": "One corner for every side",
+   "belief": "Draws a shape with one side or corner too many or too few",
+   "from": "skill map",
+   "game": "shape-workshop-count-the-sides",
+   "comesFrom": "1.G.A.1-2",
+   "comesFromWhy": "Drawing a shape from a number of sides was learned with 3 and 4 sides first.",
+   "seenIn": "drawing"
+  },
+  {
+   "id": "hidden_faces_left_out",
+   "about": "Count the faces you can not see too",
+   "belief": "Counts only the faces around, or only those in the picture: a cube has 4, or 3",
+   "from": "skill map",
+   "newWorld": "Moon Cow",
+   "comesFrom": "K.G.A.3-1",
+   "comesFromWhy": "A solid shape goes on at the back and under it, a flat picture does not.",
+   "seenIn": "answer",
+   "examples": [
+    {"problem": "How many faces does a cube have?", "child": "4", "answer": "6", "check": ""},
+    {"problem": "Count the faces of the cube.", "child": "3 faces", "answer": "6", "check": ""},
+    {"problem": "A cube has ___ faces.", "child": "4", "answer": "6", "check": ""},
+    {"problem": "How many faces does a rectangular prism have?", "child": "4", "answer": "6", "check": ""},
+    {"problem": "How many square faces are on a cube?", "child": "3", "answer": "6 square faces", "check": ""}
+   ]
+  }
+ ]
+}

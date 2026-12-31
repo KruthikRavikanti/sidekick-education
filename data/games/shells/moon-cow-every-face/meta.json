@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.G.A.1-2",
+  "title": "Moon Cow: A Pillow on Every Face",
+  "emoji": "🌙",
+  "premise": "Doris made it to the moon! Now she falls home in a box. Stick pillows on it, or she comes out square.",
+  "idea": "Doris falls home from the moon in a cube. The child turns the real 3D box with a finger and taps a pillow onto each face. Then it drops and bounces once on every face, counting out loud. The bare face at the bottom goes KLONK and a square cow climbs out. Later there is only a photo of the box, which never shows all the faces, and the child pulls up a pile with one pillow for each face.",
+  "mistake": "hidden_faces_left_out",
+  "author": "Claude (shell)",
+  "shell": "mooncow"
+}

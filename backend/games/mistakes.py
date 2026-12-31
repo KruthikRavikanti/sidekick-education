@@ -388,6 +388,8 @@ def _right(kid, answer):
     inside = [bool(re.search(r'\([^()]*[-+×/][^()]*\)', side)) for side in (kid, answer)]
     if plain[0] == plain[1] and any(inside) and re.sub(r'\s', '', kid) != re.sub(r'\s', '', answer) and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)
         return False
+    if '=' in kid and '=' in answer and plain[0] == plain[1] and [re.sub(r'[^\w]', '', x) for x in kid.split('=')] != [re.sub(r'[^\w]', '', x) for x in answer.split('=')]:   # 63 × 9 = 7 is not 63 = 9 × 7
+        return False
     if kid.count('√') != answer.count('√') and plain[0] == plain[1]:   # 13 is not √13
         return False
     return _num(kid) == _num(answer) if None not in (_num(kid), _num(answer)) else intake.same(kid, answer)

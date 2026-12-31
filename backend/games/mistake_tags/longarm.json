@@ -41,7 +41,7 @@
    "seenIn": "answer",
    "examples": [
     {
-     "problem": "Legs for (-2, 1) to (3, 13)?",
+     "problem": "Legs for (-2, 4) to (3, 16)?",
      "child": "1 and 12",
      "answer": "5 and 12",
      "check": ""
@@ -53,13 +53,13 @@
      "check": ""
     },
     {
-     "problem": "Points A(-5, 2) and B(3, 8) are the ends of a hypotenuse. What is the length of the horizontal leg?",
+     "problem": "Points A(-5, 1) and B(3, 9) are the ends of a hypotenuse. What is the length of the horizontal leg?",
      "child": "2",
      "answer": "8",
      "check": ""
     },
     {
-     "problem": "How long are the horizontal and vertical legs from (6, -3) to (1, 9)?",
+     "problem": "How long are the horizontal and vertical legs from (7, -3) to (2, 9)?",
      "child": "5 and 6",
      "answer": "5 and 12",
      "check": ""

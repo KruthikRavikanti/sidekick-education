@@ -24,6 +24,6 @@ Sidekick.game(Sidekick.shell({
     { kind: "back", a: 75, b: 46, says: 29 },
     { kind: "back", a: 83, b: 57, says: 36 },
     { kind: "back", a: 60, b: 22, says: 48 },
-    { kind: "back", a: 92, b: 68, says: 14 }
+    { kind: "back", a: 92, b: 58, says: 24 }
   ]
 }));

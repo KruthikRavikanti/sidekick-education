@@ -5051,6 +5051,135 @@
    }
   }
  },
+ "igors": {
+  "name": "Too Many Igors",
+  "oneLine": "In a castle lab one pull of the lever multiplies the whole crowd of Igors until they can reach the light bulb.",
+  "actions": [
+   "aim",
+   "slide",
+   "build",
+   "write"
+  ],
+  "models": [
+   "equal-groups",
+   "area-model",
+   "array",
+   "equation"
+  ],
+  "topics": [
+   "exponents-roots",
+   "multiplication",
+   "order-of-operations",
+   "expressions"
+  ],
+  "numbers": [
+   "powers",
+   "to-1000"
+  ],
+  "places": [
+   "castle-magic",
+   "lab"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Igor the lab helper",
+   "a doctor with wild hair",
+   "ghosts"
+  ],
+  "things": [
+   "lab lever",
+   "light bulb",
+   "copy machine",
+   "tower of helpers",
+   "dance floor",
+   "moon",
+   "ghost"
+  ],
+  "shows": "A power is one number multiplied again and again, and the small number belongs only to what it stands on.",
+  "bestFor": "what an exponent counts, and brackets with a power",
+  "notFor": "fractions or decimals as a base, over 260 helpers, powers of ten, letters",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull the lever once for every further factor of a power, then the crowd climbs to the bulb.",
+    "keys": [
+     "kind",
+     "pow"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "equal-groups"
+    ],
+    "topics": [
+     "exponents-roots",
+     "multiplication"
+    ],
+    "numbers": [
+     "powers",
+     "to-1000"
+    ]
+   },
+   "write": {
+    "does": "Set the big and the small number of a machine for a long product on a note.",
+    "keys": [
+     "kind",
+     "pow"
+    ],
+    "actions": [
+     "write",
+     "aim"
+    ],
+    "models": [
+     "equation",
+     "equal-groups"
+    ],
+    "topics": [
+     "exponents-roots",
+     "expressions"
+    ],
+    "numbers": [
+     "powers",
+     "to-1000"
+    ]
+   },
+   "ball": {
+    "does": "Push two teams together or leave them apart, then pull out the squares of an expression.",
+    "keys": [
+     "kind",
+     "teams",
+     "says"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "exponents-roots",
+     "order-of-operations",
+     "expressions"
+    ],
+    "numbers": [
+     "powers",
+     "to-100"
+    ]
+   }
+  }
+ },
  "lightsoutlane": {
   "name": "Lights Out Lane",
   "oneLine": "A sleepy street at night: build a house room by room and light it, or pack milk for every room.",
@@ -5964,6 +6093,146 @@
     ],
     "topics": [
      "coordinate-plane"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   }
+  }
+ },
+ "mooncow": {
+  "name": "Moon Cow",
+  "oneLine": "Doris the cow jumps over the moon from a cloth with one hen at each corner, and falls home in a box.",
+  "actions": [
+   "build",
+   "turn",
+   "drag",
+   "slide"
+  ],
+  "models": [
+   "flat-shape",
+   "solid",
+   "counters"
+  ],
+  "topics": [
+   "shapes",
+   "counting"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "farm-garden",
+   "night",
+   "space"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Doris the cow",
+   "hen"
+  ],
+  "things": [
+   "cloth",
+   "van",
+   "barn",
+   "moon",
+   "box",
+   "pillow",
+   "haystack",
+   "pond"
+  ],
+  "shows": "A shape's name says how many corners it has, and a solid has faces that hide at the back and under it.",
+  "bestFor": "pentagon or hexagon, naming shapes by their corners, counting the faces of a cube",
+  "notFor": "circles, more than 6 corners by name, edges, balls, cones, cylinders",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull corners out of a floppy cloth until each hen of the named team has one to hold.",
+    "keys": [
+     "kind",
+     "name",
+     "start"
+    ],
+    "actions": [
+     "build"
+    ],
+    "models": [
+     "flat-shape",
+     "counters"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "squads": {
+    "does": "Drag three vans with shape names to three odd cloths, so that every corner gets a hen.",
+    "keys": [
+     "kind",
+     "cloths"
+    ],
+    "actions": [
+     "drag",
+     "match"
+    ],
+    "models": [
+     "flat-shape"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "dress": {
+    "does": "Turn a box with a finger and stick a pillow on every face before it falls.",
+    "keys": [
+     "kind",
+     "solid"
+    ],
+    "actions": [
+     "turn",
+     "tap-each"
+    ],
+    "models": [
+     "solid"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "order": {
+    "does": "See only a photo of a solid and pull up a pile with one pillow for each face.",
+    "keys": [
+     "kind",
+     "solid"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "solid",
+     "counters"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
     ],
     "numbers": [
      "to-10"

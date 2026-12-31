@@ -1,0 +1,68 @@
+{
+ "6.EE.A.1-1": [
+  {
+   "id": "exponent_as_times",
+   "about": "A small number means multiply again and again",
+   "belief": "Reads the small number as times, so 3^4 is 3 × 4 = 12",
+   "from": "skill map",
+   "game": "go-viral-waves-of-sharing",
+   "seenIn": "answer",
+   "comesFrom": "5.NBT.A.2-3",
+   "comesFromWhy": "With 10^3 = 1,000 a child has seen that the small number is not a times.",
+   "examples": [
+    { "problem": "3^4 = ?", "child": "12", "answer": "81", "check": "" },
+    { "problem": "What is 5 cubed?", "child": "15", "answer": "125", "check": "" },
+    { "problem": "Find the value of 2⁵.", "child": "10", "answer": "32", "check": "" }
+   ]
+  },
+  {
+   "id": "counts_times_signs_not_numbers",
+   "about": "The small number counts how often the number stands there",
+   "belief": "Counts the × signs, or multiplies the first number that many more times: 5 × 5 × 5 is 5^2, and 3^4 is 3 × 3 × 3 × 3 × 3",
+   "from": "picked by hand",
+   "newWorld": "Too Many Igors",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "It is about this very skill: what the small number counts.",
+   "examples": [
+    { "problem": "Write 5 x 5 x 5 using an exponent.", "child": "5^2", "answer": "5^3", "check": "" },
+    { "problem": "3^4 = ?", "child": "243", "answer": "81", "check": "" },
+    { "problem": "Write 7 × 7 × 7 × 7 as a power.", "child": "7^3", "answer": "7^4", "check": "" },
+    { "problem": "Work out 2 to the power of 5.", "child": "64", "answer": "32", "check": "" }
+   ]
+  }
+ ],
+ "6.EE.A.1-2": [
+  {
+   "id": "exponent_after_the_rest",
+   "about": "Work out the power before you multiply or add",
+   "belief": "Works from left to right and puts the power on what is there by then, so 2 + 3^2 is 5^2",
+   "from": "skill map",
+   "game": "go-viral-count-the-views",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.1-1",
+   "comesFromWhy": "3^2 is short for 3 × 3. Who writes it long sees that the 2 in front is not part of it.",
+   "examples": [
+    { "problem": "2 + 3^2 x 4 = ?", "child": "100", "answer": "38", "check": "" },
+    { "problem": "What is 2 × 3²?", "child": "36", "answer": "18", "check": "" },
+    { "problem": "Evaluate 4 + 2^3.", "child": "216", "answer": "12", "check": "" }
+   ]
+  },
+  {
+   "id": "power_on_each_part",
+   "about": "The power belongs to the whole bracket",
+   "belief": "Gives the power to each number in the brackets, so (2 + 3)^2 is 4 + 9 = 13",
+   "from": "picked by hand",
+   "newWorld": "Too Many Igors",
+   "seenIn": "answer",
+   "comesFrom": "5.OA.A.1-1",
+   "comesFromWhy": "Brackets are worked out first. Then there is only one number left for the power.",
+   "examples": [
+    { "problem": "(2 + 3)^2 = ?", "child": "13", "answer": "25", "check": "" },
+    { "problem": "Find the value of (6 − 2)².", "child": "32", "answer": "16", "check": "" },
+    { "problem": "What is (2 + 4)² × 2?", "child": "40", "answer": "72", "check": "" },
+    { "problem": "Work out 10 + (2 + 3)^3.", "child": "45", "answer": "135", "check": "" }
+   ]
+  }
+ ]
+}

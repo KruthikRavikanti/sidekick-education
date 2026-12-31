@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.A.1-1",
+  "title": "Too Many Igors: The Light Bulb",
+  "emoji": "⚡",
+  "premise": "How many Igors does it take to change a light bulb? Pull the lever, and it copies the whole crowd.",
+  "idea": "One pull of the lever copies the whole crowd of lab helpers as many times as the big number says, so 3^4 grows from 3 to 9 to 27 to 81. The first 3 stand there already, and they count. A child who pulls four more times, because the small number is a 4, gets 243, and the tower of Igors goes through the roof to the moon. In other rounds the child reads 5 × 5 × 5 on a note and sets the big and the small number of the machine.",
+  "author": "Claude (shell)",
+  "shell": "igors",
+  "mistake": "counts_times_signs_not_numbers"
+}

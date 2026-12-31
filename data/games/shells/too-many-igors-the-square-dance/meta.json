@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.A.1-2",
+  "title": "Too Many Igors: The Square Dance",
+  "emoji": "👻",
+  "premise": "Everybody at the castle ball dances in squares. If a place stays empty, a ghost takes it.",
+  "idea": "Two teams of lab helpers stand on a dance floor. The child pushes them together so they hold hands, or leaves them apart, and pulls out rows until the squares of the invitation are there. For (2 + 3)^2 it is one square of 5 by 5. If each team makes only its own square, 4 + 9, there are 12 empty places in the big square and ghosts take them. 2^2 + 3^2 and 2 + 3^2 use the same numbers and are other squares.",
+  "author": "Claude (shell)",
+  "shell": "igors",
+  "mistake": "power_on_each_part"
+}

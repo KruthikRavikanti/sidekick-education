@@ -23,6 +23,6 @@ Sidekick.game(Sidekick.shell({
     { kind: "cover", shape: [".AB.", "A##B", ".##."], thing: "little tree" },
     { kind: "cover", shape: [".AB.", "A##B", "D##C", ".DC."], thing: "kite" },
     { kind: "pad", shape: ["ABAB", "####", "D##C", ".DC."], thing: "wooden heart" },
-    { kind: "pad", shape: ["..##..", "..##..", "A####B"], thing: "top hat" }
+    { kind: "pad", shape: [".A##B.", ".####.", "A####B"], thing: "top hat" }
   ]
 }));

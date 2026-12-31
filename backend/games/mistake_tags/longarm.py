@@ -24,12 +24,13 @@ def _legs(w, make):
     ends = _ends(w)
     if not ends or re.search(r'\b(?:midpoint|slope|area|perimeter)\b', w.text): return False
     real, made = [abs(a - b) for a, b in zip(*ends)], [make(a, b) for a, b in zip(*ends)]; right, said = _numbers(w.answer), _numbers(w.words)
+    there = [abs(v) for p in ends for v in p]   # (-4, -6) to (2, 3) as 2 and 3: maybe just the second point, copied. One slipped leg must be a number that does not stand in the points
     if len(right) == 2 and right in (real, real[::-1]) and len(said) == 2:
-        return made != real and said == (made if right == real else made[::-1])
+        return said == (made if right == real else made[::-1]) and any(m != r and m not in there for m, r in zip(made, real))
     if len(right) == 1 and len(said) == 1:   # only one of them is asked for
         flat, tall = re.search(r'\bhorizontal|\bleft\b|\bright (?!triangle|angle)|\balong\b|\bacross\b|\bside to side\b', w.text), re.search(r'\bvertical|\bup\b|\bdown\b', w.text)
         i = 0 if flat and not tall else 1 if tall and not flat else None
-        return i is not None and right[0] == real[i] and made[i] != real[i] and said[0] == made[i]
+        return i is not None and right[0] == real[i] and made[i] != real[i] and said[0] == made[i] and said[0] not in there
     return False
 
 
@@ -52,6 +53,7 @@ def _far(w):
     ends = _ends(w)
     if not ends or not re.search(r'\bdistance\b|\bhow far\b|\bhypotenuse\b|\blength\b|\bhow long\b|\bapart\b', w.text): return None
     a, b = (abs(p - q) for p, q in zip(*ends)); right = _one(w.answer)
+    if right is None and re.search(r'\b(?:streets?|roads?|avenues?|sidewalks?|blocks?|walk\w*|driv\w*|rid(?:e|es|ing)|bik\w*|along|grid ?lines?|taxi\w*|horizontally|vertically)\b', w.text): return None   # along the streets both legs are the way
     if not a or not b or (right is not None and abs(float(right) ** 2 - float(a * a + b * b)) > 0.06 * float(right) + 0.01): return None   # the key does not ask for the straight distance
     return a, b
 

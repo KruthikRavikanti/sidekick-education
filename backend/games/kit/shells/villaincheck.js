@@ -99,7 +99,7 @@
           var ca = Math.max(0, a - d.a), cb = Math.max(0, b - d.b), over = end && !ca && !cb && !X.won() && q >= 1;
           for (i = 0; i < 4; i++) { var gone = q > (i + 1) * 0.220; if (!gone) out += villain(9 + i * 11.500, 118.500, 1.120, (X.index * 3 + i) % 12, { cape: i !== 3, thing: i === 0 || i === 2 ? r.thing : '' }); }
           if (end && q >= 1 && !X.won()) out += '<g class="k-bob">' + villain(16, 118.500, 1.120, (X.index * 3) % 12, { cape: false }) + '</g>' + word(16, 88, over ? 'Hm.' : 'My cape!', 4, PAPER);
-          out += D.rect(56, 108, 44, 10, '#6a2a3a', 1) + D.rect(54.500, 106.600, 46, 2, GOLD, 0.800); out += colin(77, 108, 0.900, ca, cb, r.thing, X.won() ? 'fine' : '') + D.rect(60, 108, 36, 10, '#6a2a3a') + D.rect(54.500, 106.600, 46, 2, GOLD, 0.800) + word(78, 114.300, 'COAT CHECK', 3.600, GOLD);
+          out += D.rect(56, 108, 44, 10, '#6a2a3a', 1) + D.rect(54.500, 106.600, 46, 2, GOLD, 0.800); out += colin(77, 112, 0.850, ca, cb, r.thing, X.won() ? 'fine' : '') + D.rect(60, 108, 36, 10, '#6a2a3a') + D.rect(54.500, 106.600, 46, 2, GOLD, 0.800) + word(78, 114.300, 'COAT CHECK', 3.600, GOLD);
           if (ca) out += tagAt(61, 101, ca + ' capes'); if (cb) out += tagAt(93, 88, cb + ' ' + (r.thing === 'hat' ? 'hats' : 'cats')); V.set(out);
         };
         var grip = function (x, y, n) { x = Math.min(95, x); return D.circ(x, y, 3.900, GOLD, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(x, y + 1.500, n, 4.200, INK); }, tagAt = function (x, y, t) { var w = t.length * 2 + 4; x = Math.min(99 - w / 2, x); return D.rect(x - w / 2, y - 3, w, 5.800, PAPER, 2.800) + K.txt(x, y + 1.200, t, 3.600, INK); };

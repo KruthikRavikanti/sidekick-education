@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.G.A.1-1",
+  "title": "Moon Cow: Pull the Corners",
+  "emoji": "🐮",
+  "premise": "Doris the cow wants to jump over the moon! Teams of hens hold her cloth, one hen for each corner.",
+  "idea": "A team of hens is named HEXAGON, and each hen will hold one corner of a floppy cloth. The child pulls corners out of it with a finger, like out of pizza dough, before anybody can count the hens. Make a pentagon for the hexagon hens and the one with no corner hangs on the cow's tail, so both crash into the hay. Make a hexagon for the pentagon hens and a corner nobody holds flops. Later three odd cloths wait for three vans with names on them.",
+  "mistake": "mixes_up_pentagon_and_hexagon",
+  "author": "Claude (shell)",
+  "shell": "mooncow"
+}
