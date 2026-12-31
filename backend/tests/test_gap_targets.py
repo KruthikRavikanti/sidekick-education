@@ -84,7 +84,7 @@ def test_reliably_marked_work_offers_the_game_for_its_skill(family, security_con
     child, client = family
     approve_game(security_context, MATH, 'Fraction Game')
     view = suggestion(client, upload(security_context, child)).json()
-    assert view['state'] == 'ready' and view['targetSkill'] == {'id': MATH, 'name': 'Know a/b is a copies of 1/b', 'subject': 'math'}
+    assert view['state'] == 'ready' and view['targetSkill'] == {'id': MATH, 'name': 'Know 3/4 is three pieces of 1/4', 'subject': 'math'}
     assert view['game']['title'] == 'Fraction Game'
 
 

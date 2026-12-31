@@ -11,6 +11,7 @@ import time
 
 from backend.accounts.security import AccountError
 from backend.gap.catalog import get_subskill
+from backend.gap.names import shown
 from backend.gap.service import authorize
 
 from . import earlykey, findings, library, need
@@ -95,7 +96,7 @@ def _card(conn, lesson):
                 seconds += 8 + float((clips.get(step['turn'].get('after')) or {}).get('d') or 0)
             elif 'wait' in step:
                 seconds += float(step['wait'] or 0) / 1000
-    return dict(id=lesson['id'], title=re.sub(r'\s*—\s*', ', ', lesson['title']), skill=about['label'] if about and about['slip'] else subskill['subskill'] if subskill else None,
+    return dict(id=lesson['id'], title=re.sub(r'\s*—\s*', ', ', lesson['title']), skill=about['label'] if about and about['slip'] else shown(subskill['subskill_id'], subskill['subskill']) if subskill else None,
                 problem=str((script.get('source') or {}).get('label') or '')[:80], minutes=max(1, round(seconds / 60)))
 
 

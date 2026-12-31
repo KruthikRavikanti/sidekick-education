@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
 import { parentLesson } from "@/lib/parent-links";
 import type { ParentTest, ParentTests } from "@/lib/practice-types";
-import { FormError } from "../account-ui";
+import { FormError, intoView } from "../account-ui";
 import { ShowMore } from "../show-more";
 import { MathText } from "./math";
 import { AnswerRow } from "./results";
@@ -246,7 +246,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
                 </button>
               )}
               {unit.sentTestId && asking === unit.id ? (
-                <div className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
+                <div ref={intoView} className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
                   <p>{name} has already done {unit.answered} of 10. If you take it back, those answers won’t count. Take it back anyway?</p>
                   <div className="form-actions">
                     <button type="button" className="button danger" disabled={busy !== null} onClick={() => void act(unit.id, unit.sentTestId, true)}>

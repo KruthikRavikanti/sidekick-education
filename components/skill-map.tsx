@@ -441,9 +441,9 @@ export function SkillMap({
                     ? `${plural(matches.length, "skill", "skills")} for “${search}”`
                     : `Closest to “${search}”`}
               </h3>
-              {matches.length === 0 && (
+              {matches.length < 3 && (
                 <>
-                  <p>It may be in another grade, or have another name. These areas are a good place to look:</p>
+                  <p>{matches.length ? "Not what you meant? These areas are a good place to look:" : "It may be in another grade, or have another name. These areas are a good place to look:"}</p>
                   <div className="skill-search-areas">
                     {(found?.areas ?? []).map((area) => (
                       <button

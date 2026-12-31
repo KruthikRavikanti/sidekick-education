@@ -808,6 +808,8 @@ def test_a_question_with_many_right_answers_is_not_held_to_the_readers_own_examp
 
 
 def test_a_drawing_that_was_hard_to_see_is_never_marked_wrong_and_an_unsure_step_beside_a_clear_answer_changes_nothing():
+    from backend.gap.grading import ungraded
+    from backend.gap.homework import settle
     from backend.gap.homework_models import WorkCheck
     def said(answer,unsure):
         page=problem("Shade 3/4 of the bar.",answer)

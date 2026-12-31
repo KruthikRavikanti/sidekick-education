@@ -92,7 +92,14 @@ def in_words(q, answer):
         by, line = cards(q, 'cards'), ' '.join(s['slots']); return filled(line, [by[i] for i in answer])
     if e == 'pattern_row': by = cards(q, 'pieces'); return ', '.join(by[i] for i in answer)
     if e == 'match_pairs': L, R = cards(q, 'left'), cards(q, 'right'); return '; '.join(f'{L[k]} → {R[v]}' for k, v in answer.items())
-    if e == 'sort_bins': by = cards(q, 'cards'); return '. '.join(f"{b['text']}: " + ('; '.join(by[k] for k, v in answer.items() if v == b['id']) or 'nothing') for b in s['bins']).replace('?. ', '? ')
+    if e == 'sort_bins':
+        by, lines = cards(q, 'cards'), []
+        for b in s['bins']:
+            inside = [by[k] for k, v in answer.items() if v == b['id']]
+            # "5,425 ___ 9,716" in the bin "<" is read as "5,425 < 9,716", not as "<: 5,425 ___ 9,716".
+            compared = b['text'] in {'<', '>', '='} and inside and all('___' in one for one in inside)
+            lines.append('; '.join(one.replace('___', b['text']) for one in inside) if compared else f"{b['text']}: " + ('; '.join(inside) or 'nothing'))
+        return '. '.join(lines).replace('?. ', '? ')
     if e in ('put_in_order', 'tap_all'): by = cards(q, 'cards'); return '; '.join(by[i] for i in answer)
     if e == 'tap_digit':                                             # the 3, or the first 3 when the number has more than one
         t = s['number']; spots = [int(i[1:]) for i in answer]

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, apiFetch, errorMessage, FriendlyError, serverMessage } from "@/lib/account-api";
 import type { UploadRecord } from "@/lib/learning-types";
 import { normalizeUploadFile, WORK_ACCEPT } from "@/lib/upload-files";
-import { FormError } from "./account-ui";
+import { FormError, intoView } from "./account-ui";
 import { ExtractionResults } from "./extraction-results";
 import { ShowMore } from "./show-more";
 import { UploadMade } from "./upload-made";
@@ -285,6 +285,7 @@ export function HomeworkUploads({
   );
   const confirmation = (
     <div
+      ref={intoView}
       className="delete-confirmation"
       role="alertdialog"
       aria-label="Delete uploaded work"

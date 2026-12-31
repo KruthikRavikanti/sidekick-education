@@ -9,6 +9,7 @@ from .config import CONFIG
 from .reducer import initial_state, reduce_state, strong_play
 from .areas import area_for
 from .catalog import grade_labels
+from .names import shown
 
 
 def uid():
@@ -273,7 +274,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
             sets = practiced.get(row['id'], [])
             # The newest miss came from a practice test: the parent is told about that one.
             noticed = next((entry for entry in sets if entry['right'] < entry['asked'] and entry['at'] >= (missed_at or 0)), None)
-            skills.append(dict(id=row['id'], subskillId=row['id'], name=raw.get('subskill') or row['name'], subject='math' if row['subject'] == 'Math' else 'ela', commonCoreCode=raw.get('ccss_substandard') or row['skill_id'], status=state['status'],
+            skills.append(dict(id=row['id'], subskillId=row['id'], name=shown(row['id'], raw.get('subskill') or row['name']), subject='math' if row['subject'] == 'Math' else 'ela', commonCoreCode=raw.get('ccss_substandard') or row['skill_id'], status=state['status'],
                                area=area_for(raw, row['id'], row['subject']),
                                basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,

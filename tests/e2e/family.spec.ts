@@ -201,6 +201,8 @@ test("a dropped check never signs anyone out, and a real log out still does", as
 
 test("with no internet, every tap says what happened in plain words", async ({ page, context }) => {
   await createFamily(context);
+  // The button is there only when there is a game behind it.
+  await page.route("**/api/games/kid/practice", (route) => route.fulfill({ json: { enabled: true, items: [], next: true } }));
   await page.goto("/kid");
   await expect(page.getByRole("heading", { name: "Hey, Alex!" })).toBeVisible();
   await context.setOffline(true);
@@ -246,7 +248,7 @@ test("a parent's upload during a restart says it in plain words, and a lost repl
   const family = await createFamily(context);
   await openParent(page, context);
   await tab(page, "Work").click();
-  const uploads = `**/api/learning/parent/${family.kid.id}/uploads`;
+  const uploads = `**/api/learning/parent/${family.kid.id}/uploads*`;
   await page.route(uploads, (route) =>
     route.request().method() === "POST" ? route.fulfill({ status: 502, contentType: "text/html", body: "<html>bad gateway</html>" }) : route.continue());
   await page.getByLabel("Upload work", { exact: true }).setInputFiles(PHOTO);
@@ -299,7 +301,7 @@ test("taking back a started test shows how far it is and asks first", async ({ p
   const row = page.locator(".px-unit-list li", { hasText: "Take back" });
   await expect(row).toContainText("Sent. Not started yet.");
   let answered = 9;
-  await page.route(`**/api/practice/parent/${family.kid.id}/tests`, async (route) => {
+  await page.route(`**/api/practice/parent/${family.kid.id}/tests*`, async (route) => {
     if (route.request().method() !== "GET") return route.continue();
     const response = await route.fetch();
     const data = await response.json();
@@ -328,7 +330,7 @@ test("every upload in the list keeps itself up to date, and each problem says wh
   const at = Date.now() / 1000;
   const item = (id: string, more: object) => ({ id, pageCount: 1, createdAt: at, updatedAt: at, title: null, error: null, working: false, ...more });
   let read = false;
-  await page.route(`**/api/learning/parent/${family.kid.id}/uploads`, (route) =>
+  await page.route(`**/api/learning/parent/${family.kid.id}/uploads*`, (route) =>
     route.fulfill({
       json: {
         uploads: [
@@ -560,6 +562,95 @@ test("every code printed on the map finds its own skills, in every grade and sub
   expect(searchSkills(skills, "f-le").matches.every((skill) => skill.commonCoreCode.startsWith("F-LE"))).toBe(true);
   // Everyday words with a dash are still words.
   expect(searchSkills(skills, "multi-digit").matches.length).toBeGreaterThan(0);
+});
+
+test("what a parent types finds the skill they mean in the first three, in their child's grade", async () => {
+  type Row = { subject: string; grade: string; subskill: string; skill_id: string; ccss_substandard: string | null; parent_explain?: string };
+  const rows: Row[] = JSON.parse(await readFile(path.join(process.cwd(), "data/sidekick_skill_map_v2.json"), "utf8"));
+  // The courses and reading bands of a high school grade, as the map lists them (grade_labels in backend/gap/catalog.py).
+  const usual: Record<string, string[]> = { "9": ["Algebra 1", "9-10"], "10": ["Geometry", "9-10"], "11": ["Algebra 2", "11-12"], "12": ["Precalculus", "11-12"] };
+  // A fix for one word must not break another, so every kind of search that once went wrong is here with the ones that never did.
+  const typed: [string, string, string][] = [
+    ["2", "2 digit subtraction", "subtract"],
+    ["2", "two digit subtraction", "subtract"],
+    ["3", "2 digit addition", "add"],
+    ["4", "2 digit multiplication", "multipl"],
+    ["2", "3 digit numbers", "three-digit|hundreds|1,?000"],
+    ["6", "ratios", "ratio"],
+    ["7", "ratios", "ratio|unit rate|proportion"],
+    ["7", "unit rate", "unit rate"],
+    ["7", "speed", "rate|proportion"],
+    ["6", "speed", "rate|speed"],
+    ["10", "proofs", "prove|proof"],
+    ["10", "proof", "prove|proof"],
+    ["10", "citations", "cit|evidence"],
+    ["9", "citing sources", "cit|source"],
+    ["K", "writing numbers", "write"],
+    ["1", "writing numbers", "write|numeral"],
+    ["2", "reading", "read|text|story|word"],
+    ["3", "reading", "read|text|story|word"],
+    ["2", "writing", "writ|sentence|opinion"],
+    ["3", "writing", "writ|opinion|paragraph"],
+    ["3", "times tables", "multipl"],
+    ["3", "borrowing", "subtract"],
+    ["4", "long division", "divi|quotient|remainder"],
+    ["3", "fractions", "fraction"],
+    ["3", "bigger fraction", "compar"],
+    ["1", "telling time", "time|clock"],
+    ["2", "money", "money|coin|dollar|cent"],
+    ["5", "decimals", "decimal"],
+    ["3", "rounding", "round"],
+    ["3", "area", "area"],
+    ["3", "perimeter", "perimeter"],
+    ["8", "slope", "slope"],
+    ["K", "letters", "letter"],
+    ["1", "phonics", "sound|decod|blend"],
+    ["2", "vowels", "vowel"],
+    ["4", "main idea", "main idea"],
+    ["5", "figurative language", "figurative|simile|metaphor|idiom"],
+    ["3", "fracton", "fraction"],
+    ["3", "multiplacation", "multipl"],
+    ["4", "divison", "divi"],
+    ["6", "percents", "percent"],
+    ["7", "negative numbers", "negative|integer|rational"],
+    ["8", "pythagorean theorem", "pythag|right triangle|hypoten"],
+    ["K", "counting to 100", "count"],
+    ["K", "counting", "count"],
+    ["2", "word problems", "problem"],
+    ["5", "volume", "volume"],
+    ["4", "angles", "angle"],
+    ["9", "quadratics", "quadratic"],
+    ["11", "logarithms", "logarithm|exponential"],
+    ["10", "triangles", "triangle"],
+    ["9", "functions", "function"],
+    ["7", "probability", "probab|chance"],
+    ["6", "mean", "mean|center|average"],
+    ["5", "spelling", "spell"],
+    ["4", "punctuation", "comma|quotation|punctuat"],
+    ["2", "graphs", "graph|plot|data"],
+    ["6", "greatest common factor", "factor"],
+    ["1", "ten more", "10 more|ten more|10 less"],
+    ["3", "equal shares", "equal|part|share"],
+    ["1", "halves", "hal(f|ves)|equal"],
+    ["9", "rational expressions", "rational"],
+    ["K", "shapes", "shape|circle|triangle"],
+    ["2", "odd and even", "odd|even"],
+    ["5", "order of operations", "parenthes|grouping|express|operation"],
+    ["4", "factors", "factor|multiple"],
+    ["7", "circles", "circle|circumference"],
+    ["6", "dividing fractions", "divi"],
+    ["5", "multiplying fractions", "multipl"],
+    ["4", "adding fractions", "add"],
+    ["3", "comprehension", "ask|answer|main|detail|text"],
+    ["1", "sentences", "sentence"],
+    ["6", "essays", "argument|opinion|claim|essay"],
+  ];
+  const missed = typed.filter(([grade, words, wanted]) => {
+    const skills = rows.filter((row) => (usual[grade] ?? [grade]).includes(String(row.grade)))
+      .map((row) => ({ name: row.subskill, subject: row.subject === "Math" ? "math" : "ela", commonCoreCode: row.ccss_substandard || row.skill_id, parentExplanation: row.parent_explain }) as LearningSkill);
+    return !searchSkills(skills, words).matches.slice(0, 3).some((skill) => new RegExp(wanted, "i").test(skill.name));
+  });
+  expect(missed.map(([grade, words]) => `${grade}: ${words}`)).toEqual([]);
 });
 
 test("the biggest need is first in an area", async ({ page, context }) => {

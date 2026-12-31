@@ -87,7 +87,11 @@ function PickerContent() {
           className="profile-tile parent-tile"
           data-tour={loaded && !profiles.length ? "parent" : undefined}
           disabled={busy}
-          onClick={() => router.push("/parent/unlock")}
+          onClick={() => {
+            // With no connection this would leave Sidekick for the browser's own error page.
+            if (reconnecting || !navigator.onLine) setError(errorMessage(new TypeError("offline")));
+            else router.push("/parent/unlock");
+          }}
         >
           <PieceShape edges={narrow ? [0, 0, 1, 0] : [0, 0, 1, profiles.length ? -1 : 0]} knob={narrow ? 38 : 56} />
           <span className="parent-avatar">

@@ -12,6 +12,7 @@ from backend.accounts.security import AccountError
 from backend.gap import targets
 from backend.gap.catalog import DEFAULT_CATALOG, get_subskill, grade_labels
 from backend.gap.config import CONFIG
+from backend.gap.names import shown
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from backend.gap.vision import redact
@@ -27,7 +28,7 @@ def model_configured():
 
 
 def skill_view(subskill):
-    return dict(id=subskill['subskill_id'], name=subskill['subskill'], subject=targets.subject_for(subskill))
+    return dict(id=subskill['subskill_id'], name=shown(subskill['subskill_id'], subskill['subskill']), subject=targets.subject_for(subskill))
 
 
 def game_view(version):

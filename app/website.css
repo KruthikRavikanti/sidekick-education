@@ -536,6 +536,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .homework-details .button.secondary { background: var(--sand); }
 .upload-made { font-size: 16px; }
 .settings-form h3, .managed-profile h3 { font-size: 23px; }
+.portal-main .managed-profile .managed-saved { margin: 4px 0 0; color: var(--forest); font-weight: 600; }
 .dashboard-loading { font-size: 17px; }
 .px-unit-list > li { border-top-color: var(--line); }
 .px-unit-list h3 { font-size: 22px; }

@@ -13,7 +13,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
-import { api, errorMessage } from "@/lib/account-api";
+import { api, APIError, errorMessage } from "@/lib/account-api";
 import { GRADES } from "@/lib/account-types";
 import type {
   AvatarKey,
@@ -37,6 +37,7 @@ import {
   AVATARS,
   Avatar,
   FormError,
+  intoView,
   LogoutButton,
 } from "./account-ui";
 
@@ -122,6 +123,7 @@ function ChildEditor({
   const [error, setError] = useState<string | null>(null);
   // One key for this form. If the reply to Add child gets lost and it is tapped again, it is still the same child.
   const [requestKey] = useState(() => crypto.randomUUID());
+  const [unsure, setUnsure] = useState(false);
   const form = useBroughtIntoView<HTMLFormElement>();
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -144,6 +146,8 @@ function ChildEditor({
       onCancel();
     } catch (caught) {
       setError(errorMessage(caught));
+      // Sidekick may have saved it and only the answer got lost. Then the list has to be read again, also after Cancel.
+      setUnsure(!(caught instanceof APIError));
     } finally {
       setBusy(false);
     }
@@ -208,7 +212,10 @@ function ChildEditor({
         <button
           type="button"
           className="text-button"
-          onClick={onCancel}
+          onClick={() => {
+            onCancel();
+            if (unsure) void onSaved().catch(() => undefined);
+          }}
           disabled={busy}
         >
           Cancel
@@ -227,6 +234,13 @@ function ProfileManagement({
 }) {
   // One thing is open at a time: a new child, or the form or the delete question inside one child's own row.
   const [open, setOpen] = useState<{ kind: "new" | "edit" | "delete"; id?: string } | null>(null);
+  // The child whose changes were just saved. The form closes, so the row says so and stays on the screen.
+  const [saved, setSaved] = useState<string | null>(null);
+  useEffect(() => {
+    if (!saved || open) return;
+    const timer = setTimeout(() => setSaved(null), 5000);
+    return () => clearTimeout(timer);
+  }, [saved, open]);
   const toggle = (kind: "edit" | "delete", id: string) =>
     setOpen(open?.kind === kind && open.id === id ? null : { kind, id });
   return (
@@ -276,6 +290,7 @@ function ProfileManagement({
                   ? "Kindergarten"
                   : `Grade ${profile.grade}`}
               </p>
+              {saved === profile.id && !open && <p ref={intoView} className="managed-saved" role="status">Saved.</p>}
             </div>
             <button
               className="icon-button"
@@ -297,7 +312,10 @@ function ProfileManagement({
               <ChildEditor
                 profile={profile}
                 first={false}
-                onSaved={reload}
+                onSaved={async (id) => {
+                  await reload(id);
+                  if (id) setSaved(id);
+                }}
                 onCancel={() => setOpen(null)}
               />
             )}
@@ -558,6 +576,8 @@ function WorkSummary({ data }: { data: DashboardData }) {
   );
 }
 
+const LOOK_AGAIN_MS = 4000;
+
 function ParentContent() {
   const { session, accept, reconnecting } = useAccountSession();
   const [profiles, setProfiles] = useState<KidProfile[]>([]);
@@ -595,6 +615,7 @@ function ParentContent() {
     waiting?: number;
   } | null>(null);
   const [stamp, setStamp] = useState(0);
+  const [tries, setTries] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reload = useCallback(
@@ -609,6 +630,7 @@ function ParentContent() {
   const refresh = useCallback(() => setStamp((value) => value + 1), []);
   useEffect(() => {
     let active = true;
+    let again: ReturnType<typeof setTimeout> | undefined;
     const controller = new AbortController();
     api<{ profiles: KidProfile[] }>("/api/parent/profiles", {
       signal: controller.signal,
@@ -621,7 +643,9 @@ function ParentContent() {
         }
       })
       .catch((caught) => {
-        if (active) setError(errorMessage(caught));
+        if (!active) return;
+        setError(errorMessage(caught));
+        if (!(caught instanceof APIError)) again = setTimeout(() => setTries((value) => value + 1), LOOK_AGAIN_MS);
       });
     // Reviewers get a way into the review page from every screen of the portal.
     api<{ reviewer: boolean; waiting?: number }>("/api/games/review/me", {
@@ -633,10 +657,11 @@ function ParentContent() {
       .catch(() => undefined);
     return () => {
       active = false;
+      clearTimeout(again);
       controller.abort();
     };
     // Read when the portal opens, and again once Sidekick is back if that did not work.
-  }, [session?.version, !loaded && reconnecting]);
+  }, [session?.version, !loaded && reconnecting, tries]);
   // Read the child's picture again whenever the child or the page changes, and after an upload changes.
   useEffect(() => {
     setData(null);
@@ -645,6 +670,7 @@ function ParentContent() {
   useEffect(() => {
     if (!selected || (view !== "map" && view !== "work")) return;
     let active = true;
+    let again: ReturnType<typeof setTimeout> | undefined;
     const controller = new AbortController();
     api<DashboardData>(`/api/parent/dashboard/${selected}`, {
       signal: controller.signal,
@@ -655,13 +681,17 @@ function ParentContent() {
         setError(null);
       })
       .catch((caught) => {
-        if (active) setError(errorMessage(caught));
+        if (!active) return;
+        setError(errorMessage(caught));
+        // A line that dropped for a moment: look again by itself, so the message does not stay when the line is back.
+        if (!(caught instanceof APIError)) again = setTimeout(refresh, LOOK_AGAIN_MS);
       });
     return () => {
       active = false;
+      clearTimeout(again);
       controller.abort();
     };
-  }, [selected, view, stamp, session?.version, !data && reconnecting]);
+  }, [selected, view, stamp, refresh, session?.version, !data && reconnecting]);
   useEffect(() => {
     setGames([]);
     if (!selected || view !== "map") return;

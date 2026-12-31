@@ -288,7 +288,7 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(area).toHaveAttribute("aria-pressed", "true");
   await expect(area).toContainText("1 on track");
   const skill = page.locator(".skill-map-panel .skill-card").first();
-  await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
+  await expect(skill.getByRole("heading", { name: "Know 3/4 is three pieces of 1/4", exact: true })).toBeVisible();
   await expect(skill.getByText("On track", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
   // One wrong answer was only something to check again, and one game done well cleared it. A real gap takes two different days.

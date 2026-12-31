@@ -28,7 +28,8 @@ const EVERYDAY: Say[] = [
   { say: ["making ten", "make ten", "make 10", "number bonds"], find: /mak(e|ing|es) (a |up )?(10|ten)|decompos|number bond|pairs? that make/, area: OPS },
   { say: ["even and odd", "odd and even", "even odd", "evens and odds", "even numbers", "odd numbers"], find: /\bodd\b|\beven\b(?! (if|when|though))/, area: OPS },
   { say: ["place value", "ones and tens", "tens and ones", "hundreds tens and ones", "hundreds tens ones"], find: /place value|hundreds|tens and ones|value of (a|each|the) digit|\bdigit/, area: PLACE },
-  { say: ["expanded form", "writing numbers", "number words"], find: /expanded form|number names?|write numbers|read and write/, area: PLACE },
+  { say: ["writing numbers", "write numbers", "numerals"], find: /numerals?\b|write numbers|read and write [^.]*(numbers|decimals)/, area: "Counting" },
+  { say: ["expanded form", "number words"], find: /expanded form|number names?|write numbers|read and write/, area: PLACE },
   { say: ["rounding", "round", "estimating", "estimate", "estimation", "nearest ten"], find: /\bround|estimat|nearest/, area: PLACE },
   { say: ["bigger number", "biggest number", "greater than", "less than", "greater than less than", "more or less", "comparing numbers", "which is bigger"], find: /compar|greater|less than/, area: PLACE },
   { say: ["missing number", "missing numbers", "fill in the blank"], find: /unknown|missing/, area: OPS },
@@ -42,7 +43,7 @@ const EVERYDAY: Say[] = [
   { say: ["fractions", "fraction", "halves", "thirds", "quarters", "fourths", "half"], find: /fraction|\bhal(f|ves)\b|thirds|fourths/, area: FRACTIONS },
   { say: ["decimals", "decimal", "decimal point"], find: /decimal|tenths|hundredths/, area: PLACE },
   { say: ["percent", "percents", "percentage", "percentages", "discount", "discounts", "sale price", "tax", "tip", "tips"], find: /percent|discount|\btax\b|\btips?\b|markup|interest problem|simple interest/, area: "Ratios" },
-  { say: ["ratios", "ratio", "proportions", "proportion", "rates", "unit price", "unit rate", "miles per hour", "speed"], find: /ratio|proportion|\brates?\b/, area: "Ratios" },
+  { say: ["ratios", "ratio", "proportions", "proportion", "rates", "unit price", "unit rate", "miles per hour", "speed"], find: /\bratios?\b|proportion|\brates?\b/, area: "Ratios" },
   // ---- measuring, time, money, data
   { say: ["telling time", "tell time", "time", "clock", "clocks", "reading a clock", "reading clocks", "elapsed time", "hours and minutes"], find: /\bclocks?\b|tell(ing)? (and writ\w+ )?time|elapsed|\bminutes?\b|half-?hour|time intervals?/, area: MEASURE },
   { say: ["money", "coins", "coin", "dollars", "cents", "counting money", "making change", "counting change", "quarters and dimes", "pennies"], find: /money|\bcoins?\b|dollars?|\bcents?\b|\bdimes?\b|nickel|penn(y|ies)/, area: MEASURE },
@@ -51,6 +52,7 @@ const EVERYDAY: Say[] = [
   { say: ["weight", "weighing", "heavy", "pounds", "ounces", "grams", "liters", "cups"], find: /\bweigh|\bmass\b|grams?\b|liters?\b|liquid|pound|ounce/, area: MEASURE },
   { say: ["graphs", "graph", "graphing", "charts", "chart", "bar graph", "bar graphs", "picture graph", "line plot", "line plots", "tally marks", "data"], find: /graph|line plot|chart|\bdata\b|tally/, area: MEASURE },
   { say: ["average", "averages", "mean", "median", "mean median mode"], find: /\bmean\b|median|average|measures? of center/, area: "Statistics" },
+  { say: ["statistics", "stats"], find: /statistic|\bdata\b|distribution|\bsamples?\b|survey/, area: "Statistics" },
   { say: ["probability", "chance", "odds", "dice"], find: /probab|\bchance\b|likel/, area: "Statistics" },
   // ---- shapes
   { say: ["shapes", "shape", "triangles", "squares", "rectangles", "3d shapes", "2d shapes"], find: /shape|triangle|rectangle|polygon|quadrilateral|\bcubes?\b/, area: SHAPES },
@@ -61,6 +63,7 @@ const EVERYDAY: Say[] = [
   { say: ["symmetry", "mirror line", "line of symmetry"], find: /symmetr/, area: SHAPES },
   { say: ["coordinates", "coordinate plane", "plotting points", "plot points", "x and y", "coordinate grid"], find: /coordinate|ordered pair|quadrant/, area: SHAPES },
   { say: ["pythagorean theorem", "right triangle", "hypotenuse"], find: /pythagor|right triangle|hypotenuse/, area: SHAPES },
+  { say: ["proofs", "proof", "proving"], find: /\bprov(e|es|en|ing)\b|\bproofs?\b/, area: SHAPES },
   { say: ["circles", "pi", "circumference"], find: /\bcircles?\b|circumference|\bradius|\bpi\b/, area: SHAPES },
   // ---- toward algebra
   { say: ["negative numbers", "negatives", "below zero", "integers"], find: /negative|integer|below zero/, area: "Number system" },
@@ -85,7 +88,7 @@ const EVERYDAY: Say[] = [
   { say: ["main idea", "what its about", "what it is about", "the point"], find: /main (idea|topic)|central idea/, area: "Reading for information" },
   { say: ["summary", "summarize", "summarizing", "retelling", "retell"], find: /summar|retell/, area: "Reading stories" },
   { say: ["inference", "inferences", "inferring", "reading between the lines"], find: /infer|between the lines|not (directly )?(said|stated)/, area: "Reading stories" },
-  { say: ["finding evidence", "text evidence", "proving it", "quoting"], find: /evidence|\bquot(e|es|ing)\b|\bcit(e|ing)\b/, area: "Reading for information" },
+  { say: ["finding evidence", "text evidence", "evidence", "proving it", "quoting", "citations", "citation", "citing", "citing evidence", "citing sources"], find: /evidence|\bquot(e|es|ing)\b|\bcit(e|ing)\b/, area: "Reading for information" },
   { say: ["characters", "character", "setting", "plot", "story parts"], find: /character|\bsettings?\b|\bplot\b|major events/, area: "Reading stories" },
   { say: ["theme", "moral", "lesson of the story", "the lesson"], find: /\bthemes?\b|\bmoral\b|central message|lesson/, area: "Reading stories" },
   { say: ["point of view", "who is telling the story", "narrator"], find: /point of view|narrat|perspective|who is telling/, area: "Reading stories" },
@@ -119,7 +122,16 @@ const plain = (text: string) => text.toLowerCase().replace(/[’']/g, "").replac
 const words = (text: string) => plain(text).split(" ").map((word) => word.replace(/^\.+|\.+$/g, "")).filter(Boolean);
 /** "fractions", "adding" and "divided" also find "fraction", "add" and "divide". */
 const stem = (word: string) => (word.length > 5 ? word.replace(/(ings?|ed|ies|es|s)$/, "") : word.length > 3 ? word.replace(/s$/, "") : word);
-const starts = (word: string) => new RegExp(`(^|[^a-z0-9])${stem(word).replace(/\./g, "\\.")}`);
+const COUNTS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" ");
+/** What may follow a short word: "add" finds "adding" and "addition", and "ratio" does not find "rational". */
+const ENDINGS = "(s|es|e|ed|d|ing|ings|er|ers|y|ies|ition|itions|ly|al)?(?![a-z])";
+/** The word in a skill's text, with its endings. "2" and "two" are the same word. */
+function starts(word: string) {
+  const count = COUNTS.indexOf(word) >= 0 ? COUNTS.indexOf(word) : /^\d+$/.test(word) && Number(word) <= 20 ? Number(word) : -1;
+  if (count >= 0) return new RegExp(`(^|[^a-z0-9.,])(${count}|${COUNTS[count]})(?![a-z0-9]|[.,]\\d)`);
+  const root = stem(word);
+  return new RegExp(`(^|[^a-z0-9])${root.replace(/\./g, "\\.")}${root.length < 6 ? ENDINGS : ""}`);
+}
 const PHRASES = EVERYDAY.flatMap((entry) => entry.say.map((say) => ({ entry, say: words(say) }))).sort((a, b) => b.say.length - a.say.length);
 
 function oneOff(a: string, b: string, most: number) {
@@ -138,7 +150,7 @@ export type SkillSearch = {
   matches: LearningSkill[];
   // False when no skill fits every word, so `matches` are the ones that fit most of them.
   exact: boolean;
-  // Areas to open when nothing matched, the likeliest first. Names, as on the map.
+  // Areas to open when little or nothing matched, the likeliest first. Names, as on the map.
   areas: string[];
 };
 
@@ -181,7 +193,7 @@ export function searchSkills(skills: LearningSkill[], query: string): SkillSearc
     let find = starts(word);
     if (word.length >= 5 && !text.some((item) => find.test(item.about))) {
       // A small typing slip, such as "fracton" or "multiplacation".
-      const meant = [...known()].find((other) => oneOff(word, other, word.length > 7 ? 2 : 1));
+      const meant = [...known()].find((other) => other[0] === word[0] && oneOff(word, other, word.length > 8 ? 2 : 1));
       const entry = meant && PHRASES.find((phrase) => phrase.say.length === 1 && phrase.say[0] === meant)?.entry;
       if (entry) {
         take(entry);
@@ -193,6 +205,9 @@ export function searchSkills(skills: LearningSkill[], query: string): SkillSearc
     own.push(find);
   }
   // When no skill fits every word, a word that few skills have says more than one that many have.
+  // "Reading" and "writing" on their own are the subject, not reading and writing numbers.
+  const typed = words(query);
+  const ela = typed.some((word) => /^(read|reading|write|writing|books?|stor(y|ies)|english)$/.test(word)) && !typed.some((word) => /^(number|digit|equation|expression|graph|numeral)/.test(word));
   const rare = wanted.map((find) => 1 / Math.max(1, text.filter((item) => find.test(item.about)).length));
   const scored = text
     .map((item, order) => ({
@@ -204,7 +219,7 @@ export function searchSkills(skills: LearningSkill[], query: string): SkillSearc
       named: wanted.filter((find) => find.test(item.name)).length,
     }))
     .filter((item) => item.fits > 0)
-    .sort((a, b) => b.fits - a.fits || b.weight - a.weight || b.own - a.own || b.named - a.named || a.order - b.order);
+    .sort((a, b) => b.fits - a.fits || b.weight - a.weight || (ela ? Number(b.skill.subject === "ela") - Number(a.skill.subject === "ela") : 0) || b.own - a.own || b.named - a.named || a.order - b.order);
   const all = scored.filter((item) => item.fits === wanted.length);
   const matches = (all.length ? all : scored).map((item) => item.skill);
   if (!matches.length) {
@@ -217,6 +232,7 @@ export function searchSkills(skills: LearningSkill[], query: string): SkillSearc
   }
   const here = [...new Set(skills.map((skill) => skill.area).filter((area): area is string => !!area))];
   const likely = hints.filter((area) => here.includes(area));
+  if (ela) likely.push(...new Set(skills.filter((skill) => skill.subject === "ela" && skill.area && !likely.includes(skill.area)).map((skill) => skill.area!)));
   return { matches, exact: all.length > 0, areas: [...likely, ...here.filter((area) => !likely.includes(area))].slice(0, 6) };
 }
 
