@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.B.6-1",
+  "title": "Sardine Station: Hold My Place",
+  "emoji": "🐡",
+  "premise": "Rush hour! Send off the sardine trains, and let Puff the pufferfish hold the empty place.",
+  "idea": "Under the sea the subway cars are sardine tins with 24 sardines each. The child swipes off a ten-decker train of 100 tins, looks if a train of 10 tins gets full, and sends single tins until nobody waits. The counts 1 and 2 drop into the order for tomorrow, and because no train of 10 left, they close up to 12. Then only 12 tins come and the whole station is buried in sardines. A pufferfish dragged into the empty place puffs up as a 0 and shoves the 1 over to the hundreds: 102.",
+  "author": "Claude (shell)",
+  "shell": "sardinestation",
+  "mistake": "drops_the_zero_in_the_quotient"
+}

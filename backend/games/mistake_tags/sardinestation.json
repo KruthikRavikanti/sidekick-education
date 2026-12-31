@@ -1,0 +1,144 @@
+{
+ "5.NBT.B.6-1": [
+  {
+   "id": "stops_with_a_group_left",
+   "about": "Is there room for one more group?",
+   "belief": "Stops as soon as a digit seems to fit, although what is left still holds a whole group: 80, or 80 r 24, for 1,944 ÷ 24",
+   "from": "skill map",
+   "game": "ferry-dock-the-spyglass",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.B.6-3",
+   "comesFromWhy": "What is left has to be smaller than one group.",
+   "examples": [
+    {
+     "problem": "1,944 ÷ 24 = ?",
+     "child": "80 r 24",
+     "answer": "81",
+     "check": ""
+    },
+    {
+     "problem": "3,072 ÷ 12 = ?",
+     "child": "255 r 12",
+     "answer": "256",
+     "check": ""
+    },
+    {
+     "problem": "Find the quotient: 1,575 ÷ 35",
+     "child": "40 R 175",
+     "answer": "45",
+     "check": "1,575 ÷ 35 = 45"
+    },
+    {
+     "problem": "A farm packs 1,944 eggs in cartons of 24. How many cartons are full?",
+     "child": "80",
+     "answer": "81",
+     "check": "1,944 ÷ 24 = 81"
+    }
+   ]
+  },
+  {
+   "id": "drops_the_zero_in_the_quotient",
+   "about": "Writing a 0 when a place gets nothing",
+   "belief": "Thinks that zero groups need no digit, so the other digits close up: 2,448 ÷ 24 is 12",
+   "from": "picked by hand",
+   "newWorld": "Sardine Station",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.B.6-1",
+   "comesFromWhy": "Dividing place by place gives every place its own digit, also a 0.",
+   "examples": [
+    {
+     "problem": "2,448 ÷ 24 = ?",
+     "child": "12",
+     "answer": "102",
+     "check": ""
+    },
+    {
+     "problem": "Divide: 6,355 ÷ 31",
+     "child": "25",
+     "answer": "205",
+     "check": ""
+    },
+    {
+     "problem": "A school orders 1,080 pencils in boxes of 36. How many boxes is that?",
+     "child": "3",
+     "answer": "30",
+     "check": "1,080 ÷ 36 = 30"
+    },
+    {
+     "problem": "What is 3,500 divided by 25?",
+     "child": "14",
+     "answer": "140",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "5.NBT.B.6-2": [
+  {
+   "id": "reads_tens_chunk_as_ones",
+   "about": "The 4 in 42 stands for 40",
+   "belief": "Reads each step as a plain digit, so the chunk of 40 counts as 4, and the steps are only a rhyme: divide, multiply, bring down",
+   "from": "skill map",
+   "game": "ferry-dock-build-the-deck",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.B.6-2",
+   "comesFromWhy": "With partial quotients every chunk keeps its real size.",
+   "examples": [
+    {
+     "problem": "16 × ? = 672",
+     "child": "6",
+     "answer": "42",
+     "check": "672 ÷ 16 = 42"
+    },
+    {
+     "problem": "Explain how to find 672 ÷ 16 using easier chunks.",
+     "child": "You divide, multiply, subtract and then bring down",
+     "answer": "16 × 40 = 640, 32 left, 16 × 2 = 32, so 42",
+     "check": ""
+    },
+    {
+     "problem": "Use an area model to find 875 ÷ 25.",
+     "child": "3 + 5 = 8",
+     "answer": "30 + 5 = 35",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "next_chunk_the_other_way",
+   "about": "Add the next chunk, or take it away?",
+   "belief": "Turns the second chunk round: 640 ÷ 16 is 40 and 32 ÷ 16 is 2, so 40 − 2. Or goes past the number, 50, and still adds",
+   "from": "Eedi 20434",
+   "newWorld": "Sardine Station",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.B.6-2",
+   "comesFromWhy": "The parts of a division put the whole amount back together.",
+   "examples": [
+    {
+     "problem": "Explain how to find 672 ÷ 16 using easier chunks.",
+     "child": "16 × 40 = 640 and 16 × 2 = 32, so 40 − 2 = 38",
+     "answer": "16 × 40 = 640, 32 left, 16 × 2 = 32, so 42",
+     "check": ""
+    },
+    {
+     "problem": "16 × ? = 672",
+     "child": "38",
+     "answer": "42",
+     "check": ""
+    },
+    {
+     "problem": "Use 25 × 30 = 750 to work out 875 ÷ 25.",
+     "child": "25",
+     "answer": "35",
+     "check": ""
+    },
+    {
+     "problem": "Use 16 × 50 = 800 to find 784 ÷ 16.",
+     "child": "51",
+     "answer": "49",
+     "check": "784 ÷ 16 = 49"
+    }
+   ]
+  }
+ ]
+}

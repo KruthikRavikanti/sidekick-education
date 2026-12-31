@@ -14,9 +14,9 @@ Sidekick.game(Sidekick.shell({
     { kind: "legs", deg: 30, from: 200, hide: true, moves: [{ turn: 110 }], hint: "The mark is his step and his turn together. Take the turn away." },
     { kind: "legs", deg: 60, from: 180, at: [4, 4], moves: [{ turn: 40 }, { slide: 8 }, { turn: 70 }] },
     { alt: [
-      { kind: "legs", deg: 90, from: 195, hide: true, moves: [{ turn: 60 }] },
-      { kind: "legs", deg: 20, from: 215, hide: true, moves: [{ turn: 90 }] },
-      { kind: "legs", deg: 50, from: 190, hide: true, moves: [{ turn: 110 }] }] }
+      { kind: "legs", deg: 85, from: 200, hide: true, moves: [{ turn: 60 }] },
+      { kind: "legs", deg: 45, from: 205, hide: true, moves: [{ turn: 90 }] },
+      { kind: "legs", deg: 65, from: 190, hide: true, moves: [{ turn: 95 }] }] }
   ],
   spares: [
     { kind: "legs", deg: 50, from: 210, moves: [{ turn: 70 }] },

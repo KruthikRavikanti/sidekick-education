@@ -1377,6 +1377,7 @@
    "copy": {
     "does": "Slam the lid until the right number of equal sheets hangs there, or feed the shredder.",
     "keys": [
+     "kind",
      "n",
      "size",
      "have",
@@ -1401,6 +1402,7 @@
    "form": {
     "does": "Thump number stamps on an order form that makes the sheets in the picture, like 4 × 6 = 24.",
     "keys": [
+     "kind",
      "n",
      "size",
      "what"
@@ -1884,6 +1886,7 @@
    "haul": {
     "does": "Blow a whistle for ten times as many fleas until they can carry the sausage, the cheese or the leash.",
     "keys": [
+     "kind",
      "n",
      "what",
      "from"
@@ -1909,6 +1912,7 @@
    "socks": {
     "does": "Fill a table: pull a sock or a string of sausages out as long as the number on the left says.",
     "keys": [
+     "kind",
      "left",
      "unit",
      "give"
@@ -2419,6 +2423,134 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "hipposleepover": {
+  "name": "Hippo Sleepover",
+  "oneLine": "Hippos drawn to scale: ten little ones hop into a big yawn and sleep in a belly that they fill to the last corner.",
+  "actions": [
+   "slide",
+   "swipe",
+   "add-one"
+  ],
+  "models": [
+   "scale-drawing",
+   "weight",
+   "equal-groups"
+  ],
+  "topics": [
+   "place-value",
+   "division",
+   "multiplication"
+  ],
+  "numbers": [
+   "to-1000",
+   "large"
+  ],
+  "places": [
+   "river-pond",
+   "night",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "hippo",
+   "little hippos"
+  ],
+  "things": [
+   "night cap",
+   "yawn",
+   "belly",
+   "raft",
+   "boat",
+   "rope",
+   "moon"
+  ],
+  "shows": "Ten times as much is ten times as much hippo, and ten of the small one fill the big one.",
+  "bestFor": "ten times as much, dividing numbers one or two places apart",
+  "notFor": "any other factor than 10 or 100, decimals, remainders",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull one or two hippos up or push them down, ten times a step, until the story is true.",
+    "keys": [
+     "big",
+     "small",
+     "digits",
+     "mid",
+     "name",
+     "two"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "scale-drawing",
+     "weight"
+    ],
+    "topics": [
+     "place-value",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   },
+   "fill": {
+    "does": "Flick little hippos or rafts of ten into the yawn until they weigh as much as the big one.",
+    "keys": [
+     "big",
+     "kid"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups",
+     "scale-drawing"
+    ],
+    "topics": [
+     "division",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   },
+   "boats": {
+    "does": "Pull boats in on a rope until they can carry all the hippos, ten boats for 6,000 and 600.",
+    "keys": [
+     "big",
+     "kid"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups",
+     "weight"
+    ],
+    "topics": [
+     "division",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
     ]
    }
   }
@@ -3941,6 +4073,218 @@
    }
   }
  },
+ "sardinestation": {
+  "name": "Sardine Station",
+  "oneLine": "Otto the octopus runs a subway for sardines where every car is a tin, and a pufferfish puffs up as a 0.",
+  "actions": [
+   "swipe",
+   "drag",
+   "add-one",
+   "slide"
+  ],
+  "models": [
+   "equal-groups",
+   "place-value",
+   "area-model",
+   "equation"
+  ],
+  "topics": [
+   "division",
+   "multiplication",
+   "place-value"
+  ],
+  "numbers": [
+   "to-1000",
+   "large"
+  ],
+  "places": [
+   "sea",
+   "railway"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "octopus with a station cap",
+   "pufferfish",
+   "sardines in hats"
+  ],
+  "things": [
+   "sardine tin",
+   "train",
+   "pufferfish",
+   "heap of sardines",
+   "sign",
+   "subway station",
+   "jellyfish lamp"
+  ],
+  "shows": "Every place of the answer has its own train, and an empty place needs a 0. Chunks of tins add up.",
+  "bestFor": "dividing by two-digit numbers, zeros in the quotient, partial quotients",
+  "notFor": "remainders, divisors under 11 or over 60, decimals, quotients over 999",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "rush": {
+    "does": "Send off full trains of 100, 10 and 1 tins, then drag a 0 into the place that nobody took.",
+    "keys": [
+     "fish",
+     "tin"
+    ],
+    "actions": [
+     "swipe",
+     "drag"
+    ],
+    "models": [
+     "equal-groups",
+     "place-value"
+    ],
+    "topics": [
+     "division",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   },
+   "sleep": {
+    "does": "Make a train to scale just long enough: a chunk of tens first, then add the rest or take tins off.",
+    "keys": [
+     "fish",
+     "tin",
+     "first"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "area-model",
+     "equation"
+    ],
+    "topics": [
+     "division",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   }
+  }
+ },
+ "sharkscreen": {
+  "name": "Sunburnt Sharks",
+  "oneLine": "Fit the cut bits of a shark fin together or swing its corner round, then rub in one blob of sunscreen for each square.",
+  "actions": [
+   "drag",
+   "turn",
+   "pour",
+   "split"
+  ],
+  "models": [
+   "area-model",
+   "flat-shape",
+   "array"
+  ],
+  "topics": [
+   "area-perimeter",
+   "shapes",
+   "multiplication"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "beach",
+   "sea"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "sleepy sharks",
+   "a lifeguard"
+  ],
+  "things": [
+   "fin",
+   "sunscreen bottle",
+   "square grid",
+   "pin",
+   "snowman",
+   "seagull",
+   "sunglasses"
+  ],
+  "shows": "Cut squares count too, and moving a corner turns a slanted shape into a rectangle of the same area.",
+  "bestFor": "area of right triangles, trapezoids and parallelograms by cutting and moving",
+  "notFor": "boxes over 10 by 7, areas over 60 or with fractions, triangles without a right angle, circles",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "bits": {
+    "does": "Drag two cut bits of a right triangle together to make whole squares, then fill the bottle.",
+    "keys": [
+     "kind",
+     "wide",
+     "high",
+     "still",
+     "left",
+     "who"
+    ],
+    "actions": [
+     "drag",
+     "pour"
+    ],
+    "models": [
+     "area-model",
+     "flat-shape"
+    ],
+    "topics": [
+     "area-perimeter",
+     "shapes"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "swing": {
+    "does": "Swing the corners of a trapezoid or parallelogram round a pin until it is a rectangle, then fill the bottle.",
+    "keys": [
+     "kind",
+     "wide",
+     "top",
+     "high",
+     "lean",
+     "still",
+     "who"
+    ],
+    "actions": [
+     "turn",
+     "pour"
+    ],
+    "models": [
+     "area-model",
+     "flat-shape"
+    ],
+    "topics": [
+     "area-perimeter",
+     "shapes"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "soupdragon": {
   "name": "Soup Dragon",
   "oneLine": "A dragon cooks for knights: one big pot, the same scoop again, or fair bowls. The story decides.",
@@ -4448,6 +4792,7 @@
    "wash": {
     "does": "Pick a squeegee, sponge or toothbrush and rub the glass until just 0.04 or 2.063 windows are clean.",
     "keys": [
+     "kind",
      "num",
      "trap",
      "who"
@@ -4470,6 +4815,7 @@
    "sign": {
     "does": "Slide the digits along six hooks until they say forty-seven thousandths, then watch it washed.",
     "keys": [
+     "kind",
      "num",
      "trap",
      "who"
@@ -4493,6 +4839,7 @@
    "tool": {
     "does": "0.35 is 35 of what? Give Gecko the one tool that makes 35 wipes clean 0.35 of the window.",
     "keys": [
+     "kind",
      "num",
      "trap",
      "who"
@@ -4516,6 +4863,7 @@
    "light": {
     "does": "Carry Bat, Cat and Sunflower to rooms by the number on each window, then see the light fall in.",
     "keys": [
+     "kind",
      "nums"
     ],
     "actions": [
@@ -5373,6 +5721,7 @@
    "light": {
     "does": "Sweep a spark over cakes until as many candles burn as one or two digits are worth.",
     "keys": [
+     "kind",
      "n",
      "w"
     ],
@@ -5393,6 +5742,7 @@
    "blow": {
     "does": "One digit went out. Sweep out just the candles it was worth.",
     "keys": [
+     "kind",
      "n",
      "w"
     ],
@@ -5412,6 +5762,7 @@
    "place": {
     "does": "Drag three digits onto stands so that two of them are worth what is asked.",
     "keys": [
+     "kind",
      "digits",
      "want"
     ],
@@ -5432,6 +5783,7 @@
    "order": {
     "does": "Write how many boxes of ten make an amount like 140, then the boxes fill the cake row by row.",
     "keys": [
+     "kind",
      "n"
     ],
     "actions": [
@@ -5452,6 +5804,7 @@
    "cut": {
     "does": "Slide a cake server along 11 to 19 boxes of ten: which ones are the hundred, and what stays?",
     "keys": [
+     "kind",
      "n"
     ],
     "actions": [

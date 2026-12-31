@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.G.A.1-1",
+  "title": "Sunburnt Sharks: The Burnt Edge",
+  "emoji": "🦈",
+  "premise": "Sharks burn easily, and only the fin sticks out. One blob of sunscreen covers one square.",
+  "idea": "A shark fin on a grid is a right triangle, and its slanted side cuts some squares. The child drags two cut bits together, sees that they make one whole square, and fills a bottle with one blob for each square. Whoever counts only the whole squares leaves a red, burnt staircase along the edge. Later the shark is asleep, so the child has to see the fin as half of its rectangle.",
+  "author": "Claude (shell)",
+  "shell": "sharkscreen",
+  "mistake": "counts_only_whole_squares"
+}

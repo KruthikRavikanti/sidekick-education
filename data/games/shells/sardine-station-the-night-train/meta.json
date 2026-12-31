@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.B.6-2",
+  "title": "Sardine Station: The Night Train",
+  "emoji": "😴",
+  "premise": "Bedtime for sardines! Make the night train just long enough, so every sardine gets one bed.",
+  "idea": "The night train is an area model to scale: one tin is one column of 16 beds, and 40 tins make 640 beds. 32 of the 672 sardines still wait, so the child pulls Otto the octopus at the tail and 2 more tins slide in: 40 + 2. Next time 50 tins make 800 beds for 784 sardines, and one tin has to come off: 50 − 1. The working grows line by line under the train. Whoever turns the second chunk round has sardines sleeping on the roof, or one sardine tap dancing in an empty tin.",
+  "author": "Claude (shell)",
+  "shell": "sardinestation",
+  "mistake": "next_chunk_the_other_way"
+}

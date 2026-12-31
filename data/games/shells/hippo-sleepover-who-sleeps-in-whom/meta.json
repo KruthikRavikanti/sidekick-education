@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.A.1-1",
+  "title": "Hippo Sleepover: Who Sleeps in Whom?",
+  "emoji": "🦛",
+  "premise": "The big hippo yawns, and ten little ones sleep in his belly. Make everybody the right size!",
+  "idea": "Mo weighs 4,000 pounds, 10 times as much as Pip. The child pulls Pip up or pushes her down, and every step makes her ten times as heavy or ten times lighter, drawn to scale. A child who hears 10 times and multiplies makes a Pip of 40,000: only her side fits in the picture, and Mo has to sleep inside her. Pushed down to 400, ten of her hop into the yawn and fill the belly. Later the small one is known, two sixes in 2,663 are two hippos, and at the end one in the middle has a big and a small neighbor.",
+  "author": "Claude (shell)",
+  "shell": "hipposleepover",
+  "mistake": "ten_times_from_the_wrong_side"
+}

@@ -156,7 +156,7 @@
     var tail = function (q, room, c, k, x, first) {
       var s = '', i, a0 = t0 + room[0], a1 = t0 + room[1], h = headAt((a0 + a1) / 2, room[1] - room[0]); if (q.b) s += q.a ? trunk(a1 - q.b, a1, q.b + '°') : couch(a0, a1, q.b + '°'); if (!q.a) return s;
       if (k < 0 || !x) { var lead = first && x > 0 ? x : 0, rest = q.a - (lead ? 1 : 0), room0 = a0 + lead, room1 = a1 - (q.b || 0); if (rest) s += quills(room1 - room0 > 8 ? (room0 + room1) / 2 : a0 + (room[1] - room[0]) / 2, rest, c); if (lead) s += feather(a0, a0 + lead, c, true); } else for (i = q.a - 1; i >= 0; i--) { var w = first && !i ? x : x * k; s += feather(a0 + i * x * k, a0 + i * x * k + w, c, first && !i); }
-      var end = q.a * x, space = room[1] - room[0] - q.b, off = k >= 0 && end !== space; return s + (k > 0.7 && end > space ? cracks(q.b ? a1 - q.b : a1) : '') + peacock(h[0], h[1], c, off && k > 0.7 && x ? 'ouch' : 'ok');
+      var end = q.a * x, space = room[1] - room[0] - q.b, off = k >= 0 && end !== space; return s + (k > 0.7 && end > space ? cracks(q.b ? a1 - q.b : a1) : '') + peacock(h[0], h[1], c, off && open > 0.7 && x ? 'ouch' : 'ok');
     };
     var share = function () { var help = (X.teach >= 2 || X.help || X.won()) && X.started(), s = ''; if (!help) return ''; var full = r.kind === 'square' || r.kind === 'corner' ? 90 : 180, o = { bg: '#1c7a66', line: '#0f5546', ink: '#ffffff', size: 3.6 };
       if (r.kind === 'across') { var q = tails(); return bow(t0 + q[0][0], t0 + q[0][1], R + 1.9, '#1c7a66', 1.3) + bow(t0 + q[1][0], t0 + q[1][1], R + 1.9, '#1c7a66', 1.3) + (X.won() ? '' : sign(t0 + (q[0][1] + 180) / 2, 'across: equal', o)); }

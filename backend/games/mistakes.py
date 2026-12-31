@@ -370,11 +370,13 @@ def _load_more():
 
 
 def _right(kid, answer):
-    signs = re.sub(r'\s', '', f'{kid}{answer}')
-    turned = [re.findall(r'[<>]', str(side)) for side in (kid, answer)]
-    if all(turned) and turned[0] != turned[1] and re.sub(r'[<>\s]', '', str(kid)) == re.sub(r'[<>\s]', '', str(answer)):   # 0.4 > 0.478 is not 0.4 < 0.478
+    kid, answer = (re.sub(r'[−–]', '-', str(side or '')).strip() for side in (kid, answer))
+    if not answer or not re.search(r'\w', kid + answer):
+        return bool(answer) and kid == answer
+    turned = [re.findall(r'[-+<>]', side) for side in (kid, answer)]; bare = [re.sub(r'[-+<>\s]', '', side) for side in (kid, answer)]
+    if bare[0] == bare[1] and len(turned[0]) == len(turned[1]) and turned[0] != turned[1]:   # 0.4 > 0.478 is not 0.4 < 0.478, and -6x - 8 is not -6x + 8
         return False
-    return bool(str(answer or '').strip()) and (str(kid).strip() == str(answer).strip() if not re.search(r'\w', signs) else intake.same(kid, answer))
+    return intake.same(kid, answer)
 
 
 def spot(skill, problem, kid, answer='', check=''):

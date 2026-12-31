@@ -1,0 +1,138 @@
+{
+ "4.NBT.A.1-1": [
+  {
+   "id": "adds_instead_of_ten_times",
+   "about": "One place to the left is ten times as much",
+   "belief": "Thinks 700 is 630 more than 70, or 7 more, and not 10 times as much",
+   "from": "skill map",
+   "game": "grow-lab-ten-times-as-much",
+   "seenIn": "answer",
+   "comesFrom": "4.OA.A.1-1",
+   "comesFromWhy": "Times as many has to mean something else than how many more.",
+   "examples": [
+    {
+     "problem": "How many times as much is the 7 in 700 worth than the 7 in 70?",
+     "child": "630",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "How many times greater is the value of the 5 in 5,000 than the value of the 5 in 500?",
+     "child": "4,500 more",
+     "answer": "10 times",
+     "check": ""
+    },
+    {
+     "problem": "How many times as much is 300 as 30?",
+     "child": "270",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "ten_times_from_the_wrong_side",
+   "about": "Which number is the one ten times as much?",
+   "belief": "Hears 10 times and multiplies the number in the question, so 4,000 is 10 times as much as 40,000",
+   "from": "picked by hand",
+   "newWorld": "Hippo Sleepover",
+   "seenIn": "answer",
+   "comesFrom": "4.OA.A.1-1",
+   "comesFromWhy": "35 is 5 times as many as 7: the child has to see which of the two is the big one.",
+   "examples": [
+    {
+     "problem": "4,000 is 10 times as much as what number?",
+     "child": "40,000",
+     "answer": "400",
+     "check": ""
+    },
+    {
+     "problem": "600 is ten times as much as ___.",
+     "child": "6,000",
+     "answer": "60",
+     "check": ""
+    },
+    {
+     "problem": "What number is 10 times as much as 300?",
+     "child": "30",
+     "answer": "3,000",
+     "check": ""
+    },
+    {
+     "problem": "What number is 1/10 of 600?",
+     "child": "6,000",
+     "answer": "60",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "4.NBT.A.1-2": [
+  {
+   "id": "quotient_keeps_a_zero_too_many",
+   "about": "One place apart is ten times, not a hundred",
+   "belief": "Gives the answer the places of the first number, so 700 ÷ 70 is 100",
+   "from": "skill map, Eedi 24494",
+   "game": "shrink-ray-tiny-doors",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.A.1-1",
+   "comesFromWhy": "70 to 700 is one place, and one place is ten times as much.",
+   "examples": [
+    {
+     "problem": "700 ÷ 70 = ?",
+     "child": "100",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "5,000 ÷ 500 = ?",
+     "child": "100",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "Find the quotient of 9,000 and 90.",
+     "child": "1,000",
+     "answer": "100",
+     "check": "9,000 ÷ 90 = 100"
+    }
+   ]
+  },
+  {
+   "id": "crosses_out_every_zero",
+   "about": "Zeros go in pairs when you divide",
+   "belief": "Crosses out all the zeros and divides only the front digits, so 700 ÷ 70 is 7 ÷ 7 = 1",
+   "from": "picked by hand",
+   "newWorld": "Hippo Sleepover",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.A.1-1",
+   "comesFromWhy": "700 and 70 are not the same: 700 is ten times as much.",
+   "examples": [
+    {
+     "problem": "700 ÷ 70 = ?",
+     "child": "1",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "5,000 ÷ 500 = ?",
+     "child": "1",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "How many 80s are in 8,000?",
+     "child": "1",
+     "answer": "100",
+     "check": "8,000 ÷ 80 = 100"
+    },
+    {
+     "problem": "Divide: 6,000 ÷ 30",
+     "child": "2",
+     "answer": "200",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

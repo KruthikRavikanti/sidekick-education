@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { across: ["2x + 5", "x + 40"], turn: 20 },
       { line: ["4x", "x + 15"], turn: -20 },
-      { corner: ["2x", "x + 24"], turn: 50 },
+      { corner: ["2x", "x + 9"], turn: 50 },
       { across: ["4x + 10", "x + 85"], turn: 15 }
     ] }
   ],

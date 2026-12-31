@@ -1,0 +1,132 @@
+{
+ "6.G.A.1-3": [
+  {
+   "id": "uses_the_slanted_side",
+   "about": "The height goes straight up, not along the slant",
+   "belief": "Multiplies by the slanted side instead of the height",
+   "from": "picked by hand",
+   "game": "quilt-shop-slanted-patches",
+   "comesFrom": "",
+   "comesFromWhy": "What counts as the height of a slanted shape is new here.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A parallelogram has base 9, slanted side 6 and height 5. Area?",
+     "child": "54",
+     "answer": "45 square units",
+     "check": "9 × 5 = 45"
+    },
+    {
+     "problem": "Find the area of a parallelogram with a base of 12 cm, a height of 7 cm and a side of 8 cm.",
+     "child": "96 square cm",
+     "answer": "84 square cm",
+     "check": ""
+    },
+    {
+     "problem": "The base of a parallelogram is 10 inches, the slanted side is 5 inches and the height is 4 inches. What is its area?",
+     "child": "50",
+     "answer": "40 square inches",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "slanted_shape_as_its_box",
+   "about": "A slanted shape does not fill its box",
+   "belief": "Multiplies the longest side by the height, as if the shape were a rectangle",
+   "from": "skill map",
+   "newWorld": "Sunburnt Sharks",
+   "comesFrom": "6.G.A.1-2",
+   "comesFromWhy": "The missing corners are triangles, and each one is half of a rectangle.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A trapezoid has parallel sides 6 and 10 and height 4. Find its area by splitting it into a rectangle and triangles.",
+     "child": "40",
+     "answer": "32 square units",
+     "check": ""
+    },
+    {
+     "problem": "Find the area of a trapezoid with bases of 5 cm and 9 cm and a height of 6 cm.",
+     "child": "54 square cm",
+     "answer": "42 square cm",
+     "check": "(5 + 9) ÷ 2 × 6 = 42"
+    },
+    {
+     "problem": "The height of a trapezoid is 3 feet. Its parallel sides are 12 feet and 8 feet long. How many square feet is it?",
+     "child": "36",
+     "answer": "30",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.G.A.1-1": [
+  {
+   "id": "forgets_to_take_half",
+   "about": "A right triangle is half of a rectangle",
+   "belief": "Multiplies the two legs and stops, without taking half",
+   "from": "skill map",
+   "game": "quilt-shop-mixed-patches",
+   "comesFrom": "",
+   "comesFromWhy": "That two equal triangles make one rectangle is the new idea of this skill.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A right triangle has legs of 6 cm and 8 cm. What is its area?",
+     "child": "48",
+     "answer": "24 square cm",
+     "check": ""
+    },
+    {
+     "problem": "Right triangle with legs 5 and 10: area?",
+     "child": "50 square units",
+     "answer": "25 square units",
+     "check": ""
+    },
+    {
+     "problem": "Find the area of a right triangle with a base of 9 in and a height of 4 in.",
+     "child": "36",
+     "answer": "18 square inches",
+     "check": "9 × 4 ÷ 2 = 18"
+    }
+   ]
+  },
+  {
+   "id": "counts_only_whole_squares",
+   "about": "The cut squares count too",
+   "belief": "Counts only the squares that are whole and leaves out the ones the slanted side cuts",
+   "from": "skill map, Eedi 27402",
+   "newWorld": "Sunburnt Sharks",
+   "comesFrom": "5.NF.B.4-3",
+   "comesFromWhy": "Parts of a square are area too, and parts can be put together.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A right triangle has legs of 6 cm and 8 cm. What is its area?",
+     "child": "18",
+     "answer": "24 square cm",
+     "check": ""
+    },
+    {
+     "problem": "Right triangle with legs 5 and 10: area?",
+     "child": "20",
+     "answer": "25 square units",
+     "check": ""
+    },
+    {
+     "problem": "A right triangle is drawn on grid paper. It is 4 units wide and 4 units high. What is its area in square units?",
+     "child": "6",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "What is the area of a right triangle with a base of 6 and a height of 3?",
+     "child": "6 square units",
+     "answer": "9 square units",
+     "check": "6 × 3 ÷ 2 = 9"
+    }
+   ]
+  }
+ ]
+}

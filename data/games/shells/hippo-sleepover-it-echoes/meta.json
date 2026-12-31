@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.A.1-2",
+  "title": "Hippo Sleepover: It Echoes!",
+  "emoji": "😴",
+  "premise": "Mo yawns. Let in just enough little hippos to weigh as much as he does!",
+  "idea": "Mo weighs 700 and a little hippo weighs 70. The child flicks little ones into his yawn until they weigh as much as he does: 700 ÷ 70 is how many 70s are in 700. A child who crosses out every zero has 7 ÷ 7 = 1 and lets in just one, and it calls hello all night in the empty belly. With ten the belly is full to the last corner. Then boats are pulled out on a rope for 6,000 ÷ 600, and rafts of ten bring a hundred hippos of 50 for 5,000.",
+  "author": "Claude (shell)",
+  "shell": "hipposleepover",
+  "mistake": "crosses_out_every_zero"
+}

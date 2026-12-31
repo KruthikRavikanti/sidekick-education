@@ -7,7 +7,7 @@
        moves: [{ turn: 90 }, { flip: true }, { slide: 6 }]  turn on his heel (tens), flip left to right, hop 6 columns along the row
                     Spin him, then pull his new trousers open. trap: deg + every turn
      hide: true     the thing is gone and only the mark is left: one slide or one turn. The child takes the move away from the mark
-   Limits: plank 1 to 12 (halves like 7.5 only with hide), together with its slides at most 14. legs 10 to 170 in tens, together with the turns at most 180.
+   Limits: plank 1 to 12 (halves like 7.5 only with hide), together with its slides at most 14. legs 10 to 170 in tens (fives like 85 only with hide), together with the turns at most 180.
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji for the pilot), rounds (3 to 6). */
 (function () {
@@ -107,8 +107,8 @@
     legs: {
       unit: '°', max: 180, by: 10, first: 10,
       read: function (o, no) {
-        var r = { deg: o.deg, from: o.from || 0, at: o.at || [8, 4] }; if (!int(o.deg, 10, 170) || o.deg % 10) no('needs `deg`: 10 to 170 in tens');
-        setMoves(o, r, no, function (m) { if (m.turn) { if (m.turn % 10 || Math.abs(m.turn) > 170) no('turns in tens'); return { k: 'turn', v: m.turn, n: Math.abs(m.turn) / 10, word: 'Turn ' + Math.abs(m.turn) + '°', past: 'turned' }; } if (m.slide) { if (!int(Math.abs(m.slide), 1, 10)) no('hops 1 to 10 columns'); return { k: 'slide', v: m.slide, n: 3, word: 'Slide ' + Math.abs(m.slide), past: 'slid' }; } if (m.flip) return { k: 'flip', n: 1, word: 'Flip', past: 'flipped' }; no('has a move that is not a slide, a turn or a flip'); });
+        var r = { deg: o.deg, from: o.from || 0, at: o.at || [8, 4] }; if (!int(o.deg, 10, 170) || o.deg % (o.hide ? 5 : 10)) no('needs `deg`: 10 to 170 in tens (fives with `hide`)'); r.by = o.deg % 10 ? 5 : 10;
+        setMoves(o, r, no, function (m) { if (m.turn) { if (m.turn % (o.hide ? 5 : 10) || Math.abs(m.turn) > 170) no('turns in tens'); return { k: 'turn', v: m.turn, n: Math.ceil(Math.abs(m.turn) / 10), word: 'Turn ' + Math.abs(m.turn) + '°', past: 'turned' }; } if (m.slide) { if (!int(Math.abs(m.slide), 1, 10)) no('hops 1 to 10 columns'); return { k: 'slide', v: m.slide, n: 3, word: 'Slide ' + Math.abs(m.slide), past: 'slid' }; } if (m.flip) return { k: 'flip', n: 1, word: 'Flip', past: 'flipped' }; no('has a move that is not a slide, a turn or a flip'); });
         r.ans = r.deg; r.far = sum(r.moves.map(function (m) { return m.k === 'turn' ? Math.abs(m.v) : 0; })); r.trap = r.deg + r.far; if (!r.far || r.trap > 180) no('needs a turn, and legs and turns together at most 180'); if (r.hide && r.moves[0].k !== 'turn') no('with `hide` needs a turn');
         var i, h; for (i = 0; i <= r.n; i++) { h = KIND.legs.pose(r, i).h; if (h[0] < 3.4 || h[0] > 12.6) no('hops out of the field: keep him between columns 3.5 and 12.5'); } return r;
       },
@@ -172,10 +172,10 @@
         var pk = X.key('push', r.hide ? 'Only a mark left' : 'Push ▶', 24, 44, !r.hide, r.hide ? 'The thing is gone. Look at the mark' : 'Push one step', function () { if (show) home(); if (r.hide) { sound('no'); X.say(leggy ? 'Zork is gone. Work it out from his mark.' : 'The plank is gone. Work it out from the mark.'); return; } if (!push()) { sound('no'); X.say(leggy ? 'All done. Now open the trousers.' : 'All done. Now pull the limo.'); } }, r.hide ? 3.800 : 4.600, 114);
         var pm = [['less', '−', 60, -1], ['more', '+', 85, 1]], lit = null; pm.forEach(function (q) { q[4] = X.key(q[0], q[1], q[2], 23, false, (q[3] < 0 ? 'Smaller' : 'Bigger'), function () { home(); if (d.go < r.n) { sound('no'); X.say('First push. The plan is up there.'); return; } sound(pull(d.n + q[3] * (r.by || k.by)) ? 'tick' : 'no'); }, 6, 114); });
         var mode = '', off = 0; K.touch(st, { x: 1, y: 26, w: 98, h: 79, z: 11, on: function () { return X.started() && !X.won(); },
-          start: function (p) { home(); mode = ''; if (d.go < r.n) { var g = k.grip(r, d.go), h = leggy ? [X_(k.pose(r, d.go).h[0]), Y_(k.pose(r, d.go).h[1])] : g; if (p[1] < 76 && (Math.hypot(g[0] - p[0], g[1] - p[1]) < 13 || Math.hypot(h[0] - p[0], h[1] - p[1]) < 12)) mode = 'push'; } else if (p[1] > 76) { mode = 'pull'; off = leggy ? 0 : X0 + d.n * U - p[0]; } if (!mode) { K.nope(st, p[0], p[1]); tuft = p; X.draw(); X.later(900, function () { tuft = null; }); return; } sound('pop'); X.draw(); },
+          start: function (p) { home(); mode = ''; if (d.go < r.n) { var g = k.grip(r, d.go), h = leggy ? [X_(k.pose(r, d.go).h[0]), Y_(k.pose(r, d.go).h[1])] : g; if (p[1] < 76 && (Math.hypot(g[0] - p[0], g[1] - p[1]) < 13 || Math.hypot(h[0] - p[0], h[1] - p[1]) < 12)) { mode = 'push'; if (leggy && r.moves[where(r, d.go)[0]].k === 'flip') { mode = ''; push(1); X.draw(); st.changed(); return; } } } else if (p[1] > 76) { mode = 'pull'; off = leggy ? 0 : X0 + d.n * U - p[0]; } if (!mode) { K.nope(st, p[0], p[1]); tuft = p; X.draw(); X.later(900, function () { tuft = null; }); return; } sound('pop'); X.draw(); },
           value: function () { return mode === 'push' ? d.go : d.n; },
           want: function (x, y) {
-            if (!mode) return null; if (mode === 'pull') { if (!leggy) return Math.max(1, Math.min(14, Math.round((x + off - X0) / U / r.by) * r.by)); var a = Math.abs(Math.atan2(x - BELT[0], Math.max(0.01, y - BELT[1])) * 180 / PI); if (y < BELT[1]) a = 90; return Math.max(10, Math.min(180, Math.round(a * 2 / 10) * 10)); }
+            if (!mode) return null; if (mode === 'pull') { if (!leggy) return Math.max(1, Math.min(14, Math.round((x + off - X0) / U / r.by) * r.by)); var a = Math.abs(Math.atan2(x - BELT[0], Math.max(0.01, y - BELT[1])) * 180 / PI); if (y < BELT[1]) a = 90; return Math.max(10, Math.min(180, Math.round(a * 2 / r.by) * r.by)); }
             // the push that is nearest to the finger, never far ahead and never back
             var best = d.go, e = 1e9, i; for (i = d.go; i <= Math.min(r.n, d.go + 3); i++) { var g = k.grip(r, i === before(r, where(r, d.go)[0]) + r.moves[where(r, d.go)[0]].n ? i - 1e-6 : i), q = Math.hypot(g[0] - x, g[1] - y); if (q < e - 0.01) { e = q; best = i; } } return best;
           },
