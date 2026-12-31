@@ -3,7 +3,8 @@
 A skill can have two games about two different mistakes. Today the app offers the one testers liked most, whichever mistake the child made.
 With the tags here, the child's own answer decides.
 
-- `mistakes.json`: for 52 skills, each mistake with a few plain words, where it comes from, and examples (problem, what a child with it writes, the right answer).
+- `mistakes.json` (fractions, the first 23 worlds) and `mistake_tags/<world>.json` (the other 77 worlds, one file each): for 205 skills, each mistake with a few plain words, where it comes from, which earlier skill it grows out of (`comesFrom`), and examples (problem, what a child with it writes, the right answer).
+- `mistake_tags/<world>.py`: the rules for those worlds. A new world brings its own two files, so nobody has to edit a shared one.
 - `mistakes.py`: `spot` finds the mistake that gives exactly what the child wrote. No model call and no guessing: when none fits, or two would, nothing changes.
 - A new game names its mistake in `meta.json` with `"mistake"`. The older game of each skill is named in `mistakes.json`, so its own files did not change.
 - `backend/tests/test_game_mistakes.py` runs every example, and checks that no right answer in the skill map or the question bank is ever called a mistake.
@@ -26,6 +27,15 @@ It does two things:
 Until step 2 is done, `test_game_shelf.py` says that some worlds have no tags. That is expected.
 
 ## What it can not see
-- Two of the 52 mistakes only show in a drawing (uneven spaces on a number line, counting every mark as one step). Those games come as the second play.
+- 6 of the 396 mistakes only show in a drawing. Those games come as the second play.
+- 114 of the 396 mistakes were picked by hand, because the skill map's own slip already had a game or its Eedi note was about something else. `from` says which.
 - An answer that could come from two mistakes, such as 1 for "5 pizzas for 4 friends", names none.
 - The examples were written by hand. No real child's answers have been used yet.
+
+## Found on the way, not changed
+`intake.same` and `intake.num` (backend/lessons/engine/intake.py) also mark real homework, and they drop signs. `mistakes.py` works around it; the homework marking still has it:
+
+    same('<', '>')                    True
+    same('-6x - 8', '-6x + 8')        True
+    same('2 x 8 + 7', '2 x (8 + 7)')  True
+    num('-1 1/2')                     -1/2
