@@ -96,4 +96,7 @@ def _(w):
 @rule('answer_must_match_the_estimate')
 def _(w):
     q = judged(w)
-    return bool(q) and w.no and q[0] == q[1]
+    if not q or not w.no or q[0] != q[1]:
+        return False
+    said = re.findall(r'\d+', plain(w.kid))   # a bare No can also be a sum that went astray, so the child has to name the easy number
+    return bool(said) and int(said[-1]) != q[1] and int(said[-1]) % 10 == 0 and abs(int(said[-1]) - q[1]) * 10 <= q[1]

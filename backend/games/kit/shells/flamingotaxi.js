@@ -62,7 +62,7 @@
   KIND.about = {
     read: function (r, o, no) { r.sum = o.sum; r.easy = o.easy; r.ans = work(o.sum || ''); r.about = o.about; r.step = o.step; r.max = o.max; r.claims = o.claims; if (!int(r.ans, 1, 1000) || work(o.easy || '') !== o.about) no('needs `sum` and `easy` like "198 + 305" and "200 + 300", with `about` the easy sum'); if (!int(o.step, 5, 200) || !int(o.max, 50, 1000) || o.max / o.step > 12 || o.about % o.step || Math.abs(r.ans - o.about) > o.step / 2) no('needs a `step` and a `max` (12 steps at most) that fit `about`'); if (!Array.isArray(o.claims) || o.claims.length !== 3 || !o.claims.every(function (c) { return int(c, 1, r.max); })) no('needs three `claims` up to max');
       r.near = o.claims.map(function (c) { return Math.abs(c - r.about) <= r.step / 2; }); r.same = o.claims.map(function (c) { return c === r.about; }); if (r.near.join() === r.same.join()) no('needs a claim that is near the guess, but not the guess itself'); },
-    data: function () { return { g: 0, on: [false, false, false] }; }, say: 'Pull up to an easy guess. Then seat a frog where it will only wobble.', ask: function (r) { return r.sum + '. Who could be right?'; }, action: 'Taxis, up!',
+    data: function () { return { g: 0, on: [false, false, false] }; }, say: 'Pull up to an easy guess. Then seat a frog where it will only wobble.', ask: function (r) { return r.sum + '. Who is near?'; }, action: 'Taxis, up!',
     win: function (r) { return 'About ' + com(r.about) + '. The true answer is ' + com(r.ans) + ', and that is near.'; }, why: function (r) { return 'A guess is not the answer. ' + com(r.claims.filter(function (c, i) { return r.near[i] && !r.same[i]; })[0]) + ' is near ' + com(r.about) + ', so it could be right.'; },
     tell: function (r, d) { var i, bad; if (Math.abs(d.g - r.ans) > r.step / 2 && d.g !== r.about) return 'Guess with easy numbers: ' + r.easy + '.'; if (d.on.join() === r.same.join()) return null; bad = -1; for (i = 0; i < 3; i++) if (d.on[i] && !r.near[i]) bad = i; if (bad >= 0) return com(r.claims[bad]) + ' is far from ' + com(r.about) + '. That taxi tips over.'; return 'Somebody near ' + com(r.about) + ' still waits for a frog.'; },
     how: function (r) { return ['Make the numbers easy. Pull up to about ' + com(r.about) + '.', { at: r.about / r.step, say: 'Near the guess? Give that taxi a frog.' }]; },
@@ -95,7 +95,7 @@
   // ==================================================================== one line for the whole story
   function line(X) {
     var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 78, 3), show = false, slid = 0, sp = {}, U = 42 / Math.max(r.mid, r.ans, 12), home = {};
-    var tidy = function () { show = false; slid = 0; }, stand = function () { return show || X.won() || X.demo || (X.teach >= 2 && !X.solo); };
+    var tidy = function () { show = false; slid = 0; }, stand = function () { return show || X.won() || X.demo; };
     var want = function () { return sides(r, d.line).map(function (q) { return stand() ? Math.max(6, q.v * U) : REST; }); }, up = riser(st, want, function () { paint(); });
     var hang = function (k) { return function () {
       tidy(); if (d.line.indexOf(k) >= 0) return; var last = d.line[d.line.length - 1];
@@ -119,7 +119,7 @@
     }
     return {
       draw: function () { up.go(); paint(); ['first', 'op', 'flip', 'mid', 'end'].forEach(function (k) { if (d.line.indexOf(k) >= 0 || X.won()) sp[k].hide(); else sp[k].show(); }); },
-      point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.line.length))) return null; var w = ['first', 'op', 'end'], i; for (i = 0; i < 3; i++) { if (d.line[i] === undefined) return [home[w[i]][0] + 3, home[w[i]][1] + 5]; if (d.line[i] !== w[i]) return [12, 125]; } return null; },
+      point: function () { if (!X.help && !X.demo && !(X.teach && !d.line.length)) return null; var w = ['first', 'op', 'end'], i; for (i = 0; i < 3; i++) { if (d.line[i] === undefined) return [home[w[i]][0] + 3, home[w[i]][1] + 5]; if (d.line[i] !== w[i]) return [12, 125]; } return null; },
       miss: function () { var q = sides(r, d.line), tip = q.some(function (v, i) { return i && v.v !== q[i - 1].v; }); show = true; slid = 1; sound('toot'); if (tip) { X.say('Whoops! ' + r.mid + ' here, but ' + (r.mid + (r.ans - r.mid) * (d.line.indexOf('flip') >= 0 ? -1 : 1)) + ' there. Splash!'); X.sk.after(420, function () { fx.boom(st, 'splash', 40, WATER, { n: 44, size: 1.300 }); fx.shake(st, 1); }); } else { X.say('They walk, but to another story.'); fx.boom(st, 'smoke', 50, 60, { n: 10 }); } X.later(6500, function () { tidy(); X.say(X.askFor()); }); },
       win: function () { tidy(); if (!X.demo) X.memo.pads = Math.min(4, (X.memo.pads || 0) + 1); X.say(['Level! Not one drop spilled.', 'Slurp! His Majesty is pleased.', 'What a ride! Same on both sides.'][X.index % 3]); fx.boom(st, 'star', 50, 40, { n: 22 }); X.sk.after(500, function () { sound('ding'); fx.boom(st, 'splash', 24, WATER, { n: 12 }); fx.boom(st, 'splash', 76, WATER, { n: 12 }); }); if (X.solo) fx.finale(X, ['#ffd23f', '#ff8db3', '#38b6b0', '#ffffff']); }
     };
@@ -136,7 +136,7 @@
     function paint() {
       if (X.step() < 2) { V.set(''); return; } var s = '', i, h = up.h(), won = X.won(), open = show || won, help = X.teach >= 1 || X.help || won, gy = BASE - h[0];
       // the easy scale at the left and the guess that runs through all three taxis
-      s += D.rect(2, 41, 10, 26, '#fffdf2', 2, 'stroke="#8a5a2e" stroke-width=".6"') + K.txt(7, 49.500, 'about', 2.900, '#8a5a78') + K.txt(7, 58, d.g ? com(d.g) : '?', d.g > 999 ? 3.700 : 5, INK); for (i = 1; i <= n; i++) s += D.line(14, BASE - i * r.step * U, 99, BASE - i * r.step * U, '#ffffff', 0.250, 'opacity=".45"');
+      s += D.rect(2, 41, 10, 26, '#fffdf2', 2, 'stroke="#8a5a2e" stroke-width=".6"') + K.txt(7, 49.500, 'about', 3.200, '#8a5a78') + K.txt(7, 58, d.g ? com(d.g) : '?', d.g > 999 ? 3.300 : 4.300, INK); for (i = 1; i <= n; i++) s += D.line(14, BASE - i * r.step * U, 99, BASE - i * r.step * U, '#ffffff', 0.250, 'opacity=".45"');
       if (d.g) s += D.rect(14, gy - r.step * U / 2, 85, r.step * U, '#ffffff', 2.500, 'opacity="' + (open || help ? 0.420 : 0.250) + '"') + D.line(14, gy, 99, gy, '#c0325a', 0.600, 'stroke-dasharray="1.600 1.200"');
       for (i = 0; i < 3; i++) {
         var a = [LX[i] - G, gy], b = [LX[i] + G, BASE - h[i + 1]], near = Math.abs(r.claims[i] - d.g) <= r.step / 2, tip = open && !near, sit = d.on[i];
@@ -150,7 +150,7 @@
     var B = K.view(X, 0, 100, 100, 18, 4);
     return {
       draw: function () { up.go(); paint(); var s = '', i; for (i = 0; i < 3; i++) s += D.rect(LX[i] - 12.500, 102, 25, 14.600, d.on[i] ? '#ffe27a' : '#fffdf2', 3, 'stroke="' + (d.on[i] ? '#a8700e' : '#1f8f98') + '" stroke-width=".8"') + D.pic(d.on[i] ? '🐸' : '🪷', LX[i] - 6, 109.300, 8) + K.txt(LX[i] + 4.600, 111, d.on[i] ? 'on!' : 'hop on', 3.500, INK); s += D.rect(1, 102, 12, 14.600, 'rgba(255,253,242,.0)', 2); B.set(X.step() < 2 ? '' : s); },
-      point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.g < r.about) return [10, 38]; if (d.g > r.about) return [10, 78]; for (var i = 0; i < 3; i++) if (d.on[i] !== r.near[i]) return [LX[i] + 3, 114]; return null; },
+      point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [10, 38] : null; if (d.g < r.about) return [10, 38]; if (d.g > r.about) return [10, 78]; for (var i = 0; i < 3; i++) if (d.on[i] !== r.near[i]) return [LX[i] + 3, 114]; return null; },
       miss: function () { show = true; var i, wetOne = false; sound('toot'); for (i = 0; i < 3; i++) if (d.on[i] && Math.abs(r.claims[i] - d.g) > r.step / 2) wetOne = true; X.say(wetOne ? 'Tilt! Slide! Splash! Too far apart.' : 'An empty taxi, and it hardly wobbles!'); X.sk.after(420, function () { if (wetOne) fx.boom(st, 'splash', 57, BASE, { n: 40 }); }); X.later(6500, function () { tidy(); X.say(X.askFor()); }); },
       win: function () { tidy(); X.say(['Wobble, wobble, and no drop spilled!', 'Near is good enough for a check.', 'Three taxis, and you knew it before!'][X.index % 3]); r.near.forEach(function (v, i) { if (v) X.sk.after(350 + i * 260, function () { sound('ding'); fx.boom(st, 'star', LX[i], 40, { n: 14 }); }); }); if (X.solo) fx.finale(X, ['#ffd23f', '#ff8db3', '#38b6b0', '#ffffff']); }
     };

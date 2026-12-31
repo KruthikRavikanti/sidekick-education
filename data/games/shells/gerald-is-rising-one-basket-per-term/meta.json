@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.A.2-2",
+  "title": "Gerald Is Rising: One Basket per Term",
+  "emoji": "🧺",
+  "premise": "The dough has to sleep before it is baked. Every term gets one basket, and Gerald is very strict about it.",
+  "idea": "An expression such as 2a + 5b + 4 hangs from a rail as lumps of dough. The child sweeps a basket under everything that is one term and lets go. What is multiplied sticks together, so a child who gives every number and every letter its own basket sees 2a land on the edge of two baskets and throw the flour in the air. Plus and minus are the only places where one basket ends and the next begins.",
+  "author": "Claude (shell)",
+  "shell": "geraldrises",
+  "mistake": "every_symbol_is_a_term"
+}

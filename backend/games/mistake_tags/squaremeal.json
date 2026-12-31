@@ -1,0 +1,150 @@
+{
+ "8.G.B.6-1": [
+  {
+   "id": "pythagoras_memorized_no_meaning",
+   "about": "Which triangles the rule is for",
+   "belief": "Knows a² + b² = c² by heart and thinks it works for every triangle",
+   "from": "skill map",
+   "game": "mural-wall-sliding-proof",
+   "comesFrom": "",
+   "comesFromWhy": "It is this skill itself: the proof is where the right angle comes in.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Does a^2 + b^2 = c^2 work for every triangle?",
+     "child": "Yes",
+     "answer": "No, only right triangles",
+     "check": ""
+    },
+    {
+     "problem": "True or false: The Pythagorean Theorem is true for all triangles.",
+     "child": "True",
+     "answer": "False",
+     "check": ""
+    },
+    {
+     "problem": "Can you use the Pythagorean Theorem with any triangle? Explain.",
+     "child": "yes, a² + b² = c² always works",
+     "answer": "No, the triangle needs a right angle",
+     "check": ""
+    },
+    {
+     "problem": "Which triangles does a² + b² = c² work for: all triangles or some?",
+     "child": "all triangles",
+     "answer": "only right triangles",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "adds_the_widths_not_the_squares",
+   "about": "Areas add up, widths do not",
+   "belief": "Thinks a square of 3 and a square of 4 make a square of 7: 49 and not 9 + 16 = 25",
+   "from": "picked by hand",
+   "newWorld": "Square Meal",
+   "comesFrom": "6.EE.A.1-2",
+   "comesFromWhy": "3² + 4² and (3 + 4)² are two different numbers: square first, then add.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Squares are drawn on the sides of a right triangle. The two small squares have areas 9 and 16. What is the area of the big square?",
+     "child": "49",
+     "answer": "25",
+     "check": "9 + 16 = 25"
+    },
+    {
+     "problem": "The legs of a right triangle are 6 cm and 8 cm. What is the area of the square on the hypotenuse?",
+     "child": "196",
+     "answer": "100 square cm",
+     "check": ""
+    },
+    {
+     "problem": "A right triangle has legs 5 and 12. Use squares to find how long the hypotenuse is.",
+     "child": "17",
+     "answer": "13",
+     "check": "5² + 12² = 13²"
+    },
+    {
+     "problem": "The square on the longest side of a right triangle has an area of 169. The square on one leg has an area of 25. Find the area of the square on the other leg.",
+     "child": "64",
+     "answer": "144",
+     "check": "169 - 25 = 144"
+    },
+    {
+     "problem": "Right triangle, legs 2 and 3. Find the area of the square on the longest side.",
+     "child": "25",
+     "answer": "13",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.G.B.6-2": [
+  {
+   "id": "converse_on_non_right",
+   "about": "Testing if a corner is really square",
+   "belief": "Calls three sides a right triangle without testing the squares, for example because 4, 5, 6 are in order",
+   "from": "skill map",
+   "game": "mural-wall-square-corners",
+   "comesFrom": "8.G.B.6-1",
+   "comesFromWhy": "The proof shows that the squares only fit together when the corner is square.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Sides 4, 5, 6: right triangle?",
+     "child": "Yes",
+     "answer": "No, 16 + 25 is not 36",
+     "check": ""
+    },
+    {
+     "problem": "A triangle has sides 7 cm, 8 cm and 9 cm. Is it a right triangle?",
+     "child": "yes it is",
+     "answer": "No",
+     "check": "49 + 64 = 113, 9² = 81"
+    },
+    {
+     "problem": "Do side lengths 2, 3 and 4 make a right triangle?",
+     "child": "Yes, because they are in order",
+     "answer": "no",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "tests_the_sides_in_the_order_given",
+   "about": "The longest side stands alone in the test",
+   "belief": "Puts the numbers into a² + b² = c² as they are written, so 13, 5, 12 is tested as 13² + 5² = 12²",
+   "from": "picked by hand",
+   "newWorld": "Square Meal",
+   "comesFrom": "8.G.B.6-1",
+   "comesFromWhy": "In the proof the two smaller squares make the big one, so c is always the longest side.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A triangle has sides 13, 5, 12. Is it a right triangle?",
+     "child": "No, 13² + 5² is not 12²",
+     "answer": "Yes, 25 + 144 = 169",
+     "check": "5² + 12² = 13²"
+    },
+    {
+     "problem": "Do sides of 10 cm, 6 cm and 8 cm form a right triangle? Show your work.",
+     "child": "no because 100 + 36 = 136, not 64",
+     "answer": "Yes",
+     "check": "36 + 64 = 100"
+    },
+    {
+     "problem": "The sides of a triangle are 15, 17, 8. Is the triangle a right triangle?",
+     "child": "No, 514 is not 64",
+     "answer": "yes",
+     "check": ""
+    },
+    {
+     "problem": "Is a triangle with sides 25, 20 and 15 a right triangle?",
+     "child": "25^2 + 20^2 ≠ 15^2 so no",
+     "answer": "Yes, 15² + 20² = 25²",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

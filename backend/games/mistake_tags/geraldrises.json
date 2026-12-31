@@ -1,0 +1,138 @@
+{
+ "6.EE.A.2-3": [
+  {
+   "id": "reads_3x_as_digits",
+   "about": "3x means 3 times x",
+   "belief": "Puts the value next to the number: 3x with x = 4 is 34",
+   "from": "skill map",
+   "game": "mystery-lunchbox-open-the-boxes",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.2-1",
+   "comesFromWhy": "A number next to a letter has to mean times before a value can go in.",
+   "examples": [
+    {
+     "problem": "Find 3x when x = 4.",
+     "child": "34",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "Evaluate 5n + 2 for n = 6.",
+     "child": "58",
+     "answer": "32",
+     "check": ""
+    },
+    {
+     "problem": "What is the value of 7y if y = 3?",
+     "child": "73",
+     "answer": "21",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "power_read_as_times",
+   "about": "x² means x times x",
+   "belief": "Reads the little 2 as times 2: 6² is 12",
+   "from": "skill map, another skill",
+   "newWorld": "Gerald Is Rising",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.1-1",
+   "comesFromWhy": "A power has to mean the same number times itself.",
+   "examples": [
+    {
+     "problem": "Find the area formula A = s^2 when s = 6.",
+     "child": "12",
+     "answer": "36",
+     "check": ""
+    },
+    {
+     "problem": "Evaluate x² + 4 when x = 6.",
+     "child": "16",
+     "answer": "40",
+     "check": ""
+    },
+    {
+     "problem": "What is 2n^2 if n = 5?",
+     "child": "20",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "Use V = s³ to find the volume when s = 4.",
+     "child": "12",
+     "answer": "64",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.EE.A.2-2": [
+  {
+   "id": "coefficient_called_term",
+   "about": "The number in front of a letter is a coefficient",
+   "belief": "Calls the 3 in 3x a term",
+   "from": "skill map",
+   "game": "level-editor-name-the-parts",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.2-1",
+   "comesFromWhy": "3x has to be read as 3 times x to see what the 3 does.",
+   "examples": [
+    {
+     "problem": "In 3x + 7, what is the 3 called?",
+     "child": "a term",
+     "answer": "The coefficient",
+     "check": ""
+    },
+    {
+     "problem": "What do we call the 5 in 5k + 8?",
+     "child": "term",
+     "answer": "coefficient",
+     "check": ""
+    },
+    {
+     "problem": "Name the part: the 4 in 4y − 9",
+     "child": "It is a term",
+     "answer": "Coefficient",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "every_symbol_is_a_term",
+   "about": "What is multiplied together is one term",
+   "belief": "Counts every number and every letter as a term of its own",
+   "from": "skill map, Eedi 19092",
+   "newWorld": "Gerald Is Rising",
+   "seenIn": "answer",
+   "comesFrom": "6.EE.A.2-1",
+   "comesFromWhy": "5b has to be read as 5 times b before it can be one thing.",
+   "examples": [
+    {
+     "problem": "How many terms are in 2a + 5b + 9?",
+     "child": "5",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "How many terms does 3x + 7 have?",
+     "child": "3 terms",
+     "answer": "2",
+     "check": ""
+    },
+    {
+     "problem": "6xy + 8 has how many terms?",
+     "child": "4",
+     "answer": "2 terms",
+     "check": ""
+    },
+    {
+     "problem": "Count the terms: 4p − 2r + n",
+     "child": "5",
+     "answer": "3",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

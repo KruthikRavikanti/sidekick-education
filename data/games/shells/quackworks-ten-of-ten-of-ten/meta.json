@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.A.2-3",
+  "title": "Quackworks: Ten of Ten of Ten",
+  "emoji": "🦆",
+  "premise": "The Emperor bathes in rubber ducks, and only in 10³ of them. Hang the pots and find a tub that fits!",
+  "idea": "Every brass pot turns one rubber duck into ten. The child pulls chains of pots down out of four taps and slides a glass tub as big as the ducks that will come. When one pot pours into the next, 1 duck becomes 10, 100 and 1,000: that is 10³. Three pots side by side only give 10 + 10 + 10 = 30, and the Emperor sits in a soup bowl. The same three pots, hung in two ways, show why an exponent is not a number to multiply by. Later six ducks wait in each tap: 6 × 10².",
+  "author": "Claude (shell)",
+  "shell": "quackworks",
+  "mistake": "exponent_times_ten"
+}

@@ -45,6 +45,6 @@ def _near(k, value):
 @rule('rate_turned_around')
 def _(w): q = rate(w); return bool(q) and w.k != q[0] / q[1] and _near(w.k, q[1] / q[0])
 @rule('subtracts_for_the_unit_rate')
-def _(w): q = rate(w); return bool(q) and w.k == abs(q[0] - q[1]) != q[0] / q[1]
+def _(w): q = rate(w); return bool(q) and w.k == abs(q[0] - q[1]) != q[0] / q[1] and w.k not in q   # 6 and 3: a 3 can also be copied from the problem
 @rule('whole_amount_for_one')
 def _(w): q = rate(w); return bool(q) and w.k == q[0] != q[0] / q[1]

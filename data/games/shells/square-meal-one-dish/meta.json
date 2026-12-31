@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.B.6-1",
+  "title": "Square Meal: Two Become One",
+  "emoji": "🍽️",
+  "premise": "A very square food critic eats one square dish, never two. Cut, swing and serve.",
+  "idea": "Two square lasagnas, 3 and 4 wide, lie side by side. Two straight cuts and two quarter turns make one square out of them: a real proof of the Pythagorean Theorem. The child pulls the plate to the width of the new dish, and later slides the knife to the spot where both cuts are equally long, pours one scoop for each little square, or pulls the second dish wide enough for a plate that is there already. Whoever adds the widths gets a plate 7 wide with 49 little squares of room for 25 of food. Areas add up, widths do not.",
+  "author": "Claude (shell)",
+  "shell": "squaremeal",
+  "mistake": "adds_the_widths_not_the_squares"
+}

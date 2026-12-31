@@ -2553,6 +2553,108 @@
    }
   }
  },
+ "geraldrises": {
+  "name": "Gerald Is Rising",
+  "oneLine": "A vain blob of sourdough gets as big as the recipe says, and his dough sleeps one term to a basket.",
+  "actions": [
+   "slide",
+   "add-one",
+   "swipe",
+   "group"
+  ],
+  "models": [
+   "area-model",
+   "array",
+   "expression-tiles"
+  ],
+  "topics": [
+   "expressions",
+   "exponents-roots"
+  ],
+  "numbers": [
+   "to-100",
+   "powers",
+   "letters"
+  ],
+  "places": [
+   "kitchen-food",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "sourdough blob",
+   "night baker"
+  ],
+  "things": [
+   "baking tin",
+   "paper cup",
+   "laptop",
+   "basket",
+   "lump of dough",
+   "recipe card"
+  ],
+  "shows": "x squared is x rows of x, and what is multiplied sticks together as one term.",
+  "bestFor": "evaluating expressions with a square, and finding the terms",
+  "notFor": "cubes, negative values, brackets, more than 89 squares",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "tin": {
+    "does": "Work out 2x² + 5 for a given x, then pull a tin and set cups so every square of dough fits.",
+    "keys": [
+     "kind",
+     "x",
+     "k",
+     "plus",
+     "letter",
+     "formula"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "expressions",
+     "exponents-roots"
+    ],
+    "numbers": [
+     "to-100",
+     "powers"
+    ]
+   },
+   "basket": {
+    "does": "Sweep one basket under every term of an expression that hangs from a rail as lumps of dough.",
+    "keys": [
+     "kind",
+     "t"
+    ],
+    "actions": [
+     "swipe",
+     "group"
+    ],
+    "models": [
+     "expression-tiles"
+    ],
+    "topics": [
+     "expressions"
+    ],
+    "numbers": [
+     "letters"
+    ]
+   }
+  }
+ },
  "gnomemower": {
   "name": "Gnome Mower",
   "oneLine": "A garden gnome on a tiny red mower does jobs for the neighbors on a lawn seen from above.",
@@ -4154,6 +4256,7 @@
    "both": {
     "does": "Two open lines in one table: pop one crowd and pack up the other.",
     "keys": [
+     "kind",
      "table",
      "show",
      "in",
@@ -5239,6 +5342,108 @@
     ],
     "numbers": [
      "to-20"
+    ]
+   }
+  }
+ },
+ "quackworks": {
+  "name": "Quackworks",
+  "oneLine": "An emperor penguin bathes in rubber ducks: hang pots that make ten of one, or pump a pool one zero bigger.",
+  "actions": [
+   "slide",
+   "build",
+   "add-one"
+  ],
+  "models": [
+   "function-machine",
+   "powers",
+   "equal-groups"
+  ],
+  "topics": [
+   "exponents-roots",
+   "place-value",
+   "multiplication"
+  ],
+  "numbers": [
+   "powers",
+   "large",
+   "to-1000"
+  ],
+  "places": [
+   "castle-magic",
+   "snow"
+  ],
+  "moods": [
+   "silly",
+   "builder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "emperor penguin",
+   "rubber duck"
+  ],
+  "things": [
+   "brass pot",
+   "tap",
+   "glass tub",
+   "foot pump",
+   "pool",
+   "cupboard",
+   "wave of ducks"
+  ],
+  "shows": "Ten times, and ten times again, multiplies. Three tens side by side only add. Every zero is one more times ten.",
+  "bestFor": "powers of ten with exponents, zeros in products like 60 × 100",
+  "notFor": "decimals, dividing, exponents over 4, bases other than ten, more than 6 zeros",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pipes": {
+    "does": "Pull chains of times ten pots out of four taps and slide a tub that fits the ducks.",
+    "keys": [
+     "job",
+     "a",
+     "p",
+     "bad"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "function-machine",
+     "powers"
+    ],
+    "topics": [
+     "exponents-roots",
+     "multiplication"
+    ],
+    "numbers": [
+     "powers",
+     "large"
+    ]
+   },
+   "pool": {
+    "does": "Pump one zero after the other onto a pool until it holds a product like 60 × 100.",
+    "keys": [
+     "job",
+     "of"
+    ],
+    "actions": [
+     "add-one"
+    ],
+    "models": [
+     "function-machine",
+     "equation"
+    ],
+    "topics": [
+     "place-value",
+     "multiplication"
+    ],
+    "numbers": [
+     "large"
     ]
    }
   }
@@ -6545,6 +6750,153 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "squaremeal": {
+  "name": "Square Meal",
+  "oneLine": "A square food critic eats only perfect squares, so two lasagnas become one and cheese needs a square corner.",
+  "actions": [
+   "slide",
+   "turn",
+   "split",
+   "sort"
+  ],
+  "models": [
+   "right-triangle",
+   "area-model",
+   "flat-shape"
+  ],
+  "topics": [
+   "pythagorean",
+   "exponents-roots",
+   "area-perimeter"
+  ],
+  "numbers": [
+   "to-100",
+   "to-1000",
+   "decimals"
+  ],
+  "places": [
+   "kitchen-food"
+  ],
+  "moods": [
+   "silly",
+   "calm"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "a square food critic",
+   "a square dog",
+   "a mouse with a suitcase"
+  ],
+  "things": [
+   "lasagna",
+   "plate",
+   "knife",
+   "cutting board",
+   "sauce",
+   "cheese wedge",
+   "lunch box",
+   "dog bowl"
+  ],
+  "shows": "Two squares on the short sides hold exactly the food of the square on the long side.",
+  "bestFor": "why a² + b² = c², and testing three sides for a right angle",
+  "notFor": "legs over 40, sides that are roots, distances on a grid",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "plate": {
+    "does": "Pull a plate as wide as the one square that two square dishes make, and place the knife for it.",
+    "keys": [
+     "kind",
+     "legs",
+     "cut"
+    ],
+    "actions": [
+     "slide",
+     "split"
+    ],
+    "models": [
+     "right-triangle",
+     "area-model"
+    ],
+    "topics": [
+     "pythagorean",
+     "exponents-roots"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "sauce": {
+    "does": "Pull out one scoop for every little square of the new dish.",
+    "keys": [
+     "kind",
+     "legs"
+    ],
+    "actions": [
+     "slide",
+     "pour"
+    ],
+    "models": [
+     "right-triangle",
+     "area-model"
+    ],
+    "topics": [
+     "pythagorean",
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "second": {
+    "does": "Pull a second square dish wide enough to fill a plate together with the first.",
+    "keys": [
+     "kind",
+     "leg",
+     "plate"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "right-triangle",
+     "area-model"
+    ],
+    "topics": [
+     "pythagorean",
+     "exponents-roots"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "box": {
+    "does": "Turn wrapped triangles by their three side lengths so the square corner fits the box, or give them away.",
+    "keys": [
+     "kind",
+     "wedges"
+    ],
+    "actions": [
+     "turn",
+     "sort"
+    ],
+    "models": [
+     "right-triangle",
+     "flat-shape"
+    ],
+    "topics": [
+     "pythagorean"
+    ],
+    "numbers": [
+     "to-100",
+     "decimals"
     ]
    }
   }

@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.B.6-2",
+  "title": "Square Meal: Lunch Box Corners",
+  "emoji": "🧀",
+  "premise": "Wrapped cheese, a lunch box with square corners, and a mouse who needs a place to live.",
+  "idea": "Every cheese wedge is wrapped, so only its three side lengths can tell if it has a square corner. The numbers stand on the paper in any order: 13, 5, 12. The child finds the longest side, tests its square against the other two, and turns the wedge until the corner across from it points into the corner of the lunch box. Wedges without a square corner go to the dog. Then the paper comes off and every wedge is shown in its true shape: flush in the corner, or with a crack where a mouse moves in. Whoever tests 13² + 5² against 12², as written, feeds a perfect wedge to the dog.",
+  "author": "Claude (shell)",
+  "shell": "squaremeal",
+  "mistake": "tests_the_sides_in_the_order_given"
+}

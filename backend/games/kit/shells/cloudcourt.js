@@ -73,7 +73,7 @@
         K.touch(st, { x: 1, y: 27, w: 60, h: 73, z: 11, dir: 'v', relative: true, on: function () { return X.started() && !X.won(); }, at: function () { return got ? null : [cloudX(0) + 16, 52]; }, start: function (p) { from = [d.n, p[1]]; }, value: function () { return d.n; }, want: function (x, y) { return nice(Math.max(0, Math.min(r.max, from[0] + Math.round((y - from[1]) / 3) * r.step))); }, set: function (v) { set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         var near = function (v) { return nice(Math.round(v / r.step) * r.step); };   // while it pours, no long decimals
         var paint = function () {
-          var s = '', i, k, won = X.won(), help = X.teach >= 2 || X.help || won, some = X.teach >= 1 || help, full = left / r.a, cx = got ? at : cloudX(0), g = P.grad(['#bff0ff', '#4fb4e8', '#2b86c4']), z = Math.min(11, gap * 0.95); s += g.def;
+          var s = '', i, k, won = X.won(), help = X.demo || X.help || won, some = X.teach >= 1 || help, full = left / r.a, cx = got ? at : cloudX(0), g = P.grad(['#bff0ff', '#4fb4e8', '#2b86c4']), z = Math.min(11, gap * 0.95); s += g.def;
           for (i = 0; i < r.b; i++) {
             var lv = got ? got[i] : i ? 0 : d.n, x = xs[i], full1 = GB - Math.min(r.a, lv) * u, dry = got && got.end && lv < Math.min(d.n, r.ans) - 1e-6, wet = got && lv > r.ans + 1e-6, y = full1;
             // behind the glass: who waits for the rain
@@ -84,7 +84,7 @@
             s += D.path('M' + (x - GW / 2) + ' ' + (GB - GH - 2.500) + 'V' + GB + 'H' + (x + GW / 2) + 'V' + (GB - GH - 2.500), 'none', 'stroke="' + (!got && !i ? '#ffe45c' : '#ffffff') + '" stroke-width="' + (!got && !i ? 1.100 : 0.700) + '"');
             if (got ? (lv > 0 || got.end) : (!i && d.n)) s += D.rect(x - Math.min(GW, 9) / 2, GB + 0.900, Math.min(GW, 9), 5.200, dry || wet ? '#ff8a3d' : '#12323c', 1) + K.txt(x, GB + 4.900, near(lv), String(near(lv)).length > 3 ? 3.200 : 4.200, dry || wet ? '#12323c' : '#ffffff');
           }
-          if (!got) s += K.txt(Math.max(1.500, xs[0] - GW / 2), 61.500, '1 ' + r.w[1], 4.200, '#ffe45c', 'start');
+          if (!got) s += K.txt(Math.max(1.500, xs[0] - GW / 2), 60.600, '1 ' + r.w[1], 4.200, '#ffe45c', 'start');
           if (help && !got && d.n) s += D.rect(47, 28, 50, 9.500, '#12323c', 2, 'stroke="#ffe45c" stroke-width=".6"') + K.txt(72, 34.700, r.b + ' × ' + nice(d.n) + ' = ' + nice(r.b * d.n) + ' L', 5, nice(r.b * d.n) === r.a ? '#7dffb0' : '#ffffff');
           if (got && got.pour != null) s += D.rect(got.pour - 1.300, 51, 2.600, GB - 53, '#8fdcff', 1.200, 'opacity=".75"') + D.rect(got.pour - 0.400, 51, 0.800, GB - 53, '#ffffff', 0.400, 'opacity=".7"'); else if (!got && sq) s += D.rect(xs[0] - 1.200, 51, 2.400, GB - 53, '#8fdcff', 1.200, 'opacity=".75"');
           s += nim(cx, 51, 0.920, full, mood, { prop: X.pick(), squeeze: sq, look: got ? 0.600 : 0 });
@@ -96,7 +96,7 @@
           var next = function () { if (me !== run) return; if (i >= r.b) { got.pour = null; got.end = true; then(); paint(); return; } var p0 = at, p1 = cloudX(i); tween(X, i ? 260 : 60, function (k) { if (me !== run) return; at = p0 + (p1 - p0) * k; paint(); }, function () { if (me !== run) return; var give = nice(Math.min(n, left)), l0 = left; if (give <= 0) { i += 1; next(); return; } got.pour = xs[i]; sound('pop'); tween(X, 330, function (k) { if (me !== run) return; got[i] = give * k; left = l0 - give * k; paint(); }, function () { if (me !== run) return; got[i] = give; left = nice(l0 - give); got.pour = null; fx.boom(st, 'splash', xs[i], GB - give * u, { n: 10, size: 0.600 }); i += 1; paint(); next(); }); }); }; next();
         };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var v = nice(r.ans - d.n); return !v ? null : v >= big ? [88, 120] : v > 0 ? [64, 120] : v <= -big ? [16, 120] : [40, 120]; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [cloudX(0) + 18, 54] : null; var v = nice(r.ans - d.n); return !v ? null : v >= big ? [88, 120] : v > 0 ? [64, 120] : v <= -big ? [16, 120] : [40, 120]; },
           miss: function () {
             go(function () { sound('no'); var dry = got.filter(function (v) { return v < 1e-6; }).length; if (d.n > r.ans) { mood = 'wow'; X.say(r.one === 'hour' ? 'A flood in hour one. After that, nothing.' : dry ? 'A pool for the first one. ' + cnt(dry, r.w) + ' got nothing.' : 'The last one came up short.'); } else { mood = 'calm'; fx.boom(st, 'smoke', at, 40, { n: 12, colors: ['#51647d', '#6f8096'] }); fx.shake(st, 0.700); X.say('He still holds ' + cnt(left, ['', 'liter', 'liters']) + '. That goes in his file.'); } });
             X.later(7000 + r.b * 300, function () { back(); X.say(X.askFor()); });
@@ -126,7 +126,7 @@
         X.key('slim', '− 1', 14.500, 25, false, 'The frame a bit smaller', function () { set(d.j - 1); }, 5, 113.500); X.key('wide', '+ 1', 43, 28, true, 'The frame a bit wider', function () { set(d.j + 1); }, 5, 113.500); X.key('whole', 'Whole strip', 79, 38, false, 'The whole strip in one photo', function () { set(N); }, 4.400, 113.500);
         K.touch(st, { x: 2, y: 45, w: 96, h: 38, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, at: function () { return res ? null : [X0 + d.j * u, 64]; }, value: function () { return d.j; }, want: function (x) { return Math.max(0, Math.min(N, Math.round((x - X0) / u))); }, set: function (v) { set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         var paint = function () {
-          var s = '', i, k, won = X.won(), help = X.teach >= 2 || X.help || won, some = X.teach >= 1 || help, fx1 = X0 + d.j * u, v1 = nice(d.j / r.ans);
+          var s = '', i, k, won = X.won(), help = X.demo || X.help || won, some = X.teach >= 1 || help, fx1 = X0 + d.j * u, v1 = nice(d.j / r.ans);
           // the statement: one number is missing, and the photo fills it in
           s += D.rect(3, 26.500, 75, 13.500, '#fffaf0', 1.200, 'stroke="#d9cba8" stroke-width=".5"') + D.rect(5.500, 28.500, 14, 9.500, d.j ? '#fff1c9' : '#f3ead2', 1, 'stroke="#c28b3a" stroke-width=".6" stroke-dasharray="1.400 1"') + K.txt(12.500, 35.700, d.j || '?', 6.600, '#1c2a3a') + K.txt(22, 35.200, (d.j === 1 ? r.A[1] : r.A[2]) + ' per ' + r.O[1], Math.min(5.200, 86 / (r.A[2].length + r.O[1].length + 5)), '#1c2a3a', 'start') + (won ? '' : '');
           s += judge(89, 34, 0.640, jm);
@@ -146,7 +146,7 @@
         };
         var click = function (then) { var me = run += 1; res = {}; sound('chop'); fx.flash(st, '#ffffff'); fx.boom(st, 'spark', X0 + d.j * u / 2, 64, { n: 14, colors: ['#ffffff', '#ffe45c'] }); paint(); X.sk.after(520, function () { if (me === run) { then(); paint(); } }); };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.j < r.ans ? [46, 120] : d.j > r.ans ? [16, 120] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [X0 + d.j * u + 2, 66] : null; return d.j < r.ans ? [46, 120] : d.j > r.ans ? [16, 120] : null; },
           miss: function () { var j = d.j, all = j * r.ones; click(function () { sound('no'); jm = 'wow'; mood = 'wow'; res = { pile: j > r.ans ? all : 0 }; X.say(j > r.ans ? 'Judge: ' + cnt(j, r.A) + ' EVERY ' + r.O[1] + '? Then he did ' + all + ', not ' + r.all + '!' : 'Judge: only ' + cnt(j, r.A) + ' per ' + r.O[1] + '? He did more than that.'); if (j > r.ans) fx.shake(st, 1.100); }); X.later(6800, function () { back(); X.say(X.askFor()); }); },
           win: function () { click(function () { res.ok = true; jm = 'yay'; mood = 'yay'; sound('ding'); shots.push([r.A[0], r.ans]); if (shots.length > 5) shots.shift(); fx.boom(st, 'confetti', 60, 90, { n: 40 }); X.say(['Judge: finally, an honest cloud.', 'Judge: that I can believe.', 'Judge: noted. Do not do it again.', 'Judge: clear photo, clear words.', 'Judge: case closed. Go be a sunset.'][X.index % 5]); }); } };
       }

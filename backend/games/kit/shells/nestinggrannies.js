@@ -4,7 +4,7 @@
                                         The slip: + 3 instead of × 3, so 5 and 8 seats. The shell works it out itself. Who has no seat sits down on the mailman.
      table: 3, show: [2, 6], out: 12    an in and out table. 12 came out. How many went in?   Sweep them back into big ones: 4.   slip: pops them open, 36
      table: 4, show: [3, 12], in: 5     5 go in. How many come out?                            Sweep and pop them: 20.              slip: packs them up
-     table: 3, show: [2, 6], in: 6, out: 24     both lines are open. Touch a line to work on it.                                 slip: 24 is popped open too
+     kind: 'both', table: 3, show: [2, 6], in: 6, out: 24     both lines are open. Touch a line to work on it.                                 slip: 24 is popped open too
                                         The slip: input and output are swapped, so the rule runs the wrong way round.
    Limits: seats up to 60, times 2 to 5, two or three floors; in up to 12, out up to 30 and a multiple of the rule (in too, when it stands alone).
    Round keys: start, times, terms or table, show, in, out; teach, ask, why, win, say, hint or hints, tag.
@@ -104,7 +104,7 @@
     var shortAt = function () { var i, at = -1; for (i = 0; i < r.n; i++) if (d.t[i] < r.ans[i]) at = i; return at; };
     var draw = function () {
       if (!X.started()) { V.set(warm.svg()); return; }
-      var s = '', i, j, help = X.teach >= 2 || X.help || X.won();
+      var s = '', i, j, help = X.demo || X.help || X.won();
       // the attic
       s += D.poly([[2, ATT], [20, 27.5], [80, 27.5], [98, ATT]], '#e9c79c', 'stroke="#b5533c" stroke-width="2.4"') + D.rect(70, 25.4, 5, 7, '#b5533c');
       var a = [], b = []; for (j = 0; j < r.s; j++) a.push([46 + (j - (r.s - 1) / 2) * Math.min(9.6, 54 / r.s), feet(-1)]); s += crowd(0, a, gw(-1), gw(-1) < 4, popped && popped < r.n ? 'oh' : 'ok');
@@ -130,7 +130,7 @@
     var pop = function (then) { home(); var go = function (i) { if (i >= r.n) { run = null; then(); return; } run = tween(X, i ? 800 : 380, function () {}, function () { popped = i + 1; sound(i % 2 ? 'ding' : 'pop'); (i ? [15, 45, 75] : [36, 46, 56]).forEach(function (x) { fx.boom(st, 'spark', x, feet(i - 1) - 3, { n: 8 }); }); fx.boom(st, 'dust', 50, feet(i), { n: 14 }); draw(); go(i + 1); }); }; run = function () {}; go(0); };
     return {
       draw: draw,
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || end || run) return null; var i, bad = -1; for (i = r.n - 1; i >= 0; i--) if (d.t[i] !== r.ans[i]) bad = i; if (bad < 0) return null; if (d.on !== bad) return [8, ATT + H * (bad + 0.5) + 5]; if (!d.moved) return [X0 + 7, feet(0) + 1]; var v = r.ans[bad] - d.t[bad]; return v >= 10 ? [91, 117] : v > 0 ? [66, 117] : v > -10 ? [41, 117] : [17, 117]; },
+      point: function () { if (end || run) return null; if (!X.help && !X.demo) return X.teach && !d.moved ? [X0 + 7, feet(0) + 1] : null; var i, bad = -1; for (i = r.n - 1; i >= 0; i--) if (d.t[i] !== r.ans[i]) bad = i; if (bad < 0) return null; if (d.on !== bad) return [8, ATT + H * (bad + 0.5) + 5]; if (!d.moved) return [X0 + 7, feet(0) + 1]; var v = r.ans[bad] - d.t[bad]; return v >= 10 ? [91, 117] : v > 0 ? [66, 117] : v > -10 ? [41, 117] : [17, 117]; },
       begin: function () { draw(); },
       miss: function () {
         X.say('Pop! Pop! Pop! Here they come...'); pop(function () { if (X.won()) return; var i = shortAt(); if (i < 0) { i = 0; while (i < r.n - 1 && d.t[i] === r.ans[i]) i += 1; } var gone = r.ans[i] - d.t[i]; end = gone > 0 ? 'short' : 'long'; sound(gone > 0 ? 'toot' : 'no'); if (gone > 0) fx.shake(st, 1); X.say(gone > 0 ? gone + (gone === 1 ? ' granny has' : ' grannies have') + ' no seat on floor ' + (i + 1) + '. Poor mailman!' : (-gone) + ' empty seats on floor ' + (i + 1) + '. The cat likes it.'); draw(); });
@@ -166,7 +166,7 @@
     };
     var draw = function () {
       if (!X.started()) { V.set(warm.svg()); return; }
-      var s = '', help = X.teach >= 1 || X.help || X.won(), lines = [[r.show[0], r.show[1], '']], q = d[d.on], c, i, j, n = units(r, d, d.on); if (r.x) lines.push([r.x, result('x') || '?', 'x']); if (r.y) lines.push([result('y') || '?', r.y, 'y']);
+      var s = '', help = X.demo || X.help || X.won(), lines = [[r.show[0], r.show[1], '']], q = d[d.on], c, i, j, n = units(r, d, d.on); if (r.x) lines.push([r.x, result('x') || '?', 'x']); if (r.y) lines.push([result('y') || '?', r.y, 'y']);
       s += D.rect(0, 60.6, 100, 40, '#d9b48a') + D.rect(0, 60.6, 100, 1, '#b5835a'); for (i = 0; i < 5; i++) s += D.line(0, 68 + i * 7.6, 100, 68 + i * 7.6, '#c79f74', 0.5); s += house(end === 'burst');
       // the table: in on the left, out on the right
       s += D.rect(2.4, 26.4, 31.4, 8.2, '#b5533c', 1.6) + K.txt(10.4, 32.2, 'in', 4.6, '#ffffff') + K.txt(25.8, 32.2, 'out', 4.6, '#ffffff'); lines.forEach(function (l, i) { var y = 35 + i * 9, on = l[2] && l[2] === d.on && !X.won(); if (r.kind === 'both') y = [35, 44.2, 53.4][i]; s += D.rect(2.4, y, 31.4, 8.6, on ? '#fff3b0' : '#fffaf0', 1, 'stroke="' + (on ? '#e8902c' : '#d9b9a2') + '" stroke-width="' + (on ? 0.9 : 0.5) + '"') + D.line(18.1, y + 1, 18.1, y + 7.6, '#d9b9a2', 0.5) + K.txt(10.4, y + 6.1, l[0], 5.2, l[2] === 'y' ? '#b5213f' : INK) + K.txt(25.8, y + 6.1, l[1], 5.2, l[2] === 'x' ? '#b5213f' : INK); });
@@ -185,7 +185,7 @@
     var walk = function (n, then) { home(); var i, k = 0, m = Math.min(n, 5), t = 0, all = m * 170 + 1100; run = tween(X, all, function (q) { while (k < m && q * all > t) { (function (j) { fx.fly(st, '', [36, 56], [54, 55], { html: '<svg viewBox="-6 -17 12 18" style="width:100%">' + granny(0, 'ok') + '</svg>', size: 8, ms: 420, high: 5, then: function () { sound(j % 2 ? 'pop' : 'tick'); for (i = 0; i < r.k; i++) fx.fly(st, '', [83, 55], [92 + i * 4, 40 + (i * 13 + j * 7) % 22], { html: '<svg viewBox="-6 -17 12 18" style="width:100%">' + granny(1, 'ok', true) + '</svg>', size: 5.4, ms: 480 + i * 60, high: 9 }); } }); })(k); k += 1; t += 170; } }, function () { run = null; then(); }); };
     return {
       draw: draw,
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || end || run) return null; var q = d[d.on], tool = d.on === 'x' ? 'pop' : 'pack'; if (q.tool !== tool) return tool === 'pop' ? [30, 118] : [77, 118]; var i = next(); if (i == null) return null; var c = unit(d.on, i); return [c.x + 2, c.y - c.h / 2 + 5]; },
+      point: function () { if (end || run) return null; var hint = X.help || X.demo, q = d[d.on], tool = d.on === 'x' ? 'pop' : 'pack'; if (!hint && (!X.teach || d.moved)) return null; if (hint && q.tool !== tool) return tool === 'pop' ? [30, 118] : [77, 118]; var i = next(); if (i == null) return null; var c = unit(d.on, i); return [c.x + 2, c.y - c.h / 2 + 5]; },
       begin: function () { draw(); },
       miss: function () {
         var inn = d.y.tool === 'pop' && r.y ? r.y * r.k : r.x ? r.x : 0, burst = !!(r.y && d.y.tool === 'pop'); X.say('Ding dong! In they go...');

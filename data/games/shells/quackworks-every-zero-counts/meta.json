@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.A.2-1",
+  "title": "Quackworks: Every Zero Counts",
+  "emoji": "🦆",
+  "premise": "So many ducks are coming! Every puff of the pump writes one more zero on the Emperor's pool.",
+  "idea": "60 × 100 ducks wait in two cupboards. The pool has the 6 on it, and the child pumps: every puff writes one more 0 and makes the pool ten times as big. Then the doors fly open and show the pots that multiply by ten, one for every zero: two in the 100 and one that was hiding in the 60. A child who only counts the zeros of the 100 has a pool for 600, and 6,000 ducks wash the Emperor down the hill. Each zero in the product has its own pot, so the child sees where it comes from.",
+  "author": "Claude (shell)",
+  "shell": "quackworks",
+  "mistake": "only_the_zeros_of_the_power"
+}

@@ -116,7 +116,7 @@
     },
     {
      "problem": "Is 19 for \"4 packs of 6 minus 5\" reasonable?",
-     "child": "No",
+     "child": "No, it has to be 20",
      "answer": "Yes, 24 - 5",
      "check": ""
     },

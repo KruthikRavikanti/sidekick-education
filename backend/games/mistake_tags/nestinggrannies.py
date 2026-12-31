@@ -75,6 +75,8 @@ def _(w):
     if not found or not given:
         return False
     (sign, n), (side, v) = found, given
+    if w.k in (n, v):   # × 3 and 9 in: a 3 can also be the rule, copied
+        return False
     if side == 'out':
         return w.says(Fraction(v * n if sign == '×' else v + n)) and w.k != (Fraction(v, n) if sign == '×' else v - n)
     return w.says(Fraction(v, n) if sign == '×' else Fraction(v - n)) and w.k != (v * n if sign == '×' else v + n)

@@ -68,7 +68,7 @@
   var SLIP = { square: 'sq', rect: 'rect', circle: 'round' };
 
   /* ---- solids out of dough. A foot is a flat shape, seen from above: [x, z]. Pulled up flat, or up to a tip */
-  var FOOT = { round: arcs(1, 0, TAU * 35 / 36, 35), square: [[-0.86, -0.86], [0.86, -0.86], [0.86, 0.86], [-0.86, 0.86]], tri: [[-1.05, 0.62], [0, -1.15], [1.05, 0.62]], rect: [[-1.05, -0.55], [1.05, -0.55], [1.05, 0.55], [-1.05, 0.55]] };
+  var FOOT = { round: arcs(1, 0, TAU * 35 / 36, 35), square: [[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]], tri: [[-1.05, 0.62], [0, -1.15], [1.05, 0.62]], rect: [[-1.05, -0.55], [1.05, -0.55], [1.05, 0.55], [-1.05, 0.55]] };
   var MADE = { 'round|flat': 'cyl', 'round|tip': 'cone', 'square|flat': 'cube', 'rect|flat': 'box', 'tri|flat': 'wedge', 'square|tip': 'pyr', 'rect|tip': 'pyr', 'tri|tip': 'pyr' }, FROM = { cyl: ['round', 'flat'], cone: ['round', 'tip'], cube: ['square', 'flat'], box: ['rect', 'flat'] };
   var SOLID = { cyl: 'cylinder', cone: 'cone', cube: 'cube', box: 'box', wedge: 'wedge', pyr: 'pyramid' }, HIGH = 1.5, FLIP = 0.32;
   var solid = function (foot, lift, x, y, s, k, turn, tilt, c) {   // k: how far it is pulled up, 0 to 1. y: the middle of its foot
@@ -82,6 +82,7 @@
   var tower = function (list, x, y, s, turn, tilt, c) { var o = '', up = 0; list.forEach(function (q, i) { o += solid(q.f, q.l, x, y - up, s, q.k == null ? 1 : q.k, turn, tilt, i % 2 ? P.light(c, 0.16) : c); up += HIGH * (q.k == null ? 1 : q.k) * s * Math.cos(tilt); }); return { svg: o, top: y - up }; };
   var parts = function (r) { return r.parts.map(function (n) { return { f: FROM[n][0], l: FROM[n][1] }; }); }, looks = function (n) { return n === 'cone' || n === 'pyr' ? 'tip' : 'flat'; }, ROUNDISH = { cyl: 1, cone: 1 }, a1 = function (n) { return 'a ' + SOLID[n]; };
   var slipOf = function (n) { return n === 'cone' ? ['tri', 'tip'] : n === 'cyl' ? ['rect', 'flat'] : FROM[n]; };
+  var same = function (made, part) { return made === part || (part === 'box' && made === 'cube'); };   // a cube is a box too
   var madeOf = function (d) { return d.list.map(function (q) { return MADE[q.f + '|' + q.l]; }); };
 
   S.shell.add('toastdivers', function (spec) {
@@ -103,7 +104,7 @@
       why: function (G) { var r = G.r; return r.job === 'pull' ? 'That is the same shape, only bigger. ' + r.n + ' ' + SLICE[r.t].many + ' do not fill it.' : r.job === 'team' ? { square: 'Two small squares are long, not a big square. Some butter is left!', rect: 'Two rectangles do not fill it. Some butter is left!', circle: 'Small circles do not make a big circle. Try another shape!' }[r.pad] : r.parts.indexOf('cone') >= 0 ? 'It only looks right from the front. A cone has a round foot!' : 'It only looks right from the front. A cylinder has a round foot!'; },
       tell: function (G, d) {
         var r = G.r; if (r.job !== 'tower') { if (trap(r, d)) return null; var a = r.job === 'pull' ? d.w * d.h : r.pad === 'circle' ? 3.14 : PADS[r.pad][0] * PADS[r.pad][1], b = (r.job === 'pull' ? copies(r.t, r.n) : d.team).reduce(function (n, t) { return n + SLICE[t].area; }, 0); return b > a + 0.1 ? 'Crunch! ' + (r.job === 'pull' ? 'The butter is too small for ' + r.n + ' slices.' : 'Too many slices. Some land on the table.') : b < a - 0.1 ? 'Too much butter! They slide right into the cocoa.' : 'These do not fit together in that shape.'; }
-        var m = madeOf(d), i; if (trap(r, d)) return null; for (i = 0; i < r.parts.length; i++) if (m[i] !== r.parts[i]) return !m[i] ? 'The tower needs ' + r.parts.length + ' solids. Look at the photo.' : (i ? 'Above that comes ' : 'It starts with ') + a1(r.parts[i]) + '.'; return 'That is one solid too many.';
+        var m = madeOf(d), i; if (trap(r, d)) return null; for (i = 0; i < r.parts.length; i++) if (!same(m[i], r.parts[i])) return !m[i] ? 'The tower needs ' + r.parts.length + ' solids. Look at the photo.' : (i ? 'Above that comes ' : 'It starts with ') + a1(r.parts[i]) + '.'; return 'That is one solid too many.';
       },
       how: function (G) { var r = G.r; return r.job === 'pull' ? ['These slices will jump side by side.', 'Pull the butter to the shape they make.'] : r.job === 'team' ? ['Here is the butter. Tap who should jump.', 'Together they have to cover it all.'] : ['Cut a flat shape first.', { at: 1, say: 'Then pull it up: flat on top, or to a tip.' }]; },
       lesson: function (G) {
@@ -116,14 +117,15 @@
         if (r.job === 'team') return (slip ? r.slip : r.ans).map(function (t) { return { tap: 'who_' + t }; });
         r.parts.forEach(function (n) { var q = slip ? slipOf(n) : FROM[n]; out.push({ tap: 'cut_' + q[0] }, { tap: q[1] }); }); return out;
       },
-      check: function (r, d) { return r.job === 'tower' ? !d.cut && madeOf(d).join() === r.parts.join() : !!place(r, d); },
+      check: function (r, d) { return r.job === 'tower' ? built(r, d) : !!place(r, d); },
       trap: trap,
       ready: function (r, d) { return r.job === 'pull' ? d.moved : r.job === 'team' ? d.team.length > 0 : d.list.length > 0 && !d.cut; },
       scene: function (X) { return { pull: pull, team: team, tower: build }[X.r.job](X); }
     });
   });
+  function built(r, d) { var m = madeOf(d); return !d.cut && m.length === r.parts.length && r.parts.every(function (n, i) { return same(m[i], n); }); }
   function trap(r, d) {
-    if (r.job === 'tower') { var m = madeOf(d); return !d.cut && m.length === r.parts.length && m.join() !== r.parts.join() && r.parts.every(function (n, i) { return m[i] === n || (ROUNDISH[n] && !ROUNDISH[m[i]] && m[i] !== 'wedge' && looks(m[i]) === looks(n)); }); }
+    if (r.job === 'tower') { var m = madeOf(d); return !d.cut && m.length === r.parts.length && !built(r, d) && r.parts.every(function (n, i) { return same(m[i], n) || (ROUNDISH[n] && !ROUNDISH[m[i]] && m[i] !== 'wedge' && looks(m[i]) === looks(n)); }); }
     if (place(r, d)) return false; if (r.job === 'pull') return r.t === 'sq' ? d.w === d.h && d.w > 1 : d.w === 4 && d.h === 2;
     return d.team.length >= 2 && d.team.every(function (t) { return t === SLIP[r.pad]; }) && d.team.length * SLICE[SLIP[r.pad]].area < PADS[r.pad][0] * PADS[r.pad][1];
   }
@@ -166,11 +168,11 @@
 
   /* ---- pull: a pat of butter with a corner to pull */
   function pull(X) {
-    var r = X.r, d = X.d, st = X.stage, B = base(X), U = 13, BX = 5, BY = 60.5, TOP = 46, live = function () { return X.started() && !X.won(); }, who = row(copies(r.t, r.n)), stand = standing(who, U, TOP, 80), from = null; jumps(X, B);
-    var size = function (w, h) { B.home(); w = clamp(w, 1, 5); h = clamp(h, 1, 3); if (d.w === w && d.h === h) return; d.w = w; d.h = h; d.moved = true; sound('tick'); };
-    B.add(X.key('wide', '<svg viewBox="0 0 30 10" style="width:24cqw;display:block">' + D.rect(1, 1.6, 9, 6.8, '#ffd63f', 1.2, 'stroke="#c98f10" stroke-width=".7"') + D.arrow(13, 5, 28, 5, INK, 1.5) + '</svg>', 25, 42, false, 'Pull the butter longer', function () { size(d.w % 5 + 1, d.h); }, 5, 108, 13));
+    var r = X.r, d = X.d, st = X.stage, B = base(X), MW = r.n * SLICE[r.t].w > 5 ? 6 : 5, U = MW > 5 ? 11 : 13, BX = 5, BY = 60.5, TOP = 46, live = function () { return X.started() && !X.won(); }, who = row(copies(r.t, r.n)), stand = standing(who, U, TOP, 80), from = null; jumps(X, B);
+    var size = function (w, h) { B.home(); w = clamp(w, 1, MW); h = clamp(h, 1, 3); if (d.w === w && d.h === h) return; d.w = w; d.h = h; d.moved = true; sound('tick'); };
+    B.add(X.key('wide', '<svg viewBox="0 0 30 10" style="width:24cqw;display:block">' + D.rect(1, 1.6, 9, 6.8, '#ffd63f', 1.2, 'stroke="#c98f10" stroke-width=".7"') + D.arrow(13, 5, 28, 5, INK, 1.5) + '</svg>', 25, 42, false, 'Pull the butter longer', function () { size(d.w % MW + 1, d.h); }, 5, 108, 13));
     B.add(X.key('tall', '<svg viewBox="0 0 30 12" style="width:24cqw;display:block">' + D.rect(4, 1, 10, 5, '#ffd63f', 1.2, 'stroke="#c98f10" stroke-width=".7"') + D.arrow(9, 7, 9, 11.8, INK, 1.4) + D.arrow(21, 1, 21, 11.4, INK, 1.5) + '</svg>', 75, 42, false, 'Pull the butter taller', function () { size(d.w, d.h % 3 + 1); }, 5, 108, 13));
-    K.touch(st, { x: 1, y: 57, w: 71, h: 44, z: 11, on: function () { return live() && !B.go; }, start: function (p) { from = [p[0], p[1], d.w, d.h]; }, relative: true, value: function () { return d.w * 10 + d.h; }, want: function (x, y) { return clamp(Math.round(from[2] + (x - from[0]) / U), 1, 5) * 10 + clamp(Math.round(from[3] + (y - from[1]) / U), 1, 3); }, set: function (v) { size(Math.floor(v / 10), v % 10); X.say(X.askFor()); X.draw(); st.changed(); } });
+    K.touch(st, { x: 1, y: 57, w: 71, h: 44, z: 11, on: function () { return live() && !B.go; }, start: function (p) { from = [p[0], p[1], d.w, d.h]; }, relative: true, value: function () { return d.w * 10 + d.h; }, want: function (x, y) { return clamp(Math.round(from[2] + (x - from[0]) / U), 1, MW) * 10 + clamp(Math.round(from[3] + (y - from[1]) / U), 1, 3); }, set: function (v) { size(Math.floor(v / 10), v % 10); X.say(X.askFor()); X.draw(); st.changed(); } });
     var pat = function (moving) {
       var w = d.w * U, h = d.h * U, s = butter(BX, BY, w, h), i, cx = BX + w, cy = BY + h; for (i = 1; i < d.w; i++) s += D.line(BX + i * U, BY + h - 1.8, BX + i * U, BY + h, '#c98f10', 0.5); for (i = 1; i < d.h; i++) s += D.line(BX, BY + i * U, BX + 1.8, BY + i * U, '#c98f10', 0.5);
       if (X.help && !X.won() && !moving) row(copies(r.t, r.n)).slice(0, r.n).forEach(function (q, k) { var a = r.t === 'sq' ? [k, 0] : [0, k]; s += D.rect(BX + a[0] * U + 0.8, BY + a[1] * U + 0.8, SLICE[r.t].w * U - 1.6, U - 1.6, 'none', 1, 'stroke="#a9642c" stroke-width=".9" stroke-dasharray="2 1.500"'); });
@@ -248,7 +250,7 @@
     var run = function (ok) { B.go = { t: 0, ok: ok }; B.show(false); sound('toot'); X.draw(); if (fx.calm) { B.go.t = ok ? 4.6 : 4.5; fly(0); paint(); if (!ok) { B.home(); X.draw(); } } };
     return {
       draw: function () { if (!X.started()) return; B.show(!B.go && !X.won()); paint(); },
-      point: function () { if (B.go) return null; var want, i = d.list.length; if (!X.help) return X.teach >= 1 && pend() && !d.list.length ? [CX + s0 * 1.05 + 9, topY() + 7] : null; if (madeOf(d).some(function (m, j) { return m !== r.parts[j]; })) return [94, 114]; if (i >= n) return null; want = FROM[r.parts[i]]; return d.cut ? d.cut !== want[0] ? [94, 114] : want[1] === 'flat' ? [28, 114] : [67, 114] : [14 + ['tri', 'rect', 'round', 'square'].indexOf(want[0]) * 20, 114]; },
+      point: function () { if (B.go) return null; var want, i = d.list.length; if (!X.help) return X.teach >= 1 && pend() && !d.list.length ? [CX + s0 * 1.05 + 9, topY() + 7] : null; if (madeOf(d).some(function (m, j) { return !same(m, r.parts[j]); })) return [94, 114]; if (i >= n) return null; want = FROM[r.parts[i]]; return d.cut ? d.cut !== want[0] ? [94, 114] : want[1] === 'flat' ? [28, 114] : [67, 114] : [14 + ['tri', 'rect', 'round', 'square'].indexOf(want[0]) * 20, 114]; },
       miss: function () { run(false); },
       win: function () { B.more(); run(true); },
       begin: function () { X.draw(); }

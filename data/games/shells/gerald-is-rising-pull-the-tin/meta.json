@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.EE.A.2-3",
+  "title": "Gerald Is Rising: Pull the Tin",
+  "emoji": "🍞",
+  "premise": "Gerald is a sourdough starter with a big ego. The recipe says how big he gets tonight. Pull a tin that fits him.",
+  "idea": "The recipe card says x² + 4 and x = 6. The child works out how many squares of dough that is and pulls a tin out by its corner, with paper cups for the loose ones. Then Gerald bakes. A child who reads the little 2 as times 2 makes room for 16, and 24 squares of Gerald pour over the counter and put on the baker's laptop as a hat. After a miss a dashed square shows x rows of x. Any tin with the right number of squares fits.",
+  "author": "Claude (shell)",
+  "shell": "geraldrises",
+  "mistake": "power_read_as_times"
+}

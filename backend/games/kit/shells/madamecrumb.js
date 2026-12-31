@@ -89,7 +89,7 @@
     how: function (r) { return ['Tap one to test it. The dome tells what all ' + r.N + ' must be like.', { at: r.take[0], say: 'Take a few from every row, and keep enough for the guests.' }]; },
     lesson: function (r) { return ['Testing all ' + r.N + ' would leave nothing for ' + r.guests + ' guests.', { at: 2, say: 'So take a few from every row. Then each row has its say.' }, { at: LO - 2, say: 'From ' + LO + ' tests she can tell about all ' + r.N + '.' }]; },
     steps: function (r, slip) { if (slip) return [{ tap: 'pin' }].concat(r.rows.map(function (v, i) { return { tap: 'row' + i }; })); return r.take.map(function (n, i) { return { tap: 'row' + i, times: n }; }); },
-    check: function (r, d) { var s = seen(r, d), lo = Math.min.apply(null, s.n), hi = Math.max.apply(null, s.n); return s.all >= LO && s.all <= r.max && lo >= 1 && hi - lo <= 2; },
+    check: function (r, d) { var s = seen(r, d), lo = Math.min.apply(null, s.n), hi = Math.max.apply(null, s.n); return s.all >= LO && s.all <= r.max && lo >= 1 && hi - lo <= 3; },
     trap: function (r, d) { return d.list.length >= r.N * 0.8; }, ready: function (r, d) { return d.list.length > 0; },
     scene: function (X) {
       var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 86, 3), show = null, stop = null, talk = 0, tools = {};
@@ -126,7 +126,7 @@
         stop = tween(X, 1700, function (k) { show.k = k; paint(); }, function () { paint(); if (good) { X.say('She said about ' + q.guess + '. It was ' + r.total + (Math.abs(q.guess - r.total) <= r.N / 10 ? '. Spooky.' : '. More tests would get her closer.')); sound('yes'); } else { sound('no'); X.say(left < 1 ? 'She knows everything now. The guests get ' + r.t.left + '.' : left < r.guests ? 'Somebody has to lick the plate.' : 'She said about ' + q.guess + '. It was ' + r.total + '.'); } }); };
       return {
         draw: paint,
-        point: function () { var q = seen(r, d), i; if (!X.help) return X.teach && !q.all ? [cell(r, 2, 4)[0] + 3, cell(r, 2, 4)[1] + 6] : null; if (r.N - q.all < r.guests) return [88, 120]; i = q.n.indexOf(Math.min.apply(null, q.n)); return q.all < LO || !q.n[i] ? [10, cell(r, i, 0)[1] + 5] : Math.max.apply(null, q.n) - q.n[i] > 2 && q.all >= r.max ? [88, 120] : null; },
+        point: function () { var q = seen(r, d), i; if (!X.help) return X.teach && !q.all ? [cell(r, 2, 4)[0] + 3, cell(r, 2, 4)[1] + 6] : null; if (r.N - q.all < r.guests) return [88, 120]; i = q.n.indexOf(Math.min.apply(null, q.n)); return q.all < LO || !q.n[i] ? [10, cell(r, i, 0)[1] + 5] : Math.max.apply(null, q.n) - q.n[i] > 3 && q.all >= r.max ? [88, 120] : null; },
         miss: function () { serve(false); X.later(9000, home); },
         win: function () { X.say('The guests are served.'); serve(true); X.sk.after(1700, function () { fx.boom(st, 'spark', 62, 36, { n: 30, colors: [GOLD, RED, SEA] }); charm(X, 62, 40); if (X.solo) fx.finale(X, [GOLD, RED, SEA, '#ffffff']); }); },
         begin: function () { X.draw(); }
@@ -217,7 +217,7 @@
       };
       return {
         draw: function () { Object.keys(buns).forEach(function (q) { if (!d.shut[q] || X.won()) buns[q].hide(); else if (X.started()) buns[q].show(); }); paint(); },
-        point: function () { var i, w; if (!X.help) return X.teach && !d.moved ? [seat(1, 1)[0] + 3, seat(1, 1)[1] + 5] : null; for (i = 0; i < r.who.length; i++) { w = r.who[i]; if (d.t[i] !== (!r.cooks || w.cook ? 1 : 0)) return d.shut[w.z] ? [BOX[w.z][0] + BW / 2, BOX[w.z][1] + 16] : [w.at[0] + 3, w.at[1] + 5]; } return null; },
+        point: function () { var i, w; if (!X.help) return X.teach && !d.moved ? [seat(0, 1)[0] + 3, seat(0, 1)[1] + 5] : null; for (i = 0; i < r.who.length; i++) { w = r.who[i]; if (d.t[i] !== (!r.cooks || w.cook ? 1 : 0)) return d.shut[w.z] ? [BOX[w.z][0] + BW / 2, BOX[w.z][1] + 16] : [w.at[0] + 3, w.at[1] + 5]; } return null; },
         miss: function () { draw(false); X.later(11000, home); },
         win: function () { X.say('Round and round. No peeking!'); draw(true); X.sk.after(4600, function () { charm(X, 50, 46); if (X.solo) fx.finale(X, [GOLD, RED, SEA, '#ffffff']); }); },
         begin: function () { X.draw(); }
