@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.RP.A.2-4",
+  "title": "Rubber Band: One Singer, One Pocket",
+  "emoji": "🌮",
+  "premise": "The band sweater has one snack pocket for every singer. What goes into ONE pocket?",
+  "idea": "A dot on a graph says 4 singers, 10 tacos. The child drags it: sideways changes who sits at the table, up and down changes the food. For ONE singer the dot has to go to (1, 2.5), the unit rate. Whoever only goes left keeps the 10 of all four, everybody stuffs 10 into a pocket, and the seams of the shared sweater go: 4 × 10 = 40, not 10. In one round everybody has gone home, and the dot belongs at (0, 0). Leave the food there and pigeons have dinner.",
+  "author": "Claude (shell)",
+  "shell": "rubberband",
+  "mistake": "keeps_the_total_for_one"
+}

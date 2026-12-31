@@ -1,0 +1,138 @@
+{
+ "4.G.A.1-1": [
+  {
+   "id": "ray_or_segment",
+   "about": "A ray has one end, a segment has two",
+   "belief": "Mixes up the ray and the segment because both start at a point",
+   "from": "skill map, Eedi 18101",
+   "game": "spider-web-spin-it",
+   "comesFrom": "",
+   "comesFromWhy": "This is the idea of the skill itself: count the ends.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A figure starts at a point and goes on forever in one direction. Is it a line, a ray, or a segment?",
+     "child": "a segment",
+     "answer": "A ray",
+     "check": ""
+    },
+    {
+     "problem": "A figure with two endpoints is called?",
+     "child": "a ray",
+     "answer": "A line segment",
+     "check": ""
+    },
+    {
+     "problem": "What do you call a part of a line that has one endpoint and never stops on the other side?",
+     "child": "line segment",
+     "answer": "ray",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "a_line_has_two_ends",
+   "about": "A line has no ends, it goes on forever",
+   "belief": "Thinks a line stops where the drawing of it stops, so it has two ends",
+   "from": "picked by hand",
+   "newWorld": "Endless Otto",
+   "comesFrom": "",
+   "comesFromWhy": "This is the idea of the skill itself. In everyday words any straight mark is called a line.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A figure with two endpoints is called?",
+     "child": "a line",
+     "answer": "A line segment",
+     "check": ""
+    },
+    {
+     "problem": "How many endpoints does a line have?",
+     "child": "2",
+     "answer": "0",
+     "check": ""
+    },
+    {
+     "problem": "Name the straight figure that begins at point A and stops at point B.",
+     "child": "line AB",
+     "answer": "line segment AB",
+     "check": ""
+    },
+    {
+     "problem": "Can you measure the length of a line?",
+     "child": "Yes, with a ruler",
+     "answer": "No, a line goes on forever",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "4.G.A.1-2": [
+  {
+   "id": "judges_by_the_look",
+   "about": "Checking an angle against a square corner",
+   "belief": "Decides if an angle is acute or obtuse by how it looks, without comparing it with 90 degrees",
+   "from": "skill map",
+   "game": "mirror-maze-kinds-of-angle",
+   "comesFrom": "",
+   "comesFromWhy": "This is the idea of the skill itself: 90 degrees is what you compare with.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "An angle measures 120 degrees. Is it acute, right, or obtuse?",
+     "child": "Acute",
+     "answer": "Obtuse",
+     "check": ""
+    },
+    {
+     "problem": "An angle measures 35 degrees. What kind?",
+     "child": "obtuse",
+     "answer": "Acute",
+     "check": ""
+    },
+    {
+     "problem": "Classify an angle of 95°.",
+     "child": "right angle",
+     "answer": "obtuse",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "longer_sides_bigger_angle",
+   "about": "Long sides do not make an angle bigger",
+   "belief": "Thinks an angle is bigger when its sides are drawn longer",
+   "from": "picked by hand",
+   "newWorld": "Endless Otto",
+   "comesFrom": "4.G.A.1-1",
+   "comesFromWhy": "The sides of an angle are rays. Rays go on forever, so how long they are drawn does not count.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Angle A and angle B both measure 50 degrees. Angle A has longer sides. Which angle is bigger?",
+     "child": "Angle A",
+     "answer": "They are the same size",
+     "check": ""
+    },
+    {
+     "problem": "Tom draws the sides of an angle longer. Does the angle get bigger?",
+     "child": "yes",
+     "answer": "No, it stays the same",
+     "check": ""
+    },
+    {
+     "problem": "Angle P measures 40° and is drawn with long sides. Angle Q measures 70° and is drawn with short sides. Which angle is greater?",
+     "child": "P",
+     "answer": "Angle Q",
+     "check": ""
+    },
+    {
+     "problem": "An angle of 30 degrees is drawn with very long sides. Is it acute, right, or obtuse?",
+     "child": "obtuse because it is so long",
+     "answer": "acute",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

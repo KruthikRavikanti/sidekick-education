@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.B.5-1",
+  "title": "Dust Bunny Castle: The Late Bunnies",
+  "emoji": "🐰",
+  "premise": "Lightning makes copies of dust bunnies. But some come late, and they have had their zap already!",
+  "idea": "The standard algorithm as a machine. For 47 × 6 the child zaps 7 bunnies into 6 rows, hangs up 42, and 4 tens ride on to the next column with their hair on end. Now they have to go somewhere: onto the rug, where they are added after the zap (4 × 6 and 4 more), or under the dome, where all 4 are copied 6 times too. Then 482 bunnies look for 282 beds and the castle bursts.",
+  "mistake": "carry_is_multiplied_too",
+  "author": "Claude (shell)",
+  "shell": "dustcastle"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.B.5-2",
+  "title": "Dust Bunny Castle: The Runaway Zeros",
+  "emoji": "🏰",
+  "premise": "The Count's printer cannot stop printing zeros. Make an estimate, then cut the paper where it makes sense!",
+  "idea": "612 rooms with 48 bunnies each: the child pulls a castle 6 hundreds wide and 5 tens high, so it has 30 windows of 100 × 10 bunnies. A broken printer spits out 29376000 and so on, and the child cuts it where the number makes sense. Who thinks 600 × 50 is 3,000 cuts at 2,937, and only 3 of the 30 windows light up. One zero too many and bunnies burst out of every window.",
+  "mistake": "zero_of_the_product_used_up",
+  "author": "Claude (shell)",
+  "shell": "dustcastle"
+}

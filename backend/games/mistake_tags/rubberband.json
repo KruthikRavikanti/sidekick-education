@@ -1,0 +1,144 @@
+{
+ "7.RP.A.2-1": [
+  {
+   "id": "any_straight_line",
+   "about": "A proportional line also goes through (0, 0)",
+   "belief": "Takes every straight line, and every table that goes up evenly, for proportional",
+   "from": "skill map",
+   "game": "launch-line-proportional-or-not",
+   "comesFrom": "6.RP.A.3-2",
+   "comesFromWhy": "Equal ratios lie on a line that starts at (0, 0), and that comes first.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A line goes through (0, 2) and (1, 4). Is it proportional?",
+     "child": "Yes, it is a straight line",
+     "answer": "No, it does not pass through the origin",
+     "check": ""
+    },
+    {
+     "problem": "Table: x = 1, 2, 3 and y = 3, 5, 7. Is y proportional to x?",
+     "child": "yes",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Is this relationship proportional? x: 2, 4, 6 y: 7, 11, 15",
+     "child": "Yes, it goes up by 4 each time",
+     "answer": "No, y/x is not always the same",
+     "check": ""
+    },
+    {
+     "problem": "The graph is a line through (1, 5) and (3, 9). Decide if it is proportional.",
+     "child": "It is proportional",
+     "answer": "Not proportional",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "same_amount_added_is_proportional",
+   "about": "Proportional means times the same, not plus the same",
+   "belief": "Looks at how much more y is than x and wants that to stay the same, where y divided by x has to stay the same",
+   "from": "skill map, another skill",
+   "newWorld": "Rubber Band",
+   "comesFrom": "6.RP.A.3-1",
+   "comesFromWhy": "In a table of equal ratios both numbers are multiplied by the same number, nothing is added.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Table: x = 1, 3, 4 and y = 4, 6, 7. Is y proportional to x?",
+     "child": "Yes, y is always 3 more than x",
+     "answer": "No, 4 ÷ 1 and 6 ÷ 3 are not the same",
+     "check": ""
+    },
+    {
+     "problem": "Table: x = 1, 2, 3 and y = 4, 8, 12. Proportional?",
+     "child": "No, the difference is not the same",
+     "answer": "Yes, y/x is always 4",
+     "check": ""
+    },
+    {
+     "problem": "Is this relationship proportional? x: 2, 5, 9 y: 7, 10, 14. Explain.",
+     "child": "Yes, you always add 5",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Do these pairs show a proportional relationship? (2, 6), (3, 9), (7, 21)",
+     "child": "not proportional, +4 then +6 then +14",
+     "answer": "Proportional, y is 3 times x",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "7.RP.A.2-4": [
+  {
+   "id": "point_read_backwards",
+   "about": "The first number of a point tells about x",
+   "belief": "Reads (1, 2.5) on a graph of cost and pounds as 1 dollar for 2.5 pounds",
+   "from": "skill map",
+   "game": "launch-line-what-the-point-says",
+   "comesFrom": "5.G.A.2-2",
+   "comesFromWhy": "Which number of a point belongs to which axis comes first.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "On a graph of cost vs pounds, what does the point (1, 2.5) mean?",
+     "child": "1 dollar for 2.5 pounds",
+     "answer": "The unit rate: 1 pound costs $2.50",
+     "check": ""
+    },
+    {
+     "problem": "The graph shows miles and hours. What does (1, 55) tell you?",
+     "child": "one mile in 55 hours",
+     "answer": "In 1 hour the car goes 55 miles",
+     "check": ""
+    },
+    {
+     "problem": "Explain the point (1, 3) on the graph of cups of water for cups of rice.",
+     "child": "1 water for 3 rice",
+     "answer": "1 rice needs 3 water",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "keeps_the_total_for_one",
+   "about": "The unit rate belongs to 1, not to more",
+   "belief": "Goes to one but keeps the amount that was for all of them: (4, 10) becomes 10 for each",
+   "from": "picked by hand",
+   "newWorld": "Rubber Band",
+   "comesFrom": "6.RP.A.2-2",
+   "comesFromWhy": "Saying what one unit gets comes before finding that point on a graph.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A proportional graph goes through (4, 10). It shows cost in dollars for pounds. What is the unit rate?",
+     "child": "$10 per pound",
+     "answer": "$2.50 per pound",
+     "check": ""
+    },
+    {
+     "problem": "The line through (0, 0) and (6, 3) shows liters for tanks. How much is for one tank?",
+     "child": "3 liters",
+     "answer": "0.5 liters",
+     "check": ""
+    },
+    {
+     "problem": "A proportional line passes through (5, 20). Which point shows the unit rate: (1, ?)",
+     "child": "(1, 20)",
+     "answer": "(1, 4)",
+     "check": ""
+    },
+    {
+     "problem": "The point (3, 36) is on the graph of miles and gallons. How many miles per gallon?",
+     "child": "36",
+     "answer": "12",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "5.NBT.B.5-1": [
+  {
+   "id": "no_placeholder_zero",
+   "about": "The second row counts tens",
+   "belief": "Writes the second row as if the 2 in 26 were two ones, with no 0 at its end",
+   "from": "skill map",
+   "game": "magic-carpet-loom-the-second-row",
+   "comesFrom": "4.NBT.B.5-2",
+   "comesFromWhy": "In the area model the part for 20 is seen to be ten times the part for 2.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "347 x 26 = ?",
+     "child": "2,776",
+     "answer": "9,022",
+     "check": ""
+    },
+    {
+     "problem": "Multiply. 508 × 43",
+     "child": "3,556",
+     "answer": "21,844",
+     "check": "508 × 43 = 21,844"
+    },
+    {
+     "problem": "A school buys 35 boxes with 24 pens each. How many pens?",
+     "child": "210 pens",
+     "answer": "840",
+     "check": "35 × 24 = 840"
+    }
+   ]
+  },
+  {
+   "id": "carry_is_multiplied_too",
+   "about": "Multiply first, then add what was carried",
+   "belief": "Adds the carried ten to the next digit before multiplying, so it is multiplied as well: 47 × 6 is (4 + 4) × 6",
+   "from": "picked by hand",
+   "newWorld": "Dust Bunny Castle",
+   "comesFrom": "4.NBT.B.5-1",
+   "comesFromWhy": "With one digit below, every step shows where the carried tens came from.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "47 × 6 = ?",
+     "child": "482",
+     "answer": "282",
+     "check": ""
+    },
+    {
+     "problem": "Multiply. 326 x 4",
+     "child": "1,664",
+     "answer": "1,304",
+     "check": "326 × 4 = 1,304"
+    },
+    {
+     "problem": "36 × 24 = ?",
+     "child": "1024",
+     "answer": "864",
+     "check": ""
+    },
+    {
+     "problem": "A theater has 26 rows of 347 seats. How many seats are there?",
+     "child": "12,322",
+     "answer": "9,022",
+     "check": "347 × 26 = 9,022"
+    }
+   ]
+  }
+ ],
+ "5.NBT.B.5-2": [
+  {
+   "id": "off_by_a_power_of_ten",
+   "about": "A quick estimate shows if an answer can be right",
+   "belief": "Takes a product that is ten times too big or too small, because the digits look right",
+   "from": "skill map",
+   "game": "ballpark-out-of-the-park",
+   "comesFrom": "4.OA.A.3-3",
+   "comesFromWhy": "Asking if an answer makes sense starts with smaller numbers.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A student says 347 x 26 = 90,220. Estimate to check.",
+     "child": "Yes, it is right",
+     "answer": "No, about 350 x 25 or 300 x 30 = 9,000",
+     "check": ""
+    },
+    {
+     "problem": "Sam says 291 × 78 = 2,269. Does the answer make sense?",
+     "child": "yes",
+     "answer": "No, 300 × 80 = 24,000",
+     "check": ""
+    },
+    {
+     "problem": "Is 661 × 73 = 4,825 reasonable? Use an estimate.",
+     "child": "Yes it is",
+     "answer": "No, it is about 49,000",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "zero_of_the_product_used_up",
+   "about": "Count the zeros after the front digits are multiplied",
+   "belief": "6 × 5 = 30 has a zero already, and it is taken for one of the zeros of 600 and 50: 3,000",
+   "from": "picked by hand",
+   "newWorld": "Dust Bunny Castle",
+   "comesFrom": "3.NBT.A.3-1",
+   "comesFromWhy": "6 times 5 tens is 30 tens. The 0 of 30 is one zero, the tens bring another.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Estimate 612 x 48.",
+     "child": "3,000",
+     "answer": "About 600 x 50 = 30,000",
+     "check": ""
+    },
+    {
+     "problem": "About how much is 397 × 52?",
+     "child": "about 2,000",
+     "answer": "20,000",
+     "check": ""
+    },
+    {
+     "problem": "Round to estimate the product: 5,870 × 52",
+     "child": "30,000",
+     "answer": "300,000",
+     "check": "6,000 × 50 = 300,000"
+    }
+   ]
+  }
+ ]
+}

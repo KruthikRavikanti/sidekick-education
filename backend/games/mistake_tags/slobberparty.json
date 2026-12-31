@@ -1,0 +1,132 @@
+{
+ "K.CC.B.5-1": [
+  {
+   "id": "skips_one",
+   "about": "Give every thing in the row one number",
+   "belief": "Runs along the row faster than the numbers, so one thing gets no number",
+   "from": "picked by hand",
+   "game": "bug-picnic-big-picnic",
+   "seenIn": "answer",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "One touch and one number for each thing comes before counting a long row.",
+   "examples": [
+    {
+     "problem": "Count 16 dots in two rows of 8.",
+     "child": "15",
+     "answer": "16",
+     "check": ""
+    },
+    {
+     "problem": "Count the stars in the row. How many stars are there?",
+     "child": "11",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "There are two rows of ducks. How many ducks in all?",
+     "child": "13",
+     "answer": "14",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "goes_round_again",
+   "about": "In a circle, stop where you started",
+   "belief": "Does not remember where the count began in a circle and counts the first one again",
+   "from": "skill map",
+   "newWorld": "Slobber Party",
+   "seenIn": "answer",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "Each thing gets just one number. In a circle the first one looks like the next one.",
+   "examples": [
+    {
+     "problem": "Count 14 dots arranged in a circle.",
+     "child": "15",
+     "answer": "14",
+     "check": ""
+    },
+    {
+     "problem": "The beads are in a ring. How many beads are there?",
+     "child": "13",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "Children sit in a circle. Count the children.",
+     "child": "10",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "How many flowers are around the pond?",
+     "child": "18",
+     "answer": "17",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "K.CC.B.5-2": [
+  {
+   "id": "counts_a_loose_one_twice",
+   "about": "A thing that is counted is done",
+   "belief": "Forgets which of the scattered things are counted and gives one of them a second number",
+   "from": "skill map",
+   "game": "bug-picnic-one-treat-each",
+   "seenIn": "answer",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "One number for each thing in a row comes before one number for each thing in a mess.",
+   "examples": [
+    {
+     "problem": "Count 9 scattered coins.",
+     "child": "10",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "How many stars are there?",
+     "child": "7",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Buttons are spread out on the table. Count the buttons.",
+     "child": "9",
+     "answer": "8",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "misses_one",
+   "about": "Mark or move each thing when you count it",
+   "belief": "Does not move or mark what is counted, so one of the scattered things is never counted",
+   "from": "skill map",
+   "newWorld": "Slobber Party",
+   "seenIn": "answer",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "One number for each thing in a row comes before one number for each thing in a mess.",
+   "examples": [
+    {
+     "problem": "Count 10 scattered beads.",
+     "child": "9",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "How many stars are there?",
+     "child": "5",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Shells are spread out on the sand. How many shells do you see?",
+     "child": "6 shells",
+     "answer": "7 shells",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

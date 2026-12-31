@@ -1,0 +1,138 @@
+{
+ "1.NBT.C.4-1": [
+  {
+   "id": "adds_the_ones_to_the_tens",
+   "about": "The ones go with the ones",
+   "belief": "Adds the ones to the tens digit: 34 + 5 becomes 84",
+   "from": "skill map",
+   "game": "honey-hive-bring-the-bees-home",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The 3 in 34 has to mean three tens before 5 ones can find their place.",
+   "examples": [
+    {
+     "problem": "34 + 5 = ?",
+     "child": "84",
+     "answer": "39",
+     "check": ""
+    },
+    {
+     "problem": "Add. 62 + 3",
+     "child": "92",
+     "answer": "65",
+     "check": ""
+    },
+    {
+     "problem": "There are 21 ducks. 4 more come. How many ducks now?",
+     "child": "61",
+     "answer": "25",
+     "check": "21 + 4 = 25"
+    }
+   ]
+  },
+  {
+   "id": "every_digit_is_just_ones",
+   "about": "The 3 in 34 is three tens",
+   "belief": "Counts every digit as ones: 34 + 5 is 3 + 4 + 5 = 12",
+   "from": "picked by hand",
+   "newWorld": "Cheese Toes",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The 3 in 34 has to be worth 30, not 3.",
+   "examples": [
+    {
+     "problem": "34 + 5 = ?",
+     "child": "12",
+     "answer": "39",
+     "check": ""
+    },
+    {
+     "problem": "62 + 7 = __",
+     "child": "15",
+     "answer": "69",
+     "check": ""
+    },
+    {
+     "problem": "Add: 4 + 53",
+     "child": "12",
+     "answer": "57",
+     "check": ""
+    },
+    {
+     "problem": "Mia has 25 shells. She finds 3 more. How many shells does she have now?",
+     "child": "10",
+     "answer": "28",
+     "check": "25 + 3 = 28"
+    }
+   ]
+  }
+ ],
+ "1.NBT.C.4-2": [
+  {
+   "id": "tens_added_to_the_ones",
+   "about": "Tens go with the tens",
+   "belief": "Adds the tens as if they were ones: 34 + 20 becomes 36",
+   "from": "skill map",
+   "game": "hotel-elevator-add-the-tens",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-3",
+   "comesFromWhy": "20 has to be seen as 2 tens and no ones.",
+   "examples": [
+    {
+     "problem": "34 + 20 = ?",
+     "child": "36",
+     "answer": "54",
+     "check": ""
+    },
+    {
+     "problem": "45 + 30 = __",
+     "child": "48",
+     "answer": "75",
+     "check": ""
+    },
+    {
+     "problem": "Sam has 52 stickers and gets 40 more. How many now?",
+     "child": "56",
+     "answer": "92",
+     "check": "52 + 40 = 92"
+    }
+   ]
+  },
+  {
+   "id": "forgets_the_ones",
+   "about": "The ones are still there after adding tens",
+   "belief": "Adds only the tens and leaves the ones out: 34 + 20 becomes 50",
+   "from": "picked by hand",
+   "newWorld": "Cheese Toes",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "34 has to be seen as 30 and 4, and both parts stay in the sum.",
+   "examples": [
+    {
+     "problem": "34 + 20 = ?",
+     "child": "50",
+     "answer": "54",
+     "check": ""
+    },
+    {
+     "problem": "Add. 45 + 30",
+     "child": "70",
+     "answer": "75",
+     "check": ""
+    },
+    {
+     "problem": "30 + 28 = __",
+     "child": "50",
+     "answer": "58",
+     "check": ""
+    },
+    {
+     "problem": "There are 26 kids on the bus. 10 more get on. How many kids are on the bus?",
+     "child": "30",
+     "answer": "36",
+     "check": "26 + 10 = 36"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.C.4-1",
+  "title": "Cheese Toes: One Fish per Toe",
+  "emoji": "🐟",
+  "premise": "These monsters have toes that smell of cheese! A big one has ten toes, a tot has one. One fish cleans one toe.",
+  "idea": "34 toes hang in the pool: three big monsters with ten toes each and four tots with one toe each. Five more tots hop in. The child sweeps fish out of the brook, swarms of ten or single ones, until there is one for each toe. A child who adds 3 + 4 + 5 sends 12 fish, one for each guest: nine toes of every big one stay cheese, and mice come with a fork. So the 3 in 34 is seen as three tens.",
+  "author": "Claude (shell)",
+  "shell": "cheesetoes",
+  "mistake": "every_digit_is_just_ones"
+}

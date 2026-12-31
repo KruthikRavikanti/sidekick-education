@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.C.4-2",
+  "title": "Cheese Toes: The Raft with Holes",
+  "emoji": "🛟",
+  "premise": "Everybody hangs their toes through the raft. A big one needs ten holes, a tot needs one.",
+  "idea": "34 toes want a ride and 20 more come. The child pulls an air raft open with a finger: every row has ten holes, and one row down is always ten more while the ones stay the same. A big monster fills a row, a tot fills one hole. A child who adds the tens and forgets the ones opens 50 holes: the big ones sail off and four tots float after them on a slice of cheese. Too many holes and every empty one is a fountain.",
+  "author": "Claude (shell)",
+  "shell": "cheesetoes",
+  "mistake": "forgets_the_ones"
+}

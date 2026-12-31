@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.G.A.1-1",
+  "title": "Endless Otto: No End in Sight",
+  "emoji": "🐶",
+  "premise": "Otto is a very long dog. Tickle his nose, and he sneezes himself out of the picture!",
+  "idea": "Every sausage dog lies through some points and wears a tag: line, ray or segment. The child tickles a nose or a bottom, and that end shoots out of the picture forever, or puts a biscuit on a point to call an end back. Then two mice on roller skates look for the ends. However long the child stretches a dog, the mouse still bumps into a nose, and from a real line it only sends postcards: still dog.",
+  "author": "Claude (shell)",
+  "shell": "endlessotto",
+  "mistake": "a_line_has_two_ends"
+}

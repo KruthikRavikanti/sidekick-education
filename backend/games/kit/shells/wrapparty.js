@@ -186,7 +186,7 @@
       tween(X, 700 + B * 90, function (k) { if (me !== run) return; eaten = B * k; turn = t0 - eaten * 0.900; var n = Math.floor(eaten); if (n !== beat) { beat = n; if (n % 2) sound('tick'); } if (flop && eaten > A) { mood = 'wow'; mm = 'wow'; sink = Math.pow((eaten - A) / (B - A), 1.300) * 62; if (n % 3 === 0) fx.boom(st, 'dust', HX, FY, { n: 5, size: 1.300 }); } paint(); }, function () { if (me !== run) return; turn = 0; ph = 'done'; if (!flop) { mood = ''; mm = 'yay'; } paint(); then(flop, A, B); });
     };
     return { draw: paint,
-      point: function () { if (!X.help) return X.teach >= 2 && !d.moved ? [50, 118] : null; var A = sum(d.a), B = sum(d.b), at = function (v) { var sp = st.sprites['n' + r.rolls.indexOf(v)]; return sp ? [sp.x + 3, sp.y + 6] : null; }; return A < r.A ? at(r.on[Math.min(d.a.length, r.on.length - 1)]) : A === r.A && B < r.B ? at(r.off[Math.min(d.b.length, r.off.length - 1)]) : A === r.A && B === r.B && d.m !== r.m ? at(r.m) : A > r.A || B > r.B ? [12, 117] : null; },
+      point: function () { if (ph !== 'wait') return null; if (!X.help) return X.teach >= 2 && !d.moved ? [50, 118] : null; var A = sum(d.a), B = sum(d.b), at = function (v) { var sp = st.sprites['n' + r.rolls.indexOf(v)]; return sp ? [sp.x + 3, sp.y + 6] : null; }; return A < r.A ? at(r.on[Math.min(d.a.length, r.on.length - 1)]) : A === r.A && B < r.B ? at(r.off[Math.min(d.b.length, r.off.length - 1)]) : A === r.A && B === r.B && d.m !== r.m ? at(r.m) : A > r.A || B > r.B ? [12, 117] : null; },
       miss: function () {
         show(function (flop, A, B) { if (flop) { sound('no'); fx.shake(st, 1.500); X.say('Only ' + A + ' on, and ' + B + ' to eat? She drilled right through the floor!'); } else { mood = 'wow'; if (d.m > 1) out = 1; X.say('Burp! ' + (d.m > 1 ? d.m + ' dancers in ' : '') + papyrus({ a: d.a, b: d.b, m: 1 }) + '. That is not on the card.'); } paint(); });
         X.later(7600, function () { home(); X.say(X.askFor()); });
@@ -245,7 +245,7 @@
       }
     }
     return { draw: paint,
-      point: function () { if (!X.help) return X.teach >= 2 && !d.moved ? [MX + MW / 2, 80] : null; var i; for (i = 0; i < n; i++) if (!!d.on[i] !== (r.on.indexOf(i) >= 0)) return [panes[i][0] + panes[i][1] / 2 + 2, 76]; return d.f === r.f ? null : [SX(r.f) + 2, RY + 4]; },
+      point: function () { if (ph !== 'wait') return null; if (!X.help) return X.teach >= 2 && !d.moved ? [MX + MW / 2, 80] : null; var i; for (i = 0; i < n; i++) if (!!d.on[i] !== (r.on.indexOf(i) >= 0)) return [panes[i][0] + panes[i][1] / 2 + 2, 76]; return d.f === r.f ? null : [SX(r.f) + 2, RY + 4]; },
       miss: function () {
         run += 1; ph = 'out'; mood = 'wow'; sound('no'); fx.flash(st, '#ffffff'); fx.shake(st, 1.200); var up = d.f > 0, a = [], b = []; r.v.forEach(function (v, i) { (d.on[i] && d.f ? a : b).push(NAME[r.who[i]]); });
         X.say(KIND.mirror.trap(r, d) && !r.one ? cap(list(a)) + (up ? (a.length > 1 ? ' are giants now. ' : ' is a giant now. ') : (a.length > 1 ? ' fit in a pocket. ' : ' fits in a pocket. ')) + cap(list(b)) + (b.length > 1 ? ' are' : ' is') + ' just as before!' : r.one && sum(d.on) === n ? 'Everybody changed! Did the card say that?' : 'Hm. The card says ' + r.text + '.');

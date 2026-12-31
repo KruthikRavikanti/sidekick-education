@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.CC.B.5-2",
+  "title": "Slobber Party: Shake, Mop!",
+  "emoji": "🐶",
+  "premise": "Mop is full of mud and wants to shake. Quick, one umbrella for everybody on the lawn!",
+  "idea": "Up to ten guests lie all over the lawn and Mop, who is full of mud, is about to shake himself. The child taps each guest over to a log while counting, or puts a flower on the ones who are asleep and cannot be moved, then sweeps open one umbrella for each. Mud flies. The one who was missed is a ball of mud with two blinking eyes; with an umbrella too many, Mop himself floats away. Moving or marking what is counted is what keeps everybody clean.",
+  "author": "Claude (shell)",
+  "shell": "slobberparty",
+  "mistake": "misses_one"
+}

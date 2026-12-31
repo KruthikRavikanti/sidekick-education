@@ -1218,6 +1218,109 @@
    }
   }
  },
+ "cheesetoes": {
+  "name": "Cheese Toes",
+  "oneLine": "Monsters with cheese toes: ten on a big one, one on a tot. One fish or one raft hole for each toe.",
+  "actions": [
+   "swipe",
+   "slide",
+   "add-one",
+   "group"
+  ],
+  "models": [
+   "place-value",
+   "counters",
+   "hundred-grid"
+  ],
+  "topics": [
+   "addition",
+   "place-value"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "river-pond",
+   "mountain"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "big monster",
+   "tot",
+   "fish",
+   "mouse"
+  ],
+  "things": [
+   "toe",
+   "swarm of ten fish",
+   "pool",
+   "brook",
+   "air raft",
+   "hut",
+   "slice of cheese"
+  ],
+  "shows": "The 3 in 34 is three big monsters with ten toes each, so ones and tens stay apart.",
+  "bestFor": "adding ones or whole tens to a two-digit number",
+  "notFor": "sums that make a new ten, taking away, sums over 80",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "fish": {
+    "does": "Sweep swarms of ten and single fish into a pool until every toe has one: 34 toes and 5 more.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "steam"
+    ],
+    "actions": [
+     "swipe",
+     "group"
+    ],
+    "models": [
+     "place-value",
+     "counters"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "raft": {
+    "does": "Pull an air raft open, ten holes in a row, until all toes of two groups fit: 34 and 20.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "huts"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "hundred-grid",
+     "place-value"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "chipmunkcheeks": {
   "name": "Chipmunk Cheeks",
   "oneLine": "A chipmunk with very full cheeks: slide the roof hatch as wide as both cheeks, or act a story out for sleepy Grandpa.",
@@ -1755,6 +1858,111 @@
    }
   }
  },
+ "dustcastle": {
+  "name": "Dust Bunny Castle",
+  "oneLine": "A vampire who never dusts lets lightning copy his dust bunnies, column by column, until every bed is full.",
+  "actions": [
+   "drag",
+   "write",
+   "slide",
+   "build"
+  ],
+  "models": [
+   "array",
+   "place-value",
+   "equation",
+   "area-model"
+  ],
+  "topics": [
+   "multiplication",
+   "place-value",
+   "rounding-estimating",
+   "word-problems"
+  ],
+  "numbers": [
+   "to-1000",
+   "large"
+  ],
+  "places": [
+   "castle-magic",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Count Fluff the vampire",
+   "dust bunny"
+  ],
+  "things": [
+   "castle",
+   "glass dome",
+   "lever",
+   "rug",
+   "printer",
+   "scissors",
+   "bunny"
+  ],
+  "shows": "What was carried was multiplied one column ago, and a window of 100 by 10 shows how big a product is.",
+  "bestFor": "the standard multiplication algorithm with carrying, and estimates that check a product",
+  "notFor": "decimals, digits 0 or 1 below, factors over 999 in the algorithm",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "zap": {
+    "does": "Zap a digit into rows, hang up the number, and carry the late tens to the rug or under the dome.",
+    "keys": [
+     "a",
+     "b",
+     "give"
+    ],
+    "actions": [
+     "drag",
+     "write"
+    ],
+    "models": [
+     "array",
+     "place-value",
+     "equation"
+    ],
+    "topics": [
+     "multiplication",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   },
+   "rooms": {
+    "does": "Pull a castle as wide and high as the round numbers, then cut a tape of digits where the product makes sense.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "area-model",
+     "place-value"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "multiplication"
+    ],
+    "numbers": [
+     "large"
+    ]
+   }
+  }
+ },
  "echocave": {
   "name": "Echo Cave",
   "oneLine": "Pick a tool for the story: a horn calls whole groups of bats, a rope one, a lamp sends one off.",
@@ -1931,9 +2139,104 @@
    }
   }
  },
+ "endlessotto": {
+  "name": "Endless Otto",
+  "oneLine": "Tickle sausage dogs until they run off forever or stop at a biscuit, or open the corner that two of them make.",
+  "actions": [
+   "tap-each",
+   "turn",
+   "slide"
+  ],
+  "models": [
+   "flat-shape",
+   "angle"
+  ],
+  "topics": [
+   "shapes",
+   "angles"
+  ],
+  "numbers": [
+   "degrees"
+  ],
+  "places": [
+   "animals",
+   "farm-garden"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Otto the sausage dog",
+   "Pepper",
+   "Biscotti",
+   "mice on roller skates"
+  ],
+  "things": [
+   "sausage dog",
+   "dog biscuit",
+   "postcard",
+   "cake box",
+   "colored fan",
+   "pizza slice"
+  ],
+  "shows": "A line has no ends, and an angle is how wide it opens, not how long its sides are.",
+  "bestFor": "lines, rays and segments by their ends, and acute, right and obtuse angles",
+  "notFor": "angle sums, protractor readings, parallel lines, more than three figures",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "dogs": {
+    "does": "Give every dog the ends his tag asks for: none for a line, one for a ray, two for a segment.",
+    "keys": [
+     "kind",
+     "dogs"
+    ],
+    "actions": [
+     "tap-each",
+     "slide"
+    ],
+    "models": [
+     "flat-shape"
+    ],
+    "topics": [
+     "shapes"
+    ],
+    "numbers": [
+     "none"
+    ]
+   },
+   "corner": {
+    "does": "Turn two dogs around their noses until the angle is acute, right, obtuse, wider than another or the same.",
+    "keys": [
+     "kind",
+     "make",
+     "angle",
+     "size",
+     "model"
+    ],
+    "actions": [
+     "turn",
+     "slide"
+    ],
+    "models": [
+     "angle"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   }
+  }
+ },
  "faintpins": {
   "name": "Fainting Pins",
-  "oneLine": "Bowling pins who love to faint put on a show, and the child works out who still stands and who takes a bow.",
+  "oneLine": "Bowling pins who love to faint put on a show, and the child works out who stands and who bows.",
   "actions": [
    "slide",
    "tap-each",
@@ -5334,6 +5637,115 @@
    }
   }
  },
+ "rubberband": {
+  "name": "Rubber Band",
+  "oneLine": "A boy band shares one very long elastic sweater: one pull brings every singer to a spotlight, or pigeons take the solos.",
+  "actions": [
+   "slide",
+   "drag",
+   "aim"
+  ],
+  "models": [
+   "number-line",
+   "table",
+   "coordinate-grid"
+  ],
+  "topics": [
+   "proportions",
+   "ratios-rates",
+   "linear-relationships",
+   "coordinate-plane"
+  ],
+  "numbers": [
+   "to-20",
+   "decimals"
+  ],
+  "places": [
+   "music-stage"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "four singers in one sweater",
+   "a pigeon",
+   "the tour manager"
+  ],
+  "things": [
+   "sweater",
+   "spotlight",
+   "nail",
+   "stage",
+   "pocket",
+   "taco",
+   "graph",
+   "microphone"
+  ],
+  "shows": "A stretch from 0 multiplies every place by the same number. Carrying the sweater adds, and then the pairs are not proportional.",
+  "bestFor": "telling proportional tables and graphs from others, and reading (1, r)",
+  "notFor": "y over 24, curves, negative numbers, stretches over 6",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "stretch": {
+    "does": "Put the left end of the sweater at 0 or elsewhere and pull the right end until every x lands on its y.",
+    "keys": [
+     "kind",
+     "x",
+     "y",
+     "as"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line",
+     "table",
+     "coordinate-grid"
+    ],
+    "topics": [
+     "proportions",
+     "linear-relationships",
+     "ratios-rates"
+    ],
+    "numbers": [
+     "to-20",
+     "decimals"
+    ]
+   },
+   "pocket": {
+    "does": "Drag a dot on a graph from many singers to what one gets, (1, r), or to nobody, (0, 0).",
+    "keys": [
+     "kind",
+     "dot",
+     "want",
+     "food"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "coordinate-grid",
+     "equal-groups"
+    ],
+    "topics": [
+     "ratios-rates",
+     "proportions",
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-20",
+     "decimals"
+    ]
+   }
+  }
+ },
  "sardinestation": {
   "name": "Sardine Station",
   "oneLine": "Otto the octopus runs a subway for sardines where every car is a tin, and a pufferfish puffs up as a 0.",
@@ -5544,6 +5956,144 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "slobberparty": {
+  "name": "Slobber Party",
+  "oneLine": "Mop the dog licks every guest once: count the ring from the hat, or open one umbrella for each before he shakes.",
+  "actions": [
+   "add-one",
+   "tap-each",
+   "slide"
+  ],
+  "models": [
+   "counters",
+   "ten-frame"
+  ],
+  "topics": [
+   "counting"
+  ],
+  "numbers": [
+   "to-20",
+   "to-10"
+  ],
+  "places": [
+   "home",
+   "party"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "big shaggy dog",
+   "round baby animals"
+  ],
+  "things": [
+   "silly hat",
+   "dog biscuit",
+   "long tongue",
+   "umbrella",
+   "log",
+   "flower",
+   "mud"
+  ],
+  "shows": "Mark the one you count first or every one you counted, so each thing gets exactly one number.",
+  "bestFor": "counting things in a circle, in two rows or scattered about",
+  "notFor": "more than 20 things, more than 10 scattered things, adding or comparing",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "ring": {
+    "does": "Put a hat on the first guest in a ring and shake out one biscuit for each.",
+    "keys": [
+     "job",
+     "n",
+     "who"
+    ],
+    "actions": [
+     "add-one"
+    ],
+    "models": [
+     "counters",
+     "ten-frame"
+    ],
+    "topics": [
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "rows": {
+    "does": "Count two rows of guests at a long table and shake out one biscuit for each.",
+    "keys": [
+     "job",
+     "n",
+     "who"
+    ],
+    "actions": [
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "counters"
+    ],
+    "topics": [
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "lawn": {
+    "does": "Tap scattered guests over to a log while counting, then open one umbrella for each.",
+    "keys": [
+     "job",
+     "n",
+     "who",
+     "seed"
+    ],
+    "actions": [
+     "tap-each",
+     "slide"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "nap": {
+    "does": "Put a flower on each sleeping guest while counting, then open one umbrella for each.",
+    "keys": [
+     "job",
+     "n",
+     "who",
+     "seed"
+    ],
+    "actions": [
+     "tap-each",
+     "slide"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
     ]
    }
   }
@@ -6923,7 +7473,7 @@
   ],
   "shows": "Shapes that join make a new shape, and a solid is more than what its front looks like.",
   "bestFor": "putting flat shapes together and naming the solids in a tower",
-  "notFor": "spheres, more than 3 slices to pull for, towers over 3 solids, area in numbers",
+  "notFor": "spheres, more than 3 slices to pull for, towers over 3 solids, area",
   "swap": {
    "numbers": true,
    "story": true,

@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.RP.A.2-1",
+  "title": "Rubber Band: One Pull for All",
+  "emoji": "🎤",
+  "premise": "One very long sweater for the whole band. Stretch it until every singer stands in a spotlight.",
+  "idea": "A boy band shares one elastic sweater. A table says in which hole each singer sits (x) and where his spotlight is (y). The child puts the left end on the nail at 0 or carries it somewhere else, and pulls the right end. A pull multiplies every place by the same number, so with 1, 2, 4 and 3, 6, 12 one pull from 0 brings everybody into the light: proportional. Whoever looks for the same amount added carries the whole sweater 2 over, only the first singer is lit, and pigeons take the other solos. In two rounds the pairs are not proportional, and the end really has to leave 0.",
+  "author": "Claude (shell)",
+  "shell": "rubberband",
+  "mistake": "same_amount_added_is_proportional"
+}

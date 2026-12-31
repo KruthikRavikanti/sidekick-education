@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.G.A.1-2",
+  "title": "Endless Otto: Nose to Nose",
+  "emoji": "🍰",
+  "premise": "Two sausage dogs lie nose to nose and make a corner. Turn them until the guest fits in.",
+  "idea": "Two sausage dogs lie nose to nose, so their backs make an angle. Pulling a tail around opens or closes it, pulling it outward only makes the dogs longer. A square cake box slides into the corner and shows if the angle is acute, right or obtuse. Tiny dogs can have a wider angle than big dogs, and one colored fan laid over the other shows it.",
+  "author": "Claude (shell)",
+  "shell": "endlessotto",
+  "mistake": "longer_sides_bigger_angle"
+}

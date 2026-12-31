@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.CC.B.5-1",
+  "title": "Slobber Party: Lick All Round",
+  "emoji": "🐶",
+  "premise": "Mop the dog loves his guests. Everybody gets one lick! How many biscuits does he need?",
+  "idea": "Sleepover guests sit in a ring round Mop, a huge shaggy dog, or in two rows at a long table. One biscuit is one lick. The child puts a silly hat on the guest to count first, goes round and shakes out one biscuit for each. Then Mop's long tongue does exactly that many licks. A child who counts on past the start gives one too many: the tongue comes back to the hat, licks that guest again, and its hair stands up like a hedgehog. With too few, somebody still waits. Marking the start is the strategy that wins.",
+  "author": "Claude (shell)",
+  "shell": "slobberparty",
+  "mistake": "goes_round_again"
+}
