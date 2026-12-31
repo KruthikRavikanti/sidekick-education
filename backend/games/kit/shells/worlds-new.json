@@ -11747,7 +11747,8 @@
      "kind",
      "goods",
      "have",
-     "part"
+     "part",
+     "dec"
     ],
     "actions": [
      "slide",
