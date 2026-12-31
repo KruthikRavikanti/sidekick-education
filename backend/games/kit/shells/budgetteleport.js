@@ -102,7 +102,7 @@
           s += tag(x + 2.600, 53, 12.400, 8.600, gone ? '#6b7686' : YEL) + D.line(x + 8.800, 54.500, x + 8.800, 60.200, YEL, 0.500, 'stroke-dasharray="1 .8"') + D.poly([[x + 7.800, 55], [x + 7.800, 59.600], [x + 4.600, 59.600]], YEL) + D.poly([[x + 9.800, 55], [x + 9.800, 59.600], [x + 13, 59.600]], 'none', 'stroke="' + YEL + '" stroke-width=".6"');
           s += D.rect(x0 + 1, 91, W - 2, 9, gone ? WARN : '#2b3340', 1.600, 'stroke="' + (gone ? WARN : '#8a95a6') + '" stroke-width=".6"') + K.txt(x, 97, gone ? 'Let him stay' : 'Send back', 4, gone ? INK : T.ink);
           if (help && !gone) s += [0, 1].map(function (k) { return K.txt(x0 + W - 1.600, (k ? 86.800 : 50.300), (k ? a : b)[0] + ' by ' + (k ? a : b)[1], 3, CYAN, 'end'); }).join('');
-        } else if (done) s += tag(x - 14, 91, 28, 9, good ? T.good : WARN) + K.txt(x, 97.100, good ? (q.s ? 'not him' : 'CONGRUENT') : gone ? 'was the same!' : q.s ? 'stuck in door' : 'does not fit', q.s || !good ? 3.700 : 4, good ? T.good : WARN);
+        } else if (done) s += tag(x - 14, 91, 28, 9, good ? T.good : WARN) + K.txt(x, 97.100, good ? (q.s ? 'not him' : 'CONGRUENT') : gone ? 'it was him!' : q.s ? 'stuck!' : 'does not fit', q.s || !good ? 3.700 : 4, good ? T.good : WARN);
       }
       // everybody who got in walks to the exit
       var L = X.memo.crowd || []; s += D.rect(0, 112.600, 100, 0.600, YEL, 0, 'opacity=".5"'); if (!L.length && hall) s += K.txt(50, 109.500, 'EXIT', 4, 'rgba(255,212,59,.55)'); L.slice(-7).forEach(function (q, k) { var h = dims(q[0]); s += guy(q[0], 8 + k * 13.500, 112.400 - h[1] * 0.950, 1.900, { w: 0.400 }) + D.pic(X.pick(), 13.300 + k * 13.500, 110, 4.600); });

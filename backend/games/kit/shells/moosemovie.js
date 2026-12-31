@@ -155,7 +155,7 @@
       var go = function (ms, name, then) { var me = run += 1; ph = name; k = 0; fresh = -1; tween(X, ms, function (v) { if (me !== run) return; k = v; paint(); }, function () { if (me === run && then) then(me); }); };
       return { draw: paint,
         point: function () { if (X.help) return d.b < r.ans ? [76, 122] : d.b > r.ans ? [28, 122] : null; return X.teach >= 1 && !d.moved ? [76, 122] : null; },
-        miss: function () { var b = d.b; sound('toot'); go(2300, 'in', function () { sound('no'); if (b > r.ans) { X.say((b - r.ans === 1 ? 'One empty board' : b - r.ans + ' empty boards') + '! The ducks take them.'); go(2200, 'ducks'); for (var i = 0; i < 4; i++) X.sk.after(300 + i * 260, function () { sound('toot'); }); } else { X.say(r.ans - b + ' moose have no board. Wait for us!'); go(2200, 'left'); } }); X.later(6400, function () { stop(); X.say(X.askFor()); }); },
+        miss: function () { var b = d.b; sound('toot'); go(2300, 'in', function () { sound('no'); if (b > r.ans) { X.say(b - r.ans === 1 ? 'One empty board! A duck takes it.' : b - r.ans + ' empty boards! The ducks take them.'); go(2200, 'ducks'); for (var i = 0; i < 4; i++) X.sk.after(300 + i * 260, function () { sound('toot'); }); } else { X.say(r.ans - b === 1 ? 'One moose has no board. Wait for me!' : r.ans - b + ' moose have no board. Wait for us!'); go(2200, 'left'); } }); X.later(6400, function () { stop(); X.say(X.askFor()); }); },
         win: function () { sound('toot'); go(2300, 'in', function () { fx.boom(st, 'confetti', 50, 70, { n: 40 }); X.say('Everybody is in. Off to the movie!'); go(2600, 'go'); }); if (X.solo && !X.demo) X.sk.after(2600, function () { fx.finale(X, ['#ffd23f', '#ff86b4', '#8fe3ff']); }); } };
     }
   };

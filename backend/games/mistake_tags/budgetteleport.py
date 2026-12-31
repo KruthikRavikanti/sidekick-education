@@ -15,7 +15,8 @@ def _names(text):
 @rule('turns_when_it_needs_a_flip')
 def _(w):
     key, said = _names(w.answer.casefold()), _names(w.words)
-    if re.search(r'\bnot\b|\bor\b|n\'t\b', w.words): return False
+    # a half turn is also a flip over a point, or two flips one after the other: that is right, so nothing is said
+    if re.search(r'\bnot\b|\bor\b|n\'t\b|origin|\bpoint\b|\btwo\b|\btwice\b|\bboth\b|\bthen\b|\band\b', w.words): return False
     return (key, said) in (({'flip'}, {'turn'}), ({'turn'}, {'flip'}))
 
 

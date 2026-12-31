@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.G.A.4-1",
+  "title": "Camp Soggy Bottom: Mind the Back",
+  "emoji": "⛺",
+  "premise": "Pull cloth out of a flat floor until it can fold up into a tent. Leave no door for the cow.",
+  "idea": "A photo shows a tent from the front, and its floor lies flat on the grass. The child pulls panels of cloth out of the edges: each edge gives the side that really belongs there. Then the net folds up in true 3D and the tent turns around. Any right net wins, also the odd ones. The photo never shows the back, so whoever stops too early gets one end for a prism that needs two, or five sides for a box, and at 3 a.m. a cow walks in from behind the photo. Two panels that fold onto the same side show as well.",
+  "author": "Claude (shell)",
+  "shell": "soggybottom",
+  "mistake": "net_without_the_hidden_side"
+}

@@ -3,7 +3,7 @@
   "title": "Nesting Grannies: Pop or Pack",
   "emoji": "🫖",
   "premise": "Big grannies go in, little grannies come out. Someone lost numbers from the guest list!",
-  "idea": "The rule × 3 is a house where every granny who goes in pops into 3 smaller ones who come out. A number under in still has to pop, a number under out has popped already, so the child chooses to pop the crowd open or to pack it up again and then does it by hand, granny by granny. Whoever mixes up in and out pops the 12 who came out, writes 36 under in, and the house bursts with 108 grannies.",
+  "idea": "The rule × 3 is a house where every granny who goes in pops into 3 smaller ones who come out. One number of the table is missing, and the child makes it with buses of 10 and scooters of 1: grannies who drive to the door, or rides home for the ones who come out. Then the bell rings and the house plays the child's own number for real. Whoever mixes up in and out sends 36 in for the 12 who came out: 108 hop out, the roof flies off and the rest sits down on the mailman.",
   "author": "Claude (shell)",
   "shell": "nestinggrannies",
   "mistake": "input_output_swapped"

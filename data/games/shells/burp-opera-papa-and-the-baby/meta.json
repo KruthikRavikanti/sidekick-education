@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.A.1-2",
+  "title": "Burp Opera: Papa and the Baby",
+  "emoji": "🥤",
+  "premise": "Baby toad sings with Papa tonight. Fill him with soda until he burps {1/10} as loud!",
+  "idea": "Papa toad burps 0.6 and the baby must burp 1/10 as loud. The child pulls soda bubbles worth 1, 0.1, 0.01 and 0.001 up four straws. A child who takes 1/10 of it for 0.1 less fills in 0.5: then the baby's nine brothers join in, ten babies burp 5, and Papa flies out of his polka dot pants. With 0.06 ten babies are just as loud as Papa and the two clouds meet in the middle. At the end Grandpa sings too, and the baby is 1/10 of 1/10.",
+  "author": "Claude (shell)",
+  "shell": "burpopera",
+  "mistake": "a_tenth_less"
+}

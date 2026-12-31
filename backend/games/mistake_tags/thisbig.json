@@ -1,0 +1,162 @@
+{
+ "2.MD.A.3-1": [
+  {
+   "id": "has_no_sense_of_unit_sizes",
+   "about": "How big an inch, a foot and a meter are",
+   "belief": "Knows the words but not the sizes, so a paper clip may be 1 foot long",
+   "from": "skill map",
+   "game": "the-giants-shoe-shop-made-to-size",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "The sizes of the units are learned right here, with things a child knows.",
+   "examples": [
+    {
+     "problem": "About how long is a paper clip: 1 inch or 1 foot?",
+     "child": "1 foot",
+     "answer": "1 inch",
+     "check": ""
+    },
+    {
+     "problem": "About how tall is a door: 2 meters or 2 centimeters?",
+     "child": "2 centimeters",
+     "answer": "2 meters",
+     "check": ""
+    },
+    {
+     "problem": "A guitar is about 1 inch, 1 foot or 1 yard long. Which one?",
+     "child": "1 foot",
+     "answer": "1 yard",
+     "check": ""
+    },
+    {
+     "problem": "Pick the best unit size for the width of a finger: 1 centimeter or 1 meter.",
+     "child": "1 meter",
+     "answer": "1 centimeter",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "bigger_number_is_longer",
+   "about": "Look at the unit, not only the number",
+   "belief": "Compares 9 and 2 and forgets inches and feet, so 9 inches beats 2 feet",
+   "from": "picked by hand",
+   "newWorld": "THIS Big",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.A.2-2",
+   "comesFromWhy": "A small unit gives a big number, so the number alone cannot say what is longer.",
+   "examples": [
+    {
+     "problem": "Which is longer, 9 inches or 2 feet?",
+     "child": "9 inches",
+     "answer": "2 feet",
+     "check": ""
+    },
+    {
+     "problem": "Mia's ribbon is 3 feet long. Leo's ribbon is 20 inches long. Whose ribbon is longer?",
+     "child": "Leo",
+     "answer": "Mia",
+     "check": ""
+    },
+    {
+     "problem": "Write < or >. 40 cm __ 1 m",
+     "child": ">",
+     "answer": "<",
+     "check": ""
+    },
+    {
+     "problem": "Is a 10 inch stick longer than a 2 foot stick?",
+     "child": "yes",
+     "answer": "no",
+     "check": ""
+    },
+    {
+     "problem": "Circle the longest: 30 centimeters, 1 meter, 6 centimeters.",
+     "child": "30 centimeters",
+     "answer": "1 meter",
+     "check": ""
+    },
+    {
+     "problem": "Which is shorter: 2 feet or 8 inches?",
+     "child": "2 feet",
+     "answer": "8 inches",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.MD.A.3-2": [
+  {
+   "id": "estimates_far_off",
+   "about": "Is that guess about right?",
+   "belief": "Says any number with any unit and does not hold it against the real thing",
+   "from": "skill map",
+   "game": "the-giants-shoe-shop-let-the-tape-fly",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.A.3-1",
+   "comesFromWhy": "A guess needs a picture in the head of one inch, one foot and one meter.",
+   "examples": [
+    {
+     "problem": "About how long is a new pencil: 7 inches, 7 feet, or 70 inches?",
+     "child": "7 feet",
+     "answer": "7 inches",
+     "check": ""
+    },
+    {
+     "problem": "About how wide is your hand: 8 centimeters or 8 meters?",
+     "child": "8 meters",
+     "answer": "8 centimeters",
+     "check": ""
+    },
+    {
+     "problem": "Estimate the length of a bed.",
+     "child": "30 feet",
+     "answer": "6 feet",
+     "check": ""
+    },
+    {
+     "problem": "What is the best guess for the height of a door: 7 inches, 7 feet or 70 feet?",
+     "child": "70 feet",
+     "answer": "7 feet",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "measures_the_picture",
+   "about": "Think of the real thing, not the picture",
+   "belief": "Gives the length of the drawing or photo, so a couch is 3 inches long",
+   "from": "picked by hand",
+   "newWorld": "THIS Big",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.A.3-1",
+   "comesFromWhy": "With real things as benchmarks, 3 inches would be a button or two, never a couch.",
+   "examples": [
+    {
+     "problem": "In the picture the couch is 3 inches long. About how long is a real couch?",
+     "child": "3 inches",
+     "answer": "6 feet",
+     "check": ""
+    },
+    {
+     "problem": "A car is drawn 5 cm long on the worksheet. About how long is a real car: 5 cm or 4 meters?",
+     "child": "5 cm",
+     "answer": "4 meters",
+     "check": ""
+    },
+    {
+     "problem": "On a poster a crayon is 3 feet long. Estimate the length of a real crayon.",
+     "child": "3 feet",
+     "answer": "3 inches",
+     "check": ""
+    },
+    {
+     "problem": "Sam's photo shows a bus that is 4 inches long. How long is the bus really, about?",
+     "child": "4 inches",
+     "answer": "40 feet",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

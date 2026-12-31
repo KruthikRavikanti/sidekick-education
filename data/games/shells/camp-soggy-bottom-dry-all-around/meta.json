@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.G.A.4-2",
+  "title": "Camp Soggy Bottom: Dry All Around",
+  "emoji": "🌧️",
+  "premise": "The storm comes from every side. Roll out just enough cloth to keep the whole tent dry.",
+  "idea": "A bare tent frame with its lengths stands in the field, and the child can spin it with a finger to see the back. The cloth is rolled out on a mat, ten square meters in a row. Then it is sewn on, side after side, first the ones he sees from the front. With 16 for a tent of 3 by 2 by 2 it looks perfect from the front, until it turns around: the back, the left side and the floor are bare, and there he lies in the rain in his pajamas. All six sides need 32. After a miss the tent lies flat as a net, with the size of every side on it.",
+  "author": "Claude (shell)",
+  "shell": "soggybottom",
+  "mistake": "only_the_sides_in_the_picture"
+}

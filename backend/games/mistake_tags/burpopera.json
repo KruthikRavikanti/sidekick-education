@@ -1,0 +1,138 @@
+{
+ "5.NBT.A.1-1": [
+  {
+   "id": "stops_at_the_decimal_point",
+   "about": "Ten times goes on past the decimal point",
+   "belief": "Thinks the ten times rule is only for whole numbers, so on both sides of the point the same digit is worth the same",
+   "from": "skill map",
+   "game": "grow-lab-across-the-point",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.C.6-1",
+   "comesFromWhy": "A digit after the point is a number of tenths, and ten tenths make one whole.",
+   "examples": [
+    {
+     "problem": "In 5.5, the first 5 is how many times the second 5?",
+     "child": "the same",
+     "answer": "10 times",
+     "check": ""
+    },
+    {
+     "problem": "The 4 in 4 is how many times the value of the 4 in 0.4?",
+     "child": "1",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "How many times as much is the 7 in 7.2 worth as the 7 in 0.7?",
+     "child": "They are the same",
+     "answer": "10 times",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "always_ten_times",
+   "about": "Two places apart is ten times ten",
+   "belief": "Says ten times for the same digit in any two places and does not count how many places lie from one to the other",
+   "from": "picked by hand",
+   "newWorld": "Burp Opera",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.A.1-1",
+   "comesFromWhy": "One place to the left is ten times as much. Each further place is ten times that again.",
+   "examples": [
+    {
+     "problem": "The 4 in 4,000 is how many times the value of the 4 in 40?",
+     "child": "10",
+     "answer": "100",
+     "check": ""
+    },
+    {
+     "problem": "In 7.07, the first 7 is how many times the second 7?",
+     "child": "10 times",
+     "answer": "100 times",
+     "check": ""
+    },
+    {
+     "problem": "How many times as much is the 6 in 600 worth as the 6 in 0.6?",
+     "child": "10",
+     "answer": "1,000",
+     "check": ""
+    },
+    {
+     "problem": "The value of the 3 in 35 is how many times the value of the 3 in 0.32?",
+     "child": "10",
+     "answer": "100",
+     "check": "30 ÷ 0.3 = 100"
+    }
+   ]
+  }
+ ],
+ "5.NBT.A.1-2": [
+  {
+   "id": "tenths_seem_bigger",
+   "about": "One place to the right is worth less",
+   "belief": "Thinks tenths are ten times bigger than ones, so a step to the right makes the number bigger",
+   "from": "skill map",
+   "game": "shrink-ray-slab-strip-crumb",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.C.6-1",
+   "comesFromWhy": "0.1 is one of ten equal parts of 1. A part is smaller than the whole.",
+   "examples": [
+    {
+     "problem": "The 3 in 0.3 is what fraction of the value of the 3 in 3?",
+     "child": "10",
+     "answer": "1/10",
+     "check": ""
+    },
+    {
+     "problem": "What is 1/10 of 0.6?",
+     "child": "6",
+     "answer": "0.06",
+     "check": ""
+    },
+    {
+     "problem": "The 2 in 0.02 is worth how much of the 2 in 0.2?",
+     "child": "10 times",
+     "answer": "1/10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "a_tenth_less",
+   "about": "1/10 of a number is one of ten equal parts",
+   "belief": "Takes 1/10 of a number for 0.1 less than the number, so 1/10 of 0.6 is 0.5",
+   "from": "picked by hand",
+   "newWorld": "Burp Opera",
+   "seenIn": "answer",
+   "comesFrom": "4.OA.A.2-3",
+   "comesFromWhy": "1/10 as much compares by multiplying. 0.1 less compares by taking away.",
+   "examples": [
+    {
+     "problem": "What is 1/10 of 0.6?",
+     "child": "0.5",
+     "answer": "0.06",
+     "check": ""
+    },
+    {
+     "problem": "Find one tenth of 3.",
+     "child": "2.9",
+     "answer": "0.3",
+     "check": ""
+    },
+    {
+     "problem": "A snail crawls 0.8 m. A beetle walks 1/10 of 0.8 m. How far does the beetle walk?",
+     "child": "0.7",
+     "answer": "0.08",
+     "check": ""
+    },
+    {
+     "problem": "1/10 of 40 = ___",
+     "child": "39.9",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

@@ -46,6 +46,10 @@
     for (i = 0; i < 12; i++) s += P.flower((i * 37 + 6) % 100, t + 88 + (i * 13) % 34, 0.45, c[(i + 1) % 5]); return s + P.grass(0, T - 1, 100, '#4a9434', 46);
   } });
 
+  // the cards whose frogs sit on the mark of their top number, 3/4 at 3/8, when every other frog is right. null: something else happened, or all is right
+  var early = function (r, c) {
+    var free = c.slice(), go = function (i) { var q = r.c[i], out = null; if (!q) return free.some(Boolean) ? null : []; [q.v].concat(q.b === 1 || q.a === q.v ? [] : [q.a]).some(function (p) { if (!free[p]) return false; free[p] -= 1; out = go(i + 1); free[p] += 1; if (out && p !== q.v) out = [q].concat(out); return !!out; }); return out; }, found = go(0); return found && found.length ? found : null;
+  }, notYet = function (list) { var q = list.filter(function (c) { return c.b === 4 || c.b === 2; }).sort(function (a, b) { return b.a - a.a; })[0]; return '{' + q.a + '/' + q.b + '} is not ' + some(q.a, 'eighth') + '. Each ' + (q.b === 4 ? 'fourth is 2' : 'half is 4') + ' eighths long.'; };
   var LX = 11, LW = 85, mx = function (i) { return LX + i * LW / 8; };
   // the llama stand: a box at 0, and she on it
   var stand = function (y) { return P.crate(5.500, y, 10, 9, '#d29a5c') + D.rect(-0.5, y - 9.600, 12, 1.400, '#e4433f', 0.5); };
@@ -57,12 +61,12 @@
       say: function () { return 'Drag a frog to the place where each pit will land. Tap a frog to take it back.'; },
       ask: function (r) { return 'One frog for each score card. The line is 1 yard, cut in eighths.'; },
       win: function (r) { return 'Gulp! ' + r.want.map(function (n, i) { return n ? n + ' at ' + pretty(i) : ''; }).filter(Boolean).join(', ') + '.'; },
-      why: function (r) { var q = r.c.filter(function (c) { return c.b === 4 || c.b === 2; }).sort(function (a, b) { return b.a - a.a; })[0]; return '{' + q.a + '/' + q.b + '} is not ' + some(q.a, 'eighth') + '. Each ' + (q.b === 4 ? 'fourth is 2' : 'half is 4') + ' eighths long.'; },
-      tell: function (r, d) { if (KIND.plot.trap(r, d)) return null; var n = d.c.reduce(function (a, b) { return a + b; }, 0); return n < r.n ? 'Every llama needs her own frog. ' + r.n + ' cards, ' + some(n, 'frog') + '.' : 'Check each card again. The marks are eighths of a yard.'; },
+      why: function (r) { return notYet(r.c); },
+      tell: function (r, d) { var e = early(r, d.c); if (e) return notYet(e); var n = d.c.reduce(function (a, b) { return a + b; }, 0); return n < r.n ? 'Every llama needs her own frog. ' + r.n + ' cards, ' + some(n, 'frog') + '.' : 'Check each card again. The marks are eighths of a yard.'; },
       how: function () { return ['Every score card gets one frog.', { at: 1, say: 'Same place? Then the frogs pile up.' }]; },
       lesson: function (r) { var q = r.c.filter(function (c) { return c.b === 4; })[0] || r.c.filter(function (c) { return c.b === 2; })[0]; return ['The marks are eighths. One ' + (q.b === 4 ? 'fourth is 2' : 'half is 4') + ' of them.', 'So {' + q.a + '/' + q.b + '} is at {' + q.v + '/8}.', 'Two cards the same? Two frogs, one on top of the other.']; },
       steps: function (r, slip) { return r.c.map(function (q) { return { drag: 'frog', to: 'm' + (slip ? (q.b === 1 ? 8 : q.a) : q.v) }; }); },
-      check: function (r, d) { return r.want.every(function (v, i) { return v === d.c[i]; }); }, trap: function (r, d) { return r.slip.every(function (v, i) { return v === d.c[i]; }); }, ready: function (r, d) { return d.c.some(Boolean); },
+      check: function (r, d) { return r.want.every(function (v, i) { return v === d.c[i]; }); }, trap: function (r, d) { return !!early(r, d.c); }, ready: function (r, d) { return d.c.some(Boolean); },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, LY = 82, shot = -1, fly = 0, over = false, stop = null, last = -1, i, used = function () { return d.c.reduce(function (a, b) { return a + b; }, 0); }, live = false;
         var back = function () { live = false; if (stop) stop(); stop = null; shot = -1; fly = 0; over = false; };

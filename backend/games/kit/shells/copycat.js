@@ -97,6 +97,7 @@
         K.hot(X, 'lid', 25, 74, 40, 18, 'The lid of the copier. It makes one more sheet', slam); K.hot(X, 'shred', 89, 104, 17, 20, 'The shredder. It takes one sheet away', shred, 12);
         if (r.blank) K.hot(X, 'first', 12, 38.500, 16, 19, 'Stamp one more on the first sheet', function () { if (d.s > 1) { sound('no'); X.say('It is copied already. Shred the copies first!'); return; } if (d.m >= 9) { sound('no'); X.say('No room for more!'); return; } if (out) back(); d.m += 1; d.moved = true; sound('pop'); fx.boom(st, 'ink', 12, 38, { n: 5 }); if (X.teach >= 1 || X.help) fx.note(st, 22, 36, d.m, '#33405f'); }, 12);
         // the finger pulls the lid down by its red handle
+        K.touch(st, { x: 1, y: 27, w: 98, h: 32, z: 9, on: function () { return X.started() && !X.won() && d.s > 1; }, down: 'shred', right: 'shred', left: 'shred', tap: function () { return null; } });   // a sheet pulled off the line goes to the shredder
         K.touch(st, { x: 3, y: 60, w: 42, h: 27, z: 11, on: function () { return X.started() && !X.won(); }, down: 'lid', up: 'lid', left: 'lid', right: 'lid', tap: 'lid' });
         var paint = function () {
           var s = ropes(Math.max(d.s, out ? r.n : 0)), i, q, n = d.s, help = X.help || X.demo || X.won(), done = out || X.won();

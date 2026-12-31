@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.A.3-1",
+  "title": "THIS Big: The Bragging Crabs",
+  "emoji": "🦀",
+  "premise": "Every crab says how big his fish was. Pull the claws apart and show it. Then the fish jump in!",
+  "idea": "Crabs with rubber arms brag about their fish. The child pulls their claws apart to show 9 inches and 2 feet, next to a button, a shoe and a bat drawn to scale. Then the real fish jump in: a crab who only looked at the bigger number holds his arms much too wide and the fish drops on his head.",
+  "author": "Claude (shell)",
+  "shell": "thisbig",
+  "mistake": "bigger_number_is_longer"
+}

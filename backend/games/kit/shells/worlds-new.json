@@ -1153,6 +1153,132 @@
    }
   }
  },
+ "burpopera": {
+  "name": "Burp Opera",
+  "oneLine": "Twin toads burp at the opera: call a crowd of little ones as loud as the twin who sits further left.",
+  "actions": [
+   "build",
+   "slide",
+   "drag"
+  ],
+  "models": [
+   "array",
+   "place-value",
+   "scale-balance"
+  ],
+  "topics": [
+   "place-value",
+   "decimals",
+   "multiplication",
+   "fractions"
+  ],
+  "numbers": [
+   "decimals",
+   "to-1000",
+   "large"
+  ],
+  "places": [
+   "music-stage",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "toad",
+   "baby toad",
+   "mouse conductor"
+  ],
+  "things": [
+   "bow tie",
+   "curtain",
+   "burp cloud",
+   "chandelier",
+   "straw",
+   "soda bubble",
+   "polka dot pants"
+  ],
+  "shows": "Each place to the left is ten times as much, two places are 100 times. 1/10 is one of ten equal parts.",
+  "bestFor": "the same digit in two places, 1/10 of a number, across the decimal point",
+  "notFor": "digits more than 3 places apart, over 9,999, more than 3 decimal places",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "crowd": {
+    "does": "Pull a crowd wide and deep until it is as loud as the twin on the other seat.",
+    "keys": [
+     "num",
+     "d"
+    ],
+    "actions": [
+     "build"
+    ],
+    "models": [
+     "array",
+     "place-value"
+    ],
+    "topics": [
+     "place-value",
+     "multiplication"
+    ],
+    "numbers": [
+     "decimals",
+     "large"
+    ]
+   },
+   "seat": {
+    "does": "Carry the toad to the seat that makes him 10, 100 or 1,000 times as loud.",
+    "keys": [
+     "d",
+     "from",
+     "times"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value",
+     "decimals"
+    ],
+    "numbers": [
+     "decimals",
+     "large"
+    ]
+   },
+   "baby": {
+    "does": "Pull soda bubbles of 1, 0.1, 0.01 and 0.001 up straws to make 1/10 of a number.",
+    "keys": [
+     "papa",
+     "grandpa"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "place-value",
+     "scale-balance"
+    ],
+    "topics": [
+     "decimals",
+     "fractions",
+     "place-value"
+    ],
+    "numbers": [
+     "decimals",
+     "to-100"
+    ]
+   }
+  }
+ },
  "cablecar": {
   "name": "Cable Car",
   "oneLine": "A fruit gondola rides a number line over snowy peaks, and a yeti turns the wheel.",
@@ -4921,8 +5047,8 @@
   "oneLine": "Grannies pop open like nesting dolls and the same number hops out of each, so everybody needs a seat at tea.",
   "actions": [
    "slide",
-   "swipe",
-   "group"
+   "drag",
+   "add-one"
   ],
   "models": [
    "pattern",
@@ -4961,7 +5087,9 @@
    "attic",
    "house",
    "door",
-   "mailman"
+   "mailman",
+   "bus",
+   "scooter"
   ],
   "shows": "A times rule happens to every single one, and going from out to in runs it backward.",
   "bestFor": "patterns that multiply, and in and out tables with a times rule",
@@ -4995,15 +5123,15 @@
     ]
    },
    "out": {
-    "does": "A number is given under out. Pack the little grannies up again to find how many went in.",
+    "does": "A number is given under out. Send in buses of 10 and scooters of 1 until just as many grannies go in as it takes.",
     "keys": [
      "table",
      "show",
      "out"
     ],
     "actions": [
-     "swipe",
-     "group"
+     "drag",
+     "add-one"
     ],
     "models": [
      "function-machine",
@@ -5019,14 +5147,15 @@
     ]
    },
    "in": {
-    "does": "A number is given under in. Pop every granny to find how many come out.",
+    "does": "A number is given under in. Get buses of 10 and scooters of 1 for everybody who will come out.",
     "keys": [
      "table",
      "show",
      "in"
     ],
     "actions": [
-     "swipe"
+     "drag",
+     "add-one"
     ],
     "models": [
      "function-machine",
@@ -5042,7 +5171,7 @@
     ]
    },
    "both": {
-    "does": "Two open lines in one table: pop one crowd and pack up the other.",
+    "does": "Two open lines in one table: how many go in for one, how many come out for the other.",
     "keys": [
      "kind",
      "table",
@@ -5051,8 +5180,8 @@
      "out"
     ],
     "actions": [
-     "swipe",
-     "group"
+     "drag",
+     "add-one"
     ],
     "models": [
      "function-machine",
@@ -7091,6 +7220,112 @@
    }
   }
  },
+ "soggybottom": {
+  "name": "Camp Soggy Bottom",
+  "oneLine": "A wet campsite where flat nets fold up into real tents in 3D, and a cow walks in wherever a side is missing.",
+  "actions": [
+   "build",
+   "slide",
+   "turn",
+   "draw"
+  ],
+  "models": [
+   "net",
+   "solid",
+   "hundred-grid"
+  ],
+  "topics": [
+   "volume-surface-area",
+   "area-perimeter",
+   "shapes"
+  ],
+  "numbers": [
+   "to-100",
+   "decimals"
+  ],
+  "places": [
+   "forest",
+   "mountain",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "a camper who hates tents",
+   "a cow",
+   "a camp boss"
+  ],
+  "things": [
+   "tent",
+   "cloth",
+   "sleeping bag",
+   "photo",
+   "mat",
+   "tent pole",
+   "rain",
+   "string lights"
+  ],
+  "shows": "Every side of a solid is one panel of its net, also the back, the left and the floor.",
+  "bestFor": "nets of prisms and pyramids, and surface area with the hidden sides",
+  "notFor": "cylinders, volume, over 100 square meters, slanted sides that are not whole",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "pop": {
+    "does": "Pull panels out of the edges of a flat floor until the net has every side, then fold it.",
+    "keys": [
+     "kind",
+     "tent",
+     "size"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "net",
+     "solid"
+    ],
+    "topics": [
+     "volume-surface-area",
+     "shapes"
+    ],
+    "numbers": [
+     "none"
+    ]
+   },
+   "cloth": {
+    "does": "Spin a tent frame, then roll out exactly enough square meters of cloth for all its sides.",
+    "keys": [
+     "kind",
+     "tent",
+     "size"
+    ],
+    "actions": [
+     "slide",
+     "turn"
+    ],
+    "models": [
+     "solid",
+     "hundred-grid",
+     "net"
+    ],
+    "topics": [
+     "volume-surface-area",
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "soupdragon": {
   "name": "Soup Dragon",
   "oneLine": "A dragon cooks for knights: one big pot, the same scoop again, or fair bowls. The story decides.",
@@ -8319,6 +8554,101 @@
     "topics": [
      "division",
      "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "thisbig": {
+  "name": "THIS Big",
+  "oneLine": "Crabs with rubber arms show how big their fish was, and couches, cars and buses need a beach towel that fits.",
+  "actions": [
+   "slide",
+   "measure"
+  ],
+  "models": [
+   "ruler",
+   "scale-drawing"
+  ],
+  "topics": [
+   "length",
+   "rounding-estimating",
+   "comparing"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "beach",
+   "sea"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "bragging crab",
+   "couch with sunglasses",
+   "school bus"
+  ],
+  "things": [
+   "fish",
+   "shoe",
+   "baseball bat",
+   "button",
+   "towel",
+   "palm tree",
+   "photo"
+  ],
+  "shows": "9 inches is short and 2 feet is long, and a real couch is much longer than its photo.",
+  "bestFor": "how long an inch, a foot and a meter are, and estimating real things",
+  "notFor": "exact measuring with a ruler, changing units, fractions, weight or time",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "brag": {
+    "does": "Pull the claws of two or three crabs apart until each one shows the length he says.",
+    "keys": [
+     "brag"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "ruler",
+     "scale-drawing"
+    ],
+    "topics": [
+     "length",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "towel": {
+    "does": "Pull out a towel for the real thing in a photo or on a poster while the whole beach zooms.",
+    "keys": [
+     "towel",
+     "photo"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "ruler",
+     "scale-drawing"
+    ],
+    "topics": [
+     "length",
+     "rounding-estimating"
     ],
     "numbers": [
      "to-100"

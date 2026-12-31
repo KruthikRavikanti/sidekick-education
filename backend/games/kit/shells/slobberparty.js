@@ -132,10 +132,10 @@
 
   /* ---- ring and rows: one biscuit, one lick */
   function party(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), F = K.view(X, 0, -4, 56, 12, 2), Q = seats(r.job, r.n), live = function () { return X.started() && !X.won(); }, got = null, tip = null, over = 0, stop = null, tilt = 0, SL = function (i) { return [31.4 + (i % 10) * 4.500 + (i % 10 > 4 ? 1.800 : 0), 107 + Math.floor(i / 10) * 8.300]; }, U = r.n > 12 ? 0.88 : 1, away = X.memo.away || (X.memo.away = []);
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), F = K.view(X, 0, -4, 56, 12, 2), Q = seats(r.job, r.n), live = function () { return X.started() && !X.won(); }, got = null, tip = null, over = 0, stop = null, tilt = 0, SL = function (i) { return i > 19 ? [44 + (i - 20) * 17, 111.2] : [31.4 + (i % 10) * 4.500 + (i % 10 > 4 ? 1.800 : 0), 107 + Math.floor(i / 10) * 8.300]; }, U = r.n > 12 ? 0.88 : 1, away = X.memo.away || (X.memo.away = []);
     var home = function () { if (stop) stop(); stop = null; got = null; tip = null; over = 0; };
     Q.forEach(function (q, i) { K.hot(X, 'g' + i, q[0], q[1], 9.6, 10.5, 'Give the hat to this one', function () { home(); d.hat = d.hat === i ? -1 : i; sound(d.hat === i ? 'ding' : 'tick'); fx.boom(st, 'star', q[0], q[1] - 5, { n: 6, size: 0.6 }); }); });
-    var add = function () { if (d.n >= 20) { sound('no'); return; } home(); d.n += 1; d.moved = true; tilt = tilt > 0 ? -1 : 1; sound('pop'); var q = SL(d.n - 1); fx.boom(st, 'dust', q[0], q[1], { n: 3, size: 0.5, colors: ['#e9b169', '#fff3d6'] }); };
+    var add = function () { if (d.n >= 22) { sound('no'); return; } home(); d.n += 1; d.moved = true; tilt = tilt > 0 ? -1 : 1; sound('pop'); var q = SL(d.n - 1); fx.boom(st, 'dust', q[0], q[1], { n: 3, size: 0.5, colors: ['#e9b169', '#fff3d6'] }); };
     var box = K.hot(X, 'more', 13.5, 110.5, 21, 21, 'Shake out one biscuit', add);
     X.key('less', '↩', 90, 15, false, 'Put one biscuit back', function () { if (!d.n) { sound('no'); return; } home(); d.n -= 1; d.moved = d.n > 0; sound('tick'); }, 5.4, 110.5, 14);
     // shake: down is one biscuit, and every time the hand turns round is one more
@@ -153,13 +153,13 @@
         if (hat && (state === 'lick' || state === 'twice')) s += D.pic(hat, q[0] - (state === 'twice' ? 8.500 : 5.4 * U), q[1] - (state === 'twice' ? 8 : 6.6 * U), 6.400);
       });
       // numbers only after a try, and in the example
-      if (show) for (i = 0; i < Math.min(got ? got.reduce(function (a, b) { return a + b; }, 0) : d.n, 21); i++) { k = Q[spot(i)]; if (i < r.n) s += plop(k[0] + 4.200 * U, k[1] + 4.600 * U, i + 1); else s += D.circ(k[0] - 4.400 * U, k[1] + 4.600 * U - (i - r.n) * 0.4, 2.900, '#ff5d73', 'stroke="#ffffff" stroke-width=".5"') + K.txt(k[0] - 4.400 * U, k[1] + 5.900 * U - (i - r.n) * 0.4, i + 1, 3.400, '#ffffff'); }
+      if (show) for (i = 0; i < Math.min(got ? got.reduce(function (a, b) { return a + b; }, 0) : d.n, 22); i++) { k = Q[spot(i)]; if (i < r.n) s += plop(k[0] + 4.200 * U, k[1] + 4.600 * U, i + 1); else s += D.circ(k[0] - 4.400 * U, k[1] + 4.600 * U - (i - r.n) * 0.4, 2.900, '#ff5d73', 'stroke="#ffffff" stroke-width=".5"') + K.txt(k[0] - 4.400 * U, k[1] + 5.900 * U - (i - r.n) * 0.4, i + 1, 3.400, '#ffffff'); }
       if (licking) { var a = [CX, dogY + 6.500], b = [a[0] + (goal[0] - a[0]) * goal[2], a[1] + (goal[1] - a[1]) * goal[2]], c1 = [(a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.18, (a[1] + b[1]) / 2 + Math.abs(b[0] - a[0]) * 0.12 + 1]; s += D.path('M' + r2(a[0]) + ' ' + r2(a[1]) + 'Q' + r2(c1[0]) + ' ' + r2(c1[1]) + ' ' + r2(b[0]) + ' ' + r2(b[1]), 'none', 'stroke="#d9557a" stroke-width="7.200"') + D.path('M' + r2(a[0]) + ' ' + r2(a[1]) + 'Q' + r2(c1[0]) + ' ' + r2(c1[1]) + ' ' + r2(b[0]) + ' ' + r2(b[1]), 'none', 'stroke="#ff8fab" stroke-width="6"') + D.circ(b[0] - 1, b[1] - 1.200, 1, '#ffffff', 'opacity=".8"'); }
       if (over > 1 && m) { k = Q[start()]; var bx = Math.max(14, Math.min(86, k[0])), by = k[1] > 60 ? k[1] - 17 : k[1] + 13; s += '<g class="k-pop">' + D.rect(bx - 12, by - 4, 24, 8.500, '#ffffff', 4, 'stroke="#3b2a4a" stroke-width=".5"') + K.txt(bx, by + 2, 'AGAIN?!', 5, '#e0406a') + '</g>'; }
       // the box, the dish and its two rows of ten
       s += '<g transform="rotate(' + (d.n ? tilt * 9 : 0) + ' 13.500 111)">' + D.rect(5, 102, 17, 19, '#b8451f', 2) + D.rect(5, 101, 17, 19, '#ff8b3d', 2) + D.path('M5 103l2.500 -4h12l2.500 4z', '#ffb277') + D.oval(13.500, 111, 6.600, 5.600, '#fff6df') + biscuit(13.500, 111, 1.350) + '</g>' + D.path('M1.800 106q-1.400 4 0 8M25.200 106q1.400 4 0 8', 'none', 'stroke="#ffffff" stroke-width=".9" opacity=".85"');
       s += D.rect(25.500, 101, 54.500, 21, '#1f7f95', 5) + D.rect(25.500, 100.200, 54.500, 20.600, '#4fc0d4', 5) + D.rect(28, 102.800, 49.500, 17, '#14606f', 2);
-      for (i = 0; i < 20; i++) { k = SL(i); s += i < d.n ? P.at(k[0], k[1], 1, '<g class="' + (i === d.n - 1 && !got && !fx.calm ? 'k-pop' : '') + '"><g transform="rotate(90)">' + biscuit(0, 0, 0.800) + '</g></g>') : D.circ(k[0], k[1], 0.500, 'rgba(255,255,255,.22)'); }
+      for (i = 0; i < Math.max(20, d.n); i++) { k = SL(i); s += i < d.n ? P.at(k[0], k[1], 1, '<g class="' + (i === d.n - 1 && !got && !fx.calm ? 'k-pop' : '') + '"><g transform="rotate(90)">' + biscuit(0, 0, 0.800) + '</g></g>') : D.circ(k[0], k[1], 0.500, 'rgba(255,255,255,.22)'); }
       s += D.circ(80, 101.500, 5, '#ffd45e', 'stroke="#b8791a" stroke-width=".6"') + K.txt(80, 103.800, d.n, 6.200, INK);
       V.set(s);
     };
