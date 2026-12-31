@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "grow", big: 28, times: 4, one: 7 },
       { kind: "grow", big: 42, times: 7, one: 6 },
-      { kind: "grow", big: 18, times: 2, one: 9 }
+      { kind: "grow", big: 35, times: 5, one: 7 }
     ] }
   ],
   spares: [
