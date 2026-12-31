@@ -54,6 +54,26 @@ def test_resumes_an_unfinished_practice_run_and_keeps_retry_idempotent(family, s
         assert conn.execute('SELECT COUNT(*) FROM game_runs').fetchone()[0] == 1
 
 
+def test_a_game_finished_today_goes_to_the_back_of_the_line(family, security_context, games_on, clock):
+    child, client = family
+    for skill in MATH[:2]:
+        store_for(security_context, skill)
+
+    def play():
+        run = picked(client)
+        finish(client, run)
+        return run['targetSkill']['id']
+    assert [play(), play(), play()] == [MATH[0], MATH[1], MATH[0]]   # with nothing else left, the first one again
+    half = picked(client)
+    assert half['targetSkill']['id'] == MATH[0] and picked(client)['id'] == half['id']   # left half played, it is picked up again
+    clock.advance(DAY)
+    finish(client, half)
+    # The child's own work comes first, then the grade, and only then the same game again.
+    store_for(security_context, FRACTIONS)
+    upload(security_context, child, FRACTIONS)
+    assert [play(), play()] == [FRACTIONS, MATH[1]]
+
+
 def test_without_uploads_uses_authored_grade_order_with_math_before_ela(family, security_context, games_on):
     child, client = family
     # Insert in a different order from the file. Alphabetical ids would put NF

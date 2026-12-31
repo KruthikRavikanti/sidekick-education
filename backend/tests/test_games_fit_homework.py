@@ -531,10 +531,24 @@ def test_a_test_with_the_adding_right_and_the_sharing_wrong_gets_a_sharing_game(
     upload_id = page(security_context, child, [*ADDING, *sharing], directions='', topics=FRACTION_TEST)
     mark(security_context, child, upload_id, right=range(9))
     assert suggestion(client, upload_id)['targetSkill']['id'] == '5.NF.A.1-3'
-    # One stray miss is not enough to pull the game away.
-    upload_id = page(security_context, child, [*ADDING, *sharing], directions='', topics=FRACTION_TEST)
-    mark(security_context, child, upload_id, right=range(8), wrong=(8,))
+    # One miss among mostly right answers on the skill is a slip, and not enough to pull the game away.
+    upload_id = page(security_context, child, [*ADDING, *sharing, ('5.NF.B.3-1', '7 pies are shared by 9 friends. How much does each get?', '7/9')], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=(*range(8), 9), wrong=(8,))
     assert suggestion(client, upload_id)['targetSkill']['id'] == '5.NF.A.1-3'
+
+
+@pytest.mark.parametrize('sharing,wrong', [
+    ([('5.NF.B.3-2', 1)], (7,)), ([('5.NF.B.3-1', 1), ('5.NF.B.3-2', 1)], (7, 8)), ([('5.NF.B.3-2', 2)], (0, 7, 8))],
+    ids=['one sharing problem, wrong', 'two sister skills, both wrong', 'one adding slip as well'])
+def test_what_the_child_missed_decides_the_game_not_what_most_of_the_page_is(family, security_context, writer_on, sharing, wrong):
+    from backend.lessons.service import need_for_upload
+    child, client = family
+    problems = [(skill, f'{n + 3} pies are shared by {n + 8} friends. How much does each get?', '2') for skill, count in sharing for n in range(count)]
+    upload_id = page(security_context, child, [*ADDING, *problems], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=set(range(7)) - set(wrong), wrong=wrong)
+    with security_context.db.transaction() as conn:
+        need = need_for_upload(conn, upload_id, security_context.clock.now())
+    assert suggestion(client, upload_id)['targetSkill']['id'] == need['skillId'] and need['skillId'].startswith('5.NF.B.3')
 
 
 def test_a_known_mistake_decides_the_game_and_the_lesson_together(family, security_context, writer_on, monkeypatch):
@@ -558,8 +572,16 @@ def test_a_known_mistake_decides_the_game_and_the_lesson_together(family, securi
     writer = Writer()
     monkeypatch.setitem(main.app.state._state, 'game_adapter', writer)
     monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    # It is told what to learn, in our own words, and nothing of what the child wrote. The world of the last game is not offered again.
+    from backend.games import service as games
+    from backend.gap.catalog import get_subskill
+    with security_context.db.transaction() as conn:
+        best = prompts.worlds_for(get_subskill(conn, '5.NF.B.3-2'), {'questions': [SOUP], 'directions': []})[0]['shell']
+    monkeypatch.setattr(games, '_recent_worlds', lambda conn, kid_id: [best])
     assert request(client, upload_id)['queued'] is True
     assert writer.told[0]['homework']['questions'] == [SOUP]
+    assert writer.told[0]['idea'] == need['label'] == 'Sharing equally, not taking away' and '4 1/4' not in json.dumps(writer.told)
+    assert best not in {world['shell'] for world in writer.told[0]['worlds']}
 
 
 # ------------------------------------------------------------------ building toward the page

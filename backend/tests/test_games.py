@@ -594,6 +594,17 @@ def test_background_build_is_queued_once_names_only_the_skill_and_waits_for_revi
     assert dict(row) == {'status': 'verified', 'origin': 'model_generated', 'model': 'fake-model'} and [job['status'] for job in jobs] == ['done']
 
 
+def test_the_command_that_writes_games_by_hand_writes_every_one_it_was_asked_for(security_context, monkeypatch, capsys):
+    from argparse import Namespace
+    from backend.gap.catalog import seed_catalog
+    from backend.games import __main__ as command, jobs
+    seed_catalog(security_context.db)
+    monkeypatch.setattr(jobs, 'ModelGameAdapter', lambda: FakeAdapter([draft()]))
+    monkeypatch.setattr(jobs, 'build_one', lambda database, clock, job, real=jobs.build_one: real(database, clock, job, robot=lambda code, css: PASSING))
+    assert asyncio.run(command._generate(Namespace(subskill=['3.NF.A.1-2', '3.OA.A.1-1'], workers=1), security_context.db)) == 0
+    assert capsys.readouterr().out.count('verified, waiting for review') == 2
+
+
 def test_failed_build_is_recorded_and_not_retried_right_away(family, security_context, games_on, monkeypatch):
     child, client = family
     upload_id = upload(security_context, child)

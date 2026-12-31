@@ -912,9 +912,32 @@ def upload(security, child, problems=None, *, state='completed'):
                 VALUES(?,?,?,1,?,?,?,?,?,?,?,?,?)""", (key(), upload_id, child['id'], order, str(order + 1),
                 problem_json(question, wrote, status=extra.get('status', 'answered' if wrote else 'blank'), steps=extra.get('steps', ()), unsure=extra.get('unsure', False)),
                 context, key(), int(extra.get('conflict', 0)),
-                json.dumps({'correctness': grade, 'source': 'model', 'confidence': .95, 'explanation': ''}) if grade else None,
+                json.dumps({'correctness': grade, 'source': 'model', 'confidence': .95, 'explanation': '', 'work': extra.get('work')}) if grade else None,
                 json.dumps({'subskill_id': skill, 'confidence': extra.get('match', .95), 'explanation': ''}) if skill else None, now))
     return upload_id
+
+
+@pytest.mark.parametrize('ours,key,held', [
+    ('15', '20', True), ('15 cm', '20', True), ('15 square units', '15', False), ('15', '15 square units', False),
+    ('90 minutes', '1 hour 30 minutes', False), ('90 minutes', '1.5 hours', False), ('1 1/2', '3/2', False), ('5 tens', '50', False),
+    ('it is bigger', '20', False), ('', '20', False)])
+def test_no_lesson_when_its_answer_is_not_the_one_the_page_check_worked_out(family, security_context, ours, key, held):
+    child, _ = family
+    upload_id = upload(security_context, child, [('How much is left?', '7', 'incorrect', SKILL, {'work': {'own_answer': ours, 'one_answer': True}})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    findings.apply_key(found, [{'id': found['items'][0]['ref'], 'answer': key, 'check': f'{key} = {key}'}])
+    assert (found['items'][0]['hold'], found.get('page_mismatch', 0)) == (held, int(held))
+
+
+def test_a_plain_sum_is_compared_with_what_code_works_out_and_many_right_answers_are_left_alone(family, security_context):
+    child, _ = family
+    upload_id = upload(security_context, child, [('3 + 4 = __', '8', 'incorrect', SKILL, {'work': {'own_answer': '9', 'one_answer': True}}),
+                                                 ('Write a number between 3 and 5.', '9', 'incorrect', SKILL, {'work': {'own_answer': '4', 'one_answer': False}})])
+    with security_context.db.transaction() as conn:
+        found = findings.page_findings(conn, child['id'], upload_id)
+    findings.apply_key(found, [{'id': item['ref'], 'answer': answer, 'check': check} for item, answer, check in zip(found['items'], ('7', '3.5'), ('3 + 4 = 7', '3 + 0.5 = 3.5'))])
+    assert [item['hold'] for item in found['items']] == [False, False]
 
 
 def test_findings_ask_only_about_readable_incorrect_math_and_carry_no_name(family, security_context):

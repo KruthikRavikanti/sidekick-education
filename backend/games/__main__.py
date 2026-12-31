@@ -212,7 +212,8 @@ async def _guarded(database, clock, subskill_id, build_one, gate):
                 conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)', (job_id, subskill_id, 'running', None, None, clock.now() + library.JOB_LEASE_SECONDS, clock.now(), clock.now()))
             else:
                 conn.execute("UPDATE game_jobs SET status='running',lease_until=? WHERE id=?", (clock.now() + library.JOB_LEASE_SECONDS, job_id))
-        version_id, failure = await build_one(database, clock, {'id': job_id, 'subskill_id': subskill_id})
+            job = conn.execute('SELECT * FROM game_jobs WHERE id=?', (job_id,)).fetchone()
+        version_id, failure = await build_one(database, clock, job)
         if version_id:
             print(subskill_id, 'verified, waiting for review:', version_id, flush=True)
             return 0

@@ -19,6 +19,8 @@ import re
 
 from backend.gap.catalog import get_subskill
 from backend.gap.config import CONFIG
+from backend.gap.grading import extract_math_answer
+from backend.gap.homework import WORTH
 from backend.gap.targets import subject_for
 from backend.gap.vision import redact
 
@@ -84,6 +86,9 @@ def item_from_row(conn, row, index, private, subjects):
     item['open_ok'] = bool(not marked and 'the problem' not in unsure and (not item['kid_answer'] or "the child's answer" in unsure)
                            and not row['teacher_conflict'] and redact([item['problem']], private) == [item['problem']])
     item['hold'] = not item['ask']
+    # What the page check says the answer is. Plain arithmetic is worked out by code, which can't slip.
+    exact, work = extract_math_answer(_text(question)), grading.get('work') or {}
+    item['page_says'] = str(exact) if exact is not None else str(work.get('own_answer') or '') if work.get('one_answer', True) else ''
     return item
 
 
@@ -200,6 +205,22 @@ def _agrees(answer, expected):
     return num(expected) is not None and len(found) == 1 and same(found[0], expected)
 
 
+def _differ(answer, page_says):
+    """Whether two answers to the same problem are surely different: one number in each, not the same one, and no two different
+    words that could make up for it ("90 minutes" and "1.5 hours"). Anything else is not for code to say."""
+    parts = []
+    for text in (answer, page_says):
+        text = str(text).replace(',', '').replace('−', '-')
+        found = re.findall(_NUMBER, text)
+        if len(found) != 1:
+            return False
+        parts.append((found[0], ' '.join(re.sub(_NUMBER, ' ', text).casefold().split())))
+    (value, words), (other, other_words) = parts
+    if words != other_words and (words and other_words or any(WORTH.fullmatch(word) for word in f'{words} {other_words}'.split())):
+        return False
+    return not same(value, other)
+
+
 def apply_key(findings, key_items, refs=None):
     """Put the answer key on the problems it was asked for (only those in `refs`, when given). Returns notes on anything that did not fit.
 
@@ -236,6 +257,11 @@ def apply_key(findings, key_items, refs=None):
                 notes.append(f"item {item['n']}: the answer key and the question bank disagree; held back")
                 continue
             item['answer'] = item['expected']
+        elif rounded is None and _differ(item['answer'], item.get('page_says') or ''):
+            item['hold'] = True
+            findings['page_mismatch'] = findings.get('page_mismatch', 0) + 1
+            notes.append(f"item {item['n']}: the answer key and the page check disagree; held back")
+            continue
         if item.get('mode') == 'from_start':
             continue   # nothing of the child's to compare; intake.brief re-works the key's own arithmetic
         if item.get('mode') == 'got_it':
@@ -264,7 +290,7 @@ def apply_key(findings, key_items, refs=None):
 
 def engine_findings(findings):
     """The findings as the lesson engine reads them: no private values, no bookkeeping fields."""
-    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok', 'expected'}} for item in findings['items']]
+    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok', 'expected', 'page_says'}} for item in findings['items']]
     out = {'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}
     if findings.get('mode'):
         out['mode'] = findings['mode']
