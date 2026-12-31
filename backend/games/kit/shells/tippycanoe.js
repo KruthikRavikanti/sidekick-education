@@ -80,7 +80,7 @@
         K.touch(st, { x: 1, y: RY - 17, w: 98, h: 30, z: 9, dir: 'h', on: function () { return X.started() && !X.won(); }, at: function () { return phase ? null : [Math.min(94, x0 + d.k * w), RY + 15]; }, value: function () { return d.k; }, want: function (x) { return Math.max(0, Math.min(n, Math.ceil((x - x0) / w - 0.15))); }, set: function (v) { set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         return {
           draw: function () {
-            var s = '', i, k = d.k, done = X.won(), out = done || phase, tipped = done || phase === 'over', show = X.teach >= 1 || X.help || done, calm = fx.calm, WY = 83;
+            var s = '', i, k = d.k, done = X.won(), out = done || phase, tipped = done || phase === 'over', show = X.demo || X.help || done, calm = fx.calm, WY = 83;
             // the pier
             var pl = P.grad(['#d9a566', '#a9713c']); s += pl.def; for (i = 0; i < 5; i++) s += D.rect(8 + i * 20, 70, 3, 16, '#7d5028', 0.8); for (i = 0; i < 10; i++) s += D.rect(i * 10 + 0.2, 67, 9.6, 4.600, pl.url, 0.7); s += D.rect(0, 71.4, 100, 1.4, '#7d5028');
             if (!out) {
@@ -102,7 +102,7 @@
             s += D.rect(3, 26.5, 20, 14.5, '#ffffff', 2.6, 'stroke="#ffb347" stroke-width=".700"') + D.frac(13, 33.100, k, n, 6.400, INK); if (out && !done || done) s += D.rect(25, 29, 33, 9.5, tipped ? '#ffe27a' : '#ffffff', 2.4) + K.txt(41.5, 35.4, k * 2 === n ? 'exactly half' : k * 2 > n ? 'more than half' : 'less than half', 4, INK);
             V.set(s + parade(X));
           },
-          point: function () { if (!(X.teach >= 1 || X.help)) return null; return d.k < r.ans ? [77, 116] : d.k > r.ans ? [33, 116] : null; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [77, 116] : null; return d.k < r.ans ? [77, 116] : d.k > r.ans ? [33, 116] : null; },
           miss: function () { var k = d.k, v = k - r.ans; phase = v > 0 ? 'over' : 'dry'; fresh = -1; if (v > 0) { fx.boom(st, 'splash', 50, 82, { n: 50, size: 1.4 }); X.say('Splash! But ' + (v === 1 ? 'one of them' : v + ' of them') + ' did not want a bath.'); } else { fx.boom(st, 'splash', 50, 84, { n: 8, size: 0.7 }); X.say(k * 2 === r.n ? 'Wobble, wobble... nothing. So close!' : 'Dry otters. Bored otters.'); } soon(X, 5600, function () { phase = ''; }); },
           win: function () { ['less', 'add'].forEach(function (id) { st.sprites[id].hide(); }); [0, 220, 440].forEach(function (ms, i) { X.sk.after(ms + 10, function () { fx.boom(st, 'splash', [50, 26, 74][i], 82, { n: 46, size: 1.5 }); }); }); fx.shake(st, 0.9); X.say(['SPLASH! Again, again!', 'Over she goes! The otters clap.', 'Splash! Your sock is wet now.', 'The biggest splash of the day!', 'The whole river is wet. Wait.'][X.index % 5]); if (X.index === X.total - 1) X.sk.after(900, function () { fx.finale(X, ['#ffd23f', '#ff5d73', '#ffffff']); }); }
         };
@@ -130,7 +130,7 @@
         for (i = 0; i < 3; i++) (function (i) { st.zone({ id: 'c' + i, x: 76, y: Y[i] - 15, w: 24, h: 21, look: 'ghost', layout: 'free', showLabel: false, z: 4, label: 'Cat ' + (i + 1), accepts: 'umbrella', onDrop: function (s) { s.home(); if (!X.won() && X.started() && d.up.indexOf(i) < 0) flip(i); X.draw(); } }); })(i);
         return {
           draw: function () {
-            var s = P.water(0, 30, 100, 95, '#2ba7c4'), calm = fx.calm, done = X.won(), out = go || done, show = X.teach >= 1 || X.help || out;
+            var s = P.water(0, 30, 100, 95, '#2ba7c4'), calm = fx.calm, done = X.won(), out = go || done, show = X.demo || X.help || out;
             r.q.forEach(function (v, i) {
               var k = v[0], n = v[1], w = L / n, y = Y[i], size = Math.min(0.92, w / 8), tip = k * 2 > n, um1 = d.up.indexOf(i) >= 0, j, wet = out && tip && !um1, pc = PAINT[(i * 2 + 1) % 5];
               s += D.rect(0.8, y - 13.500, 10.5, 15, '#ffffff', 2, 'stroke="#ffb347" stroke-width=".600"') + D.frac(6.05, y - 6.700, k, n, 5, INK);
@@ -143,7 +143,7 @@
             if (!out) s += K.txt(42, 113.500, 'Bring umbrellas', 4.800, '#ffffff') + D.arrow(62, 112, 76, 112, '#ffffff', 1);
             V.set(s + parade(X));
           },
-          point: function () { if (!(X.teach >= 2 || X.help)) return null; var i; for (i = 0; i < 3; i++) if ((d.up.indexOf(i) >= 0) !== (r.ans.indexOf(i) >= 0)) return [90, Y[i] + 1]; return null; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [90, 114] : null; var i; for (i = 0; i < 3; i++) if ((d.up.indexOf(i) >= 0) !== (r.ans.indexOf(i) >= 0)) return [90, Y[i] + 1]; return null; },
           miss: function () { var wet = r.ans.filter(function (i) { return d.up.indexOf(i) < 0; }); go = true; r.ans.forEach(function (i) { fx.boom(st, 'splash', 44, Y[i], { n: 26, size: 1.1 }); }); X.say(wet.length ? 'Eek! ' + (wet.length === 1 ? 'A cat' : wet.length + ' cats') + ' got soaked.' : 'An umbrella in the sunshine? Silly cat.'); soon(X, 6000, function () { go = false; }); },
           win: function () { if (st.sprites.umbrella) st.sprites.umbrella.hide(); r.ans.forEach(function (i, k) { X.sk.after(60 + k * 260, function () { fx.boom(st, 'splash', 44, Y[i], { n: 40, size: 1.4 }); }); }); X.say('Splash! And every cat is dry.'); if (X.index === X.total - 1) X.sk.after(900, function () { fx.finale(X, ['#ffd23f', '#ff5d73', '#ffffff']); }); }
         };
@@ -160,7 +160,7 @@
       tell: function (G, d) { return J(G).tell(G.r, d); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.kind].check(r, d); }, trap: function (r, d) { return JOBS[r.kind].trap(r, d); }, ready: function (r, d) { return JOBS[r.kind].ready(r, d); },
       scene: function (X) {
-        var st = X.stage, V = K.view(X, 0, 24, 100, 100, 3, true), n = 0, boat = function () { var a = [0, -10, 13, 180][n]; return '<svg viewBox="-30 -22 60 40" style="width:100%;height:100%;overflow:visible"><g transform="rotate(' + a + ' 0 2)">' + (n < 3 ? otter(-8, 2, 1.3, n ? 'wow' : 'happy', { cap: CAPS[0] }) + otter(8, 2, 1.3, n ? 'yay' : 'happy', { cap: CAPS[2] }) : '') + canoe(-18, 0, 36, 9, 3, { paint: PAINT[0] }) + '</g>' + (n === 3 ? otter(-13, 14, 1.200, 'yay', { cap: CAPS[0], arms: true }) + otter(13, 14, 1.200, 'yay', { cap: CAPS[2], arms: true }) : '') + '</svg>'; };
+        var st = X.stage, V = K.view(X, 0, 24, 100, 100, 3, true), n = 0, boat = function () { var a = [0, -10, 13, 180][n]; return '<svg viewBox="-30 -22 60 40" style="pointer-events:none;width:100%;height:100%;overflow:visible"><g transform="rotate(' + a + ' 0 2)">' + (n < 3 ? otter(-8, 2, 1.3, n ? 'wow' : 'happy', { cap: CAPS[0] }) + otter(8, 2, 1.3, n ? 'yay' : 'happy', { cap: CAPS[2] }) : '') + canoe(-18, 0, 36, 9, 3, { paint: PAINT[0] }) + '</g>' + (n === 3 ? otter(-13, 14, 1.200, 'yay', { cap: CAPS[0], arms: true }) + otter(13, 14, 1.200, 'yay', { cap: CAPS[2], arms: true }) : '') + '</svg>'; };
         X.play({ html: boat(), w: 78, h: 52, x: 50, y: 72, label: 'A canoe', hand: [62, 80], onTap: function (k, sp) { n = k; sp.set({ html: boat(), w: 78, h: 52 }); fx.boom(st, 'splash', 50, 82, { n: 14 + k * 14, size: 0.8 + k * 0.25 }); } });
         var H = JOBS[X.r.kind].scene(X, V), draw = H.draw; H.draw = function () { if (X.started()) draw(); else V.set(X.step() === 0 ? P.at(48, 78, 1.350, otter(-8, 2, 1.3, 'happy', { cap: CAPS[0] }) + otter(8, 2, 1.3, 'happy', { cap: CAPS[2] }) + canoe(-18, 0, 36, 9, 3, { paint: PAINT[0], charm: X.pick() })) : ''); }; H.begin = function () { X.draw(); }; return H;
       }

@@ -10389,7 +10389,8 @@
     "does": "Turn wrapped triangles by their three side lengths so the square corner fits the box, or give them away.",
     "keys": [
      "kind",
-     "wedges"
+     "wedges",
+     "packed"
     ],
     "actions": [
      "turn",
@@ -11282,7 +11283,7 @@
   ],
   "shows": "The same move on both sides keeps an equation true, and equal groups are times, not plus.",
   "bestFor": "one-step equations with plus or minus, and equations from a story",
-  "notFor": "fractions, decimals, dividing both sides, numbers over 47",
+  "notFor": "fractions, decimals, dividing both sides, numbers over 52",
   "swap": {
    "numbers": true,
    "story": true,
@@ -11293,7 +11294,8 @@
     "does": "Get the hut called x alone in its pool and make the same move in the other pool.",
     "keys": [
      "kind",
-     "eq"
+     "eq",
+     "half"
     ],
     "actions": [
      "add-one",
@@ -11784,7 +11786,7 @@
   ],
   "shows": "A ratio is a straight path from (0, 0), and a percent is a number of equal cabins.",
   "bestFor": "comparing two ratios, and finding the whole from a part and a percent",
-  "notFor": "ratios over 16 to 14, percents that are not whole cabins, percent change",
+  "notFor": "ratios over 16 across or 14 up (big up numbers work with `by`), percents that are not whole cabins, percent change",
   "swap": {
    "numbers": true,
    "story": true,
@@ -11796,7 +11798,10 @@
     "keys": [
      "job",
      "planes",
-     "rings"
+     "rings",
+     "plain",
+     "by",
+     "words"
     ],
     "actions": [
      "drag",
@@ -11818,7 +11823,10 @@
     "keys": [
      "job",
      "planes",
-     "rings"
+     "rings",
+     "plain",
+     "by",
+     "words"
     ],
     "actions": [
      "drag",
@@ -11839,7 +11847,10 @@
     "keys": [
      "job",
      "planes",
-     "rings"
+     "rings",
+     "plain",
+     "by",
+     "words"
     ],
     "actions": [
      "drag",
@@ -12742,7 +12753,7 @@
   ],
   "shows": "An hour is 60 minutes, not 100. Each whole liter holds two halves, so halves are counted, not taken.",
   "bestFor": "stories with hours and minutes, how many unit fractions fit in an amount",
-  "notFor": "times of day, spans over 5 hours, over 30 groups, fractions like three fourths",
+  "notFor": "times of day, spans over 5 hours, over 36 groups, fractions like three fourths",
   "swap": {
    "numbers": true,
    "story": true,
@@ -12834,7 +12845,8 @@
      "goods",
      "have",
      "part",
-     "dec"
+     "dec",
+     "each"
     ],
     "actions": [
      "slide",
@@ -12929,13 +12941,55 @@
   ],
   "shows": "Only same-size spaces from 0 to 1 are unit fractions. The bottom number says how many spaces.",
   "bestFor": "splitting 0 to 1 evenly, and marking a fraction by its bottom number",
-  "notFor": "fractions of 1 or more, bottoms over 8, sevenths by hand, decimals",
+  "notFor": "fractions of 1 or more, bottoms over 8, sevenths by hand, decimals, a line that is not from 0 to 1",
   "swap": {
    "numbers": true,
    "story": true,
    "theme": true
   },
   "kinds": {
+   "placed": {
+    "does": "Somebody has put the flamingos already. Check if all spaces are the same, and fix the bad one or let the goat go.",
+    "keys": [
+     "parts",
+     "placed"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "long": {
+    "does": "The bridge is a number of steps long, like 12. Share the steps to find where every mark goes.",
+    "keys": [
+     "parts",
+     "long",
+     "snack",
+     "squeezed"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
    "snack": {
     "does": "Make even spaces by hand, then lay the carrot at the unit fraction, one space from 0.",
     "keys": [
@@ -13011,6 +13065,29 @@
     ],
     "topics": [
      "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "hung": {
+    "does": "The lamp hangs already. Count the spaces: is it right? Fix it or light it up.",
+    "keys": [
+     "lamp",
+     "start",
+     "hung",
+     "who"
+    ],
+    "actions": [
+     "slide",
+     "drag"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions",
+     "equivalent-fractions"
     ],
     "numbers": [
      "fractions"
@@ -13328,8 +13405,8 @@
    "spool"
   ],
   "shows": "Any number both bottoms go into fits, and two parts can make one more whole.",
-  "bestFor": "common denominators beyond the smallest, adding mixed numbers whose parts make a whole",
-  "notFor": "bottoms over 8 on a coat, over 36 teeth, subtraction, more than 5 wholes",
+  "bestFor": "is 24 a common denominator too, common denominators beyond the smallest, adding mixed numbers whose parts make a whole",
+  "notFor": "bottoms over 10 on a coat, over 48 teeth, subtraction, more than 11 wholes",
   "swap": {
    "numbers": true,
    "story": true,
@@ -13344,6 +13421,8 @@
      "right",
      "sold",
      "stock",
+     "on",
+     "none",
      "ask",
      "why"
     ],
@@ -13373,6 +13452,7 @@
      "b",
      "den",
      "trap",
+     "ordered",
      "ask",
      "why"
     ],

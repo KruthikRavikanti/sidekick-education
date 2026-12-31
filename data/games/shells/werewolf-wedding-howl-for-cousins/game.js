@@ -15,11 +15,13 @@ Sidekick.game(Sidekick.shell({
     { kind: "howl", goods: "shampoo", have: 10, part: 2, dec: true },
     { alt: [
       { kind: "first", goods: "ribbon", have: 7, gone: 1, part: 2 },
-      { kind: "howl", goods: "sausage", have: 9, part: 3 },
+      { kind: "howl", goods: "sausage", have: 8, each: 2, tag: "counts_halves_for_wholes" },
       { kind: "first", goods: "shampoo", have: 8, gone: 2, part: 3 }
     ] }
   ],
   spares: [
+    { kind: "howl", goods: "ribbon", have: 9, each: 3, tag: "counts_halves_for_wholes" },
+    { kind: "howl", goods: "sausage", have: 9, part: 3 },
     { kind: "howl", goods: "shampoo", have: 2, part: 2 },
     { kind: "howl", goods: "shampoo", have: 5, part: 5, dec: true },
     { kind: "first", goods: "ribbon", have: 15, gone: 1, part: 2 },

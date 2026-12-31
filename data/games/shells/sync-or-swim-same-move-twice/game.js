@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "sync", eq: "x + 7 = 19" },
     { kind: "sync", eq: "n - 5 = 13", hint: "5 of the hut's people are missing. Call them in, here and there." },
     { kind: "sync", eq: "24 = m + 8", hint: "The hut is in the lower pool now. The rule is the same." },
-    { kind: "sync", eq: "k - 9 = 17" },
+    { kind: "sync", eq: "k + 14 = 37", half: true },
     { alt: [
       { kind: "sync", eq: "y + 12 = 33" },
       { kind: "sync", eq: "31 = w - 6" },
@@ -23,6 +23,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "sync", eq: "x + 6 = 17" },
     { kind: "sync", eq: "20 = n + 5" },
     { kind: "sync", eq: "m - 4 = 21" },
-    { kind: "sync", eq: "k - 8 = 15" }
+    { kind: "sync", eq: "k - 8 = 15" },
+    { kind: "sync", eq: "k - 9 = 17", half: true },
+    { kind: "sync", eq: "y + 15 = 48" }
   ]
 }));

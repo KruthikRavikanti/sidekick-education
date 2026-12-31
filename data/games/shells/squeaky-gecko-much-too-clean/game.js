@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "sign", num: "0.305", trap: "0.0305", who: "pig" },
       { kind: "sign", num: "0.062", trap: "0.0062", who: "hen" },
-      { kind: "sign", num: "0.218", trap: "0.0218", who: "bear" }
+      { kind: "sign", num: "0.26", trap: "0.026", who: "bear" }
     ] }
   ],
   spares: [

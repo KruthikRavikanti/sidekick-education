@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { seats: 7 },
     { canoes: [[5, 12], [4, 7], [7, 16]] },
     { seats: 9 },
-    { alt: [{ seats: 16 }, { seats: 14 }, { seats: 18 }] },
+    { alt: [{ seats: 16 }, { canoes: [[6, 13], [4, 6], [8, 16]] }, { seats: 14 }] },
   ],
-  spares: [{ seats: 5 }, { seats: 4 }, { canoes: [[3, 8], [5, 9], [6, 14]] }, { canoes: [[5, 8], [6, 12], [2, 3]] }],
+  spares: [{ seats: 18 }, { seats: 5 }, { seats: 4 }, { canoes: [[3, 8], [5, 9], [6, 14]] }, { canoes: [[5, 8], [6, 12], [2, 3]] }],
 }));

@@ -1,12 +1,13 @@
 /* Sidekick game shell: syncorswim. Sync or Swim: synchronized swimming for old gentlemen with moustaches and flower caps (grades 6 to 8). It sits on core.js, look.js, pieces.js.
      kind: 'sync', eq: 'x + 7 = 19'      an equation in two pools. A floating hut called x hides swimmers, the others float next to it. Point at the last one who may stay, or call more in,
                                          until the hut is alone, and make the SAME move in the other pool. Then the hut opens and everybody dances.
-                                         eq may be 'x + 7 = 19', 'n - 5 = 13', '24 = x + 8' or '13 = n - 5': whole numbers, 2 to 12 beside the letter, no pool over 44, x from 3 to 40.
+                                         eq may be 'x + 7 = 19', 'n - 5 = 13', '24 = x + 8' or '13 = n - 5': whole numbers, 2 to 20 beside the letter, no pool over 52, x from 3 to 48.
+                                         half: true: the coach cleared the pool with the hut already, and only that one. The child finishes the move
                                          The slip makes itself: only the pool with the hut is cleared, the other one stays as it was (x = 19).
      kind: 'ride', by: 'bus', groups: 6, all: 24     a story to build: 6 equal buses bring 24 swimmers. Slide in the closed buses and the bikes, then pull one bendy bus longer until it has
                                          the right number of seats. by: bus, van, boat, taxi. groups 2 to 8, the answer (all / groups) whole.
                                          The slip makes itself: one bus and 6 bikes, b + 6 = 24.
-     kind: 'ride', by: 'bus', bikes: 6, all: 24      the look-alike: ONE bus and 6 on bikes. The slip makes itself: 6 buses. all has to be a multiple of bikes for that, and all - bikes at most 39.
+     kind: 'ride', by: 'bus', bikes: 6, all: 24      the look-alike: ONE bus and 6 on bikes. The slip makes itself: 6 buses. bikes 2 to 8, all has to be a multiple of bikes for that, and all - bikes at most 39. all up to 47 in both.
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), flowers (six emoji for the caps), rounds (3 to 6). */
 (function () {
@@ -44,25 +45,25 @@
     height: 116, action: 'Music!',
     read: function (o, no) {
       var m = /^\s*(?:([a-z]) ([+-]) (\d+) = (\d+)|(\d+) = ([a-z]) ([+-]) (\d+))\s*$/.exec(String(o.eq || '').replace('−', '-')); if (!m) no("needs `eq`, like 'x + 7 = 19'"); var flip = !m[1], r = { kind: 'sync', flip: flip, L: m[1] || m[6], sign: (m[2] || m[7]) === '+' ? 1 : -1, p: +(m[3] || m[8]), q: +(m[4] || m[5]) };
-      r.a0 = r.sign * r.p; r.x = r.q - r.a0; r.eq = flip ? r.q + ' = ' + r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p : r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p + ' = ' + r.q; if (!int(r.p, 2, 12) || !int(r.q, 3, 44) || !int(r.x, 3, 40)) no('has a number that does not fit in the pool'); return r;
+      r.a0 = r.sign * r.p; r.x = r.q - r.a0; r.eq = flip ? r.q + ' = ' + r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p : r.L + (r.sign > 0 ? ' + ' : ' − ') + r.p + ' = ' + r.q; if (!int(r.p, 2, 20) || !int(r.q, 3, 52) || !int(r.x, 3, r.sign > 0 ? 48 : 52)) no('has a number that does not fit in the pool'); r.half = !!o.half; r.top = Math.max(r.q, r.x) > 44 ? 52 : 44; return r;
     },
-    data: function (r) { return { a: r.a0, b: r.q }; },
+    data: function (r, demo) { return { a: r.half && !demo ? 0 : r.a0, b: r.q }; },
     say: function (r) { return 'Point at the last swimmer who may stay. With + you call more in.'; },
-    ask: function (r) { return r.eq + '. How many are in the hut called ' + r.L + '?'; },
+    ask: function (r) { return r.half ? r.eq + '. The coach cleared one pool. Are they in sync now?' : r.eq + '. How many are in the hut called ' + r.L + '?'; },
     win: function (r) { return r.L + ' = ' + r.x + '. ' + (r.sign > 0 ? r.p + ' out on both sides: ' + r.q + ' − ' + r.p : r.p + ' in on both sides: ' + r.q + ' + ' + r.p) + ' = ' + r.x + '.'; },
-    why: function (r) { return r.p + (r.sign > 0 ? ' went out' : ' came in') + ' on one side only. Now the pools are not equal. Do the same move on both sides.'; },
+    why: function (r) { return r.p + (r.sign > 0 ? ' went out' : ' came in') + ' on one side only. So the pools are not equal any more.'; },
     tell: function (r, d) { if (SYNC.trap(r, d)) return null; var u = d.a - r.a0, v = d.b - r.q; if (u === v) return 'Still in sync, but ' + r.L + ' is not alone yet. Somebody is with the hut' + (d.a < 0 ? ', or missing.' : '.'); if (d.a === 0) return 'Next to the hut ' + MOVE(u) + ', in the other pool ' + MOVE(v) + '. It has to be the same.'; return 'First get ' + r.L + ' alone. Then do the very same move in the other pool.'; },
     how: function (r) { return ['Get the hut alone in its pool.', { at: r.p, say: 'Then the same move in the other pool.' }]; },
     lesson: function (r) { return ['The two pools are equal. The same move on both keeps them equal.', { at: r.p, say: r.sign > 0 ? r.p + ' go out here, and ' + r.L + ' is alone.' : r.p + ' are missing here. Call ' + r.p + ' in, and ' + r.L + ' is alone.' }, { at: 2 * r.p, say: r.sign > 0 ? r.p + ' go out there too: ' + r.q + ' − ' + r.p + ' = ' + r.x + '.' : r.p + ' come in there too: ' + r.q + ' + ' + r.p + ' = ' + r.x + '.' }]; },
-    steps: function (r, slip) { var out = [{ tap: r.sign > 0 ? 'am' : 'ap', times: r.p }]; if (!slip) out.push({ tap: r.sign > 0 ? 'bm' : 'bp', times: r.p }); return out; },
-    check: function (r, d) { return d.a === 0 && d.b === r.x; }, trap: function (r, d) { return d.a === 0 && d.b === r.q; }, ready: function (r, d) { return d.moved; },
+    steps: function (r, slip, demo) { var out = [{ tap: r.sign > 0 ? 'am' : 'ap', times: r.p }]; if (r.half && !demo) out = slip ? [{ tap: 'ap' }, { tap: 'am' }] : []; if (!slip) out.push({ tap: r.sign > 0 ? 'bm' : 'bp', times: r.p }); return out; },
+    check: function (r, d) { return d.a === 0 && d.b === r.x; }, trap: function (r, d) { return d.a === 0 && d.b === r.q; }, ready: function (r, d) { return d.moved || r.half; },
     scene: function (X) {
-      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 92, 3), YA = r.flip ? 71 : 26, YB = r.flip ? 26 : 71, XA = 27, XB = 3.500, show = null, run = 0, cap = CAPS[X.memo.kind % 8];
+      var r = X.r, d = X.d, st = X.stage, CW = r.top > 44 ? 5.800 : 6.700, V = K.view(X, 0, 24, 100, 92, 3), YA = r.flip ? 71 : 26, YB = r.flip ? 26 : 71, XA = 27, XB = 3.500, show = null, run = 0, cap = CAPS[X.memo.kind % 8];
       var at = function (x0, y0, i) { return [x0 + 3.300 + Math.floor(i / 4) * CW, y0 + 6.600 + (i % 4) * RH]; }, home = function () { if (show) { run += 1; show = null; } };
-      var set = function (k, v) { home(); var lo = k === 'a' ? -r.p * (r.sign < 0 ? 1 : 0) : 0, hi = k === 'a' ? 26 : 44, was = d[k]; v = clip(v, lo, hi); if (v === was) { sound('no'); return; } d[k] = v; d.moved = d.a !== r.a0 || d.b !== r.q; sound(v > was ? 'pop' : 'tick'); var i = Math.max(v, was) - 1 + (k === 'a' && r.sign < 0 ? r.p : 0), q = at(k === 'a' ? XA : XB, k === 'a' ? YA : YB, Math.max(0, i)); fx.boom(st, 'splash', q[0], q[1], { n: 6, size: 0.4 }); };
-      [['a', YA], ['b', YB]].forEach(function (q) { var n = q[0] === 'a' ? 'next to the hut' : 'in the other pool'; X.key(q[0] + 'p', '+', 90, 15, false, 'One more ' + n, function () { set(q[0], d[q[0]] + 1); }, 7, q[1] + 8.500, 13); X.key(q[0] + 'm', '−', 90, 15, true, 'One fewer ' + n, function () { set(q[0], d[q[0]] - 1); }, 7, q[1] + 23.500, 13); });
+      var set = function (k, v) { home(); var lo = k === 'a' ? -r.p * (r.sign < 0 ? 1 : 0) : 0, hi = k === 'a' ? 26 : r.top, was = d[k]; v = clip(v, lo, hi); if (v === was) { sound('no'); return; } d[k] = v; d.moved = d.a !== r.a0 || d.b !== r.q; sound(v > was ? 'pop' : 'tick'); var i = Math.max(v, was) - 1 + (k === 'a' && r.sign < 0 ? r.p : 0), q = at(k === 'a' ? XA : XB, k === 'a' ? YA : YB, Math.max(0, i)); fx.boom(st, 'splash', q[0], q[1], { n: 6, size: 0.4 }); };
+      [['a', YA], ['b', YB]].forEach(function (q) { var n = q[0] === 'a' ? 'next to the hut' : 'in the other pool'; X.key(q[0] + 'p', '+', 90, 15, false, 'One more ' + n, function () { set(q[0], d[q[0]] + 1); }, 7, q[1] + 8.500, 13); X.key(q[0] + 'm', '−', 90, 15, false, 'One fewer ' + n, function () { set(q[0], d[q[0]] - 1); }, 7, q[1] + 23.500, 13); });
       // point at the last one who may stay
-      var area = function (k, x0, y0, w) { var off = k === 'a' && r.sign < 0 ? r.p : 0; K.touch(st, { x: k === 'a' ? 4 : x0 - 1, y: y0, w: k === 'a' ? w + x0 - 5 : w, h: 32, z: 11, on: function () { return X.started() && !X.won() && !show; }, value: function () { return d[k]; }, want: function (x, y) { if (x < x0 + 0.300) return -off; var c = Math.floor((x - x0) / CW), n = c * 4 + clip(Math.floor((y - y0 - 3.200) / RH), 0, 3) + 1; return clip(n - off, -off, k === 'a' ? 26 - off : 44); }, set: function (v) { X.wave += 1; set(k, v); X.say(X.askFor()); X.draw(); st.changed(); } }); };
+      var area = function (k, x0, y0, w) { var off = k === 'a' && r.sign < 0 ? r.p : 0; K.touch(st, { x: k === 'a' ? 4 : x0 - 1, y: y0, w: k === 'a' ? w + x0 - 5 : w, h: 32, z: 11, on: function () { return X.started() && !X.won() && !show; }, value: function () { return d[k]; }, want: function (x, y) { if (x < x0 + 0.300) return -off; var c = Math.floor((x - x0) / CW), n = c * 4 + clip(Math.floor((y - y0 - 3.200) / RH), 0, 3) + 1; return clip(n - off, -off, k === 'a' ? 26 - off : r.top); }, set: function (v) { X.wave += 1; set(k, v); X.say(X.askFor()); X.draw(); st.changed(); } }); };
       area('a', XA, YA, 54); area('b', XB, YB, 78);
       var side = function (a) { return a > 0 ? r.L + ' + ' + a : a < 0 ? r.L + ' − ' + -a : r.L; };
       function paint() {
@@ -106,7 +107,7 @@
     height: 114, action: 'Drive in!',
     read: function (o, no) {
       var r = { kind: 'ride', by: o.by, all: o.all, ask: o.ask }, b = BY[o.by]; if (!b) no('needs `by`: bus, van, boat or taxi'); r.b = b; r.L = b[2]; if (!int(o.all, 6, 47)) no('needs `all` up to 47'); r.many = !!o.groups;
-      if (r.many) { if (!int(o.groups, 2, 8) || o.all % o.groups) no('needs `groups` from 2 to 8 that share `all` evenly'); r.ans = { n: o.groups, m: 0, s: o.all / o.groups }; r.slip = { n: 1, m: o.groups, s: o.all - o.groups }; }
+      if (r.many) { if (!int(o.groups, 2, 8) || o.all % o.groups) no('needs `groups` from 2 to 8 that share `all` evenly'); r.ans = { n: o.groups, m: 0, s: o.all / o.groups }; r.slip = { n: 1, m: o.groups, s: Math.min(39, o.all - o.groups) }; }
       else { if (!int(o.bikes, 2, 8) || o.all % o.bikes) no('needs `bikes` from 2 to 8 that go into `all` evenly, or `groups`'); r.ans = { n: 1, m: o.bikes, s: o.all - o.bikes }; r.slip = { n: o.bikes, m: 0, s: o.all / o.bikes }; }
       if (r.ans.s > 39 || r.slip.s > 39 || r.ans.s < 2) no('needs 2 to 39 in a ' + b[0]); return r;
     },
@@ -171,9 +172,9 @@
       height: function (G) { return of(G.r).height; }, action: function (G) { return of(G.r).action; },
       read: function (o, name) { var no = function (m) { fail('syncorswim', name + ' ' + m); }; if (!KIND[o.kind]) no("needs `kind`: 'sync' or 'ride'"); return KIND[o.kind].read(o, no); },
       like: function (r) { return r.kind === 'ride' ? (r.many ? 'ride times' : 'ride plus') : 'sync' + (r.sign > 0 ? '+' : '-'); },
-      data: function (G) { return of(G.r).data(G.r); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); }, tell: function (G, d) { return of(G.r).tell(G.r, d); },
-      how: function (G) { return of(G.r).how(G.r); }, lesson: function (G) { return of(G.r).lesson(G.r); }, steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); }, ready: function (r, d) { return of(r).ready(r, d); },
-      scene: function (X) { return of(X.r).scene(X); }
+      data: function (G) { return of(G.r).data(G.r, G.demo); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); }, tell: function (G, d) { return of(G.r).tell(G.r, d); },
+      how: function (G) { return of(G.r).how(G.r); }, lesson: function (G) { return of(G.r).lesson(G.r); }, steps: function (G, slip) { return of(G.r).steps(G.r, slip, G.demo); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); }, ready: function (r, d) { return of(r).ready(r, d); },
+      scene: function (X) { if (X.r.half && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); }); return of(X.r).scene(X); }
     });
   });
 })();

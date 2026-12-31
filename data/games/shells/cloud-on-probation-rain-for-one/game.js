@@ -16,10 +16,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "rain", a: 14, b: 4, one: "plant" },
       { kind: "rain", a: 9, b: 6, one: "hour", ask: "9 liters fall in 6 hours, always at the same speed. Liters per hour?" },
-      { kind: "rain", a: 22, b: 4, one: "cactus" }
+      { kind: "load", per: 3, b: 8, one: "roof", tag: "whole_amount_for_one", hint: "3 liters is for one roof. How many roofs are waiting?" }
     ] }
   ],
   spares: [
+    { kind: "rain", a: 22, b: 4, one: "cactus" },
     { kind: "rain", a: 28, b: 7, one: "plant" },
     { kind: "rain", a: 18, b: 9, one: "mushroom" },
     { kind: "rain", a: 13, b: 2, one: "roof" },

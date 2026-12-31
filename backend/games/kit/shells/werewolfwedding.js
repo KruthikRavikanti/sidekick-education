@@ -6,9 +6,10 @@
      kind: 'then', act: 'dinner', h: 1, m: 30, plus: 40   two parts, one after the other: 130. trap: 170
      kind: 'left', act: 'dance', h: 2, m: 0, minus: 45    a part that has begun already: 75 are left. trap: 155
      act: arch cake dinner dance lamp (what stands on the hill)          h: 1 to 3, m: 0 to 55 in fives, plus and minus: 5 to 55 in fives
-   B. The howl. Push Kevin's nose up: the longer he howls, the more cousins come, one for every O (1 to 30). Then they use up what there is, each one its part.
+   B. The howl. Push Kevin's nose up: the longer he howls, the more cousins come, one for every O (1 to 36). Then they use up what there is, each one its part.
      kind: 'howl', goods: 'shampoo', have: 4, part: 2     4 liters, each cousin needs 1/2 liter: 8 cousins. trap: half of 4, 2 cousins
      kind: 'first', goods: 'sausage', have: 6, gone: 2, part: 4     Kevin takes 2 himself, then 1/4 for each: 16 cousins. trap: 1
+     kind: 'howl', goods: 'sausage', have: 8, each: 2     the look-alike: each cousin eats 2 WHOLE pounds, so 4 cousins. trap: 16 (tag: 'counts_halves_for_wholes')
      goods: shampoo (liters) ribbon (yards) sausage (pounds)       part: 2 to 5, what is left must be a multiple of it     dec: true writes 0.5 and not 1/2
    Round keys: kind and the ones above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), gifts (six emoji), rounds (3 to 6, all from A or all from B). */
@@ -132,7 +133,7 @@
     var strip = function () {
       var bar = ph !== 'build' || X.help, all = Math.max(end, r.t0 + r.t, bar ? r.t0 + d.n : 0) * 1.04, k = 88 / all, x = 6, y = 104.6, s = board(3, 102.4, 94, bar ? 16.6 : 9.6), i;
       var block = function (m, txt, c, small) { var w = m * k; s += D.rect(x + 0.2, y, w - 0.4, 5.6, c, 0.9) + (w > 4 ? K.txt(x + w / 2, y + 4.1, w > small * 2 ? txt : w > 10 ? m + ' min' : m, w > small * 2 ? 3.5 : 3.2, INK) : ''); x += w; };
-      for (i = 0; i < r.h; i++) if (!i && r.t0) { s += D.rect(x + 0.2, y, 60 * k - 0.4, 5.6, '#cabdff', 0.9) + (bar ? K.txt(x + (60 + r.t0) * k / 2, y + 4.1, 60 - r.t0, 3.2, INK) : ''); x += 60 * k; } else block(60, X.help || X.demo ? '60 minutes' : '1 hour', i % 2 ? '#b9a7ff' : '#cabdff', X.help || X.demo ? 9.5 : 6); if (r.m) block(r.m, r.m + ' minutes', '#ffd98a', 9.5); if (r.plus) block(r.plus, 'Grandpa: ' + r.plus, '#a8e6cf', 8.5);
+      for (i = 0; i < r.h; i++) if (!i && r.t0) { s += D.rect(x + 0.2, y, 60 * k - 0.4, 5.6, '#cabdff', 0.9) + (bar ? K.txt(x + (60 + r.t0) * k / 2, y + 4.1, 60 - r.t0, 3.2, INK) : ''); x += 60 * k; } else block(60, X.help || X.demo ? '60 minutes' : '1 hour', i % 2 ? '#b9a7ff' : '#cabdff', X.help || X.demo ? 9.5 : 6); if (r.m) block(r.m, r.m + ' minutes', '#ffd98a', 10.5); if (r.plus) block(r.plus, 'Grandpa: ' + r.plus, '#a8e6cf', 8.5);
       if (r.t0) { s += D.rect(6, y - 0.4, r.t0 * k, 6.4, '#4b4266', 0.9, 'opacity=".78"') + K.txt(6 + r.t0 * k / 2, y + 4.1, r.t0 * k > 20 ? r.t0 + ' are over' : r.t0 * k > 11 ? r.t0 + ' over' : r.t0, 3.5, '#ffffff'); }
       if (bar) { var w = d.n * k; s += D.rect(6 + r.t0 * k, y + 6.8, w, 5.6, '#ffffff', 2.4, 'stroke="#8d84c9" stroke-width=".6"') + K.txt(6 + r.t0 * k + Math.max(w / 2, 9), y + 10.9, 'cloud ' + d.n, 3.6, INK); if (ph !== 'build') { var c = 6 + t * k; s += D.line(c, y - 1.4, c, y + 13, '#ff5d73', 0.9) + D.circ(c, y - 1.6, 1.3, '#ff5d73'); } }
       S3.set(s);
@@ -165,7 +166,7 @@
   };
   var FUR = ['#8a93b8', '#b98a5e', '#7d74a8', '#c9a27c', '#94a89a', '#a87a8a'], ONE = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth' }, ALL = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths' };
   var bit = function (r) { return r.dec ? String(K.nice(1 / r.part)) : '{1/' + r.part + '}'; }, amount = function (n, g) { return n + ' ' + GOODS[g].unit[n === 1 ? 0 : 1]; };
-  var OAT = function (i) { return [45.5 + (i % 5) * 12, 33 + Math.floor(i / 5) * 7.6]; }, SEAT = function (i) { return [49.5 + (i % 5) * 10.8, 76 - Math.floor(i / 5) * 7.6]; };
+  var OAT = function (i, c) { return [c > 5 ? 44.5 + (i % 6) * 10 : 45.5 + (i % 5) * 12, 33 + Math.floor(i / c) * 7.6]; }, SEAT = function (i, c) { return [c > 5 ? 48 + (i % 6) * 9.3 : 49.5 + (i % 5) * 10.8, 76 - Math.floor(i / c) * 7.6]; };
   // one bottle, ribbon or sausage. full: how many of its parts are still there. cuts: are the parts marked
   var piece = function (g, x, y, w, h, n, full, cuts, tag) {
     var s = '', i, k = full / n, c;
@@ -174,31 +175,31 @@
     return s + (tag ? g === 'shampoo' ? D.pic('🐺', x + w / 2, y - h / 2, Math.min(6, w)) : K.txt(x + w / 2, y - h * 0.22, 'Kevin', Math.min(3.6, h * 0.9), '#ffffff') : '');
   };
   var party = function (X, S1, S2, S3) {
-    var r = X.r, d = X.d, st = X.stage, ph = 'build', here = 0, kev = false;
+    var r = X.r, d = X.d, st = X.stage, ph = 'build', here = 0, kev = false, COL = Math.max(r.ans, r.t) > 30 ? 6 : 5, TOP = COL * 6;
     var lay = function (i) { var n = r.have, w, cols, rows, h; if (r.goods === 'shampoo') { w = Math.min(7.4, 52 / n - 1); return [71.5 - n * (w + 1) / 2 + i * (w + 1) + 0.5, 100, w, 15]; } cols = n > 5 ? 2 : 1; rows = Math.ceil(n / cols); h = Math.min(4, 17 / rows - 1); w = cols === 2 ? 25 : 40; return [cols === 2 ? 45.5 + (i % 2) * 27 : 52, 100 - (rows - 1 - Math.floor(i / cols)) * (h + 1), w, h]; };
-    var things = function () { var s = '', i, left = r.ans - Math.min(here, r.ans), q, full; for (i = 0; i < r.have; i++) { q = lay(i); if (i < r.gone) full = kev ? 0 : r.part; else { full = clamp(left - (i - r.gone) * r.part, 0, r.part); if (ph === 'eat' || ph === 'full') full = 0; } s += piece(r.goods, q[0], q[1], q[2], q[3], r.part, full, (X.help || X.won() || X.demo) && i >= r.gone, i < r.gone); } return s; };
+    var things = function () { var s = '', i, left = r.ans - Math.min(here, r.ans), q, full; for (i = 0; i < r.have; i++) { q = lay(i); if (i < r.gone) full = kev ? 0 : r.part; else { full = r.each ? clamp(left * r.each - i, 0, 1) : clamp(left - (i - r.gone) * r.part, 0, r.part); if (ph === 'eat' || ph === 'full') full = 0; } s += piece(r.goods, q[0], q[1], q[2], q[3], r.part, full, (X.help || X.won() || X.demo) && i >= r.gone, i < r.gone); } if (r.each && (X.help || X.won() || X.demo)) for (i = 0; i < r.have; i += r.each) { q = lay(i); var q2 = lay(i + r.each - 1); s += D.rect(Math.min(q[0], q2[0]) - 0.6, q[1] - q[3] - 0.6, Math.max(q[0], q2[0]) + q[2] - Math.min(q[0], q2[0]) + 1.2, q2[1] - q[1] + q[3] + 1.2, 'none', 1, 'stroke="#ffd45c" stroke-width=".7" stroke-dasharray="1.4 1"'); } return s; };
     var guests = function () {
-      var s = '', i, q, n = Math.min(here, d.n), w; for (i = n - 1; i >= 0; i--) { q = SEAT(i); w = i < r.ans; s += wolf(q[0], q[1], 0.76, { c: FUR[(i * 5 + Math.floor(i / 6)) % 6], mood: w ? 'yay' : 'sad', flat: true, foam: w && r.goods === 'shampoo', tie: w && r.goods === 'ribbon' ? ['#ff5d73', '#ffd45c', '#7fd8c9'][i % 3] : null, chew: w && r.goods === 'sausage', stink: !w && r.goods === 'shampoo' }); if (!w && r.goods !== 'shampoo') s += K.txt(q[0] + 6, q[1] - 13, '?', 6, '#ffd45c'); }
+      var s = '', i, q, n = Math.min(here, d.n), w; for (i = n - 1; i >= 0; i--) { q = SEAT(i, COL); w = i < r.ans; s += wolf(q[0], q[1], 0.76, { c: FUR[(i * 5 + Math.floor(i / 6)) % 6], mood: w ? 'yay' : 'sad', flat: true, foam: w && r.goods === 'shampoo', tie: w && r.goods === 'ribbon' ? ['#ff5d73', '#ffd45c', '#7fd8c9'][i % 3] : null, chew: w && r.goods === 'sausage', stink: !w && r.goods === 'shampoo' }); if (!w && r.goods !== 'shampoo') s += K.txt(q[0] + 6, q[1] - 13, '?', 6, '#ffd45c'); }
       return s;
     };
     var sky = function () {
       var s = moon(21, 45, 9), i, q, n = d.n; (X.memo.photos || []).forEach(function (c, j) { var x = 6 + j * 9; s += D.line(x - 6, 25.6, x + 9, 25.6, '#e9dfff', 0.4) + '<g transform="rotate(' + (j % 2 ? 4 : -4) + ' ' + x + ' 26)">' + D.rect(x - 3.4, 26, 6.8, 7.6, '#ffffff', 0.4) + D.rect(x - 2.7, 26.7, 5.4, 5, '#6a5aa5', 0.2) + wolf(x, 32.4, 0.24, { c: FUR[c % 6], mood: 'yay', flat: true }) + '</g>'; });
-      for (i = here; i < n; i++) { q = OAT(i); s += '<g' + (i === n - 1 && ph === 'build' ? ' class="k-pop"' : '') + '>' + D.text(q[0], q[1] + 2.4, 'O', 7.4 + (i % 2) * 0.7, i % 5 === 4 ? '#ffd45c' : '#ffffff', 'middle', '#5a4aa8') + '</g>'; }
-      if (n && ph === 'build') { q = howler(22, 99, 1.62, n / 30).mouth; s += D.text(clamp(q[0] + 4, 10, 44), clamp(q[1] - 1, 33, 90), 'A', 5, '#ffffff', 'middle', '#5a4aa8') + ''; }
+      for (i = here; i < n; i++) { q = OAT(i, COL); s += '<g' + (i === n - 1 && ph === 'build' ? ' class="k-pop"' : '') + '>' + D.text(q[0], q[1] + 2.4, 'O', 7.4 + (i % 2) * 0.7, i % 5 === 4 ? '#ffd45c' : '#ffffff', 'middle', '#5a4aa8') + '</g>'; }
+      if (n && ph === 'build') { q = howler(22, 99, 1.62, n / TOP).mouth; s += D.text(clamp(q[0] + 4, 10, 44), clamp(q[1] - 1, 33, 90), 'A', 5, '#ffffff', 'middle', '#5a4aa8') + ''; }
       S1.set(s);
     };
     var ground = function () {
       var s = '', i; if (ph !== 'build') s += guests(); s += things();
       if (ph === 'foam') { s += D.path('M42 101v-40q28 -16 58 0v40z', '#ffffff'); for (i = 0; i < 40; i++) { var row = Math.floor(i / 8), fxx = 43 + (i % 8) * 8 + (row % 2) * 4, fy = 57 + row * 10 - Math.sin((i % 8) / 7 * Math.PI) * (row ? 2 : 6); s += D.circ(fxx, fy, 6 + (i * 7 % 5) * 0.7, '#ffffff', 'stroke="#c3def5" stroke-width=".6"'); } for (i = 0; i < Math.min(5, d.n); i++) s = D.poly([[48.5 + i * 10, 50], [48.5 + i * 10, 38], [53 + i * 10, 46]], FUR[i]) + D.poly([[53 + i * 10, 46], [57.5 + i * 10, 38], [57.5 + i * 10, 50]], FUR[i]) + s; }
       if (ph === 'tied') { for (i = 0; i < 6; i++) s += D.path('M41 ' + (58 + i * 7) + 'q29 ' + (i % 2 ? 9 : -7) + ' 58 0', 'none', 'stroke="' + (i % 2 ? '#ff9fc0' : '#ff7aa2') + '" stroke-width="3.6"'); s += D.pic('🎀', 70, 58, 24, 'class="k-bob"'); }
-      s += howler(22, 99, 1.62, ph === 'build' ? d.n / 30 : 0, ph === 'eat' ? 1.75 : 1).svg; if (ph === 'eat') s += D.pic('🌭', 41, 92, 7);
+      s += howler(22, 99, 1.62, ph === 'build' ? d.n / TOP : 0, ph === 'eat' ? 1.75 : 1).svg; if (ph === 'eat') s += D.pic('🌭', 41, 92, 7);
       if (X.won() && ph === 'photo') s += D.pic('📸', 37, 92, 8);
       S2.set(s);
     };
     var sign = function () {
       var s = board(3, 102.4, 40, 16) + board(45.5, 102.4, 51.5, 16), n = d.n, g = GOODS[r.goods], w = r.goods === 'shampoo' ? 5.4 : 0, q = lay(0); s += K.txt(23, 111.6, n, 9, INK) + K.txt(23, 116.4, n === 1 ? 'cousin' : 'cousins', 4, INK);
-      s += wolf(52, 116.8, 0.62, { c: FUR[0], flat: true }) + K.txt(72, 107.6, 'for 1 cousin:', 3.8, INK); s += r.dec ? K.txt(71, 115.4, K.nice(1 / r.part) + ' ' + g.unit[0], 5.4, INK) : D.frac(63, 112.2, 1, r.part, 4.4, INK) + K.txt(75, 114.8, g.unit[0], 4.8, INK);
-      s += w ? D.rect(89.6, 104.4, 2.6, 2, '#ff7aa2', 0.4) + D.rect(88, 106.2, 5.8, 10.8, '#ffffff', 1.2, 'stroke="' + INK + '" stroke-width=".5"') + D.rect(88.4, 116.7 - 10.2 / r.part, 5, 10.2 / r.part, '#7fd8c9', 0.9) : piece(r.goods, 86, 114.4, 9, 3, 1, 1, false); S3.set(s);
+      s += wolf(52, 116.8, 0.62, { c: FUR[0], flat: true }) + K.txt(72, 107.6, 'for 1 cousin:', 3.8, INK); s += r.each ? K.txt(72.5, 115, r.each + ' ' + g.unit[1], 4.6, INK) : r.dec ? K.txt(71, 115.4, K.nice(1 / r.part) + ' ' + g.unit[0], 5.4, INK) : D.frac(63, 112.2, 1, r.part, 4.4, INK) + K.txt(75, 114.8, g.unit[0], 4.8, INK);
+      if (r.each && !w) for (var e = 0; e < r.each; e++) s += piece(r.goods, 86, 115.8 - e * 3.4, 9, 2.8, 1, 1, false); else s += w ? D.rect(89.6, 104.4, 2.6, 2, '#ff7aa2', 0.4) + D.rect(88, 106.2, 5.8, 10.8, '#ffffff', 1.2, 'stroke="' + INK + '" stroke-width=".5"') + D.rect(88.4, 116.7 - 10.2 / r.part, 5, 10.2 / r.part, '#7fd8c9', 0.9) : piece(r.goods, 86, 114.4, 9, 3, 1, 1, false); S3.set(s);
     };
     var paint = function () { sky(); ground(); sign(); }, back = function () { ph = 'build'; here = 0; kev = false; };
     var come = function (then) {
@@ -213,9 +214,9 @@
       }); X.later(7000, function () { back(); X.say(X.askFor()); }); },
       win: function () { come(function () { X.busy = false; ph = 'photo'; X.memo.photos = (X.memo.photos || []).concat([X.index]); paint(); sound('ding'); fx.flash(st, '#ffffff'); fx.boom(st, 'star', 70, 56, { n: 18 }); }); },
       scene: function () {
-        var y0 = 0, v0 = 0, set = function (v) { v = clamp(v, 0, 30); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 5 ? 'tick' : 'pop'); d.n = v; d.moved = v > 0; };
+        var y0 = 0, v0 = 0, set = function (v) { v = clamp(v, 0, TOP); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 5 ? 'tick' : 'pop'); d.n = v; d.moved = v > 0; };
         K.hot(X, 'five', 21, 45, 17, 17, 'The moon makes him howl for five more', function () { set(d.n + 5); }, 13); K.hot(X, 'one', 22, 84, 9.6, 9.6, 'Howl for one more cousin', function () { set(d.n + 1); });
-        tapToo(X, 'one', K.touch(st, { x: 2, y: 36, w: 48, h: 65, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.n; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.n; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / 2.2), 0, 30); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
+        tapToo(X, 'one', K.touch(st, { x: 2, y: 36, w: 48, h: 65, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.n; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.n; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / 2.2), 0, TOP); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
       },
       point: function () { return ph !== 'build' ? null : X.teach >= 1 && !d.moved ? [40, 80] : null; }
     };
@@ -224,7 +225,7 @@
   // ================================================================ the rounds
   var cl = function (o, no, r) { var ok5 = function (v, a) { return int(v, a, 55) && v % 5 === 0; }; if (!ACT[o.act] || !int(o.h, 1, 3) || !ok5(o.m || 0, 0)) no('needs `act` (arch, cake, dinner, dance or lamp), `h` (1 to 3) and `m` (0 to 55 in fives)'); r.act = o.act; r.h = o.h; r.m = o.m || 0; r.plus = 0; r.t0 = 0; return ok5; };
   var close = function (r, no) { r.ans = r.h * 60 + r.m + r.plus - r.t0; r.t = r.h * 100 + r.m + r.plus - r.t0; if (r.ans < 20 || r.t > CAP) no('is too short or too long: the answer from 20, the trap up to ' + CAP); return r; };
-  var gs = function (o, no, r) { r.goods = o.goods; r.have = o.have; r.part = o.part; r.gone = o.gone || 0; r.dec = o.dec === true; var n = r.have - r.gone; if (!GOODS[o.goods] || !int(o.have, 1, 16) || !int(o.part, 2, 5) || !int(r.gone, 0, 6) || n < 1 || n % o.part || n * o.part > 30 || (r.dec && o.part === 3)) no('needs `goods` (shampoo, ribbon, sausage), `have` and `part` (2 to 5): what is left must be a multiple of `part`, and at most 30 cousins'); r.ans = n * r.part; r.t = n / r.part; r.n = n; return r; };
+  var gs = function (o, no, r) { if (o.each != null) { if (!GOODS[o.goods] || !int(o.each, 2, 3) || !int(o.have, 4, 12) || o.have % o.each || o.have * o.each > 36 || o.gone || o.part) no('with `each` (2 or 3 whole units for one cousin) needs `have` (4 to 12), a multiple of it'); r.goods = o.goods; r.have = r.n = o.have; r.each = o.each; r.part = 1; r.gone = 0; r.dec = false; r.ans = o.have / o.each; r.t = o.have * o.each; return r; } r.goods = o.goods; r.have = o.have; r.part = o.part; r.gone = o.gone || 0; r.dec = o.dec === true; var n = r.have - r.gone; if (!GOODS[o.goods] || !int(o.have, 1, 16) || !int(o.part, 2, 5) || !int(r.gone, 0, 6) || n < 1 || n % o.part || n * o.part > 36 || (r.dec && o.part === 3)) no('needs `goods` (shampoo, ribbon, sausage), `have` and `part` (2 to 5): what is left must be a multiple of `part`, and at most 36 cousins'); r.ans = n * r.part; r.t = n / r.part; r.n = n; return r; };
   var A = { set: evening, action: 'Party time!', say: 'Grab the cloud and pull it to the right. Pull again for more!', data: function () { return { n: 0 }; },
     steps: function (r, slip) { var n = slip ? r.t : r.ans; return many('ten', Math.floor(n / 10)).concat(many('five', n % 10 / 5)); },
     how: function () { return ['Grab the cloud and pull. Or tap the house: it puffs!', { at: 2, say: 'It must hide the moon until the party part is over.' }]; },
@@ -232,9 +233,9 @@
     tell: function (r, d) { return d.n === r.t ? null : d.n < r.ans ? 'Too short! 1 hour is 60 minutes. Now add the rest.' : 'Too long! 1 hour is 60 minutes. Count again.'; } };
   var H = { set: party, action: 'Come, cousins!', say: 'Push Kevin’s nose up. Every O calls one cousin.', data: function () { return { n: 0 }; },
     steps: function (r, slip) { var n = slip ? r.t : r.ans; return many('five', Math.floor(n / 5)).concat(many('one', n % 5)); },
-    how: function (r) { return ['Push his nose up, or tap the moon. One O is one cousin.', { at: 1, say: 'Each one gets ' + bit(r) + ' ' + GOODS[r.goods].unit[0] + '. Nothing may be left over!' }]; },
-    why: function (r) { return r.t + ' is one ' + ONE[r.part] + ' of ' + r.n + '. Count how many ' + ALL[r.part] + ' there are!'; },
-    tell: function (r, d) { return d.n === r.t ? null : r.gone && d.n === r.have * r.part ? 'Kevin takes his ' + r.gone + ' first. How much is left?' : 'How many cousins does ONE ' + GOODS[r.goods].unit[0] + ' make happy?'; } };
+    how: function (r) { return ['Push his nose up, or tap the moon. One O is one cousin.', { at: 1, say: 'Each one gets ' + (r.each ? amount(r.each, r.goods) : bit(r) + ' ' + GOODS[r.goods].unit[0]) + '. Nothing may be left over!' }]; },
+    why: function (r) { if (r.each) return 'Read again: each one takes ' + r.each + ' whole ' + GOODS[r.goods].unit[1] + ', not a part of one. ' + r.have + ' ' + GOODS[r.goods].unit[1] + ' are gone fast!'; return r.t + ' is one ' + ONE[r.part] + ' of ' + r.n + '. Count how many ' + ALL[r.part] + ' there are!'; },
+    tell: function (r, d) { return d.n === r.t ? null : r.gone && d.n === r.have * r.part ? 'Kevin takes his ' + r.gone + ' first. How much is left?' : r.each ? 'One cousin takes ' + amount(r.each, r.goods) + '. How many times can you take that from ' + r.have + '?' : 'How many cousins does ONE ' + GOODS[r.goods].unit[0] + ' make happy?'; } };
   var KIND = {
     whole: Object.assign({}, A, { read: function (o, no) { var r = {}; cl(o, no, r); return close(r, no); }, ask: function (r) { return ACT[r.act].ask + span(r.h, r.m) + '. How many minutes of cloud?'; }, win: function (r) { return hrs(r.h) + ' = ' + r.h * 60 + ' minutes. ' + (r.m ? r.h * 60 + ' + ' + r.m + ' = ' + r.ans + ' minutes!' : 'Just in time!'); },
       lesson: function (r) { var L = ['One hour is 60 minutes, not 100.']; if (r.h > 1) L.push({ at: 6, say: r.h + ' hours are ' + Array(r.h + 1).join(' + 60').slice(3) + ' = ' + r.h * 60 + ' minutes.' }); if (r.m) L.push({ at: r.h * 6 + 1, say: 'Then ' + r.m + ' more: ' + r.h * 60 + ' + ' + r.m + ' = ' + r.ans + '.' }); return L; } }),
@@ -242,8 +243,8 @@
       lesson: function (r) { return ['One hour is 60 minutes, not 100.', { at: 5, say: span(r.h, r.m) + ' are ' + (r.h * 60 + r.m) + ' minutes.' }, { at: Math.floor((r.h * 60 + r.m) / 10) + 1, say: 'Grandpa sings ' + r.plus + ' more. That makes ' + r.ans + '.' }]; } }),
     left: Object.assign({}, A, { read: function (o, no) { var r = {}, f = cl(o, no, r); if (!f(o.minus, 5)) no('needs `minus` (5 to 55 in fives)'); r.t0 = o.minus; return close(r, no); }, ask: function (r) { return ACT[r.act].ask + span(r.h, r.m) + '. ' + r.t0 + ' minutes are over. How many minutes of cloud now?'; }, win: function (r) { return r.h * 60 + r.m + ' − ' + r.t0 + ' = ' + r.ans + ' minutes. Just in time!'; },
       lesson: function (r) { return ['One hour is 60 minutes, not 100.', { at: 2, say: 'The whole part is ' + (r.h * 60 + r.m) + ' minutes long.' }, { at: 5, say: r.t0 + ' are over: ' + (r.h * 60 + r.m) + ' − ' + r.t0 + ' = ' + r.ans + '.' }]; } }),
-    howl: Object.assign({}, H, { read: function (o, no) { return gs(o, no, {}); }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].need + bit(r) + ' ' + GOODS[r.goods].unit[0] + '. How many cousins?'; }, win: function (r) { return 'Family photo! ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins, and nothing is left over.'; },
-      lesson: function (r) { var g = GOODS[r.goods]; return ['Cut one ' + g.unit[0] + ' into ' + ALL[r.part] + ': enough for ' + r.part + ' cousins.', { at: 1, say: 'There are ' + r.n + ' ' + g.unit[1] + ', and each one feeds ' + r.part + '.' }, { at: 2, say: r.n + ' groups of ' + r.part + ' make ' + r.ans + ' cousins.' }]; } }),
+    howl: Object.assign({}, H, { read: function (o, no) { return gs(o, no, {}); }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].need + (r.each ? amount(r.each, r.goods) : bit(r) + ' ' + GOODS[r.goods].unit[0]) + '. How many cousins?'; }, win: function (r) { if (r.each) return 'Family photo! ' + r.have + ' ÷ ' + r.each + ' = ' + r.ans + ' cousins. Big appetites, small family.'; return 'Family photo! ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins, and nothing is left over.'; },
+      lesson: function (r) { var g = GOODS[r.goods]; if (r.each) return ['One cousin takes ' + amount(r.each, r.goods) + ', whole ones.', { at: 1, say: 'Make groups of ' + r.each + ' until the ' + r.have + ' are gone.' }, { at: 2, say: r.have + ' in groups of ' + r.each + ' make ' + r.ans + ' groups. ' + r.ans + ' cousins!' }]; return ['Cut one ' + g.unit[0] + ' into ' + ALL[r.part] + ': enough for ' + r.part + ' cousins.', { at: 1, say: 'There are ' + r.n + ' ' + g.unit[1] + ', and each one feeds ' + r.part + '.' }, { at: 2, say: r.n + ' groups of ' + r.part + ' make ' + r.ans + ' cousins.' }]; } }),
     first: Object.assign({}, H, { read: function (o, no) { var r = gs(o, no, {}); if (!r.gone) no('needs `gone` (1 to 6): what Kevin takes himself'); return r; }, ask: function (r) { return amount(r.have, r.goods) + ' of ' + GOODS[r.goods].of + '. ' + GOODS[r.goods].first + r.gone + '. ' + bit(r) + ' ' + GOODS[r.goods].unit[0] + ' each. How many cousins?'; }, win: function (r) { return r.have + ' − ' + r.gone + ' = ' + r.n + ', and ' + r.n + ' × ' + r.part + ' = ' + r.ans + ' cousins. Say cheese!'; },
       lesson: function (r) { var g = GOODS[r.goods]; return ['Kevin takes ' + r.gone + '. So ' + r.n + ' ' + g.unit[1] + ' are left.', { at: 1, say: 'One ' + g.unit[0] + ' in ' + ALL[r.part] + ' is enough for ' + r.part + '.' }, { at: 2, say: r.n + ' groups of ' + r.part + ' make ' + r.ans + ' cousins.' }]; } })
   };

@@ -3,7 +3,7 @@
   "title": "Thermos Genie: Fold Him In",
   "emoji": "🌙",
   "premise": "The genie is very long and wants to go to bed. Pull his thermos up until all of him folds in!",
-  "idea": "The genie is 24 long and his thermos is 6 wide, so he folds up in layers of 6. The child pulls the thermos up, ring by ring, and the board says 6 × ? = 24. Then he folds himself in, 6, 12, 18, 24, and the lid clicks. A child who takes 6 away once pulls up 18 rings: the thermos breaks through the school roof up to the moon, and the genie calls hello from the very bottom.",
+  "idea": "The genie is 24 long and his thermos is 6 wide, so he folds up in layers of 6. The child pulls the thermos up, ring by ring, and the board says 6 × ? = 24. Then he folds himself in, 6, 12, 18, 24, and the lid clicks. A child who takes 6 away once pulls up 18 rings: the thermos breaks through the school roof up to the moon, and the genie calls hello from the very bottom. In one round Turtle made 15 rings for 20 ÷ 5, and the child mends the thermos.",
   "author": "Claude (shell)",
   "shell": "thermosgenie",
   "mistake": "takes_away_once_to_divide"

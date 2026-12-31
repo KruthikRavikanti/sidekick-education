@@ -21,7 +21,8 @@ def family(w):
 
 
 def _given(w):
-    signs = {sign for _, sign, _, _ in _facts(w.text)}; return signs.pop() if len(signs) == 1 else ''
+    """× or ÷ of the fact the problem starts with, not of the choices after it."""
+    true = [sign for a, sign, b, c in _facts(w.text) if (a * b == c if sign == '×' else b * c == a)]; return true[0] if true else ''
 
 
 def _wrote(w, slip):

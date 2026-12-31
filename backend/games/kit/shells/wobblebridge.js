@@ -5,12 +5,15 @@
      parts: 6, squeezed: true          all 5 stand on the bridge already, crowded together near 0. Spread them out.
      parts: 8, asleep: [2, 4, 6]       these sleep at the right places (2/8, 4/8, 6/8) and stay there. Put the others in the middle.
      parts: 3, snack: true             make the spaces, then lay the carrot at 1/3. May come with asleep.
+     parts: 4, placed: 3               somebody has put them all there already, and flamingo 3 stands too far left. placed: 0: all are right, so Go is right. The child must look.
+     parts: 3, long: 12                the bridge is 12 steps long, with a ruler under it. Flamingos stop on whole steps: 12 ÷ 3 = 4 steps for each space. long: up to 24, parts must go into it.
    The slip is made by itself: the first spaces tiny, the last one huge. parts: 2 to 8 (over 6 only with asleep).
    By night the flamingos are a drill team: pull their captain along the bridge and all of them stand evenly by themselves. The child chooses how many spaces:
      lamp: [3, 4]                      somebody waits in the fog at 3/4. Make 4 spaces, then hang the lamp there. Any equal fraction counts.
      start: 3                          the bridge has 3 spaces at first (default 1).            who: '🐸'  who waits for the light
+     start: 3, hung: 3                 goat has hung the lamp already, 3 spaces from 0. Right or not? Fix it, or light it up. (start: 4, hung: 3 is fine as it is for 3/4)
    The slip is made by itself: as many spaces as the top number, and the lamp on the last one.
-   Round keys: parts, squeezed, asleep, snack | lamp, start, who; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: parts, squeezed, asleep, snack, placed, long | lamp, start, hung, who; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), sky ('day' or 'night'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -91,34 +94,37 @@
   var party = function (X) { var i, s = '', n = X.memo.over || 0; for (i = 0; i < n; i++) s += '<g class="k-bob" style="animation-delay:-' + i * 0.400 + 's">' + goat(56 + i * 8.500, 36.500 - (i % 2) * 2 - i * 0.500, 0.420, COATS[i % COATS.length], X.pick()) + '</g>'; return s; };
 
   var DAY = {
-    kind: function (r) { return r.snack ? 'snack' : r.squeezed ? 'squeezed' : r.asleep.length ? 'asleep' : 'place'; },
+    kind: function (r) { return r.placed != null ? 'placed' : r.long ? 'long' : r.snack ? 'snack' : r.squeezed ? 'squeezed' : r.asleep.length ? 'asleep' : 'place'; },
     read: function (o, no) {
       var b = o.parts, a = o.asleep || []; if (!(b % 1 === 0 && b >= 2 && b <= 8 && (b <= 6 || a.length))) no('needs `parts` from 2 to 6, or 8 with `asleep`'); if (!Array.isArray(a) || !a.every(function (v) { return v % 1 === 0 && v > 0 && v < b; }) || a.length > b - 2) no('has an `asleep` list that is not places from 1 to ' + (b - 1) + ' with one left to do');
-      var free = [], i; for (i = 1; i < b; i++) if (a.indexOf(i) < 0) free.push(i); if (free.length > 5) no('leaves more than 5 flamingos to carry'); if (a.indexOf(1) >= 0 || a.indexOf(b - 1) >= 0) no('must leave the first and the last flamingo awake'); return { b: b, asleep: a.slice(), free: free, squeezed: !!o.squeezed, snack: !!o.snack };
+      var free = [], i; for (i = 1; i < b; i++) if (a.indexOf(i) < 0) free.push(i); if (free.length > 5) no('leaves more than 5 flamingos to carry'); if (a.indexOf(1) >= 0 || a.indexOf(b - 1) >= 0) no('must leave the first and the last flamingo awake');
+      var pl = o.placed, L = o.long; if (pl != null && !(pl % 1 === 0 && pl >= 0 && pl <= free.length) || pl != null && (o.squeezed || a.length || L)) no('needs `placed` from 0 (all are right) to ' + free.length + ', without squeezed, asleep or long'); if (L != null && !(L % 1 === 0 && L >= b * 2 && L <= 24 && L % b === 0) || L && a.length) no('needs `long` up to 24 that ' + b + ' goes into, without asleep');
+      return { b: b, asleep: a.slice(), free: free, squeezed: !!o.squeezed, snack: !!o.snack, placed: pl == null ? null : pl, long: L || 0 };
     },
     // where the slip puts them: every one much too early, so the first space is tiny and the last is huge
-    slip: function (r) { return r.free.map(function (i) { return r.asleep.length ? (i - 0.600) / r.b : i * 0.420 / r.b; }); },
-    crowd: function (r) { return r.free.map(function (i) { return Math.max(0.050, i * 0.460 / r.b); }); },
+    slip: function (r) { return r.long ? r.free.map(function (i) { return i / r.long; }) : r.placed > 0 ? DAY.stood(r, 0.700) : r.free.map(function (i) { return r.asleep.length ? (i - 0.600) / r.b : i * 0.420 / r.b; }); },
+    stood: function (r, off) { return r.free.map(function (i, j) { return (i - (j + 1 === r.placed ? off || 0.550 : 0)) / r.b; }); },
+    crowd: function (r) { return r.placed != null ? DAY.stood(r) : r.long ? r.free.map(function (i) { return i / r.long; }) : r.free.map(function (i) { return Math.max(0.050, i * 0.460 / r.b); }); },
     all: function (r, d) { return r.asleep.map(function (i) { return i / r.b; }).concat(d.p.filter(function (v) { return v != null; })); },
     first: function (r, d) { if (d.c == null) return false; var v = d.c < 0 ? r.asleep[-d.c - 1] / r.b : d.p[d.c]; return v != null && DAY.all(r, d).every(function (q) { return q >= v - 1e-9; }); },
-    data: function (r) { return { p: r.squeezed ? DAY.crowd(r) : r.free.map(function () { return null; }), c: null }; },
-    say: function (r) { return r.squeezed ? 'Drag the flamingos apart. Make all spaces the same.' : r.asleep.length ? 'Drag each flamingo to the middle of a wide space.' : r.snack ? 'Drag the flamingos in place. Then the carrot!' : 'Drag the flamingos under the bridge. Make even spaces.'; },
-    ask: function (r) { var n = r.free.length; return r.squeezed ? 'They all want to see the same snail! Make ' + r.b + ' even spaces.' : r.snack ? 'Goat is hungry! Make ' + r.b + ' even spaces. Carrot at ' + fr(1, r.b) + '.' : r.asleep.length ? 'Shh! Some are asleep. Make ' + r.b + ' even spaces.' : 'Goat must cross. Make ' + r.b + ' even spaces with ' + n + (n === 1 ? ' flamingo.' : ' flamingos.'); },
-    win: function (r) { return r.snack ? 'One space from 0 is ' + fr(1, r.b) + '. Yum, a carrot!' : r.squeezed ? 'Spread out! All ' + r.b + ' spaces are ' + fr(1, r.b) + ' now.' : r.asleep.length ? r.b + ' spaces, each ' + fr(1, r.b) + '. And nobody woke up!' : r.b + ' even spaces. Each one is ' + fr(1, r.b) + '.'; },
-    why: function () { return 'The last space is huge, so the bridge sinks. Make every space the same.'; },
+    data: function (r) { return { p: r.squeezed || r.placed != null ? DAY.crowd(r) : r.free.map(function () { return null; }), c: null }; },
+    say: function (r) { return r.placed != null ? 'Are all spaces the same? Move a flamingo, or let goat go.' : r.squeezed ? 'Drag the flamingos apart. Make all spaces the same.' : r.asleep.length ? 'Drag each flamingo to the middle of a wide space.' : r.snack ? 'Drag the flamingos in place. Then the carrot!' : 'Drag the flamingos under the bridge. Make even spaces.'; },
+    ask: function (r) { var n = r.free.length; return r.placed != null ? 'Duck put them here. Are these ' + r.b + ' even spaces? Fix them, or go!' : r.long ? 'The bridge is ' + r.long + ' steps long. Make ' + r.b + ' even spaces.' + (r.snack ? ' Carrot at ' + fr(1, r.b) + '.' : '') : r.squeezed ? 'They all want to see the same snail! Make ' + r.b + ' even spaces.' : r.snack ? 'Goat is hungry! Make ' + r.b + ' even spaces. Carrot at ' + fr(1, r.b) + '.' : r.asleep.length ? 'Shh! Some are asleep. Make ' + r.b + ' even spaces.' : 'Goat must cross. Make ' + r.b + ' even spaces with ' + n + (n === 1 ? ' flamingo.' : ' flamingos.'); },
+    win: function (r) { return r.long ? r.long + ' ÷ ' + r.b + ' = ' + r.long / r.b + '. So ' + fr(1, r.b) + ' is ' + r.long / r.b + ' steps from 0.' : r.placed === 0 ? 'Duck did it well! ' + r.b + ' even spaces. Each one is ' + fr(1, r.b) + '.' : r.snack ? 'One space from 0 is ' + fr(1, r.b) + '. Yum, a carrot!' : r.squeezed ? 'Spread out! All ' + r.b + ' spaces are ' + fr(1, r.b) + ' now.' : r.asleep.length ? r.b + ' spaces, each ' + fr(1, r.b) + '. And nobody woke up!' : r.b + ' even spaces. Each one is ' + fr(1, r.b) + '.'; },
+    why: function (r) { return r.long ? 'The last space is too wide. ' + r.long + ' steps for ' + r.b + ' spaces: how many steps for each?' : r.placed != null ? 'One space is wider than the others, so the bridge sinks there.' : 'The last space is huge, so the bridge sinks. Make every space the same.'; },
     tell: function (r, d) { return even(DAY.all(r, d), r.b) && r.snack ? 'The spaces are even! Now count one space from 0.' : null; },
-    how: function (r) { var n = r.free.length; return [r.squeezed ? 'Drag each flamingo by its body. Spread them out.' : 'Drag a flamingo under the bridge. It holds the ropes up.', { at: Math.max(1, n - 1), say: 'All spaces must look the same.' }].concat(r.snack ? [{ at: n, say: 'The carrot goes one space from 0.' }] : []); },
-    lesson: function (r) { var n = r.free.length; return ['The bridge goes from 0 to 1. We cut it in ' + r.b + ' same-size spaces.', { at: Math.max(1, n - 1), say: 'A tiny space means another one gets too wide.' }, { at: n, say: r.b + ' even spaces. One space is ' + fr(1, r.b) + '.' }]; },
-    steps: function (r, slip) { var to = slip ? DAY.slip(r) : r.free.map(function (i) { return i / r.b; }), out = to.map(function (v, j) { return { drag: 'f' + (j + 1), toXY: [bx(v), FY] }; }); if (r.squeezed) out.reverse(); if (r.snack) out.push({ drag: 'carrot', toXY: [bx(slip ? to[0] : 1 / r.b), 48] }); return out; },
-    ready: function (r, d) { return d.moved && d.p.every(function (v) { return v != null; }) && (!r.snack || d.c != null); },
+    how: function (r) { var n = r.free.length; if (r.placed != null) return ['Look at every space. Is one wider than the others?', { at: 1, say: 'All spaces the same? Then goat can go.' }]; return [r.squeezed ? 'Drag each flamingo by its body. Spread them out.' : 'Drag a flamingo under the bridge. It holds the ropes up.', { at: Math.max(1, n - 1), say: 'All spaces must look the same.' }].concat(r.snack ? [{ at: n, say: 'The carrot goes one space from 0.' }] : []); },
+    lesson: function (r) { var n = r.free.length; if (r.placed != null) return ['From 0 to 1 there are ' + r.b + ' spaces.', { at: 1, say: 'All the same size. One space is ' + fr(1, r.b) + '.' }]; if (r.long) return ['Share the ' + r.long + ' steps: ' + r.long + ' ÷ ' + r.b + ' = ' + r.long / r.b + '.', { at: Math.max(1, n - 1), say: 'So every space gets ' + r.long / r.b + ' steps.' }, { at: n, say: r.b + ' even spaces. One space is ' + fr(1, r.b) + '.' }]; return ['The bridge goes from 0 to 1. We cut it in ' + r.b + ' same-size spaces.', { at: Math.max(1, n - 1), say: 'A tiny space means another one gets too wide.' }, { at: n, say: r.b + ' even spaces. One space is ' + fr(1, r.b) + '.' }]; },
+    steps: function (r, slip) { var to = slip ? DAY.slip(r) : r.free.map(function (i) { return i / r.b; }), out = to.map(function (v, j) { return { drag: 'f' + (j + 1), toXY: [bx(v), FY] }; }); if (r.placed != null && !(slip && !r.placed)) out = [out[Math.max(0, r.placed - 1)]]; if (r.squeezed) out.reverse(); if (r.snack) out.push({ drag: 'carrot', toXY: [bx(slip ? to[0] : 1 / r.b), 48] }); return out; },
+    ready: function (r, d) { return (d.moved || r.placed != null) && d.p.every(function (v) { return v != null; }) && (!r.snack || d.c != null); },
     check: function (r, d) { return even(DAY.all(r, d), r.b) && (!r.snack || DAY.first(r, d)); },
-    trap: function (r, d) { var q = spaces(DAY.all(r, d)), t = tol(r.b); return q.length === r.b && q[0][2] < 1 / r.b - t && q[q.length - 1][2] > 1 / r.b + t; },
+    trap: function (r, d) { var q = spaces(DAY.all(r, d)), t = tol(r.b); if (r.placed > 0) return q.length === r.b && !even(DAY.all(r, d), r.b); return q.length === r.b && q[0][2] < 1 / r.b - t && q[q.length - 1][2] > 1 / r.b + t; },
     scene: function (X) {
       var r = X.r, d = X.d, st = X.stage, n = r.free.length, V = K.view(X, 0, 24, 100, 100, 3), run = null, bird = [], sleepers = [], carrot = null, snack = null, note = -1, clockSay = 0;
       var spot = function (j) { return [(r.snack ? 43 : 50) + (j - (n - 1) / 2) * 13, 106]; }, mood = 0;
       // where every post is right now, also one that is in the hand
       var now = function () { var o = r.asleep.map(function (i) { return i / r.b; }); bird.forEach(function (q, j) { if (q.c.held) { if (q.c.y < 92) o.push(place(q.c.x)); } else if (d.p[j] != null) o.push(d.p[j]); }); return o; };
-      var place = function (x) { return Math.max(0.015, Math.min(0.985, (x - X0) / W)); };
+      var place = function (x) { var v = (x - X0) / W; return r.long ? Math.max(1, Math.min(r.long - 1, Math.round(v * r.long))) / r.long : Math.max(0.015, Math.min(0.985, v)); };
       var B = bridge(X, r.b, function (dt) { B.posts = now(); if (run) run.move(dt); else { var g = B.goat; g.x = 5.400; g.y = DECK - Math.abs(Math.sin(B.clock * 3)) * 0.400; g.ph = null; g.tilt = 0; B.load = null; } if (!run && X.step() < 2) jump(); }); X.g({ show: function () {}, hide: function () {} });
       var clear = function () { run = null; B.load = null; B.push = 1; moodAll(0); };
       var moodAll = function (m) { if (m === mood) return; mood = m; bird.forEach(function (q, j) { look(j); }); };
@@ -170,9 +176,10 @@
         draw: function () {
           var s = ends() + party(X); B.dress(); if (!run) { F.set(''); if (X.started() && (X.teach >= 2 || X.help)) if (DAY.ready(r, { p: d.p, c: 0, moved: true })) marks(); }
           if (X.started() && bird.some(function (q, j) { return d.p[j] == null && !q.c.held; })) s += r.free.map(function (i, j) { var p = spot(j); return D.oval(p[0], 122, 4.500, 0.900, 'rgba(90,60,20,.25)'); }).join('');
-          if (r.squeezed) s += D.pic('🐌', X0 + 1, 95, 12); V.set(s); if (fx.calm) B.paint(0.001);
+          if (r.squeezed) s += D.pic('🐌', X0 + 1, r.long ? 102 : 95, 12); if (r.placed != null) s += D.pic('🦆', 50, 104, 13);
+          if (r.long && X.started()) { s += D.rect(X0 - 1.500, 87, W + 3, 6.600, '#ffe9b0', 1.200, 'stroke="#c98a2e" stroke-width=".600"'); for (var u = 0; u <= r.long; u++) { var big = r.long <= 12 || u % 2 === 0; s += D.line(bx(u / r.long), 87, bx(u / r.long), big ? 89 : 88.200, '#8a5a30', 0.500) + (big ? K.txt(bx(u / r.long), 92.700, u, 3.700, '#5a3a1e') : ''); } } V.set(s); if (fx.calm) B.paint(0.001);
         },
-        point: function () { if (run || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var j = 0; j < n; j++) if (d.p[j] == null) return [spot(j)[0] + 2, spot(j)[1] + 4]; if (r.squeezed && !d.moved) return [bx(d.p[n - 1]) + 2, 72]; return r.snack && d.c == null ? [89, 109] : null; },
+        point: function () { if (run || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var j = 0; j < n; j++) if (d.p[j] == null) return [spot(j)[0] + 2, spot(j)[1] + 4]; if (r.placed > 0 && !even(DAY.all(r, d), r.b)) return [bx(d.p[r.placed - 1]) + 2, 72]; if (r.squeezed && !d.moved) return [bx(d.p[n - 1]) + 2, 72]; return r.snack && d.c == null ? [89, 109] : null; },
         miss: function () { var ok = even(DAY.all(r, d), r.b), w = spaces(DAY.all(r, d)).some(function (q) { return q[2] > 1 / r.b + tol(r.b); }); cross(false); X.say(ok ? 'Goat looks at ' + fr(1, r.b) + '. No carrot here!' : w ? ['Splash! That space is too wide.', 'Glub! A wide space sinks.', 'Splash! Goat forgot his towel.'][X.index % 3] : 'Boing! A tiny space is too bouncy.'); X.later(5600, function () { clear(); X.say(X.askFor()); }); },
         win: function () {
           // everybody shuffles to the exact place, then the goat goes
@@ -185,14 +192,14 @@
 
   // ------------------------------------------------------------------ the night: how many spaces? Then the lamp
   var NIGHT = {
-    read: function (o, no) { var q = o.lamp, s = o.start || 1; if (!Array.isArray(q) || !(q[0] % 1 === 0 && q[1] % 1 === 0 && q[0] >= 1 && q[1] >= 2 && q[1] <= 8 && q[0] < q[1])) no('needs `lamp`: [top, bottom], less than 1, with a bottom from 2 to 8'); if (!(s % 1 === 0 && s >= 1 && s <= 8)) no('needs `start` from 1 to 8'); return { kind: 'lamp', a: q[0], b: q[1], start: s, who: o.who || '🐸' }; },
-    data: function (r) { return { n: r.start, k: null }; },
-    say: function () { return 'Pull the captain to make spaces. Then hang the lamp.'; },
-    ask: function (r) { return 'Who sleeps at ' + fr(r.a, r.b) + '? Hang the lamp there.'; },
+    read: function (o, no) { var q = o.lamp, s = o.start || 1; if (!Array.isArray(q) || !(q[0] % 1 === 0 && q[1] % 1 === 0 && q[0] >= 1 && q[1] >= 2 && q[1] <= 8 && q[0] < q[1])) no('needs `lamp`: [top, bottom], less than 1, with a bottom from 2 to 8'); if (!(s % 1 === 0 && s >= 1 && s <= 8)) no('needs `start` from 1 to 8'); var h = o.hung; if (h != null && !(h % 1 === 0 && h >= 1 && h <= s)) no('needs `hung` from 1 to `start`'); return { kind: 'lamp', a: q[0], b: q[1], start: s, hung: h == null ? null : h, who: o.who || '🐸' }; },
+    data: function (r) { return { n: r.start, k: r.hung }; },
+    say: function (r) { return r.hung != null ? 'Goat hung the lamp. Is it right? Fix it, or light it up.' : 'Pull the captain to make spaces. Then hang the lamp.'; },
+    ask: function (r) { return r.hung != null ? 'Goat hung the lamp for ' + fr(r.a, r.b) + '. Fix it, or light it up!' : 'Who sleeps at ' + fr(r.a, r.b) + '? Hang the lamp there.'; },
     win: function (r) { return fr(r.a, r.b) + ' is ' + r.a + ' of ' + r.b + ' even spaces from 0.'; },
     why: function (r) { return 'You made ' + r.a + (r.a === 1 ? ' space' : ' spaces') + '. The bottom number says ' + r.b + '.'; },
-    tell: function (r, d) { if (d.n === r.b) return 'Yes, ' + r.b + ' spaces! Now count ' + r.a + ' from 0.'; if (d.n === r.a || d.n % r.b === 0) return null; return 'That is ' + d.n + (d.n === 1 ? ' space' : ' spaces') + '. Look at the bottom number: ' + r.b + '.'; },
-    how: function (r) { return ['Pull the captain left. More spaces fit in!', { at: 1, say: 'The bottom number says ' + r.b + ' spaces.' }, { at: 1, say: 'Now carry the lamp ' + r.a + ' of them from 0.' }]; },
+    tell: function (r, d) { if (r.hung != null && !d.moved) return null; if (d.n === r.b) return 'Yes, ' + r.b + ' spaces! Now count ' + r.a + ' from 0.'; if (d.n === r.a || d.n % r.b === 0) return null; return 'That is ' + d.n + (d.n === 1 ? ' space' : ' spaces') + '. Look at the bottom number: ' + r.b + '.'; },
+    how: function (r) { return r.hung != null ? ['Count the spaces. The bottom number says ' + r.b + '.', { at: 1, say: 'Then ' + r.a + ' of them from 0.' }] : ['Pull the captain left. More spaces fit in!', { at: 1, say: 'The bottom number says ' + r.b + ' spaces.' }, { at: 1, say: 'Now carry the lamp ' + r.a + ' of them from 0.' }]; },
     lesson: function (r) { return ['The bottom number tells how many spaces: ' + r.b + '.', { at: 1, say: 'The top number says how far to go: ' + r.a + '.' }, { at: 2, say: r.a + ' of ' + r.b + ' spaces from 0. That is ' + fr(r.a, r.b) + '.' }]; },
     steps: function (r, slip) { var n = slip ? r.a : r.b, out = []; if (n !== r.start) out.push({ drag: 'captain', toXY: [bx(1 / n), FY] }); out.push({ drag: 'lamp', toXY: [bx(r.a / n), 46] }); return out; },
     ready: function (r, d) { return d.k != null; }, check: function (r, d) { return d.k > 0 && d.k * r.b === r.a * d.n; }, trap: function (r, d) { return d.k != null && d.n === r.a && d.k * r.b !== r.a * d.n; },
@@ -211,7 +218,7 @@
       // the lamp
       var LH = [50, 106], lsp = X.g(st.sprite({ id: 'lamp', html: '', w: 13, h: 15, x: LH[0], y: LH[1], z: 13, drag: 'free', label: 'The lamp' })), lampFace = function () { lsp.set({ html: '<svg viewBox="0 0 13 15" style="width:100%;height:100%;overflow:visible">' + P.glow(6.500, 8, 12, '#ffe27a', 0.700) + D.path('M3.500 4q3 -4.500 6 0', 'none', 'stroke="#ffe9a8" stroke-width=".900"') + D.rect(3, 3.600, 7, 1.800, '#8a5a30', 0.800) + D.rect(2.400, 5.200, 8.200, 7, '#fff3b0', 1.600, 'stroke="#c98a2e" stroke-width=".800"') + D.path('M6.500 6q2 2.400 0 5 -2 -2.600 0 -5z', '#ff9f43') + D.rect(3, 12, 7, 1.700, '#8a5a30', 0.800) + '</svg>', w: 13, h: 15 }); }; lampFace();
       var lampHome = function () { if (d.k == null) lsp.moveTo(LH[0], LH[1]); else lsp.moveTo(d.k === 0 ? 9 : d.k === d.n ? 91 : bx(d.k / d.n), 44, { jump: true }); }, lamp = carry(lsp, function (fresh) { if (fresh) { calm(); X.say(X.askFor()); sound('pop'); } });
-      dropped(lsp, lamp, function (ok) { if (ok) { d.k = lamp.y > 90 ? null : Math.max(0, Math.min(d.n, Math.round((lamp.x - X0) / W * d.n))); d.moved = true; sound('ding'); } if (lsp.el.isConnected) { lampHome(); X.draw(); st.changed(); } });
+      if (d.k != null) lampHome(); dropped(lsp, lamp, function (ok) { if (ok) { d.k = lamp.y > 90 ? null : Math.max(0, Math.min(d.n, Math.round((lamp.x - X0) / W * d.n))); d.moved = true; sound('ding'); } if (lsp.el.isConnected) { lampHome(); X.draw(); st.changed(); } });
       var calm = function () { lit = null; F.set(''); }, tx = bx(r.a / r.b), pad = function (x, y, e, s, more) { return D.oval(x, y + s * 0.420, s * 0.750, 1.500, '#4fae72') + D.oval(x, y + s * 0.420 - 0.300, s * 0.700, 1.200, '#79d08c') + '<g ' + (more || '') + '>' + D.pic(e, x, y, s) + '</g>'; };
       X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 36, x: 50, y: 66, label: 'The flamingo team', hand: [58, 72], onTap: function (k) { warm = k; sound(['tick', 'pop', 'toot'][k - 1]); fx.boom(st, 'splash', 25 + k * 12, 80, { n: 16 }); } });
       return {

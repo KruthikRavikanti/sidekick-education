@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "sign", at: -2, chew: [5, -3] },
       { kind: "sign", at: -3, chew: [-2, 3] },
-      { kind: "sign", at: -2, chew: [-4, 5] }
+      { kind: "two", at: [-2, -2], one: 5, tag: "negative_times_negative_is_negative" }
     ] }
   ],
   spares: [
@@ -26,7 +26,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "sign", at: -4, chew: [2, 0.5], mixed: true },
     { kind: "sign", div: -2, chew: [-8, 6] },
     { kind: "sign", div: -2, chew: [10, -6] },
-    { kind: "two", at: [-2, -2], one: 5, tag: "negative_times_negative_is_negative" },
+    { kind: "sign", at: -2, chew: [-4, 5] },
     { kind: "two", at: [-2, -3], one: 2.5, tag: "negative_times_negative_is_negative" }
   ]
 }));

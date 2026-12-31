@@ -164,7 +164,21 @@
     "belief": "Draws the first spaces tiny and the last one huge",
     "from": "picked by hand",
     "newWorld": "Wobble Bridge",
-    "seenIn": "drawing",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "You split a number line from 0 to 1 into fourths. Is the last space longer than the first space, or the same size?",
+      "child": "longer",
+      "answer": "same size",
+      "check": ""
+     },
+     {
+      "problem": "A number line from 0 to 1 is 20 cm long. Max puts marks at 1 cm, 2 cm and 3 cm. Max says these are fourths. Is that right?",
+      "child": "yes",
+      "answer": "no",
+      "check": "20 ÷ 4 = 5"
+     }
+    ],
     "comesFrom": "2.MD.B.6-1",
     "comesFromWhy": "A number line needs even spaces."
    }

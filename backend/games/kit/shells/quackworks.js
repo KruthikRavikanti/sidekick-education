@@ -200,8 +200,8 @@
       var lab = fmt(z0(r, d.z)), ls = lab.length > 7 ? 8.200 : 9.600, lw = Math.max(18, lab.length * ls * 0.560 + 6); s += D.rect(51 - lw / 2, 104.500, lw, 14, '#fffdf5', 3.500, 'stroke="#c73f5d" stroke-width=".9"') + K.txt(51, 114.800, lab, ls, INK);
       // the ducks on their way
       if (run && t > 0.500 && t < Te) { for (i = 0; i < all.length; i++) { var a = (t - 0.700 - i * LV) / LV; if (a > 0 && a < 1) { var p0 = at(all[i]); for (var j = 0; j < Math.min(9, 2 + i * 2); j++) s += duck(p0[0] + ((j * 37) % 13 - 6) * 0.800 + a * 4, 53 - Math.sin(a * 3.140) * (5 + j % 4 * 2), 0.500, j % 2); } } if (t > Tp - 0.100) for (i = 0; i < 26; i++) { var u = ((t - Tp + 0.100) - (i % 9) * 0.090) / 0.500; if (u > 0 && u < 1) s += duck(50 + ((i * 53) % 21 - 10) * (0.500 + u * W * 0.030), 69 + (by - H - 66) * u * u, 0.650, i % 2); } }
-      if (run && t > 0.700) { var c = Math.min(all.length, Math.floor((t - 0.700) / LV + 0.500)), tx = fmt(z0(r, c)) + ' ducks'; s += D.rect(50 - tx.length * 1.500 - 4, 63.500, tx.length * 3 + 8, 8.600, INK, 3) + K.txt(50, 69.800, tx, 5.400, '#ffe06b'); }
       if (after && !good) { if (over) { var q2 = Math.min(1, (t - Te) / 0.700), lv = 116 - 38 * q2; s += wave(lv, t) + '<g transform="translate(' + r2(50 + Math.sin(t * 2.200) * 16) + ' ' + r2(lv + 3) + ') rotate(' + r2(Math.sin(t * 2.200 + 1) * 10) + ')">' + emperor('oh') + '</g>'; if (q2 === 1) s += say(50, lv + 15, 'Too many ducks!'); } else s += say(50, 77, 'Hello? Ducks?'); }
+      if (run && t > 0.700) { var c = Math.min(all.length, Math.floor((t - 0.700) / LV + 0.500)), tx = fmt(z0(r, c)) + ' ducks'; s += D.rect(50 - tx.length * 1.500 - 4, 63.500, tx.length * 3 + 8, 8.600, INK, 3) + K.txt(50, 69.800, tx, 5.400, '#ffe06b'); }
       V.set(s);
     };
     var go = function (good) {

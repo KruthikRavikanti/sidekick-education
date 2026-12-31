@@ -91,7 +91,7 @@
         return {
           draw: function () {
             if (!X.started()) { W.set(bin(X.step() === 0 ? 7 : 7 + taps * 5, taps > 1 ? 'yay' : taps ? 'wow' : 'sneak') + owl(83, 54, 0.900, taps > 1 ? 'wow' : 'look', 0) + D.rect(70, 55, 28, 2, '#6b4a2f', 1)); return; } W.set('');
-            var done = X.won(), show = X.teach >= 2 || X.help || done, s = '', specs = X.index + (done && run && run.k > 0.9 ? 1 : 0), i, seen = run && !done && run.k > 0.6;
+            var done = X.won(), show = X.demo || X.help || done, s = '', specs = X.index + (done && run && run.k > 0.9 ? 1 : 0), i, seen = run && !done && run.k > 0.6;
             // Hoover on his perch with a light
             s += D.rect(76, 47.500, 24, 1.800, '#6b4a2f', 0.9); if (run) s += P.beam(80, 40, walk ? WX + WL * d.n / r.n : 52, walk ? 80 : 74, walk ? 34 : 66, '#fff3b0');
             if (walk) {
@@ -113,7 +113,7 @@
             }
             s += owl(88, 48, 0.800, done ? (run && run.k > 0.9 ? 'wow' : 'look') : seen ? 'wow' : 'look', Math.min(5, specs)); if (done && X.solo) s += D.pic(X.pick(), 20, 38, 14, 'class="k-pop"'); V.set(s);
           },
-          point: function () { if (fix && !d.near) return [60, 116]; if ((X.teach < 1 && !X.help) || d.n === r.ans || (X.teach < 2 && !X.help && r.kind === 'fix')) return null; return walk ? [WX + WL * d.n / r.n + 5, WY - 1] : [place(r.n - d.n + (d.n < r.ans ? -0.500 : 0.500)) + 2, (d.near ? Y1 + 14.400 : Y2) + 9]; },
+          point: function () { if (fix && !d.near) return [60, 116]; if (d.n === r.ans || (!X.help && !X.demo && (!X.teach || d.moved))) return null; return walk ? [WX + WL * d.n / r.n + 5, WY - 1] : [place(r.n - d.n + (d.n < r.ans ? -0.500 : 0.500)) + 2, (d.near ? Y1 + 14.400 : Y2) + 9]; },
           miss: function () { meet(false); }, win: function () { meet(true); }
         };
         // Hoover shines his light: the tails slide together (or the twins sit where they are)

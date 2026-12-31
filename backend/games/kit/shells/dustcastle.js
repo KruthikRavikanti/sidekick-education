@@ -5,7 +5,7 @@
                                           Late ones belong on the rug, AFTER the zap: 2 × 4 and 2 more. Under the dome they are copied as well: (2 + 2) × 4. That trap makes itself.
      kind: 'rooms', a: 612, b: 48         an estimate. Pull the castle 6 (hundreds) wide and 5 (tens) high, one window is 100 × 10 bunnies. A broken printer prints the real product and
                                           then goes on with nonsense digits (never plain zeros, they would show where to cut): cut the paper where the number fits 30 windows. The trap (the 0 of 30 is taken for one of the zeros, 3,000) makes itself.
-   For 'rooms' the two front digits must make 10, 20, 30 or 40, and rounding must not change how many digits the product has.
+   For 'rooms': when the front digits make 10, 20, 30 or 40, the slip is one zero too few. When they do not (6 × 3), the slip is one zero too many (tag adds_zeros_by_habit). Rounding must not change how many digits the product has.
    Round keys: kind, a, b, give; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), place ('lab' or 'yard'), rounds (3 to 6). */
 (function () {
@@ -156,20 +156,20 @@
   var lead = function (n) { var p = Math.pow(10, String(n).length - 1); return { up: Math.round(n / p), down: Math.floor(n / p), p: p }; };
   var rooms = {
     read: function (o, no) {
-      if (!int(o.a, 12, 9999) || !int(o.b, 12, 99)) no('needs `a` (12 to 9999) and `b` (12 to 99)'); var A = lead(o.a), B = lead(o.b), est = A.up * A.p * B.up * B.p, v = o.a * o.b, len = String(v).length; if (A.up > 9 || B.up > 9) no('must not round up to a longer number'); if (A.up * B.up % 10) no('needs front digits that make 10, 20, 30 or 40'); if (String(est).length !== len) no('needs a product with as many digits as the estimate');
-      return { kind: 'rooms', a: o.a, b: o.b, A: A, B: B, est: est, v: v, len: len, cell: A.p * B.p, tape: (String(v) + String(v * v * 7 + 13579).slice(1)).slice(0, 8), sort: 'rooms' };
+      if (!int(o.a, 12, 9999) || !int(o.b, 12, 99)) no('needs `a` (12 to 9999) and `b` (12 to 99)'); var A = lead(o.a), B = lead(o.b), est = A.up * A.p * B.up * B.p, v = o.a * o.b, len = String(v).length; if (A.up > 9 || B.up > 9) no('must not round up to a longer number'); if (String(est).length !== len) no('needs a product with as many digits as the estimate');
+      return { kind: 'rooms', a: o.a, b: o.b, A: A, B: B, est: est, v: v, len: len, cell: A.p * B.p, plain: A.up * B.up % 10 !== 0, slip: len + (A.up * B.up % 10 ? 1 : -1), tape: (String(v) + String(v * v * 7 + 13579).slice(1)).slice(0, 8), sort: 'rooms' };
     },
     data: function () { return { w: 1, h: 1, up: false, cut: 0 }; }, action: 'Snip!',
     num: function (r, d) { return d.cut ? +r.tape.slice(0, d.cut) : 0; },
     say: function () { return 'Round both numbers. Pull the castle that big.'; },
     ask: function (r) { return com(r.a) + ' rooms, ' + r.b + ' bunnies in each. About how many bunnies?'; },
     win: function (r) { return com(r.a) + ' × ' + r.b + ' is about ' + com(r.est) + ', so ' + com(r.v) + ' fits.'; },
-    why: function (r) { var f = r.A.up * r.B.up; return r.A.up + ' × ' + r.B.up + ' = ' + f + ' brings its own 0. The zeros of ' + com(r.A.up * r.A.p) + ' and ' + r.B.up * r.B.p + ' come after it.'; },
+    why: function (r) { var f = r.A.up * r.B.up; return r.A.up + ' × ' + r.B.up + ' = ' + f + (r.plain ? ' has no 0 of its own. Only the' : ' brings its own 0. The') + ' zeros of ' + com(r.A.up * r.A.p) + ' and ' + r.B.up * r.B.p + ' come after it.'; },
     tell: function (r, d) { return rooms.trap(r, d) ? (d.w === r.A.up && d.h === r.B.up ? null : 'You built ' + d.w + ' × ' + d.h + ' = ' + d.w * d.h + ' windows, and each holds ' + com(r.cell) + '. That is ' + com(d.w * d.h * r.cell) + '.') : d.cut > r.len ? 'Far too many for these windows! One window holds ' + r.A.p + ' × ' + r.B.p + '.' : 'Most windows stay dark. One window holds ' + r.A.p + ' × ' + r.B.p + '.'; },
     how: function (r) { return ['Round both numbers. Pull the castle that wide and that high.', { at: 99, say: 'Then slide the scissors. Cut where the number fits.' }]; },
     lesson: function (r) { var f = r.A.up * r.B.up; return ['About ' + com(r.A.up * r.A.p) + ' × ' + r.B.up * r.B.p + '. That is ' + r.A.up + ' × ' + r.B.up + ' = ' + f + ' windows.', { at: r.A.up + r.B.up - 1, say: 'One window holds ' + r.A.p + ' × ' + r.B.p + ' = ' + com(r.cell) + ' bunnies.' }, { at: r.A.up + r.B.up - 1 + r.len, say: f + ' windows of ' + com(r.cell) + ' make ' + com(r.est) + '. Cut near that!' }]; },
-    steps: function (r, slip) { var o = []; if (r.A.up > 1) o.push({ tap: 'wide', times: r.A.up - 1 }); if (r.B.up > 1) o.push({ tap: 'high', times: r.B.up - 1 }); o.push({ tap: 'build' }, { tap: 'right', times: slip ? r.len - 1 : r.len }); return o; },
-    check: function (r, d) { return d.up && d.cut === r.len; }, trap: function (r, d) { return d.up && d.cut === r.len - 1; }, ready: function (r, d) { return d.up && d.cut > 0; },
+    steps: function (r, slip) { var o = []; if (r.A.up > 1) o.push({ tap: 'wide', times: r.A.up - 1 }); if (r.B.up > 1) o.push({ tap: 'high', times: r.B.up - 1 }); o.push({ tap: 'build' }, { tap: 'right', times: slip ? r.slip : r.len }); return o; },
+    check: function (r, d) { return d.up && d.cut === r.len; }, trap: function (r, d) { return d.up && d.cut === r.slip; }, ready: function (r, d) { return d.up && d.cut > 0; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, CW = 5.900, CH = 5, CX = 14, CY = 84, ph = 'work', k = 0, run = 0, TX = 13, TW = 10.300, TY = 98;
       var stop = function () { if (ph !== 'work') { run += 1; ph = 'work'; } }, size = function (w, h) { stop(); w = Math.max(1, Math.min(9, w)); h = Math.max(1, Math.min(9, h)); if (w === d.w && h === d.h) { sound('no'); return; } sound(w + h > d.w + d.h ? 'tick' : 'pop'); d.w = w; d.h = h; d.moved = true; };

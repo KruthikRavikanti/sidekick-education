@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "box", wedges: [[13, 5, 12], [4, 5, 6]] },
     { kind: "box", wedges: [[3, 4, 5], [10, 6, 8], [9, 7, 5]] },
-    { kind: "box", wedges: [[15, 17, 8], [7, 8, 11], [20, 12, 16]] },
+    { kind: "box", packed: true, wedges: [[15, 17, 8], [7, 8, 11], [20, 12, 16]] },
     { kind: "box", wedges: [[1.5, 2.5, 2], [9, 10, 13], [9, 12, 15], [24, 25, 7]] },
     { alt: [
       { kind: "box", wedges: [[25, 20, 15], [9, 6, 7], [30, 34, 16], [14, 48, 50]] },
@@ -22,7 +22,7 @@ Sidekick.game(Sidekick.shell({
   spares: [
     { kind: "box", wedges: [[6, 8, 11], [12, 20, 16]] },
     { kind: "box", wedges: [[34, 16, 30], [7, 9, 10]] },
-    { kind: "box", wedges: [[41, 9, 40], [15, 36, 39], [10, 15, 11]] },
+    { kind: "box", packed: true, wedges: [[41, 9, 40], [15, 36, 39], [10, 15, 11]] },
     { kind: "box", wedges: [[4, 6, 8], [30, 50, 40], [28, 21, 35]] },
     { kind: "box", wedges: [[6.5, 2.5, 6], [8, 10, 13], [24, 51, 45], [33, 44, 55]] },
     { kind: "box", wedges: [[20, 48, 52], [40, 32, 24], [7, 12, 10], [60, 61, 11]] }

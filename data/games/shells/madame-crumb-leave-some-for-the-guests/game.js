@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "tray", thing: "cookie", rows: ["6 pm", "7 pm", "8 pm", "9 pm", "10 pm"], cols: 10, odd: [6, 5, 4, 3, 2], guests: 37, ask: "The baker got better every hour. How many of the 50 are empty? 37 guests wait." },
       { kind: "tray", thing: "popper", rows: ["Box 1", "Box 2", "Box 3", "Box 4", "Box 5"], cols: 8, odd: [1, 2, 2, 2, 3], guests: 26, ask: "New Year! How many of the 40 poppers are duds? 26 guests count down." },
-      { kind: "tray", thing: "egg", rows: ["Hen A", "Hen B", "Hen C", "Hen D"], cols: 10, odd: [2, 3, 3, 4], guests: 25, ask: "How many of the 40 eggs have two yolks? 25 guests want a whole one." }] }
+      { kind: "tell", of: 1000, asked: 80, hit: 24, real: 318, who: "guests", yes: "have a cat", ask: "80 of 1,000 guests, picked at random. 24 have a cat. How many of all?" }] }
   ],
   spares: [
     { kind: "tray", thing: "popper", rows: ["Box 1", "Box 2", "Box 3", "Box 4"], cols: 10, odd: [1, 2, 2, 3], guests: 28, ask: "Party tonight! How many of the 40 poppers are duds? 28 guests need one." },

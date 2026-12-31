@@ -18,12 +18,20 @@ def _(w):
 
 def _named(text):
     """`Mix A is 2 juice to 3 water` gives {'a': (2, 3)}. Two of them, told in the same order with the same words, or None."""
-    found = re.findall(rf"\b(?:mix(?:ture)?|recipe|paint|drink|batch|fuel|jug|pitcher|plane|car|blend|color|smoothie|punch)\s+([a-d]|\d)\b(?!%)[^\d%]*({_N})\s+([^\d.;%]+?)\s+({_N})\s+([a-z ]+)", _flat(text))
+    found = re.findall(rf"\b(?:mix(?:ture)?|recipe|paint|drink|batch|fuel|jug|pitcher|plane|car|blend|color|smoothie|punch|lemonade|juice|runner|train|bike|store|shop|pump|team|player|brand|truck|bus|cocoa|tea|salsa)\s+([a-dp-z]|\d)\b(?!%)[^\d%]*({_N})\s+([^\d.;%]+?)\s+({_N})\s+([a-z ]+)", _flat(text))
+    if not found: found = _people(text)
     if len(found) != 2 or found[0][0] == found[1][0]: return None
     noun = lambda words: set(re.findall(r'[a-z]{3,}', words)) - {'and', 'for', 'with', 'every', 'cup', 'cups', 'spoon', 'spoons', 'part', 'parts', 'liter', 'liters', 'the', 'uses', 'has'}
     alike = lambda k: bool(noun(found[0][k]) & noun(found[1][k])) or noun(found[0][k]) == noun(found[1][k])
     if not (alike(2) and alike(4)): return None
     return {name: (F(a), F(b), noun(first)) for name, a, first, b, second in found}
+
+
+def _people(text):
+    """`Lila made 8 out of 20 shots. Ken made 6 out of 10 shots.` and `Sam pays $4 for 3 pens. Priya pays $7 for 8 pens.`, told the same way."""
+    found = re.findall(rf"(?:^|[.!?;] +|\band )([a-z]+) ((?:makes?|made|hits?|scored?|scores|gets?|got|sinks?|sank|wins?|won|pays?|paid|earns?|earned|runs?|ran|bikes?|biked|walks?|walked|drives?|drove|types?|typed|reads?|read)) \$?({_N}) ([^\d.;%]*?)(?:of|for|in|every) ?({_N}) ([a-z]+)", _flat(text))
+    if len(found) != 2 or found[0][1] != found[1][1] or found[0][5] != found[1][5]: return []
+    return [(name, a, 'thing', b, 'other') for name, _v, a, _w, b, _u in found]
 
 
 def _flat(text): return re.sub(r'\s+', ' ', text.replace(':', ' '))
@@ -34,7 +42,8 @@ def _(w):
     q = _named(w.text)
     if not q or any(b == 0 for a, b, _ in q.values()): return False
     # asked is the strongest one, not the weakest, the cheapest or the one with more water
-    if not re.search(r'\bwhich\b', w.text) or re.search(r'\b(?:weak|less|least|light|lower|slow|cheap|water(?:y|ier))\w*\b', re.split(r'\bwhich\b', w.text)[-1]): return False
+    if not re.search(r'\b(?:which|who)\b', w.text) or re.search(r'\b(?:weak|less|least|light|lower|slow|cheap|water(?:y|ier))\w*\b', re.split(r'\b(?:which|who)\b', w.text)[-1]): return False
+    if re.search(r'\bwho (?:made|hit|scored|won|got|sank|ran|read|typed|walked|drove|paid|earned) (?:the )?(?:more|most)\b(?! (?:for|per|each|every))', w.text): return False
     if re.search(r'\bwhich\b[^.?]*\b(?:uses?|has|have|needs?|takes?|contains?|with) (?:the )?(?:more|most|bigger|larger)\b', w.text): return False   # who simply has more juice? Then more is right
     (one, (a, b, _x)), (two, (c, d, _y)) = q.items()
     if a == c or a / b == c / d: return False

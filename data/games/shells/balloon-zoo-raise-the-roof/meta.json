@@ -3,7 +3,7 @@
   "title": "Balloon Zoo: Raise the Roof",
   "emoji": "🎈",
   "premise": "The pump will change every balloon animal. Get the zoo ready first, or it goes pop!",
-  "idea": "Every animal is made of balloon puffs, and the pump says times 5/4. Before it runs the child slides the roof to where the animal will just fit. A child who thinks a fraction always shrinks lowers the roof, and the giraffe grows into it: pop. A snake needs a hoop where its nose will be, and in the parade pups with 3/5, 4/4 and 5/4 must find their gates while they are all still the same size.",
+  "idea": "Every animal is made of balloon puffs, and the pump says times 5/4. Before it runs the child slides the roof to where the animal will just fit. A child who thinks a fraction always shrinks lowers the roof, and the giraffe grows into it: pop. A snake needs a hoop where its nose will be, and in the parade pups with 3/5, 4/4 and 5/4 must find their gates while they are all still the same size. One pump number is under 1, so \"always longer\" does not win.",
   "mistake": "a_fraction_always_makes_smaller",
   "author": "Claude (shell)",
   "shell": "balloonzoo"

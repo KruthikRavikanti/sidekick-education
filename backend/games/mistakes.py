@@ -171,12 +171,36 @@ def _(w):
     return bool(seen) and w.says(Fraction(seen[0], seen[0] + seen[1]))
 @rule('same_fraction_same_amount')
 def _(w): return bool(re.search(r'\b(?:small|large|big|bigger|giant|tiny)\b|\b(?:mile|yard|meter)s?\b.*\b(?:foot|feet|inch|inches|cm|centimeters?)\b', w.text)) and not re.search(r"what(?: is|'s) left|the rest|\bcan \d", w.text) and w.yes
+_NAMED = {'halves': 2, 'thirds': 3, 'fourths': 4, 'quarters': 4, 'fifths': 5, 'sixths': 6, 'sevenths': 7, 'eighths': 8, 'ninths': 9, 'tenths': 10, 'twelfths': 12}
 @rule('counts_marks')
-def _(w): match = re.search(r'\b(\d+) equal (?:parts|spaces)', w.text); return bool(match) and w.says(Fraction(1, int(match[1]) + 1), Fraction(1, int(match[1]) - 1) if int(match[1]) > 1 else None)
+def _(w):
+    marks, named = re.search(r'\b(\d+) (?:marks|ticks|tick marks|dots|posts)\b', w.text), re.search(rf"\b({'|'.join(_NAMED)})\b", w.text)
+    if marks and re.search(r'\b(?:counting|with|including) (?:the )?0 and 1\b|\b0 and 1 (?:have|get|are) marks', w.text) and w.right == Fraction(1, int(marks[1]) - 1 or 1): return w.says(Fraction(1, int(marks[1])))
+    if named and re.search(r'how many (?:equal )?(?:parts|spaces)', w.text) and w.right == _NAMED[named[1]]: return w.says(w.right + 1)   # five marks for fourths
+    match = re.search(r'\b(\d+) equal (?:parts|spaces)', w.text); return bool(match) and w.says(Fraction(1, int(match[1]) + 1), Fraction(1, int(match[1]) - 1) if int(match[1]) > 1 else None)
+_EVEN = r'(?:the )?(?:same (?:size|length|width)|equal|even)'
+@rule('uneven_spaces')
+def _(w):
+    if not re.search(r'number line|\b(?:from |between )?0 (?:to|and) 1\b', w.text) or not re.search(r'\b(?:space|part|piece|section|mark|jump)s?\b', w.text): return False
+    key = w.answer.casefold()
+    if re.search(r'\b(?:last|first|end)\b', w.text) and re.search(r'\b(?:longer|shorter|bigger|smaller|wider|larger|same)\b', w.text) and re.search(r'\b(?:same|equal|neither)\b', key): return bool(re.search(r'\b(?:longer|shorter|bigger|smaller|wider|larger|long|big|wide|huge|last|first)\b', w.words)) and not re.search(r'same|equal', w.words)
+    if re.search(rf'\b(?:have to|must|need to|should|do|are)\b.*\bbe {_EVEN}', w.text) and not re.search(r"\bnot\b|n't", w.text) and re.match(r'(?:yes|true)\b', key): return w.no
+    if not w.yes or not re.match(r'(?:no|false)\b', key): return False
+    if re.search(r'\b(?:short|small|tiny|little|narrow)\b.*\b(?:long|big|huge|wide|large)\b|\b(?:long|big|huge|wide|large)\b.*\b(?:short|small|tiny|little|narrow)\b|\b(?:last|first) (?:space|part|piece|section) (?:is|can be|may be|looks) (?:much |a lot )?(?:longer|bigger|wider|larger|shorter|smaller)|\buneven|\bnot (?:equal|even|the same)', w.text): return True
+    long, marks = [int(n) for n in re.findall(r'\b(\d+) ?(?:cm|centimeters?|inches|inch|in|squares|boxes|blocks|feet|ft|units)\b', w.text)], re.search(r'\bmarks? (?:\w+ ){0,3}?at ((?:\d+(?: ?[a-z]+)?(?:, and |, | and )?){2,})', w.text)
+    at = [int(n) for n in re.findall(r'\d+', marks[1])] if marks else []   # marks at 1, 2 and 3 cm on a line of 20 cm: the last space is huge
+    return bool(long and at) and at == sorted(at) and max(long) - at[-1] > 1.5 * max(b - a for a, b in zip([0] + at, at))
 @rule('counts_zero_as_one')
-def _(w): return bool(w.fractions) and w.fractions[-1][0] > 0 and w.says(Fraction(w.fractions[-1][0] - 1, w.fractions[-1][1]))
+def _(w):
+    key, jumps = re.fullmatch(r'(\d+)/(\d+)', w.answer.strip()), re.search(r'\b(\d+) (?:jumps?|hops?|steps?|times|spaces?)\b|\b(\d+)(?:st|nd|rd|th) mark\b', w.text)
+    if key and jumps and int(jumps[1] or jumps[2]) == int(key[1]) > 2 and re.search(r'\b0\b|number line', w.text) and w.wrote(f'{int(key[1]) - 1}/{key[2]}'): return True   # from 2 jumps on: one jump less is 1/8, and that is also just the size of a jump
+    return bool(w.fractions) and w.fractions[-1][0] > 0 and w.says(Fraction(w.fractions[-1][0] - 1, w.fractions[-1][1]))
 @rule('cuts_by_the_top_number')
-def _(w): return bool(w.fractions and re.search(r'how many (?:equal )?(?:parts|spaces|pieces)', w.text)) and w.says(Fraction(w.fractions[-1][0])) and w.right == w.fractions[-1][1]
+def _(w):
+    if len(set(w.fractions)) == 1 and w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()):   # "He cuts the line into 5 equal parts to mark 5/8. Is that right?"
+        (a, b), cut = w.fractions[0], re.search(r'\b(?:cuts?|splits?|divides?|makes?|draws?|needs?|breaks?)\b.*?\b(\d+) (?:equal |even |same.size )?(?:parts|spaces|pieces|sections|jumps)\b', re.sub(r'\d+/\d+', '', w.text))
+        return bool(cut) and int(cut[1]) == a != b
+    return bool(w.fractions and re.search(r'(?:how many|_{2,}|\bwhat number of) (?:equal |even |same.size )?(?:parts|spaces|pieces|sections)', w.text)) and w.says(Fraction(w.fractions[-1][0])) and w.right == w.fractions[-1][1]
 @rule('fractions_stop_at_one')
 def _(w):
     if len(w.fractions) == 1 and w.fractions[0][0] > w.fractions[0][1]:   # 7/6 between 0 and 1, or not on the line at all

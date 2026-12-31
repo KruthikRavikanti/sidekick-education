@@ -16,13 +16,14 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "ride", by: "taxi", groups: 8, all: 32, ask: "All 32 swimmers share 8 taxis equally. How many in one taxi?" },
       { kind: "ride", by: "bus", groups: 3, all: 39, ask: "3 buses are equally full. Together they bring 39 swimmers. How many in one?" },
-      { kind: "ride", by: "boat", groups: 5, all: 40, ask: "Every boat carries the same crew. 5 boats land 40 swimmers. How many in one?" }
+      { kind: "ride", by: "taxi", bikes: 8, all: 32, tag: "every_number_is_groups", ask: "8 swimmers come by bike, all others in one taxi. 32 in all. How many in the taxi?" }
     ] }
   ],
   spares: [
     { kind: "ride", by: "van", groups: 4, all: 28 },
     { kind: "ride", by: "taxi", groups: 6, all: 18, ask: "18 swimmers share 6 taxis equally. How many in one taxi?" },
     { kind: "ride", by: "boat", groups: 7, all: 35 },
+    { kind: "ride", by: "boat", groups: 5, all: 40, ask: "Every boat carries the same crew. 5 boats land 40 swimmers. How many in one?" },
     { kind: "ride", by: "boat", bikes: 4, all: 16, tag: "every_number_is_groups" },
     { kind: "ride", by: "taxi", bikes: 7, all: 14, tag: "every_number_is_groups", ask: "7 come by bike, the others squeeze into one taxi. 14 in all. How many in it?" }
   ]

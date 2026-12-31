@@ -12,12 +12,12 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { roof: 8, up: 7, take: 3, trap: [4, 16] },
     { roof: 6, up: 5, take: 1, trap: [4, 12] },
-    { roof: 5, up: 1, add: 2, trap: [3, 10] },
+    { roof: 5, up: 1, add: 2, trap: [3, 10], tag: "adds_the_bottoms" },
     { roof: 12, up: 11, take: 4, trap: [7, 24], done: true, ask: "{11/12} stands. A wave takes {4/12}. Gull sawed 7 planks. Mend his roof!" },
     { alt: [
       { roof: 8, up: 6, take: 1, trap: [5, 16] },
       { roof: 10, up: 9, take: 3, trap: [6, 20] },
-      { roof: 6, up: 6, take: 3, trap: [3, 12] }
+      { roof: 10, up: 4, add: 3, trap: [7, 20], tag: "adds_the_bottoms" }
     ] }
   ],
   spares: [
@@ -25,8 +25,8 @@ Sidekick.game(Sidekick.shell({
     { roof: 8, up: 7, take: 2, trap: [5, 16], done: true, ask: "{7/8} stands. A wave takes {2/8}. Gull sawed 5 planks. Mend his roof!" },
     { roof: 8, up: 5, take: 2, trap: [3, 16] },
     { roof: 5, up: 4, take: 2, trap: [2, 10] },
-    { roof: 8, up: 2, add: 3, trap: [5, 16] },
-    { roof: 10, up: 4, add: 5, trap: [9, 20] },
+    { roof: 8, up: 2, add: 3, trap: [5, 16], tag: "adds_the_bottoms" },
+    { roof: 10, up: 4, add: 5, trap: [9, 20], tag: "adds_the_bottoms" },
     { roof: 4, up: 3, take: 1, trap: [2, 8] }
   ],
 }));

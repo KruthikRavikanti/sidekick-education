@@ -17,10 +17,11 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "sub", a: 604, b: 258 },
       { kind: "sub", a: 702, b: 365 },
-      { kind: "sub", a: 801, b: 426 }
+      { kind: "sub", a: 836, b: 472 }
     ] }
   ],
   spares: [
+    { kind: "sub", a: 801, b: 426 },
     { kind: "sub", a: 563, b: 238 },
     { kind: "sub", a: 471, b: 155 },
     { kind: "sub", a: 406, b: 179 },

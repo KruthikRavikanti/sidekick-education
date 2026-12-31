@@ -16,12 +16,14 @@ Sidekick.game(Sidekick.shell({
     { kind: "rooms", a: 5870, b: 52 },
     { alt: [
       { kind: "rooms", a: 813, b: 47 },
-      { kind: "rooms", a: 64, b: 49 },
+      { kind: "rooms", a: 63, b: 31, tag: "adds_zeros_by_habit" },
       { kind: "rooms", a: 4120, b: 53 },
       { kind: "rooms", a: 489, b: 81 }
     ] }
   ],
   spares: [
+    { kind: "rooms", a: 64, b: 49 },
+    { kind: "rooms", a: 412, b: 21, tag: "adds_zeros_by_habit" },
     { kind: "rooms", a: 521, b: 38 },
     { kind: "rooms", a: 79, b: 52 },
     { kind: "rooms", a: 218, b: 46 },

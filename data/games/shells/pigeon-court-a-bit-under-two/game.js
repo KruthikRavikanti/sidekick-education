@@ -17,7 +17,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { tube: [[7, 8], [1, 3]], ask: "{7/8} jar and {1/3} jar go in the tall glass. Where will the seeds end?" },
       { tube: [[5, 6], [7, 8]], ask: "{5/6} jar and {7/8} jar go in the tall glass. Where will the seeds end?" },
-      { tube: [[4, 5], [9, 10]], ask: "{4/5} jar and {9/10} jar go in the tall glass. Where will the seeds end?" }
+      { doors: [[4, 5], [1, 2]], claims: ["2 3/10", "1 3/10", "5/7"], ask: "{4/5} + {1/2}. Drop every bird that cannot be right!" }
     ] }
   ],
   spares: [
@@ -26,6 +26,6 @@ Sidekick.game(Sidekick.shell({
     { jars: [[5, 6], [9, 10]], ask: "Gus says {5/6} and {9/10} make 2 full jars. Fill them and see!" },
     { doors: [[5, 6], [7, 8]], claims: ["1 17/24", "2 1/24", "12/14"], ask: "{5/6} + {7/8}. Drop every bird that cannot be right!" },
     { doors: [[1, 2], [3, 4]], claims: ["5/4", "1 1/4", "2 1/4"], ask: "{1/2} + {3/4}. Drop every bird that cannot be right!" },
-    { doors: [[4, 5], [1, 2]], claims: ["2 3/10", "1 3/10", "5/7"], ask: "{4/5} + {1/2}. Drop every bird that cannot be right!" }
+    { tube: [[4, 5], [9, 10]], ask: "{4/5} jar and {9/10} jar go in the tall glass. Where will the seeds end?" }
   ],
 }));

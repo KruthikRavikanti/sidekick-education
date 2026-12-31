@@ -12,11 +12,13 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { lamp: [3, 4], who: "🐸" },
     { lamp: [2, 3], who: "🦆" },
-    { lamp: [5, 6], start: 5, who: "🦦" },
+    { lamp: [5, 6], start: 5, hung: 5, who: "🦦", hint: "Count the spaces. Are there 6?" },
     { lamp: [3, 8], who: "🐢" },
-    { alt: [{ lamp: [5, 8], who: "🦉" }, { lamp: [4, 6], who: "🦉" }, { lamp: [4, 5], who: "🦉" }] }
+    { alt: [{ lamp: [5, 8], who: "🦉" }, { lamp: [4, 6], start: 6, hung: 4, who: "🦉", tag: "counts_zero_as_one", hint: "Count the spaces. Then count how many the lamp has walked." }, { lamp: [4, 5], who: "🦉" }] }
   ],
   spares: [
+    { lamp: [3, 4], start: 3, hung: 3, who: "🐻", hint: "Count the spaces. Are there 4?" },
+    { lamp: [2, 5], start: 5, hung: 2, who: "🐿️", tag: "counts_zero_as_one", hint: "Count the spaces. Then count how many the lamp has walked." },
     { lamp: [2, 5], who: "🦫" },
     { lamp: [2, 6], who: "🦔" },
     { lamp: [4, 8], start: 4, who: "🐭" },
