@@ -1,0 +1,132 @@
+{
+ "3.MD.C.6-1": [
+  {
+   "id": "counts_only_the_edge",
+   "about": "Count the squares in the middle, too",
+   "belief": "Counts only the squares along the sides of the shape",
+   "from": "skill map",
+   "game": "fence-the-farm-count-the-squares",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-2",
+   "comesFromWhy": "Who has covered a whole shape with squares knows that the middle needs some, too.",
+   "examples": [
+    {
+     "problem": "A rectangle on grid paper is 3 squares by 5 squares. Count to find the area.",
+     "child": "12",
+     "answer": "15 square units",
+     "check": ""
+    },
+    {
+     "problem": "How many unit squares cover a rectangle that is 4 squares wide and 6 squares long?",
+     "child": "16 squares",
+     "answer": "24 square units",
+     "check": ""
+    },
+    {
+     "problem": "A square is drawn on grid paper. It is 5 units by 5 units. What is its area?",
+     "child": "16",
+     "answer": "25 square units",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_halves_as_wholes",
+   "about": "Two half squares make one whole square",
+   "belief": "Counts every square that is touched, so 6 whole and 4 half squares are 10",
+   "from": "picked by hand",
+   "newWorld": "Sticky Note Night",
+   "seenIn": "answer",
+   "comesFrom": "2.G.A.3-3",
+   "comesFromWhy": "Two halves have to make one whole before two half squares can count as one.",
+   "examples": [
+    {
+     "problem": "A shape covers 6 full squares and 4 half squares. What is its area?",
+     "child": "10",
+     "answer": "8 square units",
+     "check": "6 + 2 = 8"
+    },
+    {
+     "problem": "Count to find the area. The figure has 9 whole squares and 2 half squares.",
+     "child": "11 square units",
+     "answer": "10 square units",
+     "check": ""
+    },
+    {
+     "problem": "On grid paper, a kite is made of 8 half squares and 4 whole unit squares. How many square units is that?",
+     "child": "12",
+     "answer": "8",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "3.MD.C.6-2": [
+  {
+   "id": "area_in_plain_units",
+   "about": "Area is measured in square units",
+   "belief": "Writes 12 feet for an area, as if it were a length",
+   "from": "skill map",
+   "game": "penguin-pool-say-the-square",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-1",
+   "comesFromWhy": "The word square stands for the squares that cover the shape.",
+   "examples": [
+    {
+     "problem": "A rug covers 12 squares that are each 1 foot by 1 foot. Write its area with units.",
+     "child": "12 feet",
+     "answer": "12 square feet",
+     "check": ""
+    },
+    {
+     "problem": "20 one-centimeter squares cover a card. Area with units?",
+     "child": "20 cm",
+     "answer": "20 square centimeters",
+     "check": ""
+    },
+    {
+     "problem": "Each small square is 1 meter on every side. 6 of them cover a mat. What is the area?",
+     "child": "6 meters",
+     "answer": "6 square meters",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "square_units_as_a_big_square",
+   "about": "4 square feet are 4 squares, 1 foot each",
+   "belief": "Reads 4 square feet as a square that is 4 feet long on every side",
+   "from": "picked by hand",
+   "newWorld": "Sticky Note Night",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.C.5-1",
+   "comesFromWhy": "1 square foot has to be one square that is 1 foot on each side.",
+   "examples": [
+    {
+     "problem": "A mat has an area of 5 square feet. How many 1-foot squares cover it?",
+     "child": "25",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "How many squares, each 1 inch by 1 inch, do you need to cover 4 square inches?",
+     "child": "16 squares",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "A rug covers 12 squares that are each 1 foot by 1 foot. Write its area with units.",
+     "child": "144 square feet",
+     "answer": "12 square feet",
+     "check": ""
+    },
+    {
+     "problem": "20 one-centimeter squares cover a card. Area with units?",
+     "child": "400 square centimeters",
+     "answer": "20 square centimeters",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

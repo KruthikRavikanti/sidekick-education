@@ -24,8 +24,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "chalk", tiles: [4, 7] },
     { kind: "lay", want: [3, 10], mine: 3 },
     { kind: "lay", want: [4, 9], mine: 4 },
-    { kind: "chalk", nums: 9, hit: [1, 2, 3, 4], want: "under 5" },
-    { kind: "chalk", nums: 8, hit: [6, 7, 8], want: "over 5" },
+    { kind: "chalk", nums: 9, hit: [1, 2, 3, 4], want: "a number under 5" },
+    { kind: "chalk", nums: 8, hit: [6, 7, 8], want: "a number over 5" },
     { kind: "lay", want: [2, 5], mine: 4 },
     { kind: "lay", want: [1, 4], mine: 3 }
   ]

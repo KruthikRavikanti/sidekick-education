@@ -127,8 +127,8 @@
   var carry1 = function (r) { for (var i = 0; i < r.w; i++) if (r.A[i] + r.B[i] > 9) return i; return -1; }, lender = function (r) { var l = plan(r).filter(function (e) { return e.t === 'open'; }); return l; };
   var presses = function (i, n) { var o = []; for (; n > 4; n -= 5) o.push({ tap: 'f' + i }); for (; n > 0; n -= 1) o.push({ tap: 'd' + i }); return o; }, taps = function (n) { return Math.floor(n / 5) + n % 5; };   // one step for each press, because the button moves up with the door
   var KIND = {
-    plus: { say: 'Push each door up. One hat needs one step.', action: 'Here come the hats!',
-      ask: function (r) { return 'The wind drops ' + com(r.a) + ' hats and then ' + com(r.b) + ' more. How high must each door be?'; },
+    plus: { say: 'Push each door up. One hat needs one step.', action: 'Rain hats!',
+      ask: function (r) { return 'The wind drops ' + com(r.a) + ' hats, then ' + com(r.b) + '. How high is each door?'; },
       win: function (r) { return com(r.a) + ' + ' + com(r.b) + ' = ' + com(r.sum) + '. Every hat came through!'; },
       why: function (r) { var i = carry1(r); return r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Ten of them make ONE hat for the ' + WHO[i + 1] + '. Count it too!'; },
       how: function () { return ['Push a door up. One step is one hat.', { at: 2, say: 'Ten hats make ONE big hat for the neighbor.' }]; },

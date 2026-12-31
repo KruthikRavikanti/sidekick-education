@@ -56,7 +56,7 @@
       if (X.help || X.won()) s += K.txt(37, (GY + top) / 2 + 1.6, r.T + ' in all', 4, GOLD) + D.line(31, GY - 0.3, 31, top + 0.3, GOLD, 0.5);
       if (ph === 'build') { s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 8, GY - v * u - 4.6, 22, 7.6, '#fffaf0', 2) + K.txt(NX + 19, GY - v * u + 0.9, v + (v === 1 ? ' foot' : ' feet'), 4.8, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 5, GY - v * u, NX + 8, GY - v * u, CREAM, 0.4); }
       else for (i = 0; i < Math.min(r.n, Math.ceil(grow)); i++) { var hh = v * u * Math.min(1, grow - i); s += man(NX, GY - i * v * u, Math.max(0.6, hh), norm({ up: true, mood: X.won() ? 'yay' : ph === 'far' || ph === 'short' ? 'wow' : '' })); }
-      if (out) s += '<g transform="translate(' + (NX + 3) + ' ' + f2(GY - tall - 6 / z) + ') scale(' + f2(1 / z) + ')" class="k-bob">' + '</g>'; s += '</g>';
+      s += '</g>';
       if (out) { var ty = GY - tall * z; s += P.at(50 + (NX - 50) * z + 9, ty + 2, 1, D.rect(-3, -2.4, 6, 4.8, '#cdd6e4', 1) + D.rect(-12, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.rect(4, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.circ(-1, -0.5, 0.6, DARK) + D.circ(1.2, -0.5, 0.6, DARK) + D.oval(0, 1.2, 0.7, 0.5, DARK)) + K.txt(50 + (NX - 50) * z + 9, ty - 4, 'Excuse me?', 3.6, CREAM); }
       if (ph === 'build') s += P.at(90, GY, 1, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-8 1 -10 -1', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(90, GY - 12, '+5', 3.8, CREAM);
       V.set(s);
@@ -143,7 +143,7 @@
   };
 
   S.shell.add('averagenorm', function (spec) {
-    var on = function (key) { return function (G) { return KIND[G.r.kind][key](G.r); }; };
+    var on = function (key) { return function (G) { var f = KIND[G.r.kind][key]; return typeof f === 'function' ? f(G.r) : f; }; };
     return K.build('averagenorm', spec, {
       picks: ['👔', '☕', '📎', '🥪', '🧦', '📅'], pickKey: 'ties', pickLabel: 'The most average thing', lines: ['Pick the most average thing here.', 'Tap Norm 3 times. He is very normal.'], intro: 'Pick the most average thing. Then tap Norm.',
       hostLabel: 'Norm', emoji: '👔', done: 'Norm says it was fine.', last: 'The last job. Norm believes in you, moderately.', askSize: 3.8, cheerAt: [50, 30], height: 118,

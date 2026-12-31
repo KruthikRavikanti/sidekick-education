@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.6-1",
+  "title": "Sticky Note Night: None Left Over",
+  "emoji": "📝",
+  "premise": "Two raccoons cover the principal's things with sticky notes while he sleeps. No note may be left over!",
+  "idea": "A birdhouse on a board covers 6 whole squares and 4 half squares. The child sweeps a sticky note onto every whole square, and draws a line from one half to another so that one note, cut in two, covers both. A whole note on a half square flaps over the edge and wakes the principal, an ostrich who sleeps with his head in the drawer. In other rounds the child first pulls just enough notes off the pad, and every note too many ends up on a raccoon's own forehead.",
+  "author": "Claude (shell)",
+  "shell": "stickynight",
+  "mistake": "counts_halves_as_wholes"
+}

@@ -154,7 +154,7 @@
       } else s += D.rect(29, 102, 19, 12, COL[0], 1.600) + K.txt(38.500, 110.600, r.m, 7, '#ffffff') + D.rect(52, 102, 19, 12, COL[1], 1.600) + K.txt(61.500, 110.600, d.k, 7, '#ffffff') + K.txt(38.500, 100, 'Gus', 3.700, INK) + K.txt(61.500, 100, 'Ada', 3.700, INK);
       // gloves for nights that never came
       if (off && chalk && big) { var g = Math.min(26, Math.round((said - real) / r.N * 90)); for (i = 0; i < g; i++) s += D.pic('🧤', 41 + (i * 0.618 % 1) * 54, 87 - (i * 0.382 % 1) * 9 - (i % 4) * 5, 8, 'class="k-pop" style="animation-delay:' + (i * 0.040).toFixed(2) + 's"'); }
-      if (!chalk && (run || done)) { s += paper(30, 84.500, 66, 11) + K.txt(33, 91.800, 'In ' + r.N + ' nights Gus washed', 3.700, INK, 'start') + K.txt(93, 92.300, run ? Math.round(real * seen) : real, 5.200, RED, 'end'); }
+      if (!chalk && (run || done)) { s += paper(30, 84.500, 66, 11) + K.txt(33, 91.800, 'In ' + r.N + ' nights Gus washed', 3.400, INK, 'start') + K.txt(93, 92.300, run ? Math.round(real * seen) : real, 5.200, RED, 'end'); }
       V.set(s);
     };
     return { draw: paint,

@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#43261a', GO = '#2f9e5b', BACK = '#e8590c', SKY = 'noon', PARTY = ['#ff7a45', '#ffd166', '#4cc3b0', '#ffffff'];
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#43261a', GO = '#2f9e5b', BACK = '#e8590c', SKY = 'noon', heads = 0, PARTY = ['#ff7a45', '#ffd166', '#4cc3b0', '#ffffff'];
   var r2 = function (v) { return Math.round(v * 100) / 100; }, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ease = function (k) { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, whole = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
   function film(X, fn) { var t0 = 0, dead = false; if (fx.calm) { fn(99); return function () {}; } var go = function (t) { if (dead || !X.stage.el.isConnected) return; if (!t0) t0 = t; if (!fn((t - t0) / 1000)) window.requestAnimationFrame(go); }; window.requestAnimationFrame(go); return function () { dead = true; }; }
 
@@ -39,7 +39,7 @@
   var home = function (X) { return (X.memo.come || []).map(function (e, i) { return P.house(8 + i * 11, 7.300, 0.420, ['#ffe3b8', '#d6f0c8', '#cfe6ff', '#ffd6de', '#efe0ff'][i % 5]) + D.pic(e, 12.800 + i * 11, 4.800, 4.800); }).join(''); };
   var live = function (X) { return X.started() && !X.won(); };
 
-  K.look('beeproo', { world: 'none|none|0||wood|-2', host: '🦘', fx: 'vroom', face: function (mood) { return '<clipPath id="brf"><circle cx="50" cy="50" r="47"/></clipPath><circle cx="50" cy="50" r="47" fill="#8fd3f0"/><g clip-path="url(#brf)">' + roo(38, 142, 3.900, { back: mood === 'oh', lit: true, rider: null }) + '</g><circle cx="50" cy="50" r="47" fill="none" stroke="#ffd23f" stroke-width="4"/>'; }, art: function (p) {
+  K.look('beeproo', { world: 'none|none|0||wood|-2', host: '🦘', fx: 'vroom', face: function (mood) { var id = 'brf' + (heads += 1); return '<clipPath id="' + id + '"><circle cx="50" cy="50" r="47"/></clipPath><circle cx="50" cy="50" r="47" fill="#8fd3f0"/><g clip-path="url(#' + id + ')">' + roo(38, 142, 3.900, { back: mood === 'oh', lit: true, rider: null }) + '</g><circle cx="50" cy="50" r="47" fill="none" stroke="#ffd23f" stroke-width="4"/>'; }, art: function (p) {
     var T = p.T, t = p.top, eve = SKY === 'evening', g = P.grad(eve ? ['#6a5fb8', '#e8836b', '#ffd08a'] : ['#4db8e8', '#a8e0f5', '#fff0cf']), d = P.grad(eve ? ['#f0b07a', '#c97a55'] : ['#ffdf9e', '#f0b56a']), s = g.def + d.def + D.rect(0, 0, 100, T, g.url), i;
     s += P.sun(86, t + 8, 5, eve ? '#ff9a4d' : '#ffd23f') + P.cloud(20, t + 6, 0.8, eve ? '#ffc9b0' : '#ffffff') + P.cloud(58, 9, 0.6, eve ? '#ffc9b0' : '#ffffff');
     s += D.path('M0 ' + (t + 44) + 'h12q2 -13 8 -14h22q7 1 9 14h10q2 -6 6 -6h12q5 0 6 6h15v20H0z', eve ? '#a8506a' : '#e08a5a') + D.path('M20 ' + (t + 34) + 'h21M17 ' + (t + 38) + 'h28', 'none', 'stroke="#ffffff" stroke-width=".6" opacity=".25"');
@@ -107,7 +107,7 @@
         return {
           draw: function () {
             var s = '', n, q = T.run, help = X.help || X.demo || X.won();
-            s += ticket(two ? 26.500 : 24, 33, r.q, 7.500, two ? 46 : 40); if (help) s += r.legs.map(function (v, i) { var bx = 51.500 + i * 24; return D.rect(bx, 29.500, 22.500, 7, v < 0 ? BACK : GO, 3) + K.txt(bx + 11.250, 34.500, v < 0 ? '◀ back' : 'forward ▶', 4, '#ffffff'); }).join('');
+            s += ticket(two ? 26.500 : 24, 33, r.q, 7.500, two ? 46 : 40); if (help) s += r.legs.map(function (v, i) { var bx = 51.500 + i * 24; return D.rect(bx, 29.500, 22.500, 7, v < 0 ? BACK : GO, 3) + K.txt(bx + 11.250, 34.500, v < 0 ? '◀ back' : 'forward ▶', 3.600, '#ffffff'); }).join('');
             s += road(Y - 1, 103.500); for (n = 0; n <= 24; n++) { var big = n % 5 === 0; s += D.line(x(n), Y + 1.500, x(n), two ? 92.500 : 86, '#b9763f', big ? 0.500 : 0.250, 'opacity="' + (big ? 0.900 : 0.600) + '"') + K.txt(x(n), ny(n) + 1.300, n, 3.600, big ? INK : '#8a5a34'); }
             s += D.line(x(0), LY[two ? 1 : 0], x(24), LY[two ? 1 : 0], '#8a5a34', 0.600); if (two) s += D.line(x(0), LY[0], x(24), LY[0], '#d9ac74', 0.400);
             s += D.rect(x(r.from) - 2.900, ny(r.from) - 2.500, 5.800, 5, 'none', 1.600, 'stroke="#3b6fc9" stroke-width=".7"');

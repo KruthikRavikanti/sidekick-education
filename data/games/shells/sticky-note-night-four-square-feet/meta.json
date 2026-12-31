@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.6-2",
+  "title": "Sticky Note Night: Four Square Feet",
+  "emoji": "🚪",
+  "premise": "The plan says how much of the principal's door to cover. Take the right notes, and not one too many!",
+  "idea": "The plan says: cover 4 square feet of the principal's door. The child takes a pad with notes that are 1 inch, 1 foot or 1 meter long, the picture zooms so that the door has its true size, and then pulls a sheet of notes out by its corner. Four notes in any rectangle are right. Who pulls a square that is 4 feet long and 4 feet wide has 16 notes, and the 12 extra ones land on the sleeping ostrich. Other rounds ask for a square that is 3 feet long on every side, and that one takes 9 notes.",
+  "author": "Claude (shell)",
+  "shell": "stickynight",
+  "mistake": "square_units_as_a_big_square"
+}

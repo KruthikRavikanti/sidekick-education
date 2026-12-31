@@ -9642,6 +9642,154 @@
    }
   }
  },
+ "stickynight": {
+  "name": "Sticky Note Night",
+  "oneLine": "Two raccoons cover the things of a sleeping ostrich principal with sticky notes, one note for every square.",
+  "actions": [
+   "swipe",
+   "tap-each",
+   "connect",
+   "add-one"
+  ],
+  "models": [
+   "area-model",
+   "array",
+   "flat-shape"
+  ],
+  "topics": [
+   "area-perimeter",
+   "shapes"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "school",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "raccoons",
+   "ostrich principal"
+  ],
+  "things": [
+   "sticky note",
+   "note pad",
+   "scissors",
+   "desk",
+   "drawer",
+   "wooden shape"
+  ],
+  "shows": "Area is how many unit squares cover a shape, two halves make one, and 4 square feet are 4 squares.",
+  "bestFor": "counting whole and half squares, and what square feet or square inches mean",
+  "notFor": "side lengths over 8, area by formula, perimeter, fractions of a unit",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "cover": {
+    "does": "Sweep a note onto every whole square and join two half squares with one cut note.",
+    "keys": [
+     "kind",
+     "shape",
+     "thing"
+    ],
+    "actions": [
+     "swipe",
+     "tap-each",
+     "connect"
+    ],
+    "models": [
+     "flat-shape",
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "shapes"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "pad": {
+    "does": "Look at a shape with whole and half squares and pull just enough notes off the pad.",
+    "keys": [
+     "kind",
+     "shape",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "flat-shape",
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "shapes"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "order": {
+    "does": "Pick notes of the right unit and pull a sheet of so many square units over a thing.",
+    "keys": [
+     "kind",
+     "n",
+     "unit",
+     "thing",
+     "pads"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "side": {
+    "does": "Pull a sheet of notes to a square that is so many units long on every side.",
+    "keys": [
+     "kind",
+     "n",
+     "unit",
+     "thing",
+     "pads"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "area-model",
+     "array"
+    ],
+    "topics": [
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "swallowme": {
   "name": "Ground, Swallow Me",
   "oneLine": "A night crew digs holes for people who had an embarrassing moment, and lays pipes so they can whisper.",
