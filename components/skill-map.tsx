@@ -89,6 +89,16 @@ function buildAreas(skills: LearningSkill[]): Area[] {
   );
 }
 
+/** The area with the most to say: a need comes first, and math before reading. null when nothing has shown up yet. */
+function telling(areas: Area[]) {
+  for (const wanted of ["needs_support", "check_again", "new_to_them", "on_track", "seen"] as const)
+    for (const subject of SUBJECTS) {
+      const found = areas.find((area) => area.subject === subject.key && area.counts[wanted] > 0);
+      if (found) return found.key;
+    }
+  return null;
+}
+
 function areaNote(area: Area) {
   const parts = [plural(area.skills.length, "skill", "skills")];
   if (area.counts.needs_support)
@@ -265,16 +275,7 @@ export function SkillMap({
 }) {
   const areas = useMemo(() => buildAreas(skills), [skills]);
   // Open on the area that has something to say, if any does.
-  const first = useMemo(() => {
-    for (const wanted of ["needs_support", "check_again", "new_to_them", "on_track", "seen"] as const)
-      for (const subject of SUBJECTS) {
-        const found = areas.find(
-          (area) => area.subject === subject.key && area.counts[wanted] > 0,
-        );
-        if (found) return found.key;
-      }
-    return null;
-  }, [areas]);
+  const first = useMemo(() => telling(areas), [areas]);
   const [chosen, setChosen] = useState<string | null>(
     () => (focus && areas.find((area) => area.skills.some((skill) => skill.id === focus))?.key) || null,
   );
@@ -297,6 +298,14 @@ export function SkillMap({
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       (card || panel.current)?.scrollIntoView({ behavior: still ? "instant" : "smooth", block: card ? "center" : "start" });
     });
+  }
+  /** The other wall comes up with its own area open under it, so the two never tell about different subjects. */
+  function turnTo(next: LearningSkill["subject"]) {
+    setShownSubject(next);
+    if (!picked || picked.subject === next) return;
+    const there = areas.filter((area) => area.subject === next);
+    setChosen(telling(there) ?? there[0].key);
+    setPiece(null);
   }
   const pickedKey =
     chosen && areas.some((area) => area.key === chosen) ? chosen : first;
@@ -364,9 +373,14 @@ export function SkillMap({
               // A need on the other wall is never out of sight.
               const needs = areas.reduce((sum, area) => sum + (area.subject === item.key ? area.counts.needs_support : 0), 0);
               return (
-                <button key={item.key} type="button" aria-pressed={subject === item.key} onClick={() => setShownSubject(item.key)}>
+                <button key={item.key} type="button" aria-pressed={subject === item.key} onClick={() => turnTo(item.key)}>
                   {item.label}
-                  {needs > 0 && <em aria-label={`${needs} ${needs === 1 ? "needs" : "need"} support`}>{needs}</em>}
+                  {needs > 0 && (
+                    <em>
+                      {needs}
+                      <span className="sr-only"> {needs === 1 ? "needs" : "need"} support</span>
+                    </em>
+                  )}
                 </button>
               );
             })}
