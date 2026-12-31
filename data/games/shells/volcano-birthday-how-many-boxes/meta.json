@@ -3,7 +3,7 @@
   "title": "Volcano Birthday: How Many Boxes?",
   "emoji": "🎂",
   "premise": "Nana Lava turns 100! Candles come in boxes of ten. Order just enough boxes.",
-  "idea": "The cake has ten rows of ten holes, and one box holds ten candles. The child drags wax digits onto the order: how many boxes for 100 candles? A child who thinks that 100 tens make a hundred orders 100, and 100 boxes rain down and bury the party. With 10 boxes every box fills one row, and the tenth row makes the hundred. In between 14 boxes arrive and the child slides a cake server along them: ten are the hundred, four tens stay.",
+  "idea": "The cake has ten rows of ten holes, and one box lights one row. The child pulls boxes onto a raft, one by one or on a pallet of ten, and in the first round every box lands on its row at once, so ten boxes close up one full cake: 100. A child who thinks that 100 tens make a hundred loads 100 boxes, and they bury the party. Then it is turned round: 13 boxes came, how old is Nana? One big cake and three loaves burn: 130. Once a cake server parts 17 boxes into the hundred and the 7 tens that stay.",
   "author": "Claude (shell)",
   "shell": "volcanocake",
   "mistake": "counts_ones_not_tens"

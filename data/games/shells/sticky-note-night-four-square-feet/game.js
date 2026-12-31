@@ -15,13 +15,13 @@ Sidekick.game(Sidekick.shell({
     { kind: "side", n: 4, unit: "meter", thing: "bus" },
     { alt: [
       { kind: "order", n: 5, unit: "meter", thing: "bus" },
-      { kind: "order", n: 7, unit: "cm", thing: "phone" },
+      { kind: "side", n: 3, unit: "meter", thing: "bus" },
       { kind: "order", n: 3, unit: "inch", thing: "book" }
     ] }
   ],
   spares: [
     { kind: "order", n: 6, unit: "foot", thing: "door" },
-    { kind: "order", n: 5, unit: "cm", thing: "phone" },
+    { kind: "side", n: 3, unit: "cm", thing: "cookie" },
     { kind: "side", n: 5, unit: "inch", thing: "laptop" },
     { kind: "side", n: 6, unit: "inch", thing: "book" }
   ]

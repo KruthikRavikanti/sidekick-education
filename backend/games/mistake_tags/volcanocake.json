@@ -63,6 +63,18 @@
      "child": "300",
      "answer": "30",
      "check": ""
+    },
+    {
+     "problem": "In 582, which digit is in the tens place?",
+     "child": "5",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "Write 746 in expanded form.",
+     "child": "70 + 4 + 6",
+     "answer": "700 + 40 + 6",
+     "check": ""
     }
    ]
   }
@@ -95,6 +107,12 @@
      "child": "0 hundreds 12 tens",
      "answer": "1 hundred 2 tens",
      "check": ""
+    },
+    {
+     "problem": "Rosa has 14 bundles of 10 straws. How many straws is that?",
+     "child": "14",
+     "answer": "140",
+     "check": "14 × 10 = 140"
     }
    ]
   },
@@ -130,6 +148,12 @@
      "problem": "Pencils come in packs of ten. How many packs make 100 pencils?",
      "child": "100 packs",
      "answer": "10 packs",
+     "check": ""
+    },
+    {
+     "problem": "4 hundreds = ___ tens",
+     "child": "400",
+     "answer": "40",
      "check": ""
     }
    ]

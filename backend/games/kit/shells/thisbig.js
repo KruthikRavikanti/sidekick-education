@@ -72,7 +72,7 @@
     brag: {
       read: function (o, no) {
         var q = o.brag, n; if (!Array.isArray(q) || q.length < 2 || q.length > 3 || !q.every(ok)) no('needs `brag`: 2 or 3 lengths such as [9, "in"] or [2, "ft"]'); n = q.map(long); if (n.some(function (v) { return v < 1.900 || v > 121; }) || Math.max.apply(null, n) > 40 * Math.min.apply(null, n)) no('needs lengths from 2 inches to 10 feet, the longest at most 40 times the shortest');
-        n.forEach(function (v, i) { var a = range(v); if (a[0] <= 5 && a[1] >= 5) no('has a fish as long as the claws are open at the start (5 inches)'); n.forEach(function (w, j) { if (j > i && !(a[1] < range(w)[0] || range(w)[1] < a[0])) no('has two fish that are too much alike'); }); });
+        n.forEach(function (v, i) { var a = range(v); if (a[0] <= 5 && a[1] >= 5) no('has a fish as long as the claws are open at the start (5 inches)'); n.forEach(function (w, j) { if (j > i && Math.max(v, w) / Math.min(v, w) < 1.350) no('has two fish that are too much alike'); }); });
         var up = n.slice().sort(function (a, b) { return a - b; }), t = q.map(function (c) { return q.filter(function (e) { return e[0] < c[0]; }).length; }); if (q.some(function (a, i) { return q.some(function (b, j) { return i !== j && a[0] === b[0]; }); })) no('needs numbers that differ');
         t = t.map(function (k) { return up[k]; }); if (!t.some(function (v, i) { return v !== n[i]; })) no('has no trap: a small number of big units must be longer than a big number of small units'); return { n: n, t: t, u: Math.min(2, 84 / Math.max.apply(null, n)), far: Math.max(42, Math.ceil(Math.max.apply(null, n))) };
       },
@@ -81,11 +81,12 @@
       top: function (r) { return r.n.indexOf(Math.max.apply(null, r.n)); }, sly: function (r) { var i, j; for (i = 0; i < r.n.length; i++) for (j = 0; j < r.n.length; j++) if (r.brag[i][0] > r.brag[j][0] && r.n[i] < r.n[j]) return [i, j]; return [0, 1]; },
       win: function (r) { var q = KIND.brag.sly(r); return name(r.brag[q[1]]) + ' is longer than ' + name(r.brag[q[0]]) + '. Look at the unit!'; },
       why: function (r) { var q = KIND.brag.sly(r), a = r.brag[q[0]], b = r.brag[q[1]]; return a[0] + ' is the bigger number, but ' + WORD[a[1]][1] + ' are tiny. ' + name(b) + ' is longer!'; },
-      tell: function (r, d) { var i; if (KIND.brag.trap(r, d)) return null; for (i = 0; i < r.n.length; i++) if (!near(d.g[i], r.n[i])) return name(r.brag[i]) + ' is ' + (d.g[i] > r.n[i] * 1.700 ? 'much shorter' : d.g[i] > r.n[i] ? 'a bit shorter' : d.g[i] < r.n[i] / 1.700 ? 'much longer' : 'a bit longer') + ' than that.'; return null; },
+      tell: function (r, d) { var i; if (KIND.brag.trap(r, d)) return null; for (i = 0; i < r.n.length; i++) if (!near(d.g[i], r.n[i])) return name(r.brag[i]) + ' is ' + (d.g[i] > r.n[i] * 1.700 ? 'much shorter' : d.g[i] > r.n[i] ? 'a bit shorter' : d.g[i] < r.n[i] / 1.700 ? 'much longer' : 'a bit longer') + ' than that.'; return KIND.brag.order(r, d) ? null : 'Nearly! They are not the same. Which one is longer?'; },
       how: function (r) { return ['Pull a claw. The other one goes along.', { at: 1, say: 'Now the next crab. Then call the fish!' }]; },
       lesson: function (r) { var cm = r.brag.some(function (q) { return q[1] === 'cm' || q[1] === 'm'; }), out = [cm ? 'A meter is a long bat. A centimeter is a ladybug.' : 'A foot is a big shoe. An inch is only a button.'], q = KIND.brag.sly(r); r.brag.forEach(function (b, i) { if (i < 2) out.push({ at: i + 1, say: name(b) + ': ' + (b[1] === 'in' || b[1] === 'cm' ? (b[0] < 7 ? 'that is tiny.' : 'small ones, side by side.') : b[1] === 'ft' ? (b[0] === 1 ? 'one big shoe.' : b[0] + ' big shoes in a row.') : b[0] === 1 ? 'as long as the bat.' : b[0] + ' bats in a row.') }); }); out[2] = { at: r.brag.length, say: name(r.brag[q[1]]) + ' beats ' + name(r.brag[q[0]]) + '!' }; return out; },
       steps: function (r, slip) { return (slip ? r.t : r.n).map(function (v, i) { return { tap: 'c' + i + '_' + Math.round(v) }; }); },
-      check: function (r, d) { return r.n.every(function (v, i) { return near(d.g[i], v); }); }, trap: function (r, d) { return r.n.some(function (v, i) { return r.n.some(function (w, j) { return r.brag[i][0] > r.brag[j][0] && v < w && d.g[i] > d.g[j]; }); }); }, ready: function (r, d) { return d.did.every(Boolean); },
+      order: function (r, d) { return r.n.every(function (v, i) { return r.n.every(function (w, j) { return v <= w || d.g[i] > d.g[j]; }); }); },
+      check: function (r, d) { return r.n.every(function (v, i) { return near(d.g[i], v); }) && KIND.brag.order(r, d); }, trap: function (r, d) { return r.n.some(function (v, i) { return r.n.some(function (w, j) { return r.brag[i][0] > r.brag[j][0] && v < w && d.g[i] > d.g[j]; }); }); }, ready: function (r, d) { return d.did.every(Boolean); },
       height: function (r) { return r.brag.length > 2 ? 125 : 114; }
     },
     // ------------------------------------------------------------------ a towel for the real one, not for the photo
@@ -153,7 +154,7 @@
         });
         // the three things everybody knows, to scale
         var tag = function (x, y, t) { return names ? D.text(x, y, t, 3.700, INK, 'middle', '#fff3d6') : ''; };
-        if (metric) s += bat(50 - 39.37 * half, B + 1, U * 39.37 / 36) + tag(50, B + 5.400, '1 meter') + stick(28, B - 8, U) + tag(47, B - 8, '10 centimeters'.replace('centimeters', 'cm')) + bug(64, B - 8, U) + tag(72, B - 8, '1 cm'); else s += bat(50 - 36 * half, B + 1, U) + tag(50, B + 5.400, '1 yard, a bat') + shoe(38 - 12 * U, B - 7, U) + tag(48, B - 8, '1 foot') + button(66, B - 7, U) + tag(76, B - 8, '1 inch');
+        if (metric) s += bat(50 - 39.37 * half, B + 1, U * 39.37 / 36) + tag(50, B + 5.400, '1 meter') + stick(36.500 - U * 3.937, B - 8, U) + tag(47, B - 8, '10 centimeters'.replace('centimeters', 'cm')) + bug(65.500 - U / 2.540, B - 8, U) + tag(72, B - 8, '1 cm'); else s += bat(50 - 36 * half, B + 1, U) + tag(50, B + 5.400, '1 yard, a bat') + shoe(38 - 12 * U, B - 7, U) + tag(48, B - 8, '1 foot') + button(69 - U, B - 7, U) + tag(76, B - 8, '1 inch');
         V.set(s);
       },
       point: function () { var i; if (out) return null; if (!X.help && !X.demo) { i = d.did.indexOf(0); return X.teach >= 1 && i === 0 ? [58, ROW[0] + 3] : null; } for (i = 0; i < N; i++) if (!near(d.g[i], r.n[i])) return [51 + r.n[i] * half, ROW[i] + 3]; return null; },

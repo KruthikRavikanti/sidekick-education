@@ -12,14 +12,16 @@ Sidekick.game(Sidekick.shell({
     { kind: "cloth", tent: "box", size: [3, 2, 2] },
     { kind: "cloth", tent: "box", size: [5, 3, 2] },
     { kind: "cloth", tent: "ridge", size: [8, 2, 3] },
-    { kind: "cloth", tent: "box", size: [4, 4, 4] },
+    { kind: "cloth", tent: "box", size: [6, 5, 4] },
     { alt: [
       { kind: "cloth", tent: "box", size: [5, 3, 3] },
-      { kind: "cloth", tent: "box", size: [4, 4, 3] },
+      { kind: "cloth", tent: "box", size: [4, 4, 3], open: "floor" },
       { kind: "cloth", tent: "box", size: [7, 2, 2] }
     ] }
   ],
   spares: [
+    { kind: "cloth", tent: "box", size: [5, 3, 2], open: "floor" },
+    { kind: "cloth", tent: "box", size: [4, 4, 4] },
     { kind: "cloth", tent: "box", size: [5, 2, 2] },
     { kind: "cloth", tent: "box", size: [3, 3, 2] },
     { kind: "cloth", tent: "box", size: [5, 4, 1] },

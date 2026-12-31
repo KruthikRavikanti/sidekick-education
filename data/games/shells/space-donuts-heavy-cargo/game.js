@@ -15,14 +15,16 @@ Sidekick.game(Sidekick.shell({
     { box: 12, ships: 3, unit: "liters", ask: "One rocket drinks 12 liters of juice. How much do 3 rockets drink?" },
     { box: 12, split: 3, unit: "liters", ask: "3 rockets drink 12 liters, all the same. How much does one get?" },
     { alt: [
-      { box: 13, than: 5, ask: "Zorp's box weighs 13 kilograms, Blip's 5. How much heavier is Zorp's?" },
+      { box: 900, than: 300, by: 100, ask: "Zorp's box weighs 900 grams, Blip's 300. How much heavier is Zorp's?" },
       { box: 7, ships: 4, ask: "Each of 4 rockets gets a 7-kilogram box. How heavy are all the boxes?" },
       { box: 30, split: 5, unit: "liters", ask: "5 rockets share 30 liters of juice fairly. How much is it for one?" }
     ] }
   ],
   spares: [
     { box: 11, than: 4, ask: "Zorp's box weighs 11 kilograms, Blip's 4. How much heavier is Zorp's?" },
+    { box: 13, than: 5, ask: "Zorp's box weighs 13 kilograms, Blip's 5. How much heavier is Zorp's?" },
     { box: 14, than: 5, ask: "Blip's box weighs 5 kilograms. Zorp's weighs 14. How many kilograms more?" },
+    { box: 500, plus: 300, by: 100, ask: "500 grams of donuts. 300 grams of sprinkles go in. How heavy?" },
     { box: 8, plus: 6, ask: "8 kilograms of donuts. 6 kilograms of sprinkles go in. How heavy?" },
     { box: 7, plus: 5, ask: "A box weighs 7 kilograms. Blip puts 5 kilograms in. How heavy?" },
     { box: 4, ships: 5, unit: "liters", ask: "One rocket drinks 4 liters of juice. How much do 5 rockets drink?" },

@@ -15,6 +15,8 @@
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), court ('clay', 'grass' or 'night'), rounds (3 to 6). */
 (function () {
   'use strict';
+  // the warm-up answers a rub or a pull as well as a tap: that is what a finger does first
+  var rub = function (X) { var q = X.stage.sprites.play, el = q && q.el, p = null, go = 0, got = 0; if (!el) return; el.addEventListener('pointerdown', function (e) { p = [e.clientX, e.clientY]; go = got = 0; }); el.addEventListener('pointermove', function (e) { if (!p) return; go += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); p = [e.clientX, e.clientY]; if (go > 80) { go = 0; got += 1; el.click(); } }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { if (p && !got && go > 14) el.click(); p = null; }); }); };
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, court = 'clay';
   var COURTS = { clay: ['#7fd6e8', '#e9f9f2', '#d9713f', '#c25f31', '#2f6f73'], grass: ['#8fc8ff', '#fff3d0', '#63b356', '#4d9b45', '#7a4b8f'], night: ['#1c2358', '#7a4f9c', '#2f7f96', '#25687c', '#101638'] };
@@ -269,7 +271,7 @@
       steps: function (G, slip) { return M(G).steps(G.r, slip); }, check: function (r, d) { return MODES[r.m].check(r, d); }, trap: function (r, d) { return MODES[r.m].trap(r, d); }, ready: function (r, d) { return MODES[r.m].ready ? MODES[r.m].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), n = 0, H;
-        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 84, h: 34, x: 50, y: 64, label: 'Your anteater', hand: [44, 74], onTap: function (k) { n = k; fx.boom(st, 'splash', 30 + k * 18, 64, { n: 14 + k * 6, colors: ['#ff9db5', '#ffd3df', '#ffffff'] }); if (k === 3) fx.shake(st, 0.6); } });
+        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 84, h: 34, x: 50, y: 64, label: 'Your anteater', hand: [44, 74], onTap: function (k) { n = k; fx.boom(st, 'splash', 30 + k * 18, 64, { n: 14 + k * 6, colors: ['#ff9db5', '#ffd3df', '#ffffff'] }); if (k === 3) fx.shake(st, 0.6); } }); rub(X);
         H = M(X.G).scene(X, V); var draw = H.draw;
         H.draw = function () { if (X.started()) { draw(); return; } var s = ants(X, true); s += lane(66, 3) + tongue(X0 + 4, 66, n * 18, 18) + P.at(X0 + 4, 66, 1.250, eater(0, 0, MINE, n > 1 ? 'yay' : n ? 'wow' : 'happy', X.step() ? X.pick() : '')) + (n < 3 ? D.pic('🐜', 89, 62, 7) : ''); V.set(s); };
         var win = H.win; H.win = function () { win(); if (X.index === X.total - 1) fx.finale(X); }; return H;

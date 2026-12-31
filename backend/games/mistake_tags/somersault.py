@@ -8,6 +8,9 @@ _N = rf'(?<![\d./])(\d+){_U}(?![\d/]|\.\d)'
 _AROUND = r'perimeter|\baround\b|\bfenc\w+|\bborder\b|\bedging\b|\btrim\b|\bframe\b'
 
 
+_CLAIM = re.compile(rf'(?:\bis|\bequals|=|\bsays) (?:it is )?(\d+){_U}\s*(?:around)?\s*[.?]?\s*(?:is (?:he|she|that) (?:right|correct)\??|true or false\??)?\s*$')
+
+
 def _text(w):
     return re.sub(r'^\s*\d+[.)]\s+', '', w.text)
 
@@ -15,6 +18,8 @@ def _text(w):
 def sides(w):
     """All the sides of one rectangle, square or triangle whose perimeter is asked for, with every side known. Else None."""
     t = _text(w)
+    claim = _CLAIM.search(t) if w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()) else None   # true or false: the perimeter of a 7 by 4 rectangle is 11. "true"
+    if claim: t = t[:claim.start(1)] + ' ? ' + t[claim.end(1):]
     if not re.search(_AROUND, t) or re.search(r'\barea\b|square (?:units?|cm|feet|inches|meters?|yards?)|twice|double|times as|longer than|shorter than|each side of the other|how many (?:rows|times|laps)|\blaps?\b|missing|unknown|perimeter (?:is|of) \d|\d+ \w+ around|no fence|costs?|\$', t):
         return None
     n = [int(x) for x in re.findall(r'(?<![\d./])\d+(?![\d/]|\.\d)', t)]
@@ -28,7 +33,14 @@ def sides(w):
         found = [n[0], n[1], n[0], n[1]]
     else:
         return None
+    if claim: return found if int(claim[1]) != sum(found) else None
     return found if w.right is None or w.right == sum(found) else None
+
+
+def _says(w, *values):
+    """The child wrote one of these, or said yes to one of them."""
+    claim = _CLAIM.search(_text(w)) if w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()) else None
+    return int(claim[1]) in values if claim else w.says(*values)
 
 
 def missing(w):
@@ -36,7 +48,7 @@ def missing(w):
     t = _text(w)
     if re.search(r'\barea\b|square (?:units?|cm|feet|inches|meters?)|twice|double|times as|longer than|shorter than|more than|less than|\d\.\d|\d/\d|pentagon|hexagon|trapezoid', t):
         return None
-    around = re.search(rf'perimeter(?: of (?:a|an|the|this) \w+)?(?: is| of| =|:)? {_N}', t) or re.search(rf'{_N} (?:all the way |in all |total )?around\b', t) or re.search(rf'\b(?:uses?|used|has|with|needs?) {_N} of (?:fenc\w+|rope|ribbon|trim|string|tape|border)[^.?]*\b(?:around|fence)', t)
+    around = re.search(rf'perimeter(?: of (?:a|an|the|this) \w+)?(?: is| of| =|:)? {_N}', t) or re.search(rf'{_N} (?:all the way |in all |total )?around\b', t) or re.search(rf'\b(?:uses?|used|has|with|needs?) {_N} of (?:fenc\w+|rope|ribbon|trim|string|tape|border)[^.?]*\b(?:around|fence|for (?:a|the|his|her))\b', t) or re.search(rf'\b(?:distance|way|length|trip) (?:all the way )?around (?:the|a|an|his|her)\b[^.?!\d]*\bis {_N}', t)
     if not around:
         return None
     whole, rest = int(around[1]), t[:around.start(1)] + ' ' + t[around.end(1):]
@@ -55,7 +67,7 @@ def missing(w):
 @rule('finds_the_area')
 def _(w):
     s = sides(w)
-    return bool(s) and len(s) == 4 and s[0] * s[1] not in (sum(s), s[0] + s[1]) and w.says(s[0] * s[1])
+    return bool(s) and len(s) == 4 and s[0] * s[1] not in (sum(s), s[0] + s[1]) and _says(w, s[0] * s[1])
 
 
 @rule('adds_only_two_sides')
@@ -64,8 +76,8 @@ def _(w):
     if not s:
         return False
     if len(s) == 3:
-        return w.says(s[0] + s[1], s[1] + s[2], s[0] + s[2])
-    return s[0] * s[1] != s[0] + s[1] and w.says(s[0] + s[1])
+        return _says(w, s[0] + s[1], s[1] + s[2], s[0] + s[2])
+    return s[0] * s[1] != s[0] + s[1] and _says(w, s[0] + s[1])
 
 
 @rule('takes_away_one_side')

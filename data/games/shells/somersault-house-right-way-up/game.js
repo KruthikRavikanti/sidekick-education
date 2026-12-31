@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "lawn", house: [8, 3] },
       { kind: "lawn", house: [9, 4] },
-      { kind: "lawn", house: [10, 5] }
+      { kind: "lawn", house: [20, 15], by: 5 }
     ] }
   ],
   spares: [

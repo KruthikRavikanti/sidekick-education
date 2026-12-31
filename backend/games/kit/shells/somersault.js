@@ -4,16 +4,17 @@
      kind: 'lawn', house: [6, 4]          a house 6 wide and 4 tall. Push the roll of lawn out. trap: 6 + 4 = 10, and the house stands on its head
      kind: 'lawn', house: [4, 5, 6]       a tent with three sides (the first one lies on the ground). trap: the first two sides, and the tent lies on its side
      kind: 'lawn', house: [6]             a square house, only one side has its number. trap: 6 + 6
+     by: 4 (with 'lawn')                  every mark on the road is worth 4, so house: [20, 12] fits (all sides must be in the table of 4). 2, 3, 4, 5 or 10
      kind: 'grow', lawn: 30, wide: 5      the lawn lies there. The house is 5 wide: pull the roof up until ONE somersault uses up the lawn. trap: 30 / 5 = 6, as if 30 was the rooms inside
      kind: 'grow', lawn: 24, tall: 8      the same with a house 8 tall: pull the wall out. trap: 24 / 8 = 3
      kind: 'grow', lawn: 36, square: true     pull the corner, all sides grow. trap: 6, because 6 x 6 = 36
-   Limits: a lawn of 8 to 32 steps for 'lawn' (the road is 36 long), 10 to 40 for 'grow', house sides 2 to 12, whole numbers.
+   Limits: a lawn of 8 to 34 marks for 'lawn' (times `by`), 10 to 40 for 'grow', house sides 2 to 12, whole numbers.
    Round keys: kind and the ones above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toys (six emoji for the garden), time ('day' | 'evening'), rounds (3 to 6). */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#3f2a4d', TIME = 'day', GY = 88, X0 = 9.5;
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#3f2a4d', TIME = 'day', BY = 1, GY = 88, X0 = 9.5;
   // wall, dark trim, wallpaper stripe
   var WALL = [['#ff8f7a', '#c9503f', '#ffd9cc'], ['#6fc3e8', '#2f83ad', '#d8f1fb'], ['#ffc64d', '#cf8a14', '#fff0c4'], ['#b99af0', '#7c57bd', '#ece2ff'], ['#7ed6a5', '#36946a', '#d9f7e6']];
   var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, f2 = function (v) { return Math.round(v * 100) / 100; }, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -68,7 +69,7 @@
     var i, d = '', q = 1 / Math.min(1, o && o.z || 1), out = D.rect(-60, GY, 300, 60, TIME === 'evening' ? '#8a5b4c' : '#c08a5e') + D.rect(-60, GY, 300, 1, TIME === 'evening' ? '#6f463b' : '#a26f45'), y = GY + 2.400;
     for (i = 0; i < 16; i++) d += 'M' + f2((i * 37 + 11) % 100) + ' ' + f2(GY + 9 + (i * 23) % 21) + 'h1.600'; out += D.path(d, 'none', 'stroke="rgba(60,30,20,.25)" stroke-width="1"');
     for (i = 0; i < n; i++) out += D.rect(X0 + i * s, GY, s + 0.050, 2.600, i % 2 ? '#58b955' : '#7bd06b'); d = ''; for (i = 0; i < n * s; i += 1.100) d += 'M' + f2(X0 + i + 0.300) + ' ' + GY + 'l' + (i % 2 > 1 ? '.3' : '-.2') + ' -1.300'; if (d) out += D.path(d, 'none', 'stroke="#4aa84b" stroke-width=".5"');
-    d = ''; for (i = 0; i <= road; i++) d += 'M' + f2(X0 + i * s) + ' ' + f2(y + 0.600) + 'v' + (i % 5 ? 1.100 : 2.200); out += D.path(d, 'none', 'stroke="#fff3dc" stroke-width=".45"'); if (!o || !o.bare) for (i = 0; i <= road; i += 5) out += K.txt(X0 + i * s, y + 2.900 + 3.400 * Math.min(q, 1.300), i, 3.500 * Math.min(q, 1.300), '#fff3dc'); return out;
+    d = ''; for (i = 0; i <= road; i++) d += 'M' + f2(X0 + i * s) + ' ' + f2(y + 0.600) + 'v' + (i % 5 ? 1.100 : 2.200); out += D.path(d, 'none', 'stroke="#fff3dc" stroke-width=".45"'); if (!o || !o.bare) for (i = 0; i <= road; i += 5) out += K.txt(X0 + i * s, y + 2.900 + 3.400 * Math.min(q, 1.300), i * BY, 3.500 * Math.min(q, 1.300), '#fff3dc'); return out;
   };
   // the roll of lawn, r big, and what is written on it
   var turf = function (x, r) { var d = 'M' + f2(x) + ' ' + f2(GY - r), i, a, q; for (i = 1; i <= 40; i++) { a = i / 40 * Math.PI * 5; q = r * 0.860 * (1 - i / 44); d += 'L' + f2(x + Math.sin(a) * q) + ' ' + f2(GY - r - Math.cos(a) * q); } return D.circ(x, GY - r, r, '#58b955') + D.circ(x, GY - r, r * 0.860, '#a9764a') + D.path(d, 'none', 'stroke="#6cc95f" stroke-width="' + f2(r * 0.150) + '"') + D.circ(x, GY - r, r, 'none', 'stroke="#3c8f45" stroke-width=".5"'); };
@@ -87,7 +88,7 @@
     } });
 
   // how long each side was, laid one after the other under the road
-  var bars = function (at, k, s, z) { var out = '', i, L, q = 1 / Math.min(1, z || 1); for (i = 0; i < k; i++) { L = at[i + 1] - at[i]; out += D.rect(X0 + at[i] * s + 0.200, GY + 7 + 3 * q, L * s - 0.400, 3.800 * q, WALL[(i + 1) % 5][0], 0.900, 'stroke="' + INK + '" stroke-width=".3"') + K.txt(X0 + (at[i] + L / 2) * s, GY + 7 + 6 * q, L, 3.200 * q, INK); } return out; };
+  var bars = function (at, k, s, z) { var out = '', i, L, q = 1 / Math.min(1, z || 1); for (i = 0; i < k; i++) { L = at[i + 1] - at[i]; out += D.rect(X0 + at[i] * s + 0.200, GY + 7 + 3 * q, L * s - 0.400, 3.800 * q, WALL[(i + 1) % 5][0], 0.900, 'stroke="' + INK + '" stroke-width=".3"') + K.txt(X0 + (at[i] + L / 2) * s, GY + 7 + 6 * q, L * BY, 3.200 * q, INK); } return out; };
 
   // the houses that have arrived stand on the far hill
   var village = function (X) { return (X.memo.town || []).map(function (q, i) { var s = 7 / Math.max(q.sd[0], q.sd[1], q.sd[2] || 0); return P.at(91 - i * 13.500, 78 - (i % 2) * 2.200, 1, house(q.sd, s, { coat: q.coat, mood: 'sleep' }) + D.pic('🌻', -2, -1.600, 3.600)); }).join(''); };
@@ -141,34 +142,34 @@
   var KIND = {
     lawn: {
       read: function (o, no) {
-        var q = o.house || [], sd = q.length === 1 ? [q[0], q[0], q[0], q[0]] : q.length === 2 ? [q[0], q[1], q[0], q[1]] : q.slice(), P0 = sum(sd); if (!q.length || q.length > 3 || !q.every(function (v) { return int(v, 2, 12); }) || P0 < 8 || P0 > 32) no('needs `house`: [side], [wide, tall] or three sides, whole numbers from 2 to 12, and 8 to 32 all the way round');
-        if (q.length === 3 && 2 * Math.max.apply(null, q) >= P0) no('three sides like these do not close'); return { house: q, sides: sd, ans: P0, t: sd[0] + sd[1], two: q.length === 3 ? [q[0] + q[1], q[1] + q[2], q[0] + q[2]] : [sd[0] + sd[1]] };
+        var by = o.by || 1, q = (o.house || []).map(function (v) { return v / by; }); if (!int(by, 1, 10)) no('needs `by` from 1 to 10'); var sd = q.length === 1 ? [q[0], q[0], q[0], q[0]] : q.length === 2 ? [q[0], q[1], q[0], q[1]] : q.slice(), P0 = sum(sd); if (!q.length || q.length > 3 || !q.every(function (v) { return int(v, 2, 12); }) || P0 < 8 || P0 > 34) no('needs `house`: [side], [wide, tall] or three sides, whole numbers from 2 to 12, and 8 to 34 all the way round (with `by`: after dividing)');
+        if (q.length === 3 && 2 * Math.max.apply(null, q) >= P0) no('three sides like these do not close'); return { by: by, A: P0 * by, T: (sd[0] + sd[1]) * by, H: o.house, S: sd.map(function (v) { return v * by; }), house: q, sides: sd, ans: P0, t: sd[0] + sd[1], two: q.length === 3 ? [q[0] + q[1], q[1] + q[2], q[0] + q[2]] : [sd[0] + sd[1]] };
       },
       data: function () { return { n: 1 }; }, action: 'Roll!', height: 118,
       say: function () { return 'Push the roll of lawn along the road, or pull it back.'; },
-      ask: function (r) { return (r.house.length === 3 ? 'A tent with sides ' + r.house[0] + ', ' + r.house[1] + ' and ' + r.house[2] + '.' : r.house.length === 1 ? 'A square house. One side is ' + r.house[0] + '.' : 'A house ' + r.house[0] + ' wide and ' + r.house[1] + ' tall.') + ' How much lawn for ONE somersault?'; },
-      win: function (r) { return r.sides.join(' + ') + ' = ' + r.ans + '. That is the way around: the perimeter.'; },
-      why: function (r) { return r.house.length === 3 ? r.t + ' is only two sides. The third side has no grass on it yet.' : r.t + ' is only two sides. Look: two more sides have no grass on them.'; },
-      tell: function (r, d) { return d.n === r.t ? null : r.two.indexOf(d.n) >= 0 ? d.n + ' is only two of the three sides. The other one needs a turn, too.' : d.n < r.ans ? 'Some sides did not touch the lawn. Every side needs a turn.' : 'Every side needs just ONE turn on the lawn.'; },
+      ask: function (r) { return (r.house.length === 3 ? 'A tent with sides ' + r.H[0] + ', ' + r.H[1] + ' and ' + r.H[2] + '.' : r.house.length === 1 ? 'A square house. One side is ' + r.H[0] + '.' : 'A house ' + r.H[0] + ' wide and ' + r.H[1] + ' tall.') + ' How much lawn for ONE somersault?'; },
+      win: function (r) { return r.S.join(' + ') + ' = ' + r.A + '. That is the way around: the perimeter.'; },
+      why: function (r) { return r.house.length === 3 ? r.T + ' is only two sides. The third side has no grass on it yet.' : r.T + ' is only two sides. Look: two more sides have no grass on them.'; },
+      tell: function (r, d) { return d.n === r.t ? null : r.two.indexOf(d.n) >= 0 ? d.n * r.by + ' is only two of the three sides. The other one needs a turn, too.' : d.n < r.ans ? 'Some sides did not touch the lawn. Every side needs a turn.' : 'Every side needs just ONE turn on the lawn.'; },
       how: function () { return ['Push the roll and the lawn gets longer. The house will roll on it.', { at: 2, say: 'It rolls until the lawn ends.' }]; },
-      lesson: function (r) { return ['Every side lies down on the lawn once.', { at: 1, say: 'Count all ' + r.sides.length + ' sides: ' + r.sides.join(' + ') + '.' }, { at: 2, say: r.ans + ' steps of lawn, and he stands right way up.' }]; },
+      lesson: function (r) { return ['Every side lies down on the lawn once.', { at: 1, say: 'Count all ' + r.sides.length + ' sides: ' + r.S.join(' + ') + '.' }, { at: 2, say: r.A + ' steps of lawn, and he stands right way up.' }]; },
       steps: function (r, slip) { var n = (slip ? r.t : r.ans) - 1; return many('ten', Math.floor(n / 10)).concat(many('one', n % 10)); },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return r.two.indexOf(d.n) >= 0; },   // of a tent any two sides
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, road = 34, s = 86 / road, R = roller(X, V, { s: s, road: road, sides: function () { return r.sides; }, lawn: function () { return d.n; }, high: function () { return -Math.min.apply(null, corners(r.sides).map(function (p) { return p[1]; })); } });
+        var r = X.r, d = X.d, st = X.stage, road = 36, s = 86 / road, R = roller(X, V, { s: s, road: road, sides: function () { return r.sides; }, lawn: function () { return d.n; }, high: function () { return -Math.min.apply(null, corners(r.sides).map(function (p) { return p[1]; })); } });
         var rr = function () { return 3.500 - 1.300 * d.n / road; }, tipx = function (n) { return X0 + n * s; };
         // the house seen close up, with the numbers a drawing would have
         var plan = function () {
           var C = corners(r.sides), xs = C.map(function (p) { return p[0]; }), h = -Math.min.apply(null, C.map(function (p) { return p[1]; })), x0 = Math.min.apply(null, xs), w = Math.max.apply(null, xs) - x0, b = Math.min(44 / w, 23 / h, 6), show = X.help || X.demo, px = 53 - (w / 2 + x0) * b, py = 45.500 + h * b / 2, i, out = '';
           out += '<g opacity=".92">' + D.path('M22 ' + (GY - r.sides[1] * s - 2.500) + 'L31 58L42 62z', '#ffffff') + D.rect(17, 25.500, 72, 41, '#ffffff', 7) + '</g>' + '<g transform="translate(' + f2(px) + ' ' + f2(py) + ')">' + house(r.sides, b, { coat: X.index, mood: 'sleep', stain: show ? R.stain : 0 });
-          var given = r.house.length === 1 ? [2] : r.house.length === 2 ? [2, 3] : [0, 1, 2]; for (i = 0; i < r.sides.length; i++) if (given.indexOf(i) >= 0 || show) out += tag(r.sides, b, i, r.sides[i], 2.900, show && R.stain ? i < R.stain ? '#c9f2bd' : '#ffd6a8' : '');
+          var given = r.house.length === 1 ? [2] : r.house.length === 2 ? [2, 3] : [0, 1, 2]; for (i = 0; i < r.sides.length; i++) if (given.indexOf(i) >= 0 || show) out += tag(r.sides, b, i, r.S[i], 2.900, show && R.stain ? i < R.stain ? '#c9f2bd' : '#ffd6a8' : '');
           return out + '</g>';
         };
         var set = function (v) { v = clamp(v, 1, road); if (R.running()) { R.clear(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 5 ? 'tick' : 'pop'); d.n = v; d.moved = true; };
         K.hot(X, 'ten', 50, GY - 4, 9.6, 9.6, 'Ten steps longer', function () { set(d.n + 10); }); K.hot(X, 'one', 14, GY - 4, 9.6, 9.6, 'One step longer', function () { set(d.n + 1); });
         K.touch(st, { x: 0, y: GY - 16, w: 100, h: 27, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return R.running() ? -1 : d.n; }, want: function (x) { return clamp(Math.round((x - X0) / s), 1, road); }, set: function (v) { set(v); X.draw(); st.changed(); } });
         return {
-          draw: function () { [['ten', Math.min(road, d.n + 10)], ['one', Math.min(road, d.n + 1)]].forEach(function (q) { var sp = st.sprites[q[0]], x = clamp(tipx(q[1]), 5, 95); if (sp && Math.abs(sp.x - x) > 0.1) sp.moveTo(x, GY - 4, { jump: true }); }); var q = rr(); R.paint(plan() + turf(tipx(d.n) + q * 0.900, q) + pill(tipx(d.n) + q, GY - q * 2 - 5, d.n + (d.n === 1 ? ' step' : ' steps'), 20)); },
+          draw: function () { [['ten', Math.min(road, d.n + 10)], ['one', Math.min(road, d.n + 1)]].forEach(function (q) { var sp = st.sprites[q[0]], x = clamp(tipx(q[1]), 5, 95); if (sp && Math.abs(sp.x - x) > 0.1) sp.moveTo(x, GY - 4, { jump: true }); }); var q = rr(); R.paint(plan() + turf(tipx(d.n) + q * 0.900, q) + pill(tipx(d.n) + q, GY - q * 2 - 5, d.n * r.by + (d.n * r.by === 1 ? ' step' : ' steps'), 20)); },
           point: function () { return R.running() ? null : X.teach >= 1 && !d.moved ? [tipx(d.n) + 9, GY + 1] : null; },
           miss: function () { R.go(function (T) { X.say(ends(T, d.n)); fx.shake(st, 1); fx.boom(st, 'splash', 50, GY - 3, { n: 24 }); sound('no'); }); R.back(); }, win: R.win };
       }
@@ -227,7 +228,7 @@
           var show = function (m) { off = X.step() < 2 ? 1 : 0; W.set(off ? D.rect(-10, GY, 120, 50, TIME === 'evening' ? '#5d9c62' : '#6cc95f') + P.grass(0, GY + 0.500, 100, '#4aa84b', 40) + '<g transform="translate(' + f2(40 - (at[k] + (m ? sd[k % 4] * m : 0)) * s) + ' 0)">' + '<g transform="' + pose(sd, at, k, m || 0, s) + '">' + house(sd, s, { coat: 0, mood: k === 2 ? 'happy' : 'sleep', dry: k === 2 && !m }) + '</g></g>' + (k === 4 ? D.pic('💤', 70, 62, 7, 'class="k-bob"') : '') : ''); };
           var svg = '<div class="lk-hot"></div>'; X.play({ html: svg, w: 60, h: 42, x: 60, y: 70, label: 'Tip the house over', hand: [70, 80], onTap: function (n) { var from = n; k = from; tween(X, 300, function (q) { if (k === from) show(q); }, function () { if (k !== from) return; k = n + 1; sound('chop'); fx.boom(X.stage, 'dust', 62, GY, { n: 6 }); show(0); }); } });
           warm = show; }
-        var H = KIND[X.r.kind].scene(X, V), draw = H.draw; H.draw = function () { if (W && X.step() < 2) { if (!off) warm(0); } else if (W) W.set(''); draw(); }; return H;
+        BY = X.r.by || 1; var H = KIND[X.r.kind].scene(X, V), draw = H.draw; H.draw = function () { if (W && X.step() < 2) { if (!off) warm(0); } else if (W) W.set(''); draw(); }; return H;
       }
     });
   });

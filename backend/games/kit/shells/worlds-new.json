@@ -9478,7 +9478,7 @@
   ],
   "shows": "Every side of a solid is one panel of its net, also the back, the left and the floor.",
   "bestFor": "nets of prisms and pyramids, and surface area with the hidden sides",
-  "notFor": "cylinders, volume, over 100 square meters, slanted sides that are not whole",
+  "notFor": "cylinders, volume, over 200 square meters, slanted sides that are not whole",
   "swap": {
    "numbers": true,
    "story": false,
@@ -9486,11 +9486,12 @@
   },
   "kinds": {
    "pop": {
-    "does": "Pull panels out of the edges of a flat floor until the net has every side, then fold it.",
+    "does": "Pull panels out of the edges of a flat floor until the net has every side, then fold it. A box can be open at the top.",
     "keys": [
      "kind",
      "tent",
-     "size"
+     "size",
+     "open"
     ],
     "actions": [
      "build",
@@ -9509,11 +9510,12 @@
     ]
    },
    "cloth": {
-    "does": "Spin a tent frame, then roll out exactly enough square meters of cloth for all its sides.",
+    "does": "Spin a tent frame, then roll out exactly enough square meters of cloth for all its sides. A box can have no floor.",
     "keys": [
      "kind",
      "tent",
-     "size"
+     "size",
+     "open"
     ],
     "actions": [
      "slide",
@@ -9583,7 +9585,7 @@
   ],
   "shows": "In one somersault every side lies on the lawn once, so the lawn is as long as the perimeter.",
   "bestFor": "perimeter of rectangles, squares and triangles, an unknown side from the perimeter",
-  "notFor": "sides over 12, perimeters over 40, fractions, shapes with more than four sides",
+  "notFor": "sides over 12 (over 100 for perimeter rounds with `by`), missing sides with perimeters over 40, fractions, shapes with more than four sides",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9594,7 +9596,8 @@
     "does": "Push a roll of lawn out until it is as long as all the sides of a house or tent together.",
     "keys": [
      "kind",
-     "house"
+     "house",
+     "by"
     ],
     "actions": [
      "slide",
@@ -10057,7 +10060,7 @@
    "jug"
   ],
   "shows": "One number can be a measure and the other a count, so adding them gives nonsense.",
-  "bestFor": "choosing the operation in one-step stories with inches, liters and kilograms",
+  "bestFor": "choosing the operation in one-step stories with inches, liters, kilograms and grams",
   "notFor": "lengths over 60, fractions, decimals, changing units, two-step stories",
   "swap": {
    "numbers": true,
@@ -10162,7 +10165,8 @@
     "keys": [
      "box",
      "than",
-     "ask"
+     "ask",
+     "by"
     ],
     "actions": [
      "drag",
@@ -10179,7 +10183,8 @@
      "comparing"
     ],
     "numbers": [
-     "to-20"
+     "to-20",
+     "to-1000"
     ]
    },
    "plus": {
@@ -10187,7 +10192,8 @@
     "keys": [
      "box",
      "plus",
-     "ask"
+     "ask",
+     "by"
     ],
     "actions": [
      "drag",
@@ -10202,7 +10208,8 @@
      "addition"
     ],
     "numbers": [
-     "to-20"
+     "to-20",
+     "to-1000"
     ]
    },
    "ships": {
@@ -10785,7 +10792,7 @@
   ],
   "shows": "Opposites are just as far from 0, and a fraction is one place between two whole numbers.",
   "bestFor": "opposite numbers and placing signed fractions on number lines",
-  "notFor": "decimals, numbers past 5 or below -5, points on a plane",
+  "notFor": "decimals, numbers past 6 or below -6, bottoms over 8, points on a plane",
   "swap": {
    "numbers": true,
    "story": true,
@@ -12619,14 +12626,15 @@
     ]
    },
    "order": {
-    "does": "Write how many boxes of ten make an amount like 140, then the boxes fill the cake row by row.",
+    "does": "Pull boxes of ten candles onto a raft, one by one or ten at a time, until they fill every row of the cake.",
     "keys": [
      "kind",
      "n"
     ],
     "actions": [
-     "write",
-     "drag"
+     "drag",
+     "add-one",
+     "group"
     ],
     "models": [
      "hundred-grid",
@@ -12652,6 +12660,27 @@
     "models": [
      "place-value",
      "hundred-grid"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "came": {
+    "does": "13 boxes of ten came: light one cake of 100 and three loaves of 10.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "place-value",
+     "equal-groups"
     ],
     "topics": [
      "place-value"

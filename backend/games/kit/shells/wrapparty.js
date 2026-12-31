@@ -109,6 +109,7 @@
       why: function (r) { return r.heard ? 'Here the words start with what she puts on: ' + r.onT + '. Then the ' + r.offT + ' comes off.' : 'The ' + r.offT + ' comes off something. What has to be on her first?'; },
       tell: function (r, d) {
         var A = sum(d.a), B = sum(d.b); if (A === r.B && B === r.A) return null; if (A === r.A && B === r.B) return d.m === r.m ? null : r.m > 1 ? 'She looks just right! But the card says how many times, too.' : 'She looks just right! But how many dancers did the card ask for?';
+        var q = /^(\d+) × (\d+)$/.exec(r.onT); if (q && d.a.length === 2 && d.a.indexOf(+q[1]) >= 0 && d.a.indexOf(+q[2]) >= 0) return 'That is ' + d.a.join(' + ') + '. For ' + r.onT + ', roll the ' + q[2] + ' on ' + q[1] + ' times.';
         if (A !== r.A && A !== r.B) return 'She put on ' + papyrus({ a: d.a, b: [], m: 1 }) + '. Look at the card again.'; return 'Morris ate ' + papyrus({ a: d.b, b: [], m: 1 }) + '. What does the card take away?';
       },
       how: function () { return ['Drop rolls on Mimi. She spins them on.', { at: 1, say: 'What Morris gets, he eats off her again.' }]; },

@@ -14,6 +14,8 @@
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), props (six emoji for his disguise), rounds (3 to 6). */
 (function () {
   'use strict';
+  // the warm-up answers a rub or a pull as well as a tap: that is what a finger does first
+  var rub = function (X) { var q = X.stage.sprites.play, el = q && q.el, p = null, go = 0, got = 0; if (!el) return; el.addEventListener('pointerdown', function (e) { p = [e.clientX, e.clientY]; go = got = 0; }); el.addEventListener('pointermove', function (e) { if (!p) return; go += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); p = [e.clientX, e.clientY]; if (go > 80) { go = 0; got += 1; el.click(); } }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { if (p && !got && go > 14) el.click(); p = null; }); }); };
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, PLACE = 'rain', serial = 0;
   var ONE = { cactus: ['🌵', 'cactus', 'cacti'], mushroom: ['🍄', 'mushroom', 'mushrooms'], roof: ['🏠', 'roof', 'roofs'], hour: ['', 'hour', 'hours'], plant: ['🪴', 'plant', 'plants'] };
@@ -182,7 +184,7 @@
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
         var V = K.view(X, 0, 24, 100, 99, 3), n = 0, toy = function () { return '<svg viewBox="-26 -30 52 34" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + nim(0, 0, 1.150, 1 - n * 0.320, n < 3 ? (n ? 'wow' : 'calm') : 'yay', { prop: X.pick(), squeeze: n % 2 }) + '</svg>'; };
-        X.play({ html: toy(), w: 78, h: 51, x: 50, y: 62, label: 'Nim, the cloud', hand: [56, 72], onTap: function (k, s) { n = k; X.sk.after(10, function () { s.set({ html: toy(), w: 78, h: 51 }); }); fx.boom(X.stage, 'splash', 50, 86, { n: 20 + k * 8, size: 1.200 }); fx.punch(X.stage, 50, 62, 1.030); } });
+        X.play({ html: toy(), w: 78, h: 51, x: 50, y: 62, label: 'Nim, the cloud', hand: [56, 72], onTap: function (k, s) { n = k; X.sk.after(10, function () { s.set({ html: toy(), w: 78, h: 51 }); }); fx.boom(X.stage, 'splash', 50, 86, { n: 20 + k * 8, size: 1.200 }); fx.punch(X.stage, 50, 62, 1.030); } }); rub(X);
         var V0 = K.view(X, 0, 24, 100, 99, 3, true), H = KIND[X.r.kind].scene(X, V), draw = H.draw, win = H.win; H.draw = function () { V0.set(X.step() === 0 ? nim(50, 84, 1.700, 1, 'calm', {}) : ''); draw(); };
         H.picked = function () { var s = X.stage.sprites.play; if (s) s.set({ html: toy(), w: 78, h: 51 }); };
         H.win = function () { win(); if (X.solo) X.sk.after(1500, function () { fx.finale(X, ['#ff8a3d', '#8fdcff', '#ffe45c', '#ffffff']); }); };

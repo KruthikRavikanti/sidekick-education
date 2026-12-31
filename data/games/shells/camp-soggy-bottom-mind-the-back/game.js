@@ -15,11 +15,13 @@ Sidekick.game(Sidekick.shell({
     { kind: "pop", tent: "house", size: [4, 4, 2, 1.5] },
     { alt: [
       { kind: "pop", tent: "house", size: [3, 5, 2, 2] },
-      { kind: "pop", tent: "house", size: [5, 3, 2, 2] },
+      { kind: "pop", tent: "box", size: [4, 3, 2], open: "top" },
       { kind: "pop", tent: "house", size: [4, 3, 2.5, 2] }
     ] }
   ],
   spares: [
+    { kind: "pop", tent: "box", size: [3, 4, 2.5], open: "top" },
+    { kind: "pop", tent: "house", size: [5, 3, 2, 2] },
     { kind: "pop", tent: "ridge", size: [5, 3, 3] },
     { kind: "pop", tent: "ridge", size: [3, 4, 4] },
     { kind: "pop", tent: "pyramid", size: [5, 3, 3.5] },

@@ -2,9 +2,9 @@
    It sits on core.js, look.js, pieces.js. A sleek world for signed numbers. A number is a whole number or a pair [top, bottom].
      mirror: [1, 2]          the mirror stands at 0. Viktor will appear at 1/2. Slide Gary to the opposite number, just as far on the other side.
                              up: true: the mirror is a polished floor and the line stands upright. reach: 4 (the line goes from -4 to 4) or 2
-                             The slip: the opposite is the fraction turned over (2 for 1/2). The shell makes it itself. 1 over the number has to be on the line, at a mark
+                             The slip: the opposite is the fraction turned over (2 for 1/2). The shell makes it itself. Any fraction with a bottom up to 8 and the turned-over number still on the line (3/4, 5/8, -4/7): then use reach: 2.
      bed: [-3, 4]            it is nearly sunrise in a hotel of drawers. Pull out the drawer between two whole numbers, then pick the bed at -3/4.
-                             across: true: the drawers lie side by side. The slip: -3/4 is between -3 and -4. So top and bottom are next to each other (3/4, 5/4, 1/2 ...). Bottom 2 to 5
+                             across: true: the drawers lie side by side. The slip: -3/4 is between -3 and -4. So top and bottom are next to each other (3/4, 5/4, 1/2 ...). Bottom 2 to 6
    Round keys: mirror (with up, reach) or bed (with across); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), gifts (six emoji), rounds (3 to 6). */
 (function () {
@@ -51,16 +51,16 @@
       picks: ['🌹', '🍫', '🧀', '🎁', '🍅', '🎻'], pickKey: 'gifts', pickLabel: 'Bring this to the date', lines: ['Pick a gift for the date.', 'Dress Gary up. Tap 3 times.'], intro: 'Pick a gift for the date. Then dress Gary up.', host: '🦇', hostLabel: 'Gary from accounting', emoji: '🦇', done: 'Gary gets a raise.', last: 'Last night of the week. On your own now.', askSize: 4.2, cheerAt: [50, 40], height: 117,
       like: function (r) { return r.job; },
       read: function (o, name) {
-        var no = function (t) { fail('standin', name + ' ' + t); }, v, a, b, r; v = o.mirror == null ? o.bed : o.mirror; if (v == null) no('needs `mirror` or `bed`'); a = Array.isArray(v) ? v[0] : v; b = Array.isArray(v) ? v[1] : 1; if (a % 1 || b % 1 || b < 1 || b > 6 || !a || gcd(a, b) !== 1) no('needs a whole number or [top, bottom] in simplest form, and not 0');
-        if (o.mirror != null) { r = { job: 'mirror', a: a, b: b, up: !!o.up, reach: o.reach || 4 }; if (r.reach !== 4 && r.reach !== 2) no('`reach` is 4 or 2'); if (Math.abs(a) === 1 && b === 1) no('needs a number that is not 1 or -1'); r.g = Math.abs(a) * b / gcd(a, b); if (r.g > (r.reach === 4 ? 4 : 6)) no('needs smaller parts: 1/x must be on the line too'); r.at = a * r.g / b; r.ans = -r.at; r.slip = (a < 0 ? -1 : 1) * b * r.g / Math.abs(a); if (Math.abs(r.at) > r.reach * r.g || Math.abs(r.slip) > r.reach * r.g) no('goes off the line'); return r; }
-        r = { job: 'bed', a: a, b: b, across: !!o.across }; if (Math.abs(Math.abs(a) - b) !== 1 || b < 2 || b > 5) no('needs `bed`: [top, bottom] with numbers next to each other, bottom 2 to 5'); r.lo = a < 0 ? -5 : -2; r.unit = Math.floor(a / b); r.k = a - r.unit * b; var hi = Math.max(Math.abs(a), b); r.wrongUnit = a < 0 ? -hi : hi - 1; if (hi > 5 || r.wrongUnit === r.unit) no('has no room for the slip'); return r;
+        var no = function (t) { fail('standin', name + ' ' + t); }, v, a, b, r; v = o.mirror == null ? o.bed : o.mirror; if (v == null) no('needs `mirror` or `bed`'); a = Array.isArray(v) ? v[0] : v; b = Array.isArray(v) ? v[1] : 1; if (a % 1 || b % 1 || b < 1 || b > 8 || !a || gcd(a, b) !== 1) no('needs a whole number or [top, bottom] in simplest form, and not 0');
+        if (o.mirror != null) { r = { job: 'mirror', a: a, b: b, up: !!o.up, reach: o.reach || 4 }; if (r.reach !== 4 && r.reach !== 2) no('`reach` is 4 or 2'); if (Math.abs(a) === 1 && b === 1) no('needs a number that is not 1 or -1'); r.g = Math.abs(a) * b / gcd(a, b); if (r.g > (r.reach === 4 ? 4 : 6)) { if (r.reach !== 2) no('needs `reach`: 2 for parts this small'); r.g = b; r.about = true; } /* the line shows its own parts, and the turned-over number is at the nearest mark */ r.at = a * r.g / b; r.ans = -r.at; r.slip = (a < 0 ? -1 : 1) * Math.round(b * r.g / Math.abs(a)); if (Math.abs(r.slip) === Math.abs(r.at)) no('needs a number whose turned-over number is somewhere else'); if (Math.abs(r.at) > r.reach * r.g || Math.abs(r.slip) > r.reach * r.g) no('goes off the line'); return r; }
+        r = { job: 'bed', a: a, b: b, across: !!o.across }; if (Math.abs(Math.abs(a) - b) !== 1 || b < 2 || b > 6) no('needs `bed`: [top, bottom] with numbers next to each other, bottom 2 to 6'); var hi = Math.max(Math.abs(a), b); r.lo = a < 0 ? -Math.max(5, hi) : Math.max(5, hi) - 7; r.unit = Math.floor(a / b); r.k = a - r.unit * b; r.wrongUnit = a < 0 ? -hi : hi - 1; if (hi > 6 || r.wrongUnit === r.unit) no('has no room for the slip'); return r;
       },
       data: function (G) { return G.r.job === 'mirror' ? { n: 0 } : { u: -1, k: 0 }; },
       say: function (G) { return G.r.job === 'mirror' ? 'Slide Gary to where a reflection would stand.' : 'Pull out a drawer. Then pick his bed.'; },
       ask: function (G) { var r = G.r, w = words(r.a, r.b); return r.job === 'mirror' ? (r.up ? 'Viktor will hover at ' : 'Viktor will appear at ') + w + '. Put Gary at the opposite.' : 'Sunrise soon! Viktor sleeps at ' + w + '. Find his bed.'; },
       action: function (G) { return G.r.job === 'mirror' ? 'Open the restaurant' : 'Good night'; },
       win: function (G) { var r = G.r, w = words(r.a, r.b); return r.job === 'mirror' ? 'The opposite of ' + w + ' is ' + words(-r.a, r.b) + ': just as far from 0, other side.' : w + ' lies between ' + words(r.unit, 1) + ' and ' + words(r.unit + 1, 1) + '. Sleep tight.'; },
-      why: function (G) { var r = G.r, w = words(r.a, r.b), z = words(Math.abs(r.a), r.b), ext = Math.abs(r.a) - r.b; return r.job === 'mirror' ? 'That is the number turned over. The opposite keeps the number and changes the side.' : 'Top and bottom are not two places. ' + (ext < 0 ? z + ' is less than one whole away from 0.' : z + ' is one whole and {' + ext + '/' + r.b + '} more, away from 0.'); },
+      why: function (G) { var r = G.r, w = words(r.a, r.b), z = words(Math.abs(r.a), r.b), ext = Math.abs(r.a) - r.b; return r.job === 'mirror' ? 'That is ' + (r.about ? 'about ' : '') + words(r.b, Math.abs(r.a)) + ', the number turned over. The opposite keeps the number and changes the side.' : 'Top and bottom are not two places. ' + (ext < 0 ? z + ' is less than one whole away from 0.' : z + ' is one whole and {' + ext + '/' + r.b + '} more, away from 0.'); },
       tell: function (G, d) {
         var r = G.r; if (trap(r, d)) return null; if (r.job === 'mirror') return d.n === 0 ? 'Gary is standing in the mirror. Move him to the other side of it.' : d.n === r.at ? 'That is where Viktor himself will be. A reflection is on the other side.' : d.n * r.at > 0 ? 'That is Viktor’s own side. A reflection is on the other side.' : 'Right side, but not as far from the mirror as Viktor.';
         if (d.u + r.lo !== r.unit) return r.a < 0 && d.u + r.lo >= 0 ? 'That is on the plus side of 0. Look at the minus.' : 'Not his drawer. How many whole steps from 0 is it?'; return 'Right drawer. Count the parts from 0, not from the other end.';
@@ -78,7 +78,7 @@
       scene: function (X) { return X.r.job === 'mirror' ? mirror(X) : beds(X); }
     });
   });
-  function trap(r, d) { return r.job === 'mirror' ? d.n === r.slip || d.n === -r.slip : d.u + r.lo === r.wrongUnit && d.k > 0; }
+  function trap(r, d) { return r.job === 'mirror' ? d.n === r.slip || d.n === -r.slip || !!r.about && Math.abs(d.n) !== Math.abs(r.at) && Math.abs(Math.abs(d.n) - r.b * r.g / Math.abs(r.a)) < 1 : d.u + r.lo === r.wrongUnit && d.k > 0; }
 
   function base(X) {
     var st = X.stage, B = { go: null, clock: 0, keys: [] }; B.loop = function (fn) { var last = 0, go = function (t) { if (!st.el.isConnected) return; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; B.clock += dt; fn(dt); requestAnimationFrame(go); }; if (!fx.calm) requestAnimationFrame(go); };

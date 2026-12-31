@@ -10,6 +10,8 @@
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toppings (six emoji), wall ('mint', 'peach' or 'night'), rounds (3 to 6). */
 (function () {
   'use strict';
+  // the warm-up answers a rub or a pull as well as a tap: that is what a finger does first
+  var rub = function (X) { var q = X.stage.sprites.play, el = q && q.el, p = null, go = 0, got = 0; if (!el) return; el.addEventListener('pointerdown', function (e) { p = [e.clientX, e.clientY]; go = got = 0; }); el.addEventListener('pointermove', function (e) { if (!p) return; go += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); p = [e.clientX, e.clientY]; if (go > 80) { go = 0; got += 1; el.click(); } }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { if (p && !got && go > 14) el.click(); p = null; }); }); };
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#4b2a1a', TAU = Math.PI * 2, WALL = 'mint';
   var WALLS = { mint: ['#bfe9dc', '#e6f7ee', '#3f86d8', '#7ec8f5'], peach: ['#ffd9bd', '#fff0df', '#2fa58c', '#8fd6ff'], night: ['#4a4f8f', '#8d86c4', '#d3566a', '#232a63'] };
@@ -137,7 +139,7 @@
     B.add = function (k) { B.keys.push(k); return k; }; B.show = function (on) { B.keys.forEach(function (k) { if (on && X.started() && (!k.when || k.when())) k.show(); else k.hide(); }); };
     B.crowd = function () { return eggs(X.memo.eggs || 0, B.clock, X.won()); }; B.more = function () { if (!X.demo) X.memo.eggs = (X.memo.eggs || 0) + 1; };
     var toy = function (n) { return '<svg viewBox="-36 -34 72 52" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + slice('sq', -13, -6 - n * 4.4, 17, { mood: n ? 'wow' : 'happy', turn: n * -3 }) + slice('sq', 13, -6 - n * 4.4, 17, { mood: 'happy', turn: n * 3 }) + toaster(0, 0, 68, 16, X.pick(), n) + '</svg>'; };
-    X.play({ html: toy(0), w: 78, h: 56, x: 50, y: 66, label: 'The toaster', hand: [82, 72], onTap: function (n, sp2) { sp2.set({ html: toy(n), w: 78, h: 56 }); fx.boom(st, 'dust', 50, 58, { n: 6 + n * 5 }); sound(n === 3 ? 'ding' : 'tick'); if (n === 3) fx.shake(st, 0.6); } });
+    X.play({ html: toy(0), w: 78, h: 56, x: 50, y: 66, label: 'The toaster', hand: [82, 72], onTap: function (n, sp2) { sp2.set({ html: toy(n), w: 78, h: 56 }); fx.boom(st, 'dust', 50, 58, { n: 6 + n * 5 }); sound(n === 3 ? 'ding' : 'tick'); if (n === 3) fx.shake(st, 0.6); } }); rub(X);
     return B;
   }
   function toaster(x, y, w, h, pic, down) {   // x: the middle, y: the top
