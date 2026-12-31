@@ -1,0 +1,138 @@
+{
+ "6.NS.C.6-3": [
+  {
+   "id": "negative_part_toward_zero",
+   "about": "Below 0, the part goes further from 0",
+   "belief": "Counts the part after a negative whole number back toward 0, so -3.5 sits between -3 and -2",
+   "from": "skill map",
+   "game": "deep-dive-land-on-the-spot",
+   "seenIn": "answer",
+   "comesFrom": "3.NF.A.2-3",
+   "comesFromWhy": "Going past a whole number has to be sure above 0 first.",
+   "examples": [
+    {
+     "problem": "Place -3.5 on a number line. Between which two integers is it?",
+     "child": "between -3 and -2",
+     "answer": "between -4 and -3",
+     "check": ""
+    },
+    {
+     "problem": "Between which two whole numbers does −2.25 lie?",
+     "child": "-2 and -1",
+     "answer": "-3 and -2",
+     "check": ""
+    },
+    {
+     "problem": "Where is -5/2 on the number line?",
+     "child": "halfway between -2 and -1",
+     "answer": "halfway between -3 and -2",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "fraction_between_its_numbers",
+   "about": "A fraction is one number, not two",
+   "belief": "Reads top and bottom as two places: -3/4 is between -3 and -4",
+   "from": "skill map, another skill",
+   "newWorld": "No Reflection",
+   "seenIn": "answer",
+   "comesFrom": "3.NF.A.1-2",
+   "comesFromWhy": "3/4 has to be 3 copies of one fourth, not a 3 and a 4.",
+   "examples": [
+    {
+     "problem": "Between which two integers is -3/4 on the number line?",
+     "child": "-3 and -4",
+     "answer": "-1 and 0",
+     "check": ""
+    },
+    {
+     "problem": "Place −5/4 on a number line.",
+     "child": "between −4 and −5",
+     "answer": "between −2 and −1",
+     "check": ""
+    },
+    {
+     "problem": "Describe where 4/3 goes on the number line.",
+     "child": "between 3 and 4",
+     "answer": "between 1 and 2",
+     "check": ""
+    },
+    {
+     "problem": "Place -1/2 on a number line.",
+     "child": "It is between -1 and -2",
+     "answer": "Halfway between -1 and 0",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.NS.C.6-1": [
+  {
+   "id": "double_minus_stays_minus",
+   "about": "The opposite of a negative number is positive",
+   "belief": "Two minus signs are still one minus: -(-3) is -3",
+   "from": "skill map",
+   "game": "deep-dive-mirror-floors",
+   "seenIn": "answer",
+   "comesFrom": "6.NS.C.5-1",
+   "comesFromWhy": "A minus sign has to mean the other side of 0.",
+   "examples": [
+    {
+     "problem": "What is -(-3)?",
+     "child": "-3",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "−(−15) = ?",
+     "child": "−15",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "What is the opposite of -7?",
+     "child": "-7",
+     "answer": "7",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "opposite_as_flipped_fraction",
+   "about": "Opposite means the other side of 0",
+   "belief": "Turns the fraction over to get the opposite: the opposite of 2/5 is 5/2",
+   "from": "picked by hand",
+   "newWorld": "No Reflection",
+   "seenIn": "answer",
+   "comesFrom": "6.NS.C.5-1",
+   "comesFromWhy": "A minus sign has to mean the other side of 0.",
+   "examples": [
+    {
+     "problem": "What is the opposite of 2/5?",
+     "child": "5/2",
+     "answer": "-2/5",
+     "check": ""
+    },
+    {
+     "problem": "Write the opposite of −3/4.",
+     "child": "−4/3",
+     "answer": "3/4",
+     "check": ""
+    },
+    {
+     "problem": "Find the opposite of 4.",
+     "child": "1/4",
+     "answer": "-4",
+     "check": ""
+    },
+    {
+     "problem": "What is the opposite of 1/2 on the number line?",
+     "child": "2",
+     "answer": "-1/2",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

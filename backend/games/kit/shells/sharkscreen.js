@@ -162,7 +162,7 @@
           });
         };
         return {
-          draw: function () { var all = d.done.length >= moves(r); if (!r.still && all !== lit) { lit = all; fk.set({ html: K.tile(all ? 'All neat' : bits ? 'Fit 2 bits' : 'Swing it', !all, 4.400), w: 30, h: 12 }); } V0.set(X.step() === 0 ? D.poly([[36, 82], [62, 82], [62, 50]], P.light(SKIN, 0.2), 'stroke="#ffffff" stroke-width=".7"') + P.at(50, 85, 1, body({})) : ''); paint(); },
+          draw: function () { var all = d.done.length >= moves(r); if (!r.still && all !== lit) { lit = all; fk.set({ html: K.tile(all ? 'All neat' : bits ? 'Fit 2 bits' : 'Swing it', !all, 4.400), w: 30, h: 12 }); } V0.set(X.step() === 0 ? D.poly([[36, 73], [62, 73], [62, 41]], P.light(SKIN, 0.2), 'stroke="#ffffff" stroke-width=".7"') + P.at(50, 76, 1, body({})) : ''); paint(); },
           point: function () { if (show || !X.help && !X.demo && (!X.teach || d.moved)) return null; if (d.done.length < moves(r)) { var k = 0; while (d.done.indexOf(k) >= 0) k += 1; var m = bits ? middle(r.cut[r.pairs[k][1]].polys[0]) : middle(r.sides[k].piece); return [sx(m[0]) + 2, sy(m[1]) + 5]; } return d.n === r.ans ? null : d.n > r.ans ? [46, 120] : r.ans - d.n >= 10 ? [89, 120] : [67, 120]; },
           miss: function () { rub(false); X.later(6500, home); },
           win: function () { rub(true); X.say(r.who + ' is ready for the sun. Look at those shades!'); X.sk.after(1300, function () { fx.fly(st, X.pick(), [96, 60], [cx + 14, WL - 4], { size: 11, high: 26, ms: 700, spin: 360, then: function () { fx.boom(st, 'splash', cx + 14, WL, { n: 20 }); } }); }); if (X.solo) X.sk.after(1900, function () { fx.finale(X, ['#ff7043', '#ffd23f', '#0f8aa6', '#ffffff']); }); },

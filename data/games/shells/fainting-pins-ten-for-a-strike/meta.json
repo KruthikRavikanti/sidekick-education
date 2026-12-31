@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.C.6-2",
+  "title": "Fainting Pins: Ten for a Strike",
+  "emoji": "🎭",
+  "premise": "A full rack of ten faints all at once. Strike! But everybody wants to take a bow at the end.",
+  "idea": "Eight pins stand in the rack and six more sit in a limo. The child pokes pins out of the limo until the rack of ten is full, and all ten faint at once. That splits the 6 into 2 and 4 by hand. Then the curtain has to open wide enough for everybody. Who stops at ten sees four cross noses poke through the curtain, and who pulls too far sees the janitor in his bathtub. So 8 + 6 is ten and the 4 that are left.",
+  "author": "Claude (shell)",
+  "shell": "faintpins",
+  "mistake": "stops_at_ten"
+}

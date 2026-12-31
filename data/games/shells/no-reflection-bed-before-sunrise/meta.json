@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.NS.C.6-3",
+  "title": "No Reflection: Bed Before Sunrise",
+  "emoji": "🦇",
+  "premise": "The hotel for vampires is a number line full of drawers. Get Viktor into his own bed before the sun is up.",
+  "idea": "Every drawer of the hotel goes from one whole number to the next, below and above 0, upright or side by side. The student pulls out the drawer where −3/4 has to be and picks the bed at the right mark. The drawer opens as a big copy of that piece of the line, cut into equal parts. Between −3 and −4 sleeps Brenda, 412, a light sleeper, and Viktor spends the day under a parasol. So a fraction is one number, and its top and bottom are not two places.",
+  "author": "Claude (shell)",
+  "shell": "standin",
+  "mistake": "fraction_between_its_numbers"
+}

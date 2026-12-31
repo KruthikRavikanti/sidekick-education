@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.EE.C.7-4",
+  "title": "Penthouse Truce: One Whole Floor",
+  "emoji": "🎩",
+  "premise": "The new tenant never takes off his stilts. Build a floor that is exactly as high as he is.",
+  "idea": "{2/3}x + 1 = 5 is two thirds of a floor and 1 m, as long as a wall of 5 m. The child pulls the wall to 4 m, slices it into 2 equal slabs, because two thirds are 2 slabs, and cranes 3 of them up for a whole floor: 6 m. Then the tenant on stilts moves in, both to scale. Whoever only does times 3 builds 12 m, and he stands there with his echo. Whoever only does divided by 2 gets 2 m, and his top hat lands in the bath of the lady upstairs. The same hands work for 0.4x, for 1.5x and for a minus.",
+  "author": "Claude (shell)",
+  "shell": "penthouse",
+  "mistake": "undoes_half_of_the_fraction"
+}

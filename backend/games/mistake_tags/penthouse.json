@@ -1,0 +1,162 @@
+{
+ "8.EE.C.7-2": [
+  {
+   "id": "adds_the_variable_terms",
+   "about": "Crossing the equals sign turns plus into minus",
+   "belief": "Brings an x-term over to the other side without changing its sign, so 5x and 2x become 7x",
+   "from": "skill map, Eedi 16408",
+   "game": "treasure-scale-both-sides",
+   "comesFrom": "7.EE.B.4-1",
+   "comesFromWhy": "Undoing a plus with a minus on both sides comes first with x on one side.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve 5x - 3 = 2x + 9.",
+     "child": "12/7",
+     "answer": "4",
+     "check": "5(4) - 3 = 2(4) + 9 = 17"
+    },
+    {
+     "problem": "Solve for x: 7 - x = 3x - 5",
+     "child": "x = 6",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "Find n. 6n + 1 = 2n + 17",
+     "child": "2",
+     "answer": "n = 4",
+     "check": ""
+    },
+    {
+     "problem": "What value of y makes 4y + 3 = y + 18 true?",
+     "child": "y = 3",
+     "answer": "5",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "x_off_one_side_only",
+   "about": "Taking the same x off both sides",
+   "belief": "Takes the smaller x-term away on its own side and leaves the other side as it was: 5x - 3 = 2x + 9 becomes 5x - 3 = 9",
+   "from": "skill map, Eedi 28296",
+   "newWorld": "Penthouse Truce",
+   "comesFrom": "6.EE.B.7-1",
+   "comesFromWhy": "Doing the same thing to both sides starts with one-step equations such as x + 3 = 7.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve 5x - 3 = 2x + 9.",
+     "child": "12/5",
+     "answer": "4",
+     "check": "5(4) - 3 = 2(4) + 9 = 17"
+    },
+    {
+     "problem": "Solve for x: 16 − x = x + 2",
+     "child": "x = 14",
+     "answer": "x = 7",
+     "check": ""
+    },
+    {
+     "problem": "Find n. 6n + 1 = 2n + 19",
+     "child": "n = 3",
+     "answer": "n = 4.5",
+     "check": ""
+    },
+    {
+     "problem": "What value of y makes y + 14 = 3y + 2 true?",
+     "child": "4",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Solve the equation 2x + 7 = 4x - 9.",
+     "child": "4",
+     "answer": "8",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.EE.C.7-4": [
+  {
+   "id": "clears_some_terms",
+   "about": "Every term gets multiplied, not just some",
+   "belief": "Multiplies the fraction by its bottom number to clear it and forgets another term, so (2/3)x + 1 = 5 becomes 2x + 1 = 15",
+   "from": "skill map",
+   "game": "airlock-clear-the-fractions",
+   "comesFrom": "8.EE.C.7-3",
+   "comesFromWhy": "It is the same idea as brackets: the number outside multiplies every term.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve (2/3)x + 1 = 5.",
+     "child": "7",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Solve x/4 - 1/2 = 3/4.",
+     "child": "x = 3.5",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "Solve for n: 3/4 n + 2 = 11",
+     "child": "14",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "Find x. (2/5)x - 3 = 1",
+     "child": "4",
+     "answer": "x = 10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "undoes_half_of_the_fraction",
+   "about": "Undoing a fraction takes two steps",
+   "belief": "Undoes only the top or only the bottom of the fraction at the x, so (2/3)x = 4 gives 12 or 2",
+   "from": "skill map",
+   "newWorld": "Penthouse Truce",
+   "comesFrom": "6.NS.A.1-2",
+   "comesFromWhy": "Going from 2 thirds to the whole is dividing by a fraction: divide by the top and multiply by the bottom.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve (2/3)x + 1 = 5.",
+     "child": "12",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Solve for n: 3/4 n = 9",
+     "child": "n = 3",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "Solve 0.4x - 2 = 4.",
+     "child": "30",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "Find the value of x: 5/6 x - 4 = 11",
+     "child": "x = 90",
+     "answer": "18",
+     "check": ""
+    },
+    {
+     "problem": "What is y if 1.5y + 2 = 17?",
+     "child": "5",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

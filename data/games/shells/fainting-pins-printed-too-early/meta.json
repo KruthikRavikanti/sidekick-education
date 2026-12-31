@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.C.6-1",
+  "title": "Fainting Pins: Printed Too Early",
+  "emoji": "🎳",
+  "premise": "The paper is printed before the show. Read the script and stamp the pins that will still stand!",
+  "idea": "The script says 7 − 3, and the front page has to be stamped before the show begins. So the child works out how many pins will still stand, by sliding a stamp over rows of ten with a space after five. Then the show plays: plus lets pins run in, minus lets Boris the ball roll in and pins faint. If 10 were stamped for 7 − 3, the extra stars fall off the paper one by one. Later the stage curtain is shut, so the fact has to be known.",
+  "author": "Claude (shell)",
+  "shell": "faintpins",
+  "mistake": "minus_read_as_plus"
+}

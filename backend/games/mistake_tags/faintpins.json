@@ -1,0 +1,144 @@
+{
+ "1.OA.C.6-1": [
+  {
+   "id": "counts_every_fact",
+   "about": "Counting on starts with the next number",
+   "belief": "Counts on fingers and says the starting number first, so the answer is one off",
+   "from": "skill map",
+   "game": "acorn-catapult-load-and-launch",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.5-1",
+   "comesFromWhy": "The small facts within 5 have to be known without counting from 1.",
+   "examples": [
+    {
+     "problem": "6 + 3 = ?",
+     "child": "8",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "10 - 4 = ?",
+     "child": "7",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "What is 5 + 4?",
+     "child": "8",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "9 − 3 = __",
+     "child": "7",
+     "answer": "6",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "minus_read_as_plus",
+   "about": "Minus takes some away",
+   "belief": "Adds the two numbers, whatever the sign says",
+   "from": "picked by hand",
+   "newWorld": "Fainting Pins",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.1-3",
+   "comesFromWhy": "The signs + and − have to stand for something that happens.",
+   "examples": [
+    {
+     "problem": "10 - 4 = ?",
+     "child": "14",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "7 − 3 = __",
+     "child": "10",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "Find the difference: 8 - 2",
+     "child": "10",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Subtract. 9 - 5",
+     "child": "14",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "1.OA.C.6-2": [
+  {
+   "id": "splits_the_wrong_number",
+   "about": "Some of the second number fills the ten",
+   "belief": "Fills the ten and then still adds the whole second number",
+   "from": "skill map",
+   "game": "bus-stop-fill-the-bottom-deck",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.B.4-1",
+   "comesFromWhy": "How many are missing to ten has to be found first.",
+   "examples": [
+    {
+     "problem": "8 + 7 = ?",
+     "child": "17",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "9 + 5 = ?",
+     "child": "15",
+     "answer": "14",
+     "check": ""
+    },
+    {
+     "problem": "Make ten to add. 8 + 5 = 10 + __",
+     "child": "5",
+     "answer": "3",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "stops_at_ten",
+   "about": "After ten, add the ones still waiting",
+   "belief": "Makes ten and thinks the sum is finished",
+   "from": "picked by hand",
+   "newWorld": "Fainting Pins",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.3-2",
+   "comesFromWhy": "Both parts of a split number have to be used.",
+   "examples": [
+    {
+     "problem": "8 + 6 = ?",
+     "child": "10",
+     "answer": "14",
+     "check": ""
+    },
+    {
+     "problem": "There are 8 dots. Add 7 more. How many dots?",
+     "child": "10",
+     "answer": "15",
+     "check": ""
+    },
+    {
+     "problem": "Make ten to find 9 + 4.",
+     "child": "10",
+     "answer": "13",
+     "check": ""
+    },
+    {
+     "problem": "7 + 5 = ___",
+     "child": "10",
+     "answer": "12",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

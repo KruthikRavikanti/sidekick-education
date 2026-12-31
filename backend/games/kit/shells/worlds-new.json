@@ -1931,6 +1931,106 @@
    }
   }
  },
+ "faintpins": {
+  "name": "Fainting Pins",
+  "oneLine": "Bowling pins who love to faint put on a show, and the child works out who still stands and who takes a bow.",
+  "actions": [
+   "slide",
+   "tap-each",
+   "add-one"
+  ],
+  "models": [
+   "counters",
+   "ten-frame",
+   "part-whole",
+   "equation"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "counting"
+  ],
+  "numbers": [
+   "to-20"
+  ],
+  "places": [
+   "music-stage",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Dolores the star pin",
+   "Boris the bowling ball",
+   "a janitor in a bathtub"
+  ],
+  "things": [
+   "bowling pin",
+   "bowling ball",
+   "newspaper",
+   "curtain",
+   "limo",
+   "rack of ten",
+   "rose"
+  ],
+  "shows": "Minus makes pins faint and plus lets pins run in, and a sum past ten is a full rack and the rest.",
+  "bestFor": "facts within 10 with plus and minus, and making ten to add",
+  "notFor": "sums over 18, take away past ten, answers of 0",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "show": {
+    "does": "Stamp on the front page how many pins still stand after the plus and minus steps of the script.",
+    "keys": [
+     "show",
+     "shut"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "counters",
+     "ten-frame",
+     "equation"
+    ],
+    "topics": [
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "strike": {
+    "does": "Poke pins out of a limo until the rack has ten, then pull the curtain as wide as the whole sum.",
+    "keys": [
+     "strike"
+    ],
+    "actions": [
+     "tap-each",
+     "slide"
+    ],
+    "models": [
+     "ten-frame",
+     "part-whole",
+     "counters"
+    ],
+    "topics": [
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "flamingotaxi": {
   "name": "Flamingo Taxi",
   "oneLine": "Two flamingos, each as tall as its side of the equation, carry a lazy frog king on the two poles of an equals sign.",
@@ -3044,6 +3144,113 @@
    }
   }
  },
+ "madamecrumb": {
+  "name": "Madame Crumb",
+  "oneLine": "Crack a few cookies to know the whole tray, or give everyone a raffle ticket before a blind drum draws.",
+  "actions": [
+   "tap-each",
+   "find",
+   "share"
+  ],
+  "models": [
+   "array",
+   "chance-model",
+   "bar-model"
+  ],
+  "topics": [
+   "statistics",
+   "probability",
+   "word-problems"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "kitchen-food",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Madame Crumb",
+   "a raffle drum with closed eyes",
+   "sleeping bakers"
+  ],
+  "things": [
+   "fortune cookie",
+   "rolling pin",
+   "cake dome",
+   "raffle drum",
+   "ticket",
+   "curtain",
+   "party popper",
+   "egg"
+  ],
+  "shows": "A few from every part can speak for all, and random means everyone has the same chance.",
+  "bestFor": "samples and populations: why not ask everyone, and what random really means",
+  "notFor": "groups over 50, working out numbers from a sample, comparing several samples",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "tray": {
+    "does": "Test at least ten things from every row of a tray, and keep enough whole ones for the guests.",
+    "keys": [
+     "kind",
+     "thing",
+     "rows",
+     "cols",
+     "odd",
+     "guests",
+     "ask"
+    ],
+    "actions": [
+     "tap-each"
+    ],
+    "models": [
+     "array"
+    ],
+    "topics": [
+     "statistics"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "drum": {
+    "does": "Rub one ticket onto every head the question is about, open the curtain, then let the drum draw.",
+    "keys": [
+     "kind",
+     "pick",
+     "want",
+     "draw",
+     "for",
+     "zones",
+     "ask"
+    ],
+    "actions": [
+     "find",
+     "share"
+    ],
+    "models": [
+     "chance-model",
+     "bar-model"
+    ],
+    "topics": [
+     "statistics",
+     "probability"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "monkeyvine": {
   "name": "Monkey Vine",
   "oneLine": "A vine over a river gets longer or shorter as the story says. Then a monkey swings on it.",
@@ -3820,6 +4027,118 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "penthouse": {
+  "name": "Penthouse Truce",
+  "oneLine": "Two landlords share one dinner table across their roofs, so whatever happens to one tower must happen to the other.",
+  "actions": [
+   "swipe",
+   "tap-each",
+   "split",
+   "stack"
+  ],
+  "models": [
+   "bar-model",
+   "equation",
+   "fraction-pieces"
+  ],
+  "topics": [
+   "equations",
+   "fractions",
+   "decimals",
+   "negative-numbers"
+  ],
+  "numbers": [
+   "letters",
+   "to-20",
+   "fractions",
+   "decimals"
+  ],
+  "places": [
+   "city",
+   "building-site",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "builder"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Madame Quill",
+   "Mr. Boom",
+   "a tenant on stilts"
+  ],
+  "things": [
+   "tower",
+   "roof",
+   "dinner table",
+   "soup tureen",
+   "blueprint",
+   "crane",
+   "wall slab",
+   "top hat"
+  ],
+  "shows": "Equal towers stay equal when both lose the same, and part of x is a few slabs out of the whole.",
+  "bestFor": "x on both sides, and equations with a fraction or decimal at x",
+  "notFor": "brackets, no or endless solutions, answers that are not whole, over 20 meters",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "level": {
+    "does": "Knock floors and meters out from under two towers or jack them up, then set how high one floor is.",
+    "keys": [
+     "kind",
+     "eq"
+    ],
+    "actions": [
+     "swipe",
+     "tap-each"
+    ],
+    "models": [
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "equations",
+     "negative-numbers"
+    ],
+    "numbers": [
+     "letters",
+     "to-20"
+    ]
+   },
+   "floor": {
+    "does": "Pull a wall to length, slice it into equal slabs and crane up enough slabs for one whole x.",
+    "keys": [
+     "kind",
+     "eq"
+    ],
+    "actions": [
+     "split",
+     "stack",
+     "slide"
+    ],
+    "models": [
+     "fraction-pieces",
+     "bar-model",
+     "equation"
+    ],
+    "topics": [
+     "equations",
+     "fractions",
+     "decimals"
+    ],
+    "numbers": [
+     "fractions",
+     "decimals",
+     "letters"
     ]
    }
   }
@@ -6012,6 +6331,105 @@
     "numbers": [
      "fractions",
      "mixed-numbers"
+    ]
+   }
+  }
+ },
+ "standin": {
+  "name": "No Reflection",
+  "oneLine": "A vampire without a reflection hires Gary from accounting, and every place on the line has to be exact.",
+  "actions": [
+   "slide",
+   "find"
+  ],
+  "models": [
+   "number-line",
+   "fraction-pieces"
+  ],
+  "topics": [
+   "negative-numbers",
+   "fractions"
+  ],
+  "numbers": [
+   "negatives",
+   "fractions",
+   "to-10"
+  ],
+  "places": [
+   "home",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Count Viktor",
+   "Gary from accounting",
+   "Nora",
+   "Brenda, 412"
+  ],
+  "things": [
+   "mirror",
+   "polished floor",
+   "drawer",
+   "bed",
+   "parasol",
+   "bat",
+   "balcony"
+  ],
+  "shows": "Opposites are just as far from 0, and a fraction is one place between two whole numbers.",
+  "bestFor": "opposite numbers and placing signed fractions on number lines",
+  "notFor": "decimals, numbers past 5 or below -5, points on a plane",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "mirror": {
+    "does": "Slide Gary to the opposite of a number, with a mirror or a polished floor at 0.",
+    "keys": [
+     "mirror",
+     "up",
+     "reach"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "negative-numbers"
+    ],
+    "numbers": [
+     "negatives",
+     "fractions"
+    ]
+   },
+   "bed": {
+    "does": "Pull out the drawer between the right two whole numbers, then pick the bed at the fraction.",
+    "keys": [
+     "bed",
+     "across"
+    ],
+    "actions": [
+     "find",
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "negative-numbers",
+     "fractions"
+    ],
+    "numbers": [
+     "negatives",
+     "fractions"
     ]
    }
   }

@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.SP.A.1-1",
+  "title": "Madame Crumb: Leave Some for the Guests",
+  "emoji": "🔮",
+  "premise": "Madame Crumb knows what is in a whole tray of cookies. Her secret: she cracks only a few.",
+  "idea": "A fortune teller must say how many of 50 fortune cookies are empty, and 38 guests want a whole one. The child cracks cookies with a fingertip and reads silly fortunes, or flattens a whole row with a rolling pin. The cake dome tells at once what the whole tray must be like. Testing every single one makes the dome exactly right and leaves a plate of crumbs, while ten from all rows say almost the same.",
+  "author": "Claude (shell)",
+  "shell": "madamecrumb",
+  "mistake": "everyone_must_be_asked"
+}

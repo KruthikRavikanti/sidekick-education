@@ -1,0 +1,138 @@
+{
+ "7.SP.A.1-1": [
+  {
+   "id": "big_group_is_enough",
+   "about": "A sample has to look like the whole group",
+   "belief": "Thinks a sample is good as soon as it has a lot of people",
+   "from": "skill map",
+   "game": "taste-test-a-fair-table",
+   "comesFrom": "",
+   "comesFromWhy": "This is the idea of the skill itself: who is in the sample matters more than how many.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "To learn the favorite sport of a whole school, is asking only the soccer team a good sample?",
+     "child": "Yes, because it is a lot of people",
+     "answer": "No, it is biased",
+     "check": ""
+    },
+    {
+     "problem": "A town wants to know if people like the new park. It asks only the 200 members of the hiking club. Is this a good sample?",
+     "child": "yes, 200 is enough people",
+     "answer": "No, hikers may like parks more than other people",
+     "check": ""
+    },
+    {
+     "problem": "Ms. Lee surveys just the 60 band students about music in school. Does this sample represent all students?",
+     "child": "Yes, she asked many students",
+     "answer": "No, band students like music more than most",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "everyone_must_be_asked",
+   "about": "A small fair sample can speak for everyone",
+   "belief": "Thinks you only know something about a group when every single one was asked",
+   "from": "picked by hand",
+   "newWorld": "Madame Crumb",
+   "comesFrom": "",
+   "comesFromWhy": "This is the idea of the skill itself: a part can show what the whole is like.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Asking 50 students picked at random from the whole school: good sample?",
+     "child": "No, you have to ask everyone",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "A factory tests 40 light bulbs picked at random out of 2,000. Can the sample tell about all the bulbs?",
+     "child": "No, they did not test all of them",
+     "answer": "Yes, a random sample can represent the whole batch",
+     "check": ""
+    },
+    {
+     "problem": "How could you find out which lunch the 900 students of a school like best?",
+     "child": "Ask all 900 students",
+     "answer": "Survey a random sample of the students",
+     "check": ""
+    },
+    {
+     "problem": "Mia asks 30 randomly chosen people from her town about the pool. Is that a valid sample of the town?",
+     "child": "no because the rest of the town was not asked",
+     "answer": "Yes, it is a random sample",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "7.SP.A.1-2": [
+  {
+   "id": "trusts_convenience_sample",
+   "about": "Random beats big when you choose a sample",
+   "belief": "Trusts a big group of people who chose themselves more than a smaller random one",
+   "from": "skill map",
+   "game": "taste-test-stir-first",
+   "comesFrom": "7.SP.A.1-1",
+   "comesFromWhy": "First a child has to see that a sample must look like the whole group.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Which is more trustworthy: 500 people who chose to answer an online poll, or 100 people picked at random?",
+     "child": "The 500 people",
+     "answer": "The 100 picked at random",
+     "check": ""
+    },
+    {
+     "problem": "A radio show gets 2,000 calls from listeners. A reporter asks 150 people chosen at random. Which survey should you trust?",
+     "child": "the radio show, 2,000 calls",
+     "answer": "The 150 people chosen at random",
+     "check": ""
+    },
+    {
+     "problem": "Survey A: 80 students selected at random. Survey B: 300 students who volunteered. Which sample is better?",
+     "child": "300",
+     "answer": "Survey A, the 80 random students",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "blind_pick_is_random",
+   "about": "Random means everyone has the same chance",
+   "belief": "Calls a pick random because nobody planned it, even when only the nearest ones could be picked",
+   "from": "picked by hand",
+   "newWorld": "Madame Crumb",
+   "comesFrom": "7.SP.A.1-1",
+   "comesFromWhy": "A child who sees that a sample stands for the whole group asks who had no chance to be in it.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Jo asks the first 20 students who come into school. Is this a random sample of the students?",
+     "child": "Yes, she did not choose them",
+     "answer": "No, only early students could be picked",
+     "check": ""
+    },
+    {
+     "problem": "A store surveys people who walk by the front door on Monday morning. Is it a random sample of the town?",
+     "child": "yes",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Sam reaches into a box and takes the 10 apples closest to the top without looking. Is that a random sample of the box?",
+     "child": "Yes because he did not look",
+     "answer": "No, the apples at the bottom had no chance",
+     "check": ""
+    },
+    {
+     "problem": "Is this sample random or biased? The coach asks the first 15 people in line at the snack bar.",
+     "child": "random",
+     "answer": "biased",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

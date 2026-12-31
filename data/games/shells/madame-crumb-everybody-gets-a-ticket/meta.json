@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.SP.A.1-2",
+  "title": "Madame Crumb: Everybody Gets a Ticket",
+  "emoji": "🎟️",
+  "premise": "The raffle drum draws with its eyes closed. But it can only draw people who have a ticket.",
+  "idea": "A raffle drum with its eyes closed picks a few people who decide for the whole cafe. The child rubs a ticket onto every head that should have a chance, lifts a curtain with feet under it, and takes spare tickets back. With tickets only for the crowd at the door the draw is still blind, but the whole cafe gets what the door wants. When the question is for the cooks, only cooks get one.",
+  "author": "Claude (shell)",
+  "shell": "madamecrumb",
+  "mistake": "blind_pick_is_random"
+}

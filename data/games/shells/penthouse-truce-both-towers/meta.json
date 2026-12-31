@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.EE.C.7-2",
+  "title": "Penthouse Truce: Both Towers",
+  "emoji": "🍲",
+  "premise": "Two landlords, one dinner table across both roofs. Change the towers, and keep the soup level.",
+  "idea": "5x − 3 = 2x + 12 is two towers of the same height with one table across both roofs. A floor is x, a meter is 1, and − 3 is a tower that stands 3 m deep in the ground. On the plan the child knocks floors and meters out or jacks a tower up until 3 floors are left on one side and 15 m on the other, and sets the height of one floor. Then the real towers rise from the equation with that number, to scale. Whoever took 2x off one tower only gets a floor of 3 m: 12 m here, 18 m there, and the soup lands in a lap. Taking the same off both keeps the table level.",
+  "author": "Claude (shell)",
+  "shell": "penthouse",
+  "mistake": "x_off_one_side_only"
+}

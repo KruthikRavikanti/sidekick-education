@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.NS.C.6-1",
+  "title": "No Reflection: Gary at the Mirror",
+  "emoji": "🪞",
+  "premise": "Count Viktor has a date and no reflection. Gary from accounting stands in for it. Put him at the opposite number.",
+  "idea": "The mirror stands at 0 on a number line. Viktor will appear at a number, and the student slides his stand-in to the opposite: just as far from 0, on the other side. The line lies flat or stands upright. Whoever turns the fraction over sends Gary to 2 for 1/2, so he stands in the dining room next to Viktor and the date sees two of them and nobody in the mirror. In later rounds the place is written as −(−1/4).",
+  "author": "Claude (shell)",
+  "shell": "standin",
+  "mistake": "opposite_as_flipped_fraction"
+}
