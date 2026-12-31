@@ -381,12 +381,14 @@ def _right(kid, answer):
     kid, answer = (str(side or '').translate(str.maketrans('−–÷*', '--/×')).strip() for side in (kid, answer))
     if not answer or not re.search(r'\w', kid + answer):
         return bool(answer) and kid == answer
-    turned = [re.findall(r'[-+<>×/]', side) for side in (kid, answer)]; bare = [re.sub(r'[-+<>×/\s]', '', side) for side in (kid, answer)]
+    turned = [re.findall(r'[-+<>×/]', side) for side in (kid, answer)]
     plain = [re.sub(r'[^\w]', '', side) for side in (kid, answer)]
     if plain[0] == plain[1] and all(turned) and turned[0] != turned[1] and check_fact(f'{kid} = {answer}') is not True:   # 0.4 > 0.478 is not 0.4 < 0.478, -6x - 8 is not -6x + 8, 45 + 27 = ? is not 45 - ? = 27
         return False
     inside = [bool(re.search(r'\([^()]*[-+×/][^()]*\)', side)) for side in (kid, answer)]
-    if inside[0] != inside[1] and bare[0].replace('(', '').replace(')', '') == bare[1].replace('(', '').replace(')', '') and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)
+    if plain[0] == plain[1] and any(inside) and re.sub(r'\s', '', kid) != re.sub(r'\s', '', answer) and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)
+        return False
+    if kid.count('√') != answer.count('√') and plain[0] == plain[1]:   # 13 is not √13
         return False
     return _num(kid) == _num(answer) if None not in (_num(kid), _num(answer)) else intake.same(kid, answer)
 
