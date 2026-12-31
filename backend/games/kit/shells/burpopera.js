@@ -108,19 +108,19 @@
     crowd: {
       height: 122, action: 'Burp!',
       read: function (o, no) { var q = typeof o.num === 'string' && /^[\d,.]+$/.test(o.num) && o.d > 0 ? twoIn(o.num, o.d) : []; if (q.length !== 2) no('needs `num`, a text like \'5,352\', and `d`, a digit that is in it exactly twice'); var gap = q[0].e - q[1].e; if (gap < 1 || gap > 2) no('needs the two digits 1 or 2 places apart'); return { num: o.num, d: o.d, at: [q[0].i, q[1].i], big: r3(o.d * TEN(q[0].e)), small: r3(o.d * TEN(q[1].e)), e: [q[0].e, q[1].e], apart: gap, ans: TEN(gap), t: gap === 2 ? 10 : 1, sort: 'crowd' }; },
-      data: function () { return { c: 1, r: 1 }; },
+      data: function () { return { c: 0, r: 1 }; }   /* nobody yet: so one Bip, the mistake of neighbors, is something a child has to call */,
       say: function () { return 'Pull the corner of the crowd: wider, and deeper.'; },
       ask: function (r) { return 'Bip and Bop both sit on a ' + r.d + '. How many Bips are as loud as one Bop?'; },
       win: function (r) { return N(r.big) + ' is ' + r.ans + ' times ' + N(r.small) + '.' + (r.apart === 2 ? ' Two seats: 10\u00a0×\u00a010.' : ' One seat: ten times.'); },
       why: function (r) { return r.apart === 2 ? 'One seat is ten times. Bop sits two seats up: ten times ten.' : 'Look at the seats. ' + N(r.big) + ' is not the same as ' + N(r.small) + '.'; },
       tell: function (r, d) { var n = d.c * d.r; if (n === r.t) return null; if (r.apart === 2 && n === 20) return 'That is ten and ten more. Bop needs ten times ten.'; return 'One seat to the left is ten times as loud. How many seats are there from Bip to Bop?'; },
       how: function () { return ['Pull the corner to call more Bips.', { at: 1, say: 'Every seat to the left is ten times as loud.' }]; },
-      lesson: function (r) { return ['Bip burps ' + N(r.small) + '. One seat to the left is ten times as loud.', r.apart === 2 ? { at: 9, say: 'Ten Bips burp ' + N(r.small * 10) + '. But Bop is one more seat up.' } : { at: 9, say: 'Ten Bips burp ' + N(r.big) + '. That is Bop!' }].concat(r.apart === 2 ? [{ at: 18, say: 'So ten rows of ten: 100 Bips burp ' + N(r.big) + '.' }] : []); },
-      steps: function (r, slip) { var n = slip ? r.t : r.ans; return n === 1 ? [{ tap: 'wide', times: 1 }, { tap: 'slim', times: 1 }] : [{ tap: 'wide', times: 9 }].concat(n === 100 ? [{ tap: 'deep', times: 9 }] : []); },
-      check: function (r, d) { return d.c * d.r === r.ans; }, trap: function (r, d) { return d.c * d.r === r.t; }, ready: function (r, d) { return !!d.moved; },
+      lesson: function (r) { return ['Bip burps ' + N(r.small) + '. One seat to the left is ten times as loud.', r.apart === 2 ? { at: 10, say: 'Ten Bips burp ' + N(r.small * 10) + '. But Bop is one more seat up.' } : { at: 10, say: 'Ten Bips burp ' + N(r.big) + '. That is Bop!' }].concat(r.apart === 2 ? [{ at: 19, say: 'So ten rows of ten: 100 Bips burp ' + N(r.big) + '.' }] : []); },
+      steps: function (r, slip) { var n = slip ? r.t : r.ans; return n === 1 ? [{ tap: 'wide' }] : [{ tap: 'wide', times: 10 }].concat(n === 100 ? [{ tap: 'deep', times: 9 }] : []); },
+      check: function (r, d) { return d.c * d.r === r.ans; }, trap: function (r, d) { return d.c * d.r === r.t; }, ready: function (r, d) { return d.c > 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, C = concert(X, V, { left: 42, right: 58 }), set = function (c, w) { c = clamp(c, 1, MAX); w = clamp(w, 1, MAX); if (c === d.c && w === d.r) return false; C.home(); d.c = c; d.r = w; d.moved = true; sound(w > 1 && c > 1 ? 'pop' : 'tick'); return true; };
-        [['slim', '◀', 14, -1, 0, 'One less in each row'], ['wide', '▶', 38, 1, 0, 'One more in each row'], ['low', '▼', 62, 0, -1, 'One row less'], ['deep', '▲', 86, 0, 1, 'One more row']].forEach(function (q) { X.key(q[0], q[1], q[2], 21, false, q[5], function () { if (!set(d.c + q[3], d.r + q[4])) sound('no'); }, 5, 113, 11.5); });
+        [['slim', '◀', 14, -1, 0, 'One less in each row'], ['wide', '▶', 38, 1, 0, 'One more in each row'], ['low', '▼', 62, 0, -1, 'One row less'], ['deep', '▲', 86, 0, 1, 'One more row']].forEach(function (q) { X.key(q[0], q[1], q[2], 21, false, q[5], function () { if ((!d.c && q[3] < 1) || !set(d.c + q[3], d.r + q[4])) sound('no'); }, 5, 113, 11.5); });
         K.touch(st, { x: 1, y: 54, w: 46, h: 48, z: 12, on: function () { return live(X); }, at: function () { return C.run ? null : [X0 + d.c * CELL + 3, FLOOR - d.r * CELL - 3]; }, value: function () { return d.c * 100 + d.r; }, want: function (x, y) { return clamp(Math.round((x - X0) / CELL + 0.15), 1, MAX) * 100 + clamp(Math.round((FLOOR - y) / CELL + 0.15), 1, MAX); }, set: function (v) { if (set(Math.floor(v / 100), v % 100)) { X.say(X.askFor()); X.draw(); st.changed(); } } });
         return {
           draw: function () {
@@ -133,7 +133,7 @@
             s += D.rect(X0 - 1, FLOOR, 41, 1.6, GOLD, 0.8) + (C.off('L') ? '' : sign(X0 + 19, 103.4, n + ' ' + (n === 1 ? 'Bip' : 'Bips'), '#ffffff', 5)) + D.rect(46, FLOOR - 2, 8, 3.6, '#6b3f28', 0.8);
             V.set(s + C.svg(66, 94, FLOOR - 2, 72) + (offL && offL < 1 ? bips : '') + (offR && offR < 1 ? bigBop(X, r.ans, CELL, 'wow', offR) : ''));
           },
-          point: function () { if (X.help || X.demo) { if (d.c * d.r === r.ans) return null; return d.c < 10 ? [40, 119] : d.c > 10 ? [16, 119] : d.r < r.ans / 10 ? [88, 119] : [64, 119]; } return X.teach && !d.moved ? [X0 + CELL + 6, FLOOR - CELL + 1] : null; },
+          point: function () { if (X.help || X.demo) { if (d.c * d.r === r.ans) return null; return d.c < 10 ? [40, 119] : d.c > 10 ? [16, 119] : d.r < r.ans / 10 ? [88, 119] : [64, 119]; } return X.teach && !d.moved ? [X0 + CELL + 4, FLOOR - CELL + 1] : null; },
           miss: function () { var n = d.c * d.r; C.go(n, r.ans); X.say(n < r.ans ? (n === 1 ? 'One Bip burps ' : n + ' Bips burp ') + N(n * r.small) + '. Bop burps ' + N(r.big) + '. Whoosh!' : n + ' Bips burp ' + N(n * r.small) + '. Poor Bop only burps ' + N(r.big) + '!'); X.later(6500, function () { C.home(); X.say(X.askFor()); }); },
           win: function () { C.go(r.ans, r.ans, true); }
         };

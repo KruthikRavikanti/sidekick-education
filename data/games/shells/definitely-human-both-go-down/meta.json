@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.SP.A.1-2",
+  "title": "Definitely Human: Both Go Down",
+  "emoji": "🧣",
+  "premise": "This alien has an automatic face. String the right belts, or it does the opposite of every human.",
+  "idea": "Belts called positive, negative, nonlinear and none run from the wheel of one quantity to the wheel of the other. The child reads each scatter plot while the first quantity falls, strings a belt, and the wheels turn: whoever calls it negative because both go down gets a crossed belt, and the alien's hair explodes while every human's goes flat.",
+  "author": "Claude (shell)",
+  "shell": "definitelyhuman",
+  "mistake": "names_it_by_the_second_change"
+}

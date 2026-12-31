@@ -81,9 +81,10 @@ def _(w):
 
 
 def ends(w):
-    """The two numbers whose distance is asked, with their signs. Below sea level is minus, above is plus."""
+    """The two numbers whose distance is asked, with their signs. Below sea level is minus, above is plus.
+    Silent when two people go off from one place: then adding can be right."""
     text = w.raw.casefold()
-    if not re.search(r'\bdistance\b|how far\b|\bapart\b|units? between|difference (?:in|between)', text) or re.search(r'\(\s*-?[\d./ ]+,|\bmid|\btotal\b|altogether|\bround trip\b|\bthen\b|absolute value of', text):
+    if not re.search(r'\bdistance\b|how far\b|\bapart\b|units? between|difference (?:in|between)', text) or re.search(r'\bopposite|\b(?:north|south|east|west)\b|\b(?:to the|turns?|goes) (?:left|right)\b|\b(?:walks?|walked|drives?|drove|rides?|rode|runs?|ran)\b|\(\s*-?[\d./ ]+,|\bmid|\btotal\b|altogether|\bround trip\b|\bthen\b|absolute value of', text):
         return None
     out = []
     for match in re.finditer(rf'(?<![\d./])(-?)\s?({_N})(?![\d/])((?:\s*(?:meters?|feet|foot|ft|m|km|degrees?|floors?|stor(?:y|ies)|°\s?[cf]?))?\s*(below|under|above|over)\b)?', text):

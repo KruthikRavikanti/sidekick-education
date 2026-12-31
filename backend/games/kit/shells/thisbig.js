@@ -99,7 +99,7 @@
       tell: function (r, d) { var v = long(r.list[d.i]); if (KIND.towel.trap(r, d) || (v >= r.lo && v <= r.hi)) return null; return (v < r.lo ? name(r.list[d.i]) + ' is too short. ' : name(r.list[d.i]) + ' is too long. ') + r.th.fact; },
       how: function (r) { return ['Pull the end of the towel. The beach zooms.', { at: 1, say: 'Stop when the real ' + r.towel + ' would fit.' }]; },
       lesson: function (r) { return [r.poster ? 'The poster is big. The real one is not!' : 'The photo is small. The real one is not!', r.th.fact, { at: 1, say: 'So about ' + name(r.list[r.ans]) + '.' }]; },
-      steps: function (r, slip) { return [{ tap: 't' + (slip ? r.slip : r.ans) }]; }, check: function (r, d) { var v = long(r.list[d.i]); return v >= r.lo && v <= r.hi; }, trap: function (r, d) { var v = long(r.list[d.i]) / long(r.photo); return v < 1.420 && v > 0.700; }, ready: function (r, d) { return d.moved; },
+      steps: function (r, slip) { return [{ tap: 't' + (slip ? r.slip : r.ans) }]; }, check: function (r, d) { var v = long(r.list[d.i]); return v >= r.lo && v <= r.hi; }, trap: function (r, d) { return d.i === r.slip; }, ready: function (r, d) { return d.moved; },
       height: function () { return 112; }
     }
   };

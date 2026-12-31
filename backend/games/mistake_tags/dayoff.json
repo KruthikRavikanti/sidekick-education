@@ -1,0 +1,150 @@
+{
+ "3.OA.B.5-1": [
+  {
+   "id": "order_changes_product",
+   "about": "Turning a times fact around keeps the answer",
+   "belief": "Thinks 4 × 6 is a new problem with another answer than 6 × 4",
+   "from": "skill map",
+   "game": "marching-band-turn-it-sideways",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-2",
+   "comesFromWhy": "Rows and columns of one array show both facts at once.",
+   "examples": [
+    {
+     "problem": "6 × 4 = 24. So what is 4 × 6?",
+     "child": "28",
+     "answer": "24",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "True or false: 3 x 9 = 9 x 3",
+     "child": "False",
+     "answer": "True",
+     "check": ""
+    },
+    {
+     "problem": "Mia knows 8 × 5 = 40. What is 5 × 8?",
+     "child": "35",
+     "answer": "40",
+     "check": "5 × 8 = 40"
+    },
+    {
+     "problem": "Is 7 × 2 the same as 2 × 7?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "answer_turned_around_too",
+   "about": "The numbers trade places, the answer stays",
+   "belief": "Thinks that when 6 × 4 becomes 4 × 6, the digits of the answer change places too, so 24 becomes 42",
+   "from": "picked by hand",
+   "newWorld": "Skyscraper's Day Off",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-2",
+   "comesFromWhy": "Who sees 6 rows of 4 as one array can turn it and count the same things again.",
+   "examples": [
+    {
+     "problem": "6 × 4 = 24. So what is 4 × 6?",
+     "child": "42",
+     "answer": "24",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "If 3 x 9 = 27, then 9 x 3 = ___",
+     "child": "72",
+     "answer": "27",
+     "check": ""
+    },
+    {
+     "problem": "Ben knows that 8 × 7 = 56. Use it to find 7 × 8.",
+     "child": "65",
+     "answer": "56",
+     "check": "7 × 8 = 56"
+    },
+    {
+     "problem": "5 × 4 = 20. What is 4 × 5?",
+     "child": "2",
+     "answer": "20",
+     "check": "4 × 5 = 20"
+    }
+   ]
+  }
+ ],
+ "3.OA.B.5-2": [
+  {
+   "id": "left_to_right_only",
+   "about": "Any two numbers may be multiplied first",
+   "belief": "Thinks 3 × 5 has to be done before the 2, and gets stuck on 15 × 2",
+   "from": "skill map",
+   "game": "ferris-wheel-easy-order",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.B.5-1",
+   "comesFromWhy": "Moving numbers around starts with seeing that 5 × 2 and 2 × 5 are the same.",
+   "examples": [
+    {
+     "problem": "Can you do 5 × 2 first in 3 × 5 × 2?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "3 x 5 x 2 = ? (Hint: do 5 x 2 first.)",
+     "child": "20",
+     "answer": "30",
+     "check": "3 × 10 = 30"
+    },
+    {
+     "problem": "Find 3 × 6 × 5.",
+     "child": "540",
+     "answer": "90",
+     "check": "3 × 30 = 90"
+    },
+    {
+     "problem": "True or false: (4 × 5) × 2 = 4 × (5 × 2)",
+     "child": "False",
+     "answer": "True",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "adds_the_last_number",
+   "about": "Each number in the row multiplies",
+   "belief": "Multiplies the first two numbers and then only adds the third, so 3 × 5 × 2 becomes 15 + 2",
+   "from": "picked by hand",
+   "newWorld": "Skyscraper's Day Off",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "× 2 has to mean two whole groups of 15, not 2 more.",
+   "examples": [
+    {
+     "problem": "3 x 5 x 2 = ?",
+     "child": "17",
+     "answer": "30",
+     "check": ""
+    },
+    {
+     "problem": "2 × 4 × 5 = ?",
+     "child": "13",
+     "answer": "40",
+     "check": "2 × 4 × 5 = 40"
+    },
+    {
+     "problem": "Find the product: 6 × 2 × 5",
+     "child": "16",
+     "answer": "60",
+     "check": "6 × 10 = 60"
+    },
+    {
+     "problem": "There are 4 shelves with 3 boxes on each shelf. Every box holds 2 toys. How many toys are there?",
+     "child": "14",
+     "answer": "24",
+     "check": "4 × 3 × 2 = 24"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "8.SP.A.1-3": [
+  {
+   "id": "ignores_the_outlier",
+   "about": "Spotting a dot far from the others",
+   "belief": "Looks only at where most dots go and says there is no outlier",
+   "from": "skill map",
+   "game": "hype-index-rope-off",
+   "comesFrom": "6.SP.A.2-2",
+   "comesFromWhy": "Finding a number that sits far from the rest starts with one list of data.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Data: (1, 60), (2, 70), (3, 75), (4, 85), (5, 20). Which point is an outlier?",
+     "child": "none",
+     "answer": "(5, 20)",
+     "check": ""
+    },
+    {
+     "problem": "A scatter plot shows (2, 4), (4, 8), (5, 30), (6, 12), (8, 16). Name any outliers.",
+     "child": "There are no outliers",
+     "answer": "(5, 30)",
+     "check": ""
+    },
+    {
+     "problem": "Which ordered pair is an outlier in this data set: (10, 50), (12, 44), (14, 41), (15, 90), (18, 30)?",
+     "child": "There isn't one",
+     "answer": "(15, 90)",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "biggest_is_the_outlier",
+   "about": "Far from the pattern, not just the biggest",
+   "belief": "Thinks the outlier is the point with the biggest value, also when that point follows the pattern",
+   "from": "picked by hand",
+   "newWorld": "Definitely Human",
+   "comesFrom": "6.SP.A.2-2",
+   "comesFromWhy": "In one list an outlier is a number far away. On a graph it is a dot far from the pattern.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Data: (1, 12), (2, 19), (3, 31), (4, 5), (5, 48), (6, 61). Which point is an outlier?",
+     "child": "(6, 61)",
+     "answer": "(4, 5)",
+     "check": ""
+    },
+    {
+     "problem": "The points (2, 90), (3, 81), (4, 25), (5, 62), (6, 50), (7, 41) are plotted. Identify the outlier.",
+     "child": "(2, 90)",
+     "answer": "(4, 25)",
+     "check": ""
+    },
+    {
+     "problem": "Is the point with the greatest y-value on a scatter plot always an outlier? Explain.",
+     "child": "Yes, because it is the biggest",
+     "answer": "No, it can follow the pattern",
+     "check": ""
+    },
+    {
+     "problem": "Does this data have an outlier? (1, 3), (2, 6), (3, 9), (4, 12), (5, 15)",
+     "child": "(5, 15)",
+     "answer": "No, there is no outlier",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.SP.A.1-2": [
+  {
+   "id": "weak_is_not_none",
+   "about": "A loose cloud can still have a direction",
+   "belief": "Thinks there is no association when the dots do not lie close to a line",
+   "from": "skill map",
+   "game": "hype-index-wrap-the-cloud",
+   "comesFrom": "",
+   "comesFromWhy": "It is this skill itself: how strong and which way are two different questions.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Points form a loose downward cloud. Association?",
+     "child": "none",
+     "answer": "Negative (weak)",
+     "check": ""
+    },
+    {
+     "problem": "The dots are spread out but generally rise from left to right. Is the association positive, negative, or none?",
+     "child": "no association",
+     "answer": "positive",
+     "check": ""
+    },
+    {
+     "problem": "A scatter plot shows points that are widely scattered and tend to go down from left to right. Describe the association.",
+     "child": "There is no association",
+     "answer": "weak negative association",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "names_it_by_the_second_change",
+   "about": "Watching both things change together",
+   "belief": "Calls it negative whenever the second thing goes down and positive whenever it goes up, without looking at the first",
+   "from": "picked by hand",
+   "newWorld": "Definitely Human",
+   "comesFrom": "",
+   "comesFromWhy": "It is this skill itself: the word is about two changes, the same way or opposite ways.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "As the temperature decreases, ice cream sales decrease. Is this a positive or a negative association?",
+     "child": "negative",
+     "answer": "positive",
+     "check": ""
+    },
+    {
+     "problem": "When the hours of practice go down, the number of mistakes goes up. What type of association is this?",
+     "child": "positive association",
+     "answer": "negative association",
+     "check": ""
+    },
+    {
+     "problem": "The less Mia sleeps, the more coffee she drinks. Positive, negative, or no association?",
+     "child": "Positive",
+     "answer": "Negative",
+     "check": ""
+    },
+    {
+     "problem": "On a scatter plot the points fall from the upper right to the lower left. What kind of association is it?",
+     "child": "negative, the points go down",
+     "answer": "Positive",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

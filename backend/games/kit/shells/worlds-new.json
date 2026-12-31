@@ -2170,6 +2170,282 @@
    }
   }
  },
+ "dayoff": {
+  "name": "Skyscraper's Day Off",
+  "oneLine": "A tired skyscraper flops down on the beach and goes swimming, and everybody inside needs an ice cream or a swim ring.",
+  "actions": [
+   "swipe",
+   "add-one",
+   "flip",
+   "group"
+  ],
+  "models": [
+   "array",
+   "equal-groups",
+   "equation"
+  ],
+  "topics": [
+   "multiplication"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "beach",
+   "city"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "skyscraper",
+   "animals in the windows"
+  ],
+  "things": [
+   "skyscraper",
+   "window",
+   "ice cream",
+   "swim ring",
+   "rope",
+   "ice cream van",
+   "beach towel"
+  ],
+  "shows": "A tower with 6 floors of 4 windows lies down as 4 rows of 6, and any two of three numbers can be multiplied first.",
+  "bestFor": "turning a times fact around, and multiplying three numbers in any order",
+  "notFor": "products over 98, division, adding, fractions",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "flop": {
+    "does": "Pull a tower over by its hat, then slide out one ice cream for every window.",
+    "keys": [
+     "kind",
+     "from",
+     "towel"
+    ],
+    "actions": [
+     "swipe",
+     "flip",
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "equation"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "up": {
+    "does": "Pull a lying tower up again, then slide out one ice cream for every window.",
+    "keys": [
+     "kind",
+     "from",
+     "towel"
+    ],
+    "actions": [
+     "swipe",
+     "flip",
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "equation"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "swim": {
+    "does": "Sweep over windows to tie a rope of swim rings for one group, then throw in enough ropes for all.",
+    "keys": [
+     "kind",
+     "nums"
+    ],
+    "actions": [
+     "swipe",
+     "group",
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "equal-groups"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "twins": {
+    "does": "The same with two or three towers: towers times floors times windows.",
+    "keys": [
+     "kind",
+     "nums"
+    ],
+    "actions": [
+     "swipe",
+     "group",
+     "add-one"
+    ],
+    "models": [
+     "array",
+     "equal-groups"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "definitelyhuman": {
+  "name": "Definitely Human",
+  "oneLine": "Aliens land in wigs at Earth Arrivals: find the dot that does not fit, pull, or belt up an automatic face.",
+  "actions": [
+   "find",
+   "drag",
+   "slide",
+   "connect"
+  ],
+  "models": [
+   "scatter-plot",
+   "coordinate-grid",
+   "ruler"
+  ],
+  "topics": [
+   "statistics",
+   "data-graphs"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "space",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "aliens in wigs",
+   "Dave with very long hair",
+   "a tired night officer"
+  ],
+  "things": [
+   "wig",
+   "winch hook",
+   "passport desk",
+   "belt",
+   "wheel",
+   "scarf",
+   "moustache",
+   "bench"
+  ],
+  "shows": "An outlier is far from the pattern, not just big, and an association is about two changes together.",
+  "bestFor": "outliers, clusters, and naming an association when one thing falls",
+  "notFor": "lines of fit, exact correlation, over 12 dots, making the plot",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "line": {
+    "does": "Slide over the dots, look at each passenger's hair and hook whoever does not follow the pattern.",
+    "keys": [
+     "kind",
+     "x",
+     "who",
+     "odd"
+    ],
+    "actions": [
+     "find",
+     "drag"
+    ],
+    "models": [
+     "scatter-plot",
+     "coordinate-grid",
+     "ruler"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-20",
+     "to-100"
+    ]
+   },
+   "bunch": {
+    "does": "Two clusters of passengers have landed: hook whoever sits far from both.",
+    "keys": [
+     "kind",
+     "x",
+     "groups",
+     "odd"
+    ],
+    "actions": [
+     "find",
+     "drag"
+    ],
+    "models": [
+     "scatter-plot",
+     "coordinate-grid",
+     "ruler"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-20",
+     "to-100"
+    ]
+   },
+   "belt": {
+    "does": "Read one or two clouds of dots and string a positive, negative, nonlinear or no belt for each.",
+    "keys": [
+     "kind",
+     "x",
+     "from",
+     "to",
+     "parts"
+    ],
+    "actions": [
+     "connect",
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "scatter-plot"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "dennisisfine": {
   "name": "Dennis Is Fine",
   "oneLine": "A stunt double falls down a building in his armchair: haul the mattress to where he lands, or check the intern's order.",

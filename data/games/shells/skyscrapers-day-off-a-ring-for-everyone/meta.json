@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.B.5-2",
+  "title": "Skyscraper's Day Off: A Ring for Everyone",
+  "emoji": "🛟",
+  "premise": "The skyscraper wants to swim, with everybody inside! Tie ropes of swim rings, one ring for each friend.",
+  "idea": "3 floors, 5 windows on each, 2 friends in every window. The child sweeps a finger along one floor, up the windows, or slantwise over one friend in every window, and that ties a rope with just as many swim rings: 10, 6 or 15. Every pair of numbers may go first. Then whole ropes and loose rings are thrown into the sea. Who does 3 × 5 and only adds 2 sees two windows with rings for both friends, everybody else runs to one side, and the tower tips over. The last number says how many whole ropes.",
+  "author": "Claude (shell)",
+  "shell": "dayoff",
+  "mistake": "adds_the_last_number"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.SP.A.1-3",
+  "title": "Definitely Human: Pull the Wig",
+  "emoji": "👽",
+  "premise": "Aliens land in wigs, but they never read how hair works. Find the hair that does not fit, and pull.",
+  "idea": "The child slides over a scatter plot and each passenger steps up with hair drawn to scale, then lowers a winch hook into the hair that does not follow the pattern or sits in no cluster. A wig flies off an alien. Whoever just picks the longest hair lifts Dave to the ceiling, because the biggest value can fit the pattern and is no outlier.",
+  "author": "Claude (shell)",
+  "shell": "definitelyhuman",
+  "mistake": "biggest_is_the_outlier"
+}

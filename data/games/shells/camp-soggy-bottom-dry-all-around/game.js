@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { kind: "cloth", tent: "box", size: [5, 3, 3] },
       { kind: "cloth", tent: "box", size: [4, 4, 3] },
-      { kind: "cloth", tent: "box", size: [6, 3, 2] }
+      { kind: "cloth", tent: "box", size: [7, 2, 2] }
     ] }
   ],
   spares: [

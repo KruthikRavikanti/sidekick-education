@@ -1,0 +1,31 @@
+// Skyscraper's Day Off: The Big Flop. Skill 3.OA.B.5-1. 6 × 4 and 4 × 6 are the same tower, standing and lying down.
+// The mistake: when the two numbers trade places, the digits of the answer trade places too (6 × 4 = 24, so 4 × 6 = 42).
+Sidekick.game(Sidekick.shell({
+  shell: "dayoff",
+  title: "Skyscraper's Day Off: The Big Flop",
+  emoji: "🏢",
+  time: "noon",
+  premise: "A tired skyscraper takes a day at the beach. Pull it over, and everybody inside gets an ice cream!",
+  outro: "Turn the tower, and every window is still there. 6 × 4 = 4 × 6.",
+  hint: "Nobody moved in and nobody moved out. Look at the white sign.",
+  tag: "answer_turned_around_too",
+  rounds: [
+    { kind: "flop", from: [6, 4] },
+    { kind: "up", from: [3, 9] },
+    { kind: "flop", from: [7, 5], towel: true },
+    { kind: "up", from: [4, 5] },
+    { alt: [
+      { kind: "flop", from: [14, 3], towel: true },
+      { kind: "flop", from: [9, 7], towel: true },
+      { kind: "flop", from: [8, 6], towel: true }
+    ] }
+  ],
+  spares: [
+    { kind: "flop", from: [5, 3] },
+    { kind: "flop", from: [8, 4] },
+    { kind: "up", from: [2, 8] },
+    { kind: "up", from: [6, 9] },
+    { kind: "flop", from: [12, 3], towel: true },
+    { kind: "flop", from: [9, 5], towel: true }
+  ]
+}));
