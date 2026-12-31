@@ -3,7 +3,8 @@
                                   The trap (only 4, the ten in the car are forgotten) makes itself: ten moose jump out and dive in headfirst.
      kind: 'tow', n: 16           16 moose want to go, 10 fit in the car. Hook on a skateboard for each one that is left: 16 = 10 + 6.
                                   The trap (16 boards, the whole number again) makes itself: ten boards stay empty, and ducks take them.
-   Round keys: kind, more (1 to 9) or n (11 to 19); teach, ask, why, win, say, hint or hints, tag.
+     fix: true (both kinds)       the duck has done it already, and made the very slip: only straws for the roof, or a board for all 16. Put it right.
+   Round keys: kind, more (1 to 9) or n (11 to 19), fix; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), decor (six emoji for his antlers), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -56,19 +57,19 @@
 
   // ------------------------------------------------------------------ ten in the car and some on the roof: one straw for each
   var shake = {
-    read: function (o, no) { if (!int(o.more, 1, 9)) no('needs `more` from 1 to 9'); return { kind: 'shake', more: o.more, ans: 10 + o.more, trap: o.more }; },
-    data: function () { return { t: 0, o: 0 }; }, action: 'Slurp!',
+    read: function (o, no) { if (!int(o.more, 1, 9)) no('needs `more` from 1 to 9'); return { kind: 'shake', more: o.more, ans: 10 + o.more, trap: o.more, fix: o.fix === true }; },
+    data: function (r) { return { t: 0, o: r.fix ? r.more : 0 }; }, action: 'Slurp!',
     say: function () { return 'Put in one straw for every moose.'; },
-    ask: function (r) { return '10 moose in the car and ' + r.more + ' more on the roof. A straw for every moose!'; },
+    ask: function (r) { return r.fix ? '10 in the car, ' + r.more + ' on the roof. Duck put in ' + r.more + (r.more === 1 ? ' straw' : ' straws') + '. Fix it!' : '10 moose in the car and ' + r.more + ' more on the roof. A straw for every moose!'; },
     win: function (r) { return 'Slurp! 10 and ' + r.more + ' more is ' + r.ans + '.'; },
     why: function (r) { return (r.more === 1 ? 'That is only the one on the roof.' : 'That is only the ' + r.more + ' on the roof.') + ' There are 10 in the car too!'; },
     tell: function (r, d) { var v = d.t * 10 + d.o; return v === r.trap ? null : v > r.ans ? 'Too many straws! Start with 10 and count on for the roof.' : 'Not every moose has a straw. Start with 10, then count on.'; },
     how: function () { return ['Every moose needs one straw.', { at: 1, say: 'Take a pack of 10, or one straw at a time.' }]; },
-    lesson: function (r) { return ['You can not see them all, but the car has 10. Look at the dots.', { at: 1, say: 'A pack of 10 for the car. Now count on for the roof.' }, { at: 1 + r.more, say: '10 and ' + r.more + ' more is ' + r.ans + '!' }]; },
-    steps: function (r, slip) { return slip ? [{ tap: 'one', times: r.more }] : [{ tap: 'ten' }, { tap: 'one', times: r.more }]; },
+    lesson: function (r) { return r.fix ? ['The straws are for the roof. But the car has 10. Look at the dots.', { at: 1, say: 'A pack of 10 for the car! ' + r.more + ' and 10 is ' + r.ans + '.' }] : ['You can not see them all, but the car has 10. Look at the dots.', { at: 1, say: 'A pack of 10 for the car. Now count on for the roof.' }, { at: 1 + r.more, say: '10 and ' + r.more + ' more is ' + r.ans + '!' }]; },
+    steps: function (r, slip) { return r.fix ? [slip ? { wait: 200 } : { tap: 'ten' }] : slip ? [{ tap: 'one', times: r.more }] : [{ tap: 'ten' }, { tap: 'one', times: r.more }]; },
     check: function (r, d) { return d.t * 10 + d.o === r.ans; }, trap: function (r, d) { return d.t * 10 + d.o === r.trap; }, ready: function (r, d) { return d.t + d.o > 0; },
     scene: function (X, V) {
-      var r = X.r, d = X.d, st = X.stage, ph = 'sit', k = 0, run = 0, hist = [], slid = false, dn = null, CX = 23, CY = 96, fresh = 0;
+      var r = X.r, d = X.d, st = X.stage, ph = 'sit', k = 0, run = 0, hist = r.fix ? new Array(r.more).fill(1) : [], slid = false, dn = null, CX = 23, CY = 96, fresh = 0;
       var tot = function () { return d.t * 10 + d.o; }, stop = function () { if (ph !== 'sit') { run += 1; ph = 'sit'; k = 0; } };
       var add = function (v) { stop(); if (tot() + v > 20) { sound('no'); X.say('The glass is full of straws!'); return; } if (v === 10) d.t += 1; else d.o += 1; hist.push(v); fresh = v; d.moved = true; sound(v === 10 ? 'ding' : 'pop'); fx.boom(st, 'splash', 74, 60, { n: v === 10 ? 24 : 8, colors: ['#ffc1d8', '#ffffff', '#ff9ec4'], size: v === 10 ? 1 : 0.600 }); if (X.teach >= 1 || X.help) fx.note(st, 74, 34, tot(), '#ffffff'); X.say(X.askFor()); };
       st.zone({ id: 'glass', x: 48, y: 34, w: 50, h: 63, look: 'ghost', layout: 'free', label: 'The giant milkshake', showLabel: false, onDrop: function (sp) { sp.home(); if (!X.won() && X.started() && !X.busy) { X.wave += 1; add(sp.value); X.draw(); } } });
@@ -114,16 +115,16 @@
 
   // ------------------------------------------------------------------ ten fit in the car, the others need a skateboard
   var tow = {
-    read: function (o, no) { if (!int(o.n, 11, 19)) no('needs `n` from 11 to 19'); return { kind: 'tow', n: o.n, ans: o.n - 10, trap: o.n }; },
-    data: function () { return { b: 0 }; }, action: 'All aboard!',
+    read: function (o, no) { if (!int(o.n, 11, 19)) no('needs `n` from 11 to 19'); return { kind: 'tow', n: o.n, ans: o.n - 10, trap: o.n, fix: o.fix === true }; },
+    data: function (r) { return { b: r.fix ? r.n : 0 }; }, action: 'All aboard!',
     say: function () { return 'Pull out one board for each of the others.'; },
-    ask: function (r) { return r.n + ' moose want to go. 10 fit in the car. Boards for the others!'; },
+    ask: function (r) { return r.fix ? r.n + ' moose, and 10 fit in the car. Duck put out ' + r.n + ' boards. Fix it!' : r.n + ' moose want to go. 10 fit in the car. Boards for the others!'; },
     win: function (r) { return 'Toot toot! ' + r.n + ' = 10 + ' + r.ans + '.'; },
     why: function (r) { return 'The 10 in the car are part of the ' + r.n + '! Only the others need a board.'; },
     tell: function (r, d) { return d.b === r.trap ? null : d.b < r.ans ? 'Somebody has no board. 10 sit in the car. Count on up to ' + r.n + '.' : 'Some boards stay empty. 10 sit in the car. Count on up to ' + r.n + '.'; },
     how: function () { return ['The car takes 10 moose.', { at: 1, say: 'Pull along the road: a board for each of the others.' }]; },
-    lesson: function (r) { return [r.n + ' is 10 and some more. The 10 go in the car.', { at: 1, say: 'Now count on from 10. One board is number 11.' }, { at: r.ans, say: 'Stop at ' + r.n + '. ' + r.n + ' = 10 + ' + r.ans + '!' }]; },
-    steps: function (r, slip) { return [{ tap: 'more', times: slip ? r.trap : r.ans }]; },
+    lesson: function (r) { return r.fix ? ['The 10 in the car need no board.', { at: 5, say: 'So take 10 boards away.' }, { at: 10, say: r.ans + (r.ans === 1 ? ' is' : ' are') + ' left. ' + r.n + ' = 10 + ' + r.ans + '!' }] : [r.n + ' is 10 and some more. The 10 go in the car.', { at: 1, say: 'Now count on from 10. One board is number 11.' }, { at: r.ans, say: 'Stop at ' + r.n + '. ' + r.n + ' = 10 + ' + r.ans + '!' }]; },
+    steps: function (r, slip) { return r.fix ? [slip ? { wait: 200 } : { tap: 'less', times: 10 }] : [{ tap: 'more', times: slip ? r.trap : r.ans }]; },
     check: function (r, d) { return d.b === r.ans; }, trap: function (r, d) { return d.b === r.trap; }, ready: function (r, d) { return d.b > 0; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, ph = 'sit', k = 0, run = 0, fresh = -1, L1 = 99, L2 = 75, BC = ['#ffd23f', '#5cc8ff', '#7be08a', '#ff9f5c', '#d79bff'];
@@ -173,7 +174,7 @@
       scene: function (X) {
         var V = K.view(X, 0, 23, 100, 84, 3), st = X.stage, sync = null, toy = function (n) { return '<svg viewBox="-10 -16 20 17" style="width:100%;height:100%;overflow:visible">' + moose(0, 0, 1 + n * 0.040, { mood: n === 0 ? 'calm' : n === 2 ? 'wow' : 'yay', hang: n < 0 ? null : X.pick() }) + (n > 0 ? D.circ(0, -3.700, 1.500, '#ff3d52', 'opacity=".75"') : '') + '</svg>'; };
         if (X.gate) { X.play({ html: toy(0), w: 60, h: 51, x: 50, y: 68, hand: [54, 82], label: 'Honk his nose', onTap: function (n, sp) { sp.set({ html: toy(n), w: 60, h: 51 }); sound('toot'); fx.boom(st, 'star', 50, 80, { n: 8 + n * 6 }); X.say(['', 'Honk!', 'HONK!', 'Everybody in the car!'][n]); } }); var idle = K.view(X, 20, 42.500, 60, 51, 4, true); sync = function () { idle.set(X.step() === 0 ? '<svg x="20" y="42.500" width="60" height="51" viewBox="-10 -16 20 17" overflow="visible">' + moose(0, 0, 1, {}) + '</svg>' : ''); }; }
-        var h = KIND[X.r.kind].scene(X, V), dr = h.draw; h.draw = function () { if (sync) sync(); if (X.started()) dr(); }; return h;
+        var h = KIND[X.r.kind].scene(X, V), dr = h.draw; if (X.r.fix) X.sk.after(80, function () { X.draw(); st.changed(); }); h.draw = function () { if (sync) sync(); if (X.started()) dr(); }; return h;
       }
     });
   });

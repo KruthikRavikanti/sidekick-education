@@ -16,8 +16,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "limo", story: "first", lobby: 9, other: 4, trap: 5 },
     { alt: [
       { kind: "limo", story: "came", lobby: 15, other: 4, trap: 19 },
-      { kind: "limo", story: "came", lobby: 13, other: 7, trap: 20 },
-      { kind: "limo", story: "left", lobby: 16, other: 4, trap: 20 }
+      { kind: "limo", story: "came", lobby: 14, other: 8, trap: 22 },
+      { kind: "limo", story: "left", lobby: 15, other: 9, trap: 24 }
     ] }
   ],
   spares: [

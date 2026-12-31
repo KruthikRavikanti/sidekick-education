@@ -137,6 +137,24 @@
      "child": "90 posters per hour",
      "answer": "30",
      "check": ""
+    },
+    {
+     "problem": "A machine fills 12 bottles per minute. How many bottles does it fill in 5 minutes?",
+     "child": "12",
+     "answer": "60",
+     "check": "12 × 5 = 60"
+    },
+    {
+     "problem": "Ribbon costs $1.50 per yard. How much do 4 yards cost?",
+     "child": "$1.50",
+     "answer": "$6.00",
+     "check": "1.5 × 4 = 6"
+    },
+    {
+     "problem": "True or false? \"4 wheels per wagon\" means that 7 wagons have 4 wheels in all.",
+     "child": "true",
+     "answer": "false",
+     "check": "4 × 7 = 28"
     }
    ]
   }

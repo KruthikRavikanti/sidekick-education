@@ -13,12 +13,12 @@ _ANGLE = rf'({_N})[ -]?(?:°|degrees?\b)'
 def _moved(w): return bool(re.search(rf'\b{_MOVE}\b', w.text))
 
 
-def _split(w, measure):
+def _split(text, measure):
     """(how big the thing is, how far each slide or turn goes), or None when the problem does not say both.
     A number that comes after `translated`, `slid`, `rotated` ... belongs to the move, any other one to the thing."""
     moves = r'(?:translat|slid|shift|mov|push)\w*' if measure == _LENGTH else r'(?:rotat|turn|spun|spin)\w*|\brotation of'
     thing, far = [], []
-    for part in re.split(r'(?<=[.?!;])\s+', w.text):
+    for part in re.split(r'(?<=[.?!;])\s+', text):
         for hit in re.finditer(measure, part):
             head = part[:hit.start()]
             near = [m.end() for m in re.finditer(rf'\b(?:{moves})', head)]
@@ -28,8 +28,17 @@ def _split(w, measure):
     return (thing[0], far) if len(set(thing)) == 1 and far else None
 
 
+def _believed(w, measure):
+    """`True or false: a 65 degree angle is rotated 45 degrees, its image measures 110 degrees.` True."""
+    hits = list(re.finditer(measure, w.text))
+    if len(hits) < 3 or not w.yes or not re.match(r'(?:false|no)\b', w.answer.casefold()) or not re.search(r'\bimage\b|\bnow\b|\bnew\b|\bafter|\'', w.text): return False
+    found = _split(w.text[:hits[-1].start()], measure)
+    return bool(found) and F(hits[-1][1]) in {found[0] + d for d in found[1]}
+
+
 def _added(w, measure):
-    found = _split(w, measure)
+    if _believed(w, measure): return True
+    found = _split(w.text, measure)
     if not found or re.search(r'\bhow far\b|\bin all\b|\baltogether\b|\btotal\b', w.text): return False
     size, far = found
     if w.right is not None and w.right != size: return False

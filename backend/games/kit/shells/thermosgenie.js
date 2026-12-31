@@ -5,6 +5,7 @@
      smudge: true                                        the genie forgot his number: 63 ÷ (soup) = 9. Find it from the family 63, 9, 7
      kind: 'fold', long: 24, wide: 6                     the genie is 24 long and folds up in layers of 6. Pull the thermos up, one ring for each layer: 6 × 4 = 24, so
                                                          24 ÷ 6 = 4. The trap (24 take away 6 is 18 rings) goes through the school roof
+     kind: 'fold' with done: true                        somebody took 6 away one time and made 18 rings already. The child mends it (say who in the ask)
    Things for `of`: cookie, frog, pencil, snail, duck, donut, sock, banana.
    Round keys: kind; from (2 to 81), wish ('× 2' to '× 9' or '÷ 2' to '÷ 9', the bigger number at most 81), of, smudge; long, wide (2 to 9, 2 to 9 layers); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), finds (six emoji the genie wears), rounds (3 to 6). */
@@ -117,17 +118,17 @@
     },
     // ------------------------------------------------------------------ pull the thermos up: one ring for every layer the genie folds into
     fold: {
-      read: function (o, no) { if (!int(o.wide, 2, 9) || !int(o.long, 4, 81) || o.long % o.wide || o.long / o.wide < 2 || o.long / o.wide > 9) no('needs `wide` (2 to 9) and `long`, 2 to 9 layers of that'); var a = o.long / o.wide; if (o.long - o.wide === a) no('needs numbers where taking away does not give the answer'); return { L: o.long, w: o.wide, ans: a, trap: o.long - o.wide, sort: 'fold' }; },
-      data: function () { return { n: 1 }; }, action: 'Fold him in!', height: 121,
-      say: function () { return 'Pull the thermos up. Make one ring for each layer of genie.'; },
+      read: function (o, no) { if (!int(o.wide, 2, 9) || !int(o.long, 4, 81) || o.long % o.wide || o.long / o.wide < 2 || o.long / o.wide > 9) no('needs `wide` (2 to 9) and `long`, 2 to 9 layers of that'); var a = o.long / o.wide; if (o.long - o.wide === a) no('needs numbers where taking away does not give the answer'); return { L: o.long, w: o.wide, ans: a, trap: o.long - o.wide, done: !!o.done, sort: o.done ? 'done' : 'fold' }; },
+      data: function (r) { return { n: r.done ? r.trap : 1 }; }, action: 'Fold him in!', height: 121,
+      say: function (r) { return r.done ? 'Push the thermos down or pull it up. One ring for each layer of genie.' : 'Pull the thermos up. Make one ring for each layer of genie.'; },
       ask: function (r) { return 'He is ' + r.L + ' long. The thermos is ' + r.w + ' wide. How many layers?'; },
       win: function (r) { return r.w + ' × ' + r.ans + ' = ' + r.L + ', so ' + r.L + ' ÷ ' + r.w + ' = ' + r.ans + '.'; },
       why: function (r) { return r.L + ' − ' + r.w + ' is only one layer taken off. How many layers of ' + r.w + ' make all of ' + r.L + '?'; },
       tell: function (r, d) { return d.n === r.trap ? null : d.n < r.ans ? r.w + ' × ' + d.n + ' = ' + r.w * d.n + '. That is not all of him yet. He is ' + r.L + ' long.' : r.w + ' × ' + d.n + ' = ' + r.w * d.n + '. That is more than ' + r.L + '. Too roomy!'; },
       how: function (r) { return ['He folds up in layers. Each layer is ' + r.w + ' long.', 'Pull up one ring for each layer: ' + r.w + ' × ? = ' + r.L + '.', { at: r.ans - 1, say: r.w + ' × ' + r.ans + ' = ' + r.L + '. He fits!' }]; },
       lesson: function (r) { return [r.L + ' ÷ ' + r.w + ' asks: how many ' + r.w + 's make ' + r.L + '?', { at: 1, say: 'That is a times fact: ' + r.w + ' × ? = ' + r.L + '.' }, { at: r.ans - 1, say: r.w + ' × ' + r.ans + ' = ' + r.L + '. So ' + r.ans + ' layers, and ' + r.L + ' ÷ ' + r.w + ' = ' + r.ans + '.' }]; },
-      steps: function (r, slip) { var k = (slip ? r.trap : r.ans) - 1, out = []; if (k >= 10) out.push({ tap: 'ten', times: Math.floor(k / 10) }); if (k % 10) out.push({ tap: 'up', times: k % 10 }); return out; },
-      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.moved; },
+      steps: function (r, slip) { if (r.done) return slip ? [{ tap: 'up' }, { tap: 'down' }] : [{ tap: 'down', times: r.trap - r.ans }]; var k = (slip ? r.trap : r.ans) - 1, out = []; if (k >= 10) out.push({ tap: 'ten', times: Math.floor(k / 10) }); if (k % 10) out.push({ tap: 'up', times: k % 10 }); return out; },
+      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return r.done || d.moved; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, CX = 66, BY = 98, UW = 4.300, RH = 5.600, W = r.w * UW, run = 0, prog = 0, ph = 'wait', mood = 'calm', n0 = 1, z = 1, CAP = 70, TOP = 41;
         var zoom = function (n) { return Math.min(1, (BY - TOP - 5) / (n * RH + 7)); }, back = function () { if (ph !== 'wait') { run += 1; ph = 'wait'; prog = 0; mood = 'calm'; } };
@@ -152,7 +153,7 @@
           // he waits on the left, in a big untidy heap
           if (ph === 'wait') { for (i = 0; i < 5; i++) s += D.path('M' + (5 + (i % 2) * 2) + ' ' + (96 - i * 4.300) + 'q7 ' + (i % 2 ? 5 : -5) + ' 13 0t13 0', 'none', 'stroke="' + (i % 2 ? '#6fe0bd' : '#86ebcb') + '" stroke-width="5"') + D.path('M' + (6 + (i % 2) * 2) + ' ' + (95 - i * 4.300) + 'q7 ' + (i % 2 ? 5 : -5) + ' 13 0t13 0', 'none', 'stroke="#ffffff" stroke-width=".7" opacity=".5"'); s += genie(19, 65, 0.900, mood, { hat: X.pick() }) + P.plank(19, 100, 26, 7, r.L + ' long'); }
           // the times fact on a chalk board, with his own number of rings in it
-          s += D.rect(16, 25.500, 68, 11.500, '#8a5a3a', 2) + D.rect(17.500, 26.800, 65, 8.900, '#2f6b57', 1) + K.txt(27, 33.900, r.w, 7.200, '#ffffff') + K.txt(36, 33.900, '×', 7, '#ffffff') + D.rect(41, 27.500, 12, 7.500, 'rgba(255,255,255,.12)', 1.200, 'stroke="#ffe27a" stroke-width=".6" stroke-dasharray="1.400 1"') + K.txt(47, 33.900, d.moved || won ? n : '?', 7.200, '#ffe27a') + K.txt(59, 33.900, d.moved && help && r.w * n !== r.L ? '≠' : '=', 7, '#ffffff') + K.txt(71, 33.900, r.L, 7.200, '#ffffff');
+          s += D.rect(16, 25.500, 68, 11.500, '#8a5a3a', 2) + D.rect(17.500, 26.800, 65, 8.900, '#2f6b57', 1) + K.txt(27, 33.900, r.w, 7.200, '#ffffff') + K.txt(36, 33.900, '×', 7, '#ffffff') + D.rect(41, 27.500, 12, 7.500, 'rgba(255,255,255,.12)', 1.200, 'stroke="#ffe27a" stroke-width=".6" stroke-dasharray="1.400 1"') + K.txt(47, 33.900, d.moved || won || r.done ? n : '?', 7.200, '#ffe27a') + K.txt(59, 33.900, d.moved && help && r.w * n !== r.L ? '≠' : '=', 7, '#ffffff') + K.txt(71, 33.900, r.L, 7.200, '#ffffff');
           V.set(s);
         };
         // he folds in, layer by layer, and counts

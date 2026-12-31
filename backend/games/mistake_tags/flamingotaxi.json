@@ -63,6 +63,12 @@
      "child": "27 + 13 = 40 - 12",
      "answer": "27 + 13 - 12 = b",
      "check": ""
+    },
+    {
+     "problem": "True or false: 7 × 4 = 28 + 6 = 34 is written correctly.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
     }
    ]
   }
@@ -125,6 +131,12 @@
      "child": "No, because 600 - 200 = 400",
      "answer": "Yes, about 400",
      "check": ""
+    },
+    {
+     "problem": "Eva added 397 + 204 and got 601. Her estimate was 400 + 200 = 600. Is 601 a reasonable answer?",
+     "child": "no",
+     "answer": "yes",
+     "check": "397 + 204 = 601"
     }
    ]
   }

@@ -13,9 +13,9 @@ Sidekick.game(Sidekick.shell({
     { kind: "wall", w: 5, h: 4, bite: [3, 2], at: "tr", grid: true },
     { kind: "wall", w: 6, h: 5, bite: [2, 3], at: "br" },
     { kind: "bite", w: 8, h: 4, bite: [3, 2], at: "tl" },
-    { kind: "wall", w: 7, h: 5, bite: [4, 2], at: "tl" },
+    { kind: "bite", w: 9, h: 6, bite: [4, 3], at: "tr" },
     { alt: [
-      { kind: "wall", w: 6, h: 6, bite: [2, 4], at: "tr" },
+      { kind: "wall", w: 6, h: 8, bite: [3, 4], at: "tr" },
       { kind: "wall", w: 8, h: 5, bite: [5, 3], at: "br" },
       { kind: "wall", w: 7, h: 6, bite: [3, 4], at: "bl" }
     ] }

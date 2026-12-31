@@ -88,8 +88,12 @@ def _(w):
 @rule('brackets_change_nothing')
 def _(w):
     """Put brackets in to make it true: the child's brackets sit where the sum is the same without them."""
-    if not re.search(r'parenthes|bracket|grouping|make (?:it|this|the|each)\b.*\btrue|\btrue\b', w.text):
+    placed = '(' in w.answer and '(' in w.kid and '(' not in w.raw   # the key puts brackets into a sum that has none: that was the job, also when only the directions say so
+    if not placed and not re.search(r'parenthes|bracket|grouping|make (?:it|this|the|each)\b.*\btrue|\btrue\b', w.text):
         return False
+    mine, key = (tokens(re.split('=', text.replace('−', '-'))[0].strip()) for text in (w.kid, w.answer))
+    if placed and mine and key and '=' not in w.raw:   # a story: the child has the same numbers and signs in the same order, and brackets that do nothing
+        return bare(mine) == bare(key) and work(mine) == work(bare(mine)) != work(key)
     goal = [(tokens(a.strip()), int(b)) for a, b in re.findall(r'([(\[{\d][\d\s+\-×÷*/xX()\[\]{}]*[)\]}\d])\s*=\s*(\d+)(?![\d./])', w.raw)]
     goal = [(p, n) for p, n in goal if p]
     if len(goal) != 1:

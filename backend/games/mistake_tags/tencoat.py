@@ -18,6 +18,8 @@ def _(w):
 
 @rule('calls_ten_ones_ten_tens')
 def _(w):
+    told = re.search(r'\b(\d0) ones? (?:is|are|=|equals?|makes?)(?: the same as| equal to)? \1 tens\b', w.text)
+    if told: return w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold()))
     q = re.search(r'\b(\d\d)\b(?! ?tens)', w.text)
     if not q or not re.search(r'how many (?:tens|groups of ten)|[?_]+ tens?\b', w.text) or re.search(r'\d ?tens|[+×÷]', w.text): return False
     whole, said = int(q[1]), _numbers(w.words)
@@ -33,6 +35,10 @@ def _(w):
 
 @rule('counts_the_ten_again')
 def _(w):
+    both = re.search(r'\b(1[1-9]) ?(?:is|=|has|equals) ?[?_]+ tens? (?:and|\+) [?_]+ ones?', w.text)
+    if both: return _numbers(w.words) in ([1, int(both[1])], [10, int(both[1])]) and _numbers(w.answer) == [1, int(both[1]) - 10]
+    teen = [n for n in _numbers(w.text) if n != 10]
+    if len(teen) == 1 and 10 < teen[0] < 20 and re.search(r'\b(?:one|a|1)\b[^.?]*\b(?:ten|10)\b', w.text) and re.search(r'how many\b[^.?]*\b(?:left|extra|loose|more|over|not in)\b', w.text) and w.right == teen[0] - 10: return w.k == teen[0]
     q = (re.search(r'\b(1\d) ?(?:is|=|has|equals) ?(?:1|one|a) ten (?:and|\+) (?:how many|[?_]+)(?: more)? ones?', w.text) or re.search(r'\b(1\d) ?= ?10 ?\+ ?(?:[?_]|$)', w.text)
          or re.search(r'\b10 ?\+ ?[?_]+ ?= ?(1\d)\b', w.text) or re.search(r'how many ones are left\b.*\b(?:1|one) ten (?:out of|from) (1\d)\b', w.text))
     return bool(q) and int(q[1]) > 10 and w.k == int(q[1])

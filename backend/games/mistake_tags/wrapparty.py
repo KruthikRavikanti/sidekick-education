@@ -130,6 +130,13 @@ def _(w):
     if not q or q[1] < 2:
         return False
     sign, k, a, between, b = q
+    # the problem itself sets the sum beside the one without brackets: is 5 x (420 + 36) the same as 5 x 420 + 36? Which is bigger?
+    flat = re.search(rf'(?<![\d.(]){k} ?\* ?{a} ?{re.escape(between)} ?{b}(?![\d.)])', _plain(w.text)) if sign == '*' else None
+    if flat and re.search(r'\bsame\b|\bequal\b|=|\bbigger\b|\bgreater\b|\bmore\b|\bcompare\b', w.text):
+        return not re.search(r'^(?:yes|true|the same|same|equal|they are)\b', w.answer.casefold()) and (w.yes or w.words.strip() == '=') and not re.search(r'\bnot\b|\d', w.words)
+    # 4 x (135 + 48) pens in 4 boxes: how many of the second kind? 48
+    if sign == '*' and between == '+' and w.k is not None and re.fullmatch(_N, text) and w.right == b * k and w.k == b and a != b:
+        return bool(re.search(r'\bhow many\b', w.text)) and not re.search(r'\b(?:one|each|every|1) (?:box|bag|pack|set|basket|table|group)\b[^.]*\?', w.text)
     does = (lambda x: x * k) if sign == '*' else (lambda x: x / k)
     join = (lambda x, y: x + y) if between == '+' else (lambda x, y: x - y)
     if w.k is not None and re.fullmatch(_N, text):
@@ -141,5 +148,7 @@ def _(w):
         pairs = [(one(a), b), (a, one(b))]
         return kid in [('+', tuple(sorted(p, key=repr))) if between == '+' else ('-', p) for p in pairs]
     # "3 times as big as 1,846", and not a word about the other part
+    # "3 times 1,846 and then plus 250": the outside number on the first part, the second part plain
+    if sign == '*' and re.search(rf'(?<![\d.]){k} (?:times|\*) {a}(?:,? (?:and )?(?:then )?|\W+)(?:plus|\+|add|and|with|minus|take away) ?(?:a plain |just |only )?{b}$', text) and not re.search(r'\bsum\b|\bboth\b|\ball\b|\btotal\b|\btogether\b', text): return True
     said = re.search(rf'(?<![\d.]){k} times (?:as (?:big|large|much|many|great) as|bigger than|larger than|more than|greater than) ({_N})$', text) if sign == '*' else None
     return bool(said) and Fraction(said[1]) in (a, b) and a != b

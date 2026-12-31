@@ -103,6 +103,8 @@
       if (go.end && go.good) s += D.rect(24, 48, 52, 11, '#ffffff', 5, 'stroke="#ff9db4" stroke-width=".9"') + K.txt(50, 55.6, 'At the same time!', 5, INK); else if (go.end) s += D.rect(20, 48, 60, 11, '#ffffff', 5, 'stroke="#c9d6e8" stroke-width=".9"') + K.txt(50, 55.6, go.note || 'Not at the same time.', 4.8, INK);
       B.air.innerHTML = s; if (go.end && !go.good && t > go.end + 2.6) { B.home(); X.draw(); }
     };
+    // a child who is done looking taps the sky and goes on patching
+    st.el.addEventListener('pointerup', function () { if (B.go && B.go.end && !B.go.good) { B.home(); X.draw(); } });
     B.home = function () { if (!B.go) return; B.go = null; B.air.innerHTML = ''; B.show(true); };
     return B;
   }

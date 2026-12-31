@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "form", n: 3, size: 5, what: "fish" },
     { kind: "form", n: 2, size: 7, what: "mouse" },
-    { kind: "form", n: 6, size: 1, what: "octopus" },
+    { kind: "form", n: 5, size: 2, wrote: true, what: "octopus" },
     { kind: "form", n: 4, size: 0, what: "duck", ask: "These sheets are empty! What order makes them again?" },
     { alt: [
       { kind: "form", n: 4, size: 6, what: "chick" },
@@ -21,7 +21,8 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { kind: "form", n: 4, size: 2, what: "duck" },
-    { kind: "form", n: 5, size: 3, what: "bee" },
+    { kind: "form", n: 6, size: 1, what: "octopus" },
+    { kind: "form", n: 5, size: 3, wrote: true, what: "bee" },
     { kind: "form", n: 3, size: 9, what: "chick" },
     { kind: "form", n: 5, size: 1, what: "frog" },
     { kind: "form", n: 7, size: 1, what: "fish" },

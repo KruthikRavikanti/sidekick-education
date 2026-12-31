@@ -28,6 +28,10 @@ def reads(w):
         return None
     found = re.findall(rf'\b(\d+) {_AS}\b', t)
     numbers = [int(x) for x in re.findall(r'(?<![\d.])\d+(?!\.\d)', t)]
+    if len(found) == 1 and len(numbers) == 2 and w.right == numbers[0] * numbers[1] and re.search(rf'\b(?:what|which) (?:number|amount) is {found[0]} {_AS} as {numbers[1]}\b|\b{found[0]} {_AS} as {numbers[1]} is (?:_+|\?|what)', t):   # "What number is 5 times as many as 8?"
+        return numbers[0], numbers[1], numbers[0] * numbers[1], 'big'
+    if not found and len(numbers) == 2 and re.search(rf'(?:_+|\?|how many) ?{_AS}', t) and min(numbers) > 1 and w.right == max(numbers) / min(numbers):   # "36 is ___ times as many as 9", or a story with both amounts
+        return int(w.right), min(numbers), max(numbers), 'times'
     if len(found) == 1 and len(numbers) == 2 and re.search(r'^[^?]*\b\d+\b[^?]*\. [^?.]*' + rf'\b{found[0]} {_AS}(?! as [\w ]*\d)', t):   # "Leo has 6. Kim has 3 times as many."
         k = int(found[0]); one = numbers[0] if numbers[1] == k else None
         if one and (w.right is None or w.right == k * one):
@@ -84,6 +88,16 @@ def _(w):
     q, e = sentence(w), equation(w, '+'); return bool(q and e) and sorted(e[:2]) == sorted(q[1:]) and e[2] == q[0] and sum(q[1:]) != q[0]
 
 
+def _told(w):
+    """(big, times, one) in any sentence or story with just these three numbers: "Ana read 27 pages. That is 3 times as many as the 9 pages Ben read." """
+    t = _text(w.text); k = re.findall(rf'\b(\d+) {_AS}\b', t); numbers = [int(x) for x in re.findall(r'(?<![\d.])\d+(?![\d.]*\d)', t)]
+    if len(k) != 1 or len(numbers) != 3 or not re.search(r'equation|number sentence', t): return None
+    k = int(k[0]); numbers.remove(k); one, big = sorted(numbers); return (big, k, one) if big == k * one and k > 1 and one > 1 else None
+
+
 @rule('multiplies_the_big_number')
 def _(w):
-    q, e = sentence(w), equation(w, 'x×*·'); return bool(q and e) and sorted(e[:2]) == sorted((q[0], q[1])) and e[2] == q[2]
+    t = _text(w.text); shown = re.search(rf'(\d+) is (\d+) {_AS} as (\d+)\b.*?(?<!\d)(\d+) × (\d+) = (\d+)', t)
+    if shown and w.yes and re.match(r'(?:no|false)\b', w.answer.casefold()):   # "Can it be written as 32 × 8 = 4?" and the child says it can
+        big, k, one, a, b, c = map(int, shown.groups()); return big == k * one and k > 1 and sorted((a, b)) == sorted((big, k)) and c == one
+    q, e = sentence(w) or _told(w), equation(w, 'x×*·'); return bool(q and e) and sorted(e[:2]) == sorted((q[0], q[1])) and e[2] == q[2]

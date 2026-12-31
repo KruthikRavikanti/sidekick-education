@@ -7,7 +7,7 @@
    GAME TWO, the ride home. Each group gets a limo, and the whole limo is 100% of that group.
      kind: 'limo', both: 12, cape: 8, cat: 4, none: 6     12 of 20 with a cape have a cat (60%), 4 of 10 without a cape (40%). Pull the wall in each limo so that everybody has equal room, then
                                                           tap the headline: more often with a cape, without one, or no difference. trap: 12 of the 16 cats and 4 of the 16 cats (75% and 25%)
-   Limits: at most 25 on the rail and on the shelf, 40 guests. limo: groups of 5 to 20, all four percents a multiple of 5, and the trap at least 10 away.
+   Limits: at most 40 on the rail and on the shelf, 80 guests. limo: groups of 5 to 80 (a group over 20 is drawn as 20 heads), all four percents a multiple of 5, and the trap at least 5 away.
    Round keys: kind and the ones above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), night ('gala' | 'street'), rounds (3 to 6). */
 (function () {
@@ -69,7 +69,7 @@
   var rackKind = function (how) {
     return {
       height: 124, action: 'Open the doors!',
-      read: function (o, no) { var r = { both: o.both, cape: o.cape, cat: o.cat, none: o.none, thing: o.thing || 'cat' }; if (![o.both, o.cape, o.cat, o.none].every(function (v) { return int(v, 0, 25); }) || !o.both || !o.cape || !o.cat) no('needs `both`, `cape`, `cat` (1 to 25) and `none` (0 to 25)'); if (!THING[r.thing]) no("`thing` is 'cat' or 'hat'"); r.a = o.both + o.cape; r.b = o.both + o.cat; r.all = r.a + o.cat + o.none; if (r.a > 25 || r.b > 25 || r.all > 40) no('has more than 25 capes or things, or more than 40 guests'); return r; },
+      read: function (o, no) { var r = { both: o.both, cape: o.cape, cat: o.cat, none: o.none, thing: o.thing || 'cat' }; if (![o.both, o.cape, o.cat, o.none].every(function (v) { return int(v, 0, 40); }) || !o.both || !o.cape || !o.cat) no('needs `both`, `cape`, `cat` (1 to 40) and `none` (0 to 40)'); if (!THING[r.thing]) no("`thing` is 'cat' or 'hat'"); r.a = o.both + o.cape; r.b = o.both + o.cat; r.all = r.a + o.cat + o.none; if (r.a > 40 || r.b > 40 || r.all > 80) no('has more than 40 capes or things, or more than 80 guests'); r.cap = Math.max(r.a, r.b) > 25 ? 40 : 25; return r; },
       data: function () { return { a: 1, b: 1 }; },
       say: function (r) { return 'Pull out the rail and the shelf. One hook for each cape, one ' + THING[r.thing].spot + ' for each ' + THING[r.thing].one + '.'; },
       ask: function (r) { return how === 'table' ? 'The totals are missing. How many hooks and how many ' + THING[r.thing].place + '?' : how === 'part' ? 'One line of the list is missing. How many hooks and ' + THING[r.thing].place + '?' : 'Here come the guests. How many hooks and how many ' + THING[r.thing].place + '?'; },
@@ -81,7 +81,7 @@
       steps: function (r, slip) { var a = (slip ? r.cape : r.a) - 1, b = (slip ? r.cat : r.b) - 1, out = []; [['a', a], ['b', b]].forEach(function (q) { out = out.concat(many(q[0] + '5', Math.floor(q[1] / 5)), many(q[0] + '1', q[1] % 5)); }); return out; },
       check: function (r, d) { return d.a === r.a && d.b === r.b; }, trap: function (r, d) { return d.a === r.cape && d.b === r.cat; }, ready: function (r, d) { return !!(d.ma && d.mb); },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, U = THING[r.thing], end = null, q = 0;
+        var r = X.r, d = X.d, st = X.stage, U = THING[r.thing], end = null, q = 0, RS = r.cap > 25 ? 2.180 : 3.480, small = RS / 3.480;
         var list = function () {
           if (how === 'table' || end || X.help) { var v = cells(r); if (how === 'part' && !X.won()) v[0][1] = '?'; return table(13, 26, 74, r, v, { sums: X.won(), tint: !!(end || X.help), all: how === 'part' ? r.all : 0 }); }
           var L = [[r.both, 'with a cape and a ' + U.one, MINT], how === 'part' ? [r.all, 'guests in all', PAPER] : [r.cape, 'with a cape, no ' + U.one, PAPER], [r.cat, 'with a ' + U.one + ', no cape', PAPER], [r.none, 'with neither (accountants)', PAPER]], s = D.rect(13, 25.500, 74, 27, PAPER, 1.600) + D.rect(13, 25.500, 74, 1.400, GOLD, 0.700); if (X.index % 2) L = [L[2], L[0], L[3], L[1]];
@@ -91,9 +91,9 @@
           var out = list(), i, a = Math.round(q * r.a), b = Math.round(q * r.b), hx = function (i) { return RX + (i + 0.500) * RS; }, W = function (n) { return n * RS; };
           // the rail with its hooks, and the capes that hang there
           out += D.rect(RX - 3, RAIL - 6.600, W(d.a) + 4, 1.500, '#d8b27a', 0.700); for (i = 0; i < d.a; i++) out += D.path('M' + f2(hx(i)) + ' ' + (RAIL - 5.400) + 'v1.300q0 1.200 1 1.200', 'none', 'stroke="' + (i % 5 === 4 ? GOLD : '#f4e6cc') + '" stroke-width=".5"');
-          for (i = 0; i < Math.min(a, d.a); i++) out += D.path('M' + f2(hx(i) - 0.700) + ' ' + (RAIL - 3.900) + 'h1.400l1 8.200q-1.700 .800 -3.400 0z', i < r.both ? MINT : GOLD, 'stroke="' + INK + '" stroke-width=".3"');
-          out += D.rect(RX - 3, SHELF + 3, W(d.b) + 4, 1.500, '#a86f45', 0.500); for (i = 0; i < d.b; i++) out += D.path('M' + f2(hx(i) - 1.500) + ' ' + (SHELF + 0.600) + 'h3l-.400 2.400h-2.200z', i % 5 === 4 ? GOLD : '#d8b27a', 'stroke="' + INK + '" stroke-width=".25"');
-          for (i = 0; i < Math.min(b, d.b); i++) out += r.thing === 'hat' ? hat(hx(i), SHELF + 1.500, 0.380) + D.circ(hx(i), SHELF - 2.600, 0.800, i < r.both ? MINT : GOLD) : cat(hx(i), SHELF + 1.700, 0.470, i < r.both ? MINT : GOLD);
+          for (i = 0; i < Math.min(a, d.a); i++) out += D.path('M' + f2(hx(i) - 0.700 * small) + ' ' + (RAIL - 3.900) + 'h' + f2(1.400 * small) + 'l' + f2(small) + ' 8.200q' + f2(-1.700 * small) + ' .800 ' + f2(-3.400 * small) + ' 0z', i < r.both ? MINT : GOLD, 'stroke="' + INK + '" stroke-width=".3"');
+          out += D.rect(RX - 3, SHELF + 3, W(d.b) + 4, 1.500, '#a86f45', 0.500); for (i = 0; i < d.b; i++) out += D.path('M' + f2(hx(i) - 1.500 * small) + ' ' + (SHELF + 0.600) + 'h' + f2(3 * small) + 'l-.300 2.400h' + f2(0.600 - 3 * small) + 'z', i % 5 === 4 ? GOLD : '#d8b27a', 'stroke="' + INK + '" stroke-width=".25"');
+          for (i = 0; i < Math.min(b, d.b); i++) out += r.thing === 'hat' ? hat(hx(i), SHELF + 1.500, 0.380 * small) + D.circ(hx(i), SHELF - 2.600, 0.800, i < r.both ? MINT : GOLD) : cat(hx(i), SHELF + 1.700, 0.470 * (0.4 + 0.6 * small), i < r.both ? MINT : GOLD);
           out += grip(RX + W(d.a) + 3.600, RAIL - 5.800, d.a) + grip(RX + W(d.b) + 3.600, SHELF + 2, d.b);
           // Colin, and the guests at the door
           var ca = Math.max(0, a - d.a), cb = Math.max(0, b - d.b), over = end && !ca && !cb && !X.won() && q >= 1;
@@ -104,14 +104,14 @@
         };
         var grip = function (x, y, n) { x = Math.min(95, x); return D.circ(x, y, 3.900, GOLD, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(x, y + 1.500, n, 4.200, INK); }, tagAt = function (x, y, t) { var w = t.length * 2 + 4; x = Math.min(99 - w / 2, x); return D.rect(x - w / 2, y - 3, w, 5.800, PAPER, 2.800) + K.txt(x, y + 1.200, t, 3.600, INK); };
         var clear = function () { if (end) { end = null; q = 0; X.wave += 1; X.say(X.askFor()); } };
-        var setter = function (k) { return function (v) { clear(); v = clamp(v, 1, 25); if (v === d[k]) return; d[k] = v; d['m' + k] = true; d.moved = true; sound(v % 5 ? 'tick' : 'pop'); }; }, SET = { a: setter('a'), b: setter('b') };
+        var setter = function (k) { return function (v) { clear(); v = clamp(v, 1, r.cap); if (v === d[k]) return; d[k] = v; d['m' + k] = true; d.moved = true; sound(v % 5 ? 'tick' : 'pop'); }; }, SET = { a: setter('a'), b: setter('b') };
         [['a', RAIL - 5.800, 'hook'], ['b', SHELF + 2, U.spot]].forEach(function (e) {
           K.hot(X, e[0] + '5', 60, e[1], 9.6, 9.6, 'Five more', function () { SET[e[0]](d[e[0]] + 5); }); K.hot(X, e[0] + '1', 30, e[1], 9.6, 9.6, 'One ' + e[2] + ' more', function () { SET[e[0]](d[e[0]] + 1); });
-          K.touch(st, { x: 0, y: e[1] - 7.500, w: 100, h: 15, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return end ? -1 : d[e[0]]; }, want: function (x) { return clamp(Math.round((x - 3.600 - RX) / RS), 1, 25); }, set: function (v) { SET[e[0]](v); X.draw(); st.changed(); } });
+          K.touch(st, { x: 0, y: e[1] - 7.500, w: 100, h: 15, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return end ? -1 : d[e[0]]; }, want: function (x) { return clamp(Math.round((x - 3.600 - RX) / RS), 1, r.cap); }, set: function (v) { SET[e[0]](v); X.draw(); st.changed(); } });
         });
         var open = function (then) { end = true; q = 0; X.busy = true; sound('pop'); var beat = 0; tween(X, 1500, function (k) { q = k; if (Math.floor(k * 8) > beat) { beat += 1; sound('tick'); } paint(); }, function () { X.busy = false; q = 1; paint(); if (then) then(); }); };
         return {
-          draw: function () { [['a', RAIL - 5.800], ['b', SHELF + 2]].forEach(function (e) { [5, 1].forEach(function (n) { var sp = st.sprites[e[0] + n], x = Math.min(95, RX + Math.min(25, d[e[0]] + n) * RS + 3.600); if (sp && Math.abs(sp.x - x) > 0.1) sp.moveTo(x, e[1], { jump: true }); }); }); paint(); },
+          draw: function () { [['a', RAIL - 5.800], ['b', SHELF + 2]].forEach(function (e) { [5, 1].forEach(function (n) { var sp = st.sprites[e[0] + n], x = Math.min(95, RX + Math.min(r.cap, d[e[0]] + n) * RS + 3.600); if (sp && Math.abs(sp.x - x) > 0.1) sp.moveTo(x, e[1], { jump: true }); }); }); paint(); },
           point: function () { if (end) return null; if (X.help) return d.a !== r.a ? [RX + r.a * RS + 4, RAIL - 2] : d.b !== r.b ? [RX + r.b * RS + 4, SHELF + 6] : null; if (X.teach < 1) return null; return !d.ma ? [RX + d.a * RS + 5, RAIL - 2] : !d.mb ? [RX + d.b * RS + 5, SHELF + 6] : null; },
           miss: function () { open(function () { var ca = r.a - d.a, cb = r.b - d.b; X.say(ca > 0 && cb > 0 ? 'No place for ' + ca + ' capes and ' + cb + ' ' + U.many + '. Colin wears them.' : ca > 0 ? ca + ' capes have no hook. Colin wears them all.' : cb > 0 ? cb + ' ' + U.many + ' have no ' + U.spot + '. They like Colin.' : (ca < 0 ? -ca + ' empty hooks. ' : '') + (cb < 0 ? -cb + ' empty ' + U.place + '. ' : '') + 'Colin counts them. Twice.'); fx.shake(st, 0.800); sound('no'); if (ca > 0 || cb > 0) fx.boom(st, 'smoke', 78, 96, { n: 14, colors: [GOLD, MINT, '#ffffff'] }); }); X.later(7200, function () { end = null; q = 0; X.say(X.askFor()); }); },
           win: function () { open(function () { fx.boom(st, 'star', 78, 84, { n: 20 }); sound('ding'); if (X.index === X.total - 1) fx.finale(X, [GOLD, MINT, '#ffffff']); }); } };
@@ -125,8 +125,8 @@
   var limo = {
     height: 130, action: 'Drive!',
     read: function (o, no) {
-      var r = { both: o.both, cape: o.cape, cat: o.cat, none: o.none, thing: o.thing || 'cat' }; if (![o.both, o.cape, o.cat, o.none].every(function (v) { return int(v, 1, 19); })) no('needs `both`, `cape`, `cat` and `none`, 1 to 19'); if (!THING[r.thing]) no("`thing` is 'cat' or 'hat'");
-      var n = r.n = [o.both + o.cape, o.cat + o.none], c = r.all = o.both + o.cat; r.p = [o.both * 100 / n[0], o.cat * 100 / n[1]]; r.q = [o.both * 100 / c, o.cat * 100 / c]; if (n[0] < 5 || n[0] > 20 || n[1] < 5 || n[1] > 20 || !r.p.concat(r.q).every(function (v) { return v % 5 === 0; }) || Math.abs(r.p[0] - r.q[0]) < 10 || Math.abs(r.p[1] - r.q[1]) < 10) no('needs groups of 5 to 20, percents that are multiples of 5, and a trap at least 10 away');
+      var r = { both: o.both, cape: o.cape, cat: o.cat, none: o.none, thing: o.thing || 'cat' }; if (![o.both, o.cape, o.cat, o.none].every(function (v) { return int(v, 1, 79); })) no('needs `both`, `cape`, `cat` and `none`, 1 to 79'); if (!THING[r.thing]) no("`thing` is 'cat' or 'hat'");
+      var n = r.n = [o.both + o.cape, o.cat + o.none], c = r.all = o.both + o.cat; r.p = [o.both * 100 / n[0], o.cat * 100 / n[1]]; r.q = [o.both * 100 / c, o.cat * 100 / c]; if (n[0] < 5 || n[0] > 80 || n[1] < 5 || n[1] > 80 || !r.p.concat(r.q).every(function (v) { return v % 5 === 0; }) || Math.abs(r.p[0] - r.q[0]) < 5 || Math.abs(r.p[1] - r.q[1]) < 5) no('needs groups of 5 to 80, percents that are multiples of 5, and a trap at least 5 away'); r.seats = [0, 1].map(function (i) { return n[i] > 20 ? [20, r.p[i] / 5] : [n[i], i ? o.cat : o.both]; });
       var way = function (v) { return v[0] > v[1] ? 1 : v[0] < v[1] ? 2 : 3; }; r.v = way(r.p); r.w = way(r.q); return r;
     },
     data: function () { return { a: 50, b: 50, v: 0 }; },
@@ -142,13 +142,13 @@
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, U = THING[r.thing], end = null, dx = 0, hop = 0;
       var car = function (i) {
-        var y = LY[i], p = d[i ? 'b' : 'a'], wx = LX + LW * p / 100, n = r.n[i], m = i ? r.cat : r.both, s = '', j, k = Math.min(0.760, LW / n / 8.200), room, bad = end && p !== r.p[i], body = i ? '#3b4a7a' : '#7a2440';
+        var y = LY[i], p = d[i ? 'b' : 'a'], wx = LX + LW * p / 100, n = r.seats[i][0], m = r.seats[i][1], s = '', j, k = Math.min(0.760, LW / n / 8.200), room, bad = end && p !== r.p[i], body = i ? '#3b4a7a' : '#7a2440';
         s += D.oval(50, y + 8.600, 47, 1.300, 'rgba(0,0,0,.45)') + D.path('M4 ' + (y + 6) + 'v-7q0 -2 2 -2.300l1 -10q.200 -2.500 3 -2.500h80q2.500 0 3.500 2.500l2 10q3 .5 3 3v6.300z', body, 'stroke="' + P.light(body, 0.350) + '" stroke-width=".5"') + D.rect(LX, y - 14.300, LW, 14, '#f3e7c8', 1);
         s += D.rect(LX, y - 14.300, LW * p / 100, 14, MINT, 1, 'opacity=".55"') + D.rect(wx, y - 14.300, LW - LW * p / 100, 14, GOLD, 1, 'opacity=".40"');
         if (end) for (j = 0; j < n; j++) { var has = j < m; room = has ? LW * p / 100 / m : LW * (1 - p / 100) / (n - m); var x = has ? LX + (j + 0.500) * room : wx + (j - m + 0.500) * room; s += villain(x, y + 3.500 - (hop && j % 2 ? hop : 0), k, j * 7 + i * 3 + X.index, { cape: !i, thing: has ? U.one === 'cat' ? 'cat' : 'hat' : '', bust: true, sx: clamp(room / (8.200 * k), 0.180, 1.350) }); }
         else s += (p > 12 ? (r.thing === 'hat' ? hat(LX + LW * p / 200, y - 4, 1) : cat(LX + LW * p / 200, y - 3.500, 1.050, '#ffffff')) : '') + (p < (r.thing === 'hat' ? 80 : 85) ? K.txt(wx + (LX + LW - wx) / 2, y - 5, 'no ' + U.one, r.thing === 'hat' && p > 65 ? 3.100 : 3.800, INK) : '');
         s += D.path('M4 ' + (y + 6) + 'v-5.800h94v5.800z', body) + D.rect(4, y + 0.200, 94, 0.700, P.light(body, 0.400)); for (j = 0; j <= 10; j++) s += D.line(LX + LW * j / 10, y + 1.200, LX + LW * j / 10, y + (j % 5 ? 2.200 : 3), PAPER, 0.350);
-        s += [18, 81].map(function (x) { return D.circ(x, y + 6.300, 3, '#0d0912') + D.circ(x, y + 6.300, 1.400, '#cfd3e6'); }).join('') + word(50, y + 5.200, (i ? 'NO CAPE' : 'CAPE') + ': ' + n + ' guests = 100%', 3.200, PAPER) + D.circ(97.600, y + 1.500, 0.900, '#fff3b0');
+        s += [18, 81].map(function (x) { return D.circ(x, y + 6.300, 3, '#0d0912') + D.circ(x, y + 6.300, 1.400, '#cfd3e6'); }).join('') + word(50, y + 5.200, (i ? 'NO CAPE' : 'CAPE') + ': ' + r.n[i] + ' guests = 100%', 3.200, PAPER) + D.circ(97.600, y + 1.500, 0.900, '#fff3b0');
         s += D.rect(wx - 0.700, y - 14.800, 1.400, 15, INK, 0.600) + D.rect(wx - 6, y - 17.400, 12, 6, bad ? '#ffb3a8' : PAPER, 3, 'stroke="' + INK + '" stroke-width=".4"') + K.txt(wx, y - 13, p + '%', 4, INK); return '<g transform="translate(' + f2(dx * (i ? 0.900 : 1)) + ' ' + f2(end ? Math.sin(dx * 1.300 + i) * 0.300 : 0) + ')">' + s + '</g>';
       };
       var paint = function () {

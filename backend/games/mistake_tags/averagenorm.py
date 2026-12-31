@@ -16,7 +16,7 @@ def _only(text):
 def _data(w):
     """(the numbers, their mean) when the problem gives a list of three or more and asks for its mean, or to share it out. Else None."""
     text = re.sub(r'^\s*\d+[.)]\s+', '', w.text)
-    if not re.search(r'\bmean\b|\baverage\b|every \w+ has the same|share(?:d)? (?:them |it )?(?:out )?equally', text) or re.search(r'\bmatch\b|\bmedian\b|\bmode\b|\brange\b|deviation|frequency|\btimes\b|%', text):
+    if not re.search(r'\bmean\b|\baverage\b|every ?\w* (?:has|gets|have|get) the same (?:number|amount)|every \w+ has the same|share(?:d)? (?:them |it )?(?:out )?equally', text) or re.search(r'\bmatch\b|\bmedian\b|\bmode\b|\brange\b|deviation|frequency|\btimes\b|%', text):
         return None
     lists = re.findall(rf'(?:{_NUM})(?:(?:, and |, | and )(?:{_NUM})){{2,}}', text)
     if len(lists) == 1:
@@ -60,6 +60,13 @@ def _(w):
 
 @rule('mean_must_be_a_whole_number')
 def _(w):
+    # a mean such as 1.4 is given, and somebody says it can not be: "Jaden says that must be a mistake. Is he right?", or true or false
+    if re.search(r'\b(?:mean|average)\b[^?]*\d\.\d', w.text) and not re.search(r'\bround', w.text):
+        doubt = re.search(r"\bmistake\b|\bimpossible\b|\bnot (?:be )?possible\b|\bcan ?not be\b|\bcan't be\b|\bnobody (?:can|has|could)\b", w.text)
+        if doubt and re.search(r'\bright\b|\bcorrect\b|\bagree\b|true or false', w.text) and re.search(r'^(?:no|false)\b', w.answer.casefold()):
+            return w.yes
+        if not doubt and re.search(r'true or false', w.text) and re.search(r'\bpossible\b|\bcan be\b|\bcould be\b', w.text) and re.search(r'^true\b', w.answer.casefold()):
+            return w.no
     if re.search(r'\b(?:can|could|possible)\b', w.text) and re.search(r'\bmean\b|\baverage\b', w.text) and re.search(r'^yes\b', w.answer.casefold()) and re.search(r'\d\.\d|\d/\d|decimal|fraction|not (?:in|one of|a whole)|nobody|no one|none of', w.text):
         return w.no
     q = _data(w)

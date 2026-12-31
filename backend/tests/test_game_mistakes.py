@@ -94,6 +94,36 @@ def test_the_mistakes_are_read_from_the_childs_own_page(family, security_context
         assert mistakes.misses(conn, 'somebody-else', '5.NF.B.3-2', upload_id) == []
 
 
+@pytest.mark.parametrize('kid,answer', [('= .97', '0.97'), ('The answer is 7.', '7'), ('12 cm', '12'), ('12', '12 cm'), ('$3.50', '3.5'), ('8 tens', '80'), ('97 hundredths', '0.97'), ('Yes, because 1/4 is smaller', 'yes'), ('T', 'true'),
+                                        ('less than 1', 'less'), ('they are the same', 'equal'), ('3 + 2x', '2x + 3'), ('? + 36 = 60', '36 + ? = 60'), ('1/2 hour', '1/2'), ('-$3', '-3')])
+def test_a_right_answer_in_other_words_is_right(kid, answer):
+    assert mistakes._right(kid, answer)
+
+
+@pytest.mark.parametrize('kid,answer', [('12 cm', '12 square cm'), ('4 - 20', '20 - 4'), ('60 + 36 = ?', '36 + ? = 60'), ('4 × 3 = 12', '3 × 4 = 12'), ('7', '70'), ('2 r 1', '2'), ('more', 'less'), ('greater than 1', 'less'), ('0.7', '0.07'), ('9 and 10', '9'), ('-5', '5'), ('no', 'not equal')])
+def test_an_answer_that_only_looks_like_the_right_one_is_not_right(kid, answer):
+    assert not mistakes._right(kid, answer)
+
+
+def test_not_equal_is_a_no_and_not_a_yes():
+    assert mistakes.spot('3.NF.A.3-1', 'Are 2/4 and 2/8 equal?', 'they are not equal', 'no') == []
+    assert mistakes.spot('3.NF.A.3-1', 'Are 2/4 and 2/8 equal?', 'they are equal', 'no') == ['look_alike_is_equal']
+    assert mistakes.spot('4.NF.C.7-2', 'Is 0.7 equal to 0.07?', 'never the same', 'no') == []
+
+
+def test_another_operation_is_only_named_when_the_child_really_used_it():
+    # 15 ÷ 4 is 3.75. Rounded it is 4, but 4 is the number in the story.
+    assert mistakes.spot('1.OA.A.1-2', 'Omar had some pencils. Omar gave away 4. Now there are 15 left. How many pencils did Omar have at first?', '4', '19', '15 + 4 = 19') == []
+    assert mistakes.spot('1.OA.A.1-2', 'Omar had some pencils. Omar gave away 4. Now there are 15 left. How many pencils did Omar have at first?', '11', '19', '15 + 4 = 19') == ['wrong_math_for_the_story']
+    # A take-away that lands on a printed number can be a copied number.
+    assert mistakes.spot('1.OA.A.1-1', 'Leo has 12 shells. Ava gives Leo 6 more. How many shells does Leo have now?', '6', '18', '12 + 6 = 18') == []
+    # Nobody in grade 1 multiplies because of the word "more".
+    assert mistakes.spot('1.OA.A.1-1', 'Zoe has 7 marbles. Eli gives Zoe 5 more. How many marbles does Zoe have now?', '35', '12', '7 + 5 = 12') == []
+    # The 2/3 in "2/3-cup servings" is not a division.
+    assert mistakes.spot('6.NS.A.1-3', 'How many 2/3-cup servings are in 6 cups of yogurt?', '6', '9', '6 ÷ 2/3 = 9') == []
+    assert mistakes.spot('6.NS.A.1-3', 'How many 2/3-cup servings are in 6 cups of yogurt?', '4', '9', '6 ÷ 2/3 = 9') == ['multiplies_to_divide']
+
+
 def test_the_file_holds_plain_text():
     raw = Path(mistakes.FILE).read_text(encoding='utf-8')
     assert '—' not in raw and json.loads(raw)['skills']

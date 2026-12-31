@@ -8,7 +8,7 @@
      boxes: [22, 13], given: true       only the big square bites still need a box
                                         The slip: ten by ten is thought to be 10, so the big square bites get bags. 20 × 10 = 20.
    Popcorn that finds no room buries Grandpa Rex up to his glasses.
-   Limits: order: 11 to 39 rows of 11 to 49, the big teeth under 1000. boxes: 11 to 39 each way, at most 26 bites, not a whole ten on a side.
+   Limits: order: 11 to 39 rows of 11 to 49, the big teeth under 1000. boxes: 11 to 39 each way, at most 26 bites, not a whole ten on a side. With given: up to 59 each way, so 23 × 45 and 47 × 52 fit.
    Round keys: order or boxes, given; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toppings (six emoji), rounds (3 to 6). */
 (function () {
@@ -64,7 +64,7 @@
       read: function (o, name) {
         var no = function (t) { fail('rexteeth', name + ' ' + t); }, q = o.order || o.boxes, r; if (!Array.isArray(q) || q.length !== 2 || q.some(function (v) { return v % 1 || v < 11 || v % 10 === 0; })) no('needs `order` or `boxes` with two numbers from 11 up, no whole tens');
         if (o.order) { r = { kind: o.given ? 'big' : 'both', job: 'order', rows: q[0], per: q[1], given: !!o.given }; if (r.rows > 39 || r.per > 49) no('is too much corn: at most 39 rows of 49'); r.small = ones(r.rows) * r.per; r.big = tens(r.rows) * 10 * r.per; r.slip = tens(r.rows) * r.per; if (r.big > 999) no('needs more than 9 tubs for the big teeth'); if (r.slip === r.small) no('has the same number twice. Choose other digits'); return r; }
-        r = { kind: o.given ? 'square' : 'four', job: 'boxes', w: q[0], h: q[1], given: !!o.given }; if (r.w > 39 || r.h > 39) no('is too much corn: at most 39 each way'); r.z = parts(r); r.n = r.z.map(function (p) { return p.c * p.r; }); r.all = r.n.reduce(function (a, b) { return a + b; }, 0); if (r.all > 26) no('has ' + r.all + ' bites. At most 26'); return r;
+        r = { kind: o.given ? 'square' : 'four', job: 'boxes', w: q[0], h: q[1], given: !!o.given }; var most = r.given ? 59 : 39; if (r.w > most || r.h > most) no('is too much corn: at most ' + most + ' each way'); if (r.given && tens(r.w) * tens(r.h) > 25) no('has more than 25 big bites'); r.z = parts(r); r.n = r.z.map(function (p) { return p.c * p.r; }); r.all = r.n.reduce(function (a, b) { return a + b; }, 0); if (r.all > 26 && !r.given) no('has ' + r.all + ' bites. At most 26'); return r;
       },
       data: function (G) { var r = G.r; return r.job === 'order' ? { big: [0, 0, 0], small: r.given ? digits(r.small) : [0, 0, 0], on: 'big' } : { hold: 0, z: r.z.map(function (p, i) { var a = [], k; for (k = 0; k < r.n[i]; k++) a.push(r.given && i ? p.v : 0); return a; }) }; },
       say: function (G) { return G.r.job === 'order' ? 'Pull up boxes until all the popcorn fits.' : 'Pick a box and dab it on the bites it fits.'; },

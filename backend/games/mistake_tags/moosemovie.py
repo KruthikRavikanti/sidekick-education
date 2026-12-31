@@ -3,13 +3,14 @@ import re
 
 from backend.games.mistakes import rule
 
-_LOOSE = r"(?:(?:and|plus|\+|with) )(\d)(?= (?:more|extra|loose|ones?|dots?|left)\b| ?=)"
-_TEN = r"\bten[- ]frame|\b1 ten\b|\b(?:one|a) ten\b|\b10\b"
+_LOOSE = r"(?:(?:and|plus|\+|with) )(\d)(?= (?:more|extra|loose|single|ones?|dots?|left)\b| ?=)"
+_TEN = r"\b(?:bundle|box|bag|pack|stack|tower|rod|stick|row|train) of (?:10|ten)\b|\bten[- ]frame|\b1 ten\b|\b(?:one|a) ten\b|\b10\b"
 
 
 def _ones(w):
     """The loose ones of `10 and 5 more is what number?`, or None when something else is asked."""
-    if re.search(r"how many (?:more|ones|tens|extra)|__|\bminus\b|\d ?-|take away|\bleft\b", w.text) or not re.search(r"what number|how many|= ?\?|= ?$|altogether|in all", w.text): return None
+    blank = re.search(r"\b(?:make|makes|is|are|=) ?_+\s*(?:sticks|dots|in all)?\W*$", w.text)   # 1 ten and 2 ones make ____
+    if re.search(r"how many (?:more|ones|tens|extra)|\d ?[+] ?_|_ ?[+]|\bminus\b|\d ?-|take away|\bleft\b", w.text) or not (blank or re.search(r"what number|how many|= ?\?|= ?$|altogether|in all", w.text)) or "__" in w.text and not blank: return None
     loose = re.search(_LOOSE, w.text)
     if not loose or not 1 <= int(loose[1]) <= 9 or not re.search(_TEN, w.text): return None
     others = [n for n in re.findall(r"\d+", re.sub(r"^\s*\d+[.)] ", "", w.text)) if n not in ("10", "1", loose[1])]
@@ -32,6 +33,8 @@ def _teen(w):
 @rule('writes_the_whole_teen_again')
 def _(w):
     n = _teen(w)
+    both = re.search(r"\b(1[1-9]) ?= ?_+ ?[+] ?_+", w.text)   # write 19 as a ten and some ones: 19 = __ + __
+    if n is None and both and int(both[1]) in {int(x) for x in re.findall(r"\b1[1-9]\b", w.text)} and len(set(re.findall(r"\b1[1-9]\b", w.text))) == 1: return bool(re.fullmatch(rf"(?:{both[1]} ?= ?)?10 ?\+ ?{both[1]}|{both[1]} ?\+ ?10", w.words))
     return n is not None and (w.k == n or bool(re.fullmatch(rf"(?:{n} ?= ?)?10 ?\+ ?{n}|{n} ?\+ ?10", w.words)))
 
 

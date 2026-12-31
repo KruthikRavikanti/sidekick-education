@@ -63,6 +63,12 @@
      "child": "(5, 15)",
      "answer": "No, there is no outlier",
      "check": ""
+    },
+    {
+     "problem": "True or false: The points go up in a line from (2, 8) to (10, 40). The point (11, 44) is an outlier.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
     }
    ]
   }
@@ -130,6 +136,12 @@
      "problem": "On a scatter plot the points fall from the upper right to the lower left. What kind of association is it?",
      "child": "negative, the points go down",
      "answer": "Positive",
+     "check": ""
+    },
+    {
+     "problem": "Days since watering: 9, 7, 5, 3. Height of the soil water in cm: 2, 4, 6, 8. Is the association positive or negative?",
+     "child": "positive",
+     "answer": "negative",
      "check": ""
     }
    ]

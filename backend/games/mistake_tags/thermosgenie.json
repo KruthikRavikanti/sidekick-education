@@ -63,6 +63,18 @@
      "child": "45 x 5 = 9",
      "answer": "45 ÷ 5 = 9",
      "check": ""
+    },
+    {
+     "problem": "8 × 6 = 48. Write × or ÷ to make it true: 48 ___ 6 = 8",
+     "child": "×",
+     "answer": "÷",
+     "check": "48 ÷ 6 = 8"
+    },
+    {
+     "problem": "Lee multiplied a number by 5 and got 35. What does he do to 35 to get back to his number?",
+     "child": "multiply by 5",
+     "answer": "divide by 5",
+     "check": "35 ÷ 5 = 7"
     }
    ]
   }

@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { job: "pop", n: 30, who: "🦙" },
     { job: "pop", line: [30, 40, 0, 60], who: "🐙" },
-    { job: "pop", n: 40, who: "🦛" },
+    { job: "pop", n: 40, from: 14, who: "🦛" },
     { job: "pop", line: [50, 60, 0, 80], who: "🐷" },
     { alt: [
       { job: "pop", line: [40, 50, 0, 70], who: "🐘" },
@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { job: "pop", n: 20, who: "🐸" },
-    { job: "pop", n: 50, who: "🐷" },
+    { job: "pop", n: 50, from: 15, who: "🐷" },
     { job: "pop", line: [10, 0, 30, 40], who: "🐸" }
   ],
 }));

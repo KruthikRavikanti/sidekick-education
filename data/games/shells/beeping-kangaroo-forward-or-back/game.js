@@ -1,5 +1,5 @@
 // Beeping Kangaroo: Forward or Back? Skill 2.MD.B.6-2. Sums and differences as hops on a number line.
-// The mistake: every hop goes forward, a minus too. 17 - 6 lands on 23 and not on 11.
+// The mistake: every hop goes forward, a minus too. 17 - 6 lands on 23 and not on 11. In round 3 it is the other way round: read the hops, write the ticket.
 Sidekick.game(Sidekick.shell({
   shell: "beeproo",
   title: "Beeping Kangaroo: Forward or Back?",
@@ -10,21 +10,22 @@ Sidekick.game(Sidekick.shell({
   tag: "hops_forward_for_minus",
   rounds: [
     { kind: "hops", from: 17, legs: [-6] },
-    { kind: "hops", from: 14, legs: [-8] },
-    { kind: "hops", from: 8, legs: [5, -3] },
-    { kind: "hops", from: 9, legs: [-4, 7] },
+    { kind: "hops", from: 52, legs: [-8] },
+    { kind: "ticket", from: 45, legs: [-7] },
+    { kind: "hops", from: 63, legs: [-20] },
     { alt: [
-      { kind: "hops", from: 6, legs: [9, -7] },
-      { kind: "hops", from: 11, legs: [4, -9] },
-      { kind: "hops", from: 12, legs: [-8, 3] }
+      { kind: "hops", from: 26, legs: [9, -7] },
+      { kind: "hops", from: 31, legs: [4, -9] },
+      { kind: "hops", from: 42, legs: [-8, 3] }
     ] }
   ],
   spares: [
     { kind: "hops", from: 15, legs: [-7] },
-    { kind: "hops", from: 18, legs: [-5] },
-    { kind: "hops", from: 13, legs: [-9] },
+    { kind: "hops", from: 34, legs: [-9] },
     { kind: "hops", from: 7, legs: [6, -4] },
-    { kind: "hops", from: 10, legs: [-6, 5] },
-    { kind: "hops", from: 5, legs: [9, -2] }
+    { kind: "hops", from: 40, legs: [-6, 5] },
+    { kind: "ticket", from: 32, legs: [-5] },
+    { kind: "ticket", from: 78, legs: [-30] },
+    { kind: "hops", from: 58, legs: [-30] }
   ]
 }));

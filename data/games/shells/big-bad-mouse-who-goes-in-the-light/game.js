@@ -11,13 +11,13 @@ Sidekick.game(Sidekick.shell({
   tag: "multiplies_the_big_number",
   rounds: [
     { kind: "cast", big: 18, times: 3, one: 6, other: 10 },
-    { kind: "cast", big: 20, times: 5, one: 4, other: 9, words: 1 },
+    { kind: "cast", big: 20, times: 5, one: 4, other: 3, words: 1 },
     { kind: "cast", big: 28, times: 4, one: 7, other: 10, words: 2 },
-    { kind: "cast", big: 42, times: 7, one: 6, other: 12 },
+    { kind: "cast", big: 42, times: 7, one: 6, other: 5 },
     { alt: [
-      { kind: "cast", big: 40, times: 8, one: 5, other: 12 },
+      { kind: "cast", big: 40, times: 8, one: 5, other: 3 },
       { kind: "cast", big: 24, times: 8, one: 3, other: 10, words: 1 },
-      { kind: "cast", big: 27, times: 3, one: 9, other: 12, words: 2 }
+      { kind: "cast", big: 27, times: 3, one: 9, other: 6, words: 2 }
     ] }
   ],
   spares: [

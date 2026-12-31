@@ -3,9 +3,10 @@
    Not as loud: the louder cloud rolls right over the other side and carries it out through the curtain.
      kind: 'crowd', num: '5,352', d: 5      two 5s in one number. Bop sits on the first, Bip on the second. Pull out a crowd of Bips, so many wide and
                                             so many deep, that burps as loud as Bop: 5,000 is 100 times 50. The two digits stand 1 or 2 places apart.
+                    pair: ['72,000', '3,745'], d: 7      the same, with the 7s in two numbers that stand side by side
                                             trap: 10 when they are two places apart (always ten times), 1 when they are neighbors (the same digit, so the same)
      kind: 'seat', d: 3, from: -2, times: 100     Bip sits on 0.03. Carry Bop to the seat where he is 100 times as loud (3). from: the place as a power of ten,
-                                            3 (thousands) to -3 (thousandths). times: 10, 100 or 1000.   trap: the very next seat, only 10 times (100 when times is 10)
+                                            4 (ten thousands) to -3 (thousandths). times: 10, 100 or 1000.   trap: the very next seat, only 10 times (100 when times is 10)
      kind: 'baby', papa: 0.6                Papa burps 0.6. Pull soda bubbles up four straws, until the baby burps 1/10 as loud (0.06). Ten babies are as loud as Papa.
                                             trap: 0.5 (1/10 of it taken for 0.1 less)
      kind: 'baby', grandpa: 4               Papa is 1/10 as loud as Grandpa, the baby 1/10 as loud as Papa (0.04). trap: 3.8 (0.1 less, twice)
@@ -69,6 +70,12 @@
     list.forEach(function (c, i) { var mid = x + w[i] / 2, dig = /\d/.test(c); if (dig) { k += 1; var who = tw[0] === k ? 'bop' : tw[1] === k ? 'bip' : ''; if (who) pos[who] = mid; s += D.rect(x + 0.6, y, 10.8, 13, who ? GOLD : '#b98a5a', 2) + D.rect(x + 1.5, y + 0.9, 9, 11.2, who ? '#fffaf0' : '#ecdcc0', 1.4) + K.txt(mid, y + 10.300, c, 11, who ? INK : '#a08d7a'); } else s += K.txt(mid, y + 11.5, c, 11, '#fff3d0'); x += w[i]; });
     return { svg: s, pos: pos, x0: 50 - sum / 2, x1: 50 + sum / 2 };
   }
+  // two numbers side by side, made smaller until they fit. at: which digit of each is the twin
+  function board2(two, at, y) {
+    var wide = function (c) { return /\d/.test(c) ? 12 : 4.5; }, all = two[0].split('').concat(two[1].split('')), f = Math.min(1, 86 / all.reduce(function (a, c) { return a + wide(c); }, 0)), sum = all.reduce(function (a, c) { return a + wide(c) * f; }, 8), x = 50 - sum / 2, s = '', pos = {}, top = y + 13 * (1 - f);
+    two.forEach(function (str, j) { var k = -1; str.split('').forEach(function (c) { var w = wide(c) * f, mid = x + w / 2, dig = /\d/.test(c), who = ''; if (dig) { k += 1; if (k === at[j]) { who = j ? 'bip' : 'bop'; pos[who] = mid; } s += D.rect(x + 0.4, top, w - 0.8, 13 * f, who ? GOLD : '#b98a5a', 2 * f) + D.rect(x + 0.4 + 0.9 * f, top + 0.9 * f, w - 0.8 - 1.8 * f, 11.2 * f, who ? '#fffaf0' : '#ecdcc0', 1.4 * f) + K.txt(mid, top + 10.3 * f, c, 11 * f, who ? INK : '#a08d7a'); } else s += K.txt(mid, top + 11.5 * f, c, 11 * f, '#fff3d0'); x += w; }); x += 8; });
+    return { svg: s, pos: pos };
+  }
   var sign = function (x, y, t, c, size) { var w = String(t).length * (size || 4.6) * 0.62 + 4; x = clamp(x, w / 2 + 1, 99 - w / 2); return D.rect(x - w / 2, y - 3.4, w, 6.8, c || '#fff6dc', 2.2, 'stroke="' + GOLD + '" stroke-width=".6"') + K.txt(x, y + (size || 4.6) * 0.36, t, size || 4.6, INK); };
 
   // ---- the burp itself. a, b: how loud the left and the right side are. L and R draw the two sides, given how far they have been blown away (0 to 1)
@@ -107,7 +114,7 @@
     // ------------------------------------------------------------------ how many Bips are as loud as Bop?
     crowd: {
       height: 122, action: 'Burp!',
-      read: function (o, no) { var q = typeof o.num === 'string' && /^[\d,.]+$/.test(o.num) && o.d > 0 ? twoIn(o.num, o.d) : []; if (q.length !== 2) no('needs `num`, a text like \'5,352\', and `d`, a digit that is in it exactly twice'); var gap = q[0].e - q[1].e; if (gap < 1 || gap > 2) no('needs the two digits 1 or 2 places apart'); return { num: o.num, d: o.d, at: [q[0].i, q[1].i], big: r3(o.d * TEN(q[0].e)), small: r3(o.d * TEN(q[1].e)), e: [q[0].e, q[1].e], apart: gap, ans: TEN(gap), t: gap === 2 ? 10 : 1, sort: 'crowd' }; },
+      read: function (o, no) { if (o.pair) { var two = o.pair, w = Array.isArray(two) && two.length === 2 && o.d > 0 ? two.map(function (t) { var hit = typeof t === 'string' && /^[\d,.]+$/.test(t) ? twoIn(t, o.d) : []; return hit.length === 1 ? hit[0] : null; }) : [], far = w[0] && w[1] ? w[0].e - w[1].e : 0; if (far < 1 || far > 2 || w[0].e > 4) no('needs `pair`, two texts like [\'72,000\', \'3,745\'], and `d`, a digit that is once in each, 1 or 2 places higher in the first'); return { pair: two, d: o.d, at: [w[0].i, w[1].i], big: r3(o.d * TEN(w[0].e)), small: r3(o.d * TEN(w[1].e)), e: [w[0].e, w[1].e], apart: far, ans: TEN(far), t: far === 2 ? 10 : 1, sort: 'crowd' }; } var q = typeof o.num === 'string' && /^[\d,.]+$/.test(o.num) && o.d > 0 ? twoIn(o.num, o.d) : []; if (q.length !== 2) no('needs `num`, a text like \'5,352\', and `d`, a digit that is in it exactly twice'); var gap = q[0].e - q[1].e; if (gap < 1 || gap > 2) no('needs the two digits 1 or 2 places apart'); return { num: o.num, d: o.d, at: [q[0].i, q[1].i], big: r3(o.d * TEN(q[0].e)), small: r3(o.d * TEN(q[1].e)), e: [q[0].e, q[1].e], apart: gap, ans: TEN(gap), t: gap === 2 ? 10 : 1, sort: 'crowd' }; },
       data: function () { return { c: 0, r: 1 }; }   /* nobody yet: so one Bip, the mistake of neighbors, is something a child has to call */,
       say: function () { return 'Pull the corner of the crowd: wider, and deeper.'; },
       ask: function (r) { return 'Bip and Bop both sit on a ' + r.d + '. How many Bips are as loud as one Bop?'; },
@@ -124,7 +131,7 @@
         K.touch(st, { x: 1, y: 54, w: 46, h: 48, z: 12, on: function () { return live(X); }, at: function () { return C.run ? null : [X0 + d.c * CELL + 3, FLOOR - d.r * CELL - 3]; }, value: function () { return d.c * 100 + d.r; }, want: function (x, y) { return clamp(Math.round((x - X0) / CELL + 0.15), 1, MAX) * 100 + clamp(Math.round((FLOOR - y) / CELL + 0.15), 1, MAX); }, set: function (v) { if (set(Math.floor(v / 100), v % 100)) { X.say(X.askFor()); X.draw(); st.changed(); } } });
         return {
           draw: function () {
-            var q = C.run, n = d.c * d.r, B = board(r.num, r.at, 34, {}), help = X.help || X.demo || X.won(), s = chandelier(q && q.same && q.push > 0.3), open = q ? q.open : 0; s += B.svg;
+            var q = C.run, n = d.c * d.r, B = r.pair ? board2(r.pair, r.at, 34) : board(r.num, r.at, 34, {}), help = X.help || X.demo || X.won(), s = chandelier(q && q.same && q.push > 0.3), open = q ? q.open : 0; s += B.svg;
             s += toad(B.pos.bop, 35, 9, BOP, { tie: '#ffd45c', look: 0.6 }) + toad(B.pos.bip, 35, 9, BIP, { tie: '#e8455f', look: -0.6 });
             if (help) s += sign(B.pos.bop - (B.pos.bip - B.pos.bop < 16 ? 4 : 0), 50.5, N(r.big)) + sign(B.pos.bip + (B.pos.bip - B.pos.bop < 16 ? 4 : 0), 50.5, N(r.small));
             // Bop waits in his own box until the burp. He is as big as he is loud
@@ -142,7 +149,7 @@
     // ------------------------------------------------------------------ which seat makes Bop 100 times as loud as Bip?
     seat: {
       height: 122, action: 'Burp!',
-      read: function (o, no) { var k = { 10: 1, 100: 2, 1000: 3 }[o.times], a = o.from; if (!k || !(a >= -3 && a <= 3 && a % 1 === 0) || a + k > 3 || !(o.d >= 1 && o.d <= 9)) no('needs `d` (1 to 9), `from` (3 to -3) and `times` (10, 100 or 1000) with a seat that far to the left'); var t = k === 1 ? a + 2 : a + 1; if (t > 3) no('has no seat for the slip'); return { d: o.d, from: a, times: o.times, to: a + k, t: t, small: r3(o.d * TEN(a)), big: r3(o.d * TEN(a + k)), sort: 'seat ' + (k > 2 ? 3 : k) }; },
+      read: function (o, no) { var k = { 10: 1, 100: 2, 1000: 3 }[o.times], a = o.from; if (!k || !(a >= -3 && a <= 3 && a % 1 === 0) || a + k > 4 || (a + k > 3 && a < -2) || !(o.d >= 1 && o.d <= 9)) no('needs `d` (1 to 9), `from` (3 to -3, and nothing over ten thousands) and `times` (10, 100 or 1000) with a seat that far to the left'); var t = k === 1 ? a + 2 : a + 1, hi = Math.max(a + k, t, 3); if (hi > 4 || a < hi - 6) no('has no seat for the slip'); return { d: o.d, from: a, times: o.times, to: a + k, t: t, hi: hi, small: r3(o.d * TEN(a)), big: r3(o.d * TEN(a + k)), sort: 'seat ' + (k > 2 ? 3 : k) }; },
       data: function () { return { e: null }; },
       say: function () { return 'Carry Bop up to a seat.'; },
       ask: function (r) { return 'Bip burps ' + N(r.small) + '. Seat Bop so he is ' + N(r.times) + ' times as loud!'; },
@@ -151,11 +158,11 @@
       tell: function (r, d) { return d.e === r.t ? null : d.e < r.from ? 'Seats to the right are quieter. Louder is to the left.' : 'Count the seats from Bip: 10 times, then 10 times that, and so on.'; },
       how: function () { return ['Every seat to the left is ten times as loud.', { at: 1, say: 'Carry Bop to his seat.' }]; },
       lesson: function (r) { var k = r.to - r.from; return ['One seat to the left is ten times: ' + N(r.small * 10) + '.', k > 1 ? 'Two seats: ten times ten, so 100 times.' : 'Just one seat for ten times.', { at: 1, say: (k > 2 ? 'Three seats: 1,000 times. ' : '') + 'Bop sits on ' + N(r.big) + '.' }]; },
-      steps: function (r, slip) { return [{ drag: 'bop', to: 's' + (3 - (slip ? r.t : r.to)) }]; },
+      steps: function (r, slip) { return [{ drag: 'bop', to: 's' + (r.hi - (slip ? r.t : r.to)) }]; },
       check: function (r, d) { return d.e === r.to; }, trap: function (r, d) { return d.e === r.t; }, ready: function (r, d) { return d.e != null; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, C = concert(X, V, { left: 42, right: 58 }), sx = function (i) { return 8 + i * 14; }, zs = [], big = r.times === 1000, c = big ? 1.05 : 3.25;
-        for (var i = 0; i < 7; i++) if (3 - i !== r.from) (function (i) { zs.push(st.zone({ id: 's' + i, x: sx(i) - 6.6, y: 25, w: 13.2, h: 22, look: 'ghost', capacity: 1, layout: 'row', align: 'center', pad: 0, showLabel: false, z: 6, accepts: 'toad', label: 'Seat for ' + PLACE[3 - i], onDrop: function (sp) { sp.pop(); sound('pop'); } })); zs[zs.length - 1].el.style.opacity = 0; zs[zs.length - 1].e = 3 - i; })(i);
+        for (var i = 0; i < 7; i++) if (r.hi - i !== r.from) (function (i) { zs.push(st.zone({ id: 's' + i, x: sx(i) - 6.6, y: 25, w: 13.2, h: 22, look: 'ghost', capacity: 1, layout: 'row', align: 'center', pad: 0, showLabel: false, z: 6, accepts: 'toad', label: 'Seat for ' + (PLACE[r.hi - i] || 'ten thousands'), onDrop: function (sp) { sp.pop(); sound('pop'); } })); zs[zs.length - 1].el.style.opacity = 0; zs[zs.length - 1].e = r.hi - i; })(i);
         var pit = st.zone({ id: 'pit', x: 38, y: 104, w: 24, h: 17, look: 'ghost', capacity: 1, layout: 'free', pad: 0, showLabel: false, z: 6, accepts: 'toad', label: 'The floor' }); pit.el.style.opacity = 0;
         var sp = X.g(st.sprite({ id: 'bop', html: '<svg viewBox="-13 -27 26 29" style="width:100%;height:100%;overflow:visible">' + toad(0, 0, 23, BOP, { tie: '#ffd45c', hat: X.pick() }) + '</svg>', w: 13, h: 14.5, x: 50, y: 112.5, z: 15, drag: true, zone: 'pit', kind: 'toad', label: 'Bop, the toad' }));
         st.on('change', function () { if (!live(X)) return; var z = zs.filter(function (q) { return q.count; })[0], e = z ? z.e : null; if (e === d.e) return; C.home(); d.e = e; d.moved = e != null; X.say(X.askFor()); X.draw(); });
@@ -163,15 +170,15 @@
           draw: function () {
             var q = C.run, s = '', i, help = X.help || X.demo || X.won(), open = q ? q.open : 0, k = d.e == null ? 1 : TEN(d.e - r.from);
             s += D.rect(1, 42.6, 98, 16, '#b8792f', 2) + D.rect(1, 42.6, 98, 1.6, '#ffdc8a', 0.8);
-            for (i = 0; i < 7; i++) { var e = 3 - i, x = sx(i), on = e === d.e || e === r.from; s += D.rect(x - 6, 44.6, 12, 8.4, on ? '#fffaf0' : '#e9cf9c', 1.6) + (on ? K.txt(x, 51.7, r.d, 8, INK) : '') + K.txt(x, 57, N(TEN(e)), e === 3 || e === -3 ? 3.5 : 3.8, '#3b1d10'); }
-            s += D.circ(sx(3) + 7, 52, 1.3, '#fffaf0') + toad(sx(3 - r.from), 43, 11.5, BIP, { tie: '#e8455f' });
-            if (help && d.e != null) { var near = Math.abs(d.e - r.from) === 1 ? (d.e > r.from ? -2.5 : 2.5) : 0; s += sign(sx(3 - d.e) + near, 62.3, N(r3(r.d * TEN(d.e)))) + sign(sx(3 - r.from) - near, 62.3, N(r.small)); }
+            for (i = 0; i < 7; i++) { var e = r.hi - i, x = sx(i), on = e === d.e || e === r.from; s += D.rect(x - 6, 44.6, 12, 8.4, on ? '#fffaf0' : '#e9cf9c', 1.6) + (on ? K.txt(x, 51.7, r.d, 8, INK) : '') + K.txt(x, 57, N(TEN(e)), e > 3 ? 3.1 : e === 3 || e === -3 ? 3.5 : 3.8, '#3b1d10'); }
+            s += D.circ(sx(r.hi) + 7, 52, 1.3, '#fffaf0') + toad(sx(r.hi - r.from), 43, 11.5, BIP, { tie: '#e8455f' });
+            if (help && d.e != null) { var near = Math.abs(d.e - r.from) === 1 ? (d.e > r.from ? -2.5 : 2.5) : 0; s += sign(sx(r.hi - d.e) + near, 62.3, N(r3(r.d * TEN(d.e)))) + sign(sx(r.hi - r.from) - near, 62.3, N(r.small)); }
             s += D.rect(RX - 1, 66, RW + 2, FLOOR - 65, '#2a1228', 1.5); if (open > 0.02 && !C.off('R')) s += bigBop(X, k, c, look(q), 0); s += curtain(RX - 1, 66, FLOOR, RW + 2, open, 'Bop');
             var offL = C.off('L'), offR = C.off('R'), bips = away(crowd(X0, FLOOR, r.times, big ? 36 : 10, c, { open: q && q.t > 0.9 && q.t < 2.6 }), offL, -1); if (!offL) s += bips;
             s += D.rect(X0 - 1.5, FLOOR, 41, 1.6, GOLD, 0.8) + (C.off('L') ? '' : sign(X0 + 14, 105, N(r.times) + ' Bips', '#ffffff', 5)) + D.rect(46, FLOOR - 2, 8, 3.6, '#6b3f28', 0.8);
             if (!X.won() && d.e == null) s += D.oval(50, 119.6, 10, 1.6, 'rgba(30,10,30,.3)'); V.set(s + C.svg(72, 95, FLOOR - 2, 80) + (offL && offL < 1 ? bips : '') + (offR && offR < 1 ? bigBop(X, k, c, 'wow', offR) : ''));
           },
-          point: function () { if (X.help || X.demo) return d.e === r.to ? null : d.e == null ? [54, 118] : [sx(3 - r.to) + 3, 42]; return X.teach && d.e == null ? [54, 118] : null; },
+          point: function () { if (X.help || X.demo) return d.e === r.to ? null : d.e == null ? [54, 118] : [sx(r.hi - r.to) + 3, 42]; return X.teach && d.e == null ? [54, 118] : null; },
           miss: function () { var k = TEN(d.e - r.from); C.go(r.times, k); X.say(k < r.times ? 'There Bop burps ' + N(r.d * TEN(d.e)) + '. ' + N(r.times) + ' Bips blow him away!' : 'There he burps ' + N(r.d * TEN(d.e)) + '. That blows all the Bips away!'); X.later(6500, function () { C.home(); X.say(X.askFor()); }); },
           win: function () { C.go(1, 1, true); }
         };

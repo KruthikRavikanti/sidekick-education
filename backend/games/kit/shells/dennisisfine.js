@@ -8,7 +8,7 @@
      job: 'ladder', d: 14.7, h: 0.3, slip: -49    rungs of -0.3 m down to -14.7 m. A slip with a minus sign grows a ladder up into the sky.
      job: 'part', d: 19.8, h: 0.3, slip: 59.4     fill 0.3 of the pit with foam: how many meters of it?
                                             The slip in all three: times must make more and divided by must make less, always. So 9.6 ÷ 0.4 is about 4.
-   s, c, all / t and the answers go in steps of 0.5. mats and ladder: d / h a whole number from 12 to 60. part: d × h from 3 to 12. The traps make themselves.
+   s, c, all / t and the answers go in steps of 0.5. mats and ladder: d / h a whole number from 12 to 60. part: d × h from 3 to 24. The traps make themselves.
    Round keys: job, s, c, t, all, d, h, slip; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), mugs (six emoji), rounds (3 to 6). */
 (function () {
@@ -50,7 +50,7 @@
       say: function () { return 'Load your rough guess. Then drag the slip to the phone or into the shredder.'; },
       win: function (r) { return r.eq + ' is about ' + r.near + '. ' + (r.good ? 'The slip was fine.' : 'It is ' + N(r.n) + ', not ' + N(r.slip) + '.'); },
       why: function (r) { return r.job === 'part' ? N(r.h) + ' of a pit is less than the pit. So the answer must be smaller than ' + N(r.d) + '.' : 'Each one is less than 1 m. So you need more than ' + N(r.d) + ' of them, not fewer.'; },
-      tell: function (r, d) { if (CHECK.trap(r, d)) return null; if (enough(r, d.e)) return 'You guessed about ' + d.e + '. The slip says ' + N(r.slip) + (r.good ? '. That is close enough. Send it!' : '. Would you send that?'); return 'Use easy numbers first: ' + r.easy + '. What is that, about?'; },
+      tell: function (r, d) { if (CHECK.trap(r, d)) return null; if (enough(r, d.e)) return 'You guessed about ' + d.e + '. The slip says ' + N(r.slip) + (r.good ? '. That is close enough. Send it!' : '. Would you send that?'); if (r.good && d.to === 'phone') return 'The slip was fine. But you guessed ' + d.e + '. Easy numbers: ' + r.easy + '. What is that, about?'; return 'Use easy numbers first: ' + r.easy + '. What is that, about?'; },
       how: function (r) { return ['Round the numbers and make a rough guess. Load it up.', { at: tens(r.guess).reduce(function (a, q) { return a + q.times; }, 0), say: 'Is the slip close to that? Phone or shredder!' }]; },
       lesson: function (r) { var k = tens(r.guess).reduce(function (a, q) { return a + q.times; }, 0); return [r.job === 'part' ? N(r.h) + ' of it is less than all of it. So we want less than ' + N(r.d) + '.' : r.job === 'ladder' ? 'Down ÷ down: how many rungs? A count is never below 0.' : 'How many ' + N(r.h) + 's fit into ' + N(r.d) + '? More than one in every meter.', 'Easy numbers: ' + r.easy + ' is about ' + r.near + '.', { at: k, say: 'The slip says ' + N(r.slip) + (r.good ? '. Close. Send it!' : '. Not even close. Shred it!') }]; },
       steps: function (r, slip) { return tens(slip ? r.low : r.guess).concat([{ drag: 'slip', to: (slip ? r.fooled : r.good) ? 'phone' : 'shred' }]); },
@@ -58,7 +58,7 @@
     };
   var mix = function (a, b) { return Object.assign({}, a, b); };
   function readOrder(job) { return function (o, no) {
-    var d = o.d, h = o.h, part = job === 'part', n, low, good, r; if (!(d > 4 && d < 40) || !(h > 0.050 && h < 1) || typeof o.slip !== 'number') no('needs `d` (5 to 40), `h` under 1 and `slip`'); n = r2(part ? d * h : d / h); if (part ? n < 3 || n > 12 : !whole(n, 12, 60)) no('needs another size: this makes ' + n); good = o.slip === n; if (!good && Math.abs(o.slip) === n && job !== 'ladder') no('needs a slip of another size');
+    var d = o.d, h = o.h, part = job === 'part', n, low, good, r; if (!(d > 4 && d <= 50) || !(h > 0.050 && h < 1) || typeof o.slip !== 'number') no('needs `d` (5 to 50), `h` under 1 and `slip`'); n = r2(part ? d * h : d / h); if (part ? n < 3 || n > 24 : !whole(n, 12, 60)) no('needs another size: this makes ' + n); good = o.slip === n; if (!good && Math.abs(o.slip) === n && job !== 'ladder') no('needs a slip of another size');
     low = Math.max(1, Math.round(part ? d / h : d * h)); if (part) low = Math.min(low, 70); r = { d: d, h: h, slip: o.slip, n: n, good: good, low: low, sort: job }; if (enough(r, low)) no('has a slip that is close to the answer'); if (low * 2 > n * 0.600 && low < n) low = low;
     // somebody with the slip trusts a number that looks like theirs
     r.fooled = !good && o.slip > 0 && o.slip >= low * 0.400 && o.slip <= low * 2.500; var sg = job === 'ladder' ? '−' : ''; r.eq = sg + d + (part ? ' × ' : ' ÷ ') + sg + h; r.easy = sg + Math.round(d) + (part ? ' × ' : ' ÷ ') + sg + h; r.near = Math.round((part ? Math.round(d) * h : Math.round(d) / h) * 10) / 10; r.guess = Math.max(1, Math.round(r.near)); if (!enough(r, r.guess)) no('has no good rough guess'); return r;
@@ -75,7 +75,7 @@
     }),
     share: mix(DROP, {
       read: function (o, no) { var s = o.s, a = o.all, t = o.t; if (!half(s) || !half(a) || !(a < 0) || !whole(t, 2, 8) || !half(a / t) || !half((s + a) / t)) no('needs `s`, `all` below 0 and `t` (2 to 8) with answers in steps of 0.5'); var ans = s + a / t, trap = (s + a) / t; if (ans === trap) no('has a slip that is the answer'); return { s: s, all: a, c: a / t, t: t, ans: ans, trap: trap, stops: [s, ans], sort: 'share' }; },
-      ask: function (r) { return 'From ' + N(r.s) + '\u00a0m, Dennis falls ' + N(-r.all) + '\u00a0m in ' + r.t + ' equal drops. Where is stop one?'; }, say: function () { return 'Haul the mattress to his first stop.'; },
+      ask: function (r) { return 'From ' + N(r.s) + '\u00a0m, Dennis falls ' + N(-r.all) + '\u00a0m in ' + r.t + ' equal drops. Where is the first stop?'; }, say: function () { return 'Haul the mattress to his first stop.'; },
       win: function (r) { return N(-r.all) + ' ÷ ' + r.t + ' = ' + N(-r.c) + ', and ' + N(r.s) + ' − ' + N(-r.c) + ' = ' + N(r.ans) + '. Dennis is fine.'; },
       why: function (r) { return 'You shared out the ' + N(r.s) + ' too. Only the fall is cut into ' + r.t + ' equal drops.'; },
       tell: function (r, d) { return d.v === r.trap ? null : 'Cut the fall into ' + r.t + ' equal drops. Then take one drop off ' + N(r.s) + '.'; },
@@ -122,7 +122,7 @@
       s += D.rect(3, 25, 16.500, 80, '#f3e7c9', 1.500) + D.rect(17.300, 25, 2.200, 80, '#d9c797', 0.500); for (i = Math.ceil(lo); i <= hi; i++) { var big = i % step === 0; s += D.line(big ? 14.500 : 16.800, y(i), 19.500, y(i), DARK, big ? 0.600 : 0.300); if (big) s += K.txt(13.600, y(i) + 1.400, N(i), 4.100, i ? DARK : '#c23b2a', 'end'); } s += D.line(19.500, g0, 98, g0, '#ffd98a', 0.400, 'stroke-dasharray="1.400 1.200"');
       d.chalk.forEach(function (v) { s += D.line(17, y(v), 26, y(v), '#ffffff', 0.900) + K.txt(27, y(v) + 1.300, N(v), 3.500, '#ffffff', 'start'); });
       // the jumps, after a try
-      if (help && !run) for (i = 0; i < legs; i++) { s += D.arrow(48.500, y(r.stops[i]), 48.500, y(r.stops[i + 1]), TEAL, 0.900) + D.rect(33.500, (y(r.stops[i]) + y(r.stops[i + 1])) / 2 - 2.200, 13, 4.400, DARK, 1.500) + K.txt(40, (y(r.stops[i]) + y(r.stops[i + 1])) / 2 + 1.300, (r.up ? '+' : '−') + N(Math.abs(r.c)), 3.700, TEAL); }
+      if (help && !run) for (i = 0; i < legs; i++) { s += D.arrow(36.800, y(r.stops[i]), 36.800, y(r.stops[i + 1]), TEAL, 0.900) + D.rect(22.300, (y(r.stops[i]) + y(r.stops[i + 1])) / 2 - 2.200, 13, 4.400, DARK, 1.500) + K.txt(28.800, (y(r.stops[i]) + y(r.stops[i + 1])) / 2 + 1.300, (r.up ? '+' : '−') + N(Math.abs(r.c)), 3.700, TEAL); }
       // awnings, or the hook of the crane
       var k = run ? Math.max(0, Math.min(legs, Math.floor((t - 0.500) / LEG))) : 0, f = run ? Math.max(0, Math.min(1, (t - 0.500 - k * LEG) / LEG)) : 0, here = r.stops[0], tilt = 0; if (run) { if (t < 0.500) here = r.stops[0]; else if (k >= legs) here = r.ans; else { var u = r.up ? f * f * (3 - 2 * f) : f < 0.180 ? 0 : Math.pow((f - 0.180) / 0.820, 2); here = r.stops[k] + (r.stops[k + 1] - r.stops[k]) * u; tilt = r.up ? Math.sin(t * 5) * 5 : Math.sin(k * 2.300 + f * 3) * 9; } }
       var hy = y(here); s += D.rect(DX + 9, y(r.s), 5, 1.600, '#8fa4c4', 0.400) + D.rect(DX - 14, y(r.s), 5, 1.600, '#8fa4c4', 0.400); if (!run || t < 0.500) s += D.rect(DX - 14, y(r.s), 28, 1.600, '#8fa4c4', 0.400);

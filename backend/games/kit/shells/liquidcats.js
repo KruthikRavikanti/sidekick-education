@@ -77,8 +77,8 @@
     } });
 
   // where a cat goes on the rug: ten squares in a row, there and back, like a garden hose
-  var RX = 9, RY = 76.500, RW = 8.200, RH = 7.300, mat = function (i) { var r = Math.floor(i / 10), c = i % 10; return [RX + (r % 2 ? 9 - c : c) * RW + RW / 2, RY + r * RH + RH / 2]; };
-  var rug = function (rows) { var s = D.rect(RX - 2, RY - 2, RW * 10 + 4, RH * rows + 4, 'rgba(70,35,60,.16)', 2.500, 'transform="translate(0 1)"') + D.rect(RX - 2, RY - 2, RW * 10 + 4, RH * rows + 4, '#3f9c94', 2.500) + D.rect(RX, RY, RW * 10, RH * rows, '#e9f8f3', 0.600), i, d = ''; for (i = 1; i < 10; i++) d += 'M' + f2(RX + i * RW) + ' ' + RY + 'v' + f2(RH * rows); s += D.path(d, 'none', 'stroke="#a5d8cf" stroke-width=".45"') + D.line(RX + 5 * RW, RY, RX + 5 * RW, RY + RH * rows, '#5fb8ad', 0.700); for (i = 0; i < rows; i++) s += (i ? D.line(RX, RY + i * RH, RX + 10 * RW, RY + i * RH, '#5fb8ad', 0.500) : '') + K.txt(95.600, RY + i * RH + 5.100, (i + 1) * 10, 3.800, TIME === 'night' ? '#ffffff' : INK); return s; };
+  var RX = 9, RY = 76.500, RW = 8.200, RH = 7.300, lay = function (r) { RH = r.kind === 'pull' && Math.max(r.ans, r.t) > 50 ? 6.200 : 7.300; return r.kind === 'pull' ? RH < 7 ? 6 : 5 : Math.ceil(r.cat / 10); }, mat = function (i) { var r = Math.floor(i / 10), c = i % 10; return [RX + (r % 2 ? 9 - c : c) * RW + RW / 2, RY + r * RH + RH / 2]; };
+  var rug = function (rows) { var s = D.rect(RX - 2, RY - 2, RW * 10 + 4, RH * rows + 4, 'rgba(70,35,60,.16)', 2.500, 'transform="translate(0 1)"') + D.rect(RX - 2, RY - 2, RW * 10 + 4, RH * rows + 4, '#3f9c94', 2.500) + D.rect(RX, RY, RW * 10, RH * rows, '#e9f8f3', 0.600), i, d = ''; for (i = 1; i < 10; i++) d += 'M' + f2(RX + i * RW) + ' ' + RY + 'v' + f2(RH * rows); s += D.path(d, 'none', 'stroke="#a5d8cf" stroke-width=".45"') + D.line(RX + 5 * RW, RY, RX + 5 * RW, RY + RH * rows, '#5fb8ad', 0.700); for (i = 0; i < rows; i++) s += (i ? D.line(RX, RY + i * RH, RX + 10 * RW, RY + i * RH, '#5fb8ad', 0.500) : '') + K.txt(95.600, RY + i * RH + RH * 0.700, (i + 1) * 10, 3.800, TIME === 'night' ? '#ffffff' : INK); return s; };
   // the way round the outside of a box, starting in the middle of the front, one point for each side of a square
   var ring = function (x, y, cols, rows, s, w) { var out = [], i, o = w * 0.550; for (i = 0; i < cols; i++) out.push([x + (i + 0.500) * s, y - o]); for (i = 0; i < rows; i++) out.push([x + cols * s + o, y + (i + 0.500) * s]); for (i = cols - 1; i >= 0; i--) out.push([x + (i + 0.500) * s, y + rows * s + o]); for (i = rows - 1; i >= 0; i--) out.push([x - o, y + (i + 0.500) * s]); return out; };
   // the squares of a box in the order the cat fills them, and then down over the edge
@@ -92,14 +92,14 @@
     var geo = function () { var rows = o.rows(), s = r.kind === 'box' ? Math.min(4.300, 56 / r.cols) : Math.min(54 / r.cols, 31 / r.rows, 7), y = r.kind === 'box' ? 30.500 : 50 - r.rows * s / 2; return { s: s, x: 50 - r.cols * s / 2, y: y, rows: rows }; };
     var around = function (n, rows) { return n === 2 * (rows + r.cols) && n !== rows * r.cols; };
     var paint = function () {
-      var G = geo(), n = o.n(), s = G.s, w = r.cols * s, h = G.rows * s, m = flow == null ? 0 : flow, hug = end != null && around(n, G.rows), show = r.grid || X.help || X.won() || end != null, out = '', i, thick = hug ? Math.min(5, s * 0.800) : s * 0.920;
+      var rugs = lay(r), G = geo(), n = o.n(), s = G.s, w = r.cols * s, h = G.rows * s, m = flow == null ? 0 : flow, hug = end != null && around(n, G.rows), show = r.grid || X.help || X.won() || end != null, out = '', i, thick = hug ? Math.min(5, s * 0.800) : s * 0.920;
       out += won(X, 26.500) + carton(G.x, G.y, w, h); if (show) out += lines(G.x, G.y, r.cols, G.rows, s);
       if (!show && r.kind === 'pull') out += D.pic('🐾', G.x + w / 2, G.y + h / 2, Math.min(9, h * 0.600), 'opacity=".35"');
       if ((X.help || X.demo) && end == null && r.kind === 'pull') for (i = 1; i <= G.rows; i++) out += K.txt(G.x + w - s / 2, G.y + i * s - s * 0.320, i * r.cols, Math.min(3.600, s * 0.560), '#a05a2a');
       if (end != null && !X.won() && !hug && n < r.cols * G.rows) for (i = n; i < Math.min(r.cols * G.rows, n + 40); i++) { var q = inside(G.x, G.y, r.cols, G.rows, s, i + 1)[i]; if (m >= n && (i - n) % 2 === 0) out += mouse(q[0], q[1], s); }
       if (hug && m >= n) out += D.rect(G.x + w * 0.120, G.y + h * 0.180, w * 0.760, h * 0.640, '#8fd8f2', 2, 'opacity=".85"') + D.pic('🐭', 50, G.y + h / 2, Math.min(13, h * 0.560), 'class="k-bob"');
       if (!hug) { out += side(G.x, G.y, G.x + w, G.y, r.cols, [0, -1], X.teach >= 1 || r.kind === 'box' || X.help); if (r.kind === 'pull') out += side(G.x, G.y, G.x, G.y + h, r.rows, [-1, 0], X.teach >= 1 || X.help); else out += side(G.x, G.y, G.x, G.y + h, G.rows, [-1, 0], true); }
-      out += rug(r.kind === 'box' ? Math.ceil(r.cat / 10) : 5);
+      out += rug(rugs);
       var rest = []; for (i = 0; i < n - m; i++) rest.push(mat(i)); if (rest.length && !(m && m >= n)) out += long(rest, RH * 0.800, coat, m ? 'yay' : 'calm', { head: RH * 0.660, more: m ? '' : 'class="k-bob"' });
       if (m) { var pts = (hug ? ring(G.x, G.y, r.cols, G.rows, s, thick) : inside(G.x, G.y, r.cols, G.rows, s, n)).slice(0, m), last = m >= n; if (hug && last) pts = pts.concat([]); out += long(pts, thick, coat, last ? X.won() ? 'sleep' : hug ? 'yay' : 'wow' : 'calm', { head: Math.max(3.600, thick * 0.800) }); if (last && X.won()) out += D.pic('💤', Math.min(92, pts[pts.length - 1][0] + 7), pts[pts.length - 1][1] - 5, 5.500, 'class="k-bob"'); }
       if (n && !m) { var tip = mat(n - 1), tx = Math.max(13, Math.min(87, tip[0] + (Math.floor((n - 1) / 10) % 2 ? 9 : -9))); if (r.kind === 'pull') out += D.rect(70, 65.200, 28, 7, '#ffffff', 3.400, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(84, 70.200, n + (n === 1 ? ' square' : ' squares'), 4, INK); else out += D.rect(30, RY + Math.ceil(r.cat / 10) * RH + 4, 40, 6.600, '#ffffff', 3.300, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(50, RY + Math.ceil(r.cat / 10) * RH + 8.700, 'Puddle: ' + n + ' squares', 3.900, INK); }
@@ -114,7 +114,7 @@
   // ---- the box with a bitten corner. Corners of the picture: bite sits at right or left, top or bottom
   var KIND = {
     pull: {
-      read: function (o, no) { if (!int(o.rows, 2, 6) || !int(o.cols, 2, 9) || o.rows * o.cols > 50) no('needs `rows` (2 to 6) and `cols` (2 to 9), at most 50 squares'); var t = 2 * (o.rows + o.cols); if (t === o.rows * o.cols) no('is as long around as it is big inside: choose another box'); return { rows: o.rows, cols: o.cols, ans: o.rows * o.cols, t: t }; },
+      read: function (o, no) { if (!int(o.rows, 2, 6) || !int(o.cols, 2, 10)) no('needs `rows` (2 to 6) and `cols` (2 to 10)'); var t = 2 * (o.rows + o.cols); if (t === o.rows * o.cols) no('is as long around as it is big inside: choose another box'); return { rows: o.rows, cols: o.cols, ans: o.rows * o.cols, t: t }; },
       data: function () { return { n: 1 }; }, action: 'Pour him in!', height: 118,
       say: function () { return 'Pull Puddle over the rug to make him longer or shorter.'; },
       ask: function (r) { return 'This box is ' + r.rows + ' by ' + r.cols + '. How many squares of cat fill it?'; },
@@ -126,12 +126,12 @@
       steps: function (r, slip) { var n = (slip ? r.t : r.ans) - 1; return many('ten', Math.floor(n / 10)).concat(many('one', n % 10)); },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; }, ready: function (r, d) { return d.moved; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, C = catScene(X, V, { rows: function () { return r.rows; }, n: function () { return d.n; } });
-        var set = function (v) { v = Math.max(1, Math.min(50, v)); if (C.ended()) { C.back(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 10 ? 'tick' : 'pop'); d.n = v; d.moved = true; };
+        var r = X.r, d = X.d, st = X.stage, C = catScene(X, V, { rows: function () { return r.rows; }, n: function () { return d.n; } }), MAX = lay(r) * 10;
+        var set = function (v) { v = Math.max(1, Math.min(MAX, v)); if (C.ended()) { C.back(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; sound(v % 10 ? 'tick' : 'pop'); d.n = v; d.moved = true; };
         K.hot(X, 'ten', 50, 100, 9.6, 9.6, 'Ten squares longer', function () { set(d.n + 10); }); K.hot(X, 'one', 14, 80, 9.6, 9.6, 'One square longer', function () { set(d.n + 1); });
-        K.touch(st, { x: RX - 5, y: RY - 5, w: RW * 10 + 10, h: RH * 5 + 8, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return C.ended() ? -1 : d.n; }, want: function (x, y) { var q = Math.max(0, Math.min(4, Math.floor((y - RY) / RH))), c = Math.max(0, Math.min(9, Math.floor((x - RX) / RW))); return q * 10 + (q % 2 ? 9 - c : c) + 1; }, set: function (v) { set(v); X.draw(); st.changed(); } });
-        return { draw: function () { [['ten', Math.min(49, d.n + 9)], ['one', Math.min(49, d.n)]].forEach(function (q) { var sp = st.sprites[q[0]], p = mat(q[1]); if (sp && (Math.abs(sp.x - p[0]) > 0.1 || Math.abs(sp.y - p[1]) > 0.1)) sp.moveTo(p[0], p[1], { jump: true }); }); C.draw(); },
-          point: function () { if (C.ended()) return null; if (X.help && d.n !== r.ans) { var p = mat(r.ans - 1); return [p[0] + 1, p[1] + 5]; } if (X.teach >= 1 && !d.moved) return [30, RY + 11]; return null; }, miss: C.miss, win: C.win };
+        K.touch(st, { x: RX - 5, y: RY - 5, w: RW * 10 + 10, h: RH * MAX / 10 + 8, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return C.ended() ? -1 : d.n; }, want: function (x, y) { lay(r); var q = Math.max(0, Math.min(MAX / 10 - 1, Math.floor((y - RY) / RH))), c = Math.max(0, Math.min(9, Math.floor((x - RX) / RW))); return q * 10 + (q % 2 ? 9 - c : c) + 1; }, set: function (v) { set(v); X.draw(); st.changed(); } });
+        return { draw: function () { lay(r); [['ten', Math.min(MAX - 1, d.n + 9)], ['one', Math.min(MAX - 1, d.n)]].forEach(function (q) { var sp = st.sprites[q[0]], p = mat(q[1]); if (sp && (Math.abs(sp.x - p[0]) > 0.1 || Math.abs(sp.y - p[1]) > 0.1)) sp.moveTo(p[0], p[1], { jump: true }); }); C.draw(); },
+          point: function () { if (C.ended()) return null; if (X.help && d.n !== r.ans) { lay(r); var p = mat(r.ans - 1); return [p[0] + 1, p[1] + 5]; } if (X.teach >= 1 && !d.moved) return [30, RY + 11]; return null; }, miss: C.miss, win: C.win };
       }
     },
     box: {
@@ -164,13 +164,13 @@
     var first = wall === 'v' ? !L : !T; if (!first && wall) { var q = one; one = two; two = q; } return { a: one, b: two, bite: bite };
   };
   var size = function (cells) { var xs = cells.map(function (c) { return c[0]; }), ys = cells.map(function (c) { return c[1]; }), x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys); return { x: x0, y: y0, w: Math.max.apply(null, xs) - x0 + 1, h: Math.max.apply(null, ys) - y0 + 1 }; };
-  var readL = function (o, no) { var b = o.bite || []; if (!int(o.w, 3, 9) || !int(o.h, 3, 6) || !int(b[0], 1, o.w - 1) || !int(b[1], 1, o.h - 1) || !/^[tb][lr]$/.test(o.at || '')) no('needs `w` (3 to 9), `h` (3 to 6), `bite` [wide, high] smaller than that, and `at`: tl, tr, bl or br'); var r = { w: o.w, h: o.h, bw: b[0], bh: b[1], at: o.at }; r.t = r.w * r.h; r.ans = r.t - r.bw * r.bh; return r; };
+  var readL = function (o, no) { var b = o.bite || []; if (!int(o.w, 3, 9) || !int(o.h, 3, 8) || !int(b[0], 1, o.w - 1) || !int(b[1], 1, o.h - 1) || !/^[tb][lr]$/.test(o.at || '')) no('needs `w` (3 to 9), `h` (3 to 8), `bite` [wide, high] smaller than that, and `at`: tl, tr, bl or br'); var r = { w: o.w, h: o.h, bw: b[0], bh: b[1], at: o.at }; r.t = r.w * r.h; r.ans = r.t - r.bw * r.bh; return r; };
   // ---- glasses: list of { id, x, y, cols, rows, cw, ch, coat }. The finger picks a square, the cat stands that high
   var cell = function (g, i) { return [g.x + (i % g.cols) * g.cw, g.y - (Math.floor(i / g.cols) + 1) * g.ch]; };
   var glass = function (g, n, o) {
     var w = g.cols * g.cw, h = g.rows * g.ch, s = D.oval(g.x + w / 2, g.y + 1.200, w * 0.550, 1.500, 'rgba(70,35,60,.22)') + D.rect(g.x - 1.200, g.y - h - 3, w + 2.400, h + 4.200, 'rgba(255,255,255,.62)', 2.400, 'stroke="#ffffff" stroke-width="1"'), i, d = '', cs = []; for (i = 0; i < n; i++) cs.push(cell(g, i));
     for (i = 1; i < g.cols; i++) d += 'M' + f2(g.x + i * g.cw) + ' ' + f2(g.y - h) + 'v' + f2(h); for (i = 0; i <= g.rows; i++) d += 'M' + f2(g.x) + ' ' + f2(g.y - i * g.ch) + 'h' + f2(w); s += D.path(d, 'none', 'stroke="' + COAT[g.coat][0] + '" stroke-width=".35" opacity=".6"');
-    s += pool(cs, g.cw, g.coat, g.ch); for (i = 1; i <= g.rows; i++) s += K.txt(g.x + (g.left ? -3.600 : w + 3.600), g.y - i * g.ch + g.ch * 0.660, i * g.cols, 3.500, TIME === 'night' ? '#ffffff' : INK);
+    s += pool(cs, g.cw, g.coat, g.ch); for (i = 1; i <= g.rows; i++) s += K.txt(g.x + (g.left ? -3.600 : w + 3.600), g.y - i * g.ch + g.ch * 0.660, i * g.cols, Math.min(3.500, g.ch * 0.780), TIME === 'night' ? '#ffffff' : INK);
     var top = n ? g.y - Math.ceil(n / g.cols) * g.ch : g.y - 1.500, hx = n ? g.x + (n % g.cols ? (n % g.cols) / 2 : g.cols / 2) * g.cw : g.x + w / 2; if (n && n % g.cols === 1) hx += g.cw * 0.300;
     if (!o.poured) s += head(hx, top - 0.600, 4.600, g.coat, o.off ? 'sleep' : o.mood || 'calm', o.off ? '' : 'class="k-bob"');
     s += D.rect(g.x + 0.600, g.y - h - 1.500, 1, h, '#ffffff', 0.500, 'opacity=".7"'); return s;
@@ -225,13 +225,15 @@
   };
   var taps = function (g, n) { return many(g.id + 'row', Math.floor(n / g.cols)).concat(many(g.id + 'one', n % g.cols)); };
   var PAIR = [{ id: 'a', x: 9, y: 109, cols: 5, rows: 6, cw: 6.400, ch: 5.600, coat: 0, left: true }, { id: 'b', x: 59, y: 109, cols: 5, rows: 6, cw: 6.400, ch: 5.600, coat: 1 }], TUB = [{ id: 'a', x: 11, y: 109, cols: 10, rows: 5, cw: 7.800, ch: 6.600, coat: 3, left: true }];
+  // more rows in the same glass when a cat has to be bigger
+  var taller = function (G, most) { return G.map(function (g) { var rows = Math.max(g.rows, Math.ceil(most / g.cols)); return Object.assign({}, g, { rows: rows, ch: g.ch * g.rows / rows }); }); };
   var gets = function (r, slip) { var p = plan(r, 'v'), a = size(p.a), b = size(p.b); return slip ? [a.w * r.h, b.w * r.h] : [p.a.length, p.b.length]; };
   var shared = {
     check: function (r, d) { return d.a + (d.b || 0) === r.ans && (r.kind !== 'wall' || !!d.wall); }, trap: function (r, d) { return d.a + (d.b || 0) === r.t && (r.kind !== 'wall' || !!d.wall); },
     why: function (r) { return r.t + ' fills the WHOLE box, ' + r.h + ' by ' + r.w + '. But one corner is not there!'; }
   };
   KIND.wall = Object.assign({}, shared, {
-    read: function (o, no) { var r = readL(o, no), q = gets(r).concat(gets(r, true)); if (q.some(function (v) { return v > 30; })) no('has a room with more than 30 squares, too much for a glass'); return r; },
+    read: function (o, no) { var r = readL(o, no), q = gets(r).concat(gets(r, true)); if (q.some(function (v) { return v > 40; })) no('has a room with more than 40 squares, too much for a glass'); return r; },
     data: function () { return { wall: 0, a: 0, b: 0 }; }, action: 'Pour the cats!', height: 120,
     say: function () { return 'Slide a wall into the box. Then pull each cat up.'; },
     ask: function () { return 'Fill this box with cat, but not Biscuit! How many squares?'; },
@@ -242,7 +244,7 @@
     steps: function (r, slip) { var q = gets(r, slip); return [{ tap: 'cutv' }].concat(taps(PAIR[0], q[0]), taps(PAIR[1], q[1])); },
     ready: function (r, d) { return !!d.wall && d.a > 0 && d.b > 0; },
     scene: function (X, V) {
-      var r = X.r, d = X.d, st = X.stage, G = PAIR, B = biteScene(X, V, G), q = B.box, now = null, move = pulls(X, G, B), W = r.w * q.s, H = r.h * q.s;
+      var r = X.r, d = X.d, st = X.stage, G = taller(PAIR, Math.max.apply(null, gets(r).concat(gets(r, true)))), B = biteScene(X, V, G), q = B.box, now = null, move = pulls(X, G, B), W = r.w * q.s, H = r.h * q.s;
       var put = function (w) { B.back(); d.wall = w; B.sway(null); sound('ding'); fx.boom(st, 'dust', q.x + (w === 'v' ? B.line('v') * q.s : W / 2), q.y + (w === 'v' ? H / 2 : B.line('h') * q.s), { n: 14 }); X.say(X.askFor()); };
       K.hot(X, 'cutv', q.x + B.line('v') * q.s, q.y + (/t/.test(r.at) ? r.bh + 0.500 : r.h - r.bh - 0.500) * q.s, 9.6, 9.6, 'Stand the wall up', function () { put('v'); });
       K.hot(X, 'cuth', q.x + (/l/.test(r.at) ? r.bw + 0.500 : r.w - r.bw - 0.500) * q.s, q.y + B.line('h') * q.s, 9.6, 9.6, 'Lay the wall across', function () { put('h'); });
@@ -254,7 +256,7 @@
     }
   });
   KIND.bite = Object.assign({}, shared, {
-    read: function (o, no) { var r = readL(o, no); if (r.t > 50) no('is too big for the tub: at most 50 squares'); return r; },
+    read: function (o, no) { var r = readL(o, no); if (r.t > 70) no('is too big for the tub: at most 70 squares'); return r; },
     data: function () { return { a: 0 }; }, action: 'Pour the cat!', height: 120,
     say: function () { return 'Pull the cat up in the tub. Leave the corner free!'; },
     ask: function (r) { return 'A box, ' + r.h + ' by ' + r.w + '. Biscuit keeps ' + r.bh + ' by ' + r.bw + '. How much cat fits?'; },
@@ -263,7 +265,7 @@
     how: function () { return ['Pull the cat up. One square of cat for each square of box.', { at: 2, say: 'The corner with the dog gets no cat.' }]; },
     lesson: function (r) { return ['The whole box is ' + r.h + ' rows of ' + r.w + '. That is ' + r.t + '.', { at: 1, say: 'Biscuit sleeps on ' + r.bh + ' rows of ' + r.bw + ': ' + r.bw * r.bh + ' squares.' }, { at: 2, say: 'Take them away: ' + r.t + ' − ' + r.bw * r.bh + ' = ' + r.ans + '.' }]; },
     steps: function (r, slip) { return taps(TUB[0], slip ? r.t : r.ans); }, ready: function (r, d) { return d.a > 0; },
-    scene: function (X, V) { var r = X.r, d = X.d, G = TUB, B = biteScene(X, V, G), move = pulls(X, G, B); return { draw: function () { move(); B.draw(); }, miss: B.miss, win: B.win, point: function () { if (B.ended()) return null; var p = cell(G[0], r.ans - 1); return X.help && d.a !== r.ans ? [p[0] + 4, p[1] + 6] : X.teach >= 1 && !d.a ? [46, 104] : null; } }; }
+    scene: function (X, V) { var r = X.r, d = X.d, G = taller(TUB, r.t), B = biteScene(X, V, G), move = pulls(X, G, B); return { draw: function () { move(); B.draw(); }, miss: B.miss, win: B.win, point: function () { if (B.ended()) return null; var p = cell(G[0], r.ans - 1); return X.help && d.a !== r.ans ? [p[0] + 4, p[1] + 6] : X.teach >= 1 && !d.a ? [46, 104] : null; } }; }
   });
 
   S.shell.add('liquidcats', function (spec) {

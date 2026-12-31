@@ -8,8 +8,9 @@
      kind: 'swim', nums: [3, 5, 2]     3 floors, 5 windows on each, 2 friends in every window. Sweep along a floor, up the windows, or slantwise (one friend in every window): that
                                 ties a rope of swim rings just as long. Then throw in whole ropes and loose rings until there is one for everybody. Every pair may go first.
                                 The trap makes itself: 3 × 5 and then only 2 more, 17
+       done: true               somebody else tied a rope for 3 × 5 and then threw in only 2 rings more. The child mends it (say who in the ask)
      kind: 'twins', nums: [2, 3, 4]    2 towers, 3 floors each, 4 windows on a floor, 1 friend in a window
-   Round keys: kind; from (two numbers from 2 to 14, a product from 10 to 98 that is another number of two digits when it is read from the other end, so not 20), towel; nums (swim: up to 4 floors, 7 windows,
+   Round keys: kind; from (two numbers from 2 to 14, a product from 10 to 98 that is another number of two digits when it is read from the other end, so not 20), towel; nums (swim: up to 4 floors, 9 windows,
                5 friends; twins: up to 3 towers, 5 floors, 5 windows; at most 80 in all); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), time ('noon' or 'sunset'), rounds (3 to 6). */
 (function () {
@@ -78,20 +79,20 @@
     // ------------------------------------------------------------------ three numbers: a rope for the first two, then as many ropes as the third says
     swim: {
       read: function (o, no, twins) {
-        var q = o.nums || [], n = q[0] * q[1] * q[2]; if (!(twins ? int(q[0], 2, 3) && int(q[1], 2, 5) && int(q[2], 2, 5) : int(q[0], 2, 4) && int(q[1], 2, 7) && int(q[2], 2, 5)) || n > 80) no('needs `nums`: ' + (twins ? 'towers 2 to 3, floors 2 to 5, windows 2 to 5' : 'floors 2 to 4, windows 2 to 7, friends 2 to 5') + ', at most 80 in all');
+        var q = o.nums || [], n = q[0] * q[1] * q[2]; if (!(twins ? int(q[0], 2, 3) && int(q[1], 2, 5) && int(q[2], 2, 5) : int(q[0], 2, 4) && int(q[1], 2, 9) && int(q[2], 2, 5)) || n > 80) no('needs `nums`: ' + (twins ? 'towers 2 to 3, floors 2 to 5, windows 2 to 5' : 'floors 2 to 4, windows 2 to 9, friends 2 to 5') + ', at most 80 in all');
         // the three ways to make a rope: which number stays for later (0, 1 or 2)
         var pack = q.map(function (v) { return n / v; }), easy = [0, 1, 2].sort(function (a, b) { return (pack[b] % 10 === 0) - (pack[a] % 10 === 0) || (pack[b] % 5 === 0) - (pack[a] % 5 === 0) || q[a] - q[b]; })[0];
-        return { q: q, ans: n, pack: pack, easy: easy, twins: !!twins, T: twins ? q[0] : 1, F: twins ? q[1] : q[0], W: twins ? q[2] : q[1], N: twins ? 1 : q[2], trap: q[0] * q[1] + q[2], sort: 'any' };
+        return { q: q, ans: n, pack: pack, easy: easy, twins: !!twins, T: twins ? q[0] : 1, F: twins ? q[1] : q[0], W: twins ? q[2] : q[1], N: twins ? 1 : q[2], trap: q[0] * q[1] + q[2], done: !!o.done, sort: o.done ? 'done' : 'any' };
       },
-      data: function () { return { m: -1, k: 0, o: 0, n: 0 }; }, height: 122, action: 'Swim!',
-      say: function () { return 'Sweep over some windows to tie a rope of rings. Then throw in enough ropes.'; },
+      data: function (r) { return r.done ? { m: 2, k: 1, o: r.q[2], n: r.trap } : { m: -1, k: 0, o: 0, n: 0 }; }, height: 122, action: 'Swim!',
+      say: function (r) { return r.done ? 'Tap a ring in the water to take it out. Then throw in what is missing.' : 'Sweep over some windows to tie a rope of rings. Then throw in enough ropes.'; },
       ask: function (r) { return r.twins ? r.q[0] + ' towers, ' + r.q[1] + ' floors each, ' + r.q[2] + ' windows on a floor. A ring for all!' : r.q[0] + ' floors, ' + r.q[1] + ' windows on each, ' + r.q[2] + ' friends in every window. A ring for all!'; },
       win: function (r) { var e = r.easy; return r.q.join(' × ') + ' = ' + r.ans + '. ' + r.q[e] + ' ropes of ' + r.pack[e] + ' is one way to see it.'; },
       why: function (r) { return 'The last number means more whole ropes, not just a few more rings.'; },
       tell: function (r, d) { if (KIND.swim.trap(r, d)) return '× ' + r.q[d.m] + ' means ' + r.q[d.m] + ' whole ropes of ' + r.pack[d.m] + ', not ' + r.q[d.m] + ' more rings.'; if (d.m < 0) return null; return d.n < r.ans ? 'Too few rings. How many groups like your rope live there?' : 'Too many rings. How many groups like your rope live there?'; },
       how: function (r) { return ['Sweep over windows. That ties a rope of rings.', { at: 1, say: 'One rope is for that many friends.' }, { at: 2, say: 'Throw in ropes until everybody has a ring.' }]; },
       lesson: function (r) { var e = r.easy, w = r.q.filter(function (v, i) { return i !== e; }), l = [], i; for (i = 1; i <= r.q[e]; i++) l.push(i * r.pack[e]); return ['Take two numbers first: ' + w[0] + ' × ' + w[1] + ' = ' + r.pack[e] + '. That is one rope.', { at: 1, say: 'The other number is ' + r.q[e] + '. So we need ' + r.q[e] + ' whole ropes.' }, { at: 1 + r.q[e], say: l.join(', ') + '. Everybody has a ring!' }]; },
-      steps: function (r, slip) { return slip ? [{ tap: 'way2' }, { tap: 'rope' }, { tap: 'ring', times: r.q[2] }] : [{ tap: 'way' + r.easy }, { tap: 'rope', times: r.q[r.easy] }]; },
+      steps: function (r, slip) { return r.done ? (slip ? [{ tap: 'lessring' }, { tap: 'ring' }] : [{ tap: 'lessring', times: r.q[2] }, { tap: 'rope', times: r.q[2] - 1 }]) : slip ? [{ tap: 'way2' }, { tap: 'rope' }, { tap: 'ring', times: r.q[2] }] : [{ tap: 'way' + r.easy }, { tap: 'rope', times: r.q[r.easy] }]; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.m >= 0 && d.n === r.pack[d.m] + r.q[d.m]; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) { return swim(X, V); }
     }
@@ -189,8 +190,10 @@
       if (r.twins) return D.rect(tx(0) - 0.800, BY - F * ch - 0.600, W * cw + 1.600, F * ch + 0.600, 'rgba(255,242,122,.38)', 2, s); return all.filter(function (v) { return v[2] === 0; }).map(function (v) { var p = place(v); return D.circ(p[0], p[1], z * 0.620, 'rgba(255,242,122,.6)', s); }).join('');
     };
     var arrows = function (show) { [0, 1, 2].forEach(function (m) { var sp = st.sprites['way' + m]; if (sp && X.step() === 2) { if (show) sp.show(); else sp.hide(); } }); };
+    // the two hot places for keyboards follow the ropes and the loose rings
+    var follow = function () { [['lessrope', 0], ['lessring', d.k]].forEach(function (q) { var sp = st.sprites[q[0]], y = rowY(q[1]); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(33, y, { jump: true }); }); };
     var paint = function () {
-      if (X.step() < 2) { V.set(pals(X) + P.water(0, 92, 100, 40, SKIES[time].sea[0])); return; }
+      follow(); if (X.step() < 2) { V.set(pals(X) + P.water(0, 92, 100, 40, SKIES[time].sea[0])); return; }
       var s = pals(X), t, i, k, out = ph !== 'set', won = X.won(), order = d.m >= 0 ? line(d.m) : line(0), has = {}, m = hover >= 0 ? hover : d.m, over = out ? Math.max(0, d.n - r.ans) : 0; arrows(!won); if (out) order.slice(0, served).forEach(function (v) { has[v.join()] = true; });
       s += '<g transform="rotate(' + f2(tilt) + ' 50 ' + BY + ') translate(0 ' + f2(sink) + ')">';
       for (t = 0; t < T; t++) s += P.at(tx(t), BY, 1, tower(F, W, cw, ch, { mood: mood, hat: t < T - 1 ? '' : X.pick(), color: C[t % 3] }));

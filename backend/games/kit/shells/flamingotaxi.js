@@ -3,6 +3,7 @@
      kind: 'line', first: '3 × 8', op: '− 6', letter: 'c'      a story of two steps. Hang the signs in a row: 3 × 8 − 6 = c. Also on the shelf: = 24, + 6.
                                                  first is a + b, a − b, a × b or a ÷ b, op is + or − a number, every number up to 60.
                                                  The trap makes itself: 3 × 8 = 24 − 6 = c, where a 24 and an 18 carry the same poles
+       done: true                                somebody else hung 3 × 8 = 24 − 6 = c already. The child takes signs back and mends it (say who in the ask)
      kind: 'about', sum: '198 + 305', easy: '200 + 300', about: 500, step: 100, max: 1000, claims: [803, 503, 500]     pull the flamingo up to an easy guess, then seat
                                                  a frog in every taxi that will only wobble (near the guess, within half a step). At least one claim is near but not
                                                  the guess itself. The trap makes itself: only the claim that is the guess, digit for digit, gets a frog
@@ -47,13 +48,13 @@
   // -------------------------------------------------------------------- 3 × 8 − 6 = c, not 3 × 8 = 24 − 6 = c
   KIND.line = {
     read: function (r, o, no) { if (!/^\d+ [+−×÷] \d+$/.test(o.first || '') || !/^[+−] \d+$/.test(o.op || '') || !/^[a-z]$/.test(o.letter || '')) no('needs `first` like "3 × 8", `op` like "− 6" and a one-letter `letter`'); r.first = o.first; r.op = o.op; r.letter = o.letter; r.mid = work(o.first); r.ans = work(o.first + ' ' + o.op); r.flip = (o.op.charAt(0) === '−' ? '+' : '−') + o.op.slice(1); if (!int(r.mid, 2, 60) || !int(r.ans, 2, 60)) no('needs whole numbers from 2 to 60 at every step'); if (!o.ask) no('needs an `ask` that tells the story');
-      r.signs = { first: r.first, op: r.op, flip: r.flip, mid: '= ' + r.mid, end: '= ' + r.letter }; r.shelf = K.mix(['first', 'op', 'flip', 'mid', 'end'], r.first + r.op); if (r.shelf[0] === 'first') r.shelf.push(r.shelf.shift()); r.full = r.first + ' ' + r.op + ' = ' + r.letter; },
-    data: function () { return { line: [] }; }, say: 'Pull the signs into one line for the whole story. Then they walk!', ask: function () { return ''; }, action: 'Taxi, walk!',
+      r.signs = { first: r.first, op: r.op, flip: r.flip, mid: '= ' + r.mid, end: '= ' + r.letter }; r.shelf = K.mix(['first', 'op', 'flip', 'mid', 'end'], r.first + r.op); if (r.shelf[0] === 'first') r.shelf.push(r.shelf.shift()); r.full = r.first + ' ' + r.op + ' = ' + r.letter; r.done = !!o.done; },
+    data: function (r) { return { line: r.done ? ['first', 'mid', 'op', 'end'] : [] }; }, say: function (r) { return r.done ? 'Take signs back with ↩. Then hang one line for the whole story.' : 'Pull the signs into one line for the whole story. Then they walk!'; }, ask: function () { return ''; }, action: 'Taxi, walk!',
     win: function (r) { return r.full + '. Both sides are ' + r.ans + '.'; }, why: function (r) { return r.first + ' is ' + r.mid + ', but ' + r.mid + ' ' + r.op + ' is ' + r.ans + '. An = needs the same on both sides!'; },
     tell: function (r, d) { var t = d.line.join(); if (t === 'first,mid,op,end') return null; if (t.indexOf('flip') >= 0) return 'Read the story again. Do they get more, or fewer?'; if (t === 'first,end') return r.letter + ' is what the story asks at the very end. One part is still on the shelf.'; return 'Leave out the = ' + r.mid + '. One line, one = sign.'; },
     how: function () { return ['Hang what happens first. Then what happens next.', { at: 2, say: 'The = comes only once, before the letter.' }]; },
     lesson: function (r) { return ['First: ' + r.first + '. Do not work it out yet.', { at: 1, say: 'The story goes on: ' + r.op + '. It hangs on the same side.' }, { at: 2, say: 'Now =, and the letter. Both sides are ' + r.ans + '.' }]; },
-    steps: function (r, slip) { return (slip ? ['first', 'mid', 'op', 'end'] : ['first', 'op', 'end']).map(function (k) { return { drag: 's_' + k, to: 'lagoon' }; }); },
+    steps: function (r, slip) { if (r.done) return [{ tap: 'undo', times: slip ? 1 : 3 }].concat((slip ? ['end'] : ['op', 'end']).map(function (k) { return { drag: 's_' + k, to: 'lagoon' }; })); return (slip ? ['first', 'mid', 'op', 'end'] : ['first', 'op', 'end']).map(function (k) { return { drag: 's_' + k, to: 'lagoon' }; }); },
     check: function (r, d) { return d.line.join() === 'first,op,end'; }, trap: function (r, d) { return d.line.join() === 'first,mid,op,end'; }, ready: function (r, d) { return d.line.length > 1 && d.line[d.line.length - 1] === 'end'; }
   };
   // the sides between the = signs: what is written there and how much it is
@@ -77,7 +78,7 @@
       picks: ['🍜', '🥣', '🍝', '🍲', '🍵', '🍦'], pickKey: 'soups', pickLabel: 'The king eats this on the way', lines: ['What does the king eat on the way?', 'Get up, birds! Tap 3 times.'], intro: 'Pick lunch for the Frog King. Then wake the flamingos!', pickY: 106,
       host: '🦩', hostLabel: 'The driver', emoji: '🦩', done: 'The king arrived, and the soup is still warm!', last: 'Last ride. You can do it!', askSize: 4, cheerAt: [50, 34],
       read: function (o, nm) { var no = function (t) { fail('flamingotaxi', nm + ' ' + t); }, r = { kind: o.kind }; if (!KIND[o.kind]) no('needs `kind`: line or about'); KIND[o.kind].read(r, o, no); return r; },
-      like: function (r) { return r.kind; }, height: function (G) { return G.r.kind === 'line' ? 126 : 121; }, data: function (G) { return KIND[G.r.kind].data(G.r); },
+      like: function (r) { return r.kind + (r.done ? ' done' : ''); }, height: function (G) { return G.r.kind === 'line' ? 126 : 121; }, data: function (G) { return KIND[G.r.kind].data(G.r); },
       say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), how: of('how'), lesson: of('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); }, steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
@@ -105,6 +106,7 @@
     st.zone({ id: 'lagoon', x: 2, y: 32, w: 96, h: 68, look: 'ghost', layout: 'free', label: 'The lagoon', showLabel: false, onDrop: function (q) { q.home(); X.act(hang(q.value))(q); } });
     // the shelf: wooden signs in two rows
     var W = { first: 30, op: 21, flip: 21, mid: 24, end: 21 }, rows = [r.shelf.slice(0, 3), r.shelf.slice(3)]; rows.forEach(function (row, j) { var tot = row.reduce(function (a, k) { return a + W[k] + 3; }, -3), x = (j ? 57 : 50) - tot / 2; row.forEach(function (k) { var eq = k === 'mid' || k === 'end'; home[k] = [x + W[k] / 2, j ? 119 : 107]; sp[k] = X.g(st.sprite({ id: 's_' + k, html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border-radius:2cqw;background:linear-gradient(' + (eq ? '#ffe27a,#f5b52e' : '#f3cf9a,#d29a5c') + ');border:.5cqw solid ' + (eq ? '#a8700e' : '#8a5a2e') + ';box-shadow:0 .9cqw 0 ' + (eq ? '#a8700e' : '#8a5a2e') + ';font:700 5.6cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + r.signs[k] + '</div>', w: W[k], h: 10.500, x: home[k][0], y: home[k][1], z: 14, drag: true, value: k, kind: 'sign', label: r.signs[k], tap: X.act(hang(k)) })); x += W[k] + 3; }); });
+    K.touch(st, { x: 1, y: 90, w: 98, h: 11.5, z: 12, on: function () { return X.started() && !X.won() && d.line.length > 0; }, tap: 'undo' });   // a tap on the line takes the last sign down again
     X.key('undo', '↩', 9, 13, false, 'Take the last sign back', function () { tidy(); if (!d.line.length) { sound('no'); return; } d.line = d.line.slice(0, -1); d.moved = d.line.length > 0; sound('tick'); }, 5, 119, 10.500);
     function X_(i, n) { return n === 1 ? 24 : n === 2 ? [24, 76][i] : [15, 50, 85][i]; }
     function paint() {

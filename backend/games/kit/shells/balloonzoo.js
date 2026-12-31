@@ -2,11 +2,14 @@
    Every animal is made of balloons, and a pump makes it bigger or smaller. The child gets the zoo ready BEFORE the pump runs. Then: pop, or it fits.
      roof: [5, 4]                 the animal is 4 puffs tall, times 5/4. Slide the roof to where it will just fit.       trap: any roof lower than now
      snake: 20, by: [3, 2]        a snake 20 long, times 3/2. Slide the hoop to where its nose will be: 30.              trap: any place shorter than 20
+                                  by: [3, 5] works too: he gets shorter, 12. Mix both, so that "always longer" does not win.  trap: any place longer than 20
      parade: [[3, 5], [4, 4], [5, 4]], trap: [0, 2, 1]     all the same size now. Lead them to the gates, small to big. trap: one that grows stands before the 4/4 one
    Times a part (what stays, not what goes):
      dog: 10, by: [1, 5]          a long balloon dog of 10 puffs. Let air out until it is 1/5 times as long: 2.           trap: 8, 1/5 let out
      bunch: 12, by: [1, 3]        12 balloons lift the mouse. Let go until 1/3 times as many are there: 4.               trap: 8
      tall: 9, by: [1, 3]          an elephant 9 feet tall. Press it down to 1/3 times as tall: 3.                        trap: 6
+     dog or tall with done: true  somebody else let the air out and took 1/4 AWAY. The child mends it. Tell who in the ask.
+   dog up to 14, bunch and tall up to 24.
    Round keys: the ones above; teach, ask, why, win, say, hint or hints, tag. dog, bunch and tall need a fraction under 1 that is not 1/2.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), treats (six emoji), sky ('day' or 'evening'), rounds (3 to 6). */
 (function () {
@@ -74,7 +77,7 @@
         draw: function () {
           var s = party(X), done = X.won(), i, ry = top(d.h), help = X.teach >= 2 || X.help || done, popped = shown === 2 && d.h < r.a, n = done || (shown === 2 && !popped) ? r.a : shown === 1 ? Math.min(r.a, Math.max(d.h, 1)) : r.b, x0 = x - 21, x1 = x + 21;
           s += D.rect(x0, ry, 42, base - ry, 'rgba(255,250,235,.75)') + D.rect(x0 - 1.500, ry - 1, 3, base - ry + 1, '#d9483b', 1) + D.rect(x1 - 1.500, ry - 1, 3, base - ry + 1, '#d9483b', 1) + D.rect(x0 - 4, base, 50, 2.600, '#b9763f', 1);
-          for (i = 1; i <= r.N; i++) s += D.line(x1 + 2, top(i), x1 + 5, top(i), '#fff', 0.8) + (help && i !== d.h ? D.rect(x1 + 5.500, top(i) - 3, 6.500, 6.200, 'rgba(255,253,244,.85)', 1) + D.frac(x1 + 8.700, top(i) - 0.300, i, r.b, 2.700, i === r.b ? '#e8385a' : INK) : '');
+          for (i = 1; i <= r.N; i++) s += D.line(x1 + 2, top(i), x1 + 5, top(i), '#fff', 0.8) + ((help && i <= r.b || X.help || done || X.demo) && i !== d.h ? D.rect(x1 + 5.500, top(i) - 3, 6.500, 6.200, 'rgba(255,253,244,.85)', 1) + D.frac(x1 + 8.700, top(i) - 0.300, i, r.b, 2.700, i === r.b ? '#e8385a' : INK) : '');
           if (!popped) s += tower(x, base, n, shown === 1 && d.h < r.b ? h * d.h / Math.max(1, n) : h, { c: B[1], ears: B[2], mood: done ? 'yay' : shown ? 'wow' : '', from: n > r.b ? r.b : null }); else for (i = 0; i < 6; i++) s += D.oval(x - 14 + i * 5.600, base - 1.500 - (i % 2) * 2, 2.800, 1.100, B[1], 'transform="rotate(' + (i * 37 - 60) + ' ' + (x - 14 + i * 5.600) + ' ' + (base - 2) + ')"');
           if (!done && !shown) s += D.line(x0 - 6, top(r.b), x1 + 5, top(r.b), '#e8385a', 0.7, 'stroke-dasharray="1.600 1.200"') + D.rect(x0 - 13, top(r.b) - 3, 10, 6, '#e8385a', 1.500) + K.txt(x0 - 8, top(r.b) + 1.400, 'now', 3.900, '#fff');
           // the roof: a striped awning with a hedgehog asleep under it
@@ -92,17 +95,17 @@
   };
   // -------------------------------------------------------------- a snake and a hoop
   MODES.snake = {
-    read: function (o, no) { var q = o.by, n = o.snake; if (!isF(q) || q[0] <= q[1] || !whole(n, 4, 100) || n % q[1]) no('needs `snake`, a length that shares out in the bottom number of `by`, and `by` over 1'); return { kind: 'snake', n: n, a: q[0], b: q[1], one: n / q[1], ans: n * q[0] / q[1], N: q[0] + 2, t: Math.max(1, 2 * q[1] - q[0]) }; },
+    read: function (o, no) { var q = o.by, n = o.snake; if (!isF(q) || q[0] === q[1] || !whole(n, 4, 100) || n % q[1]) no('needs `snake`, a length that shares out in the bottom number of `by`, and `by` over or under 1'); return { kind: 'snake', n: n, a: q[0], b: q[1], up: q[0] > q[1], one: n / q[1], ans: n * q[0] / q[1], N: Math.max(q[0], q[1] + (q[0] < q[1] ? 2 : 0)) + 2, t: Math.max(1, 2 * q[1] - q[0]) }; },
     data: function (r) { return { h: r.b }; },
     say: function () { return 'Slide the hoop to where the nose will be. Then the pump runs!'; },
     ask: function (r) { return 'Sid is ' + r.n + ' long. The pump says ×\u00a0' + frac(r.a, r.b) + '. Where will his nose be?'; }, action: function () { return 'Start the pump!'; },
-    win: function (r) { return frac(r.a, r.b) + ' × ' + r.n + ' = ' + r.ans + '. Times more than 1 makes it longer.'; },
-    why: function (r) { return frac(r.a, r.b) + ' is more than 1 whole snake. So Sid gets longer than ' + r.n + '.'; },
-    tell: function (r, d) { return d.h < r.b ? null : 'Longer, yes. ' + frac(1, r.b) + ' of ' + r.n + ' is ' + r.one + '. Take ' + r.a + ' of those.'; },
+    win: function (r) { return frac(r.a, r.b) + ' × ' + r.n + ' = ' + r.ans + '. Times ' + (r.up ? 'more than 1 makes it longer.' : 'less than 1 makes it shorter.'); },
+    why: function (r) { return frac(r.a, r.b) + ' is ' + (r.up ? 'more' : 'less') + ' than 1 whole snake. So Sid gets ' + (r.up ? 'longer' : 'shorter') + ' than ' + r.n + '.'; },
+    tell: function (r, d) { return (r.up ? d.h < r.b : d.h > r.b) ? null : (r.up ? 'Longer, yes. ' : 'Shorter, yes. ') + frac(1, r.b) + ' of ' + r.n + ' is ' + r.one + '. Take ' + r.a + ' of those.'; },
     how: function (r) { return ['Sid is ' + r.n + ' now. That is ' + frac(r.b, r.b) + '.', 'Is ' + frac(r.a, r.b) + ' longer or shorter? Slide the hoop there.']; },
-    lesson: function (r) { return [r.b + ' parts make Sid. Each part is ' + r.one + ' long.', frac(r.a, r.b) + ' means ' + r.a + ' of those parts.', { at: r.a - r.b, say: 'More than ' + r.b + ' parts, so longer: ' + r.ans + '!' }]; },
+    lesson: function (r) { return [r.b + ' parts make Sid. Each part is ' + r.one + ' long.', frac(r.a, r.b) + ' means ' + r.a + ' of those parts.', { at: Math.abs(r.a - r.b), say: (r.up ? 'More' : 'Less') + ' than ' + r.b + ' parts, so ' + (r.up ? 'longer' : 'shorter') + ': ' + r.ans + '!' }]; },
     steps: function (r, slip) { var v = (slip ? r.t : r.a) - r.b; return [{ tap: v > 0 ? 'on' : 'back', times: Math.abs(v) }]; },
-    check: function (r, d) { return d.h === r.a; }, trap: function (r, d) { return d.h < r.b; }, ready: function (r, d) { return d.h !== r.b; },
+    check: function (r, d) { return d.h === r.a; }, trap: function (r, d) { return r.up ? d.h < r.b : d.h > r.b; }, ready: function (r, d) { return d.h !== r.b; },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, x0 = 6, u = 86 / r.N, Y = 74, shown = 0, set = function (v) { if (v < 1 || v > r.N) { sound('no'); return; } if (shown) X.wave += 1; shown = 0; d.h = v; d.moved = true; sound('tick'); };
       X.key('back', '◀ hoop', 28, 38, false, 'Hoop to the left', function () { set(d.h - 1); }, 4.800, 111, 11); X.key('on', 'hoop ▶', 72, 38, false, 'Hoop to the right', function () { set(d.h + 1); }, 4.800, 111, 11);
@@ -160,12 +163,15 @@
     }
   };
   // -------------------------------------------------------------- times a part: what is still there, not what goes
-  var part = function (o, n, no, top) { var q = o.by, a = isF(q) ? n * q[0] / q[1] : 0; if (!isF(q) || q[0] >= q[1] || !whole(n, 3, top) || a % 1 || a * 2 === n) no('needs a whole number up to ' + top + ' and `by`, a fraction under 1 (not a half) that gives a whole number'); return { n: n, a: q[0], b: q[1], ans: a, t: n - a, one: n / q[1] }; };
-  var whyPart = function (r) { return 'You let ' + frac(r.a, r.b) + ' go. Times ' + frac(r.a, r.b) + ' means ' + frac(r.a, r.b) + ' is what stays.'; };
-  var lessonPart = function (thing) { return function (r) { return [r.n + ' ' + thing + ' in ' + r.b + ' equal parts: ' + r.one + ' in each part.', 'Times ' + frac(r.a, r.b) + ' keeps ' + (r.a === 1 ? 'just 1 part' : r.a + ' parts') + '. The rest goes.', { at: r.n - r.ans, say: r.ans + ' stay. Less than ' + r.n + ', because ' + frac(r.a, r.b) + ' is under 1.' }]; }; };
-  var signs = function (r) { return { check: function (q, d) { return d.n === q.ans; }, trap: function (q, d) { return d.n === q.t; }, ready: function (q, d) { return d.n !== q.n; }, data: function (q) { return { n: q.n }; } }; }, mixin = function (m) { var b = signs(), k; for (k in b) if (!m[k]) m[k] = b[k]; return m; };
+  var part = function (o, n, no, top) { if (o.done && o.bunch) no('uses `done` with dog or tall'); var q = o.by, a = isF(q) ? n * q[0] / q[1] : 0; if (!isF(q) || q[0] >= q[1] || !whole(n, 3, top) || a % 1 || a * 2 === n) no('needs a whole number up to ' + top + ' and `by`, a fraction under 1 (not a half) that gives a whole number'); return { n: n, a: q[0], b: q[1], ans: a, t: n - a, from: o.done ? n - a : n, one: n / q[1] }; };
+  var whyPart = function (r) { return (r.from < r.n ? 'They let ' : 'You let ') + frac(r.a, r.b) + ' go. Times ' + frac(r.a, r.b) + ' means ' + frac(r.a, r.b) + ' is what stays.'; };
+  var lessonPart = function (thing) { return function (r) { return [r.n + ' ' + thing + ' in ' + r.b + ' equal parts: ' + r.one + ' in each part.', 'Times ' + frac(r.a, r.b) + ' keeps ' + (r.a === 1 ? 'just 1 part' : r.a + ' parts') + '. The rest goes.', { at: r.from - r.ans, say: r.ans + ' stay. Less than ' + r.n + ', because ' + frac(r.a, r.b) + ' is under 1.' }]; }; };
+  var signs = function (r) { return { check: function (q, d) { return d.n === q.ans; }, trap: function (q, d) { return d.n === q.t; }, ready: function (q, d) { return q.from < q.n || d.n !== q.n; }, data: function (q) { return { n: q.from }; } }; }, mixin = function (m) { var b = signs(), k; for (k in b) if (!m[k]) m[k] = b[k]; return m; };
   var win = function (r) { return frac(r.a, r.b) + ' × ' + r.n + ' = ' + r.ans + '. Only ' + frac(r.a, r.b) + ' of it is still there.'; };
   var tellPart = function (r, d) { return d.n === r.t || d.n === r.ans ? null : d.n > r.ans ? 'Still more than ' + frac(r.a, r.b) + ' of ' + r.n + '. One part of ' + r.b + ' is ' + r.one + '.' : 'Now it is less than ' + frac(r.a, r.b) + ' of ' + r.n + '. One part of ' + r.b + ' is ' + r.one + '.'; };
+
+  // the taps. When somebody already took the part away, leaving it like that is the slip: one out, one in
+  var mend = function (r, slip, out, back) { return slip && r.from === r.t ? [{ tap: out }, { tap: back }] : [{ tap: out, times: r.from - (slip ? r.t : r.ans) }]; };
 
   // a long balloon dog. The air goes out at the tail
   MODES.dog = mixin({
@@ -173,7 +179,7 @@
     say: function () { return 'Push the tail in to let the air out. Then the dog tries its new bed!'; },
     ask: function (r) { return 'This dog is ' + r.n + ' puffs long. Make it ' + frac(r.a, r.b) + ' times as long.'; }, action: function () { return 'Into bed!'; }, win: win, why: whyPart, tell: tellPart, lesson: lessonPart('puffs'),
     how: function (r) { return ['Push the tail. Every time, one puff of air goes out.', 'Stop when only ' + frac(r.a, r.b) + ' of the dog is there.']; },
-    steps: function (r, slip) { return [{ tap: 'out', times: r.n - (slip ? r.t : r.ans) }]; },
+    steps: function (r, slip) { return mend(r, slip, 'out', 'in'); },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, x1 = 88, u = 78 / r.n, Y = 63, Y0 = 41, shown = false, set = function (v) { if (v < 1 || v > r.n) { sound('no'); return; } if (shown) X.wave += 1; shown = false; if (v < d.n) fx.boom(st, 'smoke', x1 - v * u - 3, Y, { n: 6, size: 0.5 }); sound(v < d.n ? 'air' : 'pop'); d.n = v; d.moved = true; };
       X.key('out', 'air out', 28, 38, X.teach > 0, 'Let one puff of air out', function () { set(d.n - 1); }, 4.800, 111, 11); X.key('in', 'pump', 72, 38, false, 'Pump one puff back in', function () { set(d.n + 1); }, 4.800, 111, 11);
@@ -197,15 +203,17 @@
   });
   // balloons that lift a mouse to its window
   MODES.bunch = mixin({
-    read: function (o, no) { var r = part(o, o.bunch, no, 20); r.kind = 'bunch'; return r; },
-    say: function () { return 'Tap balloons to let them fly away. Keep just enough for the mouse!'; },
+    read: function (o, no) { var r = part(o, o.bunch, no, 24); r.kind = 'bunch'; return r; },
+    say: function () { return 'Tap or swipe balloons, and they fly away. Keep just enough for the mouse!'; },
     ask: function (r) { return 'Milo holds ' + r.n + ' balloons. He needs ' + frac(r.a, r.b) + ' times as many.'; }, action: function () { return 'Lift off!'; }, win: win, why: whyPart, tell: tellPart, lesson: lessonPart('balloons'),
-    how: function (r) { return ['Tap a balloon, and it flies away.', 'Stop when only ' + frac(r.a, r.b) + ' of them are there.']; },
+    how: function (r) { return ['Tap a balloon or swipe over a few, and they fly away.', 'Stop when only ' + frac(r.a, r.b) + ' of them are there.']; },
     steps: function (r, slip) { var o = [], i, k = r.n - (slip ? r.t : r.ans); for (i = 0; i < k; i++) o.push({ tap: 'p' + (r.n - 1 - i) }); return o; },
     data: function (r) { return { n: r.n, off: [] }; },
     scene: function (X, V) {
-      var r = X.r, d = X.d, st = X.stage, cols = r.n > 15 ? 7 : 6, rows = Math.ceil(r.n / cols), shown = false, rise = 0, at = function (i) { var row = Math.floor(i / cols), n = Math.min(cols, r.n - row * cols); return [50 + (i % cols - (n - 1) / 2) * (cols === 7 ? 12.400 : 13.600), 39 + row * 12.600 + (i % cols % 2 ? 1 : -0.6)]; }, help = function () { return X.teach >= 1 || X.help; }, hue = function (i) { return help() || X.won() ? HUES[Math.floor(i / r.one) % 7] : '#ff5d73'; };
+      var r = X.r, d = X.d, st = X.stage, cols = r.n > 21 ? 8 : r.n > 15 ? 7 : 6, rows = Math.ceil(r.n / cols), shown = false, rise = 0, at = function (i) { var row = Math.floor(i / cols), n = Math.min(cols, r.n - row * cols); return [50 + (i % cols - (n - 1) / 2) * [13.600, 12.400, 11.700][cols - 6], 39 + row * 12.600 + (i % cols % 2 ? 1 : -0.6)]; }, help = function () { return X.teach >= 1 || X.help; }, hue = function (i) { return help() || X.won() ? HUES[Math.floor(i / r.one) % 7] : '#ff5d73'; };
       var i; for (i = 0; i < r.n; i++) (function (i) { var p = at(i); K.hot(X, 'p' + i, p[0], p[1], 11, 11.500, 'Balloon ' + (i + 1), function () { if (d.off.indexOf(i) >= 0) return; if (d.n <= 1) { sound('no'); X.say('Milo needs at least one!'); return; } if (shown) X.wave += 1; shown = false; rise = 0; d.off.push(i); d.n = r.n - d.off.length; d.moved = true; sound('pop'); fx.fly(st, '', p, [p[0] + (i % 2 ? 9 : -9), -8], { html: '<svg viewBox="-8 -9 16 18" style="width:100%">' + puff(0, 0, 5.500, 6.500, hue(i)) + '</svg>', size: 13, ms: 900, high: 0 }); if (help()) fx.note(st, 50, 92, d.n, '#ffffff'); }); })(i);
+      // a finger that swipes over the balloons lets every one go that it meets
+      K.touch(st, { x: 1, y: 31, w: 98, h: rows * 12.600 + 3, z: 12, on: live(X), value: function () { return -1; }, want: function (x, y) { for (var j = 0; j < r.n; j++) { var p = at(j); if (d.off.indexOf(j) < 0 && Math.abs(p[0] - x) < 5.600 && Math.abs(p[1] - y) < 6.200) return j; } return NaN; }, set: function (j) { var sp = st.sprites['p' + j]; if (sp) sp.el.click(); } });
       X.key('back', 'one back', 78, 36, false, 'Get one balloon back', function () { if (!d.off.length) { sound('no'); return; } if (shown) X.wave += 1; shown = false; rise = 0; d.off.pop(); d.n = r.n - d.off.length; d.moved = d.off.length > 0; sound('tick'); }, 4.600, 111, 11);
       return {
         draw: function () {
@@ -224,11 +232,11 @@
   });
   // an elephant that gets small when you press it down
   MODES.tall = mixin({
-    read: function (o, no) { var r = part(o, o.tall, no, 16); r.kind = 'tall'; return r; },
+    read: function (o, no) { var r = part(o, o.tall, no, 24); r.kind = 'tall'; return r; },
     say: function () { return 'Press the elephant down until it is the right height. Then open the door!'; },
     ask: function (r) { return 'Ella is ' + r.n + ' feet tall. Make her ' + frac(r.a, r.b) + ' times as tall.'; }, action: function () { return 'Open the door!'; }, win: win, why: whyPart, tell: tellPart, lesson: lessonPart('feet'),
     how: function (r) { return ['Pull down to press the air out.', 'Stop when Ella is ' + frac(r.a, r.b) + ' times as tall as before.']; },
-    steps: function (r, slip) { return [{ tap: 'less', times: r.n - (slip ? r.t : r.ans) }]; },
+    steps: function (r, slip) { return mend(r, slip, 'less', 'more'); },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, base = 99, u = 66 / r.n, shown = false, y = function (v) { return base - v * u; }, set = function (v) { if (v < 1 || v > r.n) { sound('no'); return; } if (shown) X.wave += 1; shown = false; if (v < d.n) fx.boom(st, 'smoke', 40, y(v), { n: 5, size: 0.5 }); sound(v < d.n ? 'air' : 'pop'); d.n = v; d.moved = true; };
       X.key('less', '▼ press', 28, 38, X.teach > 0, 'Press her down one foot', function () { set(d.n - 1); }, 4.800, 111, 11); X.key('more', '▲ pump', 72, 38, false, 'Pump her up one foot', function () { set(d.n + 1); }, 4.800, 111, 11);
@@ -238,9 +246,9 @@
           var s = party(X), done = X.won(), go = done || shown, help = X.teach >= 1 || X.help || done, i, H = d.n * u, k = H / 20, dh = r.ans * u, wide = Math.min(k, 2.100);
           // the ruler, in equal parts while there is help
           s += D.rect(3, y(r.n) - 1, 8.500, r.n * u + 1, '#fff3d0', 1, 'stroke="#b9763f" stroke-width=".6"'); for (i = 0; i <= r.n; i++) { if (help && i < r.n && i % r.one === 0) s += D.rect(11.800, y(i + r.one) + 0.4, 2.400, r.one * u - 0.8, HUES[(i / r.one) % 7], 0.6); s += D.line(8.500, y(i), 11.500, y(i), '#8a5a34', 0.5); if (i && (r.n <= 12 || i % 2 === 0)) s += K.txt(5.800, y(i) + 1.400, i, 3.500, INK); }
-          s += D.line(12, y(r.n), 66, y(r.n), '#e8385a', 0.7, 'stroke-dasharray="1.600 1.200"') + D.rect(15, y(r.n) - 3, 19, 6, '#e8385a', 1.500) + K.txt(24.500, y(r.n) + 1.400, 'she was ' + r.n, 3.500, '#fff'); s += timesTag(88, 40, 0.95, r.a, r.b);
+          s += D.line(12, y(r.n), 66, y(r.n), '#e8385a', 0.7, 'stroke-dasharray="1.600 1.200"') + D.rect(15, y(r.n) - 3, 19, 6, '#e8385a', 1.500) + K.txt(24.500, y(r.n) + 1.400, 'she was ' + r.n, 3.500, '#fff');
           // her new house. The door is closed until she tries it
-          s += D.rect(72, base - Math.max(dh + 8, 30), 27, Math.max(dh + 8, 30), '#cfe9ff', 1.500, 'stroke="#5a8ab0" stroke-width=".8"') + D.poly([[69, base - Math.max(dh + 8, 30)], [85.500, base - Math.max(dh + 8, 30) - 11], [102, base - Math.max(dh + 8, 30)]], '#4b7fd0'); if (go) s += D.path('M76 ' + base + 'v' + -(dh - 3) + 'q0 -3 3 -3h13q3 0 3 3v' + (dh - 3) + 'z', '#22384a', 'stroke="#ffd23f" stroke-width="1"'); else s += D.rect(75, base - 24, 21, 24, '#8fb8dc', 1.500) + K.txt(85.500, base - 9, '?', 11, '#fff');
+          s += D.rect(72, base - 60, 27, 60, '#cfe9ff', 1.500, 'stroke="#5a8ab0" stroke-width=".8"') + D.poly([[69, base - 60], [85.500, base - 70], [102, base - 60]], '#4b7fd0') + (go ? '' : timesTag(85.500, 50, 0.95, r.a, r.b)); if (go) s += D.path('M76 ' + base + 'v' + -(dh - 3) + 'q0 -3 3 -3h13q3 0 3 3v' + (dh - 3) + 'z', '#22384a', 'stroke="#ffd23f" stroke-width="1"'); else s += D.rect(75, base - 24, 21, 24, '#8fb8dc', 1.500) + K.txt(85.500, base - 9, '?', 11, '#fff');
           if (go && !done && d.n > r.ans) s += D.line(13, y(r.ans), 76, y(r.ans), '#ffd23f', 0.8, 'stroke-dasharray="1.600 1.200"');
           s += P.at(done ? 58 : 39, base, 1, '<g transform="scale(' + wide.toFixed(3) + ' ' + k.toFixed(3) + ')">' + eleph(-1, 0, 1, '#b79cf5', done ? 'yay' : shown ? 'wow' : '') + '</g>'); if (!go && help) s += D.text(62, y(d.n) + (d.n === r.n ? 9 : -3), d.n + ' feet', 4.400, '#fff', 'middle', INK); V.set(s);
         },

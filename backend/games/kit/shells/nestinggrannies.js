@@ -2,6 +2,7 @@
    Grannies like nesting dolls: pop one open and smaller grannies hop out, always the same number. So × 3 is something that happens to EVERY granny.
      start: 2, times: 3, terms: 2       2 grannies in the attic. Pull out the tea table on every floor before they pop: 6 seats, then 18.
                                         The slip: + 3 instead of × 3, so 5 and 8 seats. The shell works it out itself. Who has no seat sits down on the mailman.
+     start: 5, times: 2, terms: 3, done: true    the cat laid the tables already, with + 2 on every floor. The child mends them (say who in the ask)
      table: 3, show: [2, 6], out: 12    an in and out table. 12 came out. How many went in?   Send 4 in on scooters.              slip: 36, three buses and six scooters, and the roof flies off
      table: 4, show: [3, 12], in: 8     8 go in. How many come out?      Get rides home for 32.              slip: 2, and thirty have no ride
      kind: 'both', table: 3, show: [2, 6], in: 6, out: 24     both lines are open. Touch a line to work on it.           slip: 24 × 3 for the second one
@@ -44,17 +45,17 @@
   S.shell.add('nestinggrannies', function (spec) {
     return K.build('nestinggrannies', spec, {
       picks: ['🧶', '🍪', '🥧', '🧣', '🍵', '🐈'], pickKey: 'gifts', pickLabel: 'Grannies always bring this', lines: ['What do the grannies bring?', 'Knock, knock! Tap her 3 times.'], intro: 'Pick what the grannies bring. Then see who is inside.', host: '👵', hostLabel: 'The first granny', emoji: '👵', done: 'Tea is ready! Everybody eats seconds.', last: 'Last tea of the day! You know the rule.', askSize: 4.2, cheerAt: [50, 45], height: 122, pickY: 108,
-      like: function (r) { return r.kind; },
+      like: function (r) { return r.kind + (r.done ? ' done' : ''); },
       read: function (o, name) {
         var no = function (t) { fail('nestinggrannies', name + ' ' + t); }, int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, r, i;
         if (o.table) {
           r = { kind: o.in && o.out ? 'both' : o.out ? 'out' : 'in', job: 'table', k: o.table, show: o.show, x: o.in || 0, y: o.out || 0 }; if (!int(r.k, 2, 5)) no('needs `table` from 2 to 5'); if (!Array.isArray(r.show) || r.show[0] * r.k !== r.show[1]) no('needs `show`, a finished line such as [2, ' + 2 * r.k + ']');
           if (!r.x && !r.y) no('needs `in` or `out`'); if (r.x && !int(r.x, 2, 12)) no('needs `in` from 2 to 12'); if (r.y && (!int(r.y, 4, 30) || r.y % r.k)) no('needs `out` up to 30, a multiple of the rule'); if (r.kind === 'in' && r.x % r.k) no('needs an `in` that is a multiple of the rule, or the slip is no whole number'); if (r.y * r.k > 99) no('has a slip over 99: choose a smaller `out`'); if (r.y === r.k * r.k || r.x === r.k * r.k) no('has the rule itself as an answer or a slip'); return r;
         }
-        r = { kind: 'floors', job: 'floors', s: o.start, k: o.times, n: o.terms || 3, ans: [], trap: [] }; if (!int(r.s, 1, 12) || !int(r.k, 2, 5) || !int(r.n, 2, 3)) no('needs `start`, `times` (2 to 5) and `terms` (2 or 3)');
+        r = { kind: 'floors', job: 'floors', done: !!o.done, s: o.start, k: o.times, n: o.terms || 3, ans: [], trap: [] }; if (!int(r.s, 1, 12) || !int(r.k, 2, 5) || !int(r.n, 2, 3)) no('needs `start`, `times` (2 to 5) and `terms` (2 or 3)');
         for (i = 0; i < r.n; i++) { r.ans.push((i ? r.ans[i - 1] : r.s) * r.k); r.trap.push((i ? r.trap[i - 1] : r.s) + r.k); } r.top = r.ans[r.n - 1]; if (r.top > 60) no('ends at ' + r.top + '. At most 60 seats'); if (r.ans[0] === r.trap[0]) no('starts with 2 × 2, where + 2 is just the same'); return r;
       },
-      data: function (G) { var r = G.r; return r.job === 'floors' ? { t: r.ans.map(function () { return 0; }), on: 0 } : { on: r.y ? 'y' : 'x', x: 0, y: 0 }; },
+      data: function (G) { var r = G.r; return r.job === 'floors' ? { t: r.done ? r.trap.slice() : r.ans.map(function () { return 0; }), on: 0 } : { on: r.y ? 'y' : 'x', x: 0, y: 0 }; },
       say: function (G) { return G.r.job === 'floors' ? 'Pull out every tea table. Then the grannies pop!' : 'A bus takes 10 grannies, a scooter takes 1. Send as many as you need.'; },
       ask: function (G) { var r = G.r; return r.job === 'floors' ? 'Start with ' + r.s + (r.s === 1 ? ' granny' : ' grannies') + '. Rule: × ' + r.k + '. How many seats on each floor?' : r.kind === 'out' ? r.y + ' grannies came out. How many went in?' : r.kind === 'in' ? r.x + ' grannies go in. How many come out?' : 'Rule: × ' + r.k + '. Fill in both empty places!'; },
       action: function (G) { return G.r.job === 'floors' ? 'Pop!' : 'Ring the bell'; },
@@ -71,13 +72,13 @@ if (r.y && d.y !== r.y / r.k) return d.y === r.y * r.k ? r.y + ' is the OUT numb
         return r.kind === 'in' ? ['In is before the pop.', 'So pop every one: ' + r.x + ' × ' + r.k + ' = ' + r.x * r.k + '.'] : ['Out is after the pop. Go backward!', 'Pack ' + r.k + ' into each: ' + r.y + ' ÷ ' + r.k + ' = ' + r.y / r.k + '.'].concat(r.x ? ['In still has to pop: ' + r.x + ' × ' + r.k + ' = ' + r.x * r.k + '.'] : []);
       },
       steps: function (G, slip) {
-        var r = G.r, out = []; if (r.job === 'floors') { (slip ? r.trap : r.ans).forEach(function (v, i) { out.push({ tap: 'floor' + (i + 1) }); if (v > 9) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); }); return out; }
+        var r = G.r, out = []; if (r.done) { if (slip) return [{ tap: 'one' }, { tap: 'one0' }]; r.ans.forEach(function (v, i) { var n = v - r.trap[i], a = Math.abs(n), m = n < 0 ? '0' : ''; if (!n) return; out.push({ tap: 'floor' + (i + 1) }); if (a > 9) out.push({ tap: 'ten' + m, times: Math.floor(a / 10) }); if (a % 10) out.push({ tap: 'one' + m, times: a % 10 }); }); return out; } if (r.job === 'floors') { (slip ? r.trap : r.ans).forEach(function (v, i) { out.push({ tap: 'floor' + (i + 1) }); if (v > 9) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); }); return out; }
 var go = function (line, v) { if (r.kind === 'both') out.push({ tap: line === 'x' ? 'lineIn' : 'lineOut' }); if (v > 9) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); };
         if (r.y) go('y', slip ? r.y * r.k : r.y / r.k); if (r.x) go('x', slip && r.kind === 'in' ? r.x / r.k : r.x * r.k); return out;
       },
       check: function (r, d) { return r.job === 'floors' ? r.ans.every(function (v, i) { return d.t[i] === v; }) : d.x === r.x * r.k && d.y === r.y / r.k; },
       trap: function (r, d) { return r.job === 'floors' ? r.trap.every(function (v, i) { return d.t[i] === v; }) : slipped(r, d); },
-      ready: function (r, d) { return r.job === 'floors' ? d.t.every(Boolean) : (!r.x || d.x > 0) && (!r.y || d.y > 0); },
+      ready: function (r, d) { return r.done ? true : r.job === 'floors' ? d.t.every(Boolean) : (!r.x || d.x > 0) && (!r.y || d.y > 0); },
       scene: function (X) { return X.r.job === 'floors' ? floors(X) : table(X); }
     });
   });

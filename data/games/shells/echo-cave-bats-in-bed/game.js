@@ -12,12 +12,12 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "beds", small: 5, big: 15, ask: "Luna has 5 bats. Bruno has 15. He has how many times as many?" },
     { kind: "hooks", small: 5, big: 15, ask: "Luna has 5 bats. Bruno has 15. How many more does he have?" },
-    { kind: "beds", small: 9, big: 45, ask: "Luna has 9 bats, Bruno has 45. His group is how many times as big?" },
+    { kind: "beds", small: 9, big: 45, ask: "Luna has 9 bats, Bruno has 45. For each one of hers, he has how many?" },
     { kind: "hooks", small: 8, big: 24, ask: "Luna has 8 bats, Bruno 24. How many must she find to match?" },
     { alt: [
-      { kind: "beds", small: 7, big: 28, ask: "Luna has 7 bats. Bruno has 28. He has how many times as many?" },
+      { kind: "beds", small: 7, big: 56, ask: "Luna has 7 bats. Bruno has 56. He has how many times as many?" },
       { kind: "beds", small: 6, big: 42, ask: "Bruno has 42 bats, Luna has 6. His group is how many times as big?" },
-      { kind: "beds", small: 4, big: 32, ask: "Luna has 4 bats. Bruno has 32. He has how many times as many?" }
+      { kind: "beds", small: 8, big: 48, ask: "Luna has 8 bats. Bruno has 48. He has how many times as many?" }
     ] }
   ],
   spares: [

@@ -10,9 +10,24 @@
    "comesFromWhy": "Sides and corners make a shape what it is, not what it looks like.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "A shape has 5 sides and 5 angles. What is it called?", "child": "a house", "answer": "Pentagon", "check": ""},
-    {"problem": "What is the name of a shape with six sides?", "child": "honeycomb", "answer": "Hexagon", "check": ""},
-    {"problem": "I have 5 straight sides and 5 corners. What shape am I?", "child": "House", "answer": "pentagon", "check": ""}
+    {
+     "problem": "A shape has 5 sides and 5 angles. What is it called?",
+     "child": "a house",
+     "answer": "Pentagon",
+     "check": ""
+    },
+    {
+     "problem": "What is the name of a shape with six sides?",
+     "child": "honeycomb",
+     "answer": "Hexagon",
+     "check": ""
+    },
+    {
+     "problem": "I have 5 straight sides and 5 corners. What shape am I?",
+     "child": "House",
+     "answer": "pentagon",
+     "check": ""
+    }
    ]
   },
   {
@@ -25,11 +40,48 @@
    "comesFromWhy": "The two names are new in this skill, and nothing in them sounds like 5 or 6 to a child.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "A shape has 5 sides and 5 angles. What is it called?", "child": "Hexagon", "answer": "Pentagon", "check": ""},
-    {"problem": "A shape has 6 sides. What is it called?", "child": "pentagon", "answer": "Hexagon", "check": ""},
-    {"problem": "Which shape has six angles?", "child": "a pentagon", "answer": "A hexagon", "check": ""},
-    {"problem": "I have five straight sides. What shape am I?", "child": "hexagon", "answer": "pentagon", "check": ""},
-    {"problem": "Match each shape to what it has.", "child": "Hexagon has 5 sides, pentagon has 6 sides", "answer": "Hexagon has 6 sides, pentagon has 5 sides", "check": ""}
+    {
+     "problem": "A shape has 5 sides and 5 angles. What is it called?",
+     "child": "Hexagon",
+     "answer": "Pentagon",
+     "check": ""
+    },
+    {
+     "problem": "A shape has 6 sides. What is it called?",
+     "child": "pentagon",
+     "answer": "Hexagon",
+     "check": ""
+    },
+    {
+     "problem": "Which shape has six angles?",
+     "child": "a pentagon",
+     "answer": "A hexagon",
+     "check": ""
+    },
+    {
+     "problem": "I have five straight sides. What shape am I?",
+     "child": "hexagon",
+     "answer": "pentagon",
+     "check": ""
+    },
+    {
+     "problem": "Match each shape to what it has.",
+     "child": "Hexagon has 5 sides, pentagon has 6 sides",
+     "answer": "Hexagon has 6 sides, pentagon has 5 sides",
+     "check": ""
+    },
+    {
+     "problem": "How many sides does a hexagon have?",
+     "child": "5",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "True or false? A pentagon has 6 corners.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
+    }
    ]
   }
  ],
@@ -54,11 +106,48 @@
    "comesFromWhy": "A solid shape goes on at the back and under it, a flat picture does not.",
    "seenIn": "answer",
    "examples": [
-    {"problem": "How many faces does a cube have?", "child": "4", "answer": "6", "check": ""},
-    {"problem": "Count the faces of the cube.", "child": "3 faces", "answer": "6", "check": ""},
-    {"problem": "A cube has ___ faces.", "child": "4", "answer": "6", "check": ""},
-    {"problem": "How many faces does a rectangular prism have?", "child": "4", "answer": "6", "check": ""},
-    {"problem": "How many square faces are on a cube?", "child": "3", "answer": "6 square faces", "check": ""}
+    {
+     "problem": "How many faces does a cube have?",
+     "child": "4",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Count the faces of the cube.",
+     "child": "3 faces",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "A cube has ___ faces.",
+     "child": "4",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "How many faces does a rectangular prism have?",
+     "child": "4",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "How many square faces are on a cube?",
+     "child": "3",
+     "answer": "6 square faces",
+     "check": ""
+    },
+    {
+     "problem": "Leo puts one sticker on each face of a cube. How many stickers does he need?",
+     "child": "4",
+     "answer": "6",
+     "check": ""
+    },
+    {
+     "problem": "Look at the picture. How many faces does the cube have in all?",
+     "child": "3",
+     "answer": "6",
+     "check": ""
+    }
    ]
   }
  ]

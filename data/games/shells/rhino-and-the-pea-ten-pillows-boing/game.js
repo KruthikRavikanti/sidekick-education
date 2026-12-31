@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "jump", a: 36, b: 27 },
     { kind: "jump", a: 48, b: 25 },
-    { kind: "jump", a: 26, b: 34 },
+    { kind: "jump", a: 26, b: 38, fix: true },
     { kind: "jump", a: 59, b: 28 },
     { alt: [
       { kind: "jump", a: 37, b: 45 },

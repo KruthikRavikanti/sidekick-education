@@ -12,10 +12,12 @@ Sidekick.game(Sidekick.shell({
     { boxes: [22, 13], given: true, hint: "One big bite has 10 rows of 10 kernels. Count by tens!" },
     { boxes: [21, 14], hint: "Big squares hold 100, thin bites hold 10, tiny ones hold 1." },
     { boxes: [32, 12], hint: "30 × 10 is 3 big squares. Each has 100 kernels." },
-    { boxes: [23, 23], hint: "20 × 20 is 4 big squares. The thin bites are tens." },
+    { boxes: [23, 45], given: true, hint: "20 × 40 is 8 big squares. How many kernels has one?" },
     { alt: [{ boxes: [31, 22] }, { boxes: [24, 21] }, { boxes: [13, 32] }] },
   ],
   spares: [
+    { boxes: [23, 23], hint: "20 × 20 is 4 big squares. The thin bites are tens." },
+    { boxes: [34, 26], given: true },
     { boxes: [31, 13], given: true },
     { boxes: [12, 23], given: true },
     { boxes: [14, 12] },

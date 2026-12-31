@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "dogs", dogs: [0, 7, 2, 1] },
     { kind: "dogs", dogs: [4, 0, 6, 3] },
-    { kind: "dogs", dogs: [9, 1, 0, 4, 2] },
+    { kind: "dogs", dogs: [9, 1, 0, 4, 2], order: true },
     { kind: "dogs", dogs: [1, 4, 0, 2] },
     { alt: [
       { kind: "dogs", dogs: [9, 0, 5, 1] },

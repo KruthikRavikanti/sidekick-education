@@ -5,7 +5,8 @@
      kind: 'caps', a: 7, c: 12      12 sheep sleep in this room, 7 lie on the bed, the others hide under it. Pull up a stack of sleepy caps, one for each hidden sheep.
                                     trap: 7 + 12 = 19 caps. The caps too many go onto Wim's own head. A sheep without a cap sneezes him awake.
    a: 2 to 9, c: a + 2 to a + 9, up to 18, and a + c up to 27.
-   Round keys: kind, a, c; teach, ask, why, win, say, hint or hints, tag.
+     from: 24                       optional, for both kinds: Grandma did it already and added the two numbers. The child checks her line and mends it.
+   Round keys: kind, a, c, from; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hugs (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -80,10 +81,10 @@
   };
   var base = {
     height: 122,
-    read: function (o, no) { var a = o.a, c = o.c, w = function (v) { return typeof v === 'number' && v % 1 === 0; }; if (!w(a) || !w(c) || a < 2 || a > 9 || c - a < 2 || c - a > 9 || c > 18 || a + c > 27) no('needs `a` (2 to 9) and `c` (a + 2 to a + 9, up to 18), and a + c up to 27'); return { a: a, c: c, ans: c - a, t: a + c }; },
-    data: function () { return { n: 1 }; },
+    read: function (o, no) { var a = o.a, c = o.c, w = function (v) { return typeof v === 'number' && v % 1 === 0; }; if (!w(a) || !w(c) || a < 2 || a > 9 || c - a < 2 || c - a > 9 || c > 18 || a + c > 27) no('needs `a` (2 to 9) and `c` (a + 2 to a + 9, up to 18), and a + c up to 27'); if (o.from != null && (!w(o.from) || o.from < 1 || o.from > 27 || o.from === c - a)) no('needs `from` from 1 to 27, and not the right number'); return { a: a, c: c, ans: c - a, t: a + c, from: o.from || 0 }; },
+    data: function (r) { return { n: r.from || 1 }; },
     win: function (r) { return r.a + ' + ' + r.ans + ' = ' + r.c + '. So ' + r.c + ' − ' + r.a + ' = ' + r.ans + '.'; },
-    steps: function (r, slip) { var n = (slip ? r.t : r.ans) - 1; return n > 15 ? [{ tap: 'more', times: 15 }, { tap: 'more', times: n - 15 }] : [{ tap: 'more', times: n }]; },
+    steps: function (r, slip) { var n = (slip ? r.t : r.ans) - (r.from || 1), k = n < 0 ? 'less' : 'more', l = []; n = Math.abs(n); if (!n) return [{ tap: 'less' }, { tap: 'more' }]; while (n > 0) { l.push({ tap: k, times: Math.min(15, n) }); n -= 15; } return l; },
     check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; }, ready: function (r, d) { return !!d.moved; }
   };
   var mix = function (a, b) { return Object.assign({}, a, b); };
@@ -91,8 +92,8 @@
   var KIND = {
     // ------------------------------------------------------------------ how many more sheep until he sleeps?
     jump: mix(base, {
-      action: 'Jump!', say: function () { return 'Pull the line of sheep longer.'; },
-      ask: function (r) { return 'Wim falls asleep at ' + r.c + ' sheep. ' + r.a + ' have jumped. Line up the rest!'; },
+      action: 'Jump!', say: function (r) { return r.from ? 'Mend Grandma’s line of sheep.' : 'Pull the line of sheep longer.'; },
+      ask: function (r) { return r.from ? 'Grandma lined up ' + r.from + '. ' + r.a + ' have jumped, he sleeps at ' + r.c + '. Mend it!' : 'Wim falls asleep at ' + r.c + ' sheep. ' + r.a + ' have jumped. Line up the rest!'; },
       why: function (r) { return r.c + ' is all the sheep he needs. ' + r.a + ' of them jumped already.'; },
       tell: function (r, d) { return d.n === r.t ? null : d.n === r.c ? 'That is ' + r.c + ' new ones. But ' + r.a + ' jumped already!' : 'Start at ' + r.a + '. Count on until you say ' + r.c + '.'; },
       how: function (r) { return ['Wim is at ' + r.a + '. He counts on from there.', { at: Math.max(1, r.ans - 2), say: 'Stop the line when he says ' + r.c + '.' }]; },
@@ -133,8 +134,8 @@
     }),
     // ------------------------------------------------------------------ how many sheep are under the bed?
     caps: mix(base, {
-      action: 'Come out!', say: function () { return 'Pull up the stack of sleepy caps.'; },
-      ask: function (r) { return r.c + ' sheep sleep here. You see ' + r.a + '. Bring caps for the hidden ones!'; },
+      action: 'Come out!', say: function (r) { return r.from ? 'Mend Grandma’s stack of caps.' : 'Pull up the stack of sleepy caps.'; },
+      ask: function (r) { return r.from ? 'Grandma made ' + r.from + ' caps. ' + r.c + ' sheep in all, you see ' + r.a + '. Mend it!' : r.c + ' sheep sleep here. You see ' + r.a + '. Bring caps for the hidden ones!'; },
       why: function (r) { return r.c + ' is all the sheep in the room. You can see ' + r.a + ' of them.'; },
       tell: function (r, d) { return d.n === r.t ? null : d.n === r.c ? 'That is a cap for every sheep. But ' + r.a + ' have one!' : 'Start at ' + r.a + '. Count on until you say ' + r.c + '.'; },
       how: function (r) { return ['You see ' + r.a + ' sheep. All together there are ' + r.c + '.', { at: Math.max(1, r.ans - 2), say: 'Count on from ' + r.a + ' to ' + r.c + '. That many hide!' }]; },

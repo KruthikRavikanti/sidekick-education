@@ -63,8 +63,10 @@ def _(w):
 
 @rule('runs_on_with_equals')
 def _(w):
-    sides = [s.strip(' .') for s in plain(w.kid).split('=')]
-    if len(sides) < 2 or not key(w):
+    chain = re.findall(r'\d+(?: ?[-+×÷] ?\d+)*(?: ?= ?\d+(?: ?[-+×÷] ?\d+)*){2,}', plain(w.text))   # true or false: 6 × 5 = 30 - 4 = 26 is written correctly
+    judge = len(chain) == 1 and w.yes and bool(re.match(r'\s*(?:no|false)\b', w.answer, re.I)) and bool(re.search(r'\btrue\b|\bcorrect', w.text)) and not re.search(r"\bnot\b|n't\b", w.text)
+    sides = [s.strip(' .') for s in (chain[0] if judge else plain(w.kid)).split('=')]
+    if len(sides) < 2 or not (judge or key(w)):
         return False
     for left, right in zip(sides, sides[1:]):   # 4 × 6 = 24 - 5: the next step starts with the result of the last one
         first = re.match(r'(\d+) ?[-+×÷]', right)
@@ -93,8 +95,21 @@ def _(w):
     return bool(q) and w.yes and abs(q[0] - q[1]) * 4 > q[1]
 
 
+def beside(w):
+    """(the exact answer, the easy number) when the problem gives both and asks if the answer makes sense: 503 next to 300 + 200 = 500."""
+    text = plain(w.text); worked = [value(side) for side in plain(w.check).split('=')]
+    if not re.search(r'reasonable|makes? sense|be right', text) or not re.search(r'estimat|guess|round', text) or len(worked) != 2 or None in worked or worked[0] != worked[1]:
+        return None
+    exact, sums = int(worked[0]), [m[0] for m in re.finditer(r'\d+(?: ?[-+×÷] ?\d+)+', text)]
+    easy = {int(m[1]) for m in re.finditer(r'(?:estimat\w*|guess\w*|about|to)(?: (?:is|was|of|about|it is))* (\d+)(?! ?[-+×÷\d])', text)} | {int(value(s)) for s in sums if value(s) is not None and value(s) != exact and all(int(n) % 10 == 0 for n in re.findall(r'\d+', s))}
+    near = {n for n in easy if n != exact and n % 10 == 0 and abs(n - exact) * 8 <= exact}
+    return (exact, near.pop()) if len(near) == 1 and re.search(rf'(?<!\d){exact}(?!\d)', text) else None
+
+
 @rule('answer_must_match_the_estimate')
 def _(w):
+    if beside(w) and w.no and re.match(r'\s*(?:yes|true)\b', w.answer, re.I) and not re.findall(r'\d', w.kid):   # both numbers are there to look at, so a bare No says they have to be the same
+        return True
     q = judged(w)
     if not q or not w.no or q[0] != q[1]:
         return False

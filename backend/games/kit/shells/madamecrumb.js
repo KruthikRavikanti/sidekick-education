@@ -6,6 +6,9 @@
                     The slip, made by the shell: only the ones who stand nearest get a ticket. A blind draw from them still lets nobody else in.
    Round keys, tray:  thing: 'cookie' (some are empty), 'popper' (some are duds), 'egg' (some have two yolks); rows: ['5 pm', '6 pm', ...] (4 or 5), cols (8 to 10), odd: [3, 3, 3, 3, 3] (how many in each row
                       are empty), guests (how many must be left whole; rows times cols minus guests is from 12 to 16). At least 10 have to be tested, and every row must have its say.
+   Round keys, tell:  kind: 'tell'   somebody asked a few at random, the crowd is behind a curtain. of: 800, asked: 80, hit: 48 (48 of the 80 said yes: a whole number of tenths, or of twentieths), real: 492 (what comes out when
+                      the curtain opens, at most a twentieth away from the guess), who: 'students', yes: 'like the new bell'. Pull the light over the crowd: about how many of all 800? Within a twentieth is near enough.
+                      The slip: the sign "Nobody can know", because not every single one was asked. This kind holds ordinary homework numbers (of: 100 to 10,000).
    Round keys, drum:  pick: ['🍲', '🍰'], want: ['soup', 'cake'], draw (4 to 8 balls), for: 'cooks' (the question is only for the cooks: then only they get tickets),
                       zones: [{ name: 'Door', who: 'gggggg', first: 5, shut: true, extra: 2 }, ...] 3 or 4 of them, at most 8 heads each. who: g is a guest, c is a cook. first: how many want the first dish.
                       shut: a curtain hides them. extra: that head (0 is the first) holds 3 tickets at the start. The first zone is the one that is nearest: the slip takes only that one.
@@ -225,13 +228,61 @@
     }
   };
 
-  var KIND = { tray: TRAY, drum: DRUM };
+  /* ================================================================ a few were asked: about how many of all? */
+  var big = function (v) { return String(v).replace(/\B(?=(\d{3})+$)/g, ','); };
+  var TELL = {
+    height: 122, action: 'Lift the curtain!',
+    read: function (o, no) {
+      var r = { N: o.of, n: o.asked, hit: o.hit, real: o.real, who: o.who || 'people', yes: o.yes || 'say yes' }; if (!int(r.N, 100, 10000) || r.N % 20) no('needs `of`, 100 to 10,000 and a multiple of 20'); if (!int(r.n, 10, r.N / 4) || !int(r.hit, 1, r.n - 1) || r.hit * 20 % r.n || r.n % (r.hit * 10 % r.n ? 20 : 10)) no('needs `asked` (at most a fourth of all) and `hit`, a whole number of twentieths of them');
+      r.m = r.hit * 10 % r.n ? 20 : 10; r.ten = r.hit * r.m / r.n; r.lit = r.ten * 20 / r.m; r.ans = r.N * r.ten / r.m; r.step = r.N / 20; if (!int(r.real, 1, r.N) || Math.abs(r.real - r.ans) > r.step) no('needs `real`, at most ' + r.step + ' away from ' + r.ans); return r;
+    },
+    like: function () { return 'tell'; }, data: function () { return { k: 0, none: false }; },
+    say: function () { return 'Pull the light over the crowd: about that many. Then lift the curtain.'; },
+    ask: function (r) { return r.n + ' of ' + big(r.N) + ' ' + r.who + ' were picked at random. ' + r.hit + ' ' + r.yes + '. About how many of all?'; },
+    win: function (r) { return r.ten + ' of every ' + r.m + ', so about ' + big(r.ans) + '. It was really ' + big(r.real) + '. That is near!'; },
+    why: function (r) { return 'The ' + r.n + ' were picked at random, so the crowd is about like them: ' + r.ten + ' of every ' + r.m + '.'; },
+    tell: function (r, d) { return d.none ? null : 'In the sample it is ' + r.ten + ' of every ' + r.m + '. Light up about as many of every ' + r.m + ' here.'; },
+    how: function () { return ['Look at the few who were asked. How many of them light up?', { at: 1, say: 'Then light up the same share of the crowd.' }]; },
+    lesson: function (r) { return [r.hit + ' of ' + r.n + ' is the same share as ' + r.ten + ' of ' + r.m + '.', { at: 2, say: 'They were picked at random, so the crowd is about like them.' }, { at: r.lit, say: r.ten + ' of every ' + r.m + ' of ' + big(r.N) + ' is ' + big(r.ans) + '.' }]; },
+    steps: function (r, slip) { return slip ? [{ tap: 'none' }] : [{ tap: 'more', times: r.lit }]; },
+    check: function (r, d) { return !d.none && Math.abs(d.k * r.step - r.ans) <= r.step; }, trap: function (r, d) { return d.none; }, ready: function (r, d) { return d.none || d.k > 0; },
+    scene: function (X) {
+      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 86, 3), show = null, stop = null, home = function () { if (stop) stop(); stop = null; show = null; };
+      var set = function (k) { home(); d.none = false; d.k = Math.max(0, Math.min(20, k)); d.moved = true; sound('tick'); }, spot = function (i) { return [8.600 + Math.floor(i / 2) * 9.200, 80 + (i % 2) * 14.500]; };
+      X.key('less', '−', 10, 14, false, 'Fewer light up', function () { if (!d.k) { sound('no'); return; } set(d.k - 1); }, 6, 115.500, 11); X.key('more', '+', 26, 14, false, 'More light up', function () { if (d.k > 19) { sound('no'); return; } set(d.k + 1); }, 6, 115.500, 11);
+      X.key('none', 'Nobody can know', 67, 60, false, 'Put up the sign: nobody can know', function () { home(); d.none = !d.none; d.k = 0; d.moved = true; sound('pop'); }, 4.200, 115.500, 11);
+      K.touch(st, { x: 3, y: 70, w: 94, h: 37, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, at: function () { return show ? null : [4 + d.k * 4.600, 105.500]; }, value: function () { return d.none ? -1 : d.k; }, want: function (x) { return Math.max(0, Math.min(20, Math.round((x - 4) / 4.600))); }, set: function (v) { X.wave += 1; set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+      warm(X, function (n) { return '<svg viewBox="-9 -9 18 18" style="width:100%;height:100%;overflow:visible"><g transform="scale(1.7)">' + head(3 + n, n > 2 ? 'glad' : 'calm') + '</g></svg>'; }, 'The first guest');
+      var paint = function () {
+        var s = '', i, k = show ? show.k : 0, end = show && k >= 1, lit = end ? Math.round(r.real / r.step) : d.k, guess = d.k * r.step;
+        s += P.at(13, 45, 1, madame(d.none ? 1 : show && !X.won() ? 2 : 0)) + D.rect(1, 44.600, 24, 1.800, '#a4562f', 0.7) + dome(62, 45, 66, 18.500, d.none ? 'Nobody can know' : d.k ? 'about ' + big(guess) + ' of ' + big(r.N) : '. . .', end ? 'really: ' + big(r.real) + ' of ' + big(r.N) : r.hit + ' of the ' + r.n + ' she asked', end && !X.won() ? RED : null);
+        // the few who were asked: ten heads, each stands for a tenth of them
+        s += D.rect(2, 49, 96, 17.500, '#fff7ec', 2.200, 'stroke="#a4562f" stroke-width=".6"') + K.txt(4.500, 53.300, 'She asked these ' + r.n, 3.400, '#6d4c3a', 'start') + K.txt(95.500, 53.300, 'each head: ' + big(r.n / r.m), 3.400, '#6d4c3a', 'end');
+        for (i = 0; i < r.m; i++) { var gx = r.m > 10 ? 6.300 + i * 4.600 : 8.600 + i * 9.200, gk = r.m > 10 ? 0.5 : 1; s += D.circ(gx, 59.400, 4.500 * gk, i < r.ten ? GOLD : '#e6d5c2') + P.at(gx, 59.200, 0.78 * gk, head(i * 3 + 1, i < r.ten ? 'glad' : 'calm')); }
+        // the crowd: twenty heads for all of them
+        s += D.rect(2, 69, 96, 34, '#5b2a4a', 2.200) + K.txt(4.500, 73, 'All ' + big(r.N) + ' ' + r.who, 3.400, '#ffe9c9', 'start') + K.txt(95.500, 73, 'each head: ' + big(r.step), 3.400, '#ffe9c9', 'end');
+        for (i = 0; i < 20; i++) { var c = spot(i), on = i < lit; s += D.circ(c[0], c[1] + 0.4, 4.700, on ? GOLD : 'rgba(255,255,255,.14)') + '<g opacity="' + (on || end ? 1 : 0.55) + '">' + P.at(c[0], c[1], 0.8, head(i * 5 + 2, on ? 'glad' : end ? 'calm' : 'nap')) + '</g>'; }
+        if (X.help && !show) for (i = 1; i < 10; i++) s += D.line(4 + i * 9.200, 75, 4 + i * 9.200, 101, '#ffe9c9', 0.300, 'stroke-dasharray="1 1"');
+        if (!end) s += '<g opacity="' + (0.35 * (1 - k)).toFixed(2) + '">' + D.rect(2, 69, 96, 34 * (1 - k), '#2f1526', 2.200) + '</g>'; if (d.none && !end) s += '<g transform="rotate(-6 50 88)">' + D.rect(18, 81, 64, 14, '#fff7ec', 2, 'stroke="' + RED + '" stroke-width="1"') + K.txt(50, 90.200, 'Nobody can know', 6, RED) + '</g>';
+        for (i = 0; i < Math.min(5, X.memo.wins || 0); i++) s += D.pic(X.pick(), [35, 89, 35, 89, 41][i], [40, 40, 34.500, 34.500, 40.500][i], 4.600); V.set(s);
+      };
+      var lift = function (then) { home(); show = { k: 0 }; sound('whoosh'); stop = tween(X, 1200, function (k) { show.k = k; paint(); }, function () { paint(); then(); }); };
+      return {
+        draw: paint, point: function () { if (!X.help) return X.teach && !d.moved ? [7, 108] : null; return d.none ? [70, 121] : d.k < r.lit ? [29, 121] : d.k > r.lit ? [13, 121] : null; },
+        miss: function () { var none = d.none; lift(function () { sound('no'); X.say(none ? 'She asks the other ' + big(r.N - r.n) + '. It is ' + big(r.real) + '. And it is morning.' : 'Hmm. She said about ' + big(d.k * r.step) + '. It was ' + big(r.real) + '.'); }); X.later(8000, home); },
+        win: function () { X.say('Let us see...'); lift(function () { sound('yes'); X.say('She said about ' + big(d.k * r.step) + '. It was ' + big(r.real) + '. Spooky.'); fx.boom(st, 'spark', 62, 36, { n: 30, colors: [GOLD, RED, SEA] }); charm(X, 62, 40); if (X.solo) fx.finale(X, [GOLD, RED, SEA, '#ffffff']); }); },
+        begin: function () { X.draw(); }
+      };
+    }
+  };
+
+  var KIND = { tray: TRAY, drum: DRUM, tell: TELL };
   S.shell.add('madamecrumb', function (spec) {
     var kd = function (r) { return KIND[r.kind]; }, of = function (key) { return function (G) { var v = kd(G.r)[key]; return typeof v === 'function' ? v(G.r) : v; }; };
     return K.build('madamecrumb', spec, {
       picks: ['🔮', '🥠', '🕯', '🌙', '🫖', '🗝'], pickKey: 'charms', pickLabel: 'A lucky charm for tonight', lines: ['Pick a lucky charm.', 'Warm up! Tap 3 times.'], intro: 'Pick a lucky charm. Then warm up.', host: '🔮', hostLabel: 'Her assistant', emoji: '🔮', done: 'Madame Crumb bows!', last: 'Last one. No help this time.', askSize: 3.9, cheerAt: [50, 60], finale: 5600,
       like: function (r) { return kd(r).like(r); },
-      read: function (o, name) { var no = function (t) { fail('madamecrumb', name + ' ' + t); }; if (!KIND[o.kind]) no('needs `kind`: tray or drum'); var r = KIND[o.kind].read(o, no); r.kind = o.kind; return r; },
+      read: function (o, name) { var no = function (t) { fail('madamecrumb', name + ' ' + t); }; if (!KIND[o.kind]) no('needs `kind`: tray, drum or tell'); var r = KIND[o.kind].read(o, no); r.kind = o.kind; return r; },
       height: of('height'), data: function (G) { return kd(G.r).data(G.r); }, say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), how: of('how'), lesson: of('lesson'),
       tell: function (G, d) { return kd(G.r).tell(G.r, d); }, steps: function (G, slip) { return kd(G.r).steps(G.r, slip); }, check: function (r, d) { return kd(r).check(r, d); }, trap: function (r, d) { return kd(r).trap(r, d); }, ready: function (r, d) { return kd(r).ready(r, d); },
       scene: function (X) { return kd(X.r).scene(X); }

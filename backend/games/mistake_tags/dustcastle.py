@@ -82,7 +82,9 @@ def _front(n):
 
 @rule('zero_of_the_product_used_up')
 def _(w):
-    q = _factors(w); said = _said(w)
-    if not q or said is None or min(q) < 12 or not re.search(_ABOUT, w.text) or re.search(r'=\s*\d', w.text): return False
+    said = _said(w); pairs = [tuple(map(_int, x)) for x in re.findall(rf'(?<![\d.,/]){_N}\s*[x×*]\s*{_N}', w.text)]
+    if len(pairs) < 2: q = _factors(w)   # "Estimate 612 × 48. Use 600 × 50." names the same estimate twice
+    else: q = pairs[0] if len({tuple(map(_front, x)) for x in pairs}) == 1 else None
+    if not q or said is None or min(q) < 12 or not re.search(_ABOUT, w.text) or said in map(_int, re.findall(rf'=\s*{_N}', w.text)): return False
     (a, p), (b, r) = _front(q[0]), _front(q[1]); near = a * p * b * r; right = _said_number(w.answer)
     return a * b % 10 == 0 and said * 10 == near and (right is None or abs(right - near) * 4 <= near)

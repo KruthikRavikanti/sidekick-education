@@ -125,6 +125,18 @@
      "child": "30,000",
      "answer": "300,000",
      "check": "6,000 × 50 = 300,000"
+    },
+    {
+     "problem": "Estimate 791 × 52. Use 800 × 50.",
+     "child": "4,000",
+     "answer": "40,000",
+     "check": "800 × 50 = 40,000"
+    },
+    {
+     "problem": "Mia says 408 × 53 = 21,624. Estimate with 400 × 50. Is her answer reasonable?",
+     "child": "No, it is about 2,000",
+     "answer": "Yes, it is about 20,000",
+     "check": "400 × 50 = 20,000"
     }
    ]
   }

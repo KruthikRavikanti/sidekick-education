@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { ruler: [[1, 2], [2, 3]] },
     { ruler: [[3, 4], [2, 3]] },
     { stripes: [[2, 6], [4, 10]], hint: "Tap a tongue. Make the same number of stripes on both." },
-    { ruler: [[5, 6], [3, 4]] },
+    { ruler: [[3, 4], [4, 5]] },
     { alt: [
       { ruler: [[2, 5], [1, 2]] },
       { ruler: [[1, 4], [1, 6]] },
@@ -23,6 +23,8 @@ Sidekick.game(Sidekick.shell({
   spares: [
     { ruler: [[3, 5], [7, 10]] },
     { ruler: [[1, 2], [3, 8]] },
+    { ruler: [[5, 6], [3, 4]] },
+    { ruler: [[2, 3], [3, 5]] },
     { stripes: [[1, 4], [3, 10]], hint: "Tap a tongue. Make the same number of stripes on both." },
     { stripes: [[3, 4], [6, 10]], hint: "Tap a tongue. Make the same number of stripes on both." },
     { ruler: [[2, 3], [7, 12]] }

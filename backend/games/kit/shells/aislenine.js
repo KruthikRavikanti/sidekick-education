@@ -6,9 +6,12 @@
                                    The slip: the signs stay where they are and only the terms are sorted, so 4x + x − 3 + 2. The shell makes it itself.
      drum: '5 − 2(x + 3)'          expand. The plain number is walked in boots. Every turn of the print drum stamps ALL moves of the brackets, and rolling back
                                    stamps them backward. Then a mop wipes out steps that undo each other. The slip: 5 − 2 = 3 turns forward. The shell makes it itself.
-   Any letter works. Halves are written 3/2x. Limits: route slides −6 to 6 (halves), steps −10 to 10. drum: at most 6 turns, 9 slides and 14 steps on a side.
-     x: [2, 4]                     how many steps one slide is worth on the two floors (whole numbers from 1 to 9; even ones when there are halves)
-   Round keys: route or drum, x; teach, ask, why, win, say, hint or hints, tag.
+     fix: true                     Otis already tried the slip and it did not work. The child repairs his way. Good for one round in the middle.
+   Any letter works. Write 3/2x, 3/4x, 2/3x or 2.5x. Limits: route slides −12 to 12 (halves, thirds, quarters, .5 and .25), plain steps are whole numbers
+   from −20 to 20. drum: whole numbers, at most 12 turns, 18 slides and 28 steps on a side, a front number up to 20.
+     x: [2, 4]                     how many steps one slide is worth on the two floors (whole numbers from 1 to 9; even with halves, 4 and 8 with quarters, 3 and 6
+                                   with thirds: left out, the shell picks them)
+   Round keys: route or drum, x, fix; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), towers (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -21,21 +24,24 @@
     s += D.rect(0, 0, 100, y, 'rgba(8,30,38,.52)') + D.rect(0, y, 100, T0 - y, f.url); for (i = 0; i < 4; i++) s += D.poly([[8 + i * 25, y], [18 + i * 25, y], [22 + i * 25, T0], [2 + i * 25, T0]], '#e6fff7', 'opacity=".07"');
     return s + D.rect(0, y, 100, 0.9, '#bfeee2', 0, 'opacity=".55"');
   } });
-  var MID = 50, NX = 7.2, NS = 4.05, WAX = 58.5, TILE = 79.5, MINUS = '−';
+  var MID = 50, WAX = 58.5, TILE = 79.5, MINUS = '−';
   var r2 = function (v) { return Math.round(v * 100) / 100; }, abs = Math.abs, sg = function (v) { return v < 0 ? -1 : 1; }, clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   /* ---- the algebra: a term is { s: 1 or -1, c: how many, v: the letter or '' } */
-  var parse = function (t) { var out = [], m, re = /^\s*([+−-])?\s*(?:(\d+)(?:\/(\d+))?)?([a-z])?/, s = String(t); while (s.trim()) { m = re.exec(s); if (!m || !(m[2] || m[4])) return null; out.push({ s: /[−-]/.test(m[1] || '') ? -1 : 1, c: m[2] ? +m[2] / (+m[3] || 1) : 1, v: m[4] || '' }); s = s.slice(m[0].length); } return out; };
-  var tally = function (ts) { var a = 0, b = 0; ts.forEach(function (t) { if (t.v) a += t.s * t.c; else b += t.s * t.c; }); return [a, b]; };
+  var sn = function (v) { return Math.round(v * 12) / 12; }, den = function (c) { for (var i = 1; i < 12; i++) if (abs(c * i - Math.round(c * i)) < 0.01) return i; return 12; };
+  var parse = function (t) { var out = [], m, re = /^\s*([+−-])?\s*(?:(\d+(?:\.\d+)?)(?:\/(\d+))?)?\s*([a-z])?/, s = String(t); while (s.trim()) { m = re.exec(s); if (!m || !(m[2] || m[4])) return null; out.push({ s: /[−-]/.test(m[1] || '') ? -1 : 1, c: m[2] ? sn(+m[2] / (+m[3] || 1)) : 1, v: m[4] || '', d: /\./.test(m[2] || '') }); s = s.slice(m[0].length); } return out; };
+  var tally = function (ts) { var a = 0, b = 0; ts.forEach(function (t) { if (t.v) a += t.s * t.c; else b += t.s * t.c; }); return [sn(a), sn(b)]; };
   // the slip: the terms are sorted, but every sign stays on its place
   var stuck = function (ts) { var first = !!ts[0].v, q = ts.filter(function (t) { return !!t.v === first; }).concat(ts.filter(function (t) { return !!t.v !== first; })); return tally(q.map(function (t, i) { return { s: ts[i].s, c: t.c, v: t.v }; })); };
-  var num = function (c) { return c % 1 ? '{' + Math.round(c * 2) + '/2}' : String(c); }, word = function (t, i) { return (i ? (t.s < 0 ? ' ' + MINUS + ' ' : ' + ') : t.s < 0 ? MINUS : '') + (t.v ? (t.c === 1 ? '' : num(t.c)) + t.v : num(t.c)); };
-  var short = function (a, b, v) { var l = []; if (a) l.push({ s: sg(a), c: abs(a), v: v }); if (b || !a) l.push({ s: sg(b), c: abs(b), v: '' }); return l; }, say = function (l) { return l.map(word).join(''); };
+  var num = function (c, dec) { var n = den(c); return n > 1 ? dec ? String(Math.round(c * 100) / 100) : '{' + Math.round(c * n) + '/' + n + '}' : String(Math.round(c)); }, word = function (t, i) { return (i ? (t.s < 0 ? ' ' + MINUS + ' ' : ' + ') : t.s < 0 ? MINUS : '') + (t.v ? (t.c === 1 ? '' : num(t.c, t.d)) + t.v : num(t.c, t.d)); };
+  var short = function (a, b, v, dec) { var l = []; if (a) l.push({ s: sg(a), c: abs(a), v: v, d: dec }); if (b || !a) l.push({ s: sg(b), c: abs(b), v: '' }); return l; }, say = function (l) { return l.map(word).join(''); };
   // an expression as a picture, from x to the right. Returns { svg, w, box: [[x, w] of every term] }
-  var wide = function (t, i, z) { var n = t.c % 1 ? z * 0.72 : t.v && t.c === 1 ? 0 : String(t.c).length * z * 0.6; return { sign: i ? z * 1.25 : t.s < 0 ? z * 0.7 : 0, n: n, v: t.v ? z * 0.58 : 0 }; };
-  var ink = function (l, x, y, z, col, signCol) { var s = '', box = [], x0 = x; l.forEach(function (t, i) { var w = wide(t, i, z), a = x; if (w.sign) s += K.txt(x + w.sign / 2, y, t.s < 0 ? MINUS : '+', z, signCol ? signCol(t, i) : col); x += w.sign; if (w.n) s += t.c % 1 ? D.frac(x + w.n / 2, y - z * 0.36, Math.round(t.c * 2), 2, z * 0.62, col) : K.txt(x + w.n / 2, y, t.c, z, col); x += w.n; if (w.v) s += '<g font-style="italic">' + K.txt(x + w.v / 2, y, t.v, z, col) + '</g>'; x += w.v; box.push([a, x - a]); }); return { svg: s, w: x - x0, box: box }; };
+  var wide = function (t, i, z) { var n = t.c % 1 && !t.d ? z * 0.72 : t.v && t.c === 1 ? 0 : num(t.c, t.d).length * z * (t.c % 1 ? 0.52 : 0.6); return { sign: i ? z * 1.25 : t.s < 0 ? z * 0.7 : 0, n: n, v: t.v ? z * (/[mw]/.test(t.v) ? 0.95 : 0.58) : 0 }; };
+  var ink = function (l, x, y, z, col, signCol) { var s = '', box = [], x0 = x; l.forEach(function (t, i) { var w = wide(t, i, z), a = x; if (w.sign) s += K.txt(x + w.sign / 2, y, t.s < 0 ? MINUS : '+', z, signCol ? signCol(t, i) : col); x += w.sign; if (w.n) s += t.c % 1 && !t.d ? D.frac(x + w.n / 2, y - z * 0.36, Math.round(t.c * den(t.c)), den(t.c), z * 0.62, col) : K.txt(x + w.n / 2, y, num(t.c, t.d), z, col); x += w.n; if (w.v) s += '<g font-style="italic">' + K.txt(x + w.v / 2, y, t.v, z, col) + '</g>'; x += w.v; box.push([a, x - a]); }); return { svg: s, w: x - x0, box: box }; };
   var inkW = function (l, z) { return l.reduce(function (k, t, i) { var w = wide(t, i, z); return k + w.sign + w.n + w.v; }, 0); };
 
+  // where Otis starts: at the marks, or on the slip he already tried (fix)
+  var from = function (r) { return r.job === 'route' ? { a: r.fix ? r.ta : 0, b: r.fix ? r.tb : 0 } : { loose: 0, turns: r.fix ? r.slip : 0, mop: 0 }; }, wipes = function (n) { return n > 4 ? Math.ceil(n / 3) : 1; };
   /* ---- the two clerks. Feet on 0, 0, about 18 tall, looking to the right. pose: stand, slide, walk, yay, ouch */
   var LOOK = { bev: { skin: '#e2ab82', shirt: '#f6ead2', apron: '#2aa17e', legs: '#2c4770', sock: '#ff8fb3', band: '#ffffff' }, otis: { skin: '#8d5a3b', shirt: '#dfe9f7', apron: '#ff7a59', legs: '#3a3150', sock: '#ffcf4a', band: '#e4483a' } };
   var clerk = function (who, pose, step) {
@@ -63,78 +69,79 @@
       picks: ['🥫', '🍉', '🧀', '🥚', '🍍', '🍅'], pickKey: 'towers', pickLabel: 'Stack these at the end of the aisle', lines: ['Pick what gets stacked tonight.', 'Stack it high. Tap 3 times.'], intro: 'Pick what gets stacked tonight. Then build the tower.', host: '🧦', hostLabel: 'Bev, the night manager', emoji: '🧦', done: 'Shift over. The mop got a raise.', last: 'Last note of the night. No help this time.', askSize: 4, cheerAt: [50, 40], height: 117,
       like: function (r) { return r.job; },
       read: function (o, name) {
-        var no = function (t) { fail('aislenine', name + ' ' + t); }, r = { job: o.route ? 'route' : 'drum', x: o.x || [2, 4] }, m, q;
-        if (!Array.isArray(r.x) || r.x.length !== 2 || r.x[0] === r.x[1] || r.x.some(function (v) { return v % 1 || v < 1 || v > 9; })) no('needs `x`: two different whole numbers from 1 to 9');
+        var no = function (t) { fail('aislenine', name + ' ' + t); }, r = { job: o.route ? 'route' : 'drum', x: o.x || null, fix: !!o.fix }, m, q;
+        if (r.x && (!Array.isArray(r.x) || r.x.length !== 2 || r.x[0] === r.x[1] || r.x.some(function (v) { return v % 1 || v < 1 || v > 9; }))) no('needs `x`: two different whole numbers from 1 to 9');
         if (r.job === 'route') {
-          r.t = parse(o.route); if (!r.t || r.t.length < 3 || r.t.length > 5) no('needs `route` with 3 to 5 terms, like "4x + 3 − x + 2"'); q = tally(r.t); r.a = q[0]; r.b = q[1]; q = stuck(r.t); r.ta = q[0]; r.tb = q[1]; r.u = r.t.some(function (t) { return t.c % 1; }) ? 0.5 : 1;
-          if (r.a === r.ta && r.b === r.tb) no('has signs that end up the same way when they stay in place. Move the minus'); if ([r.a, r.ta].some(function (v) { return abs(v) > 6 || v * 2 % 1; }) || [r.b, r.tb].some(function (v) { return abs(v) > 10 || v % 1; })) no('is out of reach: slides up to 6, steps up to 10');
+          r.t = parse(o.route); if (!r.t || r.t.length < 3 || r.t.length > 5) no('needs `route` with 3 to 5 terms, like "4x + 3 − x + 2"'); q = tally(r.t); r.a = q[0]; r.b = q[1]; q = stuck(r.t); r.ta = q[0]; r.tb = q[1]; r.dec = r.t.some(function (t) { return t.d; }); m = 1; r.t.forEach(function (t) { while (m < 12 && abs(t.c * m - Math.round(t.c * m)) > 0.01) m++; }); if (m > 6) no('has parts that are too small: use halves, thirds, quarters, .5 or .25'); r.u = 1 / m; r.x = r.x || (m === 1 || m === 2 ? [2, 4] : m === 4 ? [4, 8] : m === 3 ? [3, 6] : [m, m]); if (r.x.some(function (v) { return v % m; })) no('needs `x` values that ' + m + ' divides, because of the parts');
+          if (r.a === r.ta && r.b === r.tb) no('has signs that end up the same way when they stay in place. Move the minus'); q = Math.max(abs(r.a), abs(r.ta)); r.rx = m > 2 && q <= 3 ? 3 : q <= 6 ? 6 : 12; r.rb = Math.max(abs(r.b), abs(r.tb)) <= 10 ? 10 : 20;
+          if (q > 12 || [r.b, r.tb].some(function (v) { return abs(v) > 20 || v % 1; })) no('is out of reach: slides up to 12, whole steps up to 20');
         } else {
           m = /^\s*([−-]?\d+)\s*([+−-])\s*(\d*)\s*\(([^)]+)\)\s*$/.exec(String(o.drum || '')); if (!m) no('needs `route` or `drum`, like "5 − 2(x + 3)"'); r.k = +m[1].replace(MINUS, '-'); r.n = +(m[3] || 1); r.one = !m[3]; r.m = (m[2] === '+' ? 1 : -1) * r.n; r.t = parse(m[4]);
-          q = r.t && tally(r.t); if (!r.t || r.t.length !== 2 || !q[0] || !q[1]) no('needs two moves in the brackets, one with a letter and one without'); r.p = q; r.slip = r.k + r.m; if (!r.k || !r.slip || r.slip === r.m || abs(r.slip) > 6 || abs(r.m) > 6) no('needs a front number and turns that stay between 1 and 6, also when they are joined');
-          r.a = r.m * q[0]; r.b = r.k + r.m * q[1]; r.ta = r.slip * q[0]; r.tb = r.slip * q[1]; if ([r.a, r.ta].some(function (v) { return abs(v) > 9; }) || [r.k, r.m * q[1], r.tb, r.b].some(function (v) { return abs(v) > 14; })) no('is out of reach: 9 slides or 14 steps on a side');
+          q = r.t && tally(r.t); if (!r.t || r.t.length !== 2 || !q[0] || !q[1]) no('needs two moves in the brackets, one with a letter and one without'); r.p = q; r.slip = r.k + r.m; if (!r.k || !r.slip || r.slip === r.m || abs(r.slip) > 12 || abs(r.m) > 12) no('needs a front number and turns that stay between 1 and 12, also when they are joined'); r.x = r.x || [2, 4]; r.rx = Math.max(abs(r.slip), abs(r.m)) <= 6 ? 6 : 12; r.rb = abs(r.k) <= 10 ? 10 : 20;
+          r.a = r.m * q[0]; r.b = r.k + r.m * q[1]; r.ta = r.slip * q[0]; r.tb = r.slip * q[1]; if ([r.a, r.ta].some(function (v) { return abs(v) > 18; }) || abs(r.k) > 20 || [r.m * q[1], r.tb, r.b].some(function (v) { return abs(v) > 28; }) || r.t.some(function (t) { return t.c % 1; })) no('is out of reach: whole numbers, 18 slides or 28 steps on a side'); r.ns = Math.min(3.05, 46 / Math.max(abs(r.k), abs(r.m * q[1]), abs(r.tb), abs(r.b)));
         }
         r.v = (r.t.filter(function (t) { return t.v; })[0] || {}).v; if (!r.v) no('needs a letter'); r.far = r.x.slice().sort(function (p, z) { var g = function (x) { return abs((r.a - r.ta) * x + r.b - r.tb); }; return g(z) - g(p); })[0]; return r;
       },
-      data: function (G) { return G.r.job === 'route' ? { a: 0, b: 0 } : { loose: 0, turns: 0, mop: 0 }; },
-      say: function (G) { return G.r.job === 'route' ? 'Hook all the slides, then walk all the steps.' : 'Walk the plain steps, then roll the drum for the brackets.'; },
-      ask: function (G) { var r = G.r; return r.job === 'route' ? 'Bev does every move on the note. Get Otis there in one go.' : 'One drum turn prints all of the brackets. Print the whole note.'; },
+      data: function (G) { return from(G.r); },
+      say: function (G) { if (G.r.fix) return G.r.job === 'route' ? 'Move the hook and the boots until his way fits.' : 'Roll the drum and walk the boots until it fits.'; return G.r.job === 'route' ? 'Hook all the slides, then walk all the steps.' : 'Walk the plain steps, then roll the drum for the brackets.'; },
+      ask: function (G) { var r = G.r; if (r.fix) return r.job === 'route' ? 'Otis tried ' + say(short(r.ta, r.tb, r.v, r.dec)) + ' and met the cans. Fix his way.' : 'Otis rolled the drum ' + abs(r.slip) + (abs(r.slip) === 1 ? ' time' : ' times') + ' and met the cans. Fix the floor.'; return r.job === 'route' ? 'Bev does every move on the note. Get Otis there in one go.' : 'One drum turn prints all of the brackets. Print the whole note.'; },
       action: 'Lights out, go!',
-      win: function (G) { var r = G.r; return (r.job === 'route' ? r.t.map(word).join('') : num2(r.k) + (r.m < 0 ? ' ' + MINUS + ' ' : ' + ') + (r.one ? '' : r.n) + '(' + say(r.t) + ')') + ' = ' + say(short(r.a, r.b, r.v)) + '. Same spot on every floor.'; },
+      win: function (G) { var r = G.r; return (r.job === 'route' ? r.t.map(word).join('') : num2(r.k) + (r.m < 0 ? ' ' + MINUS + ' ' : ' + ') + (r.one ? '' : r.n) + '(' + say(r.t) + ')') + ' = ' + say(short(r.a, r.b, r.v, r.dec)) + '. Same spot on every floor.'; },
       why: function (G) { var r = G.r; return r.job === 'route' ? 'The signs stayed put while the moves traded places. A sign always goes with the move after it.' : abs(r.k) + ' is plain steps. Only the ' + (r.one ? 'sign' : r.n) + ' at the brackets turns the drum.'; },
       tell: function (G, d) {
         var r = G.r; if (r.job === 'route') { if (d.a === r.ta && d.b === r.tb) return null; if (d.a === r.a) return 'The slides fit. Now check the plain steps, each with the sign in front of it.'; if (d.b === r.b) return 'The steps fit. Now check the slides, each with the sign in front of it.'; return 'Take one kind at a time. First only the slides, each with its own sign.'; }
         if (d.loose === 0 && d.turns === r.slip) return null; if (d.turns === -r.m) return 'Look at the sign before the brackets. ' + MINUS + ' means the drum rolls back.'; if (d.turns === r.m) return 'The drum fits. The boots should walk ' + num2(r.k) + ' plain steps.'; return 'The drum turns ' + r.n + ' times, once for each copy of the brackets.';
       },
-      how: function (G) { var r = G.r; return r.job === 'route' ? ['One ' + r.v + ' is one sock slide. A plain 1 is one step.', 'Pull the hook: all slides together, each with its sign.', { at: r.a ? Math.round(abs(r.a) / r.u) : 0, say: 'Now walk the boots: all plain steps together.' }] : ['First the plain steps, in boots.', { at: abs(r.k), say: 'Now the drum. ' + (r.m < 0 ? MINUS + ' rolls it back.' : 'It rolls ahead.') }, { at: abs(r.k) + abs(r.m), say: pairs(r, { loose: r.k, turns: r.m }) ? 'A step ahead and a step back undo each other. Mop!' : 'Everything is on the floor.' }]; },
+      how: function (G) { var r = G.r; return r.job === 'route' ? ['One ' + r.v + ' is one sock slide. A plain 1 is one step.', 'Pull the hook: all slides together, each with its sign.', { at: Math.round(abs(r.a - from(r).a) / r.u), say: 'Now walk the boots: all plain steps together.' }] : ['First the plain steps, in boots.', { at: abs(r.k), say: 'Now the drum. ' + (r.m < 0 ? 'Minus rolls it back.' : 'Plus rolls it ahead.') }, { at: abs(r.k) + abs(r.m - from(r).turns), say: pairs(r, { loose: r.k, turns: r.m }) ? 'A step ahead and a step back undo each other. Mop!' : 'Everything is on the floor.' }]; },
       lesson: function (G) {
         var r = G.r, pick = function (v) { return r.t.filter(function (t) { return !!t.v === v; }); }, line = function (v) { return pick(v).map(word).join(''); };
-        if (r.job === 'route') return ['The sign in front belongs to the move. Move them together.', { at: 0, say: 'Slides: ' + line(true) + ' = ' + say(short(r.a, 0, r.v).slice(0, 1)) + '.' }, { at: Math.round(abs(r.a) / r.u), say: 'Steps: ' + line(false) + ' = ' + num2(r.b) + '.' }];
-        return [abs(r.k) + ' does not touch the brackets. Just ' + abs(r.k) + (abs(r.k) === 1 ? ' step' : ' steps') + (r.k < 0 ? ' back.' : '.'), { at: abs(r.k), say: (r.one ? 'A lone ' + (r.m < 0 ? MINUS : '+') + ' means 1 turn' : r.n + ' turns') + (r.m < 0 ? ' back' : '') + ': ' + say(short(r.m * r.p[0], 0, r.v).slice(0, 1)) + ' and ' + num2(r.m * r.p[1]) + '.' }, { at: abs(r.k) + abs(r.m), say: num2(r.k) + (r.m * r.p[1] < 0 ? ' ' + MINUS + ' ' : ' + ') + abs(r.m * r.p[1]) + ' = ' + num2(r.b) + ' steps.' }];
+        if (r.job === 'route') return ['The sign in front belongs to the move. Move them together.', { at: 0, say: 'Slides: ' + line(true) + ' = ' + say(short(r.a, 0, r.v, r.dec).slice(0, 1)) + '.' }, { at: Math.round(abs(r.a - from(r).a) / r.u), say: 'Steps: ' + line(false) + ' = ' + num2(r.b) + '.' }];
+        return [abs(r.k) + ' does not touch the brackets. Just ' + abs(r.k) + (abs(r.k) === 1 ? ' step' : ' steps') + (r.k < 0 ? ' back.' : '.'), { at: abs(r.k), say: (r.one ? 'A lone ' + (r.m < 0 ? MINUS : '+') + ' means 1 turn' : r.n + ' turns') + (r.m < 0 ? ' back' : '') + ': ' + say(short(r.m * r.p[0], 0, r.v).slice(0, 1)) + ' and ' + num2(r.m * r.p[1]) + '.' }, { at: abs(r.k) + abs(r.m - from(r).turns), say: num2(r.k) + (r.m * r.p[1] < 0 ? ' ' + MINUS + ' ' : ' + ') + abs(r.m * r.p[1]) + ' = ' + num2(r.b) + ' steps.' }];
       },
       steps: function (G, slip) {
-        var r = G.r, out = [], go = function (n, dn, up) { if (n) out.push({ tap: n > 0 ? up : dn, times: abs(n) }); };
-        if (r.job === 'route') { go(Math.round((slip ? r.ta : r.a) / r.u), 'hookL', 'hookR'); go(slip ? r.tb : r.b, 'bootL', 'bootR'); if (!out.length) out.push({ tap: 'hookR' }, { tap: 'hookL' }); return out; }
-        if (!slip) go(r.k, 'bootL', 'bootR'); go(slip ? r.slip : r.m, 'drumL', 'drumR'); if (!slip) go(pairs(r, { loose: r.k, turns: r.m }), 'mop', 'mop'); return out;
+        var r = G.r, f = from(r), out = [], n, go = function (n, dn, up) { if (n) out.push({ tap: n > 0 ? up : dn, times: abs(n) }); };
+        if (slip && r.fix) return r.job === 'route' ? [{ tap: 'bootR' }, { tap: 'bootL' }] : [{ tap: 'drumR' }, { tap: 'drumL' }];
+        if (r.job === 'route') { go(Math.round(((slip ? r.ta : r.a) - f.a) / r.u), 'hookL', 'hookR'); go((slip ? r.tb : r.b) - f.b, 'bootL', 'bootR'); if (!out.length) out.push({ tap: 'hookR' }, { tap: 'hookL' }); return out; }
+        if (!slip) go(r.k, 'bootL', 'bootR'); go((slip ? r.slip : r.m) - f.turns, 'drumL', 'drumR'); if (!slip) { n = pairs(r, { loose: r.k, turns: r.m }); go(Math.ceil(n / wipes(n)), 'mop', 'mop'); } return out;
       },
       check: function (r, d) { return r.job === 'route' ? d.a === r.a && d.b === r.b : d.loose === r.k && d.turns === r.m && d.mop === pairs(r, d); },
       trap: function (r, d) { return r.job === 'route' ? d.a === r.ta && d.b === r.tb : d.loose === 0 && d.turns === r.slip; },
-      ready: function (r, d) { return r.job === 'route' ? d.moved && !!(d.a || d.b) : !!d.turns && d.mop === pairs(r, d); },
+      ready: function (r, d) { return r.job === 'route' ? d.moved && !!(d.a || d.b) : !!d.turns && d.mop === pairs(r, d) && (!r.fix || !!d.moved); },
       scene: scene
     });
   });
-  function num2(v) { return (v < 0 ? MINUS : '') + num(abs(v)); }
+  function num2(v, dec) { return (v < 0 ? MINUS : '') + num(abs(v), dec); }
   function pairs(r, d) { var q = d.turns * r.p[1]; return d.loose * q < 0 ? Math.min(abs(d.loose), abs(q)) : 0; }
 
   function scene(X) {
-    var r = X.r, d = X.d, st = X.stage, route = r.job === 'route', V = K.view(X, 0, 26, 100, 73, 3), live = function () { return X.started() && !X.won(); }, clock = 0, go = null, shown = {}, demo = null;
+    var r = X.r, d = X.d, st = X.stage, route = r.job === 'route', NX = route ? 43.2 / r.rx : 0, NS = 40.5 / r.rb, TX = route ? 0 : 38.4 / r.rx, BIT = route ? { 1: '', 2: '½', 3: '⅓', 4: '¼', 6: '⅙' }[Math.round(1 / r.u)] || '' : '', V = K.view(X, 0, 26, 100, 73, 3), live = function () { return X.started() && !X.won(); }, clock = 0, go = null, shown = {}, demo = null;
     var box = st.sprite({ html: '<svg viewBox="0 26 100 73" style="width:100%;height:100%;overflow:visible"><g data-l="cans"></g><g data-l="back"></g><g data-l="bev"></g><g data-l="otis"></g><g data-l="front"></g></svg>', w: 100, h: 73, x: 50, y: 62.5, z: 6, label: 'The aisle' }), L = {}; box.el.style.pointerEvents = 'none'; X.g(box); Array.prototype.forEach.call(box.el.querySelectorAll('[data-l]'), function (e) { L[e.getAttribute('data-l')] = e; });
     var put = function (e, x, y, s, a, flip) { if (e) e.setAttribute('transform', 'translate(' + r2(x) + ' ' + r2(y) + ') scale(' + r2(s * (flip ? -1 : 1)) + ' ' + r2(s) + ')' + (a ? ' rotate(' + r2(a) + ')' : '')); }, was = {}, pose = function (who, p, step) { var k = p + (p === 'walk' ? step % 2 : ''); if (was[who] === k) return; was[who] = k; L[who].innerHTML = clerk(who, p, step); };
     // ---- the warm-up: a tower
-    var tower = function (n, e) { var s = '', rows = n + 1, i, j; for (j = 0; j < rows; j++) for (i = 0; i < rows - j; i++) s += '<text x="' + r2(50 + (i - (rows - j - 1) / 2) * 11) + '" y="' + r2(47 - j * 9.6) + '" font-size="10.600" text-anchor="middle">' + e + '</text>'; return '<svg viewBox="0 0 100 50" style="width:100%;height:100%;overflow:visible">' + D.oval(50, 48.6, rows * 6.4, 1.6, 'rgba(4,20,26,.4)') + s + '</svg>'; };
+    var tower = function (n, e) { var s = '', rows = n + 1, i, j; for (j = 0; j < rows; j++) for (i = 0; i < rows - j; i++) s += '<text x="' + r2(50 + (i - (rows - j - 1) / 2) * 11) + '" y="' + r2(47 - j * 9.6) + '" font-size="10.600" text-anchor="middle">' + e + '</text>'; return '<svg viewBox="0 0 100 50" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + D.oval(50, 48.6, rows * 6.4, 1.6, 'rgba(4,20,26,.4)') + s + '</svg>'; };
     X.play({ html: tower(0, X.pick()), w: 76, h: 38, x: 50, y: 76, label: 'The tower', hand: [58, 90], onTap: function (n, sp) { sp.set({ html: tower(n, X.pick()), w: 76, h: 38 }); fx.boom(st, 'dust', 50, 94, { n: 8 + n * 5 }); if (n === 3) fx.shake(st, 0.6); } });
 
     /* ---- hands */
     var home = function () { if (!go) return; go = null; L.cans.innerHTML = ''; L.front.innerHTML = ''; };
-    var set = function (key, v, lo, hi) { if (v < lo || v > hi) return false; home(); if (d[key] === v) return false; d[key] = v; if (!route && key !== 'mop') d.mop = 0; d.moved = true; return true; };
+    var set = function (key, v, lo, hi) { if (route) v = sn(v); if (v < lo || v > hi) return false; home(); if (d[key] === v) return false; d[key] = v; if (!route && key !== 'mop') d.mop = 0; d.moved = true; return true; };
     var nudge = function (key, dv, lim, snd) { return function () { if (set(key, d[key] + dv, -lim, lim)) sound(snd); else sound('no'); }; };
-    var most = 14, bsize = route ? 10 : most;
     if (route) {
-      X.key('hookL', '◀ ' + (r.u < 1 ? '½' : '') + r.v, 13, 22.5, false, 'Hook the bungee further back', nudge('a', -r.u, 6, 'pop'), 5, 106); X.key('hookR', (r.u < 1 ? '½' : '') + r.v + ' ▶', 37.6, 22.5, false, 'Hook the bungee further ahead', nudge('a', r.u, 6, 'pop'), 5, 106);
-      X.key('bootL', '◀ 1', 62.4, 22.5, false, 'One step back', nudge('b', -1, 10, 'tick'), 5, 106); X.key('bootR', '1 ▶', 87, 22.5, false, 'One step ahead', nudge('b', 1, 10, 'tick'), 5, 106);
+      X.key('hookL', '◀ ' + BIT + r.v, 13, 22.5, false, 'Hook the bungee further back', nudge('a', -r.u, r.rx, 'pop'), 5, 106); X.key('hookR', BIT + r.v + ' ▶', 37.6, 22.5, false, 'Hook the bungee further ahead', nudge('a', r.u, r.rx, 'pop'), 5, 106);
+      X.key('bootL', '◀ 1', 62.4, 22.5, false, 'One step back', nudge('b', -1, r.rb, 'tick'), 5, 106); X.key('bootR', '1 ▶', 87, 22.5, false, 'One step ahead', nudge('b', 1, r.rb, 'tick'), 5, 106);
     } else {
-      X.key('bootL', '◀ 1', 9.6, 17, false, 'One step back', nudge('loose', -1, 10, 'tick'), 4.6, 106); X.key('bootR', '1 ▶', 28, 17, false, 'One step ahead', nudge('loose', 1, 10, 'tick'), 4.6, 106);
+      X.key('bootL', '◀ 1', 9.6, 17, false, 'One step back', nudge('loose', -1, r.rb, 'tick'), 4.6, 106); X.key('bootR', '1 ▶', 28, 17, false, 'One step ahead', nudge('loose', 1, r.rb, 'tick'), 4.6, 106);
       X.key('drumL', '↺ Roll', 49, 21, false, 'Roll the drum back one turn', function () { thump(-1); }, 4.2, 106); X.key('drumR', 'Roll ↻', 71.4, 21, false, 'Roll the drum ahead one turn', function () { thump(1); }, 4.2, 106);
-      X.key('mop', 'Mop', 91, 14.5, false, 'Mop up one step ahead and one step back', function () { wipe(1); }, 4.2, 106);
+      X.key('mop', 'Mop', 91, 14.5, false, 'Mop up steps that undo each other', function () { wipe(wipes(pairs(r, d))); }, 4.2, 106);
     }
-    var thump = function (dv) { if (!set('turns', d.turns + dv, -6, 6)) { sound('no'); return false; } sound('chop'); fx.boom(st, 'dust', DX(d.turns), WAX, { n: 7, size: 0.6, colors: ['#ffcf4a', '#ffffff'] }); return true; };
+    var thump = function (dv) { if (!set('turns', d.turns + dv, -r.rx, r.rx)) { sound('no'); return false; } sound('chop'); fx.boom(st, 'dust', DX(d.turns), WAX, { n: 7, size: 0.6, colors: ['#ffcf4a', '#ffffff'] }); return true; };
     var wipe = function (n) { var all = pairs(r, d); if (!all || d.mop >= all) { sound('no'); return false; } home(); var k = d.mop; d.mop = Math.min(all, k + n); d.moved = true; sound('pop'); fx.boom(st, 'bubble', MID, 88, { n: 6 }); return true; };
-    var DX = function (t) { return MID + t * 6.4; }, bootX = function () { return MID + (route ? d.b : d.loose) * NS2(); }, NS2 = function () { return route ? NS : NSd; }, NSd = 3.05;
+    var DX = function (t) { return MID + t * TX; }, bootX = function () { return MID + (route ? d.b : d.loose) * NS2(); }, NS2 = function () { return route ? NS : NSd; }, NSd = r.ns;
     var slideKey = route ? 'a' : 'turns';
-    K.touch(st, { x: 1, y: route ? 57 : 44, w: 98, h: route ? 21 : 34, z: 8, dir: 'h', on: live, at: function () { return go ? null : route ? [MID + (d.a ? d.a * NX : 9), 67.4] : [DX(d.turns) + 9.5, 51.5]; }, value: function () { return d[slideKey]; }, want: function (px) { return route ? clamp(Math.round((px - MID) / NX / r.u) * r.u, -6, 6) : clamp(Math.round((px - MID) / 6.4), -6, 6); }, set: function (v) { var ok; if (route) { ok = set('a', v, -6, 6); if (ok) sound('pop'); } else { ok = thump(v - d.turns); } if (ok) { X.say(X.askFor()); X.draw(); st.changed(); } } });
-    K.touch(st, { x: 1, y: 79, w: 98, h: 19, z: 8, dir: 'h', on: live, at: function () { return go ? null : [bootX() + ((route ? d.b : d.loose) < 0 ? -9 : 9), 93.4]; }, value: function () { return route ? d.b : d.loose; }, want: function (px) { return clamp(Math.round((px - MID) / NS2()), -10, 10); }, set: function (v) { if (set(route ? 'b' : 'loose', v, -10, 10)) { sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } } });
+    K.touch(st, { x: 1, y: route ? 57 : 44, w: 98, h: route ? 21 : 34, z: 8, dir: 'h', on: live, at: function () { return go ? null : route ? [MID + (d.a ? d.a * NX : 9), 67.4] : [DX(d.turns) + 9.5, 51.5]; }, value: function () { return d[slideKey]; }, want: function (px) { return route ? clamp(Math.round((px - MID) / NX / r.u) * r.u, -r.rx, r.rx) : clamp(Math.round((px - MID) / TX), -r.rx, r.rx); }, set: function (v) { var ok; if (route) { ok = set('a', v, -r.rx, r.rx); if (ok) sound('pop'); } else { ok = thump(v - d.turns); } if (ok) { X.say(X.askFor()); X.draw(); st.changed(); } } });
+    K.touch(st, { x: 1, y: 79, w: 98, h: 19, z: 8, dir: 'h', on: live, at: function () { return go ? null : [bootX() + ((route ? d.b : d.loose) < 0 ? -9 : 9), 93.4]; }, value: function () { return route ? d.b : d.loose; }, want: function (px) { return clamp(Math.round((px - MID) / NS2()), -r.rb, r.rb); }, set: function (v) { if (set(route ? 'b' : 'loose', v, -r.rb, r.rb)) { sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } } });
     if (!route) { var m0 = 0, mx = 0; K.touch(st, { x: 41, y: 78, w: 18, h: 13, z: 10, relative: true, on: function () { return live() && pairs(r, d) > d.mop; }, start: function (p) { mx = p[0]; m0 = d.mop; }, value: function () { return d.mop; }, want: function (px) { return Math.max(d.mop, Math.min(pairs(r, d), m0 + Math.floor(abs(px - mx) / 3))); }, set: function (v) { if (wipe(v - d.mop)) { X.say(X.askFor()); X.draw(); st.changed(); } } }); }
     // Bev shows one move of the note when its card is tapped
-    var Z = 6.2, NOTE = route ? r.t : null, noteW = route ? inkW(r.t, Z) : 0, NOTEX = 50 - noteW / 2;
+    var Z = 6.2, noteW = route ? inkW(r.t, Z) : 0; if (noteW > 84) { Z *= 84 / noteW; noteW = 84; } var NOTEX = 50 - noteW / 2;
     if (route) ink(r.t, NOTEX, 33, Z, '#000000').box.forEach(function (b, i) { K.hot(X, 'card' + i, b[0] + b[1] / 2, 31.4, b[1] - 0.6, 10, 'Bev shows move ' + (i + 1), function () { home(); shown[i] = true; demo = { t: 0, i: i }; sound('ding'); }); });
 
     /* ---- the note, Otis's short way, and the wall of fame */
@@ -145,7 +152,7 @@
       if (help || go) s += D.rect(x - 1.2, 27.6, wa + 2.2, 8, c === 0 ? '#ffcf4a' : '#cdeee4', 1.6) + D.rect(x1 + 1.3, 27.6, x2 - x1 - 1.1, 8, c === 1 ? '#ffcf4a' : '#e3d5ff', 1.6) + D.rect(x2 + 0.3, 27.6, wp + Z * 0.72, 8, c === 1 ? '#ffcf4a' : '#ffd9cc', 1.6);
       return s + ink(a, x, 33.7, Z, I).svg + K.txt(x1 + Z * 0.65, 33.7, r.m < 0 ? MINUS : '+', Z, help ? '#d13b2b' : I) + (r.one ? '' : K.txt(x2 - nw / 2, 33.7, r.n, Z, I)) + K.txt(x2 + Z * 0.2, 33.7, '(', Z, I) + ink(r.t, x2 + Z * 0.36, 33.7, Z, I).svg + K.txt(x2 + Z * 0.55 + wp, 33.7, ')', Z, I);
     };
-    var mine = function () { if (route) return short(d.a, d.b, r.v); var a = d.turns * r.p[0], q = d.turns * r.p[1], l = []; if (d.mop && d.mop === pairs(r, d)) return short(a, d.loose + q, r.v); if (d.loose) l.push({ s: sg(d.loose), c: abs(d.loose), v: '' }); if (a) l.push({ s: sg(a), c: abs(a), v: r.v }); if (q) l.push({ s: sg(q), c: abs(q), v: '' }); return l.length ? l : [{ s: 1, c: 0, v: '' }]; };
+    var mine = function () { if (route) return short(d.a, d.b, r.v, r.dec); var a = d.turns * r.p[0], q = d.turns * r.p[1], l = []; if (d.mop && d.mop === pairs(r, d)) return short(a, d.loose + q, r.v); if (d.loose) l.push({ s: sg(d.loose), c: abs(d.loose), v: '' }); if (a) l.push({ s: sg(a), c: abs(a), v: r.v }); if (q) l.push({ s: sg(q), c: abs(q), v: '' }); return l.length ? l : [{ s: 1, c: 0, v: '' }]; };
     var wall = function () { var s = D.rect(3, 38.4, 49, 7.6, '#0a1f26', 1.4, 'stroke="#ffcf4a" stroke-width=".4"') + K.txt(5.4, 43.6, route ? 'Otis:' : 'Floor:', 3.7, '#9ed8cd', 'start') + ink(mine(), 17.5, 43.9, 4.9, '#ffcf4a').svg, i; for (i = 0; i < X.total; i++) s += i < X.memo.won ? portrait(i, 62 + i * 8.2, 42.2) : D.rect(58.4 + i * 8.2, 38.6, 7.2, 7.2, 'rgba(255,255,255,.08)', 0.7, 'stroke="rgba(233,180,76,.55)" stroke-width=".5" stroke-dasharray="1.2 .8"'); return s; };
 
     /* ---- the floor with the child's own marks */
@@ -160,14 +167,14 @@
     var setup = function () {
       var s = lanes(), i, x, y;
       if (route) {
-        for (i = -6; i <= 6; i++) if (i) s += D.line(MID + i * NX, WAX + 12.6, MID + i * NX, WAX + 14.4, '#17555a', 0.5) + K.txt(MID + i * NX, WAX + 17.8, abs(i), 3.1, '#17555a');
-        for (i = 1; i <= abs(d.b); i++) s += foot(MID + sg(d.b) * (i - 0.5) * NS, 85 + (i % 2 ? -1.7 : 1.7), sg(d.b), '#c4552f', 1.12); s += boots(d.b); if (d.b) s += D.text(clamp(bootX() + sg(d.b) * 5, 5, 95), 86.6, (d.b < 0 ? MINUS : '') + abs(d.b), 4.6, '#7a2c12', 'middle', '#fff8e8');
+        for (i = -r.rx; i <= r.rx; i++) if (i) s += D.line(MID + i * NX, WAX + 12.6, MID + i * NX, WAX + 14.4, '#17555a', 0.5) + (r.rx < 12 || i % 2 === 0 ? K.txt(MID + i * NX, WAX + 17.8, abs(i), 3.1, '#17555a') : '');
+        for (i = 1; i <= abs(d.b); i++) s += foot(MID + sg(d.b) * (i - 0.5) * NS, 85 + (i % 2 ? -1.7 : 1.7), sg(d.b), '#c4552f', r.rb > 10 ? 0.7 : 1.12); s += boots(d.b); if (d.b) s += D.text(clamp(bootX() + sg(d.b) * 5, 5, 95), 86.6, (d.b < 0 ? MINUS : '') + abs(d.b), 4.6, '#7a2c12', 'middle', '#fff8e8');
       } else {
         var a = d.turns * r.p[0], q = d.turns * r.p[1], wx = Math.min(6.4, 47 / Math.max(1, abs(a))), px = sg(r.p[0]), k, off = d.loose * q > 0 ? abs(d.loose) : 0;
         for (i = 0; i < abs(a); i++) { x = MID + sg(a) * i * wx; y = WAX + 8.2; s += streak(x, x + sg(a) * wx, y, Math.floor(i / abs(r.p[0])) % 2 ? '#2f6fd0' : '#1b4c9a'); }
-        for (i = d.mop; i < abs(d.loose); i++) s += foot(MID + sg(d.loose) * (i + 0.5) * NSd, 84.6 + (i % 2 ? -1.5 : 1.5), sg(d.loose), '#c4552f', 1);
+        for (i = d.mop; i < abs(d.loose); i++) s += foot(MID + sg(d.loose) * (i + 0.5) * NSd, 84.6 + (i % 2 ? -1.5 : 1.5), sg(d.loose), '#c4552f', NSd / 3.05);
         if (!d.mop) s += boots(d.loose);
-        for (i = d.mop; i < abs(q); i++) { k = i + off; s += foot(MID + sg(q) * (k + 0.5) * NSd, 84.6 + (k % 2 ? -1.5 : 1.5), sg(q), Math.floor(i / abs(r.p[1])) % 2 ? '#2f6fd0' : '#1b4c9a', 1); }
+        for (i = d.mop; i < abs(q); i++) { k = i + off; s += foot(MID + sg(q) * (k + 0.5) * NSd, 84.6 + (k % 2 ? -1.5 : 1.5), sg(q), Math.floor(i / abs(r.p[1])) % 2 ? '#2f6fd0' : '#1b4c9a', NSd / 3.05); }
         if (pairs(r, d) > d.mop) s += '<g class="k-bob">' + D.line(MID + 5, 78.6, MID, 87.6, '#8a5a34', 1.3) + D.path('M' + (MID - 4.4) + ' 89.600q4.400 -4.600 8.800 0l-.9 1.400q-3.400 -1.200 -7 0z', '#ffffff', 'stroke="#2f8d86" stroke-width=".7"') + '</g>';
       }
       return s;
@@ -182,8 +189,9 @@
     var bevs = function () { var l = []; if (route) { r.t.forEach(function (t, i) { l.push({ d: t.s * t.c, slide: !!t.v, card: i }); }); return l; } l.push({ d: r.k, card: 0 }); for (var i = 0; i < r.n; i++) r.t.forEach(function (t) { l.push({ d: sg(r.m) * t.s * t.c, slide: !!t.v, card: 1 }); }); return l; }, otis = function () { return route ? [{ d: d.a, slide: true }, { d: d.b }] : [{ d: d.turns * r.p[0], slide: true }, { d: d.loose + d.turns * r.p[1] }]; };
     var at = function (legs, t) { var i, q; for (i = 0; i < legs.length; i++) { q = legs[i]; if (t < q.t) return { x: q.a, on: false, card: q.card, dir: sg(q.b - q.a) }; if (t < q.e) { var k = (t - q.t) / (q.e - q.t); return { x: q.a + (q.b - q.a) * (q.slide ? 1 - (1 - k) * (1 - k) : k), on: true, slide: q.slide, dir: sg(q.b - q.a), card: q.card, step: Math.floor(k * q.n) }; } } return { x: legs.end, on: false, done: true, dir: legs.length ? sg(legs[legs.length - 1].b - legs[legs.length - 1].a) : 1 }; };
     var BEVY = 77, OTY = 95.5;
+    var brisk = function (list, x, tempo, most) { var q = legsOf(list, x, tempo); return q.t > most ? legsOf(list, x, tempo * most / q.t) : q; };   // long notes are run faster, nobody waits longer than this
     var launch = function (x, good, both) {
-      var B = legsOf(bevs(), x, both ? 0.55 : X.demo ? 0.7 : 0.9), O = legsOf(otis(), x, both ? 0.9 : 0.8), lo = 0, hi = 0, all = B.map(function (q) { return q.b; }).concat([r.a * x, r.a * x + r.b]), one = O.length ? O[0].b : 0; all.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); if (!good) { var e = clamp(O.end, lo - 9, hi + 9), e1 = clamp(one, lo - 9, hi + 9); lo = Math.min(lo, e, e1); hi = Math.max(hi, e, e1); }
+      var B = brisk(bevs(), x, both ? 0.55 : X.demo ? 0.7 : 0.9, both ? 1.5 : 2.8), O = brisk(otis(), x, both ? 0.9 : 0.8, both ? 1.1 : 1.5), lo = 0, hi = 0, all = B.map(function (q) { return q.b; }).concat([r.a * x, r.a * x + r.b]), one = O.length ? O[0].b : 0; all.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); if (!good) { var e = clamp(O.end, lo - 9, hi + 9), e1 = clamp(one, lo - 9, hi + 9); lo = Math.min(lo, e, e1); hi = Math.max(hi, e, e1); }
       var u = Math.min(4.4, 76 / Math.max(6, hi - lo)); go = { t: 0, x: x, good: good, both: both, B: B, O: O, u: u, ox: 50 - (lo + hi) / 2 * u, wait: both ? Math.max(0, B.t - O.t) : B.t + 0.35, card: -1, cans: [] }; go.X = function (p) { return go.ox + p * go.u; };
       if (!good) { var cx = go.X(O.end) + (O.length && O[0].b < O[0].a && O.end < 0 ? -9 : 9), i, j; if (cx > 2 && cx < 104) { go.tower = cx; for (j = 0; j < 4; j++) for (i = 0; i < 4 - j; i++) go.cans.push({ x: cx + (i - (3 - j) / 2) * 5, y: OTY - 2.4 - j * 4.7, vx: 0, vy: 0, a: 0, va: 0 }); L.cans.innerHTML = go.cans.map(function () { return '<g>' + D.pic(X.pick(), 0, 0, 5.4) + '</g>'; }).join(''); } }
       sound('toot'); X.draw(); if (fx.calm) frame(12);
@@ -193,7 +201,7 @@
       if (!go) {
         var s = Math.sin(clock * 2.2) * 0.12, busy = false; if (demo) { demo.t += dt; var t = r.t[demo.i], w = demo.t < 0.2 ? 0 : demo.t < 0.8 ? (demo.t - 0.2) / 0.6 : 1, dist = Math.min(26, t.c * (t.v ? 9 : 3)) * t.s, bx = MID + dist * w; busy = true; pose('bev', w > 0 && w < 1 ? t.v ? 'slide' : 'walk' : 'stand', Math.floor(w * t.c)); put(L.bev, bx, 57.6, 0.62, 0, t.s < 0); L.back.innerHTML = D.rect(MID - 0.3, 46.6, 0.6, 11, '#ffcf4a', 0.2, 'opacity=".6"') + D.arrow(MID, 48.6, MID + dist, 48.6, '#ffcf4a', 0.9); if (demo.t > 1.9) { demo = null; L.back.innerHTML = ''; } }
         if (route) { if (!busy) { L.back.innerHTML = ''; pose('bev', 'stand', 0); put(L.bev, 9, 57.6 + s, 0.62); } var dir = d.a < 0; pose('otis', abs(d.a) ? 'slide' : 'stand', 0); put(L.otis, MID, WAX + 15 + s, 0.86, 0, dir); L.front.innerHTML = d.a ? bungee(MID + (dir ? -4.8 : 4.8), hookX, 67.4) + D.circ(hookX, 67.4, 1.5, 'none', 'stroke="#7d1f17" stroke-width="1.100"') : ''; }
-        else { pose('bev', abs(DX(d.turns) - drumX) > 0.4 ? 'walk' : 'stand', Math.floor(clock * 7)); put(L.bev, drumX - 11.4, 57.6, 0.62); L.otis.innerHTML = ''; was.otis = ''; L.back.innerHTML = drum(drumX, (drumX - MID) / 6.4); L.front.innerHTML = ''; }
+        else { pose('bev', abs(DX(d.turns) - drumX) > 0.4 ? 'walk' : 'stand', Math.floor(clock * 7)); put(L.bev, drumX - 11.4, 57.6, 0.62); L.otis.innerHTML = ''; was.otis = ''; L.back.innerHTML = drum(drumX, (drumX - MID) / TX); L.front.innerHTML = ''; }
         return;
       }
       go.t += dt; var b = at(go.B, go.t), o = at(go.O, go.t - go.wait), fin = b.done && o.done && go.t > go.wait, ox = go.X(o.x), away = false; if (go.t < go.wait) o.on = false; if (go.card !== b.card) { go.card = b.card == null ? -1 : b.card; X.draw(); }

@@ -63,6 +63,18 @@
      "child": "no because the rest of the town was not asked",
      "answer": "Yes, it is a random sample",
      "check": ""
+    },
+    {
+     "problem": "True or false: To learn what most of the 900 students like, you have to ask all 900 students.",
+     "child": "true",
+     "answer": "false",
+     "check": ""
+    },
+    {
+     "problem": "In a random sample of 40 of the 600 students, 10 bring lunch. About how many of the 600 students bring lunch?",
+     "child": "you can't know",
+     "answer": "about 150",
+     "check": "10 ÷ 40 × 600 = 150"
     }
    ]
   }
@@ -130,6 +142,12 @@
      "problem": "Is this sample random or biased? The coach asks the first 15 people in line at the snack bar.",
      "child": "random",
      "answer": "biased",
+     "check": ""
+    },
+    {
+     "problem": "True or false: A coach asks the first 10 kids who walk into the gym. This is a random sample of the school.",
+     "child": "true",
+     "answer": "false",
      "check": ""
     }
    ]

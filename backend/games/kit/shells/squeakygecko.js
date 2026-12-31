@@ -3,8 +3,9 @@
    A bucket cleans a whole window. All of it is drawn to scale, and the child wipes the glass with a finger. Somebody lives in there, and wants exactly that much clean.
      kind: 'wash', num: '0.04', trap: '0.4'         pick up the right tool and wipe just this much of the glass. num up to 9.999
      kind: 'sign', say it in words: num: '0.047', trap: '0.0047'      the customer calls "forty-seven thousandths!". Slide the 4 and the 7 along the hooks. The
-                                                    trap sits one place too far right (the first place after the point taken for "oneths")
+                                                    trap sits one place too far right (the first place after the point taken for "oneths"). num: '2.43' works too: the 2 hangs there already
      kind: 'tool', num: '0.35', trap: 'squeegee'    35 wipes, but with what? Give Gecko one tool. 35 swipes of the squeegee are 3 and a half windows, and a flood
+     kind: 'light' with done: true                  somebody already sat them down by "short is bigger". The child swaps them (say who in the ask)
      kind: 'light', nums: ['0.5', '0.52', '0.508']  a sunroom from the inside. Bat wants the least light, Cat the middle, Sunflower the most (two or three rooms, one
                                                     pair may be equal: then twins move in). The trap, shorter is bigger, makes itself. All numbers under 1, or all from 1 to 2
    Round keys: kind and its keys, who (seal, cow, hippo, giraffe, croc, bear, pig, hen: who lives there); teach, ask, why, win, say, hint or hints, tag.
@@ -173,31 +174,31 @@
     },
     // ------------------------------------------------------------------ the customer says it in words: slide the digits to their places
     sign: {
-      read: function (o, no) { var v = NUM(o, no), m = /^0\.(\d+)$/.exec(String(o.num)); if (!m || !+m[1]) no('needs `num` under 1'); var n = +m[1], len = String(n).length, e = m[1].length, ans = 2 + e - len; if (n > 999 || ans + len > 6 || ans < 1) no('`num` has 1 to 3 digits after its zeros'); if (o.trap !== '0.0' + m[1]) no('needs `trap`: "0.0' + m[1] + '", one place too far'); return { v: v, n: n, len: len, ans: ans, trap: ans + 1, size: PLACES[e], text: words(n) + ' ' + (n === 1 ? PLACES[e].slice(0, -1) : PLACES[e]) }; },
-      data: function () { return { p: 0 }; }, height: 124, action: 'Wash it!',
+      read: function (o, no) { var v = NUM(o, no), m = /^(\d)\.(\d+)$/.exec(String(o.num)); if (!m || !+m[2]) no('needs `num` under 10'); var w = +m[1]; m = [m[0], m[2]]; var n = +m[1], len = String(n).length, e = m[1].length, ans = 2 + e - len; if (n > 999 || ans + len > 6 || ans < 1) no('`num` has 1 to 3 digits after its zeros'); if (o.trap !== w + '.0' + m[1]) no('needs `trap`: "' + w + '.0' + m[1] + '", one place too far'); return { w: w, from: w ? 6 - len : 0, v: v, n: n, len: len, ans: ans, trap: ans + 1, size: PLACES[e], text: (w ? words(w) + ' and ' : '') + words(n) + ' ' + (n === 1 ? PLACES[e].slice(0, -1) : PLACES[e]) }; },
+      data: function (r) { return { p: r.from }; }, height: 124, action: 'Wash it!',
       say: function () { return 'Slide the digits along the hooks until they say it right.'; },
       ask: function (r) { return WHO[r.who][4] + ' "' + r.text.charAt(0).toUpperCase() + r.text.slice(1) + ', please!"'; },
       win: function (r) { return r.text.charAt(0).toUpperCase() + r.text.slice(1) + ' is ' + r.num + '.'; },
       why: function () { return 'Right after the point come tenths. There are no oneths!'; }, tell: function (r, d) { return d.p === r.trap ? null : d.p < r.ans ? 'That is far too much! Slide on to the right.' : 'That is too little. Slide back to the left.'; },
-      how: function (r) { return ['Slide the ' + r.n + ' along the hooks.', { at: r.ans, say: 'The last digit hangs on the ' + r.size + ' hook.' }]; },
-      lesson: function (r) { return ['Find the point. The first hook after it is tenths.', { at: 1, say: 'Then hundredths, then thousandths.' }, { at: r.ans, say: 'The last digit, ' + r.n % 10 + ', goes on ' + r.size + '.' }]; },
-      steps: function (r, slip) { return [{ tap: 'right', times: slip ? r.trap : r.ans }]; },
+      how: function (r) { return ['Slide the ' + r.n + ' along the hooks.', { at: Math.abs(r.ans - r.from), say: 'The last digit hangs on the ' + r.size + ' hook.' }]; },
+      lesson: function (r) { return ['Find the point. The first hook after it is tenths.', { at: 1, say: 'Then hundredths, then thousandths.' }, { at: Math.abs(r.ans - r.from), say: 'The last digit, ' + r.n % 10 + ', goes on ' + r.size + '.' }]; },
+      steps: function (r, slip) { var n = (slip ? r.trap : r.ans) - r.from; return n ? [{ tap: n > 0 ? 'right' : 'left', times: Math.abs(n) }] : [{ tap: 'left' }, { tap: 'right' }]; },
       check: function (r, d) { return d.p === r.ans; }, trap: function (r, d) { return d.p === r.trap; }, ready: function (r, d) { return d.moved; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, A = outside(X, V), HX = [7.200, 19.800, 35, 52.300, 71.700, 91.700], out = false, base = 0, shift = 0, WORD = ['tens', 'ones', 'tenths', 'hundredths', 'thousandths'], max = 6 - r.len, dg = String(r.n).split('');
-        var back = function () { out = false; A.rest(); A.v = 0; }, move = function (k) { return function () { if (d.p + k < 0 || d.p + k > max) { sound('no'); return; } if (out) back(); d.p += k; d.moved = true; sound('tick'); fx.boom(st, 'dust', HX[d.p], 92, { n: 3 }); }; };
+        var back = function () { out = false; A.rest(); A.v = 0; }, move = function (k) { return function () { if (d.p + k < (r.w ? 2 : 0) || d.p + k > max) { sound('no'); return; } if (out) back(); d.p += k; d.moved = true; sound('tick'); fx.boom(st, 'dust', HX[d.p], 92, { n: 3 }); }; };
         X.key('left', '◀', 30, 26, false, 'Slide the digits one place left', move(-1), 5.500, 117.500, 11); X.key('right', '▶', 70, 26, true, 'Slide the digits one place right', move(1), 5.500, 117.500, 11);
-        K.touch(st, { x: 1, y: 88, w: 98, h: 22, z: 12, on: function () { return X.started() && !X.won(); }, relative: true, start: function (p) { base = d.p; shift = p[0]; }, value: function () { return d.p; }, want: function (px) { return Math.max(0, Math.min(max, base + Math.round((px - shift) / 16.500))); }, inc: 'right', dec: 'left' });
+        K.touch(st, { x: 1, y: 88, w: 98, h: 22, z: 12, on: function () { return X.started() && !X.won(); }, relative: true, start: function (p) { base = d.p; shift = p[0]; }, value: function () { return d.p; }, want: function (px) { return Math.max(r.w ? 2 : 0, Math.min(max, base + Math.round((px - shift) / 16.500))); }, inc: 'right', dec: 'left' });
         A.slip = function () { var w = r.text.split(' '), l = [''], i; w.forEach(function (q) { if ((l[l.length - 1] + ' ' + q).length > 14 && l[l.length - 1]) l.push(q); else l[l.length - 1] = (l[l.length - 1] + ' ' + q).trim(); }); return slip(l, { words: true, head: 'clean only' }); }; A.gy = 72;
         A.extra = function () {
           var s = '', i, end = d.p + r.len - 1, help = X.teach >= 1 || X.help || X.won(), w = P.grad(['#fffdf4', '#ffeccc']); s += w.def + D.rect(0.5, 88.500, 99, 22.500, '#33415f', 3) + D.rect(1.200, 89.200, 97.600, 1, '#5f719c', 0.5);
-          for (i = 0; i < 6; i++) { var on = i >= d.p && i <= end, zero = !on && ((i >= 1 && i < d.p) || (i > end && i <= 1)); s += D.path('M' + HX[i] + ' 90v2', 'none', 'stroke="#c9d3ea" stroke-width=".9"') + D.rect(HX[i] - 5.800, 91.500, 11.600, 12, on ? w.url : 'rgba(255,255,255,.1)', 2, on ? 'stroke="#ff9f43" stroke-width="1"' : 'stroke="#7f8fb8" stroke-width=".5" stroke-dasharray="1.400 1.200"') + (on ? K.txt(HX[i], 101, dg[i - d.p], 9.500, INK) : zero ? K.txt(HX[i], 100.500, 0, 8, '#aebbdc') : ''); if (i === 1 || (help && i > 1 && i < 5)) s += D.rect(HX[i] - [0, 5.800, 6.200, 8.900, 9.700][i], 104.900, [0, 11.600, 12.400, 17.800, 19.400][i], 4.600, HUE[TOOLS[i - 1]], 1.600) + K.txt(HX[i], 108.200, WORD[i], 2.750, INK); }
+          for (i = 0; i < 6; i++) { var on = i >= d.p && i <= end, zero = !on && ((i >= 1 && i < d.p) || (i > end && i <= 1)); s += D.path('M' + HX[i] + ' 90v2', 'none', 'stroke="#c9d3ea" stroke-width=".9"') + D.rect(HX[i] - 5.800, 91.500, 11.600, 12, on ? w.url : 'rgba(255,255,255,.1)', 2, on ? 'stroke="#ff9f43" stroke-width="1"' : 'stroke="#7f8fb8" stroke-width=".5" stroke-dasharray="1.400 1.200"') + (on ? K.txt(HX[i], 101, dg[i - d.p], 9.500, INK) : zero ? r.w && i === 1 ? K.txt(HX[i], 101, r.w, 9.500, '#ffffff') : K.txt(HX[i], 100.500, 0, 8, '#aebbdc') : ''); if (i === 1 || (help && i > 1 && i < 5)) s += D.rect(HX[i] - [0, 5.800, 6.200, 8.900, 9.700][i], 104.900, [0, 11.600, 12.400, 17.800, 19.400][i], 4.600, HUE[TOOLS[i - 1]], 1.600) + K.txt(HX[i], 108.200, WORD[i], 2.750, INK); }
           return s + D.circ(27.400, 102, 1.700, '#ffffff');
         };
-        var val = function () { return r.n * Math.pow(10, 4 - (d.p + r.len - 1)); };
+        var val = function () { return r.w * 1000 + r.n * Math.pow(10, 4 - (d.p + r.len - 1)); };
         return { draw: function () { A.paint(); },
           point: function () { return !(X.help || (X.teach >= 1 && !d.moved) || X.teach >= 2) || d.p === r.ans ? null : d.p < r.ans ? [74, 121] : [34, 121]; },
-          miss: function () { var v = val(), big = v >= 1000; out = true; X.say('You wrote it so. Look what Gecko does!'); A.wash(v, function () { if (X.won()) return; if (big) { X.say(Math.floor(v / 1000) + (v < 2000 ? ' whole window! ' : ' whole windows! ') + 'What a flood!'); A.wave(); } else { X.say(v > r.v ? 'Way too clean! Now everybody can look in.' : 'Only that tiny bit? It is still dark!'); A.shock(v > r.v); } }); X.later(6800, function () { back(); X.say(X.askFor()); }); },
+          miss: function () { var v = val(), big = !r.w && v >= 1000; out = true; X.say('You wrote it so. Look what Gecko does!'); A.wash(v, function () { if (X.won()) return; if (big) { X.say(Math.floor(v / 1000) + (v < 2000 ? ' whole window! ' : ' whole windows! ') + 'What a flood!'); A.wave(); } else { X.say(v > r.v ? 'Way too clean! Now everybody can look in.' : 'Only that tiny bit? It is still dark!'); A.shock(v > r.v); } }); X.later(6800, function () { back(); X.say(X.askFor()); }); },
           win: function () { A.wash(r.v, function () { A.happy(); }); } };
       }
     },
@@ -232,10 +233,10 @@
         var len = function (s) { return String(s).split('.')[1].length; }, by = function (cmp) { return n.map(function (q, j) { return j; }).sort(cmp); }, order = by(function (a, b) { return v[a] - v[b]; }), slip = by(function (a, b) { return len(n[b]) - len(n[a]) || v[a] - v[b]; });   // short is bigger
         var low = v.length === 3 && v[order[0]] === v[order[1]], high = v.length === 3 && v[order[1]] === v[order[2]]; if ((low && high) || (v.length === 2 && v[0] === v[1])) no('needs numbers that are not all the same');
         var team = v.length === 2 ? ['bat', 'sun'] : low ? ['cat', 'cat', 'sun'] : high ? ['bat', 'sun', 'sun'] : ['bat', 'cat', 'sun'], ans = [], trap = []; order.forEach(function (rm, j) { ans[rm] = team[j]; }); slip.forEach(function (rm, j) { trap[rm] = team[j]; }); if (ans.join() === trap.join()) no('needs a short number that is not the biggest, or the slip wins'); i = Math.max.apply(null, n.map(len));
-        return { nums: n.map(String), v: v, hi: hi, team: team, twin: low || high, ans: ans, trap: trap, order: order, pad: n.map(function (s) { return (s + '000').slice(0, 2 + i); }), rooms: v.length };
+        return { nums: n.map(String), v: v, hi: hi, team: team, twin: low || high, ans: ans, trap: trap, order: order, pad: n.map(function (s) { return (s + '000').slice(0, 2 + i); }), rooms: v.length, done: !!o.done };
       },
-      data: function (r) { return { at: r.team.map(function () { return -1; }) }; }, height: 123, action: 'Let the sun in!',
-      say: function () { return 'Drag everybody to a room with just the light they like.'; },
+      data: function (r) { var w = r.trap.slice(); return { at: r.team.map(function (t) { if (!r.done) return -1; var k = w.indexOf(t); w[k] = null; return k; }) }; }, height: 123, action: 'Let the sun in!',
+      say: function (r) { return r.done ? 'Drag them to other rooms until everybody has the light they like.' : 'Drag everybody to a room with just the light they like.'; },
       ask: function (r) { return r.twin ? (r.team[1] === 'cat' ? 'The cat twins want the same light. Sunflower wants the most!' : 'The sunflower twins want the same light. Bat wants the least!') : r.rooms === 2 ? 'The numbers say how much gets washed. Where is the most light?' : 'Bat wants the least light, Sunflower the most!'; },
       win: function (r) { return r.order.map(function (k, j) { return (j ? (r.v[r.order[j - 1]] === r.v[k] ? ' = ' : ' < ') : '') + r.nums[k]; }).join('') + '.'; },
       why: function (r) { return 'Short does not mean bigger. Write them equally long: ' + r.pad.join(', ') + '.'; }, tell: function (r, d) { return KIND.light.trap(r, d) ? null : 'Compare tenths first, then hundredths, then thousandths.'; },
@@ -281,7 +282,7 @@
       picks: ['🧢', '🎩', '👑', '🎀', '🌸', '🪖'], pickKey: 'hats', pickLabel: 'Gecko wears this', lines: ['Pick a hat for Gecko!', 'Tickle his tummy 3 times!'], intro: 'Pick a hat for Gecko. Then tickle him!',
       host: '🦎', hostLabel: 'Gecko', emoji: '🦎', done: 'Squeaky clean!', last: 'Last one. You can do it!', askSize: 4.100, cheerAt: [50, 50],
       read: function (o, nm) { var no = function (t) { fail('squeakygecko', nm + ' ' + t); }, k = KIND[o.kind], r; if (!k) no('needs `kind`: wash, sign, tool or light'); r = k.read(o, no); r.kind = o.kind; r.num = o.num; r.who = o.who || 'seal'; return r; },
-      like: function (r) { return r.kind + (r.kind === 'light' ? r.rooms + (r.twin ? ' twins' : '') + (r.hi ? ' high' : '') : ''); },
+      like: function (r) { return r.kind + (r.done ? ' done' : '') + (r.kind === 'light' ? r.rooms + (r.twin ? ' twins' : '') + (r.hi ? ' high' : '') : ''); },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, tell: function (G, d) { return of(G).tell(G.r, d); }, height: function (G) { return of(G).height; },
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {

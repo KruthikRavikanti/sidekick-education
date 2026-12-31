@@ -63,6 +63,12 @@
      "child": "6,000",
      "answer": "60",
      "check": ""
+    },
+    {
+     "problem": "A school has 900 students. That is 10 times as many as one bus holds. How many students does one bus hold?",
+     "child": "9,000",
+     "answer": "90",
+     "check": ""
     }
    ]
   }
@@ -131,6 +137,18 @@
      "child": "2",
      "answer": "200",
      "check": ""
+    },
+    {
+     "problem": "How many times as great is 8,000 as 80?",
+     "child": "1",
+     "answer": "100",
+     "check": ""
+    },
+    {
+     "problem": "A lake is 4,000 feet long. A pool is 400 feet long. The lake is how many times as long as the pool?",
+     "child": "1",
+     "answer": "10",
+     "check": "4,000 ÷ 400 = 10"
     }
    ]
   }

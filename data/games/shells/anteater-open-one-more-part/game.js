@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { pull: 8, rivals: [3], trap: 2 },
     { pull: 6, rivals: [4], under: true, trap: 5 },
     { cut: 2, rivals: [6], trap: 8, tag: "bigger_bottom_is_bigger", hint: "Fewer parts in the whole? Then each part is fatter." },
-    { pull: 6, rivals: [2, 4], trap: 1 },
+    { podium: ["3/8", "7/8", "4/8"], hint: "Same size parts. Who has the most of them?" },
     { alt: [
       { pull: 8, rivals: [6, 3], trap: 2 },
       { pull: 8, rivals: [2, 5], trap: 1 },
@@ -21,6 +21,7 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { pull: 8, rivals: [5], trap: 4 },
+    { podium: ["5/6", "2/6", "3/6"], hint: "Same size parts. Who has the most of them?" },
     { pull: 6, rivals: [2], trap: 1 },
     { pull: 8, rivals: [6], under: true, trap: 7 },
     { pull: 8, rivals: [3], under: true, trap: 4 },

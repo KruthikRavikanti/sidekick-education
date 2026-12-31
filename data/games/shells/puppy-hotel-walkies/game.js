@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "walk", a: 13, b: 5, way: "in", by: "🚗", trap: 8 },
     { alt: [
       { kind: "walk", a: 14, b: 5, way: "out", by: "🚗", trap: 19 },
-      { kind: "walk", a: 16, b: 4, way: "out", by: "🚌", trap: 20 },
+      { kind: "walk", a: 15, b: 6, way: "out", by: "🚌", trap: 21 },
       { kind: "walk", a: 7, b: 10, way: "in", by: "🚗", trap: 3 }
     ] }
   ],

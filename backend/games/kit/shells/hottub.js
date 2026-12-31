@@ -67,7 +67,7 @@
       read: function (o, name) {
         var no = function (t) { fail('hottub', name + ' ' + t); }, h = o.homes, ax = o.axis, r = { job: o.job, h: h, ax: ax, from: o.from, dark: !!o.dark }, i;
         if (!/^(park|tent|sled|split)$/.test(o.job)) no('needs `job`: park, tent, sled or split'); if (!Array.isArray(h) || h.length < 5 || h.length > 10 || h.some(function (v) { return v % 1; })) no('needs `homes`: 5 to 10 whole house numbers');
-        r.s = asc(h); r.lo = r.s[0]; r.hi = r.s[r.s.length - 1]; if (!Array.isArray(ax) || !(ax[0] < r.lo && ax[1] > r.hi) || ax[1] - ax[0] > 24) no('needs `axis`: [start, end] with one free house at both ends, at most 24 long');
+        r.s = asc(h); r.lo = r.s[0]; r.hi = r.s[r.s.length - 1]; if (!Array.isArray(ax) || !(ax[0] < r.lo && ax[1] > r.hi) || ax[1] - ax[0] > 30) no('needs `axis`: [start, end] with one free house at both ends, at most 30 long');
         if (o.job === 'split') {
           r.ans = []; for (i = 1; i < r.s.length; i++) { var q = r.s[i] - r.s[i - 1]; if (q >= 5) r.ans.push(i); else if (q > 2) no('has houses ' + q + ' apart. Use at most 2 inside a cluster and at least 5 for an empty stretch'); }
           r.t = r.s.indexOf(r.hi); if (!r.ans.length || r.ans.indexOf(r.t) >= 0 && r.ans.length < 2) no('needs an empty stretch, and the biggest number must not be the only loner'); if (!(o.from % 1) || o.from < ax[0] || o.from > ax[1]) no('needs `from` at a half, like 1.5');
@@ -82,7 +82,7 @@
       action: function (G) { return G.r.job === 'split' ? 'Let it float' : 'Open the doors'; },
       win: function (G) {
         var r = G.r, c = 'Center near ' + r.med; if (r.job === 'split') { var a = groups(r, r.ans), one = a.filter(function (g) { return g.length === 1; }).map(function (g) { return g[0]; }); return one.length ? list(one) + (one.length > 1 ? ' are outliers' : ' is an outlier') + ': far from everybody else.' : 'Two clusters, and no outlier. Nobody lives alone here.'; }
-        return r.job === 'park' ? 'Near ' + r.med + ', the walks add up to ' + walks(r.s, r.med) + '. Halfway it would be ' + walks(r.s, r.mid) + '.' : c + ', spread from ' + r.lo + ' to ' + r.hi + (r.job === 'sled' ? ', long tail to the ' + (r.tail === 'R' ? 'right.' : 'left.') : '.');
+        return r.job === 'park' ? 'At house ' + r.at + ' all the walks make ' + walks(r.s, r.at) + ' steps. Halfway, at ' + Math.floor(r.mid) + ', they make ' + walks(r.s, Math.floor(r.mid)) + '.' : c + ', spread from ' + r.lo + ' to ' + r.hi + (r.job === 'sled' ? ', long tail to the ' + (r.tail === 'R' ? 'right.' : 'left.') : '.');
       },
       why: function (G) { var r = G.r; return r.top ? r.hi + ' is an outlier, but not the only one. Look at the small numbers too.' : r.job === 'split' ? r.hi + ' is the biggest number, but ' + r.s[r.t - 1] + ' lives next door. An outlier is far from everybody.' : 'That is halfway between the two ends. Hardly anybody lives there. Go where the crowd is.'; },
       tell: function (G, d) {

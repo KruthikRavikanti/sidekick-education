@@ -11,12 +11,12 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "tower", feet: [7, 3, 2] },
     { kind: "tower", feet: [1, 6, 3, 10] },
-    { kind: "tower", feet: [1, 9, 4, 10] },
-    { kind: "tower", feet: [2, 11, 4, 9, 9] },
+    { kind: "tower", feet: [1, 9, 4, 10], order: true },
+    { kind: "tower", feet: [14, 22, 9, 35] },
     { alt: [
-      { kind: "tower", feet: [12, 4, 11] },
-      { kind: "tower", feet: [4, 15, 3, 10] },
-      { kind: "tower", feet: [16, 6, 8] }
+      { kind: "tower", feet: [18, 31, 23, 28] },
+      { kind: "tower", feet: [12, 21, 15, 17, 10, 15] },
+      { kind: "tower", feet: [24, 9, 16, 30, 11] }
     ] }
   ],
   spares: [

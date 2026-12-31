@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "more", n: 47 },
     { kind: "line", n: 32 },
-    { kind: "more", n: 65 },
+    { kind: "more", n: 65, fix: true },
     { kind: "more", n: 80 },
     { alt: [
       { kind: "more", n: 78 },

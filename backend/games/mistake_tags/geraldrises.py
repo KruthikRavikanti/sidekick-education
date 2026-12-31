@@ -76,8 +76,22 @@ def _(w):
     return bool(asked) and 'coefficient' in w.answer.casefold() and bool(re.fullmatch(r"(?:it(?:'s| is) |the |a )*(?:\d+ is )?(?:a )?terms?\.?", w.words.strip()))
 
 
+def _symbols(text):
+    """'8x + 3y' as ['3', '8', 'x', 'y'], or None when it is no plain sum of letters and numbers."""
+    flat = _plain(text).strip(' .:;')
+    return sorted(re.findall(r'\d+(?:\.\d+)?|[a-z]', re.sub(r'\^\d+', '', flat))) if re.fullmatch(r'[\da-z^*+ .-]+', flat) and not re.search(r'[a-z]{4,}', flat) else None
+
+
 @rule('every_symbol_is_a_term')
 def _(w):
+    one = re.search(r'(?<![\w+*/^-])(\d+[a-z]{1,2}) is (?:only |just )?(?:one|1|a single) term\b(?! of)', _plain(w.raw))
+    one = one or re.search(r'\bis (\d+[a-z]{1,2}) (?:only |just )?(?:one|1|a single) term\b', _plain(w.raw))
+    if one: return w.no and re.match(r'(?:true|yes|t)\b', w.answer.casefold()) is not None
+    if re.search(r'\b(?:list|name|write|circle|what are)\b[^.?]{0,20}\bterms\b', w.text) and not re.search(r'how many|like terms|coefficient|constant|factor', w.text):
+        said = [t.strip() for t in re.split(r'\s*(?:,|\band\b|;)\s*', _plain(w.kid)) if t.strip()]
+        for piece in _pieces(w.raw, 'a'):
+            if re.search(r'[a-z]', piece) and re.search(r'[+-]', piece) and re.search(r'\d[a-z]', piece) and _symbols(piece): return sorted(said) == _symbols(piece)
+        return False
     if not re.search(r'how many terms|(?:count|number of)(?: the)? terms', w.text): return False
     said = re.findall(r'\d+', w.answer); right = w.right if w.right is not None else int(said[0]) if len(said) == 1 else None
     for piece in _pieces(w.raw, 'a'):

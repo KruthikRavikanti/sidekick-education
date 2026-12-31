@@ -84,6 +84,18 @@ def _slip(w, short):
     given = decimals(w.text)
     if len(given) < 2 or len({split(x)[0] for x in given}) != 1 or re.search(r'[+×÷]|\d ?- ?\d', w.text):
         return False
+    if len(given) == 2 and re.search(r'\btrue\b', w.text):   # true or false: 2.09 > 2.135
+        claim = re.findall(r'[<>]|\b(?:greater|more|larger|bigger|less|smaller) than\b', w.text)
+        if len(claim) != 1 or not (w.yes or w.no) or re.search(r"\bnot\b|n't", w.text) or Fraction(given[0]) == Fraction(given[1]): return False
+        up = claim[0] in '>' or claim[0].split()[0] in ('greater', 'more', 'larger', 'bigger'); top, other = given if up == w.yes else given[::-1]
+        return Fraction(top) < Fraction(other) and (len(split(top)[1]) < len(split(other)[1])) == short and len(split(top)[1]) != len(split(other)[1])
+    who = re.findall(r'\b([A-Z][a-z]+)\b[^.,;?A-Z\d]*(\d*\.\d+)', w.raw) if len(given) == 2 and not re.search(r'\d', w.kid) else []   # Kim jumped 4.6 m and Jo 4.635 m. Who jumped farther?
+    if len(who) == 2 and who[0][0] != who[1][0] and re.search(r'\bwho\b|\bwhose\b', w.text):
+        most = re.search(r'\b(?:farther|further|farthest|longer|longest|taller|tallest|heavier|heaviest|more|most|higher|highest|greater|greatest)\b', w.text)
+        picked = [n for name, n in who if re.search(rf'\b{name.casefold()}\b', w.words)]
+        if not most or len(picked) != 1 or re.search(r'\bfast|\bless|\bshort', w.text): return False
+        top, other = picked[0], next(n for _, n in who if n != picked[0]) if who[0][1] != who[1][1] else picked[0]
+        return Fraction(top) < Fraction(other) and (len(split(top)[1]) < len(split(other)[1])) == short and len(split(top)[1]) != len(split(other)[1])
     said, size = decimals(w.words), lambda x: len(split(x)[1]) * (-1 if short else 1)
     if len(given) == 2:
         sign = re.findall(r'[<>=]', w.words)

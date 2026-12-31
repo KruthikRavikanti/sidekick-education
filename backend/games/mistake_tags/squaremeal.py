@@ -33,13 +33,15 @@ def _(w):
 @rule('adds_the_widths_not_the_squares')
 def _(w):
     """Squares of 3 and 4 make a square of 7, so 49 (or, going back, 13 and 5 leave 8, so 64)."""
+    row = re.search(rf'side (?:length )?(?:of )?({_N})\b[^.?]*\bside (?:length )?(?:of )?({_N})\b[^.?]*\bsame area\b[^.?]*\bside (?:length )?(?:of )?({_N})\b', w.text)   # true or false: squares with side 5 and side 12 cover the same area as one with side 17
+    if row and w.text.count('square') >= 3: return w.yes and bool(re.match(r'(?:false|no)\b', w.answer.casefold())) and Fraction(row[1]) + Fraction(row[2]) == Fraction(row[3])
     key = [w.right] if w.right is not None else _nums(re.sub('(?:square|sq) .*', '', w.answer.casefold()))
     if len(key) != 1 or w.k is None or not re.search(r'\bright\b|pythag|hypotenuse|\blegs?\b', w.text) or 'perimeter' in w.text: return False
     right, sides = Fraction(key[0]), set()
     if re.search(r'\bareas?\b', w.text):
         for n in _nums(_plain(w.text)): sides |= {n} | ({_root(n)} - {None})
     else: sides = set(_nums(_plain(w.text)))
-    asked_area = bool(re.search(r'(?:what|find|how (?:big|large)|give)[^.?]*\bareas?\b|\bareas? (?:is|of the (?:third|big|large|largest|biggest|other|missing)[^.?]*)\?', w.text))
+    asked_area = bool(re.search(r'(?:what|find|how (?:big|large)|give)[^.?]*\bareas?\b|\bareas? (?:is|of the (?:third|big|large|largest|biggest|other|missing)[^.?]*)\?', w.text) or re.search(r'\bc' + _SQ + r' ?(?:=|is) ?[?_]', w.text))
     asked_side = not asked_area and bool(re.search(r'how (?:long|wide)|\blength\b|\bside\b|hypotenuse|missing leg', w.text))
     made = set()
     for a, b in combinations(sorted(sides), 2):
@@ -76,6 +78,10 @@ def _(w):
 @rule('tests_the_sides_in_the_order_given')
 def _(w):
     """`Sides 13, 5, 12: right triangle?` No, 13 squared + 5 squared is not 12 squared. The child's own numbers must show it: a bare no can come from anything."""
+    wrote, key = (re.fullmatch(rf'({_N}){_SQ} ?\+ ?({_N}){_SQ} ?= ?({_N}){_SQ}', re.sub(r'(?<=\d) ?(?:cm|in|ft|m|inches|feet)\b', '', text.strip(' .'))) for text in (w.words, w.answer.casefold()))
+    if wrote and key and re.search(r'triang|\bsides\b', w.text):   # `Write the equation you test.`
+        given, mine, real = _nums(_plain(w.text)), [Fraction(x) for x in wrote.groups()], [Fraction(x) for x in key.groups()]
+        return len(given) == 3 and sorted(given) == sorted(real) and max(real) == real[2] and max(mine) != mine[2] and mine in (given, [given[1], given[0], given[2]])
     q = _three(w)
     if not q or not _is_right(q) or max(q) == q[2] or w.yes and not w.no: return False
     if not (w.no or re.search(r'not|\u2260|!=|<|>', w.words)): return False

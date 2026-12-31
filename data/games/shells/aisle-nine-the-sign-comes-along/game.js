@@ -12,12 +12,12 @@ Sidekick.game(Sidekick.shell({
     { route: "4x + 3 − x + 2", x: [2, 4] },
     { route: "2x + 6 − 4x + 1", x: [1, 3], ask: "Bev zigzags all over the aisle. Where does she end up? Send Otis there." },
     { route: "3/2x + 4 − 1/2x + 3", x: [2, 4], ask: "Half slides count too. Give Otis one short way to the same spot.", hint: "Three halves take away one half. How many slides is that?" },
-    { route: "3 − 2x + 5x − 4", x: [2, 3], ask: "Steps and slides are mixed up. What is the short way for Otis?" },
+    { route: "3 − 2x + 5x − 4", x: [2, 3], fix: true },
     { alt: [
       { route: "4x + 2 − 2x − 6", x: [3, 5] },
-      { route: "5/2x + 1 − 7/2x + 4", x: [2, 4] },
-      { route: "7 − 3x + x − 5", x: [2, 4] },
-      { route: "5 − 4x + 3 + x", x: [1, 3] }] }
+      { route: "3/4x − 8 + 1/4x + 3", x: [4, 8] },
+      { route: "6x − 5 + 4x − 8", x: [1, 2] },
+      { route: "5.5x + 4 − 2.5x + 7", x: [2, 4] }] }
   ],
   spares: [
     { route: "3x + 1 − 2x + 5", x: [2, 4] },

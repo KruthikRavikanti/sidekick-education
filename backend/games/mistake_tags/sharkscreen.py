@@ -34,6 +34,9 @@ def _(w): legs = _legs(w); return bool(legs) and w.says(legs[0] * legs[1])
 
 @rule('counts_only_whole_squares')
 def _(w):
+    told = re.search(r'\b(\d+) (?:whole|full|complete) squares', w.text)   # the problem says how many are whole
+    key = re.match(r'\s*(\d+(?:\.\d+)?)', w.answer)
+    if told and 'triangle' in w.text: return bool(key) and F(key[1]) > int(told[1]) and w.says(F(told[1]))
     legs = _legs(w)
     if not legs or any(n.denominator != 1 for n in legs): return False
     a, b = (int(n) for n in legs)
@@ -47,6 +50,8 @@ def _sides(w):
     if not re.search(r'\btrapezoid|\btrapezium', w.text): return None
     high = _after(w, 'height', 'high', 'tall', 'altitude')
     pair = re.search(rf'\b(?:parallel sides|bases)\b[^\d.?!]*({_N}){_UNIT}\s*(?:and|,|by)\s*({_N})', w.text) or re.search(rf'({_N}){_UNIT}\s*and\s*({_N}){_UNIT}\s+(?:parallel sides|bases)\b', w.text)
+    if not pair:   # the top is 3 ft wide, the bottom is 7 ft wide
+        top, bottom = (re.search(rf'\b{name}\b(?: (?:side|edge|base))?(?: is| measures|:)? ({_N}){_UNIT}', w.text) for name in ('top', 'bottom')); pair = top and bottom and (None, top[1], bottom[1])
     if high is None or not pair: return None
     a, b = F(pair[1]), F(pair[2])
     return (a, b, high) if a != b and (w.right is None or w.right == (a + b) / 2 * high) else None

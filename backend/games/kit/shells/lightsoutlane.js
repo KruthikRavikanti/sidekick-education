@@ -3,12 +3,13 @@
      light: [3, 4]            build the house room by room, then pull lamp chains so that 3/4 of it is lit: 4 rooms, 3 lit.
                               trap: 3 lit and 4 dark, a house of 7 rooms (made by itself)
      copies: [5, 8]           the same, but the order is 5 tickets of 1/8 each: 8 rooms, 5 lit.              trap: 5 lit and 8 dark
+     fix: [3, 4]              a sleepy builder has already built the slip: 3 lit and 4 dark. The child looks, and takes rooms off until 3/4 is lit.
      house: [4, 3]            4 rooms, 3 are awake. Pack the snail's tray: a cookie for every awake room on top, a milk for EVERY room below.
                               The tray is the fraction.                                                      trap: 3 cookies, 7 milks (awake rooms counted twice)
      house: [5, 3], next: [4, 2]              a second house stands beside it. Only the red one is the whole.
      house: [4, 1], next: [3, 3], both: true  both houses together are the whole: 4/7
    Limits: light and copies up to 10 rooms with top + bottom at most 16. house: up to 10 rooms (6 with a neighbor), at most 16 milks for the slip.
-   Round keys: one of the three above; next, both; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: one of the four above; next, both; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), tops (six emoji for the roof), night ('blue' or 'plum'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -73,18 +74,18 @@
   var JOBS = {
     /* -------------------------------------------------------------- build it, light it */
     light: {
-      read: function (o, no) { var q = o.light || o.copies; if (!Array.isArray(q) || !int(q[1], 2, 10) || !int(q[0], 1, q[1]) || q[0] + q[1] > 16) no('needs `light` or `copies`: [lit rooms, all rooms], up to 10 rooms, both together at most 16'); return { kind: o.copies ? 'copies' : 'light', a: q[0], b: q[1], cols: colsFor(q[1]) }; },
-      data: function () { return { n: 0, lit: [] }; },
-      say: function () { return 'Drag rooms onto the lot. Then pull the lamp chains!'; },
-      ask: function (r) { return r.kind === 'copies' ? 'Each ticket lights {1/' + r.b + '} of the house. Use all ' + r.a + '!' : r.a === r.b ? 'Build a house with {' + r.a + '/' + r.b + '} of it lit up.' : 'Moon looks for a house that is {' + r.a + '/' + r.b + '} lit.'; },
+      read: function (o, no) { var q = o.light || o.copies || o.fix; if (!Array.isArray(q) || !int(q[1], 2, 10) || !int(q[0], 1, q[1]) || q[0] + q[1] > 16) no('needs `light`, `copies` or `fix`: [lit rooms, all rooms], up to 10 rooms, both together at most 16'); if (o.fix && q[0] === q[1]) no('needs a dark room in `fix`'); return { kind: o.copies ? 'copies' : o.fix ? 'fix' : 'light', a: q[0], b: q[1], cols: colsFor(q[1]) }; },
+      data: function (r) { return r.kind === 'fix' ? { n: r.a + r.b, lit: Array.apply(null, Array(r.a)).map(function (z, i) { return i; }) } : { n: 0, lit: [] }; },
+      say: function (r) { return r.kind === 'fix' ? 'Look at this house first. Too many rooms? The arrow takes one off.' : 'Drag rooms onto the lot. Then pull the lamp chains!'; },
+      ask: function (r) { return r.kind === 'fix' ? 'Moon ordered {' + r.a + '/' + r.b + '} lit. The builder was half asleep. Fix it!' : r.kind === 'copies' ? 'Each ticket lights {1/' + r.b + '} of the house. Use all ' + r.a + '!' : r.a === r.b ? 'Build a house with {' + r.a + '/' + r.b + '} of it lit up.' : 'Moon looks for a house that is {' + r.a + '/' + r.b + '} lit.'; },
       action: 'Good night!',
       win: function (r) { return r.a === r.b ? 'Every room is lit. {' + r.a + '/' + r.b + '} is the whole house!' : (r.kind === 'copies' ? r.a + ' of the ' : r.a + ' of every ') + r.b + ' rooms are lit. That is {' + r.a + '/' + r.b + '}!'; },
       // a house of 8 rooms with 6 lit is 3/4 lit too. The tickets name their size, so there the number of rooms is fixed
-      same: function (r, d) { return r.kind === 'light' && d.n > r.b && d.n % r.b === 0 && d.lit.length * r.b === r.a * d.n; },
+      same: function (r, d) { return r.kind !== 'copies' && d.n > r.b && d.n % r.b === 0 && d.lit.length * r.b === r.a * d.n; },
       why: function (r) { return r.a + ' lit and ' + r.b + ' dark make ' + (r.a + r.b) + ' rooms. The ' + r.b + ' means ALL the rooms.'; },
-      how: function (r) { return ['The bottom number is all the rooms. Drag ' + r.b + '.', { at: r.b, say: 'The top number is the lit ones. Pull ' + r.a + (r.a === 1 ? ' chain.' : ' chains.') }]; },
-      lesson: function (r) { return ['The bottom number, ' + r.b + ', counts every room.', { at: r.b, say: 'One room is {1/' + r.b + '} of the house now.' }, { at: r.b + r.a, say: r.a + ' of the ' + r.b + ' rooms are lit: {' + r.a + '/' + r.b + '}.' }]; },
-      steps: function (r, slip) { var out = [{ tap: 'room', times: slip ? r.a + r.b : r.b }], i; for (i = 0; i < r.a; i++) out.push({ tap: 'r' + i }); return out; },
+      how: function (r) { return r.kind === 'fix' ? ['Count all the rooms. There are ' + (r.a + r.b) + ', and Moon ordered ' + r.b + '.', { at: r.a, say: 'Now ' + r.a + ' of the ' + r.b + ' rooms are lit.' }] : ['The bottom number is all the rooms. Drag ' + r.b + '.', { at: r.b, say: 'The top number is the lit ones. Pull ' + r.a + (r.a === 1 ? ' chain.' : ' chains.') }]; },
+      lesson: function (r) { return r.kind === 'fix' ? ['The ' + r.b + ' at the bottom counts ALL the rooms, lit and dark.', { at: 1, say: 'Here are ' + (r.a + r.b) + '. So ' + r.a + ' of them must go.' }, { at: r.a, say: r.b + ' rooms, and ' + r.a + ' of them are lit: {' + r.a + '/' + r.b + '}.' }] : ['The bottom number, ' + r.b + ', counts every room.', { at: r.b, say: 'One room is {1/' + r.b + '} of the house now.' }, { at: r.b + r.a, say: r.a + ' of the ' + r.b + ' rooms are lit: {' + r.a + '/' + r.b + '}.' }]; },
+      steps: function (r, slip) { if (r.kind === 'fix') return slip ? [{ tap: 'room' }, { tap: 'off' }] : [{ tap: 'off', times: r.a }]; var out = [{ tap: 'room', times: slip ? r.a + r.b : r.b }], i; for (i = 0; i < r.a; i++) out.push({ tap: 'r' + i }); return out; },
       check: function (r, d) { return (d.n === r.b && d.lit.length === r.a) || JOBS.light.same(r, d); }, trap: function (r, d) { return d.n === r.a + r.b && d.lit.length === r.a; }, ready: function (r, d) { return d.n > 0 && d.lit.length > 0; },
       tell: function (r, d) { var a = d.lit.length; return d.n === r.b ? 'There are ' + r.b + ' rooms. Now light ' + r.a + ' of them.' : a === r.a && d.n === r.a + r.b ? null : 'That is {' + a + '/' + d.n + '}. The bottom number counts ALL the rooms.'; },
       scene: function (X, V) {

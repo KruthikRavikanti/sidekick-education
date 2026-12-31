@@ -63,6 +63,12 @@
      "child": "10",
      "answer": "21",
      "check": "11 + 10 = 21"
+    },
+    {
+     "problem": "15 kids have a bike but no scooter, and 6 kids have a bike and a scooter. How many kids have a bike in all?",
+     "child": "15",
+     "answer": "21",
+     "check": "15 + 6 = 21"
     }
    ]
   }
@@ -131,6 +137,12 @@
      "child": "60%",
      "answer": "30%",
      "check": "6 ÷ 20 = 30%"
+    },
+    {
+     "problem": "50 students take art. 20 of them are in band. The band has 40 students. What percent of the art students are in band?",
+     "child": "50%",
+     "answer": "40%",
+     "check": "20 ÷ 50 = 0.4"
     }
    ]
   }

@@ -7,7 +7,10 @@ from backend.games.mistakes import rule
 def claim(w):
     """(whole, taken, said to be left) when the problem holds exactly one full take-away such as 63 - 28 = 35."""
     found = set(re.findall(r'(?<![\d.+-])(\d+) ?- ?(\d+) ?= ?(\d+)(?!\d|\.\d| ?[+-])', w.text))
-    return tuple(int(x) for x in found.pop()) if len(found) == 1 else None
+    if found: return tuple(int(x) for x in found.pop()) if len(found) == 1 else None
+    # "Nia had 90 beads. She used 34 and has 56 left."
+    story = re.search(r'\b(?:had|has|there (?:were|are)|starts? with|started with) (\d+)\b.*?\b(?:used|gave|gives|ate|eats|lost|loses|sold|sells|took|takes|spent|spends|uses|gave away)\b[^.?!]*?\b(\d+)\b.*?\b(\d+)\b[^.?!]*\bleft\b', w.text)
+    return tuple(int(x) for x in story.groups()) if story and len(re.findall(r'\d+', w.text)) == 3 and int(story[1]) - int(story[2]) == int(story[3]) else None
 
 
 @rule('does_not_check')

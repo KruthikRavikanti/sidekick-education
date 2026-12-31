@@ -16,6 +16,11 @@ def _product(w, first, second):
 
 
 def _two_digits(w):
+    for text in (w.text, w.check.casefold()):   # "a garden is 32 feet by 21 feet", also when its partial products 30 × 20 and 2 × 1 stand beside it
+        found = {tuple(sorted(map(int, pair))) for pair in re.findall(r'(?<![\d.,/])(\d{2})(?: (?:feet|foot|ft|inches|in|yards|yd|meters|m|cm|tiles|squares))?\s*(?:×|x|\*|times|by)\s*(\d{2})(?!\d|[.,/]\d)', text)}
+        whole = [pair for pair in found if all(n % 10 for n in pair)]
+        if len(whole) == 1 and all(set(pair) <= {n // 10 * 10 for n in whole[0]} | {n % 10 for n in whole[0]} for pair in found - set(whole)):
+            return whole[0]
     pair = _product(w, r'\d{2}', r'\d{2}')
     return pair if pair and all(n % 10 for n in pair) else None
 
@@ -72,6 +77,7 @@ def _(w):
     if pair:
         parts = _parts(*pair)
         slip = [parts[0] // 10] + parts[1:]
-        return _listed(w, *slip) or w.says(sum(slip))
+        if _listed(w, *slip) or w.says(sum(slip)):
+            return True
     pair = _product(w, r'\d0', r'\d0')
     return bool(pair) and all(pair) and w.says(pair[0] * pair[1] // 10)

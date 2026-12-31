@@ -29,6 +29,8 @@ def signed(text):
 def terms(w):
     """The one sum in the problem as [(takes away, has its own minus, whole, part)], or None. Only plus and minus."""
     text = w.raw.replace('{', ' ').replace('}', ' ')
+    if not re.search(r'[\d)]\s*[+-]\s*[\d(-]', text) and re.search(r'\b(?:drops?|dropped|falls?|fell|sinks?|sank|dives?|dove|loses?|lost|goes down|went down|spends?|spent|rises?|rose|climbs?|climbed|goes up|went up)\b', text.casefold()):
+        text = re.split('[=≈]', w.check)[0]   # a story: the sum stands in the key's working
     if re.search(r'[×÷*|^<>]|\d\s*x\s*\d|\)\s*\(|\d\s*\(', text):
         return None
     runs = [run for run in re.findall(rf'(?:[+-]?\s*(?:\(\s*-\s*{_N}\s*\)|-?\s*{_N})\s*)+', text) if re.search(r'[\d)]\s*[+-]\s*[\d(-]', run)]

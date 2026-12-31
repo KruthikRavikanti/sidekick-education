@@ -4,12 +4,12 @@ Sidekick.game(Sidekick.shell({
   shell: "napcat",
   title: "Cat on the Keyboard: A Box That Fits",
   emoji: "📦",
-  premise: "Steve wants a box for the middle half of his naps. Clip on three naps, and it folds itself.",
+  premise: "Which nap is the middle one? Steve must know. Then he wants a box for the middle half of them.",
   outro: "First put the data in order. The box goes from Q1 to Q3, and the median is the line inside.",
   hint: "Which nap is really the middle one? Are the naps in order?",
   tag: "middle_of_the_messy_list",
   rounds: [
-    { kind: "box", naps: [20, 5, 30, 10, 45, 15, 25] },
+    { kind: "box", only: "median", naps: [20, 5, 30, 10, 45] },
     { kind: "box", naps: [40, 10, 25, 50, 10, 35, 20], hint: "Two naps of 10 minutes are two naps. Line them all up first." },
     { kind: "box", naps: [15, 50, 5, 30, 45, 22, 10, 35, 25, 55, 40], hint: "11 naps: 5 shorter ones, the median, 5 longer ones." },
     { kind: "box", naps: [50, 45, 30, 25, 20, 15, 5], hint: "This row is in order, but from long to short. Q1 belongs to the short naps." },
@@ -20,6 +20,9 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { kind: "box", only: "median", naps: [15, 40, 25, 50, 10] },
+    { kind: "box", only: "median", naps: [35, 20, 5, 45, 25, 60, 10] },
+    { kind: "box", naps: [20, 5, 30, 10, 45, 15, 25] },
     { kind: "box", naps: [14, 36, 20, 6, 48, 28, 10] },
     { kind: "box", naps: [40, 15, 30, 20, 55, 25, 35] },
     { kind: "box", naps: [25, 5, 40, 10, 60, 15, 50, 30, 20, 45, 35] },

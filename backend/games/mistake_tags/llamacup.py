@@ -43,6 +43,12 @@ def _(w):
     if listed and said:
         right = _places(re.sub(r'(\d)\s*\|\s*(\d)', r'\1/\2', w.answer.casefold()).replace('{', '').replace('}', ''))
         return right == Counter(F(x) for x in listed) and said != right and said == Counter(_top_as_eighths(x) for x in listed)
+    if not re.search(r'fourths|quarters|sixteenths', w.text):
+        only = [f for f in w.fractions if f != (1, 8)]
+        # "3/4 inch. On which mark does it go?" with the answer 6, or "above ___/8": the key itself says that the marks are eighths
+        if len(only) == 1 and only[0][1] in (2, 4) and re.search(r'\b(?:which|what) mark\b|[_?]+ ?/ ?8\b', w.text) and w.right == Fraction(8 * only[0][0], only[0][1]): return w.says(Fraction(only[0][0]))
+        # "Ben puts the X for 3/4 above 3/8. Is he right?"
+        if len(only) == 2 and only[0][1] in (2, 4) and only[1] == (only[0][0], 8) and re.search(r'\b(?:above|over|at|on)\b', w.text) and re.search(r'\b(?:right|correct)\b[^?]*\?', w.text) and re.match(r'\s*no\b', w.answer.casefold()): return w.yes
     if not re.search(r'eighths|/8', w.text) or re.search(r'fourths|quarters|sixteenths', w.text): return False
     asked = [(a, b) for a, b in w.fractions if b in (2, 4)]
     if len(asked) != 1 or len([f for f in w.fractions if f != (1, 8)]) != 1: return False
@@ -63,6 +69,9 @@ def _groups(w):
     text = re.sub(r'\b(' + '|'.join(_NUMBER) + r')\b', lambda m: str(_NUMBER[m[1]]), w.text)
     marks = re.findall(rf'({_AMOUNT})(?: inch(?:es)?| yards?| feet| foot| in)? ?[:=] ?(x(?:[ ,]*x)*)\b', text)
     if marks: return [(len(re.findall('x', x)), F(a)) for a, x in marks], len(re.findall(r'\d+/\d+', text))
+    # "4 X's above 1/2 mile and 2 X's above 1 mile", "1/4 has 3 X's, 1/2 has 2 X's"
+    above = [(int(n), F(a)) for n, a in re.findall(rf"(?<![\d/])(\d+) (?:x'?s?|dots?|marks?) (?:is |are )?(?:above|over|at|on) ({_AMOUNT})(?![\d/])", text)] or [(int(n), F(a)) for a, n in re.findall(rf"(?<![\d/])({_AMOUNT})(?: inch(?:es)?| yards?| feet| foot| miles?| cups?)? has (\d+) (?:x'?s?|dots?|marks?)(?![a-z])", text)]
+    if above: return above, len(above) if all(F(f) in {a for _, a in above} for f in re.findall(r'\d+/\d+', text)) else -1
     found = re.findall(r"(?<![\d/])(\d+)(?! ?[/\d]) (?:[a-z']+ ){0,5}?(\d+ \d+/\d+|\d+/\d+)", text)
     return [(int(n), F(a)) for n, a in found], len(re.findall(r'\d+/\d+', text))
 

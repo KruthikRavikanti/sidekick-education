@@ -35,12 +35,23 @@ def _two(w):
     return None if bool(alike) == bool(other) else 'alike' if alike else 'different'
 
 
+def _same_or_not(w):
+    """`Are a square and a long rectangle just the same shape?` yes, or `Are they different?` no, when both have the same number of sides and the key says that they are not the same."""
+    found = re.findall(r'\b(triangle|square|rectangle|rhombus|trapezoid)s?\b', w.text); key = w.answer.casefold()
+    if len(found) != 2 or _SIDES[found[0]] != _SIDES[found[1]] or re.search(_COLOR, w.text) or re.search(r'\bnot\b|n\'t\b|\bturn', w.text): return False
+    if not re.fullmatch(r'(?:yes|no|true|false)\b[^a-z]*', w.words): return False
+    same, other = re.search(r'\b(?:are|is)\b[^.?]*\b(?:the same|alike)\b', w.text), re.search(r'\b(?:are|is)\b[^.?]*\bdifferent\b', w.text)
+    if bool(same) == bool(other) or re.search(r'the same (?:number|amount)|same (?:number|amount)', w.text): return False
+    return bool(re.match(r'no\b|false\b', key)) and w.yes if same else bool(re.match(r'yes\b|true\b', key)) and w.no
+
+
 @rule('compares_color_or_size')
 def _(w): return bool(_two(w) and re.search(_COLOR, w.words)) and not re.search(_SHAPE, w.words) and not re.search(_COLOR, w.answer.casefold())
 
 
 @rule('same_number_so_same_shape')
 def _(w):
+    if _same_or_not(w): return True
     if _two(w) != 'different' or set(_names(w)) != {'square', 'rectangle'}: return False
     if re.search(r'\b(?:long|longer|short|shorter|equal|even|lengths?|size|big|bigger|small|smaller|tall|taller|wide|wider|stretched|thin|only|but|all)\b|sides? (?:are |is )?(?:the )?same|same sides?', w.words): return False
     return bool(re.search(r'\bnot different\b|\bno difference\b|^nothing\b|^none\b|\b(?:they are|they\'re|are|look) (?:just |both )?the same\b|\bboth (?:have |has |got )?(?:4|four) (?:sides?|corners?)\b', w.words))

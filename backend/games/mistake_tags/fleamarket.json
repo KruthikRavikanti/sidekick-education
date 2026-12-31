@@ -167,6 +167,12 @@
      "child": "3,000 and 4,000",
      "answer": "4,000 and 7,000",
      "check": ""
+    },
+    {
+     "problem": "1 yard is 3 feet. 2 yards is 6 feet. 3 yards is 9 feet. 8 yards is ___ feet.",
+     "child": "12",
+     "answer": "24",
+     "check": ""
     }
    ]
   }

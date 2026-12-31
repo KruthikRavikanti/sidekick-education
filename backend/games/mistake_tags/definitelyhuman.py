@@ -21,6 +21,8 @@ def _(w):
 def _(w):
     if 'outlier' not in w.text: return False
     there, told, said = _points(w.text), _points(w.answer), _points(w.kid)
+    claim = re.search(rf'(?:the point |point )?{_POINT} is (?:an|the) outlier', w.text)   # true or false: (10, 100) is an outlier. It is the highest dot, on the line of the others
+    if claim: q = F(claim[1]), F(claim[2]); return bool(w.yes and re.search(r'^\s*(?:no|false|not)\b', w.answer.casefold())) and len(there) > 2 and all(q[1] > p[1] for p in there if p != q)
     no = bool(re.search(r'^\s*(?:no\b|none\b|there (?:is|are) (?:no|none|not)\b|false\b)', w.answer.casefold()))
     if len(there) < 4:   # is the biggest always one?
         always = re.search(r'\b(?:highest|greatest|largest|biggest)\b', w.text) and re.search(r'\b(?:always|must|has to|automatically)\b', w.text)
@@ -58,8 +60,15 @@ def _changes(text):
     return tuple(found) if len(found) == 2 and not both else None
 
 
+def _lists(text):
+    """Two lists of numbers, `Price: $10, $8, $6. Tickets: 50, 70, 90`: which way each of them goes."""
+    rows = [[float(x) for x in re.findall(r'-?\d+(?:\.\d+)?', row.replace('$', ''))] for row in re.findall(r':\s*((?:\$?-?\d+(?:\.\d+)?[%°]?(?:, ?| and |; ?|(?=[.?!\s]|$))){3,})', text)]
+    if len(rows) != 2 or len(rows[0]) != len(rows[1]): return None
+    ways = ['up' if all(a < b for a, b in zip(r, r[1:])) else 'down' if all(a > b for a, b in zip(r, r[1:])) else None for r in rows]; return tuple(ways) if None not in ways else None
+
+
 @rule('names_it_by_the_second_change')
 def _(w):
-    said, right, way = _kind(w.words), _kind(w.answer.casefold()), _changes(w.text)
+    said, right, way = _kind(w.words), _kind(w.answer.casefold()), _lists(w.text) or _changes(w.text)
     if not said or not right or said == right or not way: return False
     return right == ('positive' if way[0] == way[1] else 'negative') and said == ('positive' if way[1] == 'up' else 'negative')

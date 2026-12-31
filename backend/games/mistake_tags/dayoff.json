@@ -69,6 +69,12 @@
      "child": "53",
      "answer": "35",
      "check": "5 × 7 = 35"
+    },
+    {
+     "problem": "4 rows of 8 chairs make 32 chairs. How many chairs are in 8 rows of 4?",
+     "child": "23",
+     "answer": "32",
+     "check": "8 × 4 = 32"
     }
    ]
   }

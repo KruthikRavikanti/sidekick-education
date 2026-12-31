@@ -34,7 +34,7 @@
     else t += wow ? D.oval(0, -8.300, 2.200, 2.900, '#7a2440') : D.path('M-4.500 -10q4.500 ' + (yay ? 8 : 5.500) + ' 9 0' + (yay ? 'z' : ''), yay ? '#7a2440' : 'none', 'stroke="' + INK + '" stroke-width=".9"');
     if (kid && !baby) t += D.path('M-7 -28q0 -7 7 -7t7 7z', '#ff5d5d') + D.path('M-2.300 -28q0 -7 2.300 -7t2.300 7z', '#ffd45c') + D.line(0, -35, 0, -37.500, INK, 0.900) + D.oval(-3.600, -37.800, 3.800, 1.100, '#4aa8ff') + D.oval(3.600, -37.800, 3.800, 1.100, '#35c08b');
     if (hot) t += [-9, -3, 3, 9].map(function (q, i) { return D.line(q, -28 + i % 2 * 3, q - 1.500, -23 + i % 2 * 3, '#6fc4ff', 1); }).join('');
-    return P.at(x, y, z, t, o.more);
+    return '<g ' + (o.more || '') + '>' + P.at(x, y, z, t) + '</g>';
   };
   var flame = function (x, y, s) { return P.at(x, y, s, D.path('M0 0q-2 -.4 -2 -2.600 0 -1.800 2 -4.400 2 2.600 2 4.400 0 2.200 -2 2.600z', '#ff8a2b') + D.path('M0 -.3q-1 -.2 -1 -1.500 0 -1 1 -2.300 1 1.300 1 2.300 0 1.300 -1 1.500z', '#fff3a0')); };
   // a big wax digit with a wick. (x, y) is the middle of its foot, 13 tall

@@ -3,10 +3,11 @@
    are worth ONE hat of the next size. The child pushes each door up, one step for each hat (0 to 9), and the doors write the answer on the board under the sum. Then it is played out,
    from the right: a door too low, and hats go BONK and fly off. A door too high, and a pigeon moves in.
      kind: 'plus', a: 4576, b: 2851       hats rain down: a and then b. Ten in one place pop into one big hat next door. trap: that hat is forgotten everywhere, 6,327
+                                          done: true, also for 'minus': the goat has set the doors already, with just that mistake. The child mends them
      kind: 'minus', a: 6004, b: 1958      the goat eats b of the a hats. Somebody has too few: a bigger hat is opened. trap: a 0 that gets ten and gives one on keeps ten, 4,156
      kind: 'lend', a: 4003                only the opening: the mouse needs ten more, how many has everybody then? 3, 9, 9 (and 13). The ones may not be 9, the tens must be 0. trap: 3, 10, 10
    Numbers: 100 to 99,999, answers too. In 'minus' the trap must differ from the answer: some 0 must lend.
-   Round keys: kind, a, b; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: kind, a, b, done; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), flags (six emoji), time ('day' | 'dusk'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -111,10 +112,13 @@
       var ev = plan(r), k = 0; back(); ph = 'run'; X.busy = true; if (fx.calm) { ev.forEach(act); ph = 'end'; X.busy = false; paint(); then(); return; }
       paint(); var next = function () { if (!st.el.isConnected || ph !== 'run') return; if (k >= ev.length) { ph = 'end'; X.busy = false; paint(); then(); return; } var e = ev[k]; k += 1; act(e); paint(); X.sk.after({ all: 500, pile: 380, pack: 520, open: 720, eat: 380, walk: 330 }[e.t], next); }; X.sk.after(250, next);
     };
-    var x0 = null, set = function (i, v) { v = clamp(v, 0, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if ((d.n[i] || 0) === v) return; d.n[i] = v; d.moved = true; sound(v % 5 ? 'tick' : 'pop'); };
-    for (var c = first; c < r.w; c++) (function (i) { K.hot(X, 'd' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), one step up', function () { set(i, (d.n[i] || 0) + 1); }); K.hot(X, 'f' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), five steps up', function () { set(i, (d.n[i] || 0) + 5); }, 9); })(c);
-    K.touch(st, { x: 0, y: TOP - 1, w: 100, h: FLOOR - TOP + 2, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, start: function (p) { var i = Math.round((CX(0) - p[0]) / 18.6); x0 = i >= first && i < r.w && Math.abs(CX(i) - p[0]) < 9 ? i : null; if (x0 === null) K.nope(st, p[0], p[1]); },
-      value: function () { return x0 === null ? 0 : ph !== 'build' ? -1 : d.n[x0] || 0; }, want: function (x, y) { return x0 === null ? null : clamp(Math.round((HEAD - 0.9 - y) / STEP), 0, MAX); }, set: function (v) { set(x0, v); X.draw(); st.changed(); } });
+    // a tap is one step more, and after 9 the door is down again
+    var up1 = function (i) { var v = (d.n[i] || 0) + 1; return v > MAX ? 0 : v; };
+    var x0 = null, y1 = 0, n1 = 0, went = false, set = function (i, v) { v = clamp(v, 0, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if ((d.n[i] || 0) === v) return; d.n[i] = v; d.moved = true; sound(v % 5 ? 'tick' : 'pop'); };
+    for (var c = first; c < r.w; c++) (function (i) { K.hot(X, 'd' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), one step up', function () { set(i, up1(i)); }); K.hot(X, 'f' + i, CX(i), 80, 9.6, 9.6, 'The door of the ' + WHO[i] + ' (' + PLACE[i] + '), five steps up', function () { set(i, (d.n[i] || 0) + 5); }, 9); })(c);
+    var hand = K.touch(st, { relative: true, x: 0, y: TOP - 1, w: 100, h: FLOOR - TOP + 2, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, start: function (p) { var i = Math.round((CX(0) - p[0]) / 18.6); y1 = p[1]; went = false; n1 = d.n[i] || 0; x0 = i >= first && i < r.w && Math.abs(CX(i) - p[0]) < 9 ? i : null; if (x0 === null) K.nope(st, p[0], p[1]); },
+      value: function () { return x0 === null ? 0 : ph !== 'build' ? -1 : d.n[x0] || 0; }, want: function (x, y) { if (x0 === null || (!went && Math.abs(y1 - y) < STEP * 0.6)) return null; went = true; return clamp(n1 + Math.round((y1 - y) / STEP), 0, MAX); }, set: function (v) { set(x0, v); X.draw(); st.changed(); } });
+    if (hand) hand.addEventListener('pointerup', function () { if (x0 === null || went || !X.started() || X.won() || X.busy) return; set(x0, up1(x0)); X.draw(); st.changed(); });
     return {
       draw: function () { for (var i = first; i < r.w; i++) [['d', 1], ['f', 5]].forEach(function (q) { var sp = st.sprites[q[0] + i], y = lint(Math.min(MAX, (d.n[i] || 0) + q[1])); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(CX(i), y, { jump: true }); }); paint(); },
       miss: function () { go(function () { var low = res.indexOf('bonk') >= 0, high = res.indexOf('coo') >= 0; X.say(low ? 'BONK! That door is too low for all the hats.' : high ? 'There is room left over. A pigeon moves in!' : X.askFor()); X.later(4600, function () { back(); X.say(X.askFor()); }); }); },
@@ -128,19 +132,19 @@
   var presses = function (i, n) { var o = []; for (; n > 4; n -= 5) o.push({ tap: 'f' + i }); for (; n > 0; n -= 1) o.push({ tap: 'd' + i }); return o; }, taps = function (n) { return Math.floor(n / 5) + n % 5; };   // one step for each press, because the button moves up with the door
   var KIND = {
     plus: { say: 'Push each door up. One hat needs one step.', action: 'Rain hats!',
-      ask: function (r) { return 'The wind drops ' + com(r.a) + ' hats, then ' + com(r.b) + '. How high is each door?'; },
+      ask: function (r) { return r.done ? 'The goat set the doors for ' + com(r.a) + ' + ' + com(r.b) + '. Check every door!' : 'The wind drops ' + com(r.a) + ' hats, then ' + com(r.b) + '. How high is each door?'; },
       win: function (r) { return com(r.a) + ' + ' + com(r.b) + ' = ' + com(r.sum) + '. Every hat came through!'; },
       why: function (r) { var i = carry1(r); return r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Ten of them make ONE hat for the ' + WHO[i + 1] + '. Count it too!'; },
       how: function () { return ['Push a door up. One step is one hat.', { at: 2, say: 'Ten hats make ONE big hat for the neighbor.' }]; },
       lesson: function (r) { var i = carry1(r), n = 0, k; for (k = 0; k <= i; k++) n += taps(r.D[k]); return ['The ' + PLACE[i] + ': ' + r.A[i] + ' + ' + r.B[i] + ' = ' + (r.A[i] + r.B[i]) + '. Only ' + (r.A[i] + r.B[i] - 10) + ' stay.', { at: Math.max(1, n - 1), say: 'The other ten make ONE big hat for the ' + WHO[i + 1] + '.' }, { at: n + 1, say: 'So the ' + PLACE[i + 1] + ' are ' + r.A[i + 1] + ' + ' + r.B[i + 1] + ' + 1 = ' + (r.A[i + 1] + r.B[i + 1] + 1) + '.' }]; } },
     minus: { say: 'Push each door up for the hats that stay.', action: 'Let the goat in!',
-      ask: function (r) { return com(r.a) + ' hats. The goat eats ' + com(r.b) + '. How high must each door be for the rest?'; },
+      ask: function (r) { return r.done ? 'The goat set the doors for ' + com(r.a) + ' − ' + com(r.b) + '. Check every door!' : com(r.a) + ' hats. The goat eats ' + com(r.b) + '. Set the doors for the rest!'; },
       win: function (r) { return com(r.a) + ' − ' + com(r.b) + ' = ' + com(r.sum) + '. The goat is full!'; },
       why: function () { return 'A 0 gets ten hats and passes ONE on. So it keeps 9, not 10.'; },
       how: function () { return ['Push a door up. One step is one hat that stays.', { at: 2, say: 'Too few hats? Open ONE bigger hat: ten come out.' }]; },
       lesson: function (r) { var l = lender(r), j = l[0].i, k = l.filter(function (e, q) { return q < 1 || e.i === l[q - 1].i - 1; }), low = k[k.length - 1].i - 1; return ['The ' + WHO[low] + ' has only ' + r.A[low] + '. The next one with hats is the ' + WHO[j] + '.', { at: 2, say: r.A[j] + ' becomes ' + (r.A[j] - 1) + '. Every 0 on the way gets ten, gives one, keeps 9.' }, { at: 4, say: 'Now the ' + PLACE[low] + ': ' + (r.A[low] + 10) + ' − ' + r.B[low] + ' = ' + r.D[low] + '.' }]; } },
     lend: { say: 'Push each door up for the hats that each one has THEN.', action: 'Open a big hat!',
-      ask: function (r) { return 'The mouse needs ten more hats. Open ONE bigger hat! What does everybody have then?'; },
+      ask: function (r) { return 'Open ONE big hat for the mouse. How many has everybody then?'; },
       win: function (r) { return r.D.slice(1).reverse().join(', ') + ' and ' + (r.A[0] + 10) + ': that is still ' + com(r.a) + '!'; },
       why: function () { return 'A 0 gets ten hats and passes ONE on. So it keeps 9, not 10.'; },
       how: function (r) { return ['The ' + WHO[r.w - 1] + ' opens one hat. Ten smaller ones come out.', { at: 2, say: 'They go down the row, and one is passed on each time.' }]; },
@@ -157,11 +161,11 @@
         var no = function (t) { fail('hatsoff', name + ' ' + t); }, k = o.kind, whole = function (v) { return typeof v === 'number' && v % 1 === 0 && v > 0 && v < 100000; }; if (!KIND[k]) no('needs `kind`: plus, minus or lend'); if (!whole(o.a) || o.a < 100 || (k !== 'lend' && !whole(o.b))) no('needs `a` (100 to 99999)' + (k === 'lend' ? '' : ' and `b`'));
         var r = { kind: k, a: o.a, b: k === 'lend' ? 0 : o.b }; r.sum = k === 'plus' ? r.a + r.b : r.a - r.b; if (r.sum < 1 || r.sum > 99999) no('has an answer below 1 or over 99,999'); r.w = String(Math.max(r.a, r.sum)).length; r.A = digits(r.a, r.w); r.B = k === 'lend' ? null : digits(r.b, r.w);
         if (k === 'lend') { if (r.A[0] > 8 || r.A[1] !== 0 || r.A.slice(1, -1).some(function (v) { return v; })) no('needs a number like 4003: zeros between the first and the last digit'); r.B = digits(0, r.w); r.D = r.A.slice(); r.D[0] += 10; for (var i = 1; i < r.w - 1; i++) r.D[i] = 9; r.D[r.w - 1] -= 1; } else r.D = digits(r.sum, r.w);
-        r.T = slip(r); if (same(r, r.T, r.D)) no('has nothing to ' + (k === 'plus' ? 'carry' : 'open across a 0')); return r;
+        r.T = slip(r); if (same(r, r.T, r.D)) no('has nothing to ' + (k === 'plus' ? 'carry' : 'open across a 0')); r.done = !!o.done && k !== 'lend'; return r;
       },
-      data: function (G) { return { n: G.r.A.map(function () { return 0; }) }; }, like: function (r) { return r.kind; },
+      data: function (G) { return { n: G.r.A.map(function (v, i) { return G.r.done && !G.demo ? G.r.T[i] || 0 : 0; }) }; }, like: function (r) { return r.kind; },
       say: on('say'), ask: on('ask'), action: on('action'), win: on('win'), why: on('why'), how: on('how'), lesson: on('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); },
-      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i; if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
+      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i, k; if (r.done && !G.demo) { if (bad) return Array(11).join('x').split('').map(function () { return { tap: 'd0' }; }).slice(0, 10); for (i = 0; i < r.w; i++) for (k = ((l[i] || 0) - (r.T[i] || 0) + 10) % 10; k > 0; k--) out.push({ tap: 'd' + i }); return out; } if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
       check: function (r, d) { return same(r, d.n, r.D); }, trap: function (r, d) { return same(r, d.n, r.T); }, ready: function (r, d) { return d.moved; },
       scene: function (X) {
         var n = 0, E = play(X);

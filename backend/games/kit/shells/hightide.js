@@ -6,7 +6,9 @@
      small: 6, big: 12, eat: 2               the wave has eaten 1/2 of the big wall, a bite of 6. Now 1/2 of the small wall: make its mouth the right size.  ans 3, trap: the same mouth, 6
      roof: 8, up: 7, take: 3, trap: [4, 16]  7/8 of the wall stands, the wave takes 3/8. Saw a board and build a roof as long as what stays.     ans 4 planks of 1/8 (2/4 is right as well)
      roof: 6, up: 3, add: 2, trap: [5, 12]   friends bring 2/6 more. The roof has to cover it all.                       ans 5 planks of 1/6
-   Every wave has to eat whole blocks. tide 6 to 16 blocks, big 6 to 12, roof (blocks in the whole place) 3 to 10.
+   Every wave has to eat whole blocks. tide 6 to 16 blocks, big 6 to 12, roof (blocks in the whole place) 3 to 12.
+     tide with each: 5, unit: 'cm'           every block is 5 cm: a wall of 8 blocks is 40 cm. All words count in cm then, for bigger homework numbers.
+     roof with done: true                    somebody else sawed the roof with the bottoms added already (trap). The child mends it (say who in the ask).
    Round keys: one of tide, small, roof; eat, big, up, take or add, trap; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), sky ('noon' or 'sunset'), rounds (3 to 6). */
 (function () {
@@ -14,7 +16,7 @@
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, sky = 'noon', INK = '#4a3020', serial = 0;
   var SKIES = { noon: ['#4db8f0', '#c4eeff', '#ffe3a8', '#f2c879', '#2aa3cf'], sunset: ['#7a4fb5', '#ff9e80', '#ffcf9a', '#e0a066', '#2f6fae'] };
-  var CUTS = [2, 3, 4, 5, 6, 8, 10, 12, 16, 20];
+  var CUTS = [2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24];
 
   K.look('hightide', { world: 'none|none|0||chip|1', host: '🦀', fx: 'splash', art: function (p) {
     var c = SKIES[sky] || SKIES.noon, T = p.T, y = p.top + 31, a = P.grad([c[0], c[1]]), b = P.grad([c[2], c[3]]), s = a.def + b.def + D.rect(0, 0, 100, T, a.url), i;
@@ -54,12 +56,12 @@
   var MODES = {
     /* ---------------------------------------------------------------- two flags on one wall */
     tide: {
-      read: function (o, no) { var n = o.tide, e = o.eat || [], a, b; if (!int(n, 6, 16) || e.length !== 2 || !e.every(function (k) { return int(k, 2, 6); })) no('needs `tide` (6 to 16 blocks) and `eat`, two bottoms such as [2, 3]'); a = n - n / e[0]; b = a - a / e[1]; if (a % 1 || b % 1) no('must give whole blocks, not ' + a + ' and ' + b); if (!int(o.trap, 0, n) || o.trap === b || o.trap > a) no('needs a `trap` from 0 to ' + a + ', not ' + b); return { n: n, e: e, a: a, b: b, trap: o.trap }; },
+      read: function (o, no) { var n = o.tide, e = o.eat || [], a, b; if (!int(n, 6, 16) || e.length !== 2 || !e.every(function (k) { return int(k, 2, 6); })) no('needs `tide` (6 to 16 blocks) and `eat`, two bottoms such as [2, 3]'); a = n - n / e[0]; b = a - a / e[1]; if (a % 1 || b % 1) no('must give whole blocks, not ' + a + ' and ' + b); if (!int(o.trap, 0, n) || o.trap === b || o.trap > a) no('needs a `trap` from 0 to ' + a + ', not ' + b); return { n: n, e: e, a: a, b: b, trap: o.trap, k: o.each || 1, u: o.unit || '', w: function (v) { return v * (o.each || 1) + (o.unit ? ' ' + o.unit : ''); } }; },
       data: function (r) { return { p: [r.n, r.n], on: 0, did: [false, false] }; }, say: 'Drag flag 1 and flag 2: where will the wall end?', action: 'Let the sea come!',
       ask: function (r) { return 'Wave 1 eats ' + fr(1, r.e[0]) + ' of the wall. Wave 2 eats ' + fr(1, r.e[1]) + ' of what still stands.'; },
-      win: function (r) { return r.b + ' of ' + r.n + ' blocks still stand. That is ' + fr(r.b, r.n) + simple(r.b, r.n) + '.'; }, why: function (r) { return 'Wave 2 finds only ' + r.a + ' blocks. It eats ' + fr(1, r.e[1]) + ' of those ' + r.a + ', not of the old ' + r.n + '.'; },
-      how: function (r) { return ['Wave 1 eats ' + fr(1, r.e[0]) + ' of all ' + r.n + '. Flag 1 goes where the wall ends.', { at: 1 + r.n - r.a, say: 'Flag 2: look only at what still stands.' }]; },
-      lesson: function (r) { return [fr(1, r.e[0]) + ' of ' + r.n + ' is ' + (r.n - r.a) + '. So ' + r.a + ' still stand.', { at: 1 + r.n - r.a, say: 'Now the whole wall is only ' + r.a + '.' }, { at: 2 + r.n - r.a, say: fr(1, r.e[1]) + ' of ' + r.a + ' is ' + (r.a - r.b) + '. ' + r.b + ' still stand.' }]; },
+      win: function (r) { return r.w(r.b) + ' of ' + r.w(r.n) + (r.u ? '' : ' blocks') + ' still stand. That is ' + fr(r.b, r.n) + simple(r.b, r.n) + '.'; }, why: function (r) { return 'Wave 2 finds only ' + r.w(r.a) + (r.u ? '' : ' blocks') + '. It eats ' + fr(1, r.e[1]) + ' of those ' + r.w(r.a) + ', not of the old ' + r.w(r.n) + '.'; },
+      how: function (r) { return ['Wave 1 eats ' + fr(1, r.e[0]) + ' of all ' + r.w(r.n) + '. Flag 1 goes where the wall ends.', { at: 1 + r.n - r.a, say: 'Flag 2: look only at what still stands.' }]; },
+      lesson: function (r) { return [fr(1, r.e[0]) + ' of ' + r.w(r.n) + ' is ' + r.w(r.n - r.a) + '. So ' + r.w(r.a) + ' still stand.', { at: 1 + r.n - r.a, say: 'Now the whole wall is only ' + r.w(r.a) + '.' }, { at: 2 + r.n - r.a, say: fr(1, r.e[1]) + ' of ' + r.w(r.a) + ' is ' + r.w(r.a - r.b) + '. ' + r.w(r.b) + ' still stand.' }]; },
       steps: function (r, slip) { return [{ tap: 'one' }].concat(times('left', r.n - r.a), [{ tap: 'two' }], times('left', r.a - (slip ? r.trap : r.b)), r.a === (slip ? r.trap : r.b) ? [{ tap: 'left' }, { tap: 'right' }] : []); },
       check: function (r, d) { return d.p[0] === r.a && d.p[1] === r.b; }, trap: function (r, d) { return d.p[0] === r.a && d.p[1] === r.trap; }, ready: function (r, d) { return d.did[0] && d.did[1]; },
       scene: function (X, V) {
@@ -79,11 +81,12 @@
           var show = (X.teach >= 1 || X.help) && live2; if (show) { if (X.teach >= 2 && !d.did[0]) s += rope(x0, 57, r.n * u, r.e[0], 'the wall'); if (d.did[0]) s += rope(x0, 57, d.p[0] * u, r.e[1], d.p[0] * u > 26 ? 'what still stands' : ''); if (d.did[0] && d.p[0] < r.n) s += D.rect(x0 + d.p[0] * u, y - h, (r.n - d.p[0]) * u, h, '#2fa9dc', 1, 'opacity=".5"'); }
           if (live2 && d.did[1] && d.p[1] < d.p[0] && show) s += D.rect(x0 + d.p[1] * u, y - h, (d.p[0] - d.p[1]) * u, h, '#e0533d', 1, 'opacity=".28"');
           s += (d.did[1] ? flag(fx1(1), y, 27, C[1], '2') : flag(3, y + 4, 24, C[1], '2', d.did[0] && !fx.calm ? 'class="k-bob"' : '')) + (d.did[0] ? flag(fx1(0), y, 38, C[0], '1') : flag(x0 + 68 + 2.500, y, 38, C[0], '1', fx.calm ? '' : 'class="k-bob"')) + wave(front, y + 2, 34, open, late || X.won() ? 'full' : ''); if (late || X.won()) s += card(x0 + Math.max(6, r.b * u / 2), y - 9, r.b, r.n, '#a87534'); if (late && !X.won() && d.p[1] < r.b) for (i = 0; i < Math.min(3, r.b - d.p[1]); i++) s += D.pic('🐦', x0 + (d.p[1] + i + 0.7) * u, y - h - 3.500, Math.min(8, u + 1), 'class="k-pop"'); if (F.on && !late) s += P.plank(50, 50, 24, 7, 'Wave ' + (now + 1), 4.600);
+          if (r.k > 1 && live2) s += K.txt(x0, y + 11.500, 0, 4, INK) + K.txt(x0 + r.n * u, y + 11.500, r.w(r.n), 4, INK) + (d.p[d.on] < r.n && d.p[d.on] > 0 ? D.text(x0 + d.p[d.on] * u + 5, y + 7, d.p[d.on] * r.k, 5, INK, 'start', '#fff6dc') : '');
           V.set(s);
         };
         var roll = function (then) { sound('toot'); X.sk.after(500, function () { if (F.on) { sound('chop'); fx.boom(st, 'splash', x0 + r.a * u, y - 8, { n: 22 }); } }); X.sk.after(1550, function () { if (F.on) { sound('chop'); fx.boom(st, 'splash', x0 + r.b * u, y - 8, { n: 22 }); } }); F.go(2400, then); };
-        return { draw: draw, point: function () { if (X.teach < 1 && !X.help || F.on) return null; var i = d.p[0] !== r.a || !d.did[0] ? 0 : 1, t = i ? r.b : r.a; return i && d.p[1] === t && d.did[1] ? null : [x0 + t * u + 2, y + 9]; },
-          miss: function () { roll(function () { var a = d.p[0], b = d.p[1]; if (a === r.a && b === r.trap) { X.say(b ? 'Look, birds! They found a piece of wall nobody uses.' : 'The crabs moved out. But look, there is still wall!'); return; } X.say(a !== r.a ? 'Flag 1 first. What is one of ' + r.e[0] + ' equal parts of ' + r.n + '?' : b > r.b ? 'Splash! Good thing crabs can swim.' : 'The birds moved in. More wall is still there!'); }); },
+        return { draw: draw, point: function () { if (F.on) return null; if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [x0 + d.p[0] * u + 1, y + 9] : null; var i = d.p[0] !== r.a || !d.did[0] ? 0 : 1, t = i ? r.b : r.a; return i && d.p[1] === t && d.did[1] ? null : [x0 + t * u + 2, y + 9]; },
+          miss: function () { roll(function () { var a = d.p[0], b = d.p[1]; if (a === r.a && b === r.trap) { X.say(b ? 'Look, birds! They found a piece of wall nobody uses.' : 'The crabs moved out. But look, there is still wall!'); return; } X.say(a !== r.a ? 'Flag 1 first. What is one of ' + r.e[0] + ' equal parts of ' + r.w(r.n) + '?' : b > r.b ? 'Splash! Good thing crabs can swim.' : 'The birds moved in. More wall is still there!'); }); },
           win: function () { roll(function () { fx.boom(st, 'confetti', x0 + 10, y - h, { n: 40 }); X.say('Dry crabs, and a very full wave!'); }); } };
       }
     },
@@ -109,21 +112,21 @@
           if (!F.on && !X.won()) { var mx = xe - d.m * u, w = d.m * u; s += D.rect(mx, y2 - h - 3, w, h + 4, '#2fa9dc', 1.500, 'opacity="' + (over ? 0.62 : 0.5) + '" stroke="#0f2f50" stroke-width=".7"'); for (i = 0; i < d.m; i++) s += D.poly([[mx + i * u + 0.6, y2 - h - 3], [mx + (i + 1) * u - 0.6, y2 - h - 3], [mx + (i + 0.5) * u, y2 - h + 0.6]], '#ffffff'); s += K.txt(mx + w / 2, y2 - h - 4.600, 'bite: ' + d.m, 4.600, '#0f2f50'); if (over && (X.teach >= 1 || X.help)) s += K.txt(mx + 1, y2 + 5.200, 'no wall here!', 3.800, '#b03a20', 'start'); }
           if (X.teach >= 1 || X.help) if (!F.on && !X.won()) s += rope(sx, y2 + 2.600, r.n * u, r.e, ''); s += wave(front, y1 + 1, 26, X.won() ? 0.2 : 0.3, 'full') + wave(front, y2 + 2, 24, open, X.won() ? 'full' : ''); V.set(s);
         };
-        return { draw: draw, point: function () { return (X.teach < 1 && !X.help) || F.on || d.m === r.ans ? null : [xe - r.ans * u + 1, y2 + 9]; },
+        return { draw: draw, point: function () { if (F.on) return null; if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [xe - d.m * u + 1, y2 + 9] : null; return d.m === r.ans ? null : [xe - r.ans * u + 1, y2 + 9]; },
           miss: function () { sound('chop'); F.go(1100, function () { fx.boom(st, 'splash', xe - d.m * u + 4, y2 - 6); if (d.m === r.trap && d.m >= r.n) { X.say('Gulp! Poor small wall. The mouth was made for the big one.'); return; } X.say(d.m >= r.n ? 'Gulp. The whole wall is gone!' : d.m > r.ans ? 'Burp! That bite was too big.' : 'Still hungry! That bite was too small.'); }); },
           win: function () { sound('chop'); F.go(1100, function () { fx.boom(st, 'splash', xe - d.m * u + 4, y2 - 6); fx.boom(st, 'confetti', sx, y2 - h, { n: 36 }); X.say('Fair is fair. The small wall got a small bite.'); }); } };
       }
     },
     /* ---------------------------------------------------------------- saw a board, build a roof as long as what stays */
     roof: {
-      read: function (o, no) { var n = o.roof, add = o.add || 0, tk = o.take || 0, a = o.up + add - tk, t = o.trap; if (!int(n, 3, 10) || CUTS.indexOf(n) < 0 || !int(o.up, 1, n) || (add ? 1 : 0) + (tk ? 1 : 0) !== 1 || !int(a, 1, n)) no('needs `roof` (3 to 10), `up` and one of `take` or `add`, with something that stays'); if (!Array.isArray(t) || !int(t[0], 1, t[1]) || CUTS.indexOf(t[1]) < 0 || t[0] * n === a * t[1]) no('needs a `trap` like [4, 16] that is another length'); return { n: n, up: o.up, add: add, take: tk, a: a, t: t, kind: add ? 'add' : 'take' }; },
-      data: function () { return { c: 0, n: 0 }; }, say: 'Saw the board in equal planks. Then tap a plank to put it on the roof.', action: function (r) { return r.add ? 'Hop on!' : 'Let it rain!'; },
+      read: function (o, no) { var n = o.roof, add = o.add || 0, tk = o.take || 0, a = o.up + add - tk, t = o.trap; if (!int(n, 3, 12) || CUTS.indexOf(n) < 0 || !int(o.up, 1, n) || (add ? 1 : 0) + (tk ? 1 : 0) !== 1 || !int(a, 1, n)) no('needs `roof` (3 to 12), `up` and one of `take` or `add`, with something that stays'); if (!Array.isArray(t) || !int(t[0], 1, t[1]) || CUTS.indexOf(t[1]) < 0 || t[0] * n === a * t[1]) no('needs a `trap` like [4, 16] that is another length'); if (o.done && t[1] !== 2 * n) no('needs a `trap` with the bottoms added when it is `done`'); return { n: n, up: o.up, add: add, take: tk, a: a, t: t, done: !!o.done, kind: (add ? 'add' : 'take') + (o.done ? ' done' : '') }; },
+      data: function (r) { return r.done ? { c: CUTS.indexOf(r.t[1]), n: r.t[0] } : { c: 0, n: 0 }; }, say: function (r) { return r.done ? 'Slide the saw to other planks. Then put on or take off what you need.' : 'Saw the board in equal planks. Then tap a plank to put it on the roof.'; }, action: function (r) { return r.add ? 'Hop on!' : 'Let it rain!'; },
       ask: function (r) { return r.add ? fr(r.up, r.n) + ' of the wall stands. Friends bring ' + fr(r.add, r.n) + ' more. Build the roof!' : (r.up === r.n ? 'The whole wall stands' : fr(r.up, r.n) + ' of the wall stands') + '. A wave takes ' + fr(r.take, r.n) + '. Roof the rest!'; },
       win: function (r) { return r.up + (r.add ? ' and ' + r.add + ' more is ' : ' take away ' + r.take + ' is ') + r.a + '. The blocks are still ' + ({ 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths', 10: 'tenths' })[r.n] + ': ' + fr(r.a, r.n) + '.'; },
-      why: function (r) { return 'The sea never cuts the blocks smaller. ' + r.a + ' planks of ' + fr(1, r.t[1]) + ' are too short.'; },
+      why: function (r) { return 'The sea never cuts the blocks smaller. ' + r.a + (r.a === 1 ? ' plank of ' : ' planks of ') + fr(1, r.t[1]) + (r.a === 1 ? ' is' : ' are') + ' too short.'; },
       how: function (r) { return ['Slide the saw. The whole board is as long as the whole wall.', { at: CUTS.indexOf(r.n), say: 'Planks as long as one block. Now lay ' + r.a + '.' }]; },
       lesson: function (r) { return ['One block is ' + fr(1, r.n) + ' of the place. So saw ' + r.n + ' planks.', { at: CUTS.indexOf(r.n), say: r.up + (r.add ? ' + ' : ' − ') + (r.add || r.take) + ' = ' + r.a + ' blocks.' }, { at: CUTS.indexOf(r.n) + r.a, say: r.a + ' planks: ' + fr(r.a, r.n) + '. The bottom stays ' + r.n + '.' }]; },
-      steps: function (r, slip) { var c = CUTS.indexOf(slip ? r.t[1] : r.n), n = slip ? r.t[0] : r.a; return times('cuts', c).concat(times('plank', n)); },
+      steps: function (r, slip) { var c = CUTS.indexOf(slip ? r.t[1] : r.n), n = slip ? r.t[0] : r.a; if (r.done) return slip ? [{ tap: 'back' }, { tap: 'plank' }] : times('fewer', CUTS.indexOf(r.t[1]) - c).concat(times('back', r.t[0] - n), times('plank', n - r.t[0])); return times('cuts', c).concat(times('plank', n)); },
       check: function (r, d) { return d.n * r.n === r.a * CUTS[d.c]; }, trap: function (r, d) { return d.n === r.t[0] && CUTS[d.c] === r.t[1]; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, x0 = 13, W = 66, u = W / r.n, y = 74, h = 15, ry = 50, by = 92, F = film(X, function () { draw(); }), live = function () { return X.started() && !X.won(); }, kx = function (i) { return 11 + i * 78 / (CUTS.length - 1); }, id = 'ht' + (serial += 1);
@@ -144,12 +147,12 @@
           // the roof on its two poles. Too long: it tips into the sea
           var tip = late && long; s += '<g ' + (tip ? 'transform="rotate(9 ' + end + ' ' + ry + ')"' : '') + '>' + D.rect(x0 - 2.600, ry, 1.600, y - ry, '#8a5a34', 0.6); for (i = 0; i < d.n; i++) s += D.rect(x0 + i * pw + 0.2, ry - 3, pw - 0.4, 4.200, i % 2 ? '#e2915a' : '#f0a86c', 0.6, 'stroke="#7a4222" stroke-width=".45"'); if (d.n) s += D.rect(x0 - 2.600, ry + 1.200, len + 2.600, 1, '#8a5a34', 0.5); s += '</g>'; if (d.n) s += card(Math.min(93, x0 + len + 7.500), ry - 2.500, d.n, c, '#c0562c');
           if (!r.add) s += wave(front, y + 3, 24, F.on && k < 0.3 ? 0.9 : 0.25, late ? 'full' : '');
-          if (mark && X.teach >= 2 && c === r.n) s += D.rect(x0, by - 4.500, u, 9, 'none', 1, 'stroke="#2a9d5c" stroke-width="1"');
+          if ((X.help || X.demo) && !F.on && !done && c === r.n) s += D.rect(x0, by - 4.500, u, 9, 'none', 1, 'stroke="#2a9d5c" stroke-width="1"');
           // the workbench: one whole board, the saw and its rail
           var b = P.grad(['#f3c48a', '#dc9a55', '#b87436']); s += b.def + D.rect(x0 - 3, by + 4.300, W + 6, 1.800, '#8a5a34', 0.8) + D.rect(x0, by - 4, W, 8, b.url, 0.8, 'stroke="#7a4222" stroke-width=".5"'); for (i = 1; i < c; i++) s += D.line(x0 + i * pw, by - 4, x0 + i * pw, by + 4, '#5e3014', 0.8); s += D.pic('🪚', 90, by - 1, 11) + K.txt(x0, by - 5.400, c + ' planks in one whole', 3.700, INK, 'start');
           s += D.rect(10, 102.700, 80, 2, 'rgba(120,80,30,.45)', 1); CUTS.forEach(function (m, q) { s += q === d.c ? D.circ(kx(q), 103.700, 4.700, '#ffffff', 'stroke="#c0562c" stroke-width="1"') + K.txt(kx(q), 105.400, m, 4.600, '#a3431d') : D.circ(kx(q), 103.700, 3.300, 'rgba(255,255,255,.9)') + K.txt(kx(q), 105, m, 3.500, INK); }); V.set(s);
         };
-        return { draw: draw, point: function () { if (X.teach < 1 && !X.help || F.on) return null; if (CUTS[d.c] !== r.n) return d.n * r.n === r.a * CUTS[d.c] && d.n ? null : [kx(CUTS.indexOf(r.n)) + 1, 109]; return d.n < r.a ? [x0 + (d.n + 0.5) * u, by + 5] : d.n > r.a ? [76, 119] : null; },
+        return { draw: draw, point: function () { if (F.on) return null; if (!X.help && !X.demo) return X.teach < 1 ? null : !d.moved ? [kx(d.c) + 1, 109] : null; if (CUTS[d.c] !== r.n) return d.n * r.n === r.a * CUTS[d.c] && d.n ? null : [kx(CUTS.indexOf(r.n)) + 1, 109]; return d.n < r.a ? [x0 + (d.n + 0.5) * u, by + 5] : d.n > r.a ? [76, 119] : null; },
           miss: function () { sound(r.add ? 'pop' : 'toot'); F.go(1700, function () { var len = d.n / CUTS[d.c], a = r.a / r.n; sound('no'); if (len > a) fx.boom(st, 'splash', x0 + W * a + 8, y, { n: 24 }); if (MODES.roof.trap(r, d)) return; X.say(len > a ? 'Too long. The roof tips into the sea!' : 'Drip, drip. Some crabs have no roof!'); }); },
           win: function () { sound(r.add ? 'pop' : 'toot'); F.go(1700, function () { fx.boom(st, 'confetti', 40, 48, { n: 40 }); X.say('Every crab is dry. What a roof!'); }); } };
       }

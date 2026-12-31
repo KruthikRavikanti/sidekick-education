@@ -3,10 +3,11 @@
      kind: 'jump', a: 36, b: 27            the bed is 36 high, 27 more are waiting. Pull the mattresses to the mattresses and the pillows to the pillows, then pull
                                            the princess up and let go: BOING, ten pillows are one mattress. Then roll the number for her ladder.
                                            The ones must make 10 or more, the sum at most 91. The trap makes itself: both ones digits stay in one place, 5 and 13: 513
+     kind: 'jump', a: 45, b: 38, fix: true      everything lies on the bed and Bodo has ordered the ladder already: 713 rungs. Bounce, and put his number right
      kind: 'back', a: 52, b: 17, says: 35  Bodo the butler took 17 away and says 35 are left. Is it true? Put back what belongs together: 35 and 17 reach the old
                                            line at 52. If the bed ends too high or too low, his number is 10 off: take one mattress off or put one on.
                                            says: right, 10 too many or 10 too few. The trap makes itself: 52 and 17, the photo of the whole bed and the part
-   Round keys: kind, a, b, says; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: kind, a, b, says, fix; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), room ('rose' or 'mint'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -47,14 +48,14 @@
   var KIND = {}, num = function (d) { return +(String(d.a) + String(d.b)); };
   // -------------------------------------------------------------------- 36 + 27 = 63, not 513
   KIND.jump = {
-    read: function (r, o, no) { var t = Math.floor(o.a / 10) + Math.floor(o.b / 10), u = o.a % 10 + o.b % 10; if (!int(o.a, 11, 80) || !int(o.b, 11, 80) || u < 10 || o.a + o.b > 91) no('needs `a` and `b` from 11 to 80 whose ones make 10 or more, with a sum up to 91'); r.ans = o.a + o.b; r.t = t; r.u = u; r.trap = +(String(t) + u); },
-    data: function (r) { return { m: Math.floor(r.a / 10), p: r.a % 10, inM: false, inP: false, j: 0, a: 0, b: 0 }; },
-    say: 'Pull both parts onto the bed. Then roll the number for her ladder.', ask: function (r) { return 'The bed is ' + r.a + ' high. She still feels the pea! ' + r.b + ' more.'; }, action: 'Down the ladder!',
+    read: function (r, o, no) { var t = Math.floor(o.a / 10) + Math.floor(o.b / 10), u = o.a % 10 + o.b % 10; if (!int(o.a, 11, 80) || !int(o.b, 11, 80) || u < 10 || o.a + o.b > 91) no('needs `a` and `b` from 11 to 80 whose ones make 10 or more, with a sum up to 91'); r.ans = o.a + o.b; r.t = t; r.u = u; r.trap = +(String(t) + u); r.fix = o.fix === true; },
+    data: function (r) { return r.fix ? { m: r.t, p: r.u, inM: true, inP: true, j: 0, a: r.t, b: r.u } : { m: Math.floor(r.a / 10), p: r.a % 10, inM: false, inP: false, j: 0, a: 0, b: 0 }; },
+    say: function (r) { return r.fix ? 'She loves to bounce! Then roll the number for her ladder.' : 'Pull both parts onto the bed. She loves to bounce! Then roll the number for her ladder.'; }, ask: function (r) { return r.fix ? r.a + ' high, and ' + r.b + ' more. Bodo wants a ladder with ' + r.trap + ' rungs. Fix it!' : 'The bed is ' + r.a + ' high. She still feels the pea! ' + r.b + ' more.'; }, action: 'Down the ladder!',
     win: function (r) { return r.a + ' + ' + r.b + ' = ' + r.ans + '. ' + r.u + ' pillows are 1 ten and ' + r.u % 10 + '.'; }, why: function (r) { return r.u + ' ones do not fit in one place. Jump ten of them into a mattress!'; },
     tell: function (r, d) { var v = num(d), o = v - r.ans; return v === r.trap ? null : 'The bed is ' + (o < 0 ? 'higher' : 'lower') + ' than ' + v + '. Count mattresses, then pillows.'; },
     how: function () { return ['Mattresses go to mattresses, pillows to pillows.', { at: 2, say: 'Ten pillows? Pull her up and let go. Boing!' }, { at: 3, say: 'Now roll the number of the bed.' }]; },
-    lesson: function (r) { return [{ at: 2, say: r.a % 10 + ' and ' + r.b % 10 + ' pillows are ' + r.u + '. That is over 9.' }, { at: 3, say: 'Ten of them make 1 mattress. So ' + (r.t + 1) + ' tens.' }, { at: 4 + r.t, say: r.u % 10 ? 'And ' + r.u % 10 + (r.u % 10 === 1 ? ' pillow stays' : ' pillows stay') + ': ' + r.ans + '.' : 'No pillow stays: ' + r.ans + '.' }]; },
-    steps: function (r, slip) { var a = slip ? r.t : r.t + 1, b = slip ? r.u : r.u % 10, out = [{ drag: 'mats', to: 'bed' }, { drag: 'pils', to: 'bed' }]; if (!slip) out.push({ tap: 'jump' }); if (a) out.push({ tap: 'upA', times: a }); if (b) out.push({ tap: 'upB', times: b }); return out; },
+    lesson: function (r) { return r.fix ? [r.u + ' pillows are over 9. Two digits do not fit in one place!', { at: 1, say: 'Ten of them make 1 mattress. So ' + (r.t + 1) + ' tens.' }, { at: 12, say: (r.u % 10 ? 'And ' + r.u % 10 + ' in the ones place: ' : 'And no ones: ') + r.ans + '.' }] : [{ at: 2, say: r.a % 10 + ' and ' + r.b % 10 + ' pillows are ' + r.u + '. That is over 9.' }, { at: 3, say: 'Ten of them make 1 mattress. So ' + (r.t + 1) + ' tens.' }, { at: 4 + r.t, say: r.u % 10 ? 'And ' + r.u % 10 + (r.u % 10 === 1 ? ' pillow stays' : ' pillows stay') + ': ' + r.ans + '.' : 'No pillow stays: ' + r.ans + '.' }]; },
+    steps: function (r, slip) { if (r.fix) return slip ? [{ wait: 200 }] : [{ tap: 'jump' }, { tap: 'upA' }, { tap: 'dnB', times: 10 }]; var a = slip ? r.t : r.t + 1, b = slip ? r.u : r.u % 10, out = [{ drag: 'mats', to: 'bed' }, { drag: 'pils', to: 'bed' }]; if (!slip) out.push({ tap: 'jump' }); if (a) out.push({ tap: 'upA', times: a }); if (b) out.push({ tap: 'upB', times: b }); return out; },
     check: function (r, d) { return d.inM && d.inP && num(d) === r.ans; }, trap: function (r, d) { return d.inM && d.inP && num(d) === r.trap; }, ready: function (r, d) { return d.inM && d.inP && d.a > 0; }
   };
   // -------------------------------------------------------------------- is 52 − 17 = 35 true? Put 35 and 17 back together
@@ -83,6 +84,7 @@
         var toy = function (k) { var h = [0, 5, 10, 0][k], n = [12, 12, 12, 2][k]; return '<svg viewBox="-24 -40 48 48" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + mats(0, 6, 34, k === 3 ? 2 : 1, 0) + P.at(0, 6 - (k === 3 ? 12.400 : 6.200), 1, pils(0, 0, 34, n)) + rhino(0, 6 - 6.200 - 7.400 - h + (k === 3 ? 1 : 0), 1.300, k === 3 ? 'yay' : k ? 'wow' : 'happy') + '</svg>'; };
         X.play({ html: toy(0), w: 60, h: 60, x: 50, y: 66, label: 'The princess', hand: [58, 72], onTap: function (k, sp) { sp.set({ html: toy(k), w: 60, h: 60 }); sound(k < 3 ? 'pop' : 'toot'); fx.boom(X.stage, 'petal', 50, 80, { n: 8 + k * 8, colors: ['#ffffff', '#ffe3ee'] }); } });
         var V0 = K.view(X, 0, 24, 100, 98, 3, true), sc = X.r.kind === 'jump' ? jump(X) : back(X), draw = sc.draw;
+        if (X.r.fix) X.sk.after(80, function () { X.draw(); X.stage.changed(); });
         sc.draw = function () { V0.set(X.step() === 0 ? frame(44) + stack(50, FLOOR - 1.200, 40, 34, 1) + rhino(50, FLOOR - 1.200 - 34 * U, 1.600, 'happy') + pea(12, FLOOR - 1, 4, 'class="k-bob"') : ''); if (X.step() === 2) draw(); }; return sc;
       }
     });

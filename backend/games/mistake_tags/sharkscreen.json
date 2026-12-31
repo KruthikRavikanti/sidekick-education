@@ -57,6 +57,12 @@
      "child": "36",
      "answer": "30",
      "check": ""
+    },
+    {
+     "problem": "A window is a trapezoid. The top is 4 ft wide, the bottom is 6 ft wide, and it is 5 ft tall. What is its area?",
+     "child": "30",
+     "answer": "25 square ft",
+     "check": "(4 + 6) × 5 ÷ 2 = 25"
     }
    ]
   }
@@ -125,6 +131,12 @@
      "child": "8 square units",
      "answer": "12 square units",
      "check": "6 × 4 ÷ 2 = 12"
+    },
+    {
+     "problem": "A right triangle on grid paper is 8 units wide and 6 units tall. It holds 18 whole squares and cuts through 12 more squares. What is its area?",
+     "child": "18",
+     "answer": "24 square units",
+     "check": "8 × 6 ÷ 2 = 24"
     }
    ]
   }

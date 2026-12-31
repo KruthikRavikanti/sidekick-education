@@ -14,6 +14,14 @@ def _sum(w):
     return (int(dots[1]), '+' if dots[3] == 'add' else '-', int(dots[4])) if dots else None
 
 
+def _story(w):
+    """(a, sign, b) for a story with two numbers where the key says which math it is: `There are 8 ducks. 3 swim away. How many are left?`"""
+    n = [int(x) for x in re.findall(r'\d+', w.text)]
+    if len(n) != 2 or w.right is None or re.search(r'how many (?:\w+ )?(?:more|fewer|less)|\bthan\b|\beach\b|\d ?[+-] ?\d', w.text): return None
+    if w.right == n[0] - n[1] and re.search(r'\bleft\b|\bstill\b|\bremain', w.text): return n[0], '-', n[1]
+    return (n[0], '+', n[1]) if w.right == n[0] + n[1] else None
+
+
 @rule('counts_every_fact')
 def _(w):
     q = _sum(w)
@@ -25,7 +33,7 @@ def _(w):
 
 @rule('minus_read_as_plus')
 def _(w):
-    q = _sum(w)
+    q = _sum(w) or _story(w)
     return bool(q) and q[1] == '-' and 1 < q[2] < q[0] <= 10 and w.says(q[0] + q[2])
 
 
@@ -41,5 +49,5 @@ def _(w):
 
 @rule('stops_at_ten')
 def _(w):
-    q = _sum(w)
+    q = _sum(w) or _story(w)
     return bool(q) and q[1] == '+' and max(q[0], q[2]) <= 9 and q[0] + q[2] > 11 and w.says(10)   # 9 + 2 = 10 is one off, not this

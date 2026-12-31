@@ -8,7 +8,7 @@
    A share of a share (grade 5):
      part: 4, cubs: 2                 two cubs share the last fourth. Unroll the blanket, count the shares, sew the name tag: 1/8.          trap: 4 - 2, so 1/2
      part: 3, tiny: 12                each cub got 1/12. How many cubs shared the third? Tuck cubs in until the shares match the ribbon.   trap: 12 - 3 = 9 cubs
-     part: 6, cubs: 2, cut: 24        slide the scissors to where ONE cub's share ends. `cut` is the number of patches in the blanket.      trap: 1/4 of the blanket
+     part: 6, cubs: 2, cut: 24        slide the scissors to where ONE cub's share ends. `cut` is the number of patches in the blanket (true: the shell picks it, up to 48).      trap: 1/4 of the blanket
    Round keys: the ones above; teach, ask, why, win, say, hint or hints, tag. folds are places from 1 to patches - 1. In a round bed one spoke is fixed at the top.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), prints (six emoji on the quilt), place ('cabin' or 'camp'), rounds (3 to 6). */
 (function () {
@@ -111,6 +111,10 @@
         K.touch(st, { x: r.round ? 16 : 2, y: r.round ? 28 : 27.5, w: r.round ? 68 : 96, h: r.round ? 71 : 21, z: 12, on: live,
           start: function (p) { touchOff(); var best = -1, m = r.round ? 9 : 5.5; d.f.forEach(function (v, k) { var q = at(v), e = r.round ? Math.hypot(q[0] - p[0], q[1] - p[1]) : Math.abs(q[0] - p[0]); if (e < m) { m = e; best = k; } }); if (best < 0) { var v = under(p[0], p[1]); if (d.f.length < r.b - 1) { if (d.f.indexOf(v) < 0) addAt(v); } else { d.f.forEach(function (w, k) { if (best < 0 || Math.abs(w - v) < Math.abs(d.f[best] - v)) best = k; }); } } if (best >= 0) grab(best); X.say(X.askFor()); X.draw(); st.changed(); },
           value: function () { return d.f[d.sel]; }, want: function (x, y) { if (!d.f.length) return null; var v = under(x, y); return d.f.indexOf(v) >= 0 ? d.f[d.sel] : v; }, set: function (v) { d.f[d.sel] = v; d.moved = true; sound('tick'); X.draw(); st.changed(); } });
+        // the pins that hang on the wall can be carried onto the blanket, or tapped
+        if (!r.round) { var got = false, pinArea = K.touch(st, { x: 70, y: 49, w: 27, h: 11, z: 13, relative: true, on: function () { return live() && d.f.length < r.b - 1; }, start: function () { got = false; }, value: function () { return got ? d.f[d.sel] : -1; },
+          want: function (x, y) { if (y > 50 && !got) return null; var v = under(x, y); return d.f.indexOf(v) >= 0 ? (got ? d.f[d.sel] : null) : v; }, set: function (v) { touchOff(); if (!got) { got = true; addAt(v); } else { d.f[d.sel] = v; sound('tick'); } X.say(X.askFor()); X.draw(); st.changed(); } });
+          if (pinArea) pinArea.addEventListener('pointerup', function () { if (!got && live() && d.f.length < r.b - 1) { touchOff(); addAt(spot(r, d.f)); X.say(X.askFor()); X.draw(); st.changed(); } }); }
         var thief = function () { var q = parts(r, d.f), lo = 0; q.forEach(function (a, k) { if (a[1] - a[0] < q[lo][1] - q[lo][0]) lo = k; }); return lo; };
         var strip = function (q) { return x0 + q * u; }, cols = r.b === 2 ? 1 : r.b <= 4 ? 2 : 3, F = W / r.b, slot = 100 / cols, bedAt = function (i) { var row = Math.floor(i / cols), n = Math.min(cols, r.b - row * cols), sl = 100 / n; return [(i % cols) * sl + sl / 2 - (F + 13) / 2 + 11, 72 + row * 22.500]; };
         var slice = function (a, b, c, k, out) { var m = rad((a + b) / 2), ox = Math.cos(m) * out, oy = Math.sin(m) * out, A = rad(a), B = rad(b), big = b - a > r.L / 2 ? 1 : 0, p = function (t, q) { return (CX + ox + Math.cos(t) * q).toFixed(2) + ' ' + (CY + oy + Math.sin(t) * q).toFixed(2); }, s = '', i; if (b - a >= r.L) return D.circ(CX, CY, R, c); s = '<path d="M' + (CX + ox).toFixed(2) + ' ' + (CY + oy).toFixed(2) + 'L' + p(A, R) + 'A' + R + ' ' + R + ' 0 ' + big + ' 1 ' + p(B, R) + 'Z" fill="' + c + '" stroke="#fff3dc" stroke-width=".7" stroke-linejoin="round"/>'; for (i = a; i < b; i++) { var t = rad(i + 0.5); if (i > a) s += D.line(CX + ox + Math.cos(rad(i)) * 4, CY + oy + Math.sin(rad(i)) * 4, CX + ox + Math.cos(rad(i)) * (R - 1), CY + oy + Math.sin(rad(i)) * (R - 1), 'rgba(70,35,20,.4)', 0.4, 'stroke-dasharray="1 .8"'); s += D.pic(X.pick(), CX + ox + Math.cos(t) * R * 0.7, CY + oy + Math.sin(t) * R * 0.7, 4.200, 'opacity=".9"'); } return s; };
@@ -140,7 +144,7 @@
             if (shown === 2 && !done) { var th = bedAt(thief()), hh = 0; q.forEach(function (a, i) { var wide = Math.min(F + 6, (a[1] - a[0]) * u); s += '<g class="k-pop" style="animation-delay:' + i * 0.14 + 's">' + quilt(0, Math.max(1, Math.round(wide / u)), { x: th[0] - 2 + (i % 2) * 2, u: u, y: th[1] - 8.800 - hh, h: 8, c: CAST[i % 8][4], pic: X.pick() }) + '</g>'; hh += 3.600; }); s += head(th[0] - 5.300, th[1] - 6, 1.150, thief(), 'smug'); }
             V.set(s);
           },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || fair(r, d.f)) return null; var i, k = r.L / r.b, p; for (i = 1; i < r.b; i++) if (d.f.indexOf(i * k) < 0) { p = at(i * k); return [p[0] + 1, p[1] + (r.round ? 3 : 10)]; } return null; },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || fair(r, d.f)) return null; var i, k = r.L / r.b, p; if (!X.help && !X.demo) { if (d.f.length < r.b - 1 || !d.f.length) return [24, 116]; p = at(d.f[d.sel]); return [p[0] + 1, p[1] + (r.round ? 3 : 10)]; } for (i = 1; i < r.b; i++) if (d.f.indexOf(i * k) < 0) { p = at(i * k); return [p[0] + 1, p[1] + (r.round ? 3 : 10)]; } return null; },
           miss: function () { shown = 1; var n = CAST[thief() % 8][0]; X.say(r.round ? 'Brrr! ' + n + ' got a tiny slice.' : 'Brrr! ' + n + ' has cold toes!'); fx.shake(st, 0.7); fx.boom(st, 'smoke', 50, 60, { n: 10, colors: ['#dff1ff', '#ffffff'] }); X.later(2600, function () { shown = 2; sound('toot'); X.say('So ' + n + ' takes ALL of it!'); fx.boom(st, 'dust', 50, 74, { n: 20 }); soon(X, 3600, function () { shown = false; }); }); },
           win: function () { sound('ding'); X.say('Zzz... ' + r.b + ' equal parts. Nobody has cold toes!'); night(X); }
         };
@@ -261,7 +265,7 @@
     }
   };
   MODES.cut = {
-    read: function (o, no) { var b = o.part, c = o.cubs, L = o.cut; if (!whole(b, 3, 9) || !whole(c, 2, 5) || b <= c || !whole(L, 8, 30) || L % (b * c) || L % (b - c)) no('needs `part`, `cubs` and `cut`, patches that share out for both 1/(part x cubs) and the trap 1/(part - cubs)'); return { kind: 'cut', b: b, c: c, L: L, ans: L / (b * c), t: L / (b - c), piece: L / b }; },
+    read: function (o, no) { var b = o.part, c = o.cubs, L = o.cut, k; if (L === true) for (L = b * c, k = 0; k < 9 && L % (b - c || 1); k++) L += b * c; if (!whole(b, 3, 9) || !whole(c, 2, 5) || b <= c || !whole(L, 8, 48) || L % (b * c) || L % (b - c)) no('needs `part`, `cubs` and `cut`, patches that share out for both 1/(part x cubs) and the trap 1/(part - cubs)'); return { kind: 'cut', b: b, c: c, L: L, ans: L / (b * c), t: L / (b - c), piece: L / b }; },
     data: function (r) { return { n: r.piece }; },
     say: function () { return "Slide the scissors to where one cub's share ends."; },
     ask: function (r) { return r.c + ' cubs share the golden ' + frac(1, r.b) + ". Cut ONE cub's share."; }, action: function () { return 'Snip!'; },

@@ -1,8 +1,10 @@
 /* Sidekick game shell: cloudcourt. Cloud on Probation: Nim, a rain cloud with a record, does community service (grades 6 to 8). It sits on core.js, look.js, pieces.js.
-   A unit rate is what ONE gets, when everybody gets the same. Two jobs, two pictures:
+   A unit rate is what ONE gets, when everybody gets the same. Three jobs, two pictures:
      kind: 'rain', a: 12, b: 4, one: 'cactus'       12 liters for 4 cacti. Squeeze Nim until ONE glass is right (3), then he drifts over all of them and gives each the same.
                                                     Too much for one: the first cactus gets a snorkel, the last ones dry out. Too little: he keeps the rest and sulks.
-                                                    The trap is the subtraction, 12 − 4 = 8. a up to 40, b 2 to 9, the answer in steps of 1, 0.5 or 0.25
+                                                    The trap is the subtraction, 12 − 4 = 8. a up to 300, b 2 to 9, the answer in steps of 1, 0.5 or 0.25
+     kind: 'load', per: 3, b: 4, one: 'cactus'      the other way round: every cactus needs 3 liters, and there are 4. How much rain must Nim take along (12)?
+                                                    The trap is the 3 for one, taken for all of them: the first drinks, the others dry out. per 1 to 30, up to 150 together
      kind: 'photo', a: 6, b: 2, of: ['picnic', 'week'], per: 'week'
                                                     a strip of his bad deeds: 6 ruined picnics in 2 weeks. Pull the camera frame until it holds ONE week, and shoot. The photo
                                                     becomes the sentence "3 picnics per week". The trap is the whole strip in one photo: "6 picnics per week".
@@ -47,11 +49,12 @@
       return s + D.rect(0, t + 88, 100, H, '#2a2f3c') + D.rect(0, t + 86.500, 100, 2.500, '#8d97a8') + D.rect(0, t + 89, 100, 1, '#1b202b');
     } });
 
+  var bigOf = function (r) { return r.step < 1 ? 1 : (r.load ? r.ans : r.a) > 40 ? 10 : 5; };
   var KIND = {
     // ------------------------------------------------------------------ squeeze him: how much rain does ONE get?
     rain: {
       read: function (o, no) {
-        var one = o.one || 'cactus', a = o.a, b = o.b; if (!ONE[one]) no('knows one: ' + Object.keys(ONE).join(', ')); if (!int(a, 1, 40) || !int(b, 2, 9) || a === b) no('needs `a` (1 to 40 liters) and `b` (2 to 9), not the same');
+        var one = o.one || 'cactus', a = o.a, b = o.b; if (!ONE[one]) no('knows one: ' + Object.keys(ONE).join(', ')); if (!int(a, 1, 300) || !int(b, 2, 9) || a === b) no('needs `a` (1 to 300 liters) and `b` (2 to 9), not the same');
         var ans = nice(a / b), step = ans % 1 === 0 ? 1 : ans * 2 % 1 === 0 ? 0.5 : 0.25, trap = Math.abs(a - b); if (ans / step % 1) no('needs an answer in steps of 1, 0.5 or 0.25'); if (trap === ans) no('needs numbers where subtracting does not give the answer');
         return { a: a, b: b, one: one, w: ONE[one], ans: ans, trap: trap, step: step, max: Math.max(a, trap), sort: ans < 1 ? 'tiny' : step < 1 ? 'half' : 'whole' };
       },
@@ -63,46 +66,61 @@
       tell: function (r, d) { var all = nice(d.n * r.b); return d.n === r.trap ? null : r.b + ' × ' + nice(d.n) + ' = ' + all + '. ' + (all > r.a ? 'He only has ' + cnt(r.a, ['', 'liter', 'liters']) + '.' : 'He still has ' + cnt(nice(r.a - all), ['', 'liter', 'liters']) + '.'); },
       how: function (r) { return ['The glass in front is for ONE ' + r.w[1] + '.', 'Squeeze ' + r.ans + ' in. The dashed lines show the same for all.', r.b + ' of those use up all ' + r.a + '.']; },
       lesson: function (r) { return ['Per ' + r.w[1] + ' means: what does ONE get, if all get the same?', 'Share it out: ' + r.a + ' ÷ ' + r.b + ' = ' + r.ans + '.', 'Check it: ' + r.b + ' × ' + r.ans + ' = ' + r.a + '. Nothing is over.']; },
-      steps: function (r, slip) { var v = slip ? r.trap : r.ans, big = r.step === 1 ? 5 : 1, k = Math.floor(v / big + 1e-9), m = Math.round((v - k * big) / r.step), out = []; if (k) out.push({ tap: 'big', times: k }); if (m) out.push({ tap: 'more', times: m }); return out; },
+      steps: function (r, slip) { var v = slip ? r.trap : r.ans, big = bigOf(r), k = Math.floor(v / big + 1e-9), m = Math.round((v - k * big) / r.step), out = []; if (k) out.push({ tap: 'big', times: k }); if (m) out.push({ tap: 'more', times: m }); return out; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, big = r.step === 1 ? 5 : 1, gap = 90 / r.b, xs = [], i, GW = Math.min(9.500, gap * 0.780), GB = 98, GH = 32, u = GH / r.a, tk = r.a > 20 ? 5 : r.a > 8 ? 2 : r.a > 3 ? 1 : 0.25, run = 0, got = null, at = 0, left = r.a, sq = 0, mood = 'calm', from = null;
+        var r = X.r, d = X.d, st = X.stage, big = bigOf(r), gap = 90 / r.b, xs = [], i, GW = Math.min(9.500, gap * 0.780), GB = 98, GH = 32, L = !!r.load, u = GH / (L ? r.per * 1.350 : r.a), top = L ? r.per * 1.350 : r.a, tk = L ? r.per / 2 : r.a > 200 ? 50 : r.a > 80 ? 20 : r.a > 40 ? 10 : r.a > 20 ? 5 : r.a > 8 ? 2 : r.a > 3 ? 1 : 0.25, run = 0, got = null, at = 0, left = r.a, sq = 0, mood = 'calm', from = null;
         for (i = 0; i < r.b; i++) xs.push(5 + gap * (i + 0.500)); var cloudX = function (k) { return Math.max(19, Math.min(81, xs[k])); };
-        var back = function () { if (got) { run += 1; got = null; at = 0; left = r.a; mood = 'calm'; } }, set = function (v) { v = nice(v); if (v < 0 || v > r.max) { sound('no'); return; } back(); var up = v > d.n; d.n = v; d.moved = v > 0; sound(up ? 'pop' : 'tick'); sq = 1; X.sk.after(160, function () { sq = 0; paint(); }); if (up) fx.boom(st, 'splash', xs[0], GB - Math.min(r.a, v) * u, { n: 7, size: 0.500 }); };
+        var back = function () { if (got) { run += 1; got = null; at = 0; left = L ? d.n : r.a; mood = 'calm'; } }, set = function (v) { v = nice(v); if (v < 0 || v > r.max) { sound('no'); return; } back(); var up = v > d.n; d.n = v; d.moved = v > 0; sound(up ? 'pop' : 'tick'); sq = 1; X.sk.after(160, function () { sq = 0; paint(); }); if (L) { left = d.n; if (up) fx.boom(st, 'splash', cloudX(0), 34, { n: 7, size: 0.500 }); } else if (up) fx.boom(st, 'splash', xs[0], GB - Math.min(r.a, v) * u, { n: 7, size: 0.500 }); };
         [['less', '− ' + big, -big], ['lit', '− ' + r.step, -r.step], ['more', '+ ' + r.step, r.step], ['big', '+ ' + big, big]].forEach(function (q, j) { X.key(q[0], q[1], 14 + j * 24, 21.500, j > 1, (q[2] > 0 ? 'Squeeze: ' : 'Take back: ') + Math.abs(q[2]) + ' liters', function () { set(d.n + q[2]); }, 4.800, 113.500); });
-        K.touch(st, { x: 1, y: 27, w: 60, h: 73, z: 11, dir: 'v', relative: true, on: function () { return X.started() && !X.won(); }, at: function () { return got ? null : [cloudX(0) + 16, 52]; }, start: function (p) { from = [d.n, p[1]]; }, value: function () { return d.n; }, want: function (x, y) { return nice(Math.max(0, Math.min(r.max, from[0] + Math.round((y - from[1]) / 3) * r.step))); }, set: function (v) { set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+        K.touch(st, { x: 1, y: 27, w: 60, h: 73, z: 11, dir: 'v', relative: true, on: function () { return X.started() && !X.won(); }, at: function () { return got ? null : [cloudX(0) + 16, 52]; }, start: function (p) { from = [d.n, p[1]]; }, value: function () { return d.n; }, want: function (x, y) { return nice(Math.max(0, Math.min(r.max, from[0] + Math.round((y - from[1]) / 3) * (r.max > 40 ? Math.ceil(r.max / 100) * 5 : r.step)))); }, set: function (v) { set(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         var near = function (v) { return nice(Math.round(v / r.step) * r.step); };   // while it pours, no long decimals
         var paint = function () {
-          var s = '', i, k, won = X.won(), help = X.demo || X.help || won, some = X.teach >= 1 || help, full = left / r.a, cx = got ? at : cloudX(0), g = P.grad(['#bff0ff', '#4fb4e8', '#2b86c4']), z = Math.min(11, gap * 0.95); s += g.def;
+          var s = '', i, k, won = X.won(), help = X.demo || X.help || won, some = !L && (X.teach >= 1 || help), full = L ? Math.min(1, (got ? left : d.n) / r.ans) : left / r.a, cx = got ? at : cloudX(0), g = P.grad(['#bff0ff', '#4fb4e8', '#2b86c4']), z = Math.min(11, gap * 0.95); s += g.def;
           for (i = 0; i < r.b; i++) {
-            var lv = got ? got[i] : i ? 0 : d.n, x = xs[i], full1 = GB - Math.min(r.a, lv) * u, dry = got && got.end && lv < Math.min(d.n, r.ans) - 1e-6, wet = got && lv > r.ans + 1e-6, y = full1;
+            var lv = got ? got[i] : i || L ? 0 : d.n, x = xs[i], full1 = GB - Math.min(top, lv) * u, dry = got && got.end && lv < (L ? r.per : Math.min(d.n, r.ans)) - 1e-6, wet = got && lv > (L ? r.per : r.ans) + 1e-6, y = full1;
             // behind the glass: who waits for the rain
-            var who = r.one === 'hour' ? clock(x, GB - z * 0.55, z * 0.42, i + 1) : D.pic(dry ? '🥀' : r.w[0], x, GB - z * 0.52, z, dry ? 'class="k-shake"' : got && !wet && lv >= r.ans - 1e-6 ? 'class="k-bob"' : '');
-            s += D.rect(x - GW / 2, GB - GH - 2, GW, GH + 2, 'rgba(255,255,255,.13)', 1.200) + who + (lv > 0 ? D.rect(x - GW / 2 + 0.500, y, GW - 1, GB - y, g.url, 0.700, 'opacity=".72"') + D.rect(x - GW / 2 + 0.500, y, GW - 1, 0.700, '#ffffff', 0.300, 'opacity=".9"') : '') + (lv > r.a ? D.path('M' + (x - GW / 2) + ' ' + (y - 1) + 'q-3 1 -3 7M' + (x + GW / 2) + ' ' + (y - 1) + 'q3 1 3 7', 'none', 'stroke="#8fdcff" stroke-width="1.300"') : '') + (wet ? D.pic('🤿', x, y - 1.500, Math.min(8, GW), 'class="k-bob"') : '');
-            for (k = 1; k * tk < r.a; k++) { var ty = GB - k * tk * u; s += D.line(x - GW / 2, ty, x - GW / 2 + 1.500, ty, 'rgba(255,255,255,.75)', 0.350); }
+            var who = r.one === 'hour' ? clock(x, GB - z * 0.55, z * 0.42, i + 1) : D.pic(dry ? '🥀' : r.w[0], x, GB - z * 0.52, z, dry ? 'class="k-shake"' : got && !wet && lv >= (L ? r.per : r.ans) - 1e-6 ? 'class="k-bob"' : '');
+            s += D.rect(x - GW / 2, GB - GH - 2, GW, GH + 2, 'rgba(255,255,255,.13)', 1.200) + who + (lv > 0 ? D.rect(x - GW / 2 + 0.500, y, GW - 1, GB - y, g.url, 0.700, 'opacity=".72"') + D.rect(x - GW / 2 + 0.500, y, GW - 1, 0.700, '#ffffff', 0.300, 'opacity=".9"') : '') + (lv > top ? D.path('M' + (x - GW / 2) + ' ' + (y - 1) + 'q-3 1 -3 7M' + (x + GW / 2) + ' ' + (y - 1) + 'q3 1 3 7', 'none', 'stroke="#8fdcff" stroke-width="1.300"') : '') + (wet ? D.pic('🤿', x, y - 1.500, Math.min(8, GW), 'class="k-bob"') : '');
+            if (L) s += D.line(x - GW / 2 - 0.800, GB - r.per * u, x + GW / 2 + 0.800, GB - r.per * u, '#ffe45c', 0.900) + ''; else for (k = 1; k * tk < r.a; k++) { var ty = GB - k * tk * u; s += D.line(x - GW / 2, ty, x - GW / 2 + 1.500, ty, 'rgba(255,255,255,.75)', 0.350); }
             if (some && !got && i && d.n) s += D.line(x - GW / 2 + 0.500, GB - Math.min(r.a, d.n) * u, x + GW / 2 - 0.500, GB - Math.min(r.a, d.n) * u, '#ffe45c', 0.800, 'stroke-dasharray="1.300 1.300"');
             s += D.path('M' + (x - GW / 2) + ' ' + (GB - GH - 2.500) + 'V' + GB + 'H' + (x + GW / 2) + 'V' + (GB - GH - 2.500), 'none', 'stroke="' + (!got && !i ? '#ffe45c' : '#ffffff') + '" stroke-width="' + (!got && !i ? 1.100 : 0.700) + '"');
-            if (got ? (lv > 0 || got.end) : (!i && d.n)) s += D.rect(x - Math.min(GW, 9) / 2, GB + 0.900, Math.min(GW, 9), 5.200, dry || wet ? '#ff8a3d' : '#12323c', 1) + K.txt(x, GB + 4.900, near(lv), String(near(lv)).length > 3 ? 3.200 : 4.200, dry || wet ? '#12323c' : '#ffffff');
+            if (got ? (lv > 0 || got.end) : (!i && !L && d.n)) s += D.rect(x - Math.min(GW, 9) / 2, GB + 0.900, Math.min(GW, 9), 5.200, dry || wet ? '#ff8a3d' : '#12323c', 1) + K.txt(x, GB + 4.900, near(lv), String(near(lv)).length > 3 ? 3.200 : 4.200, dry || wet ? '#12323c' : '#ffffff');
           }
-          if (!got) s += K.txt(Math.max(1.500, xs[0] - GW / 2), 60.600, '1 ' + r.w[1], 4.200, '#ffe45c', 'start');
-          if (help && !got && d.n) s += D.rect(47, 28, 50, 9.500, '#12323c', 2, 'stroke="#ffe45c" stroke-width=".6"') + K.txt(72, 34.700, r.b + ' × ' + nice(d.n) + ' = ' + nice(r.b * d.n) + ' L', 5, nice(r.b * d.n) === r.a ? '#7dffb0' : '#ffffff');
-          if (got && got.pour != null) s += D.rect(got.pour - 1.300, 51, 2.600, GB - 53, '#8fdcff', 1.200, 'opacity=".75"') + D.rect(got.pour - 0.400, 51, 0.800, GB - 53, '#ffffff', 0.400, 'opacity=".7"'); else if (!got && sq) s += D.rect(xs[0] - 1.200, 51, 2.400, GB - 53, '#8fdcff', 1.200, 'opacity=".75"');
+          if (!got) s += L ? K.txt(98, 60.600, r.per + ' L for each', 4.200, '#ffe45c', 'end') : K.txt(Math.max(1.500, xs[0] - GW / 2), 60.600, '1 ' + r.w[1], 4.200, '#ffe45c', 'start');
+          if (help && !got && d.n && L) s += D.rect(47, 28, 50, 9.500, '#12323c', 2, 'stroke="#ffe45c" stroke-width=".6"') + K.txt(72, 34.500, d.n % r.per ? 'enough for ' + Math.floor(d.n / r.per) + ', and a bit' : 'enough for ' + cnt(d.n / r.per, r.w), 3.800, d.n === r.ans ? '#7dffb0' : '#ffffff');
+          if (help && !got && d.n && !L) s += D.rect(47, 28, 50, 9.500, '#12323c', 2, 'stroke="#ffe45c" stroke-width=".6"') + K.txt(72, 34.700, r.b + ' × ' + nice(d.n) + ' = ' + nice(r.b * d.n) + ' L', 5, nice(r.b * d.n) === r.a ? '#7dffb0' : '#ffffff');
+          if (got && got.pour != null) s += D.rect(got.pour - 1.300, 51, 2.600, GB - 53, '#8fdcff', 1.200, 'opacity=".75"') + D.rect(got.pour - 0.400, 51, 0.800, GB - 53, '#ffffff', 0.400, 'opacity=".7"'); else if (!got && sq && !L) s += D.rect(xs[0] - 1.200, 51, 2.400, GB - 53, '#8fdcff', 1.200, 'opacity=".75"');
           s += nim(cx, 51, 0.920, full, mood, { prop: X.pick(), squeeze: sq, look: got ? 0.600 : 0 });
-          s += D.rect(cx + 14 > 82 ? cx - 32 : cx + 15.500, 40, 16, 7, 'rgba(18,50,60,.85)', 2) + K.txt((cx + 14 > 82 ? cx - 32 : cx + 15.500) + 8, 45.200, near(got ? left : r.a) + ' L', 4.600, '#8fdcff'); V.set(s);
+          s += D.rect(cx + 14 > 82 ? cx - 32 : cx + 15.500, 40, 16, 7, 'rgba(18,50,60,.85)', 2) + K.txt((cx + 14 > 82 ? cx - 32 : cx + 15.500) + 8, 45.200, near(got ? left : L ? d.n : r.a) + ' L', 4.600, '#8fdcff'); V.set(s);
         };
         // he drifts over all of them and gives each the same, as long as there is any
         var go = function (then) {
-          var me = run += 1, n = d.n, i = 0; got = xs.map(function () { return 0; }); at = cloudX(0); left = r.a; mood = 'calm'; sound('toot');
+          var me = run += 1, n = L ? r.per : d.n, i = 0; got = xs.map(function () { return 0; }); at = cloudX(0); left = L ? d.n : r.a; mood = 'calm'; sound('toot');
           var next = function () { if (me !== run) return; if (i >= r.b) { got.pour = null; got.end = true; then(); paint(); return; } var p0 = at, p1 = cloudX(i); tween(X, i ? 260 : 60, function (k) { if (me !== run) return; at = p0 + (p1 - p0) * k; paint(); }, function () { if (me !== run) return; var give = nice(Math.min(n, left)), l0 = left; if (give <= 0) { i += 1; next(); return; } got.pour = xs[i]; sound('pop'); tween(X, 330, function (k) { if (me !== run) return; got[i] = give * k; left = l0 - give * k; paint(); }, function () { if (me !== run) return; got[i] = give; left = nice(l0 - give); got.pour = null; fx.boom(st, 'splash', xs[i], GB - give * u, { n: 10, size: 0.600 }); i += 1; paint(); next(); }); }); }; next();
         };
         return { draw: paint,
           point: function () { if (!X.help && !X.demo) return X.teach && !d.moved ? [cloudX(0) + 18, 54] : null; var v = nice(r.ans - d.n); return !v ? null : v >= big ? [88, 120] : v > 0 ? [64, 120] : v <= -big ? [16, 120] : [40, 120]; },
           miss: function () {
-            go(function () { sound('no'); var dry = got.filter(function (v) { return v < 1e-6; }).length; if (d.n > r.ans) { mood = 'wow'; X.say(r.one === 'hour' ? 'A flood in hour one. After that, nothing.' : dry ? 'A pool for the first one. ' + cnt(dry, r.w) + ' got nothing.' : 'The last one came up short.'); } else { mood = 'calm'; fx.boom(st, 'smoke', at, 40, { n: 12, colors: ['#51647d', '#6f8096'] }); fx.shake(st, 0.700); X.say('He still holds ' + cnt(left, ['', 'liter', 'liters']) + '. That goes in his file.'); } });
+            go(function () { sound('no'); var dry = got.filter(function (v) { return v < (L ? r.per : 0) + 1e-6 && v !== (L ? r.per : -1); }).length; if (L && d.n < r.ans) { mood = 'wow'; X.say('Empty already! ' + cnt(dry, r.w) + (dry === 1 ? ' is' : ' are') + ' still thirsty.'); } else if (L) { fx.boom(st, 'smoke', at, 40, { n: 12, colors: ['#51647d', '#6f8096'] }); X.say('He still holds ' + cnt(left, ['', 'liter', 'liters']) + '. That goes in his file.'); } else if (d.n > r.ans) { mood = 'wow'; X.say(r.one === 'hour' ? 'A flood in hour one. After that, nothing.' : dry ? 'A pool for the first one. ' + cnt(dry, r.w) + ' got nothing.' : 'The last one came up short.'); } else { mood = 'calm'; fx.boom(st, 'smoke', at, 40, { n: 12, colors: ['#51647d', '#6f8096'] }); fx.shake(st, 0.700); X.say('He still holds ' + cnt(left, ['', 'liter', 'liters']) + '. That goes in his file.'); } });
             X.later(7000 + r.b * 300, function () { back(); X.say(X.askFor()); });
           },
           win: function () { go(function () { mood = 'yay'; sound('ding'); fx.boom(st, 'confetti', 50, 92, { n: 46 }); X.say(['Empty, light, and almost sorry.', 'One hour of service done. Sign here.', 'The probation office is stunned.', 'He says it was the wind. It was him.', 'Record cleared. Mostly.'][X.index % 5]); }); } };
       }
+    },
+    // ------------------------------------------------------------------ the other way round: so much for each one, how much for all?
+    load: {
+      read: function (o, no) { var one = o.one || 'cactus', p = o.per, b = o.b; if (!ONE[one]) no('knows one: ' + Object.keys(ONE).join(', ')); if (!int(p, 1, 30) || !int(b, 2, 9) || p * b > 150) no('needs `per` (1 to 30 liters for one) and `b` (2 to 9), up to 150 together'); return { load: true, per: p, a: p * b, b: b, one: one, w: ONE[one], ans: p * b, trap: p, step: 1, max: Math.ceil(p * b * 1.4), sort: 'load' }; },
+      data: function () { return { n: 0 }; }, action: 'Let it rain', height: 122,
+      say: function (r) { return 'Pull the cloud down to fill him up. He must bring enough for all of them.'; },
+      ask: function (r) { return r.per + ' liters per ' + r.w[1] + ', and ' + cnt(r.b, r.w) + '. How many liters must he bring?'; },
+      win: function (r) { return r.b + ' × ' + r.per + ' = ' + r.ans + '. That is ' + r.per + ' for each ' + r.w[1] + '.'; },
+      why: function (r) { return r.per + ' liters is only for ONE ' + r.w[1] + '. There are ' + r.b + ' of them.'; },
+      tell: function (r, d) { return d.n === r.trap ? null : cnt(d.n, ['', 'liter', 'liters']) + (d.n < r.ans ? ' is enough for only ' + cnt(Math.floor(d.n / r.per), r.w) + '.' : ' is more than ' + cnt(r.b, r.w) + ' can drink.'); },
+      how: function (r) { return ['Every ' + r.w[1] + ' wants its glass full up to the yellow line.', 'Fill Nim with enough for all ' + r.b + '.', 'Then let it rain!']; },
+      lesson: function (r) { return [r.per + ' liters per ' + r.w[1] + ' means: ' + r.per + ' for EACH one.', 'There are ' + r.b + ', so ' + r.b + ' times ' + r.per + '.', r.b + ' × ' + r.per + ' = ' + r.ans + ' liters for all.']; },
+      steps: function (r, slip) { return KIND.rain.steps(r, slip); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
+      scene: function (X, V) { return KIND.rain.scene(X, V); }
     },
     // ------------------------------------------------------------------ evidence: one photo has to show exactly ONE week
     photo: {
@@ -158,7 +176,7 @@
     return K.build('cloudcourt', spec, {
       picks: ['🕶', '🎩', '🧢', '🧣', '🎧', '👑'], pickKey: 'props', pickLabel: 'His disguise', lines: ['Pick a disguise for the photo in his file.', 'Wring him out. Tap 3 times.'], intro: 'Pick a disguise. Then wring him out.',
       host: '🌧', hostLabel: 'The probation officer', emoji: '🌧️', done: 'Probation over. The forecast is nervous.', last: 'Last case. No help this time.', askSize: 4, cheerAt: [50, 60], height: 122,
-      read: function (o, nm) { var no = function (t) { fail('cloudcourt', nm + ' ' + t); }, k = KIND[o.kind], r; if (!k) no('needs `kind`: rain or photo'); r = k.read(o, no); r.kind = o.kind; return r; },
+      read: function (o, nm) { var no = function (t) { fail('cloudcourt', nm + ' ' + t); }, k = KIND[o.kind], r; if (!k) no('needs `kind`: rain, load or photo'); r = k.read(o, no); r.kind = o.kind; return r; },
       like: function (r) { return r.kind + ' ' + r.sort; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, tell: function (G, d) { return of(G).tell(G.r, d); },
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },

@@ -3,9 +3,9 @@
      kind: 'fish', a: 34, b: 5          34 toes hang in the pool, 5 more hop in. Sweep in one fish for each toe: a swarm of ten or a single fish. Every fish nibbles one toe clean.
                                         The trap makes itself: 3 + 4 + 5 = 12, one fish for each GUEST. A toe without a fish? The mice come and lay the table.
      kind: 'fish', a: 42, b: 6, steam: true     the first ones sit in thick steam, only the sign says 42. After a miss the steam blows off
-     kind: 'fish', a: 3, b: 35          the tots are in first. One of a, b is under ten; at most 49 toes and 9 tots in all
+     kind: 'fish', a: 3, b: 35          the tots are in first. One of a, b is under ten; at most 79 toes and 9 tots in all
      kind: 'raft', a: 34, b: 20         pull an air raft open: every row has ten holes, one for each toe. The trap makes itself: 50, the tots are forgotten and float after on a slice of cheese.
-                                        An empty hole is a fountain. One of a, b is a full ten (20, 30 ...), at most 80 toes
+                                        An empty hole is a fountain. One of a, b is a full ten (20, 30 ...), at most 99 toes
      kind: 'raft', a: 45, b: 30, huts: true     everybody still changes in the huts, only the signs say how many toes. After a miss the doors open
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), place ('pool' | 'lake'), rounds (3 to 6). */
@@ -60,53 +60,54 @@
   var KIND = {
     // ------------------------------------------------------------------ one fish for each TOE, not one for each guest
     fish: {
-      read: function (o, no) { if (!int(o.a, 1, 48) || !int(o.b, 1, 48) || (o.a > 9) === (o.b > 9)) no('needs `a` and `b`, one of them under ten'); var q = parts(o); if (q.n > 49 || q.o > 9) no('goes up to 49 toes and 9 tots, with no new ten'); if (q.t < 2) no('needs at least 2 big ones'); return { a: o.a, b: o.b, t: q.t, o: q.o, n: q.n, each: q.t + q.o, steam: !!o.steam, sort: o.a < 10 ? 'late' : o.steam ? 'steam' : 'see' }; },
+      read: function (o, no) { if (!int(o.a, 1, 78) || !int(o.b, 1, 78) || (o.a > 9) === (o.b > 9)) no('needs `a` and `b`, one of them under ten'); var q = parts(o); if (q.n > 79 || q.o > 9) no('goes up to 79 toes and 9 tots, with no new ten'); if (q.t < 2) no('needs at least 2 big ones'); return { a: o.a, b: o.b, t: q.t, o: q.o, n: q.n, each: q.t + q.o, steam: !!o.steam, sort: o.a < 10 ? 'late' : o.steam ? 'steam' : 'see' }; },
       data: function () { return { t: 0, o: 0, log: [] }; }, height: 124, action: 'Nibble!',
       say: function () { return 'Sweep fish out of the brook and into the pool. One fish for each toe!'; },
       ask: function (r) { return r.a + ' toes are in the pool. ' + r.b + ' more hop in. One fish for each toe!'; },
       win: function (r) { return r.a + ' + ' + r.b + ' = ' + r.n + '. Every toe is clean!'; },
       why: function () { return 'That is one fish for each guest. But a big one has ten toes!'; },
-      tell: function (r, d) { var f = d.t * 10 + d.o; return f === r.each ? null : f < r.n ? 'Some toes got no fish. Count ten for each big one.' : 'More fish than toes. Ten for a big one, one for a tot.'; },
+      tell: function (r, d) { var f = d.t * 10 + d.o; return f === r.each ? null : f < r.n ? (d.t >= r.t ? 'The big ones are clean. Count the tots again: one toe each.' : 'Some toes got no fish. Count ten for each big one.') : 'More fish than toes. Ten for a big one, one for a tot.'; },
       how: function () { return ['Sweep one fish, or a swarm of ten.', { at: 1, say: 'Every fish wants one toe.' }]; },
       lesson: function (r) { return [some(r.t, 'big one') + ', ten toes each. That is ' + r.t * 10 + '.', { at: r.t, say: some(r.o, 'tot') + ', one toe each. That is ' + r.o + ' more.' }, { at: r.t + r.o, say: r.a + ' + ' + r.b + ' = ' + r.n + '.' }]; },
       steps: function (r, slip) { return slip ? [{ tap: 'one', times: r.each }] : [{ tap: 'ten', times: r.t }].concat(r.o ? [{ tap: 'one', times: r.o }] : []); },
       check: function (r, d) { return d.t * 10 + d.o === r.n; }, trap: function (r, d) { return d.t * 10 + d.o === r.each; }, ready: function (r, d) { return d.t + d.o > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, LY = 36.500, BY = 62, mood = 'calm', go = 0, plan = null, stop = null, clear = false, fresh = !X.gate, i;
+        var r = X.r, d = X.d, st = X.stage, LY = 36.500, BY = 62, mood = 'calm', go = 0, plan = null, stop = null, clear = false, fresh = !X.gate, i, bs = Math.min(1, 95 / r.t / 22.500), MAX = r.t > 4 ? 8 : 5;   // five and more big ones sit closer and are smaller
         var bx = function (i) { return 50 + (i - (r.t - 1) / 2) * Math.min(24, 94 / r.t); }, tx = function (i) { return 50 + (i - (r.o - 1) / 2) * Math.min(11, 90 / Math.max(1, r.o)); }, oldBig = Math.floor(r.a / 10), oldTot = r.a % 10;
-        var spots = []; for (i = 0; i < r.t * 10; i++) spots.push([bx(Math.floor(i / 10)) + toeX(i % 10), BY + TOEY + 3.300]); for (i = 0; i < r.o; i++) spots.push([tx(i), LY + 5.400 + 3.900]);
-        var wt = function (i) { return [12 + i * 19, 88.500]; }, wo = function (i) { return [5 + i * 5.900, 80.500]; }, total = function () { return d.t * 10 + d.o; };
+        var spots = []; for (i = 0; i < r.t * 10; i++) spots.push([bx(Math.floor(i / 10)) + toeX(i % 10) * bs, BY + (TOEY + 3.300) * bs]); for (i = 0; i < r.o; i++) spots.push([tx(i), LY + 5.400 + 3.900]);
+        var wt = function (i) { return MAX > 5 ? [7.500 + i * 12, 88.500] : [12 + i * 19, 88.500]; }, ws = MAX > 5 ? 0.640 : 1, wo = function (i) { return [5 + i * 5.900, 80.500]; }, total = function () { return d.t * 10 + d.o; };
         var back = function () { if (stop) stop(); stop = null; go = 0; plan = null; mood = 'calm'; };
         // who swims where: a swarm goes to a big one, a single fish to a tot first. As many fish as guests? Then everybody gets one
         var match = function () {
           var free = spots.map(function (q, i) { return i; }), out = [], k, j, from, take = function (list, at) { var i = list.length ? list[0] : -1; if (i >= 0) free.splice(free.indexOf(i), 1); out.push({ from: at, to: i }); };
-          var bigs = function () { return free.filter(function (i) { return i < r.t * 10; }); }, tots = function () { return free.filter(function (i) { return i >= r.t * 10; }); }, all = []; for (k = 0; k < d.t; k++) for (j = 0; j < 10; j++) all.push([wt(k)[0] + TEN[j][0], wt(k)[1] + TEN[j][1], 1]); for (k = 0; k < d.o; k++) all.push(wo(k).concat([0]));
+          var bigs = function () { return free.filter(function (i) { return i < r.t * 10; }); }, tots = function () { return free.filter(function (i) { return i >= r.t * 10; }); }, all = []; for (k = 0; k < d.t; k++) for (j = 0; j < 10; j++) all.push([wt(k)[0] + TEN[j][0] * ws, wt(k)[1] + TEN[j][1] * ws, 1]); for (k = 0; k < d.o; k++) all.push(wo(k).concat([0]));
           if (all.length === r.each && r.each !== r.n) { all.forEach(function (q, i) { take([i < r.t ? i * 10 + 2 : r.t * 10 + i - r.t], q); }); return out; }
           for (k = 0; k < all.length; k++) { from = all[k]; take(from[2] ? bigs().concat(tots()) : tots().concat(bigs()), from); } return out;
         };
         var into = function (f, id, n, cap, e) { return function () { if (go) back(); if (d[f] >= cap) { sound('no'); X.say(n === 10 ? 'All the swarms are in the pool.' : 'All the single fish are in. Is there a swarm?'); return; } var to = (f === 't' ? wt : wo)(d[f]), at = FL[f].at || [f === 't' ? 24 : 62, 108]; d[f] += 1; d.log.push(f); d.moved = true; sound(n === 10 ? 'ding' : 'pop'); fx.fly(st, '', at, to, { html: e, size: n === 10 ? 17 : 7, ms: 380, high: 10 }); fx.boom(st, 'splash', to[0], to[1], { n: n === 10 ? 16 : 7, size: 0.6 }); fx.note(st, to[0], to[1] - 6, '+' + n, '#ffffff'); }; };
         var FL = {}, svg = function (b, e) { return '<svg viewBox="' + b + '" style="width:100%;height:100%;overflow:visible">' + e + '</svg>'; };
-        K.hot(X, 'ten', 24, 108, 9.600, 9.600, 'A swarm of ten fish', into('t', 'ten', 10, 5, svg('-10 -10 20 20', swarm(0, 0, 1)))); K.hot(X, 'one', 62, 108, 9.600, 9.600, 'One fish', into('o', 'one', 1, 16, svg('-4 -4 8 8', fish(0, 0, 1.300, 0))));
+        K.hot(X, 'ten', 24, 108, 9.600, 9.600, 'A swarm of ten fish', into('t', 'ten', 10, MAX, svg('-10 -10 20 20', swarm(0, 0, 1)))); K.hot(X, 'one', 62, 108, 9.600, 9.600, 'One fish', into('o', 'one', 1, 16, svg('-4 -4 8 8', fish(0, 0, 1.300, 0))));
         X.key('undo', '↩', 92, 14, false, 'The last fish swims back', function () { var q = d.log.pop(); if (!q) { sound('no'); return; } if (go) back(); d[q] -= 1; d.moved = d.log.length > 0; sound('tick'); }, 6, 109, 12);
-        FL.t = K.flock(X, 'ten', [1, 101, 40, 18], 5, { r: 8 }); FL.o = K.flock(X, 'one', [43, 101, 40, 18], 16, { r: 4.500 });
+        FL.t = K.flock(X, 'ten', [1, 101, 40, 18], 5, { r: 10.500 }); FL.o = K.flock(X, 'one', [43, 101, 40, 18], 16, { r: 6 });
         var fog = function () { return r.steam && !X.help && !clear && !X.won() && !X.demo; };
         var paint = function () {
           if (d.moved || go || X.demo) fresh = false; var s = '', i, k, c, e, hide = fog(), done = {}, q, hop = fresh && !fx.calm; k = go < 1 ? go * go * (3 - 2 * go) : 1; if (plan && go >= 1) plan.forEach(function (p) { if (p.to >= 0) done[p.to] = true; });
           var pop = function (late, n) { return hop && late ? 'class="k-fall" style="animation-delay:' + (0.25 + n * 0.16).toFixed(2) + 's"' : ''; }, sour = function (a, b) { if (mood !== 'miss') return mood; for (var j = a; j < b; j++) if (!done[j]) return 'yuck'; return 'yay'; };
-          // the upper basin: tots
-          for (i = 0; i < r.o; i++) { if (hide && i < oldTot) continue; s += '<g ' + pop(i >= oldTot, i - oldTot) + '>' + (i >= oldTot ? D.oval(tx(i), LY - 0.4, 4.200, 1.600, '#ffffff') + D.oval(tx(i), LY - 0.4, 4.200, 1.600, 'none', 'stroke="#ff5d73" stroke-width="1" stroke-dasharray="1.500 1.500"') : '') + tot(tx(i), LY, 1, TOT[i >= oldTot ? 1 : 0], sour(r.t * 10 + i, r.t * 10 + i + 1), { clean: done[r.t * 10 + i] }) + '</g>'; }
+          // the upper basin: tots. They are painted last, so that no hat hides a toe
+          var up = ''; for (i = 0; i < r.o; i++) { if (hide && i < oldTot) continue; up += '<g ' + pop(i >= oldTot, i - oldTot) + '>' + (i >= oldTot ? D.oval(tx(i), LY - 0.4, 4.200, 1.600, '#ffffff') + D.oval(tx(i), LY - 0.4, 4.200, 1.600, 'none', 'stroke="#ff5d73" stroke-width="1" stroke-dasharray="1.500 1.500"') : '') + tot(tx(i), LY, 1, TOT[i >= oldTot ? 1 : 0], sour(r.t * 10 + i, r.t * 10 + i + 1), { clean: done[r.t * 10 + i] }) + '</g>'; }
           // the lower basin: big ones
-          for (i = 0; i < r.t; i++) if (!hide || i >= oldBig) s += '<g ' + pop(i >= oldBig, i) + '>' + big(bx(i), BY, 1, BIG[(i + X.index * 2) % BIG.length], sour(i * 10, i * 10 + 10), { hat: i ? null : X.pick(), clean: (function (b) { return function (j) { return done[b * 10 + j]; }; })(i) }) + '</g>';
+          for (i = 0; i < r.t; i++) if (!hide || i >= oldBig) s += '<g ' + pop(i >= oldBig, i) + '>' + big(bx(i), BY, bs, BIG[(i + X.index * 2) % BIG.length], sour(i * 10, i * 10 + 10), { hat: i ? null : X.pick(), clean: (function (b) { return function (j) { return done[b * 10 + j]; }; })(i) }) + '</g>';
+          s += up;
           if (hide) { for (i = 0; i < 11; i++) s += P.cloud(4 + i * 9.200, 58 + (i % 3) * 5, 1.350, '#ffffff', 'opacity=".96"'); for (i = 0; i < oldTot; i++) s += P.cloud(tx(i), 37 + (i % 2) * 2, 0.8, '#ffffff', 'opacity=".97"'); s += P.plank(50, 62, 32, 9, r.a + ' toes', 6.200); }
-          if (X.help || X.demo || X.won()) { for (i = 0; i < r.t; i++) s += P.plank(bx(i), BY - 1, 9, 4.800, '10', 3.700); for (i = 0; i < r.o; i++) s += K.txt(tx(i), LY - 10.300, i + 1, 3.600, '#8a3f6a'); }
+          if (X.help || X.demo || X.won()) { for (i = 0; i < r.t; i++) s += P.plank(bx(i), BY - 1, Math.min(9, 12 * bs), 4.800, '10', 3.700); for (i = 0; i < r.o; i++) s += K.txt(tx(i), LY - 10.300, i + 1, 3.600, '#8a3f6a'); }
           // the fish: they wait in the pool, then everyone looks for a toe
-          if (!plan) { for (i = 0; i < d.t; i++) s += swarm(wt(i)[0], wt(i)[1], 1, 'class="k-bob" style="animation-delay:-' + i * 0.4 + 's"'); for (i = 0; i < d.o; i++) s += fish(wo(i)[0], wo(i)[1], 1.250, 0); }
-          else plan.forEach(function (p, j) { var to = p.to >= 0 ? spots[p.to] : [8 + (j * 13) % 86, 50 - (j % 3) * 5]; q = [p.from[0] + (to[0] - p.from[0]) * k, p.from[1] + (to[1] - p.from[1]) * k]; c = Math.sin(k * Math.PI) * (j % 2 ? 9 : -9); s += fish(q[0] + c, q[1], p.to >= 0 ? (p.to < r.t * 10 ? 0.9 : 1.150) : 1.500, p.to < 0 && k > 0.9 ? 180 : p.from[2] ? 90 * (1 - k) : 0); });
+          if (!plan) { for (i = 0; i < d.t; i++) s += swarm(wt(i)[0], wt(i)[1], ws, 'class="k-bob" style="animation-delay:-' + i * 0.4 + 's"'); for (i = 0; i < d.o; i++) s += fish(wo(i)[0], wo(i)[1], 1.250, 0); }
+          else plan.forEach(function (p, j) { var to = p.to >= 0 ? spots[p.to] : [8 + (j * 13) % 86, 50 - (j % 3) * 5]; q = [p.from[0] + (to[0] - p.from[0]) * k, p.from[1] + (to[1] - p.from[1]) * k]; c = Math.sin(k * Math.PI) * (j % 2 ? 9 : -9); s += fish(q[0] + c, q[1], p.to >= 0 ? (p.to < r.t * 10 ? 0.9 * Math.max(0.650, bs) : 1.150) : 1.500, p.to < 0 && k > 0.9 ? 180 : p.from[2] ? 90 * (1 - k) : 0); });
           // mice love cheese: they come to the toes that have no fish
-          if (mood === 'miss' && go >= 1) { for (i = 0; i < r.t; i++) { e = 0; for (c = 0; c < 10; c++) if (!done[i * 10 + c]) e += 1; if (e) s += [-5.500, 5.500].slice(0, e > 3 ? 2 : 1).map(function (dx) { return '<g class="k-pop">' + D.pic('🐭', bx(i) + dx, 82, 8) + fork(bx(i) + dx + 4.800, 80) + '</g>'; }).join(''); } for (i = 0; i < r.o; i++) if (!done[r.t * 10 + i]) s += D.pic('🐭', tx(i) + 2.800, LY + 11, 5.500, 'class="k-pop"'); }
+          if (mood === 'miss' && go >= 1) { for (i = 0; i < r.t; i++) { e = 0; for (c = 0; c < 10; c++) if (!done[i * 10 + c]) e += 1; if (e) s += [-5.500 * bs, 5.500 * bs].slice(0, e > 3 && bs > 0.8 ? 2 : 1).map(function (dx) { return '<g class="k-pop">' + D.pic('🐭', bx(i) + dx, 82, 8 * Math.max(0.800, bs)) + fork(bx(i) + dx + 4.800, 80) + '</g>'; }).join(''); } for (i = 0; i < r.o; i++) if (!done[r.t * 10 + i]) s += D.pic('🐭', tx(i) + 2.800, LY + 11, 5.500, 'class="k-pop"'); }
           // the brook, full of fish who want to come. Who is in the pool is not in the brook any more
-          FL.t.sync(5 - d.t); FL.o.sync(16 - d.o);
-          if (d.t < 5) FL.t.list().forEach(function (a) { s += swarm(a[0], a[1], 0.8, 'class="k-bob" style="animation-delay:-' + a[2] * 0.5 + 's"'); }); if (d.o < 16) FL.o.list().forEach(function (a) { s += '<g class="k-bob" style="animation-delay:-' + a[2] * 0.31 + 's">' + fish(a[0], a[1], 1.450, 20 - a[2] % 5 * 10) + '</g>'; });
+          FL.t.sync(Math.min(5, MAX - d.t)); FL.o.sync(16 - d.o);
+          if (d.t < MAX) FL.t.list().forEach(function (a) { s += swarm(a[0], a[1], 0.8, 'class="k-bob" style="animation-delay:-' + a[2] * 0.5 + 's"'); }); if (d.o < 16) FL.o.list().forEach(function (a) { s += '<g class="k-bob" style="animation-delay:-' + a[2] * 0.31 + 's">' + fish(a[0], a[1], 1.450, 20 - a[2] % 5 * 10) + '</g>'; });
           s += P.plank(20, 97.500, 24, 5.400, 'ten', 4) + P.plank(63, 97.500, 24, 5.400, 'one', 4) + D.rect(38, 94, 13.500, 7, '#ffffff', 3, 'stroke="#2a62a4" stroke-width=".7"') + K.txt(44.700, 99.300, total(), 5.200, '#2a62a4');
           V.set(s);
         };
@@ -119,7 +120,7 @@
     },
     // ------------------------------------------------------------------ an air raft with one hole for each toe. A row has ten holes
     raft: {
-      read: function (o, no) { if (!int(o.a, 10, 70) || !int(o.b, 10, 70) || (o.a % 10 === 0) === (o.b % 10 === 0)) no('needs `a` and `b`, one of them a full ten'); var q = parts(o); if (q.n > 80) no('goes up to 80 toes'); return { a: o.a, b: o.b, t: q.t, o: q.o, n: q.n, huts: !!o.huts, sort: (o.huts ? 'huts' : 'see') + (o.a % 10 ? '' : ' late') }; },
+      read: function (o, no) { if (!int(o.a, 10, 89) || !int(o.b, 10, 89) || (o.a % 10 === 0) === (o.b % 10 === 0)) no('needs `a` and `b`, one of them a full ten'); var q = parts(o); if (q.n > 99) no('goes up to 99 toes'); return { a: o.a, b: o.b, t: q.t, o: q.o, n: q.n, huts: !!o.huts, sort: (o.huts ? 'huts' : 'see') + (o.a % 10 ? '' : ' late') }; },
       data: function () { return { n: 0 }; }, height: 120, action: 'All aboard!',
       say: function () { return 'Pull the raft open with your finger. One hole for each toe!'; },
       ask: function (r) { return r.a + ' toes want a ride. ' + r.b + ' more come. How many holes?'; },
@@ -131,12 +132,12 @@
       steps: function (r, slip) { return [{ tap: 'p10', times: r.t }].concat(slip ? [] : [{ tap: 'p1', times: r.o }]); },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.t * 10; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, X0 = 7, CW = 8.600, Y0 = 53, CH = 5.900, cap = 90, mood = 'calm', go = 0, stop = null, last = 0, drift = 0;
+        var r = X.r, d = X.d, st = X.stage, X0 = 7, CW = 8.600, Y0 = 53, ROWS = r.n > 80 ? 10 : 8, CH = 47.200 / ROWS, cap = ROWS * 10 + 10, mood = 'calm', go = 0, stop = null, last = 0, drift = 0;
         var at = function (i) { return [X0 + (i % 10 + 0.5) * CW, Y0 + (Math.floor(i / 10) + 0.5) * CH]; }, back = function () { if (stop) stop(); stop = null; go = 0; mood = 'calm'; };
         var put = function (v) { if (go) back(); if (v < 0 || v > cap - 10) { sound('no'); return; } if (v === d.n) return; last = v > d.n ? v - d.n : 0; d.n = v; d.moved = v > 0; sound(last >= 10 ? 'ding' : last ? 'pop' : 'tick'); }, add = function (k) { return function () { put(d.n + k); }; };
         X.key('m10', '− 10', 13, 22, false, 'Ten holes less', add(-10), 5, 110, 11.500); X.key('m1', '− 1', 37.500, 22, false, 'One hole less', add(-1), 5, 110, 11.500); X.key('p1', '+ 1', 62.500, 22, true, 'One more hole', add(1), 5, 110, 11.500); X.key('p10', '+ 10', 87, 22, true, 'Ten more holes', add(10), 5, 110, 11.500);
         K.touch(st, { x: 1, y: 50, w: 98, h: 52.500, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return d.n; }, at: function () { if (go) return null; var q = d.n ? at(d.n - 1) : [X0, Y0 + CH / 2]; return [Math.min(96, q[0] + CW * 0.55), q[1]]; },
-          want: function (x, y) { var row = Math.max(0, Math.min(7, Math.floor((y - Y0) / CH))), col = Math.max(0, Math.min(10, Math.round((x - X0) / CW))); return y < Y0 - 1 ? 0 : row * 10 + col; }, set: function (v) { put(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+          want: function (x, y) { var row = Math.max(0, Math.min(ROWS - 1, Math.floor((y - Y0) / CH))), col = Math.max(0, Math.min(10, Math.round((x - X0) / CW))); return y < Y0 - 1 ? 0 : row * 10 + col; }, set: function (v) { put(v); X.say(X.askFor()); X.draw(); st.changed(); } });
         var open = function () { return !r.huts || X.help || X.demo || X.won() || go > 0; };
         // who gets which holes: big ones take a row, tots a hole. aboard(n) says how many of each fit
         var seat = function () { var b = Math.min(r.t, Math.floor(d.n / 10)), o = Math.min(r.o, d.n - b * 10); return { b: b, o: o, empty: d.n - b * 10 - o }; };
@@ -150,7 +151,7 @@
           if (open()) { var g1 = group(a0, r.a, 0, 0, on), g2 = group(x2, r.b, Math.floor(r.a / 10), 1, on), c1 = a0 + g1[1] / 2, c2 = x2 + g2[1] / 2; s += g1[0] + g2[0]; } else { c1 = 26; c2 = 74; s += hut(c1, r.a, '#ff7a90') + hut(c2, r.b, '#4aa5e8'); }
           s += P.plank(Math.max(14, c1), 48.200, 23, 5.600, r.a + ' toes', 4) + P.plank(Math.min(86, c2), 48.200, 23, 5.600, r.b + ' toes', 4) + (Math.min(86, c2) - Math.max(14, c1) > 32 ? K.txt((Math.max(14, c1) + Math.min(86, c2)) / 2, 50.300, '+', 6, '#ffffff') : '');
           // where the raft could go: rows of ten, very faint
-          s += '<g transform="translate(0 ' + drift + ')">'; for (i = n; i < 80; i++) { q = at(i); s += D.oval(q[0], q[1], 2, 1.400, 'none', 'stroke="#ffffff" stroke-width=".3" opacity=".3"'); }
+          s += '<g transform="translate(0 ' + drift + ')">'; for (i = n; i < ROWS * 10; i++) { q = at(i); s += D.oval(q[0], q[1], 2, 1.400, 'none', 'stroke="#ffffff" stroke-width=".3" opacity=".3"'); }
           var g = P.grad(['#ffb199', '#ff7f73']), e = P.grad(['#ffe08a', '#ffc33d']); s += g.def + e.def;
           if (!n) s += D.rect(X0 - 5.500, Y0 - 0.6, 8, CH + 1.400, g.url, 3.400, 'stroke="#c9504f" stroke-width=".45"'); for (i = 0; i <= rows && i * 10 < n; i++) { k = Math.min(10, n - i * 10); s += D.rect(X0 - 1.500, Y0 + i * CH + 0.2, k * CW + 3, CH - 0.1, (i % 2 ? e : g).url, 2.800, 'stroke="#c9504f" stroke-width=".45"' + (i * 10 >= n - last && last && !fx.calm && !go ? ' class="k-pop"' : '')); }
           for (i = 0; i < n; i++) { q = at(i); s += D.oval(q[0], q[1], 2.700, 1.900, '#177f97') + D.oval(q[0], q[1] - 0.5, 2.200, 1.200, '#0f5f78'); }
@@ -167,7 +168,7 @@
         return { draw: paint,
           point: function () { if (!X.help) return X.teach >= 1 && !d.moved ? [X0 + 6, Y0 + 8] : null; if (go) return null; return d.n < r.t * 10 ? [90, 115] : d.n < r.n ? [66, 115] : d.n - r.n >= 10 ? [16, 115] : d.n > r.n ? [41, 115] : null; },
           miss: function () { var S2 = seat(); stop = tween(X, 900, function (k) { go = Math.max(0.01, k); if (k === 1) mood = 'miss'; paint(); }, function () { fx.shake(st, 0.8); if (S2.empty) { sound('toot'); fx.boom(st, 'splash', at(d.n - 1)[0], at(d.n - 1)[1], { n: 36 }); } else sound('no'); });
-            X.say(S2.empty ? 'Whoosh! ' + some(S2.empty, 'empty hole') + '. Water everywhere!' : S2.b < r.t ? 'A big one needs ten holes. ' + some(r.t - S2.b, 'big one has', 'big ones have') + ' no row!' : 'Wait for us! ' + some(r.o - S2.o, 'tot has', 'tots have') + ' no hole.'); X.later(6200, function () { back(); X.say(X.askFor()); }); },
+            X.say(S2.b < r.t ? 'A big one needs ten holes. ' + some(r.t - S2.b, 'big one has', 'big ones have') + ' no row!' : S2.empty ? 'Whoosh! ' + some(S2.empty, 'empty hole') + '. Water everywhere!' : 'Wait for us! ' + some(r.o - S2.o, 'tot has', 'tots have') + ' no hole.'); X.later(6200, function () { back(); X.say(X.askFor()); }); },
           win: function () { X.say('All toes in! Off we go!'); tween(X, 900, function (k) { go = Math.max(0.01, k); paint(); }, function () { fx.boom(st, 'bubble', 50, 80, { n: 26 }); fx.boom(st, 'confetti', 50, 80, { n: 30 }); tween(X, 1800, function (k) { drift = Math.sin(k * 12) * 1.600 * (1 - k); paint(); }); }); } };
       }
     }

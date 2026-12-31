@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { hide: [24, 6] },
     { hide: [42, 7] },
     { hide: [40, 8] },
-    { hide: [63, 9] },
+    { hide: [63, 9], ask: "9 rabbits fit in each hat. ? × 9 = 63. How many hats?" },
     { alt: [
       { hide: [56, 7] },
       { hide: [72, 8] },

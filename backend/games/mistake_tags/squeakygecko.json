@@ -167,6 +167,18 @@
      "child": ">",
      "answer": "=",
      "check": ""
+    },
+    {
+     "problem": "Kim threw the ball 6.4 meters and Raj threw it 6.418 meters. Who threw it farther?",
+     "child": "Kim",
+     "answer": "Raj",
+     "check": ""
+    },
+    {
+     "problem": "True or false: 3.07 > 3.128",
+     "child": "true",
+     "answer": "false",
+     "check": ""
     }
    ]
   }

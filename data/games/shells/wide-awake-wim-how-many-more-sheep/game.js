@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "jump", a: 8, c: 10 },
     { kind: "caps", a: 7, c: 12 },
-    { kind: "jump", a: 9, c: 15 },
+    { kind: "jump", a: 8, c: 13, from: 21 },
     { kind: "caps", a: 6, c: 14 },
     { alt: [
       { kind: "jump", a: 9, c: 16 },
@@ -24,7 +24,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "jump", a: 5, c: 11 },
     { kind: "jump", a: 9, c: 13 },
     { kind: "caps", a: 9, c: 12 },
-    { kind: "caps", a: 8, c: 15 },
+    { kind: "caps", a: 7, c: 15, from: 22 },
     { kind: "caps", a: 4, c: 10 }
   ]
 }));

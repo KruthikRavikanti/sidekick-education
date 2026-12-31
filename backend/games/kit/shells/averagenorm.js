@@ -1,10 +1,11 @@
 /* Sidekick game shell: averagenorm. Perfectly Average: Norm is so average that copies of him can replace any group, and the total stays the same (grades 6 to 8). It sits on core.js, look.js, pieces.js.
    That is all a mean is: the one number that everybody would have, if everybody had the same.
      kind: 'tower', feet: [3, 5, 4]        a troupe of acrobats on each other's shoulders just reaches the trapeze. Pull Norm taller, one foot a step, until as many Norms as there were
-                                           acrobats reach just as high. 3 to 5 heights from 1 to 20, the mean is whole. trap: the whole tower, not shared: 12 feet for every Norm, through the roof
+                                           acrobats reach just as high. 3 to 6 heights from 1 to 60, at most 150 in all, the mean is whole, no height under a 45th of the total. trap: the whole tower, not shared: 12 feet for every Norm, through the roof
      kind: 'dogs', dogs: [0, 7, 2, 1]      so many dogs had each dog walker. Equal Norms take over: pull the leash until each one has his share, 2.5 dogs here. 4 or 5 whole numbers from 0 to 9,
                                            the mean is not whole and at most 6. trap: rounded to a whole number, because nobody has half a dog
-   Round keys: kind and its list; teach, ask, why, win, say, hint or hints, tag.
+     order: true      (both kinds)          the boss has already ordered, and made the very mistake: Norms as tall as the whole tower, or a rounded number of dogs. Fix the order. Dogs: only when the mean is rounded down
+   Round keys: kind and its list, order; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), ties (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -44,7 +45,7 @@
 
   // ================================================================ the tower
   var GY = 101, tower = function (X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 79, 3), F = K.view(X, 0, 102, 100, 16, 6), ph = 'build', grow = 0, z = 1, u = Math.min(4.6, 64 / r.T), top = GY - r.T * u, NX = 66;
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 79, 3), F = K.view(X, 0, 102, 100, 16, 6), ph = 'build', grow = 0, z = 1, more = r.pump, u = Math.min(4.6, 64 / r.T), top = GY - r.T * u, NX = 66;
     var paint = function () {
       var s = '', i, y = GY, v = d.v, tall = r.n * v * u, out = ph === 'far', hole = r.n * v * u > 80 && ph !== 'build';
       s += '<g transform="translate(' + f2(50 * (1 - z)) + ' ' + f2(GY * (1 - z)) + ') scale(' + f2(z * 1000) / 1000 + ')">';
@@ -52,16 +53,16 @@
       s += D.rect(-3, GY, 106, 2, '#8a6a3f') + D.rect(-3, GY, 106, 0.7, '#c79a5a');
       // the trapeze hangs exactly where the real acrobats reached
       s += D.line(NX - 6, 20, NX - 6, top - 1, CREAM, 0.4) + D.line(NX + 6, 20, NX + 6, top - 1, CREAM, 0.4) + D.line(NX - 8, top - 0.8, NX + 8, top - 0.8, GOLD, 1.3) + D.line(24, top - 0.2, NX - 9, top - 0.2, GOLD, 0.4, 'stroke-dasharray="1.600 1.400" opacity=".8"');
-      for (i = 0; i < r.n; i++) { var h = r.l[i] * u; s += man(24, y, h, Object.assign({}, CREW[i % 5], { up: true, mood: 'yay' })) + K.txt(12, y - h / 2 + 1.6, r.l[i], Math.min(5, Math.max(3.4, h * 0.7)), CREAM) + D.line(16, y - 0.3, 16, y - h + 0.3, CREAM, 0.4) + D.line(15, y - 0.2, 17, y - 0.2, CREAM, 0.4) + D.line(15, y - h + 0.2, 17, y - h + 0.2, CREAM, 0.4); y -= h; }
+      for (i = 0; i < r.n; i++) { var h = r.l[i] * u, few = h > 4; s += man(24, y, h, Object.assign({}, CREW[i % 5], { up: true, mood: 'yay' })) + K.txt(12, y - h / 2 + 1.6, r.l[i], Math.min(5, Math.max(3.4, h * 0.7)), CREAM) + D.line(16, y - 0.3, 16, y - h + 0.3, CREAM, 0.4) + D.line(15, y - 0.2, 17, y - 0.2, CREAM, 0.4) + D.line(15, y - h + 0.2, 17, y - h + 0.2, CREAM, few ? 0.4 : 0.25); y -= h; }
       if (X.help || X.won()) s += K.txt(40, (GY + top) / 2 + 1.6, r.T + ' in all', 4, GOLD) + D.line(31, GY - 0.3, 31, top + 0.3, GOLD, 0.5);
-      if (ph === 'build') { s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 7, GY - Math.max(v * u, 9) - 4.6, 17, 7.4, '#fffaf0', 2) + K.txt(NX + 15.5, GY - Math.max(v * u, 9) + 0.7, v + (v === 1 ? ' foot' : ' feet'), 4.2, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 3, GY - v * u, NX + 7, GY - Math.max(v * u, 9) - 1, CREAM, 0.4); }
+      if (ph === 'build') { var sy = clamp(GY - v * u, 33, GY - 9); s += man(NX, GY, v * u, norm({ mood: '' })) + D.rect(NX + 7, sy - 4.6, 17, 7.4, '#fffaf0', 2) + K.txt(NX + 15.5, sy + 0.7, v + (v === 1 ? ' foot' : ' feet'), v > 99 ? 3.8 : 4.2, DARK) + D.path('M' + (NX - 8) + ' ' + f2(GY - v * u + 1.6) + 'l2 -2.400 2 2.400', 'none', 'stroke="' + GOLD + '" stroke-width=".8" class="k-bob"') + D.line(NX + 3, Math.max(28, GY - v * u), NX + 7, sy - 1, CREAM, 0.4); }
       else for (i = 0; i < Math.min(r.n, Math.ceil(grow)); i++) { var hh = v * u * Math.min(1, grow - i); s += man(NX, GY - i * v * u, Math.max(0.6, hh), norm({ up: true, mood: X.won() ? 'yay' : ph === 'far' || ph === 'short' || ph === 'bump' ? 'wow' : '' })); }
       s += '</g>';
       if (out) { var ty = GY - tall * z; s += P.at(50 + (NX - 50) * z + 9, ty + 2, 1, D.rect(-3, -2.4, 6, 4.8, '#cdd6e4', 1) + D.rect(-12, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.rect(4, -1.6, 8, 3.2, '#4d7fd1', 0.4) + D.circ(-1, -0.5, 0.6, DARK) + D.circ(1.2, -0.5, 0.6, DARK) + D.oval(0, 1.2, 0.7, 0.5, DARK)) + K.txt(50 + (NX - 50) * z + 9, ty - 4, 'Excuse me?', 3.6, CREAM); }
-      if (ph === 'build') s += P.at(94, GY, 0.9, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-9 1 -24 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(94, GY - 11.5, '+5', 3.8, CREAM);
+      if (ph === 'build') s += P.at(94, GY, 0.9, D.rect(-5, -3, 10, 3, '#3c4f4d', 1) + D.rect(-1, -9, 2, 6, '#cdd6e4') + D.rect(-4, -10.4, 8, 2, RED, 1) + D.path('M-5 -1.500q-9 1 -24 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(94, GY - 11.5, '+' + more, 3.8, CREAM) + P.at(49, GY, 0.9, D.rect(-3.4, -3, 6.8, 3, '#3c4f4d', 1) + D.rect(-0.8, -6, 1.6, 3.4, '#cdd6e4') + D.circ(0, -7, 2.4, 'none', 'stroke="' + RED + '" stroke-width="1.1"') + D.path('M3 -1.500q7 1 15 .6', 'none', 'stroke="#3c4f4d" stroke-width="1"')) + K.txt(49, GY - 11.5, '−' + more, 3.8, CREAM);
       V.set(s);
     };
-    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(19, 112.4, r.n + ' acrobats', 4.2, DARK) + K.txt(36, 112.6, '→', 5, '#c94a34') + K.txt(56, 112.4, r.n + ' equal Norms', 4.2, DARK); for (i = 0; i < r.n; i++) s += man(77.5 + i * 4, 115.6, 8, norm()); F.set(s); };
+    var foot = function () { var s = '', i; s += D.rect(3, 104.4, 94, 12.6, '#fffaf0', 2.4) + K.txt(19, 112.4, r.n + ' acrobats', 4.2, DARK) + K.txt(36, 112.6, '→', 5, '#c94a34') + K.txt(56, 112.4, r.n + ' equal Norms', 4.2, DARK); for (i = 0; i < r.n; i++) s += man(77.5 + i * Math.min(4, 17 / (r.n - 1)), 115.6, 8, norm()); F.set(s); };
     var draw = function () { paint(); foot(); }, back = function () { ph = 'build'; grow = 0; z = 1; };
     var go = function (then) {
       X.busy = true; ph = 'run'; grow = 0; z = 1; var tall = r.n * d.v * u, zz = Math.min(1, 66 / tall); tween(X, 1500 + (zz < 1 ? 900 : 0), function (k) { grow = r.n * k; z = zz < 1 ? 1 - (1 - zz) * clamp((grow * d.v * u - 50) / Math.max(1, tall - 50), 0, 1) : 1; paint(); }, function () { grow = r.n; z = zz; X.busy = false; then(tall); paint(); });
@@ -71,8 +72,8 @@
       miss: function () { go(function () { if (d.v > r.ans && r.n * d.v * u <= 80) { ph = 'bump'; sound('chop'); fx.boom(st, 'star', 66, 40, { n: 12 }); fx.shake(st, 0.7); X.say('Too high! The top Norm bumps right through the trapeze.'); } else if (d.v > r.ans) { ph = 'far'; sound('chop'); fx.boom(st, 'confetti', 66, 60, { n: 24, colors: ['#a33b2e', CREAM] }); fx.shake(st, 1.1); X.say('Through the roof! They have reached a satellite.'); } else { ph = 'short'; sound('no'); fx.boom(st, 'dust', 66, GY - r.n * d.v * u, { n: 10 }); X.say('Too short. The top Norm grabs a handful of air.'); } }); X.later(6600, function () { back(); X.say(X.askFor()); }); },
       win: function () { go(function () { ph = 'done'; sound('ding'); fx.boom(st, 'star', 66, top, { n: 22 }); fx.punch(st, 66, top, 1.05); }); },
       scene: function () {
-        var y0 = 0, v0 = 0, MAX = Math.min(48, Math.max(r.T + 3, 16)), set = function (v) { v = clamp(v, 1, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.v) return; sound(v % 5 ? 'tick' : 'pop'); d.v = v; d.moved = true; };
-        K.hot(X, 'five', 94, GY - 6, 11, 13, 'Pump Norm up, five feet', function () { set(d.v + 5); }, 13); K.hot(X, 'one', NX, 88, 9.6, 9.6, 'Norm grows one foot', function () { set(d.v + 1); });
+        var y0 = 0, v0 = 0, MAX = Math.max(r.T + 3, 16), set = function (v) { v = clamp(v, 1, MAX); if (ph !== 'build') { back(); X.wave += 1; X.say(X.askFor()); } if (v === d.v) return; sound(v % 5 ? 'tick' : 'pop'); d.v = v; d.moved = true; };
+        K.hot(X, 'five', 94, GY - 6, 11, 13, 'Pump Norm up, ' + more + ' feet', function () { set(d.v + more); }, 13); K.hot(X, 'less', 49, GY - 6, 11, 13, 'Let air out, ' + more + ' feet', function () { set(d.v - more); if (ph === 'build') fx.boom(st, 'smoke', 49, GY - 8, { n: 4 }); }, 13); K.hot(X, 'one', NX, 88, 9.6, 9.6, 'Norm grows one foot', function () { set(d.v + 1); });
         tapToo(X, 'one', K.touch(st, { x: 46, y: 26, w: 54, h: 76, z: 12, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, relative: true, start: function (p) { y0 = p[1]; v0 = d.v; sound('tick'); }, value: function () { return ph !== 'build' ? -1 : d.v; }, want: function (x, y) { return clamp(v0 + Math.round((y0 - y) / Math.max(u, 1.8)), 1, MAX); }, set: function (v) { set(v); X.draw(); st.changed(); } }));
       },
       point: function () { return ph === 'build' && X.teach >= 1 && !d.moved ? [NX + 3, GY - 6] : null; }
@@ -120,26 +121,26 @@
   // ================================================================ the rounds
   var many = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; }, whole = function (l, a, b, lo, hi) { return Array.isArray(l) && l.length >= a && l.length <= b && l.every(function (v) { return typeof v === 'number' && v % 1 === 0 && v >= lo && v <= hi; }); }, list = function (l) { return l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; };
   var KIND = {
-    tower: { scene: tower, action: 'Hop up!', data: function () { return { v: 1 }; },
-      read: function (o, no) { if (!whole(o.feet, 3, 5, 1, 20)) no('needs `feet`: 3 to 5 whole heights from 1 to 20'); var t = sum(o.feet), n = o.feet.length; if (t % n || t > 45) no('needs heights with a whole mean, at most 45 in all'); return { l: o.feet, n: n, T: t, ans: t / n, trap: t }; },
+    tower: { scene: tower, action: 'Hop up!', data: function (r) { return { v: r.order ? r.T : r.from }; },
+      read: function (o, no) { if (!whole(o.feet, 3, 6, 1, 60)) no('needs `feet`: 3 to 6 whole heights from 1 to 60'); var t = sum(o.feet), n = o.feet.length; if (t % n || t > 150) no('needs heights with a whole mean, at most 150 in all'); if (Math.min.apply(null, o.feet) * 45 < t) no('has an acrobat who is too small to see next to the others'); return { l: o.feet, n: n, T: t, ans: t / n, trap: t, order: !!o.order, pump: t > 60 ? 10 : 5, from: t > 60 ? 10 : 1 }; },
       say: function () { return 'Pull Norm taller or shorter. All his copies do the same.'; },
-      ask: function (r) { return 'The acrobats are ' + list(r.l) + ' feet tall. ' + r.n + ' equal Norms must reach just as high. How tall is each Norm?'; },
+      ask: function (r) { return r.order ? 'The acrobats are ' + list(r.l) + ' feet tall. The boss ordered ' + r.n + ' Norms of ' + r.T + ' feet each. Fix it!' : 'The acrobats are ' + list(r.l) + ' feet tall. ' + r.n + ' equal Norms must reach just as high. How tall is each Norm?'; },
       win: function (r) { return r.T + ' ÷ ' + r.n + ' = ' + r.ans + '. The mean height is ' + r.ans + ' feet.'; },
       why: function (r) { return r.T + ' feet is the WHOLE tower. Share it among ' + r.n + ' Norms: ' + r.T + ' ÷ ' + r.n + '.'; },
       tell: function (r, d) { return d.v === r.T ? null : r.n + ' Norms of ' + d.v + (d.v === 1 ? ' foot' : ' feet') + ' make ' + r.n * d.v + '. The real tower was ' + r.T + '.'; },
-      how: function (r) { return ['Pull Norm up, or tap the pump for 5 feet.', { at: 1, say: 'His ' + r.n + ' copies will stand on each other. They must reach the gold bar.' }]; },
+      how: function (r) { return [r.order ? 'Pull Norm down, or let out ' + r.pump + ' feet of air.' : 'Pull Norm up, or tap the pump for ' + r.pump + ' feet.', { at: 1, say: 'His ' + r.n + ' copies will stand on each other. They must reach the gold bar.' }]; },
       lesson: function (r) { return ['Put all the heights together: ' + r.l.join(' + ') + ' = ' + r.T + '.', { at: 1, say: 'Now share that equally among ' + r.n + ' Norms.' }, { at: 2, say: r.T + ' ÷ ' + r.n + ' = ' + r.ans + ' feet each. That is the mean.' }]; },
-      steps: function (r, bad) { var n = (bad ? r.trap : r.ans) - 1; return many('five', Math.floor(n / 5)).concat(many('one', n % 5)); }, check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.trap; }, ready: function (r, d) { return !!d.moved; } },
-    dogs: { scene: walkies, action: 'Walkies!', data: function () { return { v: 0 }; },
-      read: function (o, no) { if (!whole(o.dogs, 4, 5, 0, 9)) no('needs `dogs`: 4 or 5 whole numbers from 0 to 9'); var t = sum(o.dogs), n = o.dogs.length, m = t / n; if (t % n === 0 || m > 6 || m < 1) no('needs a mean from 1 to 6 that is not whole'); return { l: o.dogs, n: n, T: t, ans: m, trap: m % 1 > 0.5 ? Math.ceil(m) : Math.floor(m) }; },
+      steps: function (r, bad) { var p = r.pump, n = (bad ? r.trap : r.ans) - r.from, k = Math.ceil((r.T - r.ans) / p); if (r.order) return bad ? [{ wait: 200 }] : many('less', k).concat(many('one', r.ans - Math.max(1, r.T - k * p))); return many('five', Math.floor(n / p)).concat(many('one', n % p)); }, check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.trap; }, ready: function (r, d) { return r.order || !!d.moved; } },
+    dogs: { scene: walkies, action: 'Walkies!', data: function (r) { return { v: r.order ? r.trap * r.n : 0 }; },
+      read: function (o, no) { if (!whole(o.dogs, 4, 5, 0, 9)) no('needs `dogs`: 4 or 5 whole numbers from 0 to 9'); var t = sum(o.dogs), n = o.dogs.length, m = t / n; if (t % n === 0 || m > 6 || m < 1) no('needs a mean from 1 to 6 that is not whole'); if (o.order && m % 1 > 0.5) no('with `order` needs a mean that is rounded down'); return { order: !!o.order, l: o.dogs, n: n, T: t, ans: m, trap: m % 1 > 0.5 ? Math.ceil(m) : Math.floor(m) }; },
       say: function () { return 'Pull the leash. Every Norm gets just as many dogs as this one.'; },
-      ask: function (r) { return r.n + ' dog walkers have ' + list(r.l) + ' dogs. ' + r.n + ' equal Norms take over. How many dogs for each?'; },
+      ask: function (r) { return r.order ? r.n + ' dog walkers have ' + list(r.l) + ' dogs. The boss wants ' + r.trap + (r.trap === 1 ? ' whole dog' : ' whole dogs') + ' for each of ' + r.n + ' Norms. Fix it!' : r.n + ' dog walkers have ' + list(r.l) + ' dogs. ' + r.n + ' equal Norms take over. How many dogs for each?'; },
       win: function (r) { return r.T + ' ÷ ' + r.n + ' = ' + N(r.ans) + '. Nobody had ' + N(r.ans) + ' dogs, and it is still the mean.'; },
       why: function (r) { return r.n + ' × ' + r.trap + ' = ' + r.n * r.trap + ', but there are ' + r.T + ' dogs. A mean may be a number that nobody has.'; },
       tell: function (r, d) { return d.v === r.trap * r.n ? null : r.n + ' Norms with ' + N(d.v / r.n) + ' dogs walk ' + d.v + '. There are ' + r.T + '.'; },
-      how: function (r) { return ['Pull the leash, or tap the kennel for one more dog.', { at: 1, say: 'A part of a dog is fine. The other Norms take the rest.' }]; },
+      how: function (r) { return [r.order ? 'Pull the leash until all the dogs have a Norm.' : 'Pull the leash, or tap the kennel for one more dog.', { at: 1, say: 'A part of a dog is fine. The other Norms take the rest.' }]; },
       lesson: function (r) { var f = Math.floor(r.ans), rest = r.T - f * r.n; return ['There are ' + r.l.join(' + ') + ' = ' + r.T + ' dogs for ' + r.n + ' Norms.', { at: 1, say: f + (f === 1 ? ' whole dog' : ' whole dogs') + ' each uses up ' + f * r.n + '. ' + rest + ' more to share.' }, { at: f + 1, say: rest + ' ÷ ' + r.n + ' = ' + N(rest / r.n) + '. So each one gets ' + N(r.ans) + '.' }]; },
-      steps: function (r, bad) { var v = Math.round((bad ? r.trap : r.ans) * r.n); return many('dog', Math.floor(v / r.n)).concat(many('bit', v % r.n)); }, check: function (r, d) { return d.v === r.T; }, trap: function (r, d) { return d.v === r.trap * r.n || (r.ans % 1 === 0.5 && d.v === Math.ceil(r.ans) * r.n); }, ready: function (r, d) { return d.v > 0; } }
+      steps: function (r, bad) { var v = Math.round((bad ? r.trap : r.ans) * r.n) - (r.order ? r.trap * r.n : 0); if (bad && r.order) return [{ wait: 200 }]; return many('dog', Math.floor(v / r.n)).concat(many('bit', v % r.n)); }, check: function (r, d) { return d.v === r.T; }, trap: function (r, d) { return d.v === r.trap * r.n || (r.ans % 1 === 0.5 && d.v === Math.ceil(r.ans) * r.n); }, ready: function (r, d) { return d.v > 0; } }
   };
 
   S.shell.add('averagenorm', function (spec) {
@@ -148,7 +149,7 @@
       picks: ['👔', '☕', '📎', '🥪', '🧦', '📅'], pickKey: 'ties', pickLabel: 'The most average thing', lines: ['Pick the most average thing here.', 'Tap Norm 3 times. He is very normal.'], intro: 'Pick the most average thing. Then tap Norm.',
       hostLabel: 'Norm', emoji: '👔', done: 'Norm says it was fine.', last: 'The last job. Norm believes in you, moderately.', askSize: 3.8, cheerAt: [50, 30], height: 118,
       read: function (o, name) { var no = function (t) { fail('averagenorm', name + ' ' + t); }, k = KIND[o.kind]; if (!k) no('needs `kind`: tower or dogs'); var r = k.read(o, no); r.kind = o.kind; return r; },
-      data: function (G) { return KIND[G.r.kind].data(); }, like: function (r) { return r.kind; }, action: on('action'),
+      data: function (G) { return KIND[G.r.kind].data(G.r); }, like: function (r) { return r.kind; }, action: on('action'),
       say: on('say'), ask: on('ask'), win: on('win'), why: on('why'), how: on('how'), lesson: on('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); },
       steps: function (G, bad) { return KIND[G.r.kind].steps(G.r, bad); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
@@ -157,7 +158,7 @@
         var toy = function () { var s = '<svg viewBox="-30 -34 60 62" style="width:100%;height:100%;overflow:visible;pointer-events:none">', i, k = n + 1; for (i = 0; i < k; i++) s += man((i - (k - 1) / 2) * 13, 26, 11, norm({ mood: 'x' })).replace('scale(1)', '').replace(/translate\(([^ ]+) ([^)]+)\)/, 'translate($1 $2) scale(3)'); return s + D.pic(X.pick(), 0, -22, 13) + '</svg>'; };
         var wait = K.view(X, 20, 30, 60, 62, 5, true), shown = function () { wait.set(X.step() === 0 ? '<g transform="translate(50 64)">' + toy().replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g>' : ''); }; shown();
         X.play({ html: toy(), w: 60, h: 62, x: 50, y: 62, hand: [56, 80], label: 'Norm', onTap: function (k, sp) { n = Math.min(3, k); sp.set({ html: toy(), w: 60, h: 62 }); fx.boom(X.stage, 'smoke', 50, 74, { n: 10 }); } });
-        E.scene(); var toySp = X.stage.sprites.play;
+        E.scene(); if (X.r.order) X.sk.after(80, function () { X.draw(); X.stage.changed(); }); var toySp = X.stage.sprites.play;
         return { draw: function () { if (X.step() === 2) E.draw(); }, point: E.point, miss: E.miss, picked: function () { shown(); if (toySp) toySp.set({ html: toy(), w: 60, h: 62 }); }, win: function () { E.win(); if (X.index === X.total - 1 && !X.demo) X.sk.after(3000, function () { fx.finale(X, [GOLD, RED, CREAM, '#4fb3bf']); }); } };
       }
     });

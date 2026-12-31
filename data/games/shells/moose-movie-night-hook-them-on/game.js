@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "tow", n: 16 },
     { kind: "tow", n: 13 },
-    { kind: "tow", n: 18 },
+    { kind: "tow", n: 18, fix: true },
     { kind: "tow", n: 11 },
     { alt: [
       { kind: "tow", n: 15 },

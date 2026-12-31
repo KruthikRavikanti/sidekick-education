@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { hide: "0.3", ants: ["0.2", "0.45", "0.6"] },
     { hide: "0.62", ants: ["0.7", "0.5", "0.38", "0.81"] },
     { shower: ["0.4", "0.56"], dry: ["0.7"] },
-    { hide: "0.5", ants: ["0.52", "0.4", "0.09", "0.9"] },
+    { podium: ["0.5", "0.36", "0.71"], hint: "Say all three in hundredths. 0.5 is 50." },
     { alt: [
       { hide: "0.4", ants: ["0.48", "0.3", "0.07", "0.8", "0.39"] },
       { hide: "0.55", ants: ["0.6", "0.5", "0.54", "0.08", "0.9"] },
@@ -22,6 +22,8 @@ Sidekick.game(Sidekick.shell({
   ],
   spares: [
     { hide: "0.6", ants: ["0.5", "0.66", "0.8"] },
+    { hide: "0.5", ants: ["0.52", "0.4", "0.09", "0.9"] },
+    { podium: ["0.84", "0.6", "0.75"], hint: "Say all three in hundredths. 0.6 is 60." },
     { hide: "0.2", ants: ["0.1", "0.25", "0.5"] },
     { shower: ["0.2", "0.35"], dry: ["0.5"] },
     { shower: ["0.5", "0.68"], dry: ["0.8"] },

@@ -25,7 +25,7 @@ def _(w):
     drawn = _spots(w.kid.casefold())
     if drawn is not None and len(drawn) > 1: return set(drawn) == set(data) and set(drawn.values()) == {1}
     if w.k is None or not re.search(r'\bdots?\b|\bx(?:s|\'s)\b|\bmarks\b', w.text): return False
-    one = re.search(rf'how many (?:dots|xs|x\'s|marks)[^.?]*?\b(?:at|above|over|on|for)(?: the)?(?: number)? ({_N})(?![\d.]*\d)', w.text)
+    one = re.search(rf'(?:how many|_+) (?:dots|xs|x\'s|marks)[^.?]*?\b(?:at|above|over|on|for)(?: the)?(?: number)? ({_N})(?![\d.]*\d)', w.text)
     if one: n = data.count(F(one[1])); return n > 1 and w.says(Fraction(1)) and w.right in (None, n)
     if re.search(r'how many (?:dots|xs|x\'s|marks)', w.text) and not re.search(r'more|most|less|fewer|than', w.text): return w.says(Fraction(len(set(data)))) and w.right in (None, len(data))
     return False
@@ -44,7 +44,7 @@ def _(w):
     if mid == line[n // 2]: return False
     if re.search(r'five[- ]number|5[- ]number|summary', w.text):
         said = _summary(w.kid); return bool(said) and said[2] == mid and (n % 4 != 3 or said[1] in (data[n // 4], line[n // 4]))
-    if not re.search(r'\bmedian\b', w.text) or re.search(r'\bmean\b|\bmode\b|\brange\b|quartile|\bq ?[13]\b', w.text): return False
+    if not re.search(r'\bmedian\b|\bmiddle line\b|\bline (?:inside|in|within|in the middle of) (?:of )?the box\b', w.text) or re.search(r'\bmean\b|\bmode\b|\brange\b|quartile|\bq ?[13]\b', w.text): return False
     # the same number could come from another idea of the center
     others = {sum(data) / n, (line[0] + line[-1]) / 2, line[-1] - line[0]} | ({v for v in data if data.count(v) == max(map(data.count, data))} if len(set(data)) < n else set())
     return w.says(mid) and mid not in others

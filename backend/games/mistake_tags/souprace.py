@@ -16,7 +16,8 @@ def _called(text):
 
 def _single(w):
     """The one number the question is about, when it asks whether it is odd or even."""
-    found = set(_numbers(w.text))
+    text = re.sub(r'\bmakes? \d+ (?:pairs?|twos)\b|\b\d+ (?:\w+ )?(?:is|are) left(?: over)?\b', '', w.text)
+    found = set(_numbers(text))
     if len(found) != 1 or not (re.search(r'\bodd\b', w.text) and re.search(r'\beven\b', w.text)):
         return None
     return found.pop()
@@ -39,7 +40,8 @@ def _odd(n):
 @rule('big_numbers_are_even')
 def _(w):
     n = _single(w)
-    return n is not None and n > 10 and _odd(n) and _called(w.words) == 'even' and not re.search(r'\bpairs?\b|\bleft\b|\bends?\b', w.words)
+    # 17 makes 8 pairs, and 8 is even too: then nobody knows which of the two slips it was
+    return n is not None and n > 10 and _odd(n) and (_odd(n // 2) or 'big' in w.words) and _called(w.words) == 'even' and not re.search(r'\bpairs?\b|\bleft\b|\bends?\b', w.words)
 
 
 @rule('looks_at_the_number_of_pairs')
@@ -51,7 +53,8 @@ def _(w):
             return False
         told = re.search(r'\b(\d+) (?:pairs?|twos|groups of (?:2|two))\b', w.words)
         # without a word about pairs nothing is claimed: a bare "odd" for 6 can also be a guess, or the two words mixed up
-        return bool(told) and int(told[1]) == n // 2
+        given = re.search(r'\bmakes? (\d+) (?:pairs?|twos)\b', w.text)   # the problem itself says how many pairs there are
+        return bool(told) and int(told[1]) == n // 2 or bool(given) and not told and int(given[1]) == n // 2
     q = _picked(w)
     if not q:
         return False

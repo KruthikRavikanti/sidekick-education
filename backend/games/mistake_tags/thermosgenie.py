@@ -6,7 +6,7 @@ from backend.games.mistakes import F, rule
 
 def _facts(text):
     """Every fact in a text: [(6, '×', 7, 42), ...]."""
-    return [(int(a), '÷' if s in '÷/' else '×', int(b), int(c)) for a, s, b, c in re.findall(r'(?<![\d.])(\d+) ?([×x*÷/]) ?(\d+) ?= ?(\d+)(?![\d.])', text)]
+    return [(int(a), '÷' if s in '÷/' else '×', int(b), int(c)) for a, s, b, c in re.findall(r'(?<![\d.])(\d+) ?([×x*÷/]) ?(\d+) ?= ?(\d+)(?!\d|\.\d)', text)]
 
 
 def family(w):
@@ -21,14 +21,27 @@ def family(w):
 
 
 def _wrote(w, slip):
-    q = family(w)
-    return bool(q) and min(q[:2]) > 1 and any(slip(q, fact) for fact in _facts(w.words))
+    q = family(w); text = w.words
+    letter = re.fullmatch(r'\(?([a-d])[.):]?', text.strip())
+    if letter:   # the choice behind the letter, A: 5 ÷ 9 = 45
+        found = dict(re.findall(r'(?:^|[\s(])([a-d])[.):] (.+?)(?=[\s(]+[a-d][.):] |$)', w.text)); text = found.get(letter[1], '') if len(found) > 1 else ''
+    hole = re.search(r'(?<![\d.])(\d+) ?_+ ?(\d+) ?= ?(\d+)(?!\d|\.\d)', w.text)
+    if hole and text.strip() in ('×', 'x', '*', '÷', '/'): text = f'{hole[1]} {text.strip()} {hole[2]} = {hole[3]}'   # 42 ___ 7 = 6: only the sign
+    return bool(q) and min(q[:2]) > 1 and any(slip(q, fact) for fact in _facts(text))
+
+
+def _back(w):
+    """She multiplied by 4. How does she get back? The child says multiply by 4 again (or divide, after a division)."""
+    did = re.search(r'\b(multiplied|divided)\b[^.?]*? by (\d+)', w.text)
+    if not did or not re.search(r'\bback\b|\bundo\b|\breverse\b|\bstart(?:ed)? with\b', w.text): return False
+    same, other = ('multipl|times|×', 'divid|÷') if did[1] == 'multiplied' else ('divid|÷', 'multipl|times|×')
+    return bool(re.search(same, w.words)) and not re.search(other, w.words) and bool(re.search(other, w.answer.casefold())) and set(re.findall(r'\d+', w.words)) <= {did[2]}
 
 
 @rule('small_number_divided_first')
 def _(w): return _wrote(w, lambda q, f: f[1] == '÷' and f[0] in q[:2] and f[2] == q[2] and f[3] in q[:2])
 @rule('same_math_to_go_back')
-def _(w): return _wrote(w, lambda q, f: f[3] in q[:2] and f[1] == '×' and q[2] in (f[0], f[2]) and (f[0] in q[:2] or f[2] in q[:2]) or f[1] == '÷' and f[3] == q[2] and f[0] in q[:2] and f[2] in q[:2])
+def _(w): return _back(w) or _wrote(w, lambda q, f: f[3] in q[:2] and f[1] == '×' and q[2] in (f[0], f[2]) and (f[0] in q[:2] or f[2] in q[:2]) or f[1] == '÷' and f[3] == q[2] and f[0] in q[:2] and f[2] in q[:2])
 
 
 def division(w):

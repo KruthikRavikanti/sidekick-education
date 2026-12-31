@@ -13,16 +13,17 @@ Sidekick.game(Sidekick.shell({
     { kind: "socks", left: [1, 2, 4], unit: "ft", give: 2 },
     { kind: "socks", left: [1, 3, 5], unit: "yd", give: 1 },
     { kind: "socks", left: [1, 2, 5, 6], unit: "lb", give: 2 },
-    { kind: "socks", left: [2, 3, 6], unit: "ft", give: 2 },
+    { kind: "socks", left: [1, 2, 3, 6], unit: "ft", give: 2, mend: true, hint: "Read the left side of every row. Is it that many times 12?" },
     { alt: [
       { kind: "socks", left: [2, 4, 7], unit: "lb", give: 1 },
       { kind: "socks", left: [1, 4, 8], unit: "lb", give: 1 },
-      { kind: "socks", left: [3, 5, 9], unit: "lb", give: 1 }
+      { kind: "socks", left: [3, 5, 10], unit: "lb", give: 1 }
     ] }
   ],
   spares: [
     { kind: "socks", left: [1, 2, 5], unit: "ft", give: 2 },
-    { kind: "socks", left: [2, 3, 7], unit: "ft", give: 2 },
+    { kind: "socks", left: [2, 3, 6], unit: "ft", give: 2 },
+    { kind: "socks", left: [1, 2, 3, 7], unit: "ft", give: 2, mend: true },
     { kind: "socks", left: [1, 4, 6], unit: "yd", give: 1 },
     { kind: "socks", left: [2, 6, 8], unit: "yd", give: 1 },
     { kind: "socks", left: [1, 2, 3, 8], unit: "lb", give: 2 },

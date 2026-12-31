@@ -13,6 +13,10 @@ def _pairs(w):
 
 def _turned(w):
     """(a, b, the known product) when the problem gives a × b = c and asks for b × a. Else None."""
+    rows = re.findall(r'\b(\d+) (?:rows|groups|bags|boxes|plates|packs|teams|shelves|stacks|jars|tables|lines) (?:of|with) (\d+)\b', w.text)   # 3 rows of 9, that is 27. 9 rows of 3?
+    if len(rows) == 2:
+        a, b = (int(x) for x in rows[0]); rest = re.findall(r'\d+', re.sub(r'\b\d+ [a-z]+ (?:of|with) \d+\b', ' ', w.text))
+        return (a, b, a * b) if rows[1] == rows[0][::-1] and a != b and rest == [str(a * b)] and w.right in (None, a * b) else None
     known = re.search(rf'{_ONLY}(\d+){_X}(\d+) ?= ?(\d+)(?![\d/]|\.\d|{_X}\d)', w.text)
     if not known or re.search(r'[+÷]|\d ?- ?\d', w.text):
         return None

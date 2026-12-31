@@ -69,6 +69,18 @@
      "child": "62",
      "answer": "34",
      "check": ""
+    },
+    {
+     "problem": "Use a number line to find 71 − 30. 71 − 30 = ___",
+     "child": "101",
+     "answer": "41",
+     "check": "71 − 30 = 41"
+    },
+    {
+     "problem": "Which way do you jump on a number line to show 38 − 15, left or right?",
+     "child": "right",
+     "answer": "left",
+     "check": ""
     }
    ]
   }
@@ -116,6 +128,24 @@
      "problem": "A number line goes up by tens. What number is 4 spaces to the right of 0?",
      "child": "4",
      "answer": "40",
+     "check": ""
+    },
+    {
+     "problem": "Fill in the missing number on the number line: 10, 15, 20, ___, 30",
+     "child": "21",
+     "answer": "25",
+     "check": ""
+    },
+    {
+     "problem": "A number line goes from 60 to 80. One mark is exactly half way. What number is at the mark?",
+     "child": "61",
+     "answer": "70",
+     "check": ""
+    },
+    {
+     "problem": "A number line starts at 0 and ends at 40. There are 3 marks between them with equal spaces. What number is at the third mark?",
+     "child": "3",
+     "answer": "30",
      "check": ""
     }
    ]

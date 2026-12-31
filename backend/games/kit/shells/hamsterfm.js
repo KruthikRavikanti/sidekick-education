@@ -2,12 +2,13 @@
    The Ten Hamsters are a jazz band and always travel as TEN, so 10 more and 10 less are one whole band, and the ones stay the same.
      kind: 'more', n: 47         DJ Seal sits on station 47. Pull the needle along the seats to the station that is 10 more. Then the ten hop in,
                                  one on every seat AFTER the seal. trap: 56, his own seat was counted too, and the tenth hamster lands in his soup
+     kind: 'more', n: 65, fix: true      somebody has turned the needle already, and counted DJ Seal's seat: it stands on 74. Put it right
      kind: 'line', n: 63         the ten sit on a long bench already. Slide the bench so that the first one sits right after the seal. trap: the first one sits ON him
      kind: 'less', n: 62         two hamsters run in two wheels, the tens and the ones. Turn the radio to 10 less. trap: 51, both wheels one back
      kind: 'less', n: 88, off: true      the same, but the radio fell down and starts at 00: turn both wheels to the whole number
      kind: 'lamps', n: 74        the station in lamps: tubes with ten lights and single lights. Put out 10. trap: a tube and a single light
    n: 11 to 89 for more and line (not ending in 9 for line), 11 to 99 with 1 to 9 ones for less and lamps.
-   Round keys: kind, n, off; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: kind, n, off, fix; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), room ('red' | 'green'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -76,16 +77,16 @@
 
   var KIND = {
     more: {
-      read: function (o, no) { if (!int(o.n, 11, 89)) no('needs `n` from 11 to 89'); return { n: o.n, T: o.n - o.n % 10, ans: o.n + 10, t: o.n + 9 }; },
-      data: function (r) { return { v: r.n }; }, action: 'Turn it on!',
+      read: function (o, no) { if (!int(o.n, 11, 89)) no('needs `n` from 11 to 89'); return { n: o.n, T: o.n - o.n % 10, ans: o.n + 10, t: o.n + 9, fix: o.fix === true }; },
+      data: function (r) { return { v: r.fix ? r.t : r.n }; }, action: 'Turn it on!',
       say: function () { return 'Pull the red needle along the seats.'; },
-      ask: function (r) { return 'DJ Seal sits on ' + r.n + '. Go to the station that is 10 more!'; },
+      ask: function (r) { return r.fix ? 'Bear wants 10 more than ' + r.n + '. He stopped at ' + r.t + '. Fix it!' : 'DJ Seal sits on ' + r.n + '. Go to the station that is 10 more!'; },
       win: moreText, why: function (r) { return 'You counted the seat of DJ Seal too. Start AFTER ' + r.n + '!'; },
       tell: function (r, d) { return d.v === r.t ? null : d.v < r.ans ? 'Ten hamsters need ten seats. Go farther!' : 'That is more than ten seats.'; },
-      how: function (r) { return ['Pull the needle. The window shows the station.', { at: 10, say: 'Ten hamsters need ten seats AFTER DJ Seal.' }]; },
-      lesson: function (r) { return ['DJ Seal keeps his seat. Count the next one as 1.', { at: 4, say: 'Every ten is the same long: one color block.' }, { at: 10, say: r.n + ' and one more ten is ' + r.ans + '. The ' + r.n % 10 + ' stays.' }]; },
-      steps: function (r, slip) { return many('go', slip ? 9 : 10); },
-      check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.t; }, ready: function (r, d) { return d.moved && d.v !== r.n; },
+      how: function (r) { return r.fix ? ['Ten hamsters need ten seats AFTER DJ Seal.', { at: 1, say: 'Count the seats, then pull the needle.' }] : ['Pull the needle. The window shows the station.', { at: 10, say: 'Ten hamsters need ten seats AFTER DJ Seal.' }]; },
+      lesson: function (r) { return r.fix ? ['DJ Seal keeps his seat. Count the next one as 1.', { at: 1, say: 'The tenth seat is ' + r.ans + '. The ' + r.n % 10 + ' stays.' }] : ['DJ Seal keeps his seat. Count the next one as 1.', { at: 4, say: 'Every ten is the same long: one color block.' }, { at: 10, say: r.n + ' and one more ten is ' + r.ans + '. The ' + r.n % 10 + ' stays.' }]; },
+      steps: function (r, slip) { return r.fix ? (slip ? [{ wait: 200 }] : [{ tap: 'go' }]) : many('go', slip ? 9 : 10); },
+      check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.t; }, ready: function (r, d) { return r.fix || d.moved && d.v !== r.n; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, set = function (v) { v = Math.max(r.T, Math.min(r.T + 19, v)); B.back(); if (v === d.v) return; d.v = v; d.moved = true; sound('tick'); };
         var B = bandRound(X, V, {
@@ -101,6 +102,7 @@
           } });
         K.hot(X, 'go', 50, 92, 9.6, 9.6, 'One station up', function () { set(d.v + 1); }); K.hot(X, 'back', 10, 92, 9.6, 9.6, 'One station down', function () { set(d.v - 1); });
         K.touch(st, { x: 2, y: 64, w: 96, h: 43, z: 12, dir: 'h', on: B.live, value: function () { return B.ended() ? -1 : d.v; }, want: function (x) { return r.T + Math.max(0, Math.min(19, Math.floor((x - X0) / SW))); }, set: function (v) { set(v); X.draw(); st.changed(); } });
+        if (r.fix) X.sk.after(80, function () { X.draw(); st.changed(); });
         return { draw: function () { [['go', Math.min(19, d.v + 1 - r.T), 96], ['back', Math.max(0, d.v - 1 - r.T), 74]].forEach(function (q) { var sp = st.sprites[q[0]]; if (sp && Math.abs(sp.x - sx(q[1])) > 0.100) sp.moveTo(sx(q[1]), q[2], { jump: true }); }); B.draw(); },
           point: function () { return B.ended() ? null : X.help && d.v !== r.ans ? [sx(r.ans - r.T) + 1, SY + 15] : X.teach >= 1 && !d.moved ? [sx(d.v - r.T) + 1, SY + 16] : null; }, miss: B.miss, win: B.win };
       }
@@ -125,11 +127,11 @@
             s += dj(sx(at), SY - 4.600 + (E.end && over ? 2.500 : 0), E.end && over && E.t >= 1 ? 7 : 9.600, '', E.end && over && E.t >= 1 ? 'wow' : X.won() ? 'yay' : 'calm');
             s += D.rect(sx(p) - SW / 2, y - 0.400, SW * 10, 2.200, '#8a4a34', 0.900, 'stroke="#ffd98a" stroke-width=".4"'); for (i = 0; i < 10; i++) s += ham(sx(p + i), y, 0.470, i, X.won() && E.t >= 1 ? 'yay' : E.end && E.t >= 1 && p + i === at ? 'wow' : 'calm', null, X.won() && E.t >= 1 ? 'class="k-bob" style="animation-duration:.6s;animation-delay:-' + i * 0.130 + 's"' : '');
             s += sign(sx(at), SY + 6.500, r.n, 4.600); if (E.end && E.t >= 1 && !X.won()) s += '<g class="k-pop">' + D.pic(WHO[channel(d.v, r)], 18, 56, 14) + '</g>'; if (!E.end) s += D.circ(sx(p) + SW * 4.500, y - 8.500, 3.600, '#e4273f', 'stroke="#ffffff" stroke-width=".8"') + D.path('M' + f2(sx(p) + SW * 4.500 - 1) + ' ' + f2(y - 9.700) + 'l-1.200 1.200 1.200 1.200M' + f2(sx(p) + SW * 4.500 + 1) + ' ' + f2(y - 9.700) + 'l1.200 1.200 -1.200 1.200', 'none', 'stroke="#ffffff" stroke-width=".7"');
-            if (!E.end) [[40, -1], [60, 1]].forEach(function (q) { s += D.circ(q[0], 101, 3.700, '#e4273f', 'stroke="#ffffff" stroke-width=".8"') + D.path('M' + f2(q[0] - 0.900 * q[1]) + ' 99.300l' + 1.800 * q[1] + ' 1.700 ' + -1.800 * q[1] + ' 1.700', 'none', 'stroke="#ffffff" stroke-width="1"'); });
+            if (!E.end) [[79, -1], [91, 1]].forEach(function (q) { s += D.circ(q[0], 101, 3.700, '#e4273f', 'stroke="#ffffff" stroke-width=".8"') + D.path('M' + f2(q[0] - 0.900 * q[1]) + ' 99.300l' + 1.800 * q[1] + ' 1.700 ' + -1.800 * q[1] + ' 1.700', 'none', 'stroke="#ffffff" stroke-width="1"'); });
             for (i = 0; i < 3; i++) s += D.pic(i % 2 ? '🎶' : '🎵', 30 + i * 20, 39 - (i % 2) * 3, 6, 'class="k-bob" style="animation-delay:-' + i * 0.300 + 's"');
             return s + E.home(115.500);
           } });
-        K.hot(X, 'go', 60, 101, 9.6, 9.6, 'Bench one seat up', function () { set(d.v + 1); }); K.hot(X, 'back', 40, 101, 9.6, 9.6, 'Bench one seat down', function () { set(d.v - 1); });
+        K.hot(X, 'go', 91, 101, 9.6, 9.6, 'Bench one seat up', function () { set(d.v + 1); }); K.hot(X, 'back', 79, 101, 9.6, 9.6, 'Bench one seat down', function () { set(d.v - 1); });
         // the bench is held where the finger took it
         K.touch(st, { x: 2, y: 64, w: 96, h: 43, z: 9, dir: 'h', on: B.live, start: function (q) { off = (q[0] - sx(d.v - r.T)) / SW; if (B.ended()) { B.back(); X.draw(); } }, relative: true, value: function () { return d.v; }, want: function (x) { return Math.max(r.T, Math.min(r.T + 10, r.T + Math.round((x - X0) / SW - 0.500 - off))); }, set: function (v) { set(v); X.draw(); st.changed(); } });
         return { draw: B.draw, point: function () { return B.ended() ? null : (X.help && d.v !== r.ans) || (X.teach >= 1 && !d.moved) ? [sx(d.v - r.T) + SW * 4.500 + 1, SY - 13] : null; }, miss: B.miss, win: B.win };
@@ -169,7 +171,7 @@
         var s = wood(1, 34, 98, 73), g = dig(d.v), was = dig(r.n), i, show = X.teach >= 1 || X.help || X.won() || end, x; s += D.rect(4, 37, 92, 21, '#2b1a2e', 3, 'stroke="#ffd98a" stroke-width=".8"');
         if (show) { for (i = 0; i < 9; i++) s += tube(6 + i * 7.100, 39, 6, 17, i < g[0], end && !X.won() && i === g[0] ? 'class="k-shake"' : ''); for (i = 0; i < 9; i++) s += bulb(74 + (i % 3) * 7.200, 42 + Math.floor(i / 3) * 5.600, 1.900, i < g[1]); if (X.help && !X.won() && !end) s += D.rect(6 + (was[0] - 1) * 7.100 - 0.600, 38.300, 7.200, 18.400, 'none', 2.600, 'stroke="#ff8a5c" stroke-width=".9" stroke-dasharray="1.800 1.400"'); }
         else s += D.rect(4.800, 37.800, 90.400, 19.400, '#c23a4d', 2.500) + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (q) { return D.path('M' + (8 + q * 8.400) + ' 38v19', 'none', 'stroke="#8f2336" stroke-width="1.300" opacity=".6"'); }).join('') + dj(50, 48, 14, 'class="k-bob"');
-        s += wheel(0) + wheel(1) + (end && !X.won() ? '' : sign(50, X.won() ? 72 : 80, 'was ' + r.n, 4.200)); if (end && !X.won()) s += '<g class="k-pop">' + D.pic(WHO[channel(d.v, r)], 50, 86, 17) + '</g>'; if (X.won()) s += D.pic('🎶', 50, 88, 11, 'class="k-bob"');
+        s += wheel(0) + wheel(1) + (end && !X.won() ? '' : sign(50, 80, 'was ' + r.n, 4.200)); if (end && !X.won()) s += '<g class="k-pop">' + D.pic(WHO[channel(d.v, r)], 50, 86, 17) + '</g>'; if (X.won()) s += D.pic('🎶', 50, 68, 10, 'class="k-bob"');
         V.set(s + home(X, 115.500, X.won() ? 'yay' : end ? 'sleep' : ''));
       };
       [['tup', 0, 1], ['tdown', 0, -1], ['oup', 1, 1], ['odown', 1, -1]].forEach(function (q) { K.hot(X, q[0], CX[q[1]] + R * 0.980, CY - q[2] * (R - 4.700), 9.6, 9.6, (q[1] ? 'Ones' : 'Tens') + ' wheel ' + (q[2] > 0 ? 'up' : 'down'), go(q[1], q[2]), 13); });

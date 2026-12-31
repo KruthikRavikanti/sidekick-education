@@ -52,7 +52,7 @@ def table(w):
     if len(rows) == 2:
         left, right = ([value(x) for x in re.findall(cell, row[1])] for row in rows)
     else:
-        pairs = re.findall(rf'({cell}) [a-z]+ ?= ?({cell}) ?[a-z]+', w.text)
+        pairs = re.findall(rf'({cell}) [a-z]+ (?:= ?|is |are |equals? )({cell}) ?[a-z]+', w.text)
         if len(pairs) < 3: return None
         left, right = [value(a) for a, _ in pairs], [value(b) for _, b in pairs]
     if len(left) != len(right) or None in left or None not in right or right[0] is None or not left[0]:

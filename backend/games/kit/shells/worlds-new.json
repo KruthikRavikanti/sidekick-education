@@ -49,7 +49,7 @@
   ],
   "shows": "A letter is a slide of unknown length, a number is plain steps, and equal expressions end on the same spot.",
   "bestFor": "combining like terms and expanding brackets with a negative number",
-  "notFor": "factoring, two letters, equations, more than 6 slides or 14 steps",
+  "notFor": "factoring, two letters, equations, more than 12 slides or 20 plain steps, parts smaller than a quarter",
   "swap": {
    "numbers": true,
    "story": true,
@@ -60,7 +60,8 @@
     "does": "Hook a bungee for all the slides and walk boots for all the steps, so Otis lands where Bev does.",
     "keys": [
      "route",
-     "x"
+     "x",
+     "fix"
     ],
     "actions": [
      "slide"
@@ -83,7 +84,8 @@
     "does": "Walk the plain steps, roll a drum that prints the whole brackets each turn, then mop up opposite steps.",
     "keys": [
      "drum",
-     "x"
+     "x",
+     "fix"
     ],
     "actions": [
      "turn",
@@ -158,8 +160,8 @@
    "lane"
   ],
   "shows": "Two numbers are two lengths: 5/8 reaches further than 3/8, and 0.45 further than 0.3.",
-  "bestFor": "comparing two fractions or two decimals under one",
-  "notFor": "numbers over 1, bottoms over 12, adding, decimals past hundredths",
+  "bestFor": "comparing two or three fractions or decimals up to one",
+  "notFor": "numbers over 1, bottoms over 12, two bottoms with no common one up to 24, adding, decimals past hundredths",
   "swap": {
    "numbers": true,
    "story": true,
@@ -256,6 +258,29 @@
      "fractions"
     ]
    },
+   "podium": {
+    "does": "Hang gold, silver and bronze on three rolled up tongues by their numbers alone, then see them unroll.",
+    "keys": [
+     "podium"
+    ],
+    "actions": [
+     "drag",
+     "order"
+    ],
+    "models": [
+     "fraction-pieces",
+     "number-line"
+    ],
+    "topics": [
+     "comparing",
+     "fractions",
+     "decimals"
+    ],
+    "numbers": [
+     "fractions",
+     "decimals"
+    ]
+   },
    "hide": {
     "does": "Open an umbrella for every ant whose decimal is within reach of the tongue.",
     "keys": [
@@ -348,7 +373,7 @@
   ],
   "shows": "The mean is what everybody would have if everybody had the same and the total stayed.",
   "bestFor": "the mean as a fair share, a mean that is not a whole number",
-  "notFor": "median, mode, spread, more than 5 numbers, totals over 45",
+  "notFor": "median, mode, spread, more than 6 numbers, totals over 150",
   "swap": {
    "numbers": true,
    "story": true,
@@ -460,7 +485,8 @@
     "does": "Pull a line of sheep longer until just enough are left to jump, then watch the giant count on.",
     "keys": [
      "a",
-     "c"
+     "c",
+     "from"
     ],
     "actions": [
      "build",
@@ -484,7 +510,8 @@
     "does": "Pull up a stack with one sleepy cap for every sheep that hides under the bed.",
     "keys": [
      "a",
-     "c"
+     "c",
+     "from"
     ],
     "actions": [
      "build",
@@ -629,12 +656,13 @@
     ]
    },
    "than": {
-    "does": "One beard is some longer than the other. Hang a number, a ? and a hair piece so both are level.",
+    "does": "One beard is some longer than the other. Hang a number, a ? and a hair piece so both are level. With find: true the child also makes the number behind the ?.",
     "keys": [
      "kind",
      "n",
      "d",
-     "who"
+     "who",
+     "find"
     ],
     "actions": [
      "drag"
@@ -653,12 +681,13 @@
     ]
    },
    "under": {
-    "does": "One beard is some shorter than the other. Hang a number, a ? and a hair piece so both are level.",
+    "does": "One beard is some shorter than the other. Hang a number, a ? and a hair piece so both are level. With find: true the child also makes the number behind the ?.",
     "keys": [
      "kind",
      "n",
      "d",
-     "who"
+     "who",
+     "find"
     ],
     "actions": [
      "drag"
@@ -677,12 +706,13 @@
     ]
    },
    "grew": {
-    "does": "A beard grew in the night. Hang the number, the ? and the piece on before and now.",
+    "does": "A beard grew in the night. Hang the number, the ? and the piece on before and now. With find: true the child also makes the number behind the ?.",
     "keys": [
      "kind",
      "n",
      "d",
-     "who"
+     "who",
+     "find"
     ],
     "actions": [
      "drag"
@@ -749,7 +779,7 @@
   ],
   "shows": "Times more than 1 grows, times less than 1 shrinks, and times a part means that part stays.",
   "bestFor": "scaling by a fraction, a fraction of a whole number",
-  "notFor": "answers that are not whole numbers, one half, more than 20 things",
+  "notFor": "answers that are not whole numbers, one half, more than 24 things",
   "swap": {
    "numbers": true,
    "story": true,
@@ -777,7 +807,7 @@
     ]
    },
    "snake": {
-    "does": "Slide a hoop to where the nose of a snake will be after times 3/2.",
+    "does": "Slide a hoop to where the nose of a snake will be after times 3/2 or 3/5.",
     "keys": [
      "snake",
      "by"
@@ -822,10 +852,11 @@
     ]
    },
    "dog": {
-    "does": "Push the tail in until the balloon dog is a fraction times as long.",
+    "does": "Push the tail in until the balloon dog is a fraction times as long. With done: mend what somebody else did.",
     "keys": [
      "dog",
-     "by"
+     "by",
+     "done"
     ],
     "actions": [
      "slide"
@@ -869,7 +900,8 @@
     "does": "Press an elephant down until it is a fraction times as tall.",
     "keys": [
      "tall",
-     "by"
+     "by",
+     "done"
     ],
     "actions": [
      "slide"
@@ -891,7 +923,7 @@
  },
  "beeproo": {
   "name": "Beeping Kangaroo",
-  "oneLine": "A kangaroo is a bus on a number line: pull her hops forward or back, and find the lost bus stop numbers.",
+  "oneLine": "A kangaroo is a bus on a number line: pull her hops forward or back, read a chain of hops, and find the lost bus stop numbers.",
   "actions": [
    "draw",
    "slide",
@@ -937,8 +969,8 @@
    "number wheel"
   ],
   "shows": "Plus hops to bigger numbers and minus hops back. Spaces are equal, and two numbers tell how big one is.",
-  "bestFor": "number line jumps, minus as hops back, lines by 2s, 5s or 10s",
-  "notFor": "jumps past 24, numbers over 99, fractions, negative numbers",
+  "bestFor": "number line jumps within 100, minus as hops back, jumps of whole tens, writing the sum for a drawn jump, lines by 2s, 5s or 10s",
+  "notFor": "one jump over 12 that is not a whole ten, plus only, numbers over 99, fractions, negative numbers",
   "swap": {
    "numbers": true,
    "story": true,
@@ -946,7 +978,7 @@
   },
   "kinds": {
    "hops": {
-    "does": "Pull one or two chains of hops to the left or the right, as the ticket says.",
+    "does": "Pull one or two chains of hops to the left or the right, as the ticket says. Whole tens go by 10.",
     "keys": [
      "from",
      "legs"
@@ -964,7 +996,8 @@
      "subtraction"
     ],
     "numbers": [
-     "to-20"
+     "to-20",
+     "to-100"
     ]
    },
    "sign": {
@@ -972,7 +1005,8 @@
     "keys": [
      "step",
      "every",
-     "at"
+     "at",
+     "start"
     ],
     "actions": [
      "turn"
@@ -993,7 +1027,8 @@
     "keys": [
      "step",
      "every",
-     "at"
+     "at",
+     "start"
     ],
     "actions": [
      "drag"
@@ -1006,6 +1041,29 @@
      "patterns"
     ],
     "numbers": [
+     "to-100"
+    ]
+   },
+   "ticket": {
+    "does": "The hops are drawn, the ticket is empty: choose plus or minus and how many.",
+    "keys": [
+     "from",
+     "legs"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps",
+     "equation"
+    ],
+    "topics": [
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20",
      "to-100"
     ]
    }
@@ -1069,12 +1127,13 @@
   },
   "kinds": {
    "grow": {
-    "does": "Slide a lamp until the shadow is so many times as tall as the mouse, one more mouse at every mark.",
+    "does": "Slide a lamp until the shadow is so many times as tall as the mouse, one more mouse at every mark. The plan can hide the big number or the times.",
     "keys": [
      "kind",
      "big",
      "times",
-     "one"
+     "one",
+     "hide"
     ],
     "actions": [
      "slide",
@@ -1396,13 +1455,43 @@
   ],
   "shows": "Every step of a story is one part of a machine, and what comes out goes into the next.",
   "bestFor": "two-step stories with all operations; adding data and sharing it equally",
-  "notFor": "three separate steps, answers over 300, remainders, fractions smaller than eighths",
+  "notFor": "three separate steps, answers over 400, amounts over 500, remainders, fractions smaller than eighths",
   "swap": {
    "numbers": true,
    "story": true,
    "theme": true
   },
   "kinds": {
+   "fix": {
+    "does": "Find the part that does not fit the story in a machine somebody else built, swap it, then slide the plate to the number that comes out.",
+    "keys": [
+     "start",
+     "parts",
+     "fix",
+     "extra",
+     "trap",
+     "ask"
+    ],
+    "actions": [
+     "build",
+     "order",
+     "slide"
+    ],
+    "models": [
+     "function-machine",
+     "number-line"
+    ],
+    "topics": [
+     "word-problems",
+     "multiplication",
+     "division",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
    "parts": {
     "does": "Lay two of four parts into the machine in the order of the story, then slide the plate to the number that comes out.",
     "keys": [
@@ -1666,7 +1755,8 @@
      "job",
      "n",
      "line",
-     "who"
+     "who",
+     "from"
     ],
     "actions": [
      "swipe"
@@ -1689,7 +1779,8 @@
      "job",
      "line",
      "tiles",
-     "who"
+     "who",
+     "hung"
     ],
     "actions": [
      "drag",
@@ -1728,6 +1819,7 @@
    "shapes"
   ],
   "numbers": [
+   "negatives",
    "to-20"
   ],
   "places": [
@@ -1756,7 +1848,7 @@
   ],
   "shows": "Turned and flipped shapes still match their old outline, and every corner of a slide moves equally far.",
   "bestFor": "congruent or not, and how far a slide goes from corner to corner",
-  "notFor": "turns by other angles, mirror lines, negative coordinates, distances over 14",
+  "notFor": "turns by other angles, mirror lines, distances over 14 or over 9 up",
   "swap": {
    "numbers": true,
    "story": false,
@@ -1793,7 +1885,8 @@
      "guy",
      "at",
      "to",
-     "flip"
+     "flip",
+     "axes"
     ],
     "actions": [
      "measure",
@@ -1863,7 +1956,7 @@
   ],
   "shows": "Each place to the left is ten times as much, two places are 100 times. 1/10 is one of ten equal parts.",
   "bestFor": "the same digit in two places, 1/10 of a number, across the decimal point",
-  "notFor": "digits more than 3 places apart, over 9,999, more than 3 decimal places",
+  "notFor": "digits more than 3 places apart, over 99,999, more than 3 decimal places",
   "swap": {
    "numbers": true,
    "story": true,
@@ -1874,7 +1967,8 @@
     "does": "Pull a crowd wide and deep until it is as loud as the twin on the other seat.",
     "keys": [
      "num",
-     "d"
+     "d",
+     "pair"
     ],
     "actions": [
      "build"
@@ -2070,7 +2164,8 @@
     "keys": [
      "reach",
      "posts",
-     "to"
+     "to",
+     "hide"
     ],
     "actions": [
      "turn",
@@ -2157,7 +2252,7 @@
   ],
   "shows": "The 3 in 34 is three big monsters with ten toes each, so ones and tens stay apart.",
   "bestFor": "adding ones or whole tens to a two-digit number",
-  "notFor": "sums that make a new ten, taking away, sums over 80",
+  "notFor": "sums that make a new ten, taking away, more than 79 toes with single toes or 99 with full tens",
   "swap": {
    "numbers": true,
    "story": true,
@@ -2368,8 +2463,8 @@
    "vest"
   ],
   "shows": "A unit rate is what one gets when all get the same, and per names the one.",
-  "bestFor": "unit rates and rate language with per and for each",
-  "notFor": "more than 9 ones, thirds or other endless decimals, unit prices with cents",
+  "bestFor": "unit rates, rate language with per and for each, and using a rate for several ones",
+  "notFor": "more than 9 ones, over 300 liters, thirds or other endless decimals, unit prices with cents",
   "swap": {
    "numbers": true,
    "story": true,
@@ -2418,6 +2513,29 @@
     "topics": [
      "ratios-rates",
      "division"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "load": {
+    "does": "The rate for one is given: fill the cloud with enough for all of them, then he pours until he is empty.",
+    "keys": [
+     "per",
+     "b",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "ratios-rates",
+     "multiplication"
     ],
     "numbers": [
      "to-100"
@@ -2704,7 +2822,8 @@
      "kind",
      "n",
      "size",
-     "what"
+     "what",
+     "wrote"
     ],
     "actions": [
      "write",
@@ -2743,9 +2862,10 @@
    "length"
   ],
   "numbers": [
-   "to-20",
+   "decimals",
    "degrees",
-   "decimals"
+   "to-100",
+   "to-20"
   ],
   "places": [
    "farm-garden",
@@ -2772,7 +2892,7 @@
   ],
   "shows": "The mark a move leaves is the thing and the move together, but the thing keeps its length and its angle.",
   "bestFor": "rigid motions keep lengths and angle measures",
-  "notFor": "coordinates, proofs, lengths over 12, angles over 170 degrees or not in tens, dilations",
+  "notFor": "coordinates, proofs, lengths and slides that are not multiples of one number up to 10 (then up to 120), an angle and its turn over 180 degrees together, angles not in fives, dilations",
   "swap": {
    "numbers": true,
    "story": true,
@@ -2787,7 +2907,8 @@
      "at",
      "up",
      "moves",
-     "hide"
+     "hide",
+     "each"
     ],
     "actions": [
      "slide",
@@ -2934,7 +3055,8 @@
     "does": "Sweep over windows to tie a rope of swim rings for one group, then throw in enough ropes for all.",
     "keys": [
      "kind",
-     "nums"
+     "nums",
+     "done"
     ],
     "actions": [
      "swipe",
@@ -3024,7 +3146,7 @@
   ],
   "shows": "An outlier is far from the pattern, not just big, and an association is about two changes together.",
   "bestFor": "outliers, clusters, and naming an association when one thing falls",
-  "notFor": "lines of fit, exact correlation, over 12 dots, making the plot",
+  "notFor": "lines of fit, exact correlation, over 12 dots, making the plot, own axes (scores, prices): the graph shows hair from 0 to 30 cm, so keep the shape of the data and make it hair",
   "swap": {
    "numbers": true,
    "story": false,
@@ -3563,7 +3685,7 @@
   ],
   "shows": "Times as many brings whole groups again and again; more or fewer only changes a few single bats.",
   "bestFor": "telling times as many from more, and how many times from how many more",
-  "notFor": "answers over 60, fractions, decimals, division with something left over",
+  "notFor": "more than 72 bats, fractions, decimals, division with something left over",
   "swap": {
    "numbers": true,
    "story": true,
@@ -3948,7 +4070,8 @@
      "first",
      "op",
      "letter",
-     "ask"
+     "ask",
+     "done"
     ],
     "actions": [
      "drag",
@@ -4078,12 +4201,13 @@
     ]
    },
    "socks": {
-    "does": "Fill a table: pull a sock or a string of sausages out as long as the number on the left says.",
+    "does": "Fill a table: pull a sock or a string of sausages out as long as the number on the left says. With mend, a filled table has a slip to find and repair.",
     "keys": [
      "kind",
      "left",
      "unit",
-     "give"
+     "give",
+     "mend"
     ],
     "actions": [
      "slide",
@@ -4255,7 +4379,7 @@
   ],
   "shows": "Area is the part that is covered. The edge is something else, and two colors meet only in one corner.",
   "bestFor": "area with whole or fraction sides, and inside or around",
-  "notFor": "more than 6 parts a side, rows over 9, shapes that are not rectangles",
+  "notFor": "more than 6 parts a side, rows over 9 (yards up to 10 by 9), shapes that are not rectangles",
   "swap": {
    "numbers": true,
    "story": true,
@@ -4673,7 +4797,8 @@
     "keys": [
      "kind",
      "a",
-     "b"
+     "b",
+     "done"
     ],
     "actions": [
      "slide",
@@ -4697,7 +4822,8 @@
     "keys": [
      "kind",
      "a",
-     "b"
+     "b",
+     "done"
     ],
     "actions": [
      "slide",
@@ -4886,7 +5012,7 @@
   ],
   "shows": "The second bite is a part of what still stands, and blocks stay the same size.",
   "bestFor": "a fraction of the rest, and like bottoms in plus and minus",
-  "notFor": "unlike bottoms, walls over 16 blocks, mixed numbers, bites that break blocks",
+  "notFor": "unlike bottoms, walls over 16 blocks (each block can stand for more, such as 5 cm), mixed numbers, bites that break blocks",
   "swap": {
    "numbers": true,
    "story": true,
@@ -4898,7 +5024,9 @@
     "keys": [
      "tide",
      "eat",
-     "trap"
+     "trap",
+     "each",
+     "unit"
     ],
     "actions": [
      "slide",
@@ -4948,7 +5076,8 @@
      "up",
      "take",
      "add",
-     "trap"
+     "trap",
+     "done"
     ],
     "actions": [
      "split",
@@ -5146,7 +5275,7 @@
   ],
   "shows": "The center is the middle of the crowd, not of the street, and an outlier is far away, not big.",
   "bestFor": "center, spread, shape, clusters and outliers of a small data set",
-  "notFor": "more than 10 values, decimals, ranges over 24, working out a mean",
+  "notFor": "more than 10 values, decimals, ranges over 28, working out a mean",
   "swap": {
    "numbers": true,
    "story": true,
@@ -5496,6 +5625,26 @@
      "fractions",
      "to-20"
     ]
+   },
+   "fix": {
+    "does": "Look at a house that was built with the slip in it, and take rooms off until the fraction is right.",
+    "keys": [
+     "fix"
+    ],
+    "actions": [
+     "build",
+     "tap-each"
+    ],
+    "models": [
+     "fraction-pieces",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
    }
   }
  },
@@ -5542,7 +5691,7 @@
   ],
   "shows": "The squares inside a box are rows times columns; the way around only hugs it, and a missing corner holds nothing.",
   "bestFor": "area of rectangles and L-shapes, area against perimeter",
-  "notFor": "areas over 50 squares, fractions of a square, shapes with slanted sides",
+  "notFor": "areas over 60 squares (over 70 with a corner missing), fractions of a square, shapes with slanted sides",
   "swap": {
    "numbers": true,
    "story": true,
@@ -5699,7 +5848,7 @@
   ],
   "shows": "Every X on a line plot is one real length, at its true distance from 0.",
   "bestFor": "making line plots in eighths, and adding lengths from a plot",
-  "notFor": "other bottom numbers than 2, 4 and 8, totals over 3",
+  "notFor": "other bottom numbers than 2, 4 and 8, totals over 4",
   "swap": {
    "numbers": true,
    "story": true,
@@ -5711,7 +5860,8 @@
     "keys": [
      "kind",
      "set",
-     "bare"
+     "bare",
+     "seated"
     ],
     "actions": [
      "drag",
@@ -5736,7 +5886,8 @@
      "kind",
      "set",
      "back",
-     "marks"
+     "marks",
+     "sits"
     ],
     "actions": [
      "slide",
@@ -5894,7 +6045,9 @@
    "word-problems"
   ],
   "numbers": [
-   "to-100"
+   "to-100",
+   "to-1000",
+   "large"
   ],
   "places": [
    "kitchen-food",
@@ -5921,8 +6074,8 @@
    "egg"
   ],
   "shows": "A few from every part can speak for all, and random means everyone has the same chance.",
-  "bestFor": "samples and populations: why not ask everyone, and what random really means",
-  "notFor": "groups over 50, working out numbers from a sample, comparing several samples",
+  "bestFor": "samples and populations: why not ask everyone, about how many of all, and what random really means",
+  "notFor": "comparing several samples, percents, groups over 10,000",
   "swap": {
    "numbers": true,
    "story": true,
@@ -5978,6 +6131,34 @@
     ],
     "numbers": [
      "to-20"
+    ]
+   },
+   "tell": {
+    "does": "A few were picked at random, 48 of 80 said yes. Light up about as many of the whole crowd of 800, then lift the curtain.",
+    "keys": [
+     "kind",
+     "of",
+     "asked",
+     "hit",
+     "real",
+     "who",
+     "yes",
+     "ask"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "ratio-table"
+    ],
+    "topics": [
+     "statistics",
+     "proportions"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
     ]
    }
   }
@@ -6037,6 +6218,7 @@
    "swim": {
     "does": "Pull ten in and fling one out until enough friends are there, then send the swimmers off.",
     "keys": [
+     "kind",
      "a",
      "b"
     ],
@@ -6058,10 +6240,12 @@
     ]
    },
    "join": {
-    "does": "Pull a boat of friends in, then swap ten for one only where there are ten.",
+    "does": "Pull a boat of friends in, then swap ten for one only where there are ten. With mend, a sum is done already and has one friend too many.",
     "keys": [
+     "kind",
      "a",
-     "b"
+     "b",
+     "mend"
     ],
     "actions": [
      "drag",
@@ -6837,7 +7021,7 @@
   ],
   "shows": "Every piece of data gets its own dot, and the median and the quartiles come from data in order.",
   "bestFor": "making a dot plot or a box plot from a list",
-  "notFor": "histograms, even lists of data, over 11 numbers, numbers below 0",
+  "notFor": "histograms, even lists of data, over 10 numbers for dots or 11 for a box, numbers below 0",
   "swap": {
    "numbers": true,
    "story": true,
@@ -6850,7 +7034,8 @@
      "kind",
      "days",
      "what",
-     "step"
+     "step",
+     "fix"
     ],
     "actions": [
      "build",
@@ -6873,7 +7058,8 @@
     "does": "Stroke a row of naps into order and clip on Q1, the median and Q3: a box plot folds itself.",
     "keys": [
      "kind",
-     "naps"
+     "naps",
+     "only"
     ],
     "actions": [
      "order",
@@ -6956,7 +7142,8 @@
     "keys": [
      "start",
      "times",
-     "terms"
+     "terms",
+     "done"
     ],
     "actions": [
      "slide"
@@ -8587,7 +8774,7 @@
   ],
   "shows": "A tens digit is that many bites of ten rows, and ten rows of ten are one hundred.",
   "bestFor": "two-digit times two-digit, partial products, tens times tens",
-  "notFor": "one-digit factors, whole tens, factors over 49, more than 26 bites",
+  "notFor": "one-digit factors, whole tens, factors over 59, more than 9 hundreds for the ten-row bites, more than 26 bites without given",
   "swap": {
    "numbers": true,
    "story": true,
@@ -9001,7 +9188,7 @@
   ],
   "shows": "Cut squares count too, and moving a corner turns a slanted shape into a rectangle of the same area.",
   "bestFor": "area of right triangles, trapezoids and parallelograms by cutting and moving",
-  "notFor": "boxes over 10 by 7, areas over 60 or with fractions, triangles without a right angle, circles",
+  "notFor": "boxes over 14 by 7, areas over 70 or with fractions, triangles without a right angle, circles",
   "swap": {
    "numbers": true,
    "story": true,
@@ -10301,7 +10488,8 @@
     "does": "Carry Bat, Cat and Sunflower to rooms by the number on each window, then see the light fall in.",
     "keys": [
      "kind",
-     "nums"
+     "nums",
+     "done"
     ],
     "actions": [
      "drag",
@@ -11288,7 +11476,8 @@
     "keys": [
      "kind",
      "long",
-     "wide"
+     "wide",
+     "done"
     ],
     "actions": [
      "slide",
@@ -12152,7 +12341,7 @@
   ],
   "shows": "A guest with two facts counts in both totals, and a percent belongs to the group that fills the whole limo.",
   "bestFor": "two-way tables, totals, relative frequencies, association",
-  "notFor": "over 40 people, more than two facts, percents that are not multiples of 5",
+  "notFor": "over 80 people, more than two facts, percents that are not multiples of 5",
   "swap": {
    "numbers": true,
    "story": false,

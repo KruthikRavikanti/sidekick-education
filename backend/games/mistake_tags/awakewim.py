@@ -13,7 +13,7 @@ def _clean(w):
 def _missing(w):
     """`8 + ? = 10`, `? + 8 = 10` or `10 = 8 + ?`: (8, 10). None when there is none, or when two different ones are there."""
     text, found = _clean(w), set()
-    for a, c in re.findall(rf'(?<![\d.,+\-/] )(?<![\d.,/+-])(\d+) ?\+ ?{_BLANK} ?= ?(\d+)(?! ?[-+/\d]|[.,]\d)', text): found.add((int(a), int(c)))
+    for a, c in re.findall(rf'(?<![\d,+\-/] )(?<!\d\. )(?<![\d.,/+-])(\d+) ?\+ ?{_BLANK} ?= ?(\d+)(?! ?[-+/\d]|[.,]\d)', text): found.add((int(a), int(c)))
     for a, c in re.findall(rf'(?<![+\-] ){_BLANK} ?\+ ?(\d+) ?= ?(\d+)(?! ?[-+/\d]|[.,]\d)', text): found.add((int(a), int(c)))
     for c, a, b in re.findall(rf'(?<![\d.,/+-])(\d+) ?= ?(?:(\d+) ?\+ ?{_BLANK}|{_BLANK} ?\+ ?(\d+))(?! ?[-+/\d]|[.,]\d)', text): found.add((int(a or b), int(c)))
     return found.pop() if len(found) == 1 else None

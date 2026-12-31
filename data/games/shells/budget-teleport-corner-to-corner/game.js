@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "beam", guy: "tri", at: [1, 2], to: [6, 2] },
     { kind: "beam", guy: "ramp", at: [2, 1], to: [2, 6] },
-    { kind: "beam", guy: "pee", at: [11, 5], to: [4, 1] },
+    { kind: "beam", guy: "pee", at: [4, 1], to: [-3, -3], axes: [-7, -4] },
     { kind: "beam", guy: "boot", at: [1, 1], to: [9, 4], flip: true },
     { alt: [
       { kind: "beam", guy: "ell", at: [0, 4], to: [9, 1], flip: true },
@@ -25,7 +25,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "beam", guy: "tri", at: [6, 0], to: [6, 6] },
     { kind: "beam", guy: "pee", at: [9, 6], to: [9, 0] },
     { kind: "beam", guy: "ell", at: [1, 0], to: [8, 5] },
-    { kind: "beam", guy: "ramp", at: [9, 1], to: [1, 6] },
+    { kind: "beam", guy: "ramp", at: [2, -3], to: [-6, 2], axes: [-7, -4] },
     { kind: "beam", guy: "ramp", at: [1, 6], to: [9, 2], flip: true },
     { kind: "beam", guy: "pee", at: [11, 1], to: [2, 5], flip: true }
   ]

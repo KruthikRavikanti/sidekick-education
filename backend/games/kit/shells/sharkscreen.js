@@ -7,7 +7,7 @@
                     trap: the box around all of it, its whole width times high. That is far too much, and he looks like a snowman
      still: true    he is asleep: nothing can be moved, only worked out          left: true   (bits) the straight side is on the left
      who: 'Gary'    whose fin it is
-   Limits: boxes up to 10 wide and 7 high, whole numbers, and the answer must be whole and at most 60.
+   Limits: boxes up to 14 wide and 7 high, whole numbers, and the answer must be whole and at most 70.
    Round keys: kind and its keys; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), toys (six emoji for the beach), rounds (3 to 6). */
 (function () {
@@ -34,17 +34,17 @@
   var tween = function (X, ms, fn, then) { var t0 = 0, dead = false; if (fx.calm || !window.requestAnimationFrame) { fn(1); if (then) then(); return function () {}; } var go = function (t) { if (dead || !X.stage.el.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(go); else if (then) then(); }; window.requestAnimationFrame(go); return function () { dead = true; }; };
 
   var read = function (o, no) {
-    var r = { kind: o.kind, wide: o.wide, high: o.high, still: !!o.still, left: !!o.left, who: o.who || 'Gary' }, tri = o.kind === 'bits'; if (!int(o.wide, 2, 10) || !int(o.high, 2, 7)) no('needs `wide` (2 to 10) and `high` (2 to 7)');
+    var r = { kind: o.kind, wide: o.wide, high: o.high, still: !!o.still, left: !!o.left, who: o.who || 'Gary' }, tri = o.kind === 'bits'; if (!int(o.wide, 2, 14) || !int(o.high, 2, 7)) no('needs `wide` (2 to 14) and `high` (2 to 7)');
     if (tri) { r.box = r.wide; r.shape = r.left ? [[0, 0], [r.wide, 0], [0, r.high]] : [[0, 0], [r.wide, 0], [r.wide, r.high]]; r.ans = r.wide * r.high / 2; }
     else {
-      if (!int(o.top, 1, 10) || !int(o.lean, -8, 8)) no('needs `top` and `lean`'); r.top = o.top; r.lean = o.lean; var x0 = Math.min(0, o.lean), x1 = Math.max(o.wide, o.lean + o.top); r.box = x1 - x0; r.shape = [[-x0, 0], [o.wide - x0, 0], [o.lean + o.top - x0, r.high], [o.lean - x0, r.high]]; r.ans = (r.wide + r.top) / 2 * r.high; if (r.box > 10) no('is more than 10 wide');
+      if (!int(o.top, 1, 14) || !int(o.lean, -8, 8)) no('needs `top` and `lean`'); r.top = o.top; r.lean = o.lean; var x0 = Math.min(0, o.lean), x1 = Math.max(o.wide, o.lean + o.top); r.box = x1 - x0; r.shape = [[-x0, 0], [o.wide - x0, 0], [o.lean + o.top - x0, r.high], [o.lean - x0, r.high]]; r.ans = (r.wide + r.top) / 2 * r.high; if (r.box > 14) no('is more than 14 wide');
       // a slanted side: the corner that sticks out turns half round the middle of the side
       r.sides = [[r.shape[0], r.shape[3], 1], [r.shape[1], r.shape[2], -1]].filter(function (q) { return q[0][0] !== q[1][0]; }).map(function (q) { var a = q[0], b = q[1], m = [(a[0] + b[0]) / 2, r.high / 2], low = (b[0] - a[0]) * q[2] > 0, tip = low ? a : b; return { pin: m, tip: tip, piece: [tip, [m[0], tip[1]], m], foot: [m[0], tip[1]] }; }); if (!r.sides.length) no('has no slanted side');
       r.mid = (r.wide + r.top) / 2;
     }
-    if (r.ans % 1 || r.ans > 60) no('has the area ' + r.ans + '. Use whole numbers up to 60'); var all = squares(r, [r.shape]); r.whole = all.filter(function (c) { return c.a > 0.999; }).length; r.cut = all.filter(function (c) { return c.a < 0.999; });
+    if (r.ans % 1 || r.ans > 70) no('has the area ' + r.ans + '. Use whole numbers up to 70'); var all = squares(r, [r.shape]); r.whole = all.filter(function (c) { return c.a > 0.999; }).length; r.cut = all.filter(function (c) { return c.a < 0.999; });
     if (tri) { r.trap = r.whole; r.pairs = []; r.cut.forEach(function (c, i) { var j = r.cut.map(function (q) { return q.x === r.wide - 1 - c.x && q.y === r.high - 1 - c.y; }).indexOf(true); if (i < j) r.pairs.push([i, j]); }); r.pairs.sort(function (a, b) { return Math.abs(r.cut[a[0]].x - r.cut[a[1]].x) - Math.abs(r.cut[b[0]].x - r.cut[b[1]].x); }); r.lone = r.cut.length % 2; } else r.trap = r.box * r.high;
-    if (r.trap === r.ans || r.trap < 2 || r.trap > 62) no('has the trap ' + r.trap); return r;
+    if (r.trap === r.ans || r.trap < 2 || r.trap > 72) no('has the trap ' + r.trap); return r;
   };
   // the shapes as they lie now
   var pieces = function (r, d) {
@@ -88,7 +88,7 @@
       steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans, out = []; if (!slip && moves(r)) out.push({ tap: 'fit', times: moves(r) }); if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X) {
-        var r = X.r, d = X.d, st = X.stage, bits = r.kind === 'bits', V = K.view(X, 0, 24, 100, 84, 3), V0 = K.view(X, 0, 24, 100, 84, 3, true), WL = 82, U = Math.min(7.5, 72 / r.box, 46 / r.high), OX = 39.5 - r.box * U / 2, BX = 90, B0 = 80, B1 = 38, CAP = 60, show = null, stop = null, hold = null, spin = {}, cx = OX + r.box * U / 2;
+        var r = X.r, d = X.d, st = X.stage, bits = r.kind === 'bits', V = K.view(X, 0, 24, 100, 84, 3), V0 = K.view(X, 0, 24, 100, 84, 3, true), WL = 82, U = Math.min(7.5, 72 / r.box, 46 / r.high), OX = 39.5 - r.box * U / 2, BX = 90, B0 = 80, B1 = 38, CAP = 72, show = null, stop = null, hold = null, spin = {}, cx = OX + r.box * U / 2;
         var sx = function (x) { return OX + x * U; }, sy = function (y) { return WL - y * U; }, pts = function (p) { return p.map(function (q) { return [sx(q[0]), sy(q[1])]; }); }, sq = function (p) { return [(p[0] - OX) / U, (WL - p[1]) / U]; };
         var home = function () { if (stop) stop(); stop = null; show = null; };
         var paint = function () {

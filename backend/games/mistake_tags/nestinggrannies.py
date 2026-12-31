@@ -21,6 +21,26 @@ def _rule(w):
     return ('×', int(times[0])) if times else ('+', int(plus[0]))
 
 
+def _back(w):
+    """The rule of a table, also when it takes away: ('-', 5) for `subtract 5`. `3 times as big` is × 3."""
+    text = re.sub(r'\b(' + '|'.join(_WORDS) + r')\b', lambda m: str(_WORDS[m[1]]), w.text)
+    less = re.findall(r'(?:\bsubtract(?:ing)?|\btake away|\bminus) ?(\d+)', text); big = re.findall(r'\b(\d+) times as (?:big|many|much|large|long)\b', text)
+    if len(set(less)) == 1 and not re.search(r'multipl|\badd|\bplus|divid|times|[×*÷+]', text): return '-', int(less[0])
+    if len(set(big)) == 1 and not re.search(r'multipl|\badd|\bplus|divid|subtract|minus|[×*÷+]', text): return '×', int(big[0])
+    return _rule(w)
+
+
+def _hole(w):
+    """A table in one line with one box empty, `Input: 20, 34, ___. Output: 15, 29, 40`: ('out', 40), the number next to the hole."""
+    rows = [re.search(rf'\b(?:{name})s?(?: numbers?)?: ?((?:(?:\d+|_+|\?)(?:, ?| and |\b|(?=[.\s]|$)) ?)+)', w.text) for name in ('input|in', 'output|out')]
+    if not all(rows): return None
+    a, b = (re.findall(r'\d+|_+|\?', row[1]) for row in rows)
+    holes = [i for i, pair in enumerate(zip(a, b)) if not (pair[0].isdigit() and pair[1].isdigit())]
+    if len(a) != len(b) or len(holes) != 1: return None
+    x, y = a[holes[0]], b[holes[0]]
+    return ('in', int(x)) if x.isdigit() else ('out', int(y)) if y.isdigit() else None
+
+
 def _start(w):
     m = re.search(r'(?:start(?:s|ing)?(?: number)?(?: is| at| with|:)?|first (?:number|term) is|begin(?:s|ning)? (?:at|with)) ?(?:the number )?(\d+)', w.text)
     return int(m[1]) if m else None
@@ -49,6 +69,14 @@ def _(w):
 @rule('times_rule_used_as_plus')
 def _(w):
     found, start, said = _rule(w), _start(w), _said(w)
+    goes = re.search(r'\b(?:number of [a-z]+ )?(doubles?|triples?)\b', w.text); after = re.search(r'\bafter (\d+) (?:[a-z]+)', w.text)
+    if not found and goes and after:   # 4 leaves, doubles every week, after 3 weeks: 4 + 2 + 2 + 2
+        rest = re.findall(r'\d+', w.text.replace(after[0], ' ', 1)); n, k = 2 if goes[1].startswith('double') else 3, int(after[1])
+        return len(rest) == 1 and 1 < k < 12 and w.right == int(rest[0]) * n ** k and w.k not in (int(rest[0]) * n * k, int(rest[0]) * n) and w.says(Fraction(int(rest[0]) + n * k))
+    line = re.search(r'(\d+), (\d+)(?:, \d+)*, ?(?:_+|\?)', w.text)   # 3, 12, 48, ___
+    if found and found[0] == '×' and line and start is None and len(said) == 1:
+        shown = [int(x) for x in re.findall(r'\d+', line[0])]
+        return all(b == a * found[1] for a, b in zip(shown, shown[1:])) and found[1] > 1 and w.says(Fraction(shown[-1] + found[1]))
     if not found or found[0] != '×' or start is None or found[1] < 2:
         return False
     n = found[1]
@@ -71,10 +99,13 @@ def _given(w):
 
 @rule('input_output_swapped')
 def _(w):
-    found, given = _rule(w), _given(w)
+    found, given = _back(w), _hole(w) or _given(w)
     if not found or not given:
         return False
     (sign, n), (side, v) = found, given
+    if sign == '-':
+        right, slip = (v + n, v - n) if side == 'out' else (v - n, v + n)
+        return w.k not in (n, v) and w.right in (None, right) and w.says(Fraction(slip))
     if w.k in (n, v):   # × 3 and 9 in: a 3 can also be the rule, copied
         return False
     if side == 'out':

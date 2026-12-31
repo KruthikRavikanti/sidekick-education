@@ -1,11 +1,12 @@
 /* Sidekick game shell: bigbadmouse. Big Bad Mouse: a tiny mouse scares a lazy cat with his own shadow. It sits on core.js, look.js, pieces.js.
    The shadow is always as tall as the one in the light, times the mark the lamp stands on, drawn to scale. Mark 1 is a shadow just as tall as he is.
      kind: 'grow', big: 35, times: 5, one: 7      the plan says 35 = 5 x 7 and he is 7 tall. Slide the lamp until his shadow is 35. trap: mark 6 (him and 5 more)
+           hide: 'big'      the plan says ? = 5 x 7: only "5 times as tall" is told.   hide: 'times'   35 = ? x 7: how many times as tall is it?
      kind: 'hat', big: 24, times: 3, one: 8       the lamp makes a shadow 3 times as tall, and it must be 24. Pull his hat up until he is 8 tall, in the dark. trap: 24 / (3 + 1) = 6, whole
      kind: 'cast', big: 18, times: 3, one: 6, other: 10       "18 is 3 times as many as 6." In the dark: drag the right animal into the light and set the lamp. trap: 18 in the light, 3 x 18 = 54
            words: 0 "18 is 3 times as many as 6."   1 "3 times as many as 6 is 18."   2 "The cat has 18 crumbs, 3 times as many as the mouse. The mouse has 6."
-   Limits: times 2 to 7 (8 for cast), one 3 to 12, big up to 63, whole numbers. other: a third animal; big must not be one of its multiples.
-   Round keys: kind and the ones above; teach, ask, why, win, say, hint or hints, tag.
+   Limits: times 2 to 7 (8 for cast), one 3 to 12, big up to 63, whole numbers; for hat rather big up to 30, or he gets tiny. other: a third animal, now and then smaller than one; big must not be one of its multiples. Who is the right one changes: a tiny elephant, a big mouse.
+   Round keys: kind and the ones above (grow: hide); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), room ('green' | 'plum'), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -101,30 +102,30 @@
   // the snacks he has won so far, on a shelf
   var cheese = function (X) { var n = X.memo.loot || 0, i, s = ''; if (!n) return ''; s = D.rect(5, 47.500, 6 + n * 7, 1.500, '#6b4a35', 0.600); for (i = 0; i < n; i++) s += D.pic(X.pick(), 11 + i * 7, 44.200, 5.800); return s; };
 
-  var RX = 7, RS = 4.600, mark = function (n) { return RX + (n - 1) * RS; };
+  var RX = 7, RS = 5.200, mark = function (n) { return RX + (n - 1) * RS; };
   // the marks on the floor. The first one is "just as tall as he is"
   var rail = function (y, n, names) { var s = D.line(RX, y, mark(8), y, '#3a2230', 1.400) + D.line(RX, y, mark(8), y, '#caa27e', 0.500), i; for (i = 1; i <= 8; i++) s += D.line(mark(i), y - 1, mark(i), y + 1.600, '#ffe9c4', 0.600) + (names ? K.txt(mark(i), y + 5.600, i, 3.300, '#ffe9c4') : ''); return s + (names === 2 ? K.txt(2.800, y + 5.600, '×', 3.600, '#ffe58a') : ''); };
   var lampHands = function (X, y, set, live) {
     var d = X.d, st = X.stage; K.hot(X, 'lamp', 20, y, 9.6, 9.6, 'The lamp one mark closer', function () { set(d.n + 1); });
-    K.touch(st, { x: 0, y: y - 11, w: 45, h: 18, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return live() ? d.n : -1; }, want: function (x) { return clamp(Math.round((x - RX) / RS) + 1, 1, 8); }, set: function (v) { set(v); X.draw(); st.changed(); } });
+    K.touch(st, { x: 0, y: y - 11, w: 48, h: 18, z: 12, on: function () { return X.started() && !X.won() && !X.busy && !X.demo; }, value: function () { return live() ? d.n : -1; }, want: function (x) { return clamp(Math.round((x - RX) / RS) + 1, 1, 8); }, set: function (v) { set(v); X.draw(); st.changed(); } });
     return function () { var sp = st.sprites.lamp, x = Math.max(5, mark(Math.min(8, d.n + 1))); if (sp && Math.abs(sp.x - x) > 0.1) sp.moveTo(x, y - 2, { jump: true }); };
   };
   var facts = function (o, no, top) { if (!int(o.times, 2, top) || !int(o.one, 3, 12) || o.times * o.one !== o.big || o.big > 63) no('needs `big` = `times` x `one`, times 2 to ' + top + ', one 3 to 12, big up to 63'); return { big: o.big, times: o.times, one: o.one }; };
 
   var KIND = {
     grow: {
-      read: function (o, no) { var r = facts(o, no, 7); r.ans = r.times; r.t = r.times + 1; return r; }, data: function () { return { n: 1 }; }, action: 'BOO!', height: 118,
+      read: function (o, no) { var r = facts(o, no, 7); if (o.hide != null && o.hide !== 'big' && o.hide !== 'times') no('`hide` is \'big\' or \'times\''); r.hide = o.hide || ''; r.ans = r.times; r.t = r.times + 1; return r; }, data: function () { return { n: 1 }; }, action: 'BOO!', height: 118,
       say: function () { return 'Slide the lamp. Closer to him makes the shadow taller.'; },
-      ask: function (r) { return 'Pip is ' + r.one + ' tall. Read the plan and make his shadow ' + r.big + ' tall!'; },
+      ask: function (r) { return r.hide === 'big' ? 'Pip is ' + r.one + ' tall. Make his shadow ' + r.times + ' times as tall!' : r.hide === 'times' ? 'Pip is ' + r.one + ' tall. His shadow must be ' + r.big + '. How many times as tall is that?' : 'Pip is ' + r.one + ' tall. Read the plan and make his shadow ' + r.big + ' tall!'; },
       win: function (r) { return r.big + ' is ' + r.times + ' times as many as ' + r.one + '.'; },
       why: function (r) { return r.times + ' times as tall is ' + r.times + ' of him in all. He is the first one! You made ' + r.t + ' of him.'; },
-      tell: function (r, d) { return d.n === r.t ? null : 'That is ' + d.n + ' of him: ' + d.n + ' × ' + r.one + ' = ' + d.n * r.one + '. The plan says ' + r.big + '.'; },
+      tell: function (r, d) { return d.n === r.t ? (r.hide === 'times' ? 'That is ' + r.t + ' of him, and one is too many. He is the first one himself!' : null) : 'That is ' + d.n + ' of him: ' + d.n + ' × ' + r.one + ' = ' + d.n * r.one + '. ' + (r.hide === 'big' ? 'We need ' + r.times + ' of him.' : r.hide ? 'We need ' + r.big + '.' : 'The plan says ' + r.big + '.'); },
       how: function () { return ['Slide the lamp. The shadow grows by one more mouse at every mark.', { at: 1, say: 'At the first mark it is just as tall as he is.' }]; },
-      lesson: function (r) { return ['One of him is ' + r.one + ' tall. That is 1 time.', { at: 1, say: 'Count by ' + r.one + 's up to ' + r.big + '. He is the first ' + r.one + '.' }, { at: Math.max(1, r.times - 2), say: 'That is ' + r.times + ' of him. ' + r.big + ' is ' + r.times + ' times as many as ' + r.one + '.' }]; },
-      steps: function (r, slip) { return many('lamp', (slip ? r.t : r.ans) - 1); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; },
+      lesson: function (r) { return ['One of him is ' + r.one + ' tall. That is 1 time.', { at: 1, say: (r.hide === 'big' ? 'Count ' + r.times + ' of him.' : 'Count by ' + r.one + 's up to ' + r.big + '.') + ' He is the first ' + r.one + '.' }, { at: Math.max(1, r.times - 2), say: 'That is ' + r.times + ' of him. ' + r.big + ' is ' + r.times + ' times as many as ' + r.one + '.' }]; },
+      steps: function (r, slip) { return many('lamp', (slip ? r.t : r.ans) - 1); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t || r.hide === 'times' && r.times > 2 && d.n === r.times - 1; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, from = 1, W = show(X, V, { floor: 94, at: 47, s: 49 / ((r.times + 1.150) * r.one), one: function () { return r.one; }, times: function () { return d.n; }, kind: function () { return 'mouse'; }, lamp: function () { return mark(d.n); }, rail: 106, count: true, tagX: 53,
-          board: function () { return board(4, 32, r.big, r.times, r.one); }, floorBits: function () { return rail(106, 8, X.help || X.demo ? 1 : 0); } });
+          board: function () { return board(4, 32, r.hide === 'big' && !W.end ? '?' : r.hide === 'big' ? d.n * r.one : r.big, r.hide === 'times' && W.end !== 'win' ? '?' : r.hide === 'big' && W.end ? d.n : r.times, r.one); }, floorBits: function () { return rail(106, 8, X.help || X.demo ? 1 : 0); } });
         var set = function (v) { v = clamp(v, 1, 8); if (W.end) { W.reset(); X.wave += 1; X.say(X.askFor()); } if (v === d.n) return; var a = d.n * r.one, b = v * r.one; d.n = v; d.moved = true; sound(v % 2 ? 'tick' : 'pop'); from += 1; var mine = from; tween(X, 200, function (q) { if (mine !== from || W.end || X.busy) return; W.cur = q >= 1 ? null : a + (b - a) * q; W.paint(); }); };
         var put = lampHands(X, 106, set, function () { return !W.end; });
         return { draw: function () { put(); W.paint(); }, point: function () { return W.end ? null : X.help && d.n !== r.ans ? [mark(r.ans) + 1, 109] : X.teach >= 1 && !d.moved ? [mark(1) + 3, 109] : null; }, miss: W.miss, win: W.win };
@@ -163,7 +164,7 @@
       steps: function (r, slip) { return [{ drag: 'who' + (slip ? 1 : 0), to: 'light' }].concat(many('lamp', r.times - 1)); },
       check: function (r, d) { return d.who >= 0 && [r.one, r.big, r.other][d.who] * d.n === r.big; }, trap: function (r, d) { return d.who === 1 && d.n === r.times; }, ready: function (r, d) { return d.who >= 0 && d.n > 1; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, FL = 86, SZ = [r.one, r.big, r.other], NAME = ['mouse', 'elephant', 'frog'], s = 40 / r.big, order = [[1, 0, 2], [0, 2, 1], [2, 1, 0], [0, 1, 2], [1, 2, 0]][(X.index + (X.demo ? 1 : 0)) % 5];
+        var r = X.r, d = X.d, st = X.stage, FL = 86, SZ = [r.one, r.big, r.other], NAME = r.words === 2 || X.demo ? ['mouse', 'elephant', 'frog'] : [['mouse', 'elephant', 'frog'], ['frog', 'mouse', 'elephant'], ['elephant', 'frog', 'mouse']][X.index % 3], s = 40 / r.big, order = [[1, 0, 2], [0, 2, 1], [2, 1, 0], [0, 1, 2], [1, 2, 0]][(X.index + (X.demo ? 1 : 0)) % 5];
         var W = show(X, V, { dark: true, floor: FL, at: 47, s: s, one: function () { return d.who < 0 ? 1 : SZ[d.who]; }, times: function () { return d.n; }, kind: function () { return d.who < 0 ? null : NAME[d.who]; }, lamp: function () { return mark(d.n); }, rail: 97, count: true, tagX: 53,
           board: function () { return board(4, 32, W.end ? d.n * SZ[d.who] : '?', d.n > 1 ? d.n : '?', d.who < 0 ? '?' : SZ[d.who]); },
           floorBits: function (me) { return (me.lit ? '' : D.oval(47, FL + 2, 11, 2.600, 'none', 'stroke="#ffe9b0" stroke-width=".6" stroke-dasharray="1.800 1.400"') + (d.who < 0 ? K.txt(47, FL - 3, '?', 7, '#ffe9b0') : '')) + rail(97, 8, 2) + D.rect(-2, 106.500, 104, 20, '#4a2f2a') + D.rect(-2, 106.500, 104, 1.600, '#6d4a3c'); } });

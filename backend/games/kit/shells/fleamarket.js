@@ -6,8 +6,10 @@
      kind: 'haul', n: 4, what: 'sausage', from: 4   40,000 fleas are there already (from: how many times ten came), so some have to go home
      kind: 'socks', left: [1, 2, 4], unit: 'ft', give: 2     a table. The first 2 rows are done, 12 and 24. Pull the sock for the 4 foot tail out to 48 inches.
                                                     The trap makes itself: one more 12 in every row, though the left side jumps (36). Unit: ft (12 in), yd (3 ft),
-                                                    lb (16 oz, a string of sausages). left: 3 or 4 rising numbers from 1 to 9 with a jump in the rows to do
-   Round keys: kind, n, what, from, left, unit, give; teach, ask, why, win, say, hint or hints, tag.
+                                                    lb (16 oz, a string of sausages). left: 3 or 4 rising numbers from 1 to 12 with a jump in the rows to do
+     kind: 'socks', left: [1, 2, 3, 6], unit: 'ft', give: 2, mend: true     Grandpa has filled the table already, one more 12 in every row (12, 24, 36, 48).
+                                                    The child finds the row that is not right and mends it
+   Round keys: kind, n, what, from, left, unit, give, mend; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji for the flea boss), snow (true: a cold day), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -144,19 +146,19 @@
     // ------------------------------------------------------------------ a table: pull every sock out as long as its tail
     socks: {
       read: function (o, no) {
-        var u = UNITS[o.unit], L = o.left, give = o.give || 1; if (!u) no('needs `unit`: ft, yd or lb'); if (!Array.isArray(L) || L.length < 3 || L.length > 4 || !L.every(function (v, i) { return int(v, 1, 9) && (!i || v > L[i - 1]); })) no('needs `left`: 3 or 4 rising numbers from 1 to 9'); if (!int(give, 1, L.length - 1)) no('needs `give`: how many rows are done');
+        var u = UNITS[o.unit], L = o.left, give = o.give || 1; if (!u) no('needs `unit`: ft, yd or lb'); if (!Array.isArray(L) || L.length < 3 || L.length > 4 || !L.every(function (v, i) { return int(v, 1, 12) && (!i || v > L[i - 1]); })) no('needs `left`: 3 or 4 rising numbers from 1 to 12'); if (!int(give, 1, L.length - 1)) no('needs `give`: how many rows are done');
         var ans = L.map(function (v) { return v * u.k; }), trap = ans.slice(0, give), i; for (i = give; i < L.length; i++) trap.push(trap[i - 1] + u.k); if (trap.join() === ans.join()) no('needs a jump of 2 or more in the left numbers');
-        return { left: L.slice(), unit: o.unit, k: u.k, give: give, ans: ans, trap: trap, max: L[L.length - 1] + 1, sort: u.it };
+        return { left: L.slice(), unit: o.unit, k: u.k, give: give, ans: ans, trap: trap, max: L[L.length - 1] + 1, sort: u.it + (o.mend ? ' mend' : ''), mend: !!o.mend };
       },
-      data: function (r) { return { v: r.ans.map(function (a, i) { return i < r.give ? a : 0; }) }; }, height: 108, action: function (r) { return r.unit === 'lb' ? 'Dinner!' : 'Try them on!'; },
-      say: function (r) { return r.unit === 'lb' ? 'Pull a string of sausage out for every dog that has none.' : 'Pull a sock out for every tail that has none.'; },
-      ask: function (r) { return r.unit === 'lb' ? 'Read each order. How many ounces of sausage?' : 'Read each tail. How many ' + UNITS[r.unit].small + ' of sock?'; },
+      data: function (r) { return { v: r.ans.map(function (a, i) { return i < r.give ? a : r.mend ? r.trap[i] : 0; }) }; }, height: 108, action: function (r) { return r.unit === 'lb' ? 'Dinner!' : 'Try them on!'; },
+      say: function (r) { return r.mend ? 'Pull it longer or shorter, where it is not right.' : r.unit === 'lb' ? 'Pull a string of sausage out for every dog that has none.' : 'Pull a sock out for every tail that has none.'; },
+      ask: function (r) { return r.mend ? (r.unit === 'lb' ? 'Grandpa cut these. Does every dog get his order? Fix it!' : 'Grandpa knitted these. Do they all fit? Fix what does not!') : r.unit === 'lb' ? 'Read each order. How many ounces of sausage?' : 'Read each tail. How many ' + UNITS[r.unit].small + ' of sock?'; },
       win: function (r) { var i = r.left.length - 1, u = UNITS[r.unit]; return r.left[i] + ' ' + u.big[1] + ' is ' + r.left[i] + ' times ' + r.k + ': ' + r.ans[i] + ' ' + u.small + '.'; },
       why: function (r) { var i = r.give, u = UNITS[r.unit]; while (r.left[i] - r.left[i - 1] < 2) i += 1; return 'The left side jumps from ' + r.left[i - 1] + ' to ' + r.left[i] + '. That is ' + (r.left[i] - r.left[i - 1]) + ' more ' + u.big[1] + ', not 1.'; },
       tell: function (r, d) { if (KIND.socks.trap(r, d)) return null; var i = 0; while (d.v[i] === r.ans[i]) i += 1; return 'Read the left side: ' + r.left[i] + '. So it is ' + r.left[i] + ' times ' + r.k + '.'; },
       how: function (r) { var u = UNITS[r.unit]; return ['Every line on the ' + u.it + ' is one ' + u.big[0] + ': ' + r.k + ' ' + u.small + '.', { at: 1, say: 'Pull until it fits the number on the left.' }]; },
       lesson: function (r) { var u = UNITS[r.unit], i = r.give, a = r.left[i]; return ['1 ' + u.big[0] + ' is ' + r.k + ' ' + u.small + '.', { at: 1, say: 'This one has ' + a + ' ' + u.big[1] + ', so ' + a + ' times ' + r.k + '.' }, { at: a, say: a + ' × ' + r.k + ' = ' + r.ans[i] + ' ' + u.small + '.' }]; },
-      steps: function (r, slip) { var out = [], i; for (i = r.give; i < r.left.length; i++) out.push({ tap: 'row' + i, times: (slip ? r.trap : r.ans)[i] / r.k }); return out; },
+      steps: function (r, slip) { var out = [], i, n; for (i = r.give; i < r.left.length; i++) { n = (slip ? r.trap : r.ans)[i] / r.k - (r.mend ? r.trap[i] / r.k : 0); if (r.mend && slip) { if (i === r.give) out.push({ tap: 'row' + i, times: r.max + 1 }); } else if (n) out.push({ tap: 'row' + i, times: n > 0 ? n : n + r.max + 1 }); } return out; },
       check: function (r, d) { return d.v.join() === r.ans.join(); }, trap: function (r, d) { return d.v.join() === r.trap.join(); }, ready: function (r, d) { return d.v.every(function (v) { return v > 0; }); },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, u = UNITS[r.unit], food = r.unit === 'lb', N = r.left.length, H = N > 3 ? 17 : 22, Y0 = 36, A = 20, UW = 58 / r.max, out = false, wag = false, CO = ['#e4572e', '#3bacb6', '#ff8fb1', '#7bb23d'], FUR = ['#eda94f', '#8a6a5a', '#f1ede6', '#5b5566'], back = function () { out = false; };

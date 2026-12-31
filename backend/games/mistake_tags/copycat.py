@@ -8,24 +8,29 @@ _HOLD = r'(?:holds?|have|has|with|of|gets?|carry|carries|contains?|that hold|tha
 
 
 def groups(w):
-    """(how many groups, how many in each) when the problem names just these two numbers and says which is which. Else None."""
+    """(how many groups, how many in each) when the problem says which is which and names no other number (their product may stand there). Else None."""
     text = re.sub(r'^\s*\d+[.)]\s+', '', w.text); numbers = re.findall(r'\d+', text)
-    if len(numbers) != 2 or re.search(r'[/.]\d|\+|÷|\d ?- ?\d', text):
+    if len(numbers) < 2 or re.search(r'[/.]\d|\+|÷|\d ?- ?\d', text):
         return None
     turned = re.search(r'\b(\d+) [a-z ]+? (?:in|on|at|for) each of (?:the )?(\d+)\b', text)
     found = (re.search(rf'\b(\d+) ?{_TIMES} ?(\d+)\b', text) or re.search(rf'\b(\d+) (?:equal |full |small |big )?[a-z]+ {_HOLD} (\d+)\b', text)
              or re.search(r'\b(\d+) [a-z ]+\b.*\b(?:each|every)(?: one)?(?: [a-z]+)? (?:has|holds|gets|have|with|contains) (\d+)\b', text))
+    # "4 plates. There are 6 cookies on each plate", "5 bags with 3 apples in each bag"
+    named = re.search(r'\b(\d+) (?:equal |full |small |big )?([a-z]+?)(?:e?s)?\b[^\d]*?\b(\d+) [a-z ]+? (?:in|on|at|for) (?:each|every) \2\b', text)
+    if named: found = named[1], named[1], named[3]
     if turned:
         found = int(turned[2]), int(turned[1])
     elif found:
         found = int(found[1]), int(found[2])
-    if not found or 0 in found:
+    if not found or 0 in found or any(int(n) not in (*found, found[0] * found[1]) for n in numbers):
+        return None
+    if any((int(a), int(b)) != found for a, b in re.findall(rf'\b(\d+) ?{_TIMES} ?(\d+)\b', text)):
         return None
     return None if w.right is not None and w.right != found[0] * found[1] else found
 
 
 def _writes(w):
-    return bool(re.search(r'\bwrite\b|\bequation\b|\bsentence\b', w.text))
+    return bool(re.search(r'\bwrite\b|\bequation\b|\bsentence\b', w.text)) or bool(re.fullmatch(rf'\d+ ?{_TIMES} ?\d+(?: ?= ?\d+)?', w.answer.casefold()))   # the directions can say it for the whole page
 
 
 @rule('adds_instead_of_groups')
@@ -41,6 +46,11 @@ def _(w):
 def _(w): q, said = groups(w), re.fullmatch(r'(\d+) ?\+ ?(\d+)(?: ?= ?\d+)?', w.words.strip()); return bool(q and said and _writes(w)) and not re.search('addition', w.text) and q != (2, 2) and sorted((int(said[1]), int(said[2]))) == sorted(q)
 @rule('groups_and_size_swapped')
 def _(w):
+    # "6 × 9 = 54. Which number tells how many groups there are?" and the child names the other one
+    facts = re.findall(rf'\b(\d+) ?{_TIMES} ?(\d+)(?: ?= ?(\d+))?', w.text)
+    if len(facts) == 1 and re.search(r'\b(?:which|what) (?:number|factor)\b', w.text) and len(re.findall(r'\d+', w.text)) == 2 + bool(facts[0][2]):
+        a, b = int(facts[0][0]), int(facts[0][1]); asks = a if re.search(r'\b(?:how many|number of) (?:equal )?groups\b', w.text) else b if re.search(r'\b(?:in|on) (?:each|every|one)\b', w.text) else None
+        return asks is not None and a != b and w.right == asks and w.says(b if asks == a else a)
     q, said = groups(w), re.fullmatch(rf'(\d+) ?{_TIMES} ?(\d+)(?: ?= ?(\d+))?', w.words.strip())
     if q and re.search(rf'\b{q[1]} ?{_TIMES} ?{q[0]}\b', w.answer.casefold()): return False   # the answer key takes both orders
     return bool(q and said and _writes(w)) and not re.search(rf'\d ?{_TIMES} ?\d', w.text) and q[0] != q[1] and (int(said[1]), int(said[2])) == (q[1], q[0]) and (not said[3] or int(said[3]) == q[0] * q[1])

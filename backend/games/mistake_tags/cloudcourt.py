@@ -46,5 +46,30 @@ def _near(k, value):
 def _(w): q = rate(w); return bool(q) and w.k != q[0] / q[1] and _near(w.k, q[1] / q[0])
 @rule('subtracts_for_the_unit_rate')
 def _(w): q = rate(w); return bool(q) and w.k == abs(q[0] - q[1]) != q[0] / q[1] and w.k not in q   # 6 and 3: a 3 can also be copied from the problem
+_PER = r'(\d+(?:\.\d+)?)((?: [a-z]+){0,4}?) (?:per|for each|for every|in each|on each|to each|each|every|an?) ([a-z]+)'
+
+
+def many(w):
+    """(the amount for one, how many ones) when a problem gives a rate and asks for several: "3 cups per batch, 4 batches" is (3, 4). Else None."""
+    text = re.sub(r'^\s*\d+[.)]\s+', '', w.text).replace('$', '').replace('"', ' ').replace('  ', ' '); found = re.search(_PER, text)
+    numbers = re.findall(r'(\d+(?:\.\d+)?)((?:[ -][a-z]+){0,3})', text[:found.start()] + '.' + text[found.end():]) if found else []
+    if len(numbers) not in (1, 2) or re.search(r'\d ?[-+×*÷=/%] ?\d|\d%', text):
+        return None
+    each, one = F(found[1]), _stem(found[3]); others = [F(n) for n, after in numbers]
+    if one in _SMALL:
+        return None
+    rest = [F(n) for n, after in numbers if one in [_stem(x) for x in after.split()] and F(n) != 1]
+    return (each, rest[0]) if len(set(rest)) == 1 and rest[0] != each and set(others) <= {each, rest[0]} else None
+
+
 @rule('whole_amount_for_one')
-def _(w): q = rate(w); return bool(q) and w.k == q[0] != q[0] / q[1]
+def _(w):
+    q = rate(w)
+    if q and w.k == q[0] != q[0] / q[1]:
+        return True
+    q = many(w)
+    if not q:
+        return False
+    if re.search(r'\btrue\b|\bcorrect\b', w.text) and re.search(r'\b(?:in all|altogether|total|together)\b', w.text):   # "8 beads per bracelet" means 6 bracelets use 8 beads in all: true
+        return w.yes and w.answer.casefold().startswith(('f', 'n')) and len(re.findall(r'(?<![\d.])' + str(q[0]) + r'(?![\d.])', w.text)) == 2
+    return w.k == q[0] and (w.right is None or w.right == q[0] * q[1])

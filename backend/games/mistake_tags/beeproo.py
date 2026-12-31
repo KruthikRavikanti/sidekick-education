@@ -21,7 +21,8 @@ def _said(w):
 
 def _jump(w):
     """One jump on a line: (17, -6). `Start at 17. Jump back 6.` or `Use a number line to find 14 - 8.` None when there is another number."""
-    text = _clean(w)
+    text = _clean(w); twice = re.search(r'(\d+ ?[-+] ?\d+)\b.*?\b(\d+ ?[-+] ?\d+) ?=', text)   # `Find 63 - 20. 63 - 20 = ___` is one jump
+    if twice and twice[1].replace(' ', '') == twice[2].replace(' ', ''): text = text[:twice.start(2)]
     if len(re.findall(r'\d+', text)) != 2 or re.search(r'\d[./]\d', text): return None
     m = re.search(r'\b(?:start(?:s|ed)?|is|on|at|from)\b(?: (?:at|on|from|the number))* (\d+)\b.*?\b(?:jump|hop|move|crawl|go|step|walk|slide)(?:s|es)? (?:(back|backward|backwards|left|forward|forwards|right|ahead|on)|to the (left|right))\b\D{0,12}(\d+)', text)
     if m: way = m[2] or m[3]; q = int(m[1]), int(m[4]) * (-1 if way.startswith('back') or way == 'left' else 1)
@@ -34,8 +35,17 @@ def _jump(w):
 
 @rule('counts_the_start')
 def _(w): q, k = _jump(w), _said(w); return bool(q) and abs(q[1]) > 1 and k == q[0] + q[1] - (1 if q[1] > 0 else -1) and k not in (q[0], abs(q[1]))
+def _way(text):
+    found = {'right' if a in ('right', 'forward', 'forwards') else 'left' for a in re.findall(r'\b(left|right|forwards?|backwards?|back)\b', text)}
+    return found.pop() if len(found) == 1 else None
+
+
 @rule('hops_forward_for_minus')
-def _(w): q = _jump(w); return bool(q) and q[1] < 0 and _said(w) == q[0] - q[1]
+def _(w):
+    text, q = _clean(w), _jump(w)
+    if q and _said(w) is not None: return q[1] < 0 and _said(w) == q[0] - q[1]
+    minus = 'number line' in text and re.search(r'\b(?:which|what) (?:way|direction)\b', text) and re.findall(r'\d+ ?([-+]) ?\d+', text)   # which way for 45 - 12?
+    return minus == ['-'] and _way(w.words) == 'right' and _way(w.answer.casefold()) == 'left'
 
 
 def _mark(w):
@@ -44,6 +54,15 @@ def _mark(w):
     if not re.search(r'\bline\b', text): return None
     m = re.search(r'half ?-?way (?:between|from) (\d+) (?:and|to) (\d+)', text)
     if m: a, b = int(m[1]), int(m[2]); return (a, 1, (b - a) // 2) if b - a > 2 and (b - a) % 2 == 0 else None
+    m = re.search(r'\b(?:from|(?:starts?|begins?) at) (\d+) (?:and (?:goes |ends? )?)?(?:to|at) (\d+)', text)
+    if m:   # the two ends, and marks between them
+        a, b = int(m[1]), int(m[2]); between = re.search(rf'\b{_N} (?:equal(?:ly spaced)? )?marks? (?:is |are )?(?:in )?between', text); nth = re.search(rf'\b{_N} mark\b(?! (?:is |are )?(?:in )?between)(?! (?:exactly )?half)', text[between.end():] if between else '')
+        if re.search(r'\bhalf ?-?way\b', text) and len(re.findall(r'\d+', text)) == 2: return (a, 1, (b - a) // 2) if b - a > 2 and (b - a) % 2 == 0 else None
+        if between and nth and (b - a) % (_n(between[1]) + 1) == 0 and _n(nth[1]) <= _n(between[1]): return a, _n(nth[1]), (b - a) // (_n(between[1]) + 1)
+    row = re.search(r'((?:\d+, ?){2,})(?:_+|\?|(?:and )?then (?:a|one|an empty) (?:blank |empty )?mark)', text)   # 0, 10, 20, 30, ___, 50
+    if row:
+        n = [int(x) for x in re.findall(r'\d+', row[1])]; by = n[1] - n[0]
+        return (n[-1], 1, by) if by > 0 and all(y - x == by for x, y in zip(n, n[1:])) else None
     step = re.search(rf'\b(?:(?:counts?|counting|goes|going|skip.counts?|marked|numbered|jumps?|labell?ed)(?: up)? (?:by|in)|(?:each|every|one) (?:space|mark|jump|hop|step)(?: (?!and\b)[a-z]+){{0,4}}? (?:is|means|stands for|counts as|is worth)|\bby) {_N}(?:s|\'s)?\b', text)
     at = re.search(rf'\b{_N}(?:st|nd|rd|th)? (?:tick |equal )?(?:marks?|spaces?|ticks?|hops?|jumps?) (?:after|past|to the right of|right of|from) (\d+)', text)
     return (int(at[2]), _n(at[1]), _n(step[1])) if step and at else None

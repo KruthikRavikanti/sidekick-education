@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "pull", big: 4000, name: "Pip" },
     { kind: "pull", small: 30, name: "Lulu" },
     { kind: "pull", digits: [2663, 1] },
-    { kind: "pull", big: 70, name: "Bea" },
+    { kind: "pull", mid: 200, name: "Bea", two: "Bo" },
     { alt: [
       { kind: "pull", mid: 500, name: "Pip", two: "Dot" },
       { kind: "pull", mid: 900, name: "Lulu", two: "Bo" },
@@ -20,6 +20,7 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { kind: "pull", big: 70, name: "Bea" },
     { kind: "pull", big: 900, name: "Dot" },
     { kind: "pull", big: 20000, name: "Bea" },
     { kind: "pull", big: 5000, name: "Lulu" },

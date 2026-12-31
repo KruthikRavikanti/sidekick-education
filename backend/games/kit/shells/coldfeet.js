@@ -8,7 +8,7 @@
      kind: 'chop', floor: 'AAB/AAC'     a floor of waffles, one letter for each. Swipe over a big one to chop it. How many SMALL ones make the same floor? Trap: the pieces as they lie, big or small.
      kind: 'glue', floor: 'A=/=B'       '=' is a square with two half waffles: swipe over the crack and they stick together. Trap: every half counted as one.
      kind: 'mix', floor: 'AAB=/AACD'    both at once.
-   Limits: n 3 to 7 (line 3 to 5), w up to 7, h up to 4, floor up to 6 wide and 3 high, '.' is no floor, at most 14 squares, every row in one piece and touching the next.
+   Limits: n 3 to 7 (line 3 to 5), w up to 7, h up to 4 and at most 15 squares, floor up to 6 wide and 3 high, '.' is no floor, at most 14 squares, every row in one piece and touching the next.
    Round keys: kind, n, for, w, h, floor; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hats (six emoji), floorColor ('ice' or 'mint'), rounds (3 to 6). */
 (function () {
@@ -145,7 +145,7 @@
 
   /* ================================================================ how much floor, how long: lay churros or waffles */
   var measure = {
-    read: function (o, no) { if (o.kind === 'long') { if (!int(o.n, 3, 7)) no('needs `n` from 3 to 7'); return { kind: 'long', n: o.n, w: o.n, h: 1 }; } if (!int(o.w, 2, 7) || !int(o.h, 1, 4) || o.w * o.h > 10) no('needs `w` (2 to 7) and `h` (1 to 4), at most 10 squares'); return { kind: 'floor', w: o.w, h: o.h, n: o.w * o.h }; },
+    read: function (o, no) { if (o.kind === 'long') { if (!int(o.n, 3, 7)) no('needs `n` from 3 to 7'); return { kind: 'long', n: o.n, w: o.n, h: 1 }; } if (!int(o.w, 2, 7) || !int(o.h, 1, 4) || o.w * o.h > 15) no('needs `w` (2 to 7) and `h` (1 to 4), at most 15 squares'); return { kind: 'floor', w: o.w, h: o.h, n: o.w * o.h }; },
     data: function () { return { tool: '', n: 0 }; }, action: function () { return 'Order it!'; },
     say: function () { return 'Tap or drag: churros or waffles? Lay out as many as you need!'; },
     ask: function (r) { return r.kind === 'floor' ? 'How much floor is cold here? Measure it, then we bake!' : 'How long is Cedric? Measure him, then we knit a scarf!'; },
@@ -157,7 +157,7 @@
     steps: function (r, slip) { return [{ tap: (r.kind === 'floor') !== !!slip ? 'square' : 'stick', times: r.n }]; },
     check: function (r, d) { return d.tool === (r.kind === 'floor' ? 'square' : 'stick') && d.n === r.n; }, trap: function (r, d) { return d.n > 0 && d.tool === (r.kind === 'floor' ? 'stick' : 'square'); }, ready: function (r, d) { return d.n > 0; },
     scene: function (X, V) {
-      var r = X.r, d = X.d, st = X.stage, F = film(X, function () { paint(); }), CAP = 12, fresh = -1, slid = false, dn = null, YL = Y0 + U, B = r.kind === 'long' ? U : Math.min(15, 86 / r.w, 46 / r.h), Q = { x: r.kind === 'long' ? X0 : 50 - r.w * B / 2, y: r.kind === 'long' ? Y0 : 64 - r.h * B / 2, u: B };
+      var r = X.r, d = X.d, st = X.stage, F = film(X, function () { paint(); }), CAP = 18, fresh = -1, slid = false, dn = null, YL = Y0 + U, B = r.kind === 'long' ? U : Math.min(15, 86 / r.w, 46 / r.h), Q = { x: r.kind === 'long' ? X0 : 50 - r.w * B / 2, y: r.kind === 'long' ? Y0 : 64 - r.h * B / 2, u: B };
       var spot = function (i, tool) { var c = i % r.w, q = Math.floor(i / r.w); if (r.kind === 'long') { c = i % 7; q = Math.floor(i / 7); return tool === 'stick' ? [X0 + c * U, YL + 1.250 * U + q * 6] : [X0 + c * U, YL + q * U]; } return [Q.x + c * B, Q.y + q * B]; };
       var add = function (tool) { if (F.on) F.stop(); if (d.tool !== tool) { d.tool = tool; d.n = 0; } if (d.n >= Math.min(CAP, r.kind === 'long' ? 7 : Math.floor(5 * r.w))) { sound('no'); X.say('No more room!'); return; } fresh = d.n; d.n += 1; d.moved = true; sound(tool === 'stick' ? 'tick' : 'pop'); var p = spot(fresh, tool); fx.fly(st, '', tool === 'stick' ? [24, 104] : [63, 104], [p[0] + B / 2, p[1] + (tool === 'stick' ? 0 : B / 2)], { html: '<svg viewBox="-7 -7 14 14" style="width:100%">' + (tool === 'stick' ? churro(-5.500, 0, 1) : waffle(-5.500, -5.500, 1, 1)) + '</svg>', size: 14, ms: 260, high: 8 }); if (X.teach >= 2 || X.help) fx.note(st, p[0] + B / 2, p[1] - 3, d.n, '#ffffff'); };
       st.zone({ id: 'lay', x: 4, y: 33, w: 92, h: 56, look: 'ghost', layout: 'free', label: 'The floor', showLabel: false, onDrop: function (sp) { sp.home(); go(X, function () { add(sp.value); }); } });
@@ -217,9 +217,9 @@
       // one cut or one bit of glue. Returns the pieces after it, or null
       var split = function (i, down, at) { var q = d.p[i], a = q.slice(), b = q.slice(); if (down) { if (at <= q[0] || at >= q[0] + q[2]) return null; a[2] = at - q[0]; b[0] = at; b[2] = q[0] + q[2] - at; } else { if (at <= q[1] || at >= q[1] + q[3]) return null; a[3] = at - q[1]; b[1] = at; b[3] = q[1] + q[3] - at; } return [a, b]; };
       var puff = function (x, y) { fx.boom(st, 'dust', Q.x + x * B, Q.y + y * B, { n: 12, colors: ['#ffe2a6', '#eda944', '#ffffff'] }); };
-      var one = function () { // the key does the next useful thing by itself
-        var i, l = d.p; for (i = 0; i < l.length; i++) if (l[i][2] * l[i][3] > 1) { var q = l[i], down = q[2] >= q[3], at = down ? q[0] + Math.floor(q[2] / 2) : q[1] + Math.floor(q[3] / 2), s = split(i, down, at); d.p = l.slice(0, i).concat(s, l.slice(i + 1)); sound('chop'); puff(q[0] + q[2] / 2, q[1] + q[3] / 2); return true; }
-        for (i = 0; i < l.length; i++) if (l[i][3] < 1) { glue(Math.floor(l[i][1]), l[i][0]); return true; } return false;
+      var one = function (only) { // the key does the next useful thing by itself. only: a tap on this very piece
+        var i, l = d.p; for (i = 0; i < l.length; i++) if (l[i][2] * l[i][3] > 1 && (!only || only === l[i])) { var q = l[i], down = q[2] >= q[3], at = down ? q[0] + Math.floor(q[2] / 2) : q[1] + Math.floor(q[3] / 2), s = split(i, down, at); d.p = l.slice(0, i).concat(s, l.slice(i + 1)); sound('chop'); puff(q[0] + q[2] / 2, q[1] + q[3] / 2); return true; }
+        for (i = 0; i < l.length; i++) if (l[i][3] < 1 && (!only || only === l[i])) { glue(Math.floor(l[i][1]), l[i][0]); return true; } return false;
       };
       var glue = function (y, x) { d.p = d.p.filter(function (q) { return !(q[3] < 1 && q[0] === x && Math.floor(q[1]) === y); }).concat([[x, y, 1, 1]]); sound('ding'); fx.boom(st, 'petal', Q.x + (x + 0.5) * B, Q.y + (y + 0.5) * B, { n: 9, colors: ['#ffd166', '#ffffff'] }); };
       X.key('chop', r.kind === 'glue' ? 'Glue!' : r.kind === 'chop' ? 'Chop!' : 'Chop, glue!', 25, 40, false, r.kind === 'glue' ? 'Glue two halves' : 'Chop or glue the next one', function () { if (F.on) F.stop(); if (!one()) { sound('no'); X.say('All pieces are the same now!'); } }, 4.600, 113.500, 10.500);
@@ -227,7 +227,7 @@
       hands(X, [3, 32, 94, 45], function () { return true; }, {
         down: function (p) { if (F.on) { F.stop(); X.wave += 1; X.say(X.askFor()); X.draw(); } trail = [p]; }, move: function (p) { trail.push(p); paint(); },
         up: function (p, d0) {
-          var t = trail, a = t[0], b = p, dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]); trail = null; if (d0.far < 3) { sound('air'); X.say('Swipe right over it!'); X.later(1300, function () { X.say(X.askFor()); }); paint(); return; }
+          var t = trail, a = t[0], b = p, dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]); trail = null; if (d0.far < 3) { var on = d.p.filter(function (q) { return p[0] > Q.x + q[0] * B && p[0] < Q.x + (q[0] + q[2]) * B && p[1] > Q.y + q[1] * B && p[1] < Q.y + (q[1] + q[3]) * B; })[0]; if (on && on[2] * on[3] !== 1) { go(X, function () { one(on); }); return; } sound('air'); X.say('Swipe right over it!'); X.later(1300, function () { X.say(X.askFor()); }); paint(); return; }
           var down = dy > dx, m = down ? ((a[0] + b[0]) / 2 - Q.x) / B : ((a[1] + b[1]) / 2 - Q.y) / B, lo = down ? (Math.min(a[1], b[1]) - Q.y) / B : (Math.min(a[0], b[0]) - Q.x) / B, hi = down ? (Math.max(a[1], b[1]) - Q.y) / B : (Math.max(a[0], b[0]) - Q.x) / B, hit = false, done = false;
           // a crack between two halves: a swipe down over it, or along it
           var halves = d.p.filter(function (q) { return q[3] < 1 && q[1] % 1 === 0 && (down ? m > q[0] && m < q[0] + 1 && lo < q[1] + 0.450 && hi > q[1] + 0.550 : Math.abs(m - q[1] - 0.5) < 0.400 && lo < q[0] + 0.600 && hi > q[0] + 0.400); });

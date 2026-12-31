@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "photo", a: 6, b: 2, of: ["picnic", "week"], per: "week" },
     { kind: "photo", a: 28, b: 4, of: ["page", "day"], per: "day", ask: "28 pages of complaints came in 4 days. How many pages per day?" },
     { kind: "photo", a: 18, b: 3, of: ["hailstone", "car"], per: "car", ask: "18 hailstones hit 3 cars, all the same. How many for each car?" },
-    { kind: "photo", a: 4, b: 36, of: ["storm", "chicken"], per: "storm", ask: "4 storms soaked 36 chickens. How many chickens per storm?" },
+    { kind: "load", per: 6, b: 4, one: "plant", hint: "6 liters is for one plant. How many plants are waiting?" },
     { alt: [
       { kind: "photo", a: 5, b: 40, of: ["night", "flash"], per: "night", ask: "In 5 nights he made 40 flashes. How many flashes per night?" },
       { kind: "photo", a: 48, b: 4, of: ["sock", "line"], per: "line", ask: "48 socks hung on 4 clotheslines. He soaked them all. Socks per clothesline?" },
@@ -20,6 +20,8 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { kind: "photo", a: 4, b: 36, of: ["storm", "chicken"], per: "storm", ask: "4 storms soaked 36 chickens. How many chickens per storm?" },
+    { kind: "load", per: 8, b: 3, one: "cactus", hint: "8 liters is for one cactus. How many cacti are waiting?" },
     { kind: "photo", a: 10, b: 2, of: ["umbrella", "day"], per: "day" },
     { kind: "photo", a: 20, b: 5, of: ["flash", "storm"], per: "storm" },
     { kind: "photo", a: 7, b: 14, of: ["week", "picnic"], per: "week", ask: "In 7 weeks he ruined 14 picnics. How many picnics per week?" },

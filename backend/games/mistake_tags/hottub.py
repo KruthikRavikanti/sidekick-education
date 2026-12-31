@@ -15,7 +15,7 @@ def _data(w):
 
 
 def _median(s): n = len(s); return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
-def _asks_about_all(w): return bool(re.search(r'\bdescribe|\bcent(?:er|re)|\bspread|\bshape|\bdistribution|\btypical', w.text)) and not re.search(r'\boutlier|\bhighest|\blargest|\bgreatest|\bbiggest|\bmaximum|\bcluster', w.text)
+def _asks_about_all(w): return bool(re.search(r'\bdescribe|\bcent(?:er|re)|\bspread|\bshape|\bdistribution|\btypical|\bmedian|\bmiddle (?:value|number|score)', w.text)) and not re.search(r'\boutlier|\bhighest|\blargest|\bgreatest|\bbiggest|\bmaximum|\bcluster', w.text)
 
 
 def _center_said(w):
@@ -34,7 +34,7 @@ def _(w):
 @rule('center_halfway_between_ends')
 def _(w):
     s = _data(w)
-    if not s or not re.search(r'\bcent(?:er|re)|\btypical|\bdescribe', w.text) or not _asks_about_all(w): return False
+    if not s or not re.search(r'\bcent(?:er|re)|\btypical|\bdescribe|\bmedian|\bmiddle (?:value|number|score)', w.text) or not _asks_about_all(w) or re.search(r'\b(?:mean|average|midrange|range|quartile|mode)\b', w.text): return False
     half, mean = (s[0] + s[-1]) / 2, sum(s, Fraction(0)) / len(s)
     # where the halfway spot could be meant as the median, the mean or a value that is really there, nothing is claimed
     if any(abs(half - other) < (s[-1] - s[0]) / 10 for other in (_median(s), mean)) or half in s or half == w.right: return False
@@ -59,7 +59,9 @@ def _(w):
 @rule('outlier_is_always_the_biggest')
 def _(w):
     s = _data(w)
-    if not s or 'outlier' not in w.text or re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) or s[-1] in _far(s): return False
+    if not s or not re.search(r"\boutlier|\bunusual\b|\bfar (?:away )?from (?:all )?(?:of )?(?:the )?(?:others?|rest|everybody|everyone)\b", w.text) or re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) or s[-1] in _far(s): return False
     steps = [b - a for a, b in zip(s, s[1:])]
+    said = re.search(rf'({_ONE}) is (?:an|the) outlier', w.text)   # "True or false? 20 is an outlier." and the child says true
+    if said: return F(said[1]) == s[-1] and w.yes and re.match(r'(?:false|no|f)\b', w.answer.casefold()) is not None and steps[-1] <= sorted(steps)[len(steps) // 2]
     # its neighbor is close: nearer than others are, or no farther than the usual step
     return (steps[-1] < max(steps) or steps[-1] <= sorted(steps)[len(steps) // 2]) and w.says(s[-1])

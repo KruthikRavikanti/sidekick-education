@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "teen_digits_swapped",
   rounds: [
     { job: "tag", line: [12, 13, 0, 15], tiles: [4, 1, 5], who: "🐙" },
-    { job: "tag", line: [15, 16, 0, 18], tiles: [7, 6, 1], who: "🦙" },
+    { job: "tag", line: [0, 16, 17, 18], tiles: [5, 6, 1], who: "🦙" },
     { job: "tag", line: [8, 9, 0, 11], tiles: [0, 1, 9], who: "🐸" },
-    { job: "tag", line: [17, 18, 19, 0], tiles: [0, 1, 2], who: "🐷" },
+    { job: "tag", line: [15, 16, 0, 18], tiles: [7, 6, 1], hung: true, who: "🐷" },
     { alt: [
       { job: "tag", line: [14, 15, 0, 17], tiles: [6, 5, 1], who: "🦛" },
       { job: "tag", line: [10, 11, 0, 13], tiles: [2, 3, 1], who: "🐘" },
@@ -21,6 +21,7 @@ Sidekick.game(Sidekick.shell({
   spares: [
     { job: "tag", line: [11, 12, 0, 14], tiles: [3, 1, 2], who: "🦒" },
     { job: "tag", line: [17, 18, 0, 20], tiles: [9, 8, 1], who: "🦛" },
-    { job: "tag", line: [13, 14, 0, 16], tiles: [5, 1, 4], who: "🦁" }
+    { job: "tag", line: [0, 14, 15, 16], tiles: [3, 1, 4], who: "🦁" },
+    { job: "tag", line: [17, 18, 0, 20], tiles: [9, 8, 1], hung: true, who: "🐙" }
   ],
 }));

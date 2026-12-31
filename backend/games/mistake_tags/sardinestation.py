@@ -5,22 +5,26 @@ from backend.games.mistakes import rule
 
 
 def division(w):
-    """(number, divisor, quotient) when the problem, or else the answer key's working, is one whole division without a remainder. None when there are two."""
+    """(number, divisor, quotient) when the problem, or else the answer key's working, is one whole division without a remainder. None when there are two.
+    When the problem names the chunks too (672 ÷ 16, with 640 ÷ 16 and 32 ÷ 16), it is the one that the key answers."""
+    every, key = [], ends(w.answer)
     for text in (w.text, w.check):
         text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', text)
         found = [(int(a), int(b)) for a, b in re.findall(r'\b(\d+) ?(?:÷|/|divided by) ?(\d+)\b', text)]
         found += [(int(b), int(a)) for a, b in re.findall(r'\b(\d+) ?[×x*] ?[?_]+ ?= ?(\d+)\b', text)] + [(int(b), int(a)) for a, b in re.findall(r'[?_]+ ?[×x*] ?(\d+) ?= ?(\d+)\b', text)]
-        found = [q for q in dict.fromkeys(found) if q[1] > 9 and q[0] > q[1] and q[0] % q[1] == 0]
-        if len(found) == 1:
-            return (*found[0], found[0][0] // found[0][1])
-        if found:
-            return None
-    return None
+        every += [q for q in dict.fromkeys(found) if q[1] > 9 and q[0] > q[1] and q[0] % q[1] == 0]
+        if len(set(every)) == 1 and key in (None, every[0][0] // every[0][1]):
+            return (*every[0], every[0][0] // every[0][1])
+    fits = [q for q in dict.fromkeys(every) if q[0] // q[1] == key]
+    return (*fits[0], key) if len(fits) == 1 and all(q[1] == fits[0][1] and q[0] <= fits[0][0] for q in every) else None
 
 
-def last(w):
-    """The number the child ends on: the only one, or the one after the last = or `so`."""
-    text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', w.words)
+def last(w): return ends(w.words)
+
+
+def ends(text):
+    """The number an answer ends on: the only one, or the one after the last = or `so`."""
+    text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', str(text or '').casefold())
     end = re.search(r'(?:=|\bso\b|\bis\b) *(\d+) *(?:[a-z]+)? *[.!]?$', text)
     one = re.findall(r'\d+', text)
     return int(end[1]) if end else int(one[0]) if len(one) == 1 and not re.search(r'\d[./]\d', text) else None

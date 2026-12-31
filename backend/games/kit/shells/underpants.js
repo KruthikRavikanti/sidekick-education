@@ -3,7 +3,7 @@
      dress: '20 - (1 + 4) x 3'           pull the laundry bags off the line, one sign at a time, down to the bear behind the screen. Whatever is inside goes on, on top of
                                          what he has on already. The two numbers beside the sign become one. After the last bag the child turns the size of it (0 to 99).
                                          2 to 4 signs, with ( ) or also [ ] and { }. The trap makes itself: brackets first, and then simply from left to right
-     band: '2 + 3 x 4 - 1', size: 19     the coat must come out in size 19. Stretch a red elastic from one number to another: it is a pair of brackets. 4 or 5 numbers.
+     band: '2 + 3 x 4 - 1', size: 19     the coat must come out in size 19. Stretch a red elastic from one number to another: it is a pair of brackets. 3 to 5 numbers.
                                          [ ] may be there already: then the elastic goes inside it. Every place that gives the size is right.
                                          The trap: brackets around something that comes first anyway, so nothing changes
    Signs: + - x / (or the real ones). Round keys: one of the above; teach, ask, why, win, say, hint or hints, tag.
@@ -77,7 +77,7 @@
   };
   var BAND = {
     read: function (o, no) {
-      var e = parse(o.band), k, a, b, v, good = [], idle = [], plain, lo = 0, hi; if (!e || e.n.length < 4 || e.n.length > 5 || typeof o.size !== 'number') no('needs `band` with 4 or 5 numbers and a `size`'); hi = e.n.length - 1; if (e.g.length) { if (e.g.length > 1) no('may have one pair of brackets already, no more'); lo = e.g[0].a; hi = e.g[0].b; } plain = solve(e).v; if (plain == null || plain === o.size) no('must have an answer without the elastic, and not the size');
+      var e = parse(o.band), k, a, b, v, good = [], idle = [], plain, lo = 0, hi; if (!e || e.n.length < 3 || e.n.length > 5 || typeof o.size !== 'number') no('needs `band` with 3 to 5 numbers and a `size`'); hi = e.n.length - 1; if (e.g.length) { if (e.g.length > 1) no('may have one pair of brackets already, no more'); lo = e.g[0].a; hi = e.g[0].b; } plain = solve(e).v; if (plain == null || plain === o.size) no('must have an answer without the elastic, and not the size');
       for (a = lo; a <= hi; a++) for (b = a + 1; b <= hi; b++) { if (a === lo && b === hi) continue; v = solve(band(e, a, b)).v; if (v === o.size) good.push([a, b]); else if (v === plain) idle.push([a, b]); } if (!good.length) no('cannot make size ' + o.size); if (!idle.length) no('has no trap: some brackets must change nothing'); return { e: e, size: o.size, plain: plain, good: good, idle: idle.sort(function (p, q) { var t = function (s) { return s[1] - s[0] === 1 && 'x/'.indexOf(e.ops[s[0]]) >= 0 ? 0 : 1; }; return t(p) - t(q); }), lo: lo, hi: hi, nested: !!e.g.length };
     },
     data: function () { return { a: -1, b: -1 }; }, end: function (r, d) { return d.a < d.b ? solve(band(r.e, d.a, d.b)) : solve(r.e); },

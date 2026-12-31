@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { tide: 8, eat: [2, 2], trap: 0 },
     { tide: 9, eat: [3, 3], trap: 3 },
     { small: 6, big: 12, eat: 2, hint: "How many blocks does the small wall have?" },
-    { tide: 12, eat: [4, 3], trap: 5 },
+    { tide: 12, eat: [3, 2], trap: 2, each: 5, unit: "cm", ask: "A wall of 60 cm. Wave 1 eats {1/3}. Wave 2 eats {1/2} of what still stands." },
     { alt: [
       { tide: 12, eat: [2, 3], trap: 2 },
       { tide: 16, eat: [4, 4], trap: 8 },
@@ -20,6 +20,8 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { tide: 12, eat: [4, 3], trap: 5 },
+    { tide: 8, eat: [2, 2], trap: 0, each: 5, unit: "cm", ask: "A wall of 40 cm. Wave 1 eats {1/2}. Wave 2 eats {1/2} of what still stands." },
     { tide: 16, eat: [2, 4], trap: 4 },
     { tide: 10, eat: [2, 5], trap: 3 },
     { small: 4, big: 10, eat: 2, hint: "How many blocks does the small wall have?" },

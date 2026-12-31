@@ -72,6 +72,7 @@
     why: function () { return 'Small pieces can still be the same amount, or more. You need to count them too.'; },
     how: function () { return ['Same amount of bread? Tap the middle: level.', 'If not, push the heavier pan down.']; },
     lesson: function (r) { var q = r.c[0], k = q.d % q.b === 0 ? q.d / q.b : 0; return [k ? 'Cut each big piece in ' + k + '. No bread is gone.' : 'Put both loaves side by side.', k ? frac(q.a, q.b) + ' becomes ' + frac(q.a * k, q.d) + '. Same bread, more pieces.' : 'Look where the bread ends, not how big a piece is.', q.to === 0 ? 'So the scale stays level.' : 'Then compare the ends. That pan goes down.']; },
+    tell: function (r, d) { if (MODES.rule.trap(r, d)) return null; var q = r.c.filter(function (c, i) { return d.s[i] !== c.to; })[0]; return !q ? null : q.to === 0 ? frac(q.a, q.b) + ' and ' + frac(q.c, q.d) + ' end at the same place. That is the same bread.' : (q.to < 0 ? frac(q.a, q.b) + ' reaches further than ' + frac(q.c, q.d) : frac(q.c, q.d) + ' reaches further than ' + frac(q.a, q.b)) + '. That is more bread.'; },
     steps: function (r, slip) { return r.c.map(function (q, i) { var v = slip ? q.slip : q.to; return { tap: (v < 0 ? 'L' : v > 0 ? 'R' : 'E') + i }; }); },
     check: function (r, d) { return r.c.every(function (q, i) { return d.s[i] === q.to; }); }, trap: function (r, d) { return r.c.every(function (q, i) { return d.s[i] === q.slip; }); }, ready: function (r, d) { return d.s.every(function (v) { return v !== 9; }); },
     scene: function (X, V) {
@@ -120,6 +121,7 @@
     why: function (r) { return frac(r.t, r.m) + ' is more than ' + frac(r.a, r.b) + '. Smaller pieces do not need an extra one.'; },
     how: function (r) { return ['Drag the small pieces onto the tray of Gus.', 'Stop when his bread is as long as Bea\'s.']; },
     lesson: function (r) { return ['One ' + frac(1, r.b) + ' piece is as long as ' + r.k + ' small ones.', { at: r.k, say: 'Bea has ' + r.a + ' of the big ones.' }, { at: r.ans, say: 'So ' + r.a + ' times ' + r.k + ': ' + r.ans + ' small pieces. The same bread!' }]; },
+    tell: function (r, d) { return d.n === r.t ? null : frac(d.n, r.m) + (d.n < r.ans ? ' is less than ' : ' is more than ') + frac(r.a, r.b) + '. Look where the bread ends.'; },
     steps: function (r, slip) { return [{ tap: 'bit', times: slip ? r.t : r.ans }]; },
     check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.t; }, ready: function (r, d) { return d.n > 0; },
     scene: function (X, V) {
@@ -162,6 +164,7 @@
     why: function (r) { return near(r.q[0]) && near(r.q[1]) ? 'Close to 1 is still under 1. Two jars like that stay under 2.' : 'Not every jar is almost full. One of these is much less than 1.'; },
     how: function (r) { return ['Every jar has a bit missing. Look at the red parts.', 'Slide the perch to where the seeds will end.']; },
     lesson: function (r) { var a = r.q[0], b = r.q[1]; return ['Two full jars would reach the 2.', frac(a[0], a[1]) + ' has ' + missing(a) + ' missing. ' + frac(b[0], b[1]) + ' has ' + missing(b) + ' missing.', 'So the seeds end ' + (r.ans > 2 ? 'a little under 2.' : r.ans > 1 ? 'well under 2.' : 'not even at 1.')]; },
+    tell: function (r, d) { return d.z === r.t ? null : 'It ends ' + ZONE[r.ans] + '. ' + (d.z > r.ans ? 'Look at how much is missing in each jar.' : 'Both jars go in, not only one.'); },
     steps: function (r, slip) { return [{ tap: 'up', times: (slip ? r.t : r.ans) + 1 }]; },
     check: function (r, d) { return d.z === r.ans; }, trap: function (r, d) { return d.z === r.t; }, ready: function (r, d) { return d.z >= 0; },
     scene: function (X, V) {

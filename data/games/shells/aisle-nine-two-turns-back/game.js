@@ -11,12 +11,12 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { drum: "5 − 2(x + 3)", x: [2, 4] },
     { drum: "6 − 2(2x − 1)", x: [1, 2], ask: "New moves on the drum. Print the note on the floor." },
-    { drum: "2 + 3(x − 2)", x: [3, 5], ask: "A plus this time. Print the note, then mop up what cancels." },
+    { drum: "2 + 3(x − 2)", x: [3, 5], fix: true },
     { drum: "4 − (2x + 3)", x: [2, 3], ask: "Only a sign at the brackets. How often does the drum turn?", hint: "One copy of the brackets means one turn. The sign tells which way." },
     { alt: [
       { drum: "7 − 3(x + 1)", x: [2, 4] },
       { drum: "1 − 4(x − 2)", x: [3, 4] },
-      { drum: "−1 − 2(x − 4)", x: [2, 5] },
+      { drum: "10 − 4(x + 3)", x: [2, 3] },
       { drum: "8 − 3(x + 2)", x: [1, 3] }] }
   ],
   spares: [

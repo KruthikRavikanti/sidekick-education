@@ -9,7 +9,7 @@ _UNFAIR = r"not equal|n't equal|unequal|not the same size|different sizes?|\bone
 _SLANTED = r'corner to corner|\bslant|\bdiagonal|\btriangles?\b|\bsideways\b|\bacross\b'
 
 
-def _said_yes(w): return w.answer.casefold().startswith('yes')
+def _said_yes(w): return w.answer.casefold().startswith(('yes', 'true'))
 
 
 @rule('two_pieces_are_always_halves')
@@ -41,7 +41,16 @@ def _names(w, unit, who):
 
 @rule('counts_pieces_not_size')
 def _(w):
+    # one cuts into 2 equal shares, one into 4, the same size: who has more in all?
+    cut = re.findall(r'\b([a-z]+) cuts? (?:his|her|their|a|the|one) [a-z ]*?into (2|two|4|four) equal (?:shares|parts|pieces)', w.text)
+    if len(cut) == 2 and {_COUNT.get(n, n) for _, n in cut} in ({2, 4}, {'2', '4'}, {2, '4'}, {'2', 4}) and re.search(r'\bsame size\b', w.text) and re.search(r'\bwho (?:has|gets|had) more\b', w.text) and re.search(r'\bin all\b|\baltogether\b', w.text) and re.search(r'\bsame\b', w.answer.casefold()):
+        name = {str(_COUNT.get(n, n)): who for who, n in cut}
+        return bool(re.search(rf"\b{re.escape(name['4'])}\b", w.words)) and not re.search(rf"\b{re.escape(name['2'])}\b|\bsame\b", w.words)
     q = _parts(w)
+    # true or false: 2 fourths is more than 1 half
+    if len(q) == 2 and q[0][0] * q[1][1] == q[1][0] * q[0][1] and q[0][0] > q[1][0] and re.search(r'\b(?:is|are) (?:more|bigger|greater) than\b', w.text) and re.search(r'^(?:no|false)\b', w.answer.casefold()) and not re.search(r'\b(?:who|which)\b', w.text):
+        return w.yes
+    if re.search(r'\b(?:is|are) (?:more|bigger|greater|less|smaller) than\b', w.text): return False
     if len(q) != 2 or q[0][0] * q[1][1] != q[1][0] * q[0][1] or q[0][0] == q[1][0]:
         return False   # only for equal amounts in a different number of pieces, like 2 fourths and 1 half
     many, few = sorted(q, key=lambda p: -p[0])

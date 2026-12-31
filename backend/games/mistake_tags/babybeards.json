@@ -131,6 +131,18 @@
      "child": "64 + 25 = ?",
      "answer": "64 - 25 = ?",
      "check": ""
+    },
+    {
+     "problem": "Pam has 45 stamps. That is 18 more than Lee has. How many stamps does Lee have?",
+     "child": "63",
+     "answer": "27",
+     "check": "45 - 18 = 27"
+    },
+    {
+     "problem": "Jon scored 38 points. That is 14 fewer than Ali. Write an equation and find Ali's points.",
+     "child": "38 - 14 = ? 24",
+     "answer": "? - 14 = 38, so 52",
+     "check": "38 + 14 = 52"
     }
    ]
   }

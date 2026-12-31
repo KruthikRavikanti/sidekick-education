@@ -30,6 +30,11 @@ def _(w):
     said = _named(w.words)
     if re.search(r'\bhexagon\D{1,25}\b(?:5|five)\b', w.words) and re.search(r'\bpentagon\D{1,25}\b(?:6|six)\b', w.words):
         return not re.search(r'\bhexagon\D{1,25}\b(?:6|six)\b|\bpentagon\D{1,25}\b(?:5|five)\b', w.words)
+    asked = re.search(r'\bhow many (?:straight )?(?:sides?|angles?|corners?|vertices)\b[^.?!]*\b(pentagon|hexagon)s?\b', w.text)
+    if asked:   # only the word is there, no picture that could be miscounted
+        return not re.search(r'\b(?:this|these|picture|draw|drawn|shown|below|look|both|and|or|more|fewer)\b|\d', w.text) and w.k == (6 if asked[1] == 'pentagon' else 5)
+    claim = re.search(r'\b(pentagon|hexagon) has (5|6|five|six) (?:straight )?(?:sides|angles|corners|vertices)\b', w.text)
+    if claim and re.search(r'\btrue\b|\bright\b|\bcorrect\b', w.text): return w.yes and _COUNT[claim[2]] == (6 if claim[1] == 'pentagon' else 5)
     n = _sides(w)
     if n not in (5, 6) or not _asks_name(w) or _named(w.text) & {'pentagon', 'hexagon'} or re.search(r'\bnot\b', w.words): return False
     return said == {'hexagon' if n == 5 else 'pentagon'}
@@ -44,6 +49,9 @@ def _(w):
 @rule('hidden_faces_left_out')
 def _(w):
     names = [name for name in _FACES if re.search(rf'\b{name}s?\b', w.text)]
+    one_each = re.search(r'\b(?:every|each|all the|all) faces? of (?:a|an|the|her|his|one) (?:[a-z]+ )?(cube|box)\b[^?]*\bhow many (?!faces)[a-z]+', w.text)   # a sticker on every face of a cube: how many stickers?
+    if one_each and w.right == 6 and not re.search(r'\b(?:two|both|cubes|boxes|same|open|lid|except|but)\b|\d', w.text): return w.k in {4, 3}
+    if names == ['cube'] and re.search(r'\bhow many (?:flat |square )?faces does (?:the|this|a) cube have (?:in all|altogether|in total)\b', w.text) and not re.search(r'\b(?:see|seen|visible|hidden|two|both|cubes)\b|\d', w.text): return w.right in (None, 6) and w.k in {4, 3}
     if len(names) != 1 or not re.search(r'\bhow many\b[^.?!]*\bfaces\b|\bnumber of faces\b|\bhas _+ (?:\w+ )?faces\b|\bcount the faces\b|\bfaces\b[^.?!]*\bhow many\b', w.text): return False
     if re.search(r'\b(?:see|seen|visible|show|shows|hidden|hide|picture|painted|two|both|cubes|together|more|fewer|triangular faces|triangle faces|rectangular faces|edges|vertices|corners|each face|sides)\b', w.text) or re.search(r'\d', w.text): return False
     if names[0] == 'square pyramid' and re.search(r'\bsquare faces\b', w.text) or names[0] == 'triangular prism' and re.search(r'\bsquare faces\b', w.text): return False

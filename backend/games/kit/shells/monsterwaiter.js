@@ -135,7 +135,7 @@
           V.set(s);
         };
         X.play({ html: toy(0), w: 60, h: 66, x: 50, y: 66, label: 'Nelly', hand: [58, 66], onTap: function (k, sp) { sp.set({ html: toy(k), w: 60, h: 66 }); sound(k < 3 ? 'pop' : 'ding'); fx.boom(st, 'splash', 50, 92, { n: 12 + k * 6 }); } });
-        function toy(k) { return '<svg viewBox="-28 -56 60 66" style="width:100%;height:100%;overflow:visible">' + nelly(0, [2, -14, -30, -44][k], 4, k === 3 ? 'yay' : 'happy', { dish: X.pick() }) + D.rect(-34, 4.500, 74, 8, '#3f9fc9', 0, 'opacity=".7"') + '</svg>'; }
+        function toy(k) { return '<svg viewBox="-28 -56 60 66" style="pointer-events:none;width:100%;height:100%;overflow:visible">' + nelly(0, [2, -14, -30, -44][k], 4, k === 3 ? 'yay' : 'happy', { dish: X.pick() }) + D.rect(-34, 4.500, 74, 8, '#3f9fc9', 0, 'opacity=".7"') + '</svg>'; }
         var V0 = K.view(X, 0, 24, 100, 102, 3, true);
         return {
           draw: function () { V0.set(X.step() === 0 ? P.at(48, 92, 1.300, nelly(0, -26, 0, 'happy', { dish: 'lid' })) + D.rect(0, 92.500, 100, 9, '#3f9fc9', 0, 'opacity=".6"') : ''); run(); paint(); if (X.step() === 2) { if (full() && !out) { serveSp.hide(); X.go([64, RY, 64, 12], 'Lids off!'); } else { X.go(null); if (!X.won()) serveSp.show(); } if (X.won()) serveSp.hide(); } },

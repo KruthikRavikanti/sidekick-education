@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "join", a: 245, b: 128 },
     { kind: "join", a: 264, b: 183 },
     { kind: "join", a: 387, b: 246, tag: "leaves_out_the_new_ten" },
-    { kind: "join", a: 356, b: 237 },
+    { kind: "join", a: 356, b: 237, mend: true, hint: "How many sheep are there now? Is that ten?" },
     { alt: [
       { kind: "join", a: 418, b: 365 },
       { kind: "join", a: 572, b: 264 },
@@ -20,6 +20,7 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { kind: "join", a: 427, b: 135, mend: true },
     { kind: "join", a: 317, b: 236 },
     { kind: "join", a: 436, b: 148 },
     { kind: "join", a: 351, b: 276 },

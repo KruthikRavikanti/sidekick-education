@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "swim", nums: [3, 5, 2] },
     { kind: "swim", nums: [2, 4, 5] },
     { kind: "twins", nums: [2, 3, 4] },
-    { kind: "swim", nums: [3, 3, 5] },
+    { kind: "swim", nums: [3, 4, 3], done: true, ask: "3 × 4 × 3 friends. Seal tied a rope and says he is done. Mend it!" },
     { alt: [
       { kind: "swim", nums: [2, 6, 5] },
       { kind: "swim", nums: [4, 5, 4] },
@@ -21,6 +21,8 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
+    { kind: "swim", nums: [3, 3, 5] },
+    { kind: "swim", nums: [2, 5, 4], done: true, ask: "2 × 5 × 4 friends. Seal tied a rope and says he is done. Mend it!" },
     { kind: "swim", nums: [4, 4, 2] },
     { kind: "swim", nums: [3, 6, 2] },
     { kind: "twins", nums: [2, 5, 5] },

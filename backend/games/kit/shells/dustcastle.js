@@ -126,7 +126,7 @@
         if (ph === 'bed') { V.set(bedtime(zap.total(r, d) / r.ans, k)); return; }
         var q = now(), s = '', i, j; s += sheet(q);
         // the shelf for the late ones
-        s += D.rect(3, 84.500, 30, 2, '#caa15a', 0.800) + D.line(7, 86, 7, 88.500, '#caa15a', 1) + D.line(29, 86, 29, 88.500, '#caa15a', 1); if (q && q.k && d.late === 'wait') s += D.text(18, 74, d.zap ? '' : 'just zapped!', 3.300, INK); if (q && !q.k) s += K.txt(18, 81.500, 'nobody late', 3.300, '#ffe9c4');
+        s += D.rect(3, 84.500, 30, 2, '#caa15a', 0.800) + D.line(7, 86, 7, 88.500, '#caa15a', 1) + D.line(29, 86, 29, 88.500, '#caa15a', 1); if (q && !q.k) s += K.txt(18, 81.500, 'nobody late', 3.300, '#ffe9c4');
         // the rug, then the dome and its coil
         s += D.rect(37, 67, 60, 31.500, '#8e2f52', 2) + D.rect(38.200, 68.200, 57.600, 29.100, '#b54a6c', 1.500, 'stroke="#f0c27a" stroke-width=".5" stroke-dasharray="1.500 1"'); for (i = 0; i < 15; i++) s += D.line(37.500 + i * 4.200, 98.500, 37.500 + i * 4.200, 100, '#f0c27a', 0.500);
         var on = d.zap && fresh; s += D.rect(47, 61.500, 38, 4.500, '#5a4636', 1.200) + D.rect(47, 61.500, 38, 1.300, '#8b7058', 0.600) + D.path('M49 62V46a17 17 0 0 1 34 0v16z', on ? 'rgba(255,240,150,.7)' : 'rgba(200,240,245,.24)', 'stroke="#d8f5f2" stroke-width=".9"') + D.path('M53 52v-5q1 -9 8 -11.500', 'none', 'stroke="#ffffff" stroke-width="1.400" opacity=".6"');
@@ -163,7 +163,7 @@
     ask: function (r) { return com(r.a) + ' rooms, ' + r.b + ' bunnies in each. About how many bunnies?'; },
     win: function (r) { return com(r.a) + ' × ' + r.b + ' is about ' + com(r.est) + ', so ' + com(r.v) + ' fits.'; },
     why: function (r) { var f = r.A.up * r.B.up; return r.A.up + ' × ' + r.B.up + ' = ' + f + ' brings its own 0. The zeros of ' + com(r.A.up * r.A.p) + ' and ' + r.B.up * r.B.p + ' come after it.'; },
-    tell: function (r, d) { return rooms.trap(r, d) ? null : d.cut > r.len ? 'Far too many for these windows! One window holds ' + r.A.p + ' × ' + r.B.p + '.' : 'Most windows stay dark. One window holds ' + r.A.p + ' × ' + r.B.p + '.'; },
+    tell: function (r, d) { return rooms.trap(r, d) ? (d.w === r.A.up && d.h === r.B.up ? null : 'You built ' + d.w + ' × ' + d.h + ' = ' + d.w * d.h + ' windows, and each holds ' + com(r.cell) + '. That is ' + com(d.w * d.h * r.cell) + '.') : d.cut > r.len ? 'Far too many for these windows! One window holds ' + r.A.p + ' × ' + r.B.p + '.' : 'Most windows stay dark. One window holds ' + r.A.p + ' × ' + r.B.p + '.'; },
     how: function (r) { return ['Round both numbers. Pull the castle that wide and that high.', { at: 99, say: 'Then slide the scissors. Cut where the number fits.' }]; },
     lesson: function (r) { var f = r.A.up * r.B.up; return ['About ' + com(r.A.up * r.A.p) + ' × ' + r.B.up * r.B.p + '. That is ' + r.A.up + ' × ' + r.B.up + ' = ' + f + ' windows.', { at: r.A.up + r.B.up - 1, say: 'One window holds ' + r.A.p + ' × ' + r.B.p + ' = ' + com(r.cell) + ' bunnies.' }, { at: r.A.up + r.B.up - 1 + r.len, say: f + ' windows of ' + com(r.cell) + ' make ' + com(r.est) + '. Cut near that!' }]; },
     steps: function (r, slip) { var o = []; if (r.A.up > 1) o.push({ tap: 'wide', times: r.A.up - 1 }); if (r.B.up > 1) o.push({ tap: 'high', times: r.B.up - 1 }); o.push({ tap: 'build' }, { tap: 'right', times: slip ? r.len - 1 : r.len }); return o; },

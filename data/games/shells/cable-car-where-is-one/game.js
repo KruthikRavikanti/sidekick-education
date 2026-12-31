@@ -13,11 +13,11 @@ Sidekick.game(Sidekick.shell({
     { at: [5, 3], to: 3, hint: "One whole goes from 0 to 1. Then ride 5 parts." },
     { jump: [7, 4], to: 3, hint: "Four fourths make 1. Is 7 fourths more than that?" },
     { at: [3, 4], to: 2, hint: "Three fourths is not a whole yet. Where is 1?" },
-    { alt: [{ at: [5, 2], to: 3 }, { at: [7, 3], to: 3 }, { at: [7, 6], to: 2 }] }
+    { alt: [{ at: [5, 2], to: 3 }, { at: [8, 3], to: 3 }, { at: [7, 6], to: 2 }] }
   ],
   spares: [
     { at: [3, 2], to: 2, hint: "One whole goes from 0 to 1. Then ride 3 parts." },
-    { at: [11, 4], to: 3, hint: "One whole goes from 0 to 1. Then ride 11 parts." },
+    { at: [4, 3], to: 2, hint: "One whole goes from 0 to 1. Then ride 4 parts." },
     { at: [5, 6], to: 2, hint: "Five sixths is not a whole yet. Where is 1?" },
     { jump: [4, 3], to: 3, hint: "Three thirds make 1. Is 4 thirds more than that?" },
     { jump: [9, 8], to: 3, hint: "Eight eighths make 1. Is 9 eighths more than that?" }

@@ -25,9 +25,19 @@ def _sum(terms):
     return (sum(s * n for s, n, v in terms if v), sum(s * n for s, n, v in terms if not v)) if terms else None
 
 
+_CLAIM = re.compile(rf'(?:\bequal to|\bthe same as|\bequivalent to|\bis|=)\s*({_LINE})\s*[.?]?\s*(?:true or false\??)?\s*$')
+
+
+def _claim(w):
+    """`True or false: 6 - 2(x + 5) is equal to 4x + 20.` answered "true" when it is false: the child agrees with 4x + 20."""
+    m = _CLAIM.search(w.text) if re.match(r'(?:no|false|not)\b', w.answer.casefold()) else None
+    return m if m and w.yes else None
+
+
 def _kid(w):
-    """What the child wrote, as (how many letters, plain number)."""
-    return _sum(_terms(re.sub(r'^[^=]*=\s*', '', w.words)))
+    """What the child wrote (or said yes to), as (how many letters, plain number)."""
+    claim = _claim(w)
+    return _sum(_terms(claim[1])) if claim else _sum(_terms(re.sub(r'^[^=]*=\s*', '', w.words)))
 
 
 def _said(w, *pairs):
@@ -37,9 +47,11 @@ def _said(w, *pairs):
 
 def _row(w):
     """The expression of like and unlike terms in the problem. No brackets, no equation."""
-    if re.search(r'[()=<>^²]', w.text):
+    claim = _claim(w)
+    text = w.text[:claim.start()] if claim else w.text
+    if re.search(r'[()=<>^²]', text):
         return None
-    found = [_terms(m[0]) for m in re.finditer(_LINE, w.text)]
+    found = [_terms(m[0]) for m in re.finditer(_LINE, text)]
     found = [t for t in found if t and len(t) >= 3 and any(x[2] for x in t) and any(not x[2] for x in t)]
     return found[0] if len(found) == 1 else None
 
@@ -70,7 +82,10 @@ def _(w):
 
 def _brackets(w):
     """`5 - 2(x + 3)` gives (5, -2, its terms) and `-2(3x - 4)` gives (0, -2, its terms)."""
-    m = re.search(rf'(?:^|[a-z]{{2,}}|[:,?"])\s*(?:(-?{_NUMBER})\s?([+-])\s?|(-)\s?)?({_NUMBER})?\s?[*×]?\s?\(([^()]+)\)(?!\s?[-+*/×÷=<>(\d]|\s?[a-z](?![a-z]))', w.text)
+    found = re.finditer(rf'(?:^|[a-z]{{2,}}|\.\s|[:,?"])\s*(?:(-?{_NUMBER})\s?([+-])\s?|(-)\s?)?({_NUMBER})?\s?[*×]?\s?\(([^()]+)\)(?!\s?[-+*/×÷=<>(\d]|\s?[a-z](?![a-z]))', w.text)
+    found = {m[0].strip(' :,?"'): m for m in found}.values()
+    front = [m for m in found if m[1]]   # "3 snacks that cost (x + 2) dollars each ... 20 - 3(x + 2)": the whole expression counts
+    m = front[0] if len(front) == 1 else next(iter(found)) if len(found) == 1 else None
     inside = _terms(m[5]) if m else None
     if not inside or len(inside) != 2 or bool(inside[0][2]) == bool(inside[1][2]):
         return None

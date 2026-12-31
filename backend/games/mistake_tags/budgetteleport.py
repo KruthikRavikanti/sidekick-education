@@ -22,7 +22,7 @@ def _(w):
 
 @rule('mirror_image_is_another_shape')
 def _(w):
-    if 'congruent' not in w.text or not re.search(_FLIP, w.text) or re.search(r'\bnot\b|n\'t\b|dilat|enlarg|shr[iu]nk|stretch|scal|\bdoubl|\btwice\b|\bhalf\b|bigger|smaller|larger', w.text): return False
+    if 'congruent' not in w.text or not re.search(_FLIP + r'|\bturn(?:s|ed)? (?:[a-z]+ ){0,3}over\b(?! (?:the )?point)|\bbackwards?\b', w.text) or re.search(r'\bnot\b|n\'t\b|dilat|enlarg|shr[iu]nk|stretch|scal|\bdoubl|\btwice\b|\bhalf\b|bigger|smaller|larger', w.text): return False
     if w.answer and not re.match(r'(?:yes|true|congruent|they are)\b', w.answer.casefold()): return False
     if re.search(r'\b(?:size|bigger|smaller|longer|shorter|sides|angles?)\b', w.words): return False
     return w.no or bool(re.match(r'not congruent\b', w.words))
@@ -51,8 +51,31 @@ def _vector(text):
     return tuple(out)
 
 
+def _gap(move, size):
+    """The space between a figure and its image. None when they touch or overlap, or when the figure is so narrow that one less is only a slip in counting."""
+    return abs(move) - size if abs(move) > size > 1 else None
+
+
+def _one_way(w):
+    """Only a number is asked: `how many units to the right?`, `the translation is __ units up`. Corners, or edges such as `from x = 2 to x = 5`."""
+    said, right = ([int(n) for n in re.findall(r'\d+', text)] for text in (w.words, w.answer.casefold()))
+    if len(said) != 1 or len(right) != 1 or not re.search(_SLIDE + r'|\bmotion', w.text): return False
+    edges = re.findall(r'\b([xy]) ?= ?(-?\d+)', w.text); spots = [(int(x), int(y)) for x, y in re.findall(r'\( ?(-?\d+) ?, ?(-?\d+) ?\)', w.text)]
+    if len(edges) == 4 and len({axis for axis, _ in edges}) == 1 and not spots:
+        a, b, c, d = (int(n) for _, n in edges)
+        return b - a == d - c and right[0] == abs(c - a) and said[0] == _gap(c - a, abs(b - a))
+    half = len(spots) // 2
+    if half < 3 or len(spots) != 2 * half: return False
+    old, new = spots[:half], spots[half:]; moves = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(old, new)}
+    if len(moves) != 1: return False
+    for i, move in enumerate(next(iter(moves))):
+        if move and right[0] == abs(move) and said[0] == _gap(move, max(p[i] for p in old) - min(p[i] for p in old)): return bool(re.search((r'right|left|horizontal', r'\bup\b|down|vertical')[i], w.text + ' ' + w.words))
+    return False
+
+
 @rule('measures_the_space_between')
 def _(w):
+    if _one_way(w): return True
     spots = [(int(x), int(y)) for x, y in re.findall(r'\( ?(-?\d+) ?, ?(-?\d+) ?\)', w.text)]
     half = len(spots) // 2
     said = _vector(w.words)

@@ -59,7 +59,7 @@
       steps: function (G, slip) { var x = G.r.x, l = slip ? G.r.slip : x <= 5 ? [x] : x === 9 ? [3, 3] : [2, x / 2]; return l.map(function (k) { return { drag: 'w' + k, toXY: [52, 44] }; }); },
       check: function (r, d) { return d.m === r.x; }, trap: function (r, d) { return d.m !== r.x && d.rings.length > 0 && d.rings.every(function (k) { return k === 2; }); }, ready: function (r, d) { return d.rings.length > 0; },
       scene: function (X) {
-        var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), F = K.view(X, 0, 24, 100, 74, 8), W0 = K.view(X, 0, 24, 100, 100, 7, true), mood = '', state = '', clock = 0, taps = 0, pend = null, bubs = [];
+        var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3), F = K.view(X, 0, 24, 100, 74, 8), W0 = K.view(X, 0, 24, 100, 100, 7, true), mood = '', state = '', busy = false, clock = 0, taps = 0, pend = null, bubs = [];
         // every big bubble has its own place in the air. What it turns into stays together there
         var rows = r.b <= 4 ? 1 : 2, up = Math.ceil(r.b / rows), R0 = rows === 1 ? 10.500 : r.b <= 6 ? 8.300 : 7.700, home = function (i) { var top = i < up, n = top ? up : r.b - up, k = top ? i : i - up; return [50 + (k - (n - 1) / 2) * (rows === 1 ? 23.500 : n === 2 ? 37 : r.b <= 6 ? 25 : 22.500), rows === 1 ? 41 : top ? 34 : 50.500]; };
         // the ducks wait in front of the tub
@@ -83,9 +83,15 @@
         [2, 3, 4, 5].forEach(function (k, j) {
           var hx = 9.500 + j * 17, sp = X.g(st.sprite({ id: 'w' + k, html: wand(k), w: 13, h: 23.500, x: hx, y: 111, z: 14, drag: 'free', label: 'A wand with ' + k + ' loops' })), held = false, refused = false; sp.el.style.touchAction = 'none';
           var touch = function () { if (refused) return; for (var i = 0; i < r.b; i++) { if (pend.hit[i] || (r.kind === 'split' && i < r.a)) continue; var h = home(i); if (Math.hypot(h[0] - sp.x, h[1] - (sp.y - 6)) < R0 + 2) { pend.hit[i] = true; sound('pop'); fx.boom(st, 'bubble', h[0], h[1], { n: 5, size: 0.700 }); sync(); } } };
+          // a tap on a wand works too: it flies up by itself
+          var fly = function () {
+            X.sk.after(0, function () { if (st.picked === sp && st._pick) st._pick(null); }); if (busy || X.won() || !X.started()) return; calm(); if (!allowed(k)) { sound('no'); X.say('The bathroom is full of bubbles! Pop some first.'); return; } busy = true; X.say(X.askFor()); sp.moveTo(50, 52);
+            X.sk.after(380, function () { busy = false; if (X.won()) return; d.rings = d.rings.concat([k]); d.m = prod(d.rings); d.moved = true; sound('ding'); fx.boom(st, 'bubble', 50, 42, { n: 14, size: 0.800 }); sp.moveTo(hx, 111); sync(); X.draw(); st.changed(); });
+          };
           sp.el.addEventListener('pointermove', function () { if (!sp.el.classList.contains('sk-held')) return; if (!held) { held = true; calm(); refused = !allowed(k); pend = { k: k, hit: [] }; if (refused) { sound('no'); X.say('The bathroom is full of bubbles! Pop some first.'); } else { sound('tick'); X.say(X.askFor()); } } touch(); });
-          ['pointerup', 'pointercancel'].forEach(function (t) { sp.el.addEventListener(t, function () { if (!held) return; held = false; var any = pend.hit.some(function (v) { return v; }), go = !refused && t === 'pointerup' && (any || sp.y < 94); pend = null; if (go) { d.rings = d.rings.concat([k]); d.m = prod(d.rings); d.moved = true; sound('ding'); } sp.moveTo(hx, 111); sync(); X.draw(); st.changed(); }); });
+          ['pointerup', 'pointercancel'].forEach(function (t) { sp.el.addEventListener(t, function () { if (!held) { if (t === 'pointerup') fly(); return; } held = false; var any = pend.hit.some(function (v) { return v; }), go = !refused && t === 'pointerup' && (any || sp.y < 94); pend = null; if (go) { d.rings = d.rings.concat([k]); d.m = prod(d.rings); d.moved = true; sound('ding'); } sp.moveTo(hx, 111); sync(); X.draw(); st.changed(); }); });
         });
+        K.hot(X, 'air', 50, rows === 1 ? 41 : 42, 88, rows === 1 ? 22 : 34, 'The big bubbles', function () { if (state) return; sound('pop'); bubs.forEach(function (q) { q.y -= 1.500; }); if (!d.moved) X.say('Pull a wand up here!'); }, 6);
         X.key('back', '↩', 83, 17, false, 'Put the bubbles back together', function () { calm(); if (!d.rings.length) { sound('no'); return; } d.rings = d.rings.slice(0, -1); d.m = prod(d.rings); d.moved = d.rings.length > 0; sound('chop'); sync(); }, 5, 113);
         // ---- hats on! Each duck gets one. Too many: up the nose
         var hats = function () {
@@ -108,7 +114,7 @@
             s += P.plank(83, 102, 29, 6.800, r.n + (r.kind === 'purple' ? ' purple' : ' ducks'), 4.300); if (show && !state && d.m > 1 || X.won()) s += D.rect(86, 26, 12, 14, '#ffffff', 3, 'stroke="#a855f7" stroke-width=".800"') + D.frac(92, 32.600, pu, all, 5, INKY);
             V.set(s); if (fx.calm) paint(0.100);
           },
-          point: function () { if (state || !(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.m === r.x) return null; if (d.rings.length && r.x % d.m) return [85, 117]; var need = r.x / d.m; if (need > 5) need = need % 3 ? need / 2 : 3; return [9.500 + (need - 2) * 17 + 2, 113]; },
+          point: function () { if (state || d.m === r.x) return null; if (!X.help) return X.teach >= 1 && !d.moved ? [57, rows === 1 ? 52 : 57] : null; if (d.rings.length && r.x % d.m) return [85, 117]; var need = r.x / d.m; if (need > 5) need = need % 3 ? need / 2 : 3; return [9.500 + (need - 2) * 17 + 2, 113]; },
           miss: function () { var h = hats(), bald = r.n - h.got, n = h.over.length; X.say('Hats on, everybody...'); X.later(1900, function () { if (n) { mood = 'sneeze'; h.over.forEach(function (b) { b.up = true; b.tx = 10 + (b.i * 17 + b.k * 29) % 80; b.wait = 0; }); sound('toot'); fx.shake(st, 1.600); fx.boom(st, 'bubble', 50, 66, { n: 50, size: 1.400 }); F.set('<g class="k-pop">' + D.text(50, 52, 'ACHOO!', 13, '#8b2fd0', 'middle', '#ffffff') + '</g>'); X.say(n + (n === 1 ? ' bubble' : ' bubbles') + ' too many, right up her nose!'); } else { mood = 'oh'; sound('no'); F.set('<g class="k-pop">' + D.text(50, 52, 'QUACK?', 12, '#c2410c', 'middle', '#ffffff') + '</g>'); X.say(bald + (bald === 1 ? ' duck has' : ' ducks have') + ' no hat. Quack!'); } }); X.later(6800, function () { calm(); X.say(X.askFor()); }); },
           win: function () { hats(); mood = 'yay'; X.memo.pals += 1; X.sk.after(1300, function () { fx.boom(st, 'bubble', 50, 80, { n: 40, size: 1.200 }); fx.boom(st, 'star', 50, 84, { n: 20 }); sound('ding'); }); var end = X.index === X.total - 1; X.say(end ? 'All clean! The whole zoo is in the tub!' : ['Quack! Every duck has a hat.', 'Is there room for one more in the tub?', 'So fancy! Hilda claps.', 'Somebody dropped the soap. Whoops!'][X.index % 4]); if (end) X.sk.after(1700, function () { fx.finale(X, ['#c77dff', '#ffffff', '#ff8fb8', '#8fdcff']); }); }
         };

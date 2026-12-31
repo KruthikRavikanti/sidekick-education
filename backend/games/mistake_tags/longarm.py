@@ -30,7 +30,8 @@ def _legs(w, make):
     if len(right) == 1 and len(said) == 1:   # only one of them is asked for
         flat, tall = re.search(r'\bhorizontal|\bleft\b|\bright (?!triangle|angle)|\balong\b|\bacross\b|\bside to side\b', w.text), re.search(r'\bvertical|\bup\b|\bdown\b', w.text)
         i = 0 if flat and not tall else 1 if tall and not flat else None
-        return i is not None and right[0] == real[i] and made[i] != real[i] and said[0] == made[i] and said[0] not in there
+        if i is None and not flat and not tall and 0 in real: i = 0 if real[1] == 0 else 1   # two points on one line
+        return i is not None and right[0] == real[i] and made[i] != real[i] and said[0] == made[i] and said[0] not in [abs(p[i]) for p in ends]   # a number that stands there on the same axis may just be copied
     return False
 
 
@@ -51,9 +52,10 @@ def _one(text):
 
 def _far(w):
     ends = _ends(w)
-    if not ends or not re.search(r'\bdistance\b|\bhow far\b|\bhypotenuse\b|\blength\b|\bhow long\b|\bapart\b', w.text): return None
+    if not ends or w.right is None and not re.search(r'\bdistance\b|\bhow far\b|\bhypotenuse\b|\blength\b|\bhow long\b|\bapart\b', w.text): return None
     a, b = (abs(p - q) for p, q in zip(*ends)); right = _one(w.answer)
     if right is None and re.search(r'\b(?:streets?|roads?|avenues?|sidewalks?|blocks?|walk\w*|driv\w*|rid(?:e|es|ing)|bik\w*|along|grid ?lines?|taxi\w*|horizontally|vertically)\b', w.text): return None   # along the streets both legs are the way
+    if right is None and not re.search(r'\bdistance\b|\bhow far\b|\bhypotenuse\b|\blength\b|\bhow long\b|\bapart\b', w.text): return None   # only two points and no key that shows what is asked
     if not a or not b or (right is not None and abs(float(right) ** 2 - float(a * a + b * b)) > 0.06 * float(right) + 0.01): return None   # the key does not ask for the straight distance
     return a, b
 

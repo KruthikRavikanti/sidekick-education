@@ -30,6 +30,9 @@ def ten_of(w):
             n = _int(found[0])
             if n % 10: return (n * 10, None) if bigger else None
             return (n * 10, n // 10) if bigger else (n // 10, n * 10)
+    told = re.findall(rf'{_N}(?: [a-z]+){{0,3}}[.,;] (?:and )?(?:that|this|it|which) is {_TIMES}\b([^\d]*)$', re.sub(r'\bas an? \d (?:that|which)\b', 'as one that', text))   # a truck holds 2,000. That is 10 times as many as a crate holds
+    if len(told) == 1 and _int(told[0][0]) % 10 == 0 and re.search(r'_|\?|\bhow (?:many|much)\b', told[0][1]):
+        n = _int(told[0][0]); return n // 10, n * 10
     return None
 
 
@@ -66,7 +69,7 @@ def _(w): q = ten_of(w); return bool(q) and q[1] is not None and _wrong(w, q[1])
 def _(w): q = whole_division(w); return bool(q) and _wrong(w, q[0] // q[1] * 10)
 @rule('crosses_out_every_zero')
 def _(w):
-    q = whole_division(w)
+    q = whole_division(w) or how_many_times(w)   # how many times as many is 3,000 as 300 is 3,000 ÷ 300
     if not q: return False
     front = Fraction(int(str(q[0]).rstrip('0')), int(str(q[1]).rstrip('0')))
     return front.denominator == 1 and front != Fraction(*q) and _wrong(w, front.numerator)

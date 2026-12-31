@@ -49,6 +49,15 @@ def written(w):
     return kid, unknown(key)
 
 
+def number(text):
+    """The one number an answer ends with: `46`, `46 inches`, `34 + 12 = 46`, `34 + 12 = ? 46`, `? + 12 = 34, so 22`. For a bare sentence with a ? it is what the ? stands for."""
+    text = str(text or '').casefold().replace('−', '-').replace('–', '-'); q = sentence(text)
+    if q: return unknown(q)
+    side = r'(?:\d+|[?_□]+|[a-z])'; line = re.match(rf'\s*{side}\s*[-+]\s*{side}\s*=\s*({side})(?![a-z\d])', text)
+    rest = re.findall(r'\d+', text[line.end():] if line else text)
+    return int(rest[0]) if len(rest) == 1 else int(line[1]) if line and not rest and line[1].isdigit() else None
+
+
 @rule('bars_do_not_match_the_story')
 def _(w):
     text, n = _text(w), _numbers(_text(w))
@@ -64,8 +73,11 @@ def _(w):
 @rule('more_always_means_plus')
 def _(w):
     q, text = written(w), _text(w)
-    if not q: return False
     up, down = bool(re.search(rf'\b{_UP}\b', text)), bool(re.search(rf'\b{_DOWN}\b', text))
     if up == down: return False
+    if not q:   # only the number, or the sentence and the number: 34, that is 12 more than Ben, becomes 46
+        n, said, right = _numbers(text), number(w.kid), number(w.answer)
+        if len(n) != 2 or n[0] == n[1] or said is None or right is None or re.search(rf'how (?:many|much) (?:\w+ ){{0,2}}{_UP if up else _DOWN}\b', text): return False
+        return (said, right) == ((sum(n), abs(n[0] - n[1])) if up else (abs(n[0] - n[1]), sum(n)))
     a, b = max(q[0][0], q[0][2]), min(q[0][0], q[0][2])
     return a != b and (q[0][1] == '+' and q[1] == a - b if up else q[0][1] == '-' and q[0][0] == a and q[1] == a + b)

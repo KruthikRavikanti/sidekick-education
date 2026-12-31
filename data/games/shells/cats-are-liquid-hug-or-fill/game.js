@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "pull", rows: 2, cols: 9 },
     { alt: [
       { kind: "pull", rows: 5, cols: 8 },
-      { kind: "pull", rows: 4, cols: 8 },
+      { kind: "pull", rows: 6, cols: 9 },
       { kind: "pull", rows: 6, cols: 7 }
     ] }
   ],
