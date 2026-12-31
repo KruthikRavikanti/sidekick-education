@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.D.10-2",
+  "title": "Wobble Wash: High Five!",
+  "emoji": "✋",
+  "premise": "The short tube man wants a high five from the tall one. Pump just enough air into the tank!",
+  "idea": "Four wobbly tube men are the bar graph of a car wash for animals. How many more pigs than ducks? The child reads the bars, pumps that many puffs into a tank and lets go: the short man shoots up, and if he is level the two smack a high five. Whoever adds the two bars sends him past the hand, bonk, into a blimp. One round asks how many in all, so more does not always mean the same math, and once two men ride on each other's heads.",
+  "author": "Claude (shell)",
+  "shell": "wobblewash",
+  "mistake": "adds_to_compare"
+}

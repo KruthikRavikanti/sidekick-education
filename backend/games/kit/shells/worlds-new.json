@@ -2425,6 +2425,205 @@
    }
   }
  },
+ "coldfeet": {
+  "name": "Cold Feet",
+  "oneLine": "Cedric the centipede has 40 bare feet on an ice cold kitchen floor, so the child bakes a floor of waffles.",
+  "actions": [
+   "build",
+   "split",
+   "slide",
+   "tap-each"
+  ],
+  "models": [
+   "area-model",
+   "ruler",
+   "counters"
+  ],
+  "topics": [
+   "area-perimeter",
+   "length",
+   "counting"
+  ],
+  "numbers": [
+   "to-10",
+   "to-20"
+  ],
+  "places": [
+   "kitchen-food",
+   "night"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Cedric the centipede",
+   "snail",
+   "mouse"
+  ],
+  "things": [
+   "waffle",
+   "churro",
+   "dough",
+   "oven",
+   "scarf",
+   "cold floor"
+  ],
+  "shows": "A line has a length but covers nothing; an area is how many squares of one size cover the floor.",
+  "bestFor": "what a square unit is, units or square units, same-size squares for an area",
+  "notFor": "side times side, perimeter, more than 14 squares, inches or centimeters",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "rug": {
+    "does": "An order in square units: pull dough into a rug with just as many squares, not into a line.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "build"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "line": {
+    "does": "An order in plain units: pull the dough along a line, as long as the leash or the straw must be.",
+    "keys": [
+     "kind",
+     "n",
+     "for"
+    ],
+    "actions": [
+     "build"
+    ],
+    "models": [
+     "ruler"
+    ],
+    "topics": [
+     "length"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "floor": {
+    "does": "Lay waffles, not churros, on a cold spot to say how many square units it is.",
+    "keys": [
+     "kind",
+     "w",
+     "h"
+    ],
+    "actions": [
+     "measure",
+     "drag"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "long": {
+    "does": "Lay churros end to end along Cedric to say how many units long he is.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "measure",
+     "drag"
+    ],
+    "models": [
+     "ruler"
+    ],
+    "topics": [
+     "length"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "chop": {
+    "does": "Chop giant waffles into unit squares with a swipe, then pull just as many new ones out of the oven.",
+    "keys": [
+     "kind",
+     "floor"
+    ],
+    "actions": [
+     "split",
+     "slide"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "glue": {
+    "does": "Stick half waffles together with a swipe over the crack, then pull just as many whole ones.",
+    "keys": [
+     "kind",
+     "floor"
+    ],
+    "actions": [
+     "build",
+     "slide"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "mix": {
+    "does": "Chop the big ones and glue the half ones until all are one size, then order the floor.",
+    "keys": [
+     "kind",
+     "floor"
+    ],
+    "actions": [
+     "split",
+     "slide"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "area-perimeter",
+     "counting"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "copycat": {
   "name": "Copy Cat",
   "oneLine": "A grumpy office cat runs a copier: every slam of the lid makes one more sheet with just as many mice.",
@@ -5779,6 +5978,106 @@
     ],
     "numbers": [
      "to-20"
+    ]
+   }
+  }
+ },
+ "mindthecrab": {
+  "name": "Mind the Crab",
+  "oneLine": "Elephants, sheep and chicks nap in one long hammock right above a cranky crab, and only fair swaps keep it up.",
+  "actions": [
+   "drag",
+   "swap",
+   "swipe"
+  ],
+  "models": [
+   "place-value",
+   "weight"
+  ],
+  "topics": [
+   "place-value",
+   "addition",
+   "subtraction"
+  ],
+  "numbers": [
+   "to-1000"
+  ],
+  "places": [
+   "beach",
+   "sea"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "cranky crab",
+   "elephant",
+   "sheep",
+   "chick"
+  ],
+  "things": [
+   "hammock",
+   "palm",
+   "boat",
+   "swim ring",
+   "crab claw",
+   "beach"
+  ],
+  "shows": "One for ten is a fair swap: the hammock hangs as high as before, and any extra ten makes it sag.",
+  "bestFor": "adding and subtracting three-digit numbers with regrouping, also across zeros",
+  "notFor": "sums over 899, numbers under 101, decimals, subtraction with no swap",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "swim": {
+    "does": "Pull ten in and fling one out until enough friends are there, then send the swimmers off.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "drag",
+     "swap",
+     "swipe"
+    ],
+    "models": [
+     "place-value",
+     "weight"
+    ],
+    "topics": [
+     "subtraction",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "join": {
+    "does": "Pull a boat of friends in, then swap ten for one only where there are ten.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "drag",
+     "swap",
+     "swipe"
+    ],
+    "models": [
+     "place-value",
+     "weight"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
     ]
    }
   }
@@ -9325,6 +9624,161 @@
    }
   }
  },
+ "souprace": {
+  "name": "The Great Soup Race",
+  "oneLine": "Vegetables row cucumber boats through a giant bowl of soup, two by two, and a crying onion cheers them on.",
+  "actions": [
+   "drag",
+   "slide",
+   "aim"
+  ],
+  "models": [
+   "counters",
+   "part-whole"
+  ],
+  "topics": [
+   "even-odd",
+   "addition"
+  ],
+  "numbers": [
+   "to-20"
+  ],
+  "places": [
+   "kitchen-food",
+   "race-track"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "onion",
+   "tomato rower",
+   "blueberry rower"
+  ],
+  "things": [
+   "cucumber boat",
+   "spoon",
+   "drum",
+   "soup bowl",
+   "napkin",
+   "bread island",
+   "finish line"
+  ],
+  "shows": "Even: every rower has a partner and the boat goes straight. Odd: one is left over.",
+  "bestFor": "telling odd from even by pairs, writing an even number as a double",
+  "notFor": "numbers over 20, telling odd or even by the last digit",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": true
+  },
+  "kinds": {
+   "drum": {
+    "does": "Pull a drum onto every odd boat, then watch the race.",
+    "keys": [
+     "crews"
+    ],
+    "actions": [
+     "drag",
+     "aim"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "even-odd"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "deal": {
+    "does": "Drop a crew into the boat one by one, left, right, then put out a spoon for each.",
+    "keys": [
+     "n"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "counters",
+     "part-whole"
+    ],
+    "topics": [
+     "even-odd",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "join": {
+    "does": "Some sit there already and more hop in. Then the spoons for all of them.",
+    "keys": [
+     "from",
+     "n"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "counters",
+     "part-whole"
+    ],
+    "topics": [
+     "even-odd",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "sides": {
+    "does": "Put out spoons left and right first, then the crew takes them one by one.",
+    "keys": [
+     "n"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "part-whole"
+    ],
+    "topics": [
+     "even-odd",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "call": {
+    "does": "Both sides of spoons are known. Pull the line of rowers as long as the whole crew.",
+    "keys": [
+     "each"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "counters",
+     "part-whole"
+    ],
+    "topics": [
+     "even-odd",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "spacedonuts": {
   "name": "Space Donuts",
   "oneLine": "Aliens order long donuts and heavy boxes; what the child does with the two numbers is the math.",
@@ -12322,6 +12776,131 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "wobblewash": {
+  "name": "Wobble Wash",
+  "oneLine": "At a car wash for muddy animals the bar graph is a row of wobbly tube men, one puff of air for each animal.",
+  "actions": [
+   "slide",
+   "add-one",
+   "aim"
+  ],
+  "models": [
+   "bar-graph",
+   "number-line",
+   "part-whole"
+  ],
+  "topics": [
+   "data-graphs",
+   "comparing",
+   "subtraction",
+   "addition"
+  ],
+  "numbers": [
+   "to-10",
+   "to-20"
+  ],
+  "places": [
+   "desert",
+   "roads-vehicles"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "tube man",
+   "soap blimp"
+  ],
+  "things": [
+   "tube man",
+   "hat",
+   "rope",
+   "air pump",
+   "tank",
+   "blimp",
+   "cactus"
+  ],
+  "shows": "Every bar starts at 0 and one thing is one line, so the difference is the piece between two tops.",
+  "bestFor": "drawing a bar graph on an even scale, comparing two bars",
+  "notFor": "bars over 10, scales where a line is worth more than 1",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "hats": {
+    "does": "Slide a hat to the line where each bar will end, then blow the bars up.",
+    "keys": [
+     "list",
+     "show"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "bar-graph",
+     "number-line"
+    ],
+    "topics": [
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "more": {
+    "does": "Pump just the missing puffs until a short bar is level with a tall one.",
+    "keys": [
+     "graph",
+     "big",
+     "small",
+     "few",
+     "with"
+    ],
+    "actions": [
+     "add-one",
+     "aim"
+    ],
+    "models": [
+     "bar-graph"
+    ],
+    "topics": [
+     "data-graphs",
+     "comparing",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-10",
+     "to-20"
+    ]
+   },
+   "both": {
+    "does": "Pump a new bar as tall as two bars on top of each other.",
+    "keys": [
+     "graph",
+     "of"
+    ],
+    "actions": [
+     "add-one",
+     "aim"
+    ],
+    "models": [
+     "bar-graph",
+     "part-whole"
+    ],
+    "topics": [
+     "data-graphs",
+     "addition"
+    ],
+    "numbers": [
+     "to-20"
     ]
    }
   }

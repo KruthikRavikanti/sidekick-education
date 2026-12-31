@@ -1,0 +1,138 @@
+{
+ "2.OA.C.3-1": [
+  {
+   "id": "big_numbers_are_even",
+   "about": "Even means everybody finds a partner",
+   "belief": "Thinks odd means strange and big numbers are even, so 13 is even",
+   "from": "skill map",
+   "game": "laundry-day-odd-or-even",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "This is the first time numbers are sorted by pairs.",
+   "examples": [
+    {
+     "problem": "Is 13 odd or even? Pair up 13 counters to check.",
+     "child": "even",
+     "answer": "Odd, one is left over",
+     "check": ""
+    },
+    {
+     "problem": "Is 19 an odd number or an even number?",
+     "child": "It is even",
+     "answer": "odd",
+     "check": ""
+    },
+    {
+     "problem": "Write odd or even: 17",
+     "child": "even because it is big",
+     "answer": "odd",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "looks_at_the_number_of_pairs",
+   "about": "Is one left over? That decides odd or even",
+   "belief": "Looks at how many pairs there are: 14 makes 7 pairs, 7 is odd, so 14 is odd. And 9 makes 4 pairs, so 9 is even",
+   "from": "picked by hand",
+   "newWorld": "The Great Soup Race",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "This is the first time numbers are sorted by pairs.",
+   "examples": [
+    {
+     "problem": "Is 14 odd or even? Pair up 14 counters to check.",
+     "child": "odd, it makes 7 pairs",
+     "answer": "Even",
+     "check": ""
+    },
+    {
+     "problem": "Circle all the odd numbers: 6, 9, 11, 16",
+     "child": "6, 11",
+     "answer": "9, 11",
+     "check": ""
+    },
+    {
+     "problem": "Is 6 odd or even?",
+     "child": "odd because there are 3 pairs",
+     "answer": "Even",
+     "check": ""
+    },
+    {
+     "problem": "Which numbers are even? 5, 8, 10, 15",
+     "child": "5 and 8",
+     "answer": "8, 10",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.OA.C.3-2": [
+  {
+   "id": "writes_unequal_addends",
+   "about": "Two equal numbers: the same one twice",
+   "belief": "Finds two numbers that make 14 but not the same ones: 8 + 6",
+   "from": "skill map",
+   "game": "laundry-day-two-twins",
+   "seenIn": "answer",
+   "comesFrom": "2.OA.C.3-1",
+   "comesFromWhy": "In an even number everything has a partner, so it splits into two equal parts.",
+   "examples": [
+    {
+     "problem": "Write 14 as the sum of two equal numbers.",
+     "child": "8 + 6",
+     "answer": "7 + 7",
+     "check": ""
+    },
+    {
+     "problem": "Write 10 as two equal addends.",
+     "child": "4+6",
+     "answer": "5 + 5",
+     "check": ""
+    },
+    {
+     "problem": "12 = __ + __ Use the same number in both spots.",
+     "child": "10 + 2",
+     "answer": "6 + 6",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "writes_the_number_twice",
+   "about": "The two equal parts together make the number",
+   "belief": "Writes the number itself two times: 14 = 14 + 14",
+   "from": "picked by hand",
+   "newWorld": "The Great Soup Race",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.D.7-1",
+   "comesFromWhy": "14 = 14 + 14 can not be true when = means the same amount on both sides.",
+   "examples": [
+    {
+     "problem": "Write 14 as the sum of two equal numbers.",
+     "child": "14 + 14",
+     "answer": "7 + 7",
+     "check": ""
+    },
+    {
+     "problem": "Write 10 as two equal addends.",
+     "child": "10+10",
+     "answer": "5 + 5",
+     "check": ""
+    },
+    {
+     "problem": "Show that 18 is even: write it as a double.",
+     "child": "18 + 18 = 18",
+     "answer": "9 + 9",
+     "check": ""
+    },
+    {
+     "problem": "16 = __ + __ Use the same number in both spots.",
+     "child": "16 + 16",
+     "answer": "8 + 8",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

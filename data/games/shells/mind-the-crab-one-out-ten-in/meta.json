@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NBT.A.2-2",
+  "title": "Mind the Crab: One Out, Ten In",
+  "emoji": "🦀",
+  "premise": "Elephants, sheep and chicks nap in a hammock. A crab waits under it. Only fair swaps keep it up!",
+  "idea": "604 friends nap in one long hammock: elephants weigh 100, sheep 10, chicks 1. 278 of them want to swim, but there are no sheep and only 4 chicks. The child pulls ten sheep in and flings one elephant out, then ten chicks in and one sheep out, so 9 sheep stay and the hammock hangs as high as before. Whoever takes the ten chicks and forgets to send the sheep out has 10 too many: the hammock sags into the claws of the crab and everybody jumps.",
+  "author": "Claude (shell)",
+  "shell": "mindthecrab",
+  "mistake": "trade_not_paid"
+}

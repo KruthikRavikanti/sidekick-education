@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.5-2",
+  "title": "Cold Feet: Chop the Floor",
+  "emoji": "🥋",
+  "premise": "Giant waffles, half waffles, what a mess! Chop them and glue them until all are the same.",
+  "idea": "The kitchen floor is covered with waffles of different sizes, and Cedric the centipede needs a new one made of small ones only. The child chops the giant waffles with a swipe and glues half ones over the crack until every piece is one square unit, then pulls just as many out of the oven. Counting a giant as one leaves him with his feet on the ice, counting halves as whole ones leaves waffles on his head.",
+  "mistake": "pieces_of_any_size_count",
+  "author": "Claude (shell)",
+  "shell": "coldfeet"
+}

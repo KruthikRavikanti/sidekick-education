@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.5-1",
+  "title": "Cold Feet: Churro or Waffle",
+  "emoji": "🧇",
+  "premise": "Cedric has 40 bare feet, and the floor is ice cold! Bake him a warm waffle floor.",
+  "idea": "Cedric the centipede orders a warm floor of 6 square units. The child pulls one lump of dough: straight along it becomes a churro that is 6 units long, slanted it becomes a waffle rug with squares. On a churro all his feet hang over the edge into the cold, because a line covers nothing. Look-alike orders in plain units, like a leash for his snail, really need the line. Later the child measures a cold spot or Cedric himself with churros or waffles.",
+  "mistake": "square_unit_same_as_unit",
+  "author": "Claude (shell)",
+  "shell": "coldfeet"
+}

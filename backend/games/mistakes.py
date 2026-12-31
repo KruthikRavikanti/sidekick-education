@@ -378,7 +378,7 @@ def _load_more():
 
 
 def _right(kid, answer):
-    kid, answer = (str(side or '').translate(str.maketrans('−–÷*', '--/×')).strip() for side in (kid, answer))
+    kid, answer = (re.sub(r'[⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '^' + m[0].translate(str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')), str(side or '')).translate(str.maketrans('−–÷*', '--/×')).strip() for side in (kid, answer))
     if not answer or not re.search(r'\w', kid + answer):
         return bool(answer) and kid == answer
     kid, answer = (re.sub(r'^[a-z]\s*=\s*(?=[-\d.])', '', side) for side in (kid, answer))   # "x = 5" is 5

@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.D.10-1",
+  "title": "Wobble Wash: Hats On, Whoosh!",
+  "emoji": "🎩",
+  "premise": "The tube men show how many animals were washed. Hang their hats where the heads will come!",
+  "idea": "At a car wash for muddy animals the bar graph is a row of wobbly tube men. Every washed animal is one puff of air, and one puff is one line. The men still lie flat: the child slides a hat up each rope to where the head will come, then whoosh. Whoever gives a line only to the numbers in the list puts 3, 5 and 8 on lines 1, 2 and 3, and the man of 8 puffs shoots right through and wears his hat as a skirt.",
+  "author": "Claude (shell)",
+  "shell": "wobblewash",
+  "mistake": "scale_skips_numbers"
+}

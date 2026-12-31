@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NBT.A.2-1",
+  "title": "Mind the Crab: No Extra Elephant",
+  "emoji": "🐘",
+  "premise": "A boat full of friends wants to nap in the hammock too. Swap ten for one, but only when there are ten!",
+  "idea": "245 friends nap in a long hammock and a boat brings 128 more. Elephants weigh 100, sheep 10, chicks 1, and at most 9 of a kind fit side by side. The child pulls the boat in, looks at every place and swaps only where there are ten: ten chicks fly out, one sheep comes in. Seven sheep are not ten, so no elephant comes. Whoever carries a 1 every time pulls an elephant in for nothing: the hammock sags right into the claws of the crab.",
+  "author": "Claude (shell)",
+  "shell": "mindthecrab",
+  "mistake": "carries_every_time"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.OA.C.3-2",
+  "title": "The Great Soup Race: Left and Right",
+  "emoji": "🥄",
+  "premise": "Every rower needs a spoon, as many left as right. A free spoon goes to an onion, and onions cry!",
+  "idea": "A crew of 10 rows a cucumber boat through a giant bowl of soup. The child drops the rowers in one by one, left, right, left, right, so both sides grow together and the two equal halves are made by hand. Then every rower needs a spoon, and the sign says 10 = 5 + 5. In other rounds the spoons go first and the crew follows, more rowers hop onto a boat that is half full, or the spoons lie there and the crew has to be called. Whoever writes the number itself two times, 14 + 14, puts out 28 spoons for 14 rowers: 14 onions take the free ones, and they cry the boat full, glug.",
+  "author": "Claude (shell)",
+  "shell": "souprace",
+  "mistake": "writes_the_number_twice"
+}

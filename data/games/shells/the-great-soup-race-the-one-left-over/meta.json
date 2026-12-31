@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.OA.C.3-1",
+  "title": "The Great Soup Race: The One Left Over",
+  "emoji": "🥁",
+  "premise": "Boats race through a giant bowl of soup. In an odd crew one rower is left over and plays the drum!",
+  "idea": "Vegetables row cucumber boats through a giant bowl of soup, two by two, one on the left and one on the right. In an odd crew one has no partner and plays the drum. The child pulls a drum onto every odd boat and the race starts. 14 makes 7 pairs, and a child who thinks 7 is odd, so 14 is odd too, puts a drum there: nobody is free to play it, and plop, it rolls into the soup. The crew of 9 with no drum has one rower more on one side and turns in circles.",
+  "author": "Claude (shell)",
+  "shell": "souprace",
+  "mistake": "looks_at_the_number_of_pairs"
+}

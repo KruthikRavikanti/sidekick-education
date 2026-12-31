@@ -1,0 +1,138 @@
+{
+ "3.NBT.A.2-1": [
+  {
+   "id": "leaves_out_the_new_ten",
+   "about": "The new ten counts too",
+   "belief": "Writes the 4 of 14 and leaves out the new ten, and the new hundred: 376 + 458 is 724",
+   "from": "skill map",
+   "game": "dwarf-mine-full-crates",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.7-1",
+   "comesFromWhy": "Ten ones have to become one ten before places are added up.",
+   "examples": [
+    {
+     "problem": "376 + 458 = ?",
+     "child": "724",
+     "answer": "834",
+     "check": ""
+    },
+    {
+     "problem": "Add: 538 + 197",
+     "child": "625",
+     "answer": "735",
+     "check": ""
+    },
+    {
+     "problem": "A school has 245 girls and 128 boys. How many children is that in all?",
+     "child": "363",
+     "answer": "373",
+     "check": "245 + 128 = 373"
+    }
+   ]
+  },
+  {
+   "id": "carries_every_time",
+   "about": "Carry only when a place has ten",
+   "belief": "Carries a 1 into the next place every time, also when a place has fewer than ten: 245 + 128 is 473",
+   "from": "skill map, Eedi 20168",
+   "newWorld": "Mind the Crab",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.7-1",
+   "comesFromWhy": "A new hundred is ten tens put together, so there must be ten.",
+   "examples": [
+    {
+     "problem": "245 + 128 = ?",
+     "child": "473",
+     "answer": "373",
+     "check": ""
+    },
+    {
+     "problem": "Add 264 and 183. 264 + 183 =",
+     "child": "457",
+     "answer": "447",
+     "check": ""
+    },
+    {
+     "problem": "The bakery sold 356 rolls on Monday and 237 rolls on Tuesday. How many rolls altogether?",
+     "child": "693",
+     "answer": "593",
+     "check": "356 + 237 = 593"
+    },
+    {
+     "problem": "Find the sum. 572 + 264",
+     "child": "846",
+     "answer": "836",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "3.NBT.A.2-2": [
+  {
+   "id": "takes_smaller_from_larger",
+   "about": "Not enough ones? Open a ten first",
+   "belief": "Takes the smaller digit from the larger one in every place: 604 − 278 is 474",
+   "from": "skill map",
+   "game": "oven-heat-how-much-hotter",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.7-2",
+   "comesFromWhy": "When a place has too few, a ten or a hundred has to be opened.",
+   "examples": [
+    {
+     "problem": "604 - 278 = ?",
+     "child": "474",
+     "answer": "326",
+     "check": ""
+    },
+    {
+     "problem": "500 - 163",
+     "child": "463",
+     "answer": "337",
+     "check": ""
+    },
+    {
+     "problem": "There were 432 seats and 175 are taken. How many are free?",
+     "child": "343",
+     "answer": "257",
+     "check": "432 - 175 = 257"
+    }
+   ]
+  },
+  {
+   "id": "trade_not_paid",
+   "about": "Ten ones in, one ten out",
+   "belief": "Takes ten ones but does not cross out the ten they came from. After a 0 the tens stay 10 and do not become 9: 604 − 278 is 336",
+   "from": "picked by hand",
+   "newWorld": "Mind the Crab",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.7-2",
+   "comesFromWhy": "Opening a ten is a swap: the number stays the same, so one ten has to go.",
+   "examples": [
+    {
+     "problem": "604 - 278 = ?",
+     "child": "336",
+     "answer": "326",
+     "check": ""
+    },
+    {
+     "problem": "500 - 163 = ?",
+     "child": "347",
+     "answer": "337",
+     "check": ""
+    },
+    {
+     "problem": "Subtract 175 from 432.",
+     "child": "267",
+     "answer": "257",
+     "check": "432 - 175 = 257"
+    },
+    {
+     "problem": "A book has 703 pages. Omar has read 348 of them. How many pages does he still have to read?",
+     "child": "365",
+     "answer": "355",
+     "check": "703 - 348 = 355"
+    }
+   ]
+  }
+ ]
+}
