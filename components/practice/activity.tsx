@@ -125,6 +125,8 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
       const next = await api<PracticePuzzle>(`/api/practice/kid/tests/${encodeURIComponent(id)}/answers`, {
         method: "POST",
         body: notLearned ? { position, notLearned: true } : { position, answer },
+        // A connection that hangs is no answer. The child gets the button back, and the same answer sent twice counts once.
+        signal: AbortSignal.timeout(20_000),
       });
       try {
         window.localStorage.removeItem(kept(id, position));

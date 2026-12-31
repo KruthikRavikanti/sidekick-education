@@ -9,7 +9,8 @@ import signal
 from dotenv import load_dotenv
 
 from backend.accounts.security import SecurityContext
-from backend import processing
+from backend import log, processing
+from backend.log import note
 
 
 async def serve(security, *, once=False):
@@ -29,7 +30,7 @@ async def serve(security, *, once=False):
             # Never log exception text: providers and documents are untrusted.
             if once:
                 raise RuntimeError('Processing worker could not check its queue.') from None
-            print('Processing worker could not check its queue; retrying.', flush=True)
+            note('Processing worker could not check its queue; retrying.', 'error')
             done = False
         try:
             # Lessons keep their own small queue (one per upload). Build at most one between other jobs.
@@ -38,7 +39,7 @@ async def serve(security, *, once=False):
                 from backend.lessons import jobs as lesson_jobs
                 done = bool(await lesson_jobs.drain(security.db, security.clock, limit=1)) or done
         except Exception:
-            print('Processing worker could not check the lesson queue; retrying.', flush=True)
+            note('Processing worker could not check the lesson queue; retrying.', 'error')
         if once:
             return
         if not done:

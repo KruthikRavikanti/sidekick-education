@@ -278,7 +278,7 @@ def history(security, kid_id, active):
     """A parent's list of the lessons made for one child, newest first, and how each was watched.
 
     A watch is kept only when the child reaches the end of the lesson. `firstTry` counts the child's turns, in their
-    latest watch, that they got on the first try."""
+    latest watch, that they got on the first try, and `hints` how often they asked for one."""
     settings = LessonSettings.from_env()
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
@@ -296,7 +296,8 @@ def history(security, kid_id, active):
                             fromRightAnswer=bool((script.get('source') or {}).get('right')), fromUnanswered=bool((script.get('source') or {}).get('open')),
                             watched=len(views), lastWatchedAt=last['created_at'] if last else None,
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
-                            turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0)))
+                            turns=len(turns), firstTry=sum(1 for turn in turns if int(turn.get('tries') or 0) == 0),
+                            hints=sum(int(turn.get('hints') or 0) for turn in turns)))
         return dict(enabled=settings.enabled, lessons=out, today=_today(conn, kid_id, active.account_id, security.clock.now(), settings))
 
 

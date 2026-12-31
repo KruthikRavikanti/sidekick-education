@@ -430,6 +430,11 @@ def test_every_piece_takes_a_childs_taps_with_something_picked_before(tmp_path):
     assert out['off'] == [] and out['errors'] == [] and out['tried']['groups'] >= 16
 
 
+def test_a_card_over_the_board_goes_away_with_the_next_tap_and_a_double_tap_is_one_hint(tmp_path):
+    html, _ = frame.build_document(checked(), assemble.bundle())
+    assert in_browser('lesson_panels.mjs', open_page(html, tmp_path / 'panels.html')) == []
+
+
 def test_every_press_of_hint_does_something_and_a_turn_can_start_over(tmp_path):
     # The real player, pressed the way a stuck child presses it. SIDEKICK_LESSONS_VERIFY_ALL=1 plays every shipped lesson.
     few = ['area-inside', 'clock-fives', 'main-idea', 'verb-match']

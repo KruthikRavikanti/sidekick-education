@@ -66,7 +66,8 @@ type Action =
 
 // Plays the open game from start to finish with real taps and drags on the page, the way a child would.
 // The kit says where the pieces are; nothing reaches into the game to mark it solved.
-async function playToTheEnd(page: Page) {
+/** Plays every round. With `leave`, the child stops at the moment of the last win, without tapping Finish. */
+async function playToTheEnd(page: Page, { leave = false } = {}) {
   const element = page.locator("iframe.game-frame");
   await expect(element).toBeVisible();
   // The frame is locked: scripts only, no same-origin access, no forms, no popups.
@@ -173,6 +174,7 @@ async function playToTheEnd(page: Page) {
         game.evaluate(() => (window as unknown as { __SK: { state: () => { solved: boolean } } }).__SK.state().solved),
       )
       .toBe(true);
+    if (leave && index === rounds.length - 1) break;
     await tap("sk-check");
   }
   return rounds.length;
@@ -308,7 +310,8 @@ for (const size of [{ width: 390, height: 844 }, { width: 1366, height: 768 }])
     await card.getByRole("button", { name: "Play", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
     const runId = new URL(page.url()).pathname.split("/").pop()!;
-    await playToTheEnd(page);
+    // On the phone the child leaves as soon as the last round is won. It counts all the same.
+    await playToTheEnd(page, { leave: size.width === 390 });
     await expect
       .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
       .toBe("completed");

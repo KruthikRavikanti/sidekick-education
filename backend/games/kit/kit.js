@@ -684,6 +684,8 @@
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
     }
+    // The reason can be below the edge of a small screen. The page brings it up, once it has been laid out.
+    var back = this.back; requestAnimationFrame(function () { requestAnimationFrame(function () { var box = back.getBoundingClientRect(); if (box.height) post('look', { bottom: Math.ceil(box.bottom) }); }); });
     // the world's turn to react to a check that did not win
     if (typeof round.onMiss === 'function') { try { round.onMiss(stage, this.sk, { attempts: record.attempts, mistake: tag }); } catch (error) { this.fail(error); } }
   };
@@ -696,6 +698,8 @@
     this.stage.burst(50, this.stage.H / 2, ['⭐', '✨', '🎉']);
     this.event('solved', { index: this.index, attempts: record.attempts, hints: record.hints });
     if (typeof round.onWin === 'function') { try { round.onWin(this.stage, this.sk); } catch (error) { this.fail(error); } }
+    // The win counts from this moment, also for a child who leaves without pressing Finish. The app keeps the first result it gets.
+    if (last && !this.failed) post('finish', { result: this.result() });
   };
   Game.prototype.hint = function () {
     if (this.teaching) { this.teaching.end(); return; }

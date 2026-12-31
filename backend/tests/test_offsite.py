@@ -134,7 +134,7 @@ def test_a_night_that_goes_wrong_is_tried_again_and_logged_without_its_text(secu
                 break
         task.cancel()
     asyncio.run(a_while())
-    log = capsys.readouterr().out
+    log = ''.join(capsys.readouterr())
     assert len(storage.names()) == 1 and 'backup failed error=OSError' in log and 'backup made=families/' in log and 'secret-text' not in log
 
 

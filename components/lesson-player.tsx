@@ -189,6 +189,7 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
               key={attempt}
               src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
               title={lesson.title}
+              what="lesson"
               kit={lesson.frameVersion}
               token={lesson.messageToken}
               onMessage={(message) => void onMessage(message)}

@@ -314,6 +314,7 @@ function burst() {
 }
 function flySticker() { const a = $('sticker').getBoundingClientRect(), b = $('book').getBoundingClientRect(), s = S.scale || 1; $('sticker').style.setProperty('--fx', Math.round(((b.left + b.width / 2) - (a.left + a.width / 2)) / s) + 'px'); $('sticker').style.setProperty('--fy', Math.round(((b.top + b.height / 2) - (a.top + a.height / 2)) / s) + 'px'); }
 function resetBoard() {
+  openPanel('');
   Object.keys(INST).forEach((id) => INST[id].el.remove()); INST = {};
   $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false); tg($('scene'), 'slipbig', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
@@ -439,7 +440,7 @@ const HELP_AFTER = 3, HELP_WAIT = 60000;
 function mustAnswer(t) { return t.type !== 'choose' || !!t.must; }   // a think-first question moves on with any answer
 function offerHelp(t) {
   const c = $('card'); if (S.turn !== t || !mustAnswer(t) || t._shown || c.querySelector('.showme')) return;
-  const b = btn('hint showme', 'Show me', () => { showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
+  const b = btn('hint showme', 'Show me', () => { if (!tappedTwice(t)) showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
   const q = c.querySelector('.q'); if (q && !q.classList.contains('sr') && (q.clientWidth < 104 || c.scrollWidth > c.clientWidth + 4)) c.classList.add('tight');
   fitSort();
 }
@@ -499,8 +500,11 @@ function doOne(t) {
   if (t.type === 'number' && !t.tiles) { t._typed = String(t.right).charAt(0); $('typed').textContent = t._typed; sfx.pop(); return 'half'; }
   fade(wrongs(t).slice(1)); return 'less';
 }
+/* Children tap twice. The second of two quick taps is not another wish for help, or it would show the answer. */
+const TWICE_MS = 800;
+function tappedTwice(t) { const now = performance.now(), twice = !FAST && now - (t._helpedAt || -TWICE_MS) < TWICE_MS; if (!twice) t._helpedAt = now; return twice; }
 function moreHelp(t) {
-  if (S.turn !== t || t._shown) return; S.touched = true;
+  if (S.turn !== t || t._shown || tappedTwice(t)) return; S.touched = true; t._hints = (t._hints || 0) + 1;
   if (!mustAnswer(t)) return sayExtra(t.hint);
   t._help = (t._help || 0) + 1;
   if (t._help === 1) { const did = pointOut(t); if (t.hint && S.L.clips[t.hint]) sayExtra(t.hint); else if (did) tell(HELP_SAYS[did]); }
@@ -522,7 +526,7 @@ function again(t) { if (t.type !== 'order') return; t._seq = []; onCard('.ntile'
 /* The board as it is when a turn begins, so the turn can start over: every piece, whatever the child did to it. */
 function keepStart(t) { t._start = {}; Object.keys(INST).forEach((id) => { t._start[id] = JSON.stringify(INST[id].s); }); }
 function startOver() {
-  const t = S.turn; if (!t || t._shown || !t._start) return; S.touched = true; stopTalking();
+  const t = S.turn; if (!t || t._shown || !t._start) return; openPanel(''); S.touched = true; stopTalking();
   t._mark = null; t._help = 0; t._typed = '';
   Object.keys(t._start).forEach((id) => { const i = INST[id]; if (i) { i.s = JSON.parse(t._start[id]); drawInst(i); } });
   beginTap(t); cardShow(t); layout(); sfx.back(); if (S.prompt && S.L.clips[S.prompt]) sayExtra(S.prompt); else tell(HELP_SAYS.over);   // the question is said again too
@@ -644,7 +648,7 @@ function applyRight(t) {
 function ask(t, tk) {
   if (tk !== S.token) return Promise.reject(CANCEL);
   return new Promise((res, rej) => {
-    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = t._empty = 0; t._typed = ''; t._shown = false; t._help = 0; t._mark = null; keepStart(t); beginTap(t);
+    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = t._empty = 0; t._typed = ''; t._shown = false; t._help = t._hints = 0; t._helpedAt = undefined; t._mark = null; keepStart(t); beginTap(t);
     S.resolve = (v) => { S.turn = null; S.resolve = S.reject = null; cardHide(); res(v); };
     S.reject = rej; cardShow(t);
     if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) { sayExtra('idle'); const h = $('card').querySelector('.hint'); if (h) h.classList.add('call'); } }, 11000);
@@ -654,7 +658,8 @@ function ask(t, tk) {
 }
 async function doTurn(t, x) {
   const v = await x.ask(t);
-  S.log.push({ type: t.type, tries: t._shown ? Math.max(1, t._tries) : t._tries || 0 }); S.helped = !!t._shown;   // the last turn decides what the end card says
+  const missed = t.type === 'choose' && t.right !== undefined && t.right !== null && String(v) !== String(t.right);   // an opening question goes on whatever is picked
+  S.log.push({ type: t.type, tries: t._shown || missed ? Math.max(1, t._tries || 0) : t._tries || 0, hints: Math.min(t._hints || 0, 200) }); S.helped = !!t._shown;   // the last turn decides what the end card says
   act(t.then);
   await x.wait(450);
   const reply = t.type === 'choose' && t.reply && t.reply[v] ? t.reply[v] : t.after;
@@ -724,8 +729,13 @@ $('snd').addEventListener('click', () => { setMuted($('snd').getAttribute('aria-
 $('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); try { audio.playbackRate = rate(); } catch (e) {} });
 $('skipintro').addEventListener('click', skipIntro);
 $('over').addEventListener('click', startOver);
-$('chip').addEventListener('click', () => { const open = $('which').hidden; $('which').hidden = !open; $('bookpanel').hidden = true; $('chip').setAttribute('aria-expanded', open); });
-$('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('which').hidden = true; $('book').setAttribute('aria-expanded', open); });
+/* The two cards over the board: the problem this is about, and the Trick book. One at a time, and a tap anywhere else puts it
+   away. That tap still does what it was for, so nothing is stopped here. */
+const PANELS = { chip: 'which', book: 'bookpanel' };
+function openPanel(button) { Object.keys(PANELS).forEach((b) => { const on = b === button; $(PANELS[b]).hidden = !on; $(b).setAttribute('aria-expanded', on); }); }
+Object.keys(PANELS).forEach((b) => $(b).addEventListener('click', () => openPanel($(PANELS[b]).hidden ? b : '')));
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest || !e.target.closest('#which,#bookpanel,#chip,#book')) openPanel(''); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const b = Object.keys(PANELS).filter((k) => !$(PANELS[k]).hidden)[0]; if (b) { openPanel(''); $(b).focus(); } });
 let uiLast = performance.now();
 function ui(now) {
   const dt = Math.min(.1, (now - uiLast) / 1000); uiLast = now;

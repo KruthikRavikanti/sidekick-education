@@ -21,12 +21,16 @@ function day(value: number) {
 /** How the child watched a lesson, in a line for the parent. A watch is kept only when the child reaches the end. */
 export function watchedLine(item: LessonHistoryItem) {
   if (!item.watched) return "Not watched to the end yet";
+  // What really happened, with no blame: parts that were skipped, or help that was asked for, are not "every turn".
+  if (!item.fromStart) return ["Did the last part", item.minutesWatched && `about ${item.minutesWatched} min`].filter(Boolean).join(" · ");
   const parts = [item.watched === 1 ? "Watched to the end" : `Watched to the end ${item.watched} times`];
   if (item.turns)
     parts.push(
-      item.firstTry === item.turns
-        ? `every turn on the first try`
-        : `${item.firstTry} of ${item.turns} ${item.turns === 1 ? "turn" : "turns"} on the first try`,
+      item.firstTry < item.turns
+        ? `${item.firstTry} of ${item.turns} ${item.turns === 1 ? "turn" : "turns"} on the first try`
+        : item.hints
+          ? `with ${item.hints === 1 ? "a hint" : "a few hints"}`
+          : "every turn on the first try",
     );
   if (item.minutesWatched) parts.push(`about ${item.minutesWatched} min`);
   return parts.join(" · ");

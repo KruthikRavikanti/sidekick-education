@@ -47,6 +47,7 @@ export type LessonHistoryItem = LessonCard & {
   minutesWatched: number;
   turns: number;
   firstTry: number;
+  hints: number;
 };
 // How many new lessons the family has left today. `tomorrow`: one of this child's is kept for the next day.
 export type LessonsToday = { limit: number; made: number; left: number; tomorrow: boolean };

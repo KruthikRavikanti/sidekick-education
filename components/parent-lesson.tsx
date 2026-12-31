@@ -70,6 +70,7 @@ function ParentLessonContent({ kidId, lessonId }: { kidId: string; lessonId: str
                 key={attempt}
                 src={`${base}/frame`}
                 title={lesson.title}
+                what="lesson"
                 kit={lesson.frameVersion}
                 onMessage={() => undefined}
                 onStopped={() => setStopped(true)}

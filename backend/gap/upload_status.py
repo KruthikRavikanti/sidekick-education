@@ -12,6 +12,9 @@ OURS = 'Something went wrong on our end. Your page is fine. You can tap Try agai
 OURS_CHECKING = 'We read this page, but something went wrong on our end while we checked the answers. You can tap Try again now, or come back to it later.'
 OURS_RETRYING = 'Something went wrong on our end. We’re trying again by ourselves, so you don’t need to do anything.'
 
+# These stop a page because of us or of a service we use, never because of the family's file.
+OURS_TO_FIX = {'processing_failed', 'provider_unavailable', 'provider_timeout', 'configuration_error'}
+
 # Another try reads the very same file, so for these it would only end the same way.
 NEEDS_NEW_FILE = {
     'unreadable_page': PAGE, 'no_questions': PAGE,

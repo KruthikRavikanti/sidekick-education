@@ -7,19 +7,19 @@ import os
 import re
 import secrets
 import sqlite3
-import sys
 from typing import Callable
 
 from starlette.concurrency import run_in_threadpool
 
 from backend.accounts.security import AccountError
+from backend.log import note
 from backend.models import Extraction, ExtractionResponse
 from backend.provider import ExtractionError, model_for
 from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
 from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
-from .upload_status import upload_status
+from .upload_status import OURS_TO_FIX, upload_status
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -54,12 +54,6 @@ def _audit(security, task, reference, outcome, *, confidence=None, revision="", 
     from .service import audit_model
     # The explanation is deliberately a fixed operational label, not copied model text.
     audit_model(security, task, reference, outcome, model=model, prompt_version=PROMPT_VERSION, catalog_revision=revision, confidence=confidence, explanation="Structured decision validated; worksheet content omitted from audit.",kid_id=kid_id)
-
-
-def _log(line):
-    """One short line for the server log: labels and numbers only, never anything from a page. It goes to stderr
-    because scripts that run this code print their result on stdout and read it back."""
-    print(line, file=sys.stderr, flush=True)
 
 
 def fingerprint(problem, context):
@@ -362,7 +356,8 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
                 safe_code = exc.code if isinstance(exc,(ExtractionError,AccountError)) else "processing_failed"
                 connection.execute("UPDATE homework_uploads SET state='failed',error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=? AND lease_token=?", (safe_code,security.clock.now(),upload_id,lease))
                 # Why an upload paused, as labels only: without this line the reason exists nowhere outside the database.
-                _log(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"))
+                note(f"upload paused code={safe_code} during={'checking' if exists['extraction_json'] else 'reading'}" + ("" if isinstance(exc,(ExtractionError,AccountError)) else f" error={type(exc).__name__}"),
+                     "error" if safe_code in OURS_TO_FIX else "info")
         if not exists:
             cleanup_references(security,references)
         if isinstance(exc,AccountError) or not isinstance(exc,Exception) or (raise_extraction_errors and (not exists or not exists["extraction_json"])):
@@ -701,7 +696,7 @@ async def _analyze_problem(security,kid_id,upload_id,lease,stored,subject,grade,
         grading = await grade_content(safe_problem,safe_context,subject,adapter,picture=(lambda: picture(stored["page_number"])) if picture else None)
         _save_decision(security,kid_id,upload_id,lease,stored["id"],"grading_json",grading,expected_session)
         # How each answer's verdict was reached, as labels only, so "why was this not checked" can be answered from the log.
-        _log(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
+        note(f"answer check page={stored['page_number']} order={stored['problem_order']+1} shown={grading.correctness} how={getattr(grading,'_why','') or 'no_reading exact='+grading.correctness}")
         _audit(security,"homework_grade",stored["id"],grading.correctness,confidence=grading.confidence,model=getattr(adapter,"model","") if grading.source == "model" else "deterministic",kid_id=kid_id)
     candidates = retrieve_candidates(security,subject,grade,problem,topic)
     revision = candidates[0].get("revision","") if candidates else ""

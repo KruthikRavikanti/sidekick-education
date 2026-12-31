@@ -24,6 +24,7 @@ import tempfile
 import time
 
 from . import maintenance
+from .log import note
 
 SETTINGS = ('BUCKET', 'ENDPOINT', 'REGION', 'ACCESS_KEY_ID', 'SECRET_ACCESS_KEY')
 NAME = re.compile(r'families/(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})Z\.tar\.gz')
@@ -176,7 +177,7 @@ async def nightly(security, storage):
         try:
             await asyncio.to_thread(look, security, storage)
         except Exception as error:   # the next look may work. Its text is never logged
-            print(f'backup failed error={type(error).__name__}', flush=True)
+            note(f'backup failed error={type(error).__name__}', 'error')
 
 
 def is_late(now):
