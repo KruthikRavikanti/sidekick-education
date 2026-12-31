@@ -125,7 +125,7 @@
       draw: function () {
         if (X.step() < 2) { V.set(''); F.set(''); return; } var s = '', t = after(e, d.seq), items = layout(e, t.seg, bagW), show = out || X.won(), ok = t.v === r.ans, worn = d.seq.map(function (i) { return KIT[r.n < 3 ? [0, 2][r.right.indexOf(i)] : r.right.indexOf(i)]; }), fin = done();
         s += crowd(2 + X.index * 2, 84, show && !(ok && d.n === r.ans)) + rope;
-        items.forEach(function (q) { if (q.kind === 'n') { var g = t.seg[q.id], one = g.a < g.b; s += tag(X.won() ? 84 : q.x, LY, q.w, X.won() ? r.ans : fin ? '?' : g.v, one ? '#ffe9a8' : ''); } else if (q.kind !== 'op') s += K.txt(q.x, LY + 9, q.kind, 11, RED); });
+        items.forEach(function (q) { if (q.kind === 'n') { var g = t.seg[q.id], one = g.a < g.b; s += tag(show ? 84 : q.x, LY, q.w, show ? d.n : fin ? '?' : g.v, one ? '#ffe9a8' : ''); } else if (q.kind !== 'op') s += K.txt(q.x, LY + 9, q.kind, 11, RED); });
         e.ops.forEach(function (op, i) { var q = items.filter(function (z) { return z.kind === 'op' && z.id === i; })[0], sp = st.sprites['op' + i]; if (!q || show) { sp.hide(); return; } if (Math.abs(sp.x - q.x) > 0.05) sp.moveTo(q.x, LY + 6.500, { jump: true }); if (X.started()) sp.show(); });
         s += bruno(50, show ? 97 : 92, 0.920, show ? worn : [], show && !(ok && d.n === r.ans) ? 'wow' : 'happy', show ? 'class="k-pop"' : 'class="k-bob"'); V.set(s);
         // the screen stands in front of him. When it falls it lies on the floor
