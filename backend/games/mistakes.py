@@ -25,6 +25,7 @@ from math import lcm
 from pathlib import Path
 
 from backend.lessons.engine import intake
+from backend.lessons.engine.checks import check_fact
 
 FILE = Path(__file__).with_name('mistakes.json')
 MORE = Path(__file__).with_name('mistake_tags')   # one file for each newer world: <shell>.json with its tags, <shell>.py with the rules they need
@@ -43,6 +44,12 @@ def tags():
     return found
 
 
+def _num(text):
+    """intake.num, with -1 1/2 as minus one and a half."""
+    match = re.fullmatch(r'\s*[-−]\s*(\d+\s+\d+/\d+)\s*', str(text)); value = intake.num(match[1] if match else text)
+    return -value if match and value is not None else value
+
+
 class Work:
     """One missed problem, read into numbers."""
 
@@ -55,8 +62,9 @@ class Work:
         self.fractions = [(int(a), int(b)) for a, b in re.findall(r'(?<![\d.])(\d+)/(\d+)', self.text) if int(b)]
         self.mixed = [(int(w), int(a), int(b)) for w, a, b in re.findall(r'(\d+) (\d+)/(\d+)', self.text) if int(b)]
         found = re.findall(_AMOUNT, self.kid)
-        self.k = intake.num(self.kid) if intake.num(self.kid) is not None else intake.num(found[0]) if len(found) == 1 else None
-        self.right = intake.num(self.answer)
+        below = len(found) == 1 and re.search(r'(?:^|[=\s])- ?' + re.escape(found[0]), self.kid)   # "x = -3" is -3
+        self.k = _num(self.kid) if _num(self.kid) is not None else _num(('-' if below else '') + found[0]) if len(found) == 1 else None
+        self.right = _num(self.answer)
         self.words = self.kid.casefold()
         self.no, self.yes = bool(_NO.search(self.words)), bool(_YES.search(self.words)) and not _NO.search(self.words)
         self.more, self.less = bool(_MORE.search(self.words)), bool(_LESS.search(self.words))
@@ -376,7 +384,10 @@ def _right(kid, answer):
     turned = [re.findall(r'[-+<>×/]', side) for side in (kid, answer)]; bare = [re.sub(r'[-+<>×/\s]', '', side) for side in (kid, answer)]
     if bare[0] == bare[1] and len(turned[0]) == len(turned[1]) and turned[0] != turned[1]:   # 0.4 > 0.478 is not 0.4 < 0.478, and -6x - 8 is not -6x + 8
         return False
-    return intake.same(kid, answer)
+    inside = [bool(re.search(r'\([^()]*[-+×/][^()]*\)', side)) for side in (kid, answer)]
+    if inside[0] != inside[1] and bare[0].replace('(', '').replace(')', '') == bare[1].replace('(', '').replace(')', '') and check_fact(f'{kid} = {answer}') is not True:   # 2 × 8 + 7 is not 2 × (8 + 7)
+        return False
+    return _num(kid) == _num(answer) if None not in (_num(kid), _num(answer)) else intake.same(kid, answer)
 
 
 def spot(skill, problem, kid, answer='', check=''):
