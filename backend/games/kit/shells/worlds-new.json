@@ -2314,7 +2314,7 @@
    "ice cream van",
    "beach towel"
   ],
-  "shows": "A tower with 6 floors of 4 windows lies down as 4 rows of 6, and any two of three numbers can be multiplied first.",
+  "shows": "6 floors of 4 windows lie down as 4 rows of 6, and any two of three numbers can go first.",
   "bestFor": "turning a times fact around, and multiplying three numbers in any order",
   "notFor": "products over 98, division, adding, fractions",
   "swap": {
@@ -4052,6 +4052,134 @@
    }
   }
  },
+ "hatsoff": {
+  "name": "Hats Off",
+  "oneLine": "Five animals are five places of a number: push up each castle door so all their hats fit under it.",
+  "actions": [
+   "slide",
+   "aim",
+   "swap"
+  ],
+  "models": [
+   "place-value",
+   "counters",
+   "equation"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "place-value"
+  ],
+  "numbers": [
+   "large",
+   "to-1000"
+  ],
+  "places": [
+   "castle-magic",
+   "fair-circus"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "mouse",
+   "cat",
+   "pig",
+   "bear",
+   "elephant",
+   "goat",
+   "pigeon"
+  ],
+  "things": [
+   "hat",
+   "castle door",
+   "board",
+   "red carpet"
+  ],
+  "shows": "Ten hats make one bigger hat next door, and a 0 that passes one on keeps nine.",
+  "bestFor": "adding and subtracting two big numbers column by column, borrowing across zeros",
+  "notFor": "numbers over 99,999, three numbers at once, decimals, sums with nothing to carry",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "plus": {
+    "does": "Push up five doors to write the sum, then hats rain down and every ten become one next door.",
+    "keys": [
+     "kind",
+     "a",
+     "b"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "place-value",
+     "equation"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "large",
+     "to-1000"
+    ]
+   },
+   "minus": {
+    "does": "Push up the doors for what is left, then big hats are opened and a goat eats its part.",
+    "keys": [
+     "kind",
+     "a",
+     "b"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "place-value",
+     "equation"
+    ],
+    "topics": [
+     "subtraction",
+     "place-value"
+    ],
+    "numbers": [
+     "large",
+     "to-1000"
+    ]
+   },
+   "lend": {
+    "does": "Only the opening: ten more for the ones, across the zeros. Set what everybody has then.",
+    "keys": [
+     "kind",
+     "a"
+    ],
+    "actions": [
+     "slide",
+     "swap"
+    ],
+    "models": [
+     "place-value",
+     "counters"
+    ],
+    "topics": [
+     "place-value",
+     "subtraction"
+    ],
+    "numbers": [
+     "large",
+     "to-1000"
+    ]
+   }
+  }
+ },
  "hattrick": {
   "name": "Hat Trick",
   "oneLine": "Barnaby the badger pulls chains of rabbits out of a row of hats, or makes a whole crowd vanish.",
@@ -4938,6 +5066,121 @@
     "numbers": [
      "fractions",
      "mixed-numbers"
+    ]
+   }
+  }
+ },
+ "longarm": {
+  "name": "The Long Arm of Lou",
+  "oneLine": "Lou never leaves his couch: build a telescope arm just long enough to fetch a snack across the map.",
+  "actions": [
+   "build",
+   "slide",
+   "measure"
+  ],
+  "models": [
+   "coordinate-grid",
+   "right-triangle",
+   "area-model"
+  ],
+  "topics": [
+   "coordinate-plane",
+   "pythagorean",
+   "negative-numbers",
+   "exponents-roots"
+  ],
+  "numbers": [
+   "to-20",
+   "negatives",
+   "roots"
+  ],
+  "places": [
+   "home",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Lou on his couch"
+  ],
+  "things": [
+   "couch",
+   "telescope arm",
+   "white glove",
+   "map",
+   "wall at 0",
+   "snack",
+   "workbench",
+   "slippers"
+  ],
+  "shows": "Steps on both sides of 0 add up, and the straight arm is one side of the square a² + b² makes.",
+  "bestFor": "the legs between two points across 0, and distances that come out whole",
+  "notFor": "distances that are not whole, coordinates over 15, midpoints, slopes",
+  "swap": {
+   "numbers": true,
+   "story": false,
+   "theme": false
+  },
+  "kinds": {
+   "bend": {
+    "does": "Pull out the two parts of an arm with an elbow, along and up, from the coordinates alone.",
+    "keys": [
+     "kind",
+     "lou",
+     "at",
+     "get",
+     "lit"
+    ],
+    "actions": [
+     "build",
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "coordinate-grid",
+     "right-triangle"
+    ],
+    "topics": [
+     "coordinate-plane",
+     "negative-numbers",
+     "pythagorean"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives"
+    ]
+   },
+   "straight": {
+    "does": "Build one straight arm between two points out of pieces of 10 and pieces of 1.",
+    "keys": [
+     "kind",
+     "lou",
+     "at",
+     "get",
+     "legs"
+    ],
+    "actions": [
+     "build",
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "coordinate-grid",
+     "right-triangle",
+     "area-model"
+    ],
+    "topics": [
+     "pythagorean",
+     "coordinate-plane",
+     "exponents-roots"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives",
+     "roots"
     ]
    }
   }
@@ -6936,6 +7179,136 @@
     ],
     "numbers": [
      "large"
+    ]
+   }
+  }
+ },
+ "randy": {
+  "name": "Randy Decides",
+  "oneLine": "A robot vacuum with googly eyes stops on random floor tiles and so decides which roommate washes the dishes.",
+  "actions": [
+   "swipe",
+   "tap-each",
+   "slide",
+   "find"
+  ],
+  "models": [
+   "chance-model",
+   "bar-graph",
+   "counters"
+  ],
+  "topics": [
+   "probability",
+   "fractions"
+  ],
+  "numbers": [
+   "fractions",
+   "to-100",
+   "to-1000"
+  ],
+  "places": [
+   "home",
+   "kitchen-food"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "robot vacuum",
+   "roommates"
+  ],
+  "things": [
+   "floor tile",
+   "stack of plates",
+   "rubber glove",
+   "chalk line",
+   "contract",
+   "magnet"
+  ],
+  "shows": "With equal tiles the chance is the wanted tiles out of all tiles, and real results wobble around it.",
+  "bestFor": "chance as wanted out of all, and comparing expected with real results",
+  "notFor": "two events in a row, dependent events, more than 18 tiles or 300 nights",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "chalk": {
+    "does": "Sweep chalk over floor tiles: circles for the top of the chance, frames for the bottom.",
+    "keys": [
+     "kind",
+     "tiles",
+     "nums",
+     "hit",
+     "want"
+    ],
+    "actions": [
+     "swipe",
+     "tap-each"
+    ],
+    "models": [
+     "chance-model",
+     "counters"
+    ],
+    "topics": [
+     "probability",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "lay": {
+    "does": "Pull a roll of tiles along the floor until the chance on the contract is true.",
+    "keys": [
+     "kind",
+     "want",
+     "mine"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "chance-model"
+    ],
+    "topics": [
+     "probability",
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "log": {
+    "does": "Pull lines to the expected numbers, then open the floor of the one result that is far off.",
+    "keys": [
+     "kind",
+     "rooms",
+     "nights",
+     "seen",
+     "odd",
+     "what",
+     "step"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "bar-graph",
+     "chance-model"
+    ],
+    "topics": [
+     "probability",
+     "statistics"
+    ],
+    "numbers": [
+     "to-100",
+     "to-1000"
     ]
    }
   }

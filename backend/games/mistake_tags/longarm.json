@@ -1,0 +1,138 @@
+{
+ "8.G.B.8-1": [
+  {
+   "id": "counts_points_not_spaces",
+   "about": "Counting steps between points",
+   "belief": "Counts the grid points on a side, both ends too, so a side of 3 becomes 4",
+   "from": "skill map",
+   "game": "rooftop-run-plank-and-ladder",
+   "comesFrom": "6.G.A.3-2",
+   "comesFromWhy": "The length of a flat or upright side is the number of steps from one end to the other.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "To find the distance from (1, 2) to (4, 6), how long are the legs of the right triangle?",
+     "child": "4 and 5",
+     "answer": "3 and 4",
+     "check": ""
+    },
+    {
+     "problem": "Draw a right triangle between (0, 1) and (6, 9). What are the lengths of the legs?",
+     "child": "7 and 9",
+     "answer": "6 and 8",
+     "check": ""
+    },
+    {
+     "problem": "A right triangle has corners at (2, 3) and (7, 5) at the ends of its longest side. How long is the horizontal leg?",
+     "child": "6",
+     "answer": "5",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "drops_the_minus",
+   "about": "Steps from one side of 0 to the other",
+   "belief": "Drops the minus sign of a coordinate, so from -2 to 3 is 1 and not 5",
+   "from": "picked by hand",
+   "newWorld": "The Long Arm of Lou",
+   "comesFrom": "6.NS.C.8-2",
+   "comesFromWhy": "Across 0 the two distances from 0 are put together.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Legs for (-2, 1) to (3, 13)?",
+     "child": "1 and 12",
+     "answer": "5 and 12",
+     "check": ""
+    },
+    {
+     "problem": "A right triangle is drawn between (-4, -1) and (2, 7). How long are its legs?",
+     "child": "2 and 6",
+     "answer": "6 and 8",
+     "check": ""
+    },
+    {
+     "problem": "Points A(-5, 2) and B(3, 8) are the ends of a hypotenuse. What is the length of the horizontal leg?",
+     "child": "2",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "How long are the horizontal and vertical legs from (6, -3) to (1, 9)?",
+     "child": "5 and 6",
+     "answer": "5 and 12",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.G.B.8-2": [
+  {
+   "id": "adds_the_legs",
+   "about": "The straight way is shorter than both legs together",
+   "belief": "Adds the two legs and calls it the distance",
+   "from": "skill map",
+   "game": "rooftop-run-the-straight-leap",
+   "comesFrom": "8.G.B.6-2",
+   "comesFromWhy": "A right triangle has to make sense first: its squares add up, its sides do not.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Find the distance from (1, 2) to (4, 6).",
+     "child": "7",
+     "answer": "5",
+     "check": "√(3² + 4²) = 5"
+    },
+    {
+     "problem": "How far apart are (-2, 1) and (3, 13)?",
+     "child": "17 units",
+     "answer": "13 units",
+     "check": ""
+    },
+    {
+     "problem": "What is the distance between (0, 0) and (6, 8)?",
+     "child": "d = 14",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "forgets_the_square_root",
+   "about": "From the square back to its side",
+   "belief": "Stops at a² + b² and calls it the distance, so the answer is 25 and not 5",
+   "from": "skill map",
+   "newWorld": "The Long Arm of Lou",
+   "comesFrom": "8.EE.A.2-1",
+   "comesFromWhy": "A square root takes the size of a square back to the length of its side.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Find the distance from (1, 2) to (4, 6).",
+     "child": "25",
+     "answer": "5",
+     "check": "3² + 4² = 25, √25 = 5"
+    },
+    {
+     "problem": "How far apart are the points (-4, 1) and (4, 7)?",
+     "child": "100 units",
+     "answer": "10 units",
+     "check": ""
+    },
+    {
+     "problem": "Find the length of the segment from (0, 0) to (2, 3). Round to the nearest tenth.",
+     "child": "13",
+     "answer": "3.6",
+     "check": ""
+    },
+    {
+     "problem": "What is the distance between (2, -3) and (14, 2)?",
+     "child": "144 + 25 = 169",
+     "answer": "13",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

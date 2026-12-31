@@ -1,0 +1,138 @@
+{
+ "4.NBT.B.4-1": [
+  {
+   "id": "misaligns_place_values",
+   "about": "Ones go under ones, tens under tens",
+   "belief": "Writes the shorter number under the front of the longer one, so 795 under 8,406 counts as 7,950",
+   "from": "skill map",
+   "game": "dwarf-mine-line-up-the-trains",
+   "seenIn": "answer",
+   "comesFrom": "4.NBT.A.1-1",
+   "comesFromWhy": "What a digit is worth depends on its place. Whoever knows that would not add 7 hundreds to 8 thousands.",
+   "examples": [
+    {
+     "problem": "8,406 + 795 = ?",
+     "child": "16,356",
+     "answer": "9,201",
+     "check": "8406 + 795 = 9201"
+    },
+    {
+     "problem": "Add 12,350 and 648.",
+     "child": "77150",
+     "answer": "12,998",
+     "check": "12350 + 648 = 12998"
+    },
+    {
+     "problem": "Find the sum: 5,213 + 86",
+     "child": "13,813",
+     "answer": "5,299",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "forgets_the_carried_one",
+   "about": "The carried 1 has to be added too",
+   "belief": "Writes the last digit of each column and forgets the 1 for the next one, so 4,576 + 2,851 is 6,327",
+   "from": "picked by hand",
+   "newWorld": "Hats Off",
+   "seenIn": "answer",
+   "comesFrom": "3.NBT.A.2-1",
+   "comesFromWhy": "Carrying works the same with three digits. When it is shaky there, it gets lost in longer numbers.",
+   "examples": [
+    {
+     "problem": "45,678 + 27,594 = ?",
+     "child": "62,162",
+     "answer": "73,272",
+     "check": "45678 + 27594 = 73272"
+    },
+    {
+     "problem": "Add 4,576 and 2,851.",
+     "child": "6,327",
+     "answer": "7,427",
+     "check": "4576 + 2851 = 7427"
+    },
+    {
+     "problem": "A stadium sold 12,480 tickets on Friday and 9,365 on Saturday. How many tickets is that?",
+     "child": "11,745",
+     "answer": "21,845",
+     "check": "12,480 + 9,365 = 21,845"
+    },
+    {
+     "problem": "What is the sum of 3,268 and 1,514?",
+     "child": "4,772",
+     "answer": "4,782",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "4.NBT.B.4-2": [
+  {
+   "id": "regroups_across_zeros",
+   "about": "Too few ones? Open a bigger place first",
+   "belief": "Turns a column around when the top digit is too small, so 60,005 minus 23,478 is 43,473",
+   "from": "skill map",
+   "game": "dwarf-mine-smash-the-big-ones",
+   "seenIn": "answer",
+   "comesFrom": "3.NBT.A.2-2",
+   "comesFromWhy": "Opening a ten or a hundred is learned with three digits. Without it a child takes away whatever way round works.",
+   "examples": [
+    {
+     "problem": "60,005 - 23,478 = ?",
+     "child": "43,473",
+     "answer": "36,527",
+     "check": "60005 - 23478 = 36527"
+    },
+    {
+     "problem": "7,000 - 2,846 = ?",
+     "child": "5,846",
+     "answer": "4,154",
+     "check": "7000 - 2846 = 4154"
+    },
+    {
+     "problem": "Subtract 1,958 from 6,004.",
+     "child": "5,954",
+     "answer": "4,046",
+     "check": "6004 - 1958 = 4046"
+    }
+   ]
+  },
+  {
+   "id": "zero_keeps_ten_after_lending",
+   "about": "A 0 that passes one on keeps nine",
+   "belief": "Opens a bigger place across zeros, but every 0 on the way keeps ten and not nine, so 60,005 minus 23,478 is 37,637",
+   "from": "skill map",
+   "newWorld": "Hats Off",
+   "seenIn": "answer",
+   "comesFrom": "3.NBT.A.2-2",
+   "comesFromWhy": "One 0 in a three-digit number shows it already: the 0 gets ten tens and gives one of them away.",
+   "examples": [
+    {
+     "problem": "60,005 - 23,478 = ?",
+     "child": "37,637",
+     "answer": "36,527",
+     "check": "60005 - 23478 = 36527"
+    },
+    {
+     "problem": "7,000 - 2,846 = ?",
+     "child": "4,264",
+     "answer": "4,154",
+     "check": "7000 - 2846 = 4154"
+    },
+    {
+     "problem": "Subtract 1,958 from 6,004.",
+     "child": "4,156",
+     "answer": "4,046",
+     "check": "6004 - 1958 = 4046"
+    },
+    {
+     "problem": "A farm had 5,002 pumpkins and sold 1,647 of them. How many are left?",
+     "child": "3,465",
+     "answer": "3,355",
+     "check": "5,002 - 1,647 = 3,355"
+    }
+   ]
+  }
+ ]
+}

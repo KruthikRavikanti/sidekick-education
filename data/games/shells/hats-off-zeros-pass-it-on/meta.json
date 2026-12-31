@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.B.4-2",
+  "title": "Hats Off: Zeros Pass It On",
+  "emoji": "🐐",
+  "premise": "A goat eats the hats, and the zeros have none! Open a big hat and pass one on.",
+  "idea": "The mouse needs more hats, and the next animals have 0. So a bigger hat is opened: ten come out, one is passed on, and nine stay with every 0. First the child only sets the doors for that: 4,003 is 3, 9, 9 and 13. Then a goat eats a part of the hats, and the doors must fit what is left. A child who leaves ten with a 0 has pushed the door one hat too high, and a pigeon moves in.",
+  "author": "Claude (shell)",
+  "shell": "hatsoff",
+  "mistake": "zero_keeps_ten_after_lending"
+}

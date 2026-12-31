@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.B.8-1",
+  "title": "The Long Arm of Lou: Past the Wall",
+  "emoji": "🛋️",
+  "premise": "Lou will not leave his couch. Order an arm with an elbow that reaches the snack in the next room.",
+  "idea": "On a dark map with a wall at 0 the child pulls out the two parts of a telescope arm, along and up, from the coordinates alone. Then the lights go on and the arm rolls out. Whoever drops the minus gets 1 for the way from -2 to 3, and the glove never leaves Lou's own room.",
+  "author": "Claude (shell)",
+  "shell": "longarm",
+  "mistake": "drops_the_minus"
+}

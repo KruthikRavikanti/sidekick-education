@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.B.8-2",
+  "title": "The Long Arm of Lou: Around the World",
+  "emoji": "🌍",
+  "premise": "Lou wants a straight arm now. Too long by a lot, and it comes back to him around the world.",
+  "idea": "The child builds a straight arm between two points out of pieces of 10 and pieces of 1. Whoever stops at 16 + 9 = 25 orders 25 pieces for a way of 5: the arm leaves through the window, goes around the world and taps Lou on the shoulder. Then the square with its 25 little squares stands on the arm, and the arm is only one side of it.",
+  "author": "Claude (shell)",
+  "shell": "longarm",
+  "mistake": "forgets_the_square_root"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.SP.C.7-1",
+  "title": "Randy Decides: The Dish Contract",
+  "emoji": "🧽",
+  "premise": "Randy the robot vacuum stops on a random tile. Whoever owns it washes the dishes. Get the chances right.",
+  "idea": "A robot vacuum stops on one of 8 equal floor tiles, 3 pink ones for Gus and 5 blue ones for Ada. The child sweeps chalk circles over the tiles for the top of the fraction and chalk frames over the tiles for the bottom. Who leaves the pink ones out of the bottom gets 3/5, then 800 nights go by, and Gus sits on 180 pairs of rubber gloves he never needed. In other rounds the contract is given and the child pulls a roll of blue tiles along the floor until the chance is true.",
+  "author": "Claude (shell)",
+  "shell": "randy",
+  "mistake": "part_over_the_rest"
+}

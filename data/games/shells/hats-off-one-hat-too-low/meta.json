@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NBT.B.4-1",
+  "title": "Hats Off: One Hat Too Low",
+  "emoji": "🎩",
+  "premise": "Thousands of hats rain down! Push up the castle doors so nobody gets bonked.",
+  "idea": "Five animals are the five places of a number, and each one must walk through a door with all the hats on. The child adds two big numbers on the board and pushes each door up, one step for a hat. Then the hats rain down, and every ten hats pop into one big hat for the bigger neighbor. A child who forgets the carried one makes the neighbor's door one hat too low: BONK. Numbers have the same or different lengths, and in one round a single small number sends a hat all the way down the row.",
+  "author": "Claude (shell)",
+  "shell": "hatsoff",
+  "mistake": "forgets_the_carried_one"
+}

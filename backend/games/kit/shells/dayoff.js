@@ -63,7 +63,7 @@
         var q = o.from || [], n = q[0] * q[1]; if (!int(q[0], 2, 14) || !int(q[1], 2, 14) || n < 10 || n > 98) no('needs `from`, two whole numbers from 2 to 14 with a product from 10 to 98'); if (turned(n) === n || n % 10 === 0) no('needs a product that is another number of two digits when it is read from the other end, not ' + n);
         return { a: q[0], b: q[1], F: up ? q[1] : q[0], W: up ? q[0] : q[1], up: up, ans: n, trap: turned(n), towel: !!o.towel, sort: o.towel ? 'towel' : 'open' };
       },
-      data: function () { return { over: false, n: 0 }; }, height: 122, action: 'Ice cream for all!',
+      data: function () { return { over: false, n: 0 }; }, height: 122, action: 'Ice cream!',
       say: function (r) { return r.up ? 'Pull the tower up by its hat. Then slide out the ice cream.' : 'Pull the tower over by its hat. Then slide out the ice cream.'; },
       ask: function (r) { return r.up ? 'It wants to stand up again. One ice cream for every window, please!' : 'It wants to lie down. One ice cream for every window, please!'; },
       win: function (r) { return 'Same windows, same number! ' + r.a + ' × ' + r.b + ' = ' + r.ans + ', so ' + r.b + ' × ' + r.a + ' = ' + r.ans + '.'; },
@@ -83,7 +83,7 @@
         var pack = q.map(function (v) { return n / v; }), easy = [0, 1, 2].sort(function (a, b) { return (pack[b] % 10 === 0) - (pack[a] % 10 === 0) || (pack[b] % 5 === 0) - (pack[a] % 5 === 0) || q[a] - q[b]; })[0];
         return { q: q, ans: n, pack: pack, easy: easy, twins: !!twins, T: twins ? q[0] : 1, F: twins ? q[1] : q[0], W: twins ? q[2] : q[1], N: twins ? 1 : q[2], trap: q[0] * q[1] + q[2], sort: 'any' };
       },
-      data: function () { return { m: -1, k: 0, o: 0, n: 0 }; }, height: 122, action: 'Everybody swim!',
+      data: function () { return { m: -1, k: 0, o: 0, n: 0 }; }, height: 122, action: 'Swim!',
       say: function () { return 'Sweep over some windows to tie a rope of rings. Then throw in enough ropes.'; },
       ask: function (r) { return r.twins ? r.q[0] + ' towers, ' + r.q[1] + ' floors each, ' + r.q[2] + ' windows on a floor. A ring for all!' : r.q[0] + ' floors, ' + r.q[1] + ' windows on each, ' + r.q[2] + ' friends in every window. A ring for all!'; },
       win: function (r) { var e = r.easy; return r.q.join(' × ') + ' = ' + r.ans + '. ' + r.q[e] + ' ropes of ' + r.pack[e] + ' is one way to see it.'; },

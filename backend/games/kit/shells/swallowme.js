@@ -129,7 +129,7 @@
           if (!ok && up) s += D.poly([[last - 3, 25], [last + 3, 25], [last + 11, fy], [last - 11, fy]], '#fff3b0', 'opacity=".35"');
           s += person(last, fy - 0.200, h, k0, ok ? 'calm' : 'oh', 'class="k-fall"');
           if (ok) s += D.pic(X.pick(), last + Math.min(9, W / 2 - 4), fy - 3.500, 6) + D.rect(X0 + W * (N - 1), G - 1.400, W, 2.200, '#4a8f62', 0.8) + P.grass(X0 + W * (N - 1), G - 1.200, W, '#6cc05a', 9) + bubble(66, G - 10, 'Odd. Nobody here.', [88, G - 6]);
-          else if (up) s += bubble(last - 18, Math.max(39.500, fy - h + 2), end / r.den > 0 ? 'He is on a stage!' : 'Hi! We can see you!', [last - 4, fy - h + 5]); else s += bubble(last - 12, fy - 18, 'Hi! This is the subway.', [last - W * 0.300, fy - 11]);
+          else if (up) s += bubble(last - 27, Math.max(39.500, fy - h + 2), end / r.den > 0 ? 'He is on a stage!' : 'Hi! We can see you!', [last - 4, fy - h + 5]); else s += bubble(last - 12, fy + 7, 'Hi! This is the subway.', [last - W * 0.300, fy - 4]);
         }
         V.set(s);
       },

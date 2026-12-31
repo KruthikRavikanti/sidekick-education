@@ -67,12 +67,12 @@ def asked(w):
 
 @rule('ignores_grouping')
 def _(w):
-    """As if the brackets were not there: from left to right, or times before plus."""
+    """As if the brackets were not there: from left to right, or times before plus. Silent when brackets first and then left to right gives the same."""
     parts = asked(w)
     if not parts or w.k is None:
         return False
     right, plain = work(parts), bare(parts)
-    return w.k != right and w.k in (work(plain), work(plain, False)) and w.right in (None, right)
+    return w.k != right and w.k in (work(plain), work(plain, False)) and w.k != work(parts, False) and w.right in (None, right)
 
 
 @rule('starts_left_after_the_brackets')
