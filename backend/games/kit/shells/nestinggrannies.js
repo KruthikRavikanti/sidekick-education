@@ -159,7 +159,7 @@ var go = function (line, v) { if (r.kind === 'both') out.push({ tap: line === 'x
     // a crowd on one side: feet of every granny
     var spots = function (x0, n) { var p = n <= 6 ? n : n <= 12 ? 6 : n <= 30 ? Math.max(6, Math.floor(8 / r.k) * r.k) : 12, rows = Math.ceil(n / p), w = Math.min(9, WIDE / p), h = Math.min(15, (LOW - TOP) / rows), a = [], i; for (i = 0; i < n; i++) a.push([x0 + WIDE / 2 + (i % p - (Math.min(p, n) - 1) / 2) * w, LOW - (LOW - TOP - rows * h) / 2 - (rows - 1 - Math.floor(i / p)) * h, w, h, p]); return a; }, size = function (a) { return a.length ? Math.min(a[0][2] * 0.95, a[0][3] * 0.62) : 1; };
 
-    st.zone({ id: 'yard', x: 2, y: 62, w: 96, h: 40, look: 'ghost', layout: 'free', label: 'The yard', showLabel: false, onDrop: function (sp) { sp.home(); if (live()) { X.wave += 1; add(sp.value); X.draw(); } } });
+    st.zone({ id: 'yard', x: 2, y: 62, w: 96, h: 40, look: 'ghost', layout: 'free', label: 'The yard', showLabel: false, onDrop: function (sp) { sp.home(); sp.moveTo(sp.value > 1 ? 22 : 57, 111.5, { jump: true }); if (live()) { X.wave += 1; add(sp.value); X.draw(); } } });
     [['ten', 10, 22, 38], ['one', 1, 57, 28]].forEach(function (q) {
       var sp = X.g(st.sprite({ id: q[0], html: '', w: q[3], h: 15.5, x: q[2], y: 111.5, z: 14, drag: true, value: q[1], kind: 'ride', label: q[1] > 1 ? 'A bus for ten grannies' : 'A scooter for one granny', tap: function () { if (st.picked) st._pick(null); if (slid || !live()) return; X.wave += 1; add(q[1]); X.draw(); } }));
       sp.el.addEventListener('pointerdown', function (e) { dn = [e.clientX, e.clientY]; slid = false; }); sp.el.addEventListener('pointermove', function (e) { if (dn && Math.abs(e.clientX - dn[0]) + Math.abs(e.clientY - dn[1]) > 7) slid = true; });
@@ -195,7 +195,7 @@ var go = function (line, v) { if (r.kind === 'both') out.push({ tap: line === 'x
       // no ride, or not on the list: they sit down on the mailman
       if (over) { var m = Math.min(over, 60); s += D.rect(LEFT, 66.6, WIDE, 34, '#d9b48a') + mailman(8, LOW + 0.6, 1.3); a = spots(LEFT, m); w = Math.min(size(a), 7.5); s += crowd(2, a.map(function (q) { return [q[0], q[1] - 3.4]; }), w, w < 4.4, 'cross', m <= 24 ? function () { return 'class="k-shake"'; } : null); }
       if (act && p >= 1 && !over && back < seats) s += D.pic('🐈', RIGHT + WIDE - 6, LOW - 4, 9);
-      if (act && p >= 1) s += D.rect(RIGHT + 5, 62.4, 36, 7, INK, 3) + K.txt(RIGHT + 23, 67.5, out + ' came out', 4.4, '#ffe27a');
+      if (act && p >= 1) s += D.rect(RIGHT + 0.6, 62, 37, 7, INK, 3) + K.txt(RIGHT + 19.1, 67.1, out + ' came out', 4.4, '#ffe27a');
       V.set(s);
     };
     warm.draw = function () { if (!X.started()) V.set(warm.svg()); };
