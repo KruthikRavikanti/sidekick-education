@@ -180,6 +180,15 @@ test("the top bar stays in the same place when a parent comes in", async ({
   const parent = await frame();
   expect(parent.logo).toEqual(child.logo);
   expect(parent.switcher).toEqual(child.switcher);
+  // On every common phone the logo and Switch profile share one row, with room to spare for a phone that draws letters wider.
+  for (const width of [320, 360, 375, 390, 393, 412, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const { logo, switcher } = await frame();
+    expect(Math.abs(logo!.y + logo!.height / 2 - switcher!.y - switcher!.height / 2), `one row at ${width}`).toBeLessThan(3);
+    const label = await page.locator(".parent-mode-label").boundingBox();
+    expect((label ?? switcher!).x - logo!.x - logo!.width, `room at ${width}`).toBeGreaterThan(12);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   // The children and the parent's pages are a second row of the same bar, under the logo, with no second logo or switch.
   const panel = page.getByRole("banner").locator(".portal-side");
   const box = await panel.boundingBox();
