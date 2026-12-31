@@ -29,7 +29,7 @@ class Limits:
                     raise ValueError
                 return value
             except ValueError:
-                raise AccountError('usage_configuration_error', 'Processing limits are not configured correctly.', 503) from None
+                raise AccountError('usage_configuration_error', 'Sidekick can’t read work right now. Please try again in a little while.', 503) from None
 
         return cls(setting('SIDEKICK_UPLOADS_PER_DAY', 20, 10000),
                    setting('SIDEKICK_MODEL_CALLS_PER_DAY', 300, 100000),
@@ -59,7 +59,7 @@ def consume(connection, security, account_id, kind, limit):
     row = connection.execute('SELECT amount FROM family_daily_usage WHERE account_id=? AND day=? AND kind=?',
                              (account_id, day, kind)).fetchone()
     if row and row[0] >= limit:
-        raise AccountError('daily_usage_limit', 'Your family has reached today’s processing limit. Please try again tomorrow.', 429)
+        raise AccountError('daily_usage_limit', 'Your family has reached today’s limit. Please try again tomorrow.', 429)
     connection.execute('INSERT INTO family_daily_usage VALUES (?,?,?,1) ON CONFLICT(account_id,day,kind) DO UPDATE SET amount=amount+1',
                        (account_id, day, kind))
     connection.execute('DELETE FROM family_daily_usage WHERE day < date(?, ?)', (day, '-35 days'))

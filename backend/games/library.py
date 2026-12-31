@@ -2,6 +2,7 @@
 import hashlib
 import json
 import uuid
+from functools import lru_cache
 
 from backend.gap.catalog import get_subskill
 from backend.gap.targets import subject_for
@@ -184,15 +185,65 @@ def already_made(conn, subskill_id, limit=6):
 def playable(conn, subskill_id, require_approval, premade=True, since=None):
     """The game a child may be offered for this skill, or None.
 
-    Normally that is the newest one. With `since` (the time an upload was sent in) only a game the model wrote from
+    Normally that is the newest one, and of the shipped ones the one testers liked most. With `since` (the time an upload was sent in) only a game the model wrote from
     then on counts, and the first of those is the one written for that upload. A game shipped with the app never
     counts as written for an upload, even one loaded after the upload came in.
     """
+    if since is None:
+        return next(iter(_choices(conn, subskill_id, require_approval, premade)), None)
     statuses = ('approved',) if require_approval else ('approved', 'verified')
     marks = ','.join('?' for _ in statuses)
-    fresh, order = ('', 'DESC') if since is None else (f" AND created_at>=? AND origin!='{PREMADE_ORIGIN}'", 'ASC')
-    return conn.execute(f"SELECT * FROM game_versions WHERE subskill_id=? AND status IN ({marks}){origin_filter(premade)}{fresh} ORDER BY status='approved' DESC, created_at {order}, id LIMIT 1",
-                        (subskill_id, *statuses, *(() if since is None else (since,)))).fetchone()
+    return conn.execute(f"SELECT * FROM game_versions WHERE subskill_id=? AND status IN ({marks}) AND created_at>=? AND origin!='{PREMADE_ORIGIN}' ORDER BY status='approved' DESC, created_at ASC, id LIMIT 1",
+                        (subskill_id, *statuses, since)).fetchone()
+
+
+@lru_cache(maxsize=1)
+def shipped_order():
+    """Every game shipped with this version of the app, as {source hash: its place}. The ones testers liked most come last."""
+    return {source_hash(item['code'], item['css']): index for index, item in enumerate(prompts.load_shipped())}
+
+
+def _choices(conn, subskill_id, require_approval, premade):
+    """Every game a child may be given for a skill, the usual one first.
+
+    The database also keeps games that were replaced since: older versions of a shipped game, and games of the first
+    library that gave way to a painted world. Those were never offered next to the new one, and still are not.
+    """
+    marks = ('approved',) if require_approval else ('approved', 'verified')
+    rows = conn.execute(f"SELECT * FROM game_versions WHERE subskill_id=? AND status IN ({','.join('?' for _ in marks)}){origin_filter(premade)} ORDER BY status='approved' DESC, created_at DESC, id",
+                        (subskill_id, *marks)).fetchall()
+    shipped = [row for row in rows if row['origin'] == PREMADE_ORIGIN]
+    if len(shipped) > 1:
+        order = shipped_order()
+        now = sorted((row for row in shipped if row['source_sha256'] in order), key=lambda row: (row['status'] != 'approved', -order[row['source_sha256']])) or shipped[:1]
+        rows = [row for row in rows if row['origin'] != PREMADE_ORIGIN or row is shipped[0]]
+        at = next(index for index, row in enumerate(rows) if row is shipped[0])
+        rows[at:at + 1] = now
+    return rows
+
+
+def fresh_for(conn, kid_id, version, require_approval, premade=True):
+    """The game to give this child for the skill of `version`: that one, or another for the same skill once they finished it.
+
+    A game they have not finished comes first, in the usual order, so every finished game gets its turn. When they have
+    finished them all, it is the one they finished longest ago. A game keeps its title when a new version of it is loaded.
+    """
+    if version is None:
+        return None
+    done = {row['title']: row['at'] for row in conn.execute("""SELECT v.title, MAX(r.completed_at) AS at FROM game_runs r JOIN game_versions v ON v.id=r.game_version_id
+        WHERE r.kid_id=? AND r.subskill_id=? AND r.status='completed' GROUP BY v.title""", (kid_id, version['subskill_id']))}
+    if version['title'] not in done:
+        return version
+    choices = _choices(conn, version['subskill_id'], require_approval, premade)
+    return next((row for row in choices if row['title'] not in done), None) or min(choices, key=lambda row: done[row['title']], default=version)
+
+
+def earlier_plays(conn, run):
+    """The seeds of the times this child finished this game before this run, oldest first."""
+    return [row['seed'] for row in conn.execute("""SELECT r.seed FROM game_runs r JOIN game_versions v ON v.id=r.game_version_id
+        WHERE r.kid_id=? AND r.subskill_id=? AND r.id!=? AND r.status='completed' AND r.completed_at<=?
+          AND v.title=(SELECT title FROM game_versions WHERE id=?) ORDER BY r.completed_at, r.id""",
+        (run['kid_id'], run['subskill_id'], run['id'], run['started_at'], run['game_version_id']))]
 
 
 def waiting_for_review(conn, subskill_id, premade=True, since=None):
@@ -234,6 +285,20 @@ def enqueue(conn, subskill_id, now, since=None, homework=None):
     job_id = uid()
     conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at,homework_json) VALUES (?,?,?,?,?,?,?,?,?)',
                  (job_id, subskill_id, 'queued', None, None, None, now, now, encode(homework) if homework else None))
+    return job_id
+
+
+def second_try(conn, job, now):
+    """Queue one more build after a homework game was turned down, unless that was already the second. Returns its id or None."""
+    if not job['homework_json']:
+        return None
+    before = conn.execute("""SELECT 1 FROM game_jobs WHERE subskill_id=? AND status='failed' AND id!=? AND homework_json=? AND updated_at>=?""",
+                          (job['subskill_id'], job['id'], job['homework_json'], now - JOB_LEASE_SECONDS * 4)).fetchone()
+    if before or open_job(conn, job['subskill_id'], now):
+        return None
+    job_id = uid()
+    conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at,homework_json) VALUES (?,?,?,?,?,?,?,?,?)',
+                 (job_id, job['subskill_id'], 'queued', None, None, None, now, now, job['homework_json']))
     return job_id
 
 

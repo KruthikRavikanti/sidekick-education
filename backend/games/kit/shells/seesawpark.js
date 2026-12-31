@@ -303,6 +303,7 @@
 
   var okJob = function (r, d, i) { var w = r.make[i][1], base = r.mode === 'stones' ? r.stones : r.log; return w === 'longer' || w === 'heavier' ? d.n[i] > base : d.n[i] < base; };
 
+  var NOPE = { color: 'We can see a color, but not measure it. Find a number!', name: 'A name is not a number. Find what gives a number!', pretty: 'Pretty is not a number. Find what gives a number!', holds: 'It cannot hold water. Find what gives a number.' };
   var KIND = {
     measure: {
       read: function (o, nm) { var t = THINGS[o.thing], ask = o.word; if (!t || !KEYOF[ask] || !KEYOF[o.trap] || o.trap === ask) fail('seesawpark', nm + ' needs `thing`, `word` (long, tall, heavy) and a different `trap`'); return { thing: o.thing, ask: ask, trap: o.trap, n: { long: t.L, tall: t.H, heavy: t.W }[ask], tn: { long: t.L, tall: t.H, heavy: t.W }[o.trap] }; },
@@ -315,7 +316,7 @@
     tools: {
       read: function (o, nm) { var t = TH2[o.thing], no = o.not || []; if (!t || !Array.isArray(o.need) || !o.need.length || !no.length || o.need.concat(no).some(function (k) { return !TOOLS[k]; }) || o.need.some(function (k) { return !t.v[k]; }) || no.some(function (k) { return t.v[k]; })) fail('seesawpark', nm + ' needs `thing`, `need` (tools that can measure it) and `not` (tools that cannot)'); return { thing: o.thing, need: o.need, no: no, tray: K.mix(o.need.concat(no), o.thing + nm.length) }; },
       data: function () { return { on: [] }; }, say: function () { return 'Drag a tool onto it. Can it give a number?'; }, ask: function (r) { return 'What can we measure on the ' + TH2[r.thing].n + '? Find ' + r.need.length + '!'; }, action: 'All measured!',
-      win: function (r) { var w = { tall: 'how tall', long: 'how long', heavy: 'how heavy', holds: 'how much it holds' }; return 'One thing, ' + ['', 'one', 'two', 'three', 'four'][r.need.length] + ' measures: ' + r.need.slice(0, -1).map(function (k) { return w[k]; }).join(', ') + ' and ' + w[r.need[r.need.length - 1]] + '.'; }, why: function (r) { return r.no[0] === 'holds' ? 'It cannot hold water. Find what gives a number.' : 'We can see a ' + r.no[0] + ', but not measure it. Find a number!'; },
+      win: function (r) { var w = { tall: 'how tall', long: 'how long', heavy: 'how heavy', holds: 'how much it holds' }; return 'One thing, ' + ['', 'one', 'two', 'three', 'four'][r.need.length] + ' measures: ' + r.need.slice(0, -1).map(function (k) { return w[k]; }).join(', ') + ' and ' + w[r.need[r.need.length - 1]] + '.'; }, why: function (r) { return NOPE[r.no[0]]; }, tell: function (r, d) { return NOPE[d.on.filter(function (k) { return r.no.indexOf(k) >= 0; })[0]]; },
       how: function (r) { return ['Drag a tool from the tray onto the ' + TH2[r.thing].n + '.', { at: 1, say: 'It gives a number, so it measures! Find the others.' }]; },
       lesson: function (r) { var say = { tall: 'How tall? The pole gives a number.', long: 'How long? The ribbon gives a number.', heavy: 'How heavy? The scale gives a number.', holds: 'How much does it hold? Count the cups.' }; return r.need.map(function (k, i) { return { at: i, say: say[k] }; }).concat([{ at: r.need.length, say: { color: 'Color gives no number. Leave it out.', name: 'A name gives no number. Leave it out.', pretty: 'Pretty gives no number. Leave it out.', holds: 'It holds no water. Leave that out.' }[r.no[0]] }]); },
       steps: function (r, slip) { return (slip ? r.need.slice(0, r.need.length - 1).concat(r.no[0]) : r.need).map(function (k) { return { drag: 't_' + k, to: 'thing' }; }); },
@@ -362,7 +363,7 @@
       read: function (o, nm, sp) { var k = o.kind || sp.kind; if (!KIND[k]) fail('seesawpark', nm + ' needs `kind`: measure, tools, weigh, words or line'); var r = KIND[k].read(o, nm); r.kind = r.mode ? k + ':' + r.mode : k; return r; },   // the part after the colon keeps a lesson on the same sort of job
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
       lesson: function (G) { return of(G).lesson(G.r); }, how: function (G) { return of(G).how(G.r); },
-      check: function (r, d) { return kin(r).check(r, d); }, trap: function (r, d) { return kin(r).trap(r, d); }, ready: function (r, d) { return kin(r).ready ? kin(r).ready(r, d) : d.moved; },
+      check: function (r, d) { return kin(r).check(r, d); }, trap: function (r, d) { return kin(r).trap(r, d); }, tell: function (G, d) { var k = kin(G.r); return k.tell && k.tell(G.r, d) || null; }, ready: function (r, d) { return kin(r).ready ? kin(r).ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, W = K.view(X, 0, 24, 100, 80, 3, true), hop = 0, a0 = -8;
         // the warm-up: a frog on one end, a friendly thump on the other

@@ -196,7 +196,7 @@
         if (!on && !X.won()) s += '<g transform="translate(' + x0 + ' ' + BY + ')">' + bar(d.n, u2, c) + '</g>'; V.set(s); sign.set(d.n + (d.n === 1 ? ' unit' : ' units'), '', 5.6);
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || on || d.n === r.ans) return null; return d.n < r.ans ? [85, 118] : [19, 118]; },
-      miss: function () { hang(); X.say(d.n === r.ans + 1 ? 'One too long. You counted the points. Count the spaces.' : d.n > r.ans ? 'Excuse me! It pushes the other drone away.' : 'Clonk. It swings from one end.'); X.later(5600, function () { down(); X.say(X.askFor()); }); },
+      miss: function () { hang(); X.say(d.n === r.ans + 1 ? 'One too long. Count the spaces, not the points.' : d.n > r.ans ? 'Excuse me! It pushes the other drone away.' : 'Clonk. It swings from one end.'); X.later(5600, function () { down(); X.say(X.askFor()); }); },
       win: function () { hang(); X.sk.after(1000, function () { fx.boom(st, 'spark', gx(lead[0]), gy(lead[1]), { n: 18, colors: [MINT, '#ffffff'] }); fx.boom(st, 'spark', gx(far[0]), gy(far[1]), { n: 18, colors: [PINK, '#ffffff'] }); sound('ding'); }); X.say('Click. It fits from light to light.'); end(X); }
     };
   }

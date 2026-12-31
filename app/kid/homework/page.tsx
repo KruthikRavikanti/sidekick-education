@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { KidHomework } from "@/components/kid-pages";
 import { requireAccount } from "@/lib/server-account";
+
+export const metadata: Metadata = { title: "Upload work" };
+
 export default async function HomeworkPage({
   searchParams,
 }: {

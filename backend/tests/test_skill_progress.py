@@ -1,4 +1,6 @@
-"""How a skill's status moves: the latest uploaded work wins, and play done well counts too."""
+"""How a skill's status moves: a pattern marks a gap, a slip does not, and play done well counts too."""
+import json
+
 from backend.gap import service
 from backend.gap.reducer import reduce_state, strong_play
 from backend.gap.service import record_homework_evidence
@@ -23,61 +25,134 @@ def status(events, plays=()):
     return reduce_state(None, events, plays=plays)[0]
 
 
-WRONG_PAGE = [work(1, 'u1', 'incorrect', T0), work(2, 'u1', 'correct', T0), work(3, 'u1', 'correct', T0)]
+WRONG_PAGE = [work(1, 'u1', 'incorrect', T0), work(2, 'u1', 'incorrect', T0), work(3, 'u1', 'correct', T0)]
 GOOD_RESULT = {'rounds': [{'id': 'a', 'phase': 'guided', 'attempts': 2, 'hints': 1, 'solved': True, 'firstTry': False, 'mistakes': []},
                           {'id': 'b', 'phase': 'solo', 'attempts': 1, 'hints': 0, 'solved': True, 'firstTry': True, 'mistakes': []}],
                'solo': {'solved': True, 'firstTry': True, 'attempts': 1, 'mistakes': []}, 'ms': 61000}
 
 
-# ------------------------------------------------------------------ uploaded work: the latest wins
+def page(upload_id, day, right=0, wrong=0, new=0, source='homework'):
+    """One page, or one practice set, with this many answers of each kind. Every question is a new one."""
+    marks = ['correct'] * right + ['incorrect'] * wrong + ['not_learned'] * new
+    return [work(0, upload_id, mark, T0 + day * DAY) | dict(source=source, fingerprint=f'{upload_id}-{index}') for index, mark in enumerate(marks)]
 
-def test_right_answers_on_the_same_page_as_a_wrong_one_do_not_close_the_gap():
+
+def after(*pages, plays=()):
+    events = [event | dict(seq=index) for index, event in enumerate([event for one in pages for event in one], 1)]
+    return status(events, plays)
+
+
+# ------------------------------------------------------------------ what marks a skill
+
+def test_one_slip_is_check_again_and_never_needs_support():
+    state = after(page('a', 0, right=3, wrong=1))
+    assert state['status'] == 'check_again' and state['basis'] == 'work' and (state['incorrect_count'], state['correct_count']) == (1, 3)
+    # A question on its own is the same: one miss is not a pattern.
+    assert after(page('a', 0, wrong=1))['status'] == 'check_again'
+    # The next right work clears it, and it was never a gap.
+    cleared = after(page('a', 0, right=3, wrong=1), page('b', 1, right=1))
+    assert cleared['status'] == 'on_track' and cleared['closed_gap'] is False
+    # So does one game done well.
+    assert after(page('a', 0, wrong=1), plays=[play(T0 + DAY)])['status'] == 'on_track'
+
+
+def test_two_misses_together_or_two_pages_running_need_support():
+    assert after(page('a', 0, right=2, wrong=2))['status'] == 'needs_support'
+    assert after(page('a', 0, right=3, wrong=1), page('b', 1, right=3, wrong=1))['status'] == 'needs_support'
+    # A clean page in between breaks the run.
+    assert after(page('a', 0, right=3, wrong=1), page('b', 1, right=3), page('c', 2, right=3, wrong=1))['status'] == 'check_again'
+
+
+def test_a_few_slips_on_a_long_page_are_right_work():
+    assert after(page('a', 0, right=9, wrong=1))['status'] == 'on_track'
+    assert after(page('a', 0, right=18, wrong=2))['status'] == 'on_track'
+    assert after(page('a', 0, right=8, wrong=2))['status'] == 'needs_support'
+
+
+def test_one_right_answer_alone_is_not_on_track():
+    assert after(page('a', 0, right=1))['status'] == 'unassessed' and after(page('a', 0, right=1))['basis'] is None
+    assert after(page('a', 0, right=2))['status'] == 'on_track'
+    assert after(page('a', 0, right=1), page('b', 1, right=1))['status'] == 'on_track'
+    # After a miss with nothing right beside it, one right answer is not enough either.
+    assert after(page('a', 0, wrong=1), page('b', 1, right=1))['status'] == 'check_again'
+    assert after(page('a', 0, wrong=1), page('b', 1, right=1), page('c', 2, right=1))['status'] == 'on_track'
+
+
+def test_saying_i_have_not_learned_this_is_its_own_state_and_never_a_wrong_answer():
+    state = after(page('a', 0, right=2, new=8, source='practice_test'))
+    assert state['status'] == 'new_to_them' and state['incorrect_count'] == 0
+    assert after(page('a', 0, new=10, source='practice_test'))['status'] == 'new_to_them'
+    # Mostly right with one skipped is still right work.
+    assert after(page('a', 0, right=3, new=1, source='practice_test'))['status'] == 'on_track'
+    # Learning it moves the skill like any other right work.
+    assert after(page('a', 0, new=4, source='practice_test'), page('b', 1, right=3, source='practice_test'))['status'] == 'on_track'
+    # It does not hide a gap, does not close one, and one skipped puzzle does not undo a skill already shown.
+    assert after(page('a', 0, wrong=2, source='practice_test'), page('b', 1, new=4, source='practice_test'))['status'] == 'needs_support'
+    assert after(page('a', 0, right=4, source='practice_test'), page('b', 1, new=1, source='practice_test'))['status'] == 'on_track'
+
+
+# ------------------------------------------------------------------ what clears a gap
+
+def test_right_answers_on_the_same_page_as_the_wrong_ones_do_not_close_the_gap():
     state = status(WRONG_PAGE)
     assert state['status'] == 'needs_support' and state['basis'] == 'work' and state['closed_gap'] is False
-    assert (state['incorrect_count'], state['correct_count']) == (1, 2)
+    assert (state['incorrect_count'], state['correct_count']) == (2, 1)
 
 
-def test_a_gap_closes_only_after_clean_pages_on_two_different_days():
-    one_right = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY)]
-    assert status(one_right)['status'] == 'needs_support'
-    # One clean page with two right answers is one day of mastery, not repeated mastery.
-    two_right = one_right + [work(5, 'u2', 'correct', T0 + DAY)]
-    state = status(two_right)
+def test_a_gap_closes_only_after_right_work_on_two_different_days():
+    gap = page('a', 0, right=1, wrong=2)
+    assert after(gap, page('b', 1, right=1))['status'] == 'needs_support'
+    # One page with two right answers is one day of mastery, not repeated mastery.
+    state = after(gap, page('b', 1, right=2))
     assert state['status'] == 'needs_support' and state['shown_days'] == 1
-    # Another clean page the same day is still the same day.
-    same_day = two_right + [work(6, 'u3', 'correct', T0 + DAY + 3600), work(7, 'u3', 'correct', T0 + DAY + 3600)]
-    assert status(same_day)['status'] == 'needs_support' and status(same_day)['shown_days'] == 1
-    # A second clean page on another day closes it.
-    closed = two_right + [work(6, 'u3', 'correct', T0 + 2 * DAY), work(7, 'u3', 'correct', T0 + 2 * DAY)]
-    state = status(closed)
+    # Another page the same day is still the same day.
+    assert after(gap, page('b', 1, right=2), page('c', 1, right=2))['shown_days'] == 1
+    # A second page on another day closes it.
+    state = after(gap, page('b', 1, right=2), page('c', 2, right=2))
     assert state['status'] == 'on_track' and state['basis'] == 'work' and state['closed_gap'] is True and state['shown_days'] == 2
-    # One right answer in each of two later uploads is not the same as two in one.
-    spread = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u3', 'correct', T0 + 2 * DAY)]
-    assert status(spread)['status'] == 'needs_support' and status(spread)['shown_days'] == 0
 
 
-def test_a_later_upload_with_a_wrong_answer_keeps_or_reopens_the_gap():
-    mixed = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u2', 'correct', T0 + DAY), work(6, 'u2', 'incorrect', T0 + DAY)]
-    assert status(mixed)['status'] == 'needs_support'
-    closed = WRONG_PAGE + [work(4, 'u2', 'correct', T0 + DAY), work(5, 'u2', 'correct', T0 + DAY),
-                           work(8, 'u4', 'correct', T0 + 1.5 * DAY), work(9, 'u4', 'correct', T0 + 1.5 * DAY)]
-    assert status(closed)['status'] == 'on_track'
-    reopened = closed + [work(6, 'u3', 'incorrect', T0 + 2 * DAY)]
-    state = status(reopened)
+def test_a_skill_asked_once_in_each_set_can_still_be_cleared():
+    # Some skills come up once in a set. Two right answers, with no miss between them, make a day.
+    gap, ones = page('a', 0, wrong=2), [page(f'b{day}', day, right=1) for day in (1, 2, 3, 4)]
+    assert after(gap, *ones[:1])['shown_days'] == 0
+    assert after(gap, *ones[:2])['shown_days'] == 1
+    assert after(gap, *ones)['status'] == 'on_track'
+
+
+def test_a_lone_slip_on_the_way_back_does_not_start_the_count_over():
+    gap, good, slip = page('a', 0, wrong=2), page('b', 1, right=3), page('c', 2, right=3, wrong=1)
+    halfway = after(gap, good, slip)
+    assert halfway['status'] == 'needs_support' and halfway['shown_days'] == 1
+    assert after(gap, good, slip, page('d', 3, right=3))['status'] == 'on_track'
+    # Two misses together do start it over.
+    assert after(gap, good, page('c', 2, right=1, wrong=2))['shown_days'] == 0
+
+
+def test_a_closed_gap_opens_again_with_a_pattern_and_not_with_a_slip():
+    closed = [page('a', 0, wrong=2), page('b', 1, right=2), page('c', 2, right=2)]
+    assert after(*closed, page('d', 3, right=2, wrong=1))['status'] == 'check_again'
+    state = after(*closed, page('d', 3, right=1, wrong=2))
     assert state['status'] == 'needs_support' and state['closed_gap'] is False
 
 
-def test_with_no_gap_open_one_right_answer_is_on_track_and_the_same_question_counts_once():
-    state = status([work(1, 'u1', 'correct', T0)])
-    assert state['status'] == 'on_track' and state['basis'] == 'work' and state['closed_gap'] is False
-    # The same two questions sent in again later are not new work, so they close nothing.
-    again = WRONG_PAGE + [work(7, 'u2', 'correct', T0 + DAY) | {'fingerprint': 'f2'}, work(8, 'u2', 'correct', T0 + DAY) | {'fingerprint': 'f3'}]
-    assert status(again)['status'] == 'needs_support'
+def test_the_same_homework_question_counts_once_and_a_practice_puzzle_counts_again_on_a_later_day():
+    gap = page('a', 0, right=2, wrong=2)
+    # The same page sent in again on two later days closes nothing.
+    again = [page('a', day, right=4) for day in (1, 2)]
+    assert after(gap, *[[event | dict(group=f'copy{index}') for event in one] for index, one in enumerate(again)])['shown_days'] == 0
+    # The bank has a few sets for each topic, so their puzzles come round again.
+    gap = page('a', 0, right=2, wrong=2, source='practice_test')
+    again = [[event | dict(group=f'set{day}') for event in page('a', day, right=4, source='practice_test')] for day in (1, 2)]
+    assert after(gap, *again)['status'] == 'on_track'
+    # Twice on one day is still once.
+    same = [[event | dict(group=f'set{turn}') for event in page('a', 1, right=4, source='practice_test')] for turn in (1, 2)]
+    assert after(gap, *same)['shown_days'] == 1
 
 
 def test_events_without_an_upload_stand_alone_so_old_callers_keep_their_meaning():
     events = [dict(seq=1, source='homework', correctness='incorrect', eligible=True, source_ref='p1'),
-              dict(seq=2, source='homework', correctness='correct', eligible=True, source_ref='p2'),
+              dict(seq=2, source='homework', correctness='incorrect', eligible=True, source_ref='p2'),
               dict(seq=3, source='homework', correctness='correct', eligible=True, source_ref='p3')]
     assert status(events)['status'] == 'needs_support'
 
@@ -120,10 +195,10 @@ def test_two_games_done_well_on_different_days_close_a_gap():
 
 def test_play_from_before_the_latest_wrong_work_does_not_count_and_new_wrong_work_reopens():
     # One good game, then a wrong answer at school, then one more good game: only the last one counts.
-    state = status([work(1, 'u1', 'incorrect', T0 + 2 * DAY)], [play(T0 + DAY), play(T0 + 3 * DAY)])
+    state = after(page('a', 2, wrong=2), plays=[play(T0 + DAY), play(T0 + 3 * DAY)])
     assert state['status'] == 'needs_support' and state['strong_plays'] == 1
     # A gap closed by play opens again when newer uploaded work shows it wrong.
-    events = WRONG_PAGE + [work(4, 'u2', 'incorrect', T0 + 5 * DAY)]
+    events = WRONG_PAGE + [work(4, 'u2', 'incorrect', T0 + 5 * DAY), work(5, 'u2', 'incorrect', T0 + 5 * DAY)]
     state = status(events, [play(T0 + DAY), play(T0 + 2 * DAY)])
     assert state['status'] == 'needs_support' and state['basis'] == 'work' and state['strong_plays'] == 0
 
@@ -178,7 +253,9 @@ def stored(security, child):
 
 def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(family, security_context):
     child, client = family
-    upload(security_context, child)  # one wrong answer
+    add_upload(security_context, child, ['correct', 'correct', 'incorrect'])  # one slip
+    assert skill(client, child)['status'] == 'check_again' and stored(security_context, child) == 'unassessed'
+    add_upload(security_context, child, ['incorrect'])  # and again on the next page
     first = skill(client, child)
     assert first['status'] == 'needs_support' and first['basis'] == 'work' and first['closedGap'] is False
 
@@ -196,7 +273,7 @@ def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(famil
     assert stored(security_context, child) == 'on_track'
 
     security_context.clock.advance(DAY)
-    add_upload(security_context, child, ['correct', 'incorrect'])
+    add_upload(security_context, child, ['incorrect', 'incorrect'])
     again = skill(client, child)
     assert again['status'] == 'needs_support' and again['closedGap'] is False
     assert stored(security_context, child) == 'needs_support'
@@ -205,6 +282,7 @@ def test_later_uploaded_work_closes_and_reopens_a_gap_in_the_parent_portal(famil
 def test_games_done_well_on_two_days_move_the_skill_and_a_weak_game_does_not(family, security_context, games_on):
     child, client = family
     upload_id = upload(security_context, child)
+    add_upload(security_context, child, ['incorrect'])
     store(security_context, status='approved')
 
     # A game that needed a second try on the last round is practice and changes nothing.
@@ -224,20 +302,45 @@ def test_games_done_well_on_two_days_move_the_skill_and_a_weak_game_does_not(fam
     assert moved['status'] == 'on_track' and moved['basis'] == 'play' and moved['closedGap'] is True and moved['strongPlays'] == 2
     assert stored(security_context, child) == 'on_track'
     # Play adds no evidence of its own. The uploaded answer is still there, still marked as it was.
-    assert [item['correctness'] for item in moved['evidence']] == ['incorrect']
+    assert [item['correctness'] for item in moved['evidence']] == ['incorrect', 'incorrect']
     with security_context.db.transaction() as conn:
         assert conn.execute("SELECT COUNT(*) FROM learning_evidence WHERE source!='homework'").fetchone()[0] == 0
 
     # Newer uploaded work that shows it wrong wins over the earlier play.
     security_context.clock.advance(DAY)
-    add_upload(security_context, child, ['incorrect'])
+    add_upload(security_context, child, ['incorrect', 'incorrect'])
     back = skill(client, child)
     assert back['status'] == 'needs_support' and back['basis'] == 'work' and back['strongPlays'] == 0
 
 
 def test_state_helper_matches_the_dashboard(family, security_context, games_on):
     child, _ = family
-    upload(security_context, child)
+    add_upload(security_context, child, ['incorrect', 'incorrect'])
     with security_context.db.transaction() as conn:
         assert service._homework_state(conn, child['id'], SKILL)['status'] == 'needs_support'
         assert service._strong_plays(conn, child['id']) == {}
+
+
+def grade(security, upload_id, slip=None, signature=None):
+    """Set what was kept with an upload's one wrong answer."""
+    with security.db.transaction() as conn:
+        conn.execute('UPDATE homework_problems SET grading_json=? WHERE upload_id=?', (json.dumps({'correctness': 'incorrect', 'work': {'slip': slip} if slip else None}), upload_id))
+        conn.execute("UPDATE learning_evidence SET signature_json=? WHERE source_ref IN (SELECT id FROM homework_problems WHERE upload_id=?)", (json.dumps(signature), upload_id))
+
+
+def test_what_we_noticed_is_always_a_sentence_written_for_a_parent(family, security_context):
+    child, client = family
+    upload_id = add_upload(security_context, child, ['incorrect'])
+    note = 'The answer 2 does not show the specified quarter-valued error.'
+    for state in ('other', 'uncertain'):
+        grade(security_context, upload_id, signature={'status': state, 'explanation': note})
+        assert skill(client, child)['observedPattern'] is None, state
+        grade(security_context, upload_id, signature={'status': state, 'explanation': ''})
+        assert skill(client, child)['observedPattern'] is None, state
+        grade(security_context, upload_id, 'Counted the shaded parts only.', {'status': state, 'explanation': note})
+        assert skill(client, child)['observedPattern'] == 'Counted the shaded parts only.'
+    for state in ('matched', 'possible_slip'):
+        grade(security_context, upload_id, signature={'status': state, 'explanation': 'Added the bottom numbers too.'})
+        assert skill(client, child)['observedPattern'] == 'Added the bottom numbers too.', state
+        grade(security_context, upload_id, 'Counted the shaded parts only.', {'status': state, 'explanation': 'Added the bottom numbers too.'})
+        assert skill(client, child)['observedPattern'] == 'Counted the shaded parts only.', state

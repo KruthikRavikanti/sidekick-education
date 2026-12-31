@@ -48,7 +48,7 @@ export type PracticeResults = {
   topic: string;
   knows: string[];
   learnNext: string | null;
-  lesson: { state: "building" | "ready"; topic: string; id: string | null } | null;
+  lesson: { state: "building" | "ready" | "tomorrow"; topic: string; id: string | null } | null;
   game: { skillId: string; title: string; topic: string } | null;
   more: { topicId: string; topic: string; easier: boolean } | null;
 };
@@ -67,7 +67,7 @@ export type ParentTests = {
   grades: { key: string; label: string }[];
   waiting: number;
   mostWaiting: number;
-  units: { id: string; name: string; topics: string[]; sentTestId: string | null }[];
+  units: { id: string; name: string; topics: string[]; sentTestId: string | null; answered: number }[];
   finished: {
     id: string;
     title: string;
@@ -89,8 +89,8 @@ export type ParentTest = {
   topics: { topic: string; right: number; asked: number }[];
   // Left out when nothing was missed.
   doing: {
-    skills: { id: string; name: string; status: "needs_support" | "on_track" | "unassessed" }[];
-    lesson: { state: "building" | "ready" | "failed"; id: string | null; watchedAt: number | null } | null;
+    skills: { id: string; name: string; status: import("./learning-types").LearningStatus }[];
+    lesson: { state: "building" | "ready" | "tomorrow" | "failed"; id: string | null; watchedAt: number | null } | null;
     game: { title: string; playedAt: number | null } | null;
     checkAgainAt: number | null;
   } | null;

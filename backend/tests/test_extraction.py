@@ -389,7 +389,7 @@ def test_reading_a_page_repairs_asks_again_once_and_lets_outages_through(monkeyp
             raise reply
         return provider.PageReading.model_validate(copy.deepcopy(reply))
     monkeypatch.setattr(vision, "structured_call", call)
-    unreadable = lambda: provider.ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+    unreadable = lambda: provider.ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
     # A drawn answer with no words: the page is read, that one answer is "unclear", and the log says so in a label.
     replies[:] = [odd]
     page = asyncio.run(provider.extract_with_vision(image_bytes))
@@ -405,7 +405,7 @@ def test_reading_a_page_repairs_asks_again_once_and_lets_outages_through(monkeyp
         asyncio.run(provider.extract_with_vision(image_bytes))
     assert stopped.value.code == "invalid_extraction" and len(asked) == 5
     # A timeout is not asked for again here: the upload pauses and is retried as a whole.
-    replies[:] = [provider.ExtractionError("provider_timeout", "Reading took too long. Please retry.", 504), odd]
+    replies[:] = [provider.ExtractionError("provider_timeout", "That took too long. Please try again.", 504), odd]
     with pytest.raises(provider.ExtractionError) as slow:
         asyncio.run(provider.extract_with_vision(image_bytes))
     assert slow.value.code == "provider_timeout" and len(asked) == 6

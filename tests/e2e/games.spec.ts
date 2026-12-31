@@ -271,7 +271,8 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   expect((await context.request.get(`/api/games/parent/${family.kid.id}/history`)).status()).toBe(403);
   expect((await context.request.get("/api/games/review")).status()).toBe(403);
 
-  // The parent sees what was played. One game, even done well, does not move a skill: that takes two different days.
+  // The parent sees what was played. This tab would take the parent back to the review page it was on, so it starts fresh.
+  await page.evaluate(() => sessionStorage.clear());
   await enterParent(page, context);
   await page.getByRole("button", { name: "Games", exact: true }).click();
   const history = page.locator(".game-history");
@@ -285,13 +286,13 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await page.getByRole("button", { name: "Skill map", exact: true }).click();
   const area = page.getByRole("button", { name: /^Fractions/ });
   await expect(area).toHaveAttribute("aria-pressed", "true");
-  await expect(area).toContainText("1 needs support");
+  await expect(area).toContainText("1 on track");
   const skill = page.locator(".skill-map-panel .skill-card").first();
   await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
-  await expect(skill.getByText("Needs support", { exact: true })).toBeVisible();
+  await expect(skill.getByText("On track", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
-  // One game done well did not move the skill yet. It has to be shown on two different days, in games or newer work.
-  await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["1", "0", /^\d+$/]);
+  // One wrong answer was only something to check again, and one game done well cleared it. A real gap takes two different days.
+  await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["0", "1", /^\d+$/]);
   expect(pageErrors).toEqual([]);
 });
 
@@ -341,7 +342,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect
     .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
     .toBe("completed");
-  // "All done" offers the next step: play again, or done for today.
+  // "All done" offers the next step: play one more, or done for today.
   const frame = page.frames().find((item) => item.url().includes("/frame"))!;
   const done = await frame.evaluate(() => {
     const node = document.querySelector('[data-sk-id="sk-done"]')!;
@@ -357,7 +358,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(next.getByRole("button", { name: /^Next game:/ })).toHaveCount(0);
   // Opened from the child's page, it leads back there: what was read, its lesson and its game.
   await expect(next.getByRole("link", { name: "Back to my page", exact: true })).toHaveAttribute("href", `/kid/homework?upload=${uploadId}`);
-  await next.getByRole("button", { name: "Play again", exact: true }).click();
+  await next.getByRole("button", { name: "Play one more", exact: true }).click();
   await expect.poll(() => new URL(page.url()).pathname.split("/").pop()).not.toBe(runId);
   // A game played again still remembers the page it came from.
   await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));

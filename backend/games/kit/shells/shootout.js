@@ -85,7 +85,7 @@
     };
     var out = K.build('shootout', spec, cfg), own = Array.isArray(spec.sisters) && spec.sisters.length ? spec.sisters : null, was = out.demo;
     // a game may bring rounds that only the lessons play: one with the same direction as the child's
-    if (own) out.demo = function (i, easy) { var way = function (o) { var ab = o && two(o); return ab ? readPace(o, 'a round', ab) : null; }, o0 = spec.rounds[i], me = way(Array.isArray(o0.alt) ? null : o0), pick = me && own.filter(function (o) { var s = way(o); return s && s.ax === me.ax && s.cross === me.cross; })[0]; if (!pick && me && !me.cross) return was(i, easy); pick = pick || own[i % own.length]; return K.build('shootout', Object.assign({}, spec, { play: false, sisters: null, rounds: [pick, pick, pick] }), cfg).demo(0, easy); };
+    if (own) out.demo = function (i, easy) { var way = function (o) { var ab = o && two(o); return ab ? readPace(o, 'a round', ab) : null; }, o0 = spec.rounds[i], me = way(Array.isArray(o0.alt) ? null : o0), pick = me && own.filter(function (o) { var s = way(o); return s && s.ax === me.ax && s.cross === me.cross; })[0]; if (!pick && me && !me.cross) return was(i, easy); pick = pick || own[i % own.length]; return K.build('shootout', Object.assign({}, spec, { play: false, sisters: null, rounds: [pick, pick, pick], example: pick }), cfg).demo(0, easy); };
     return out;
   });
 

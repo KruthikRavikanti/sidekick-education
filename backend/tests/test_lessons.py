@@ -12,9 +12,9 @@ import pytest
 from backend import main
 from backend.games.robot import RobotUnavailable
 from backend.gap.catalog import seed_catalog
-from backend.lessons import build, findings, frame, jobs, library, robot as lesson_robot, service, smoke, voice, writer
+from backend.lessons import after_upload, build, findings, frame, jobs, library, need, robot as lesson_robot, service, smoke, voice, writer
 from backend.lessons.engine import checks, intake
-from backend.lessons.engine.kit import assemble, catalog
+from backend.lessons.engine.kit import assemble, catalog, coverage
 from backend.lessons.writer import KeyItem, LessonKey, LessonReview, ReviewNote
 from backend.provider import ExtractionError
 from backend.tests.account_helpers import create_child, mutate, picker, select_child, setup_pin, signup, unlock
@@ -265,6 +265,8 @@ def test_checker_stops_a_false_fact_an_unkind_word_and_a_piece_that_is_not_there
     assert 'no piece called' in errors(lambda s: s['parts'][0]['steps'].insert(0, {'do': [{'op': 'put', 'piece': 'hologram', 'id': 'h'}]}))
     assert 'parts' in errors(lambda s: s.update(parts=s['parts'][:1]))
     assert checks.check_fact('8 ÷ 5 + 1 1/4 = 2 17/20') is True and checks.check_fact('47 - 19 = 32') is False
+    # A fraction is one number, so dividing by one half doubles.
+    assert checks.check_fact('4 ÷ 1/2 = 8') is True and checks.check_fact('3/4 ÷ 4/5 = 15/16') is True and checks.check_fact('4 ÷ 1/2 = 2') is False
 
 
 def test_intake_teaches_only_a_miss_that_code_confirmed():
@@ -376,13 +378,56 @@ def test_robot_plays_a_shipped_lesson_every_way_and_stops_a_broken_page(tmp_path
     html, nonce = frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going')
     report = node_robot_or_skip(html, nonce, shots_dir=tmp_path)
     assert report['passed'], lesson_robot.failures(report)
-    # Right answers, a slip first, and right answers again on a small upright phone.
-    assert [run['mode'] for run in report['runs']] == ['right', 'slip', 'phone'] and all(run['turns'] >= 2 for run in report['runs'])
+    # Right answers, a slip first, missing until the lesson shows the answer, and right answers again on a small upright phone.
+    assert [run['mode'] for run in report['runs']] == ['right', 'slip', 'help', 'phone'] and all(run['turns'] >= 2 for run in report['runs'])
     assert all(run['smallestText'] >= 9 for run in report['runs'])   # the smallest words on any piece, in real pixels
     assert len(list(tmp_path.glob('turn*.png'))) >= 2 and len(list(tmp_path.glob('phone-turn*.png'))) >= 2 and (tmp_path / 'end.png').exists()
     # A page whose lesson never loads is stopped, with a reason the writer can read.
     broken = node_robot_or_skip(html.replace('window.__SK_LESSON', 'window.__SK_NOTHING', 1), nonce)
     assert not broken['passed'] and lesson_robot.failures(broken)
+
+
+def area_turn(**turn):
+    """The area lesson with its tap turn changed. The first row of five squares is filled before the turn, the other ten are not."""
+    source = script()
+    step = next(step for part in source['parts'] for step in part['steps'] if step.get('turn', {}).get('type') == 'tap')
+    step['turn'] = {key: value for key, value in step['turn'].items() if key != 'right'} | turn
+    return source
+
+
+def tapped(source, *modes):
+    lesson = checked(source)
+    return node_robot_or_skip(*frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going'), modes=modes)
+
+
+def test_a_child_who_taps_the_right_squares_is_right_whatever_was_filled_before():
+    # Asked for the rest only, and the first row is filled already: "Shade the last rows" with nothing to undo first.
+    report = tapped(area_turn(right=list(range(5, 15))), 'right', 'slip', 'help')
+    assert report['passed'], lesson_robot.failures(report)
+    # A number of taps counts new taps only.
+    report = tapped(area_turn(count=10), 'right', 'help')
+    assert report['passed'], lesson_robot.failures(report)
+
+
+@pytest.mark.parametrize('turn, said', [
+    ({'right': [0, 1]}, 'it can only be done by tapping things off, which no child would guess'),
+    ({'right': [0, 1, 2, 3, 4]}, 'its answer is already picked before the child'),
+    ({'right': [5, 99]}, 'there is nothing on the board to tap for part of its answer (99)'),
+])
+def test_the_robot_stops_a_lesson_a_child_cannot_finish_by_tapping(turn, said):
+    report = tapped(area_turn(**turn), 'right')
+    assert not report['passed'] and 'a child cannot finish it' in ' '.join(lesson_robot.failures(report)) and said in ' '.join(lesson_robot.failures(report))
+
+
+def test_every_piece_takes_a_childs_taps_with_something_picked_before(tmp_path):
+    # The real player and every kit piece: new taps, the whole board, untap and tap again, counts, and Show me.
+    lesson = checked()
+    html, _ = frame.build_document(lesson, assemble.bundle())
+    # The pieces that can start with something picked, and a few of each other kind. SIDEKICK_LESSONS_VERIFY_ALL=1 plays all of them.
+    few = ['bars', 'pie', 'grid', 'blocks', 'counters', 'pictures', 'checklist', 'fractionwall', 'meter', 'pricetags', 'soundboxes', 'text', 'coins', 'numberline', 'roundhill', 'share']
+    every = __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL')
+    out = in_browser('lesson_taps.mjs', open_page(html, tmp_path / 'kit.html'), *([] if every else few), timeout=600)
+    assert out['off'] == [] and out['errors'] == [] and out['tried']['groups'] >= 16
 
 
 def ribbon(bars=None):
@@ -812,7 +857,8 @@ def lessons_on(monkeypatch):
     monkeypatch.setenv('SIDEKICK_LESSON_VOICE', 'silent')
     monkeypatch.setenv('VISION_API_KEY', 'test-key')
     monkeypatch.setenv('VISION_MODEL', 'test-model')
-    for name in ('LESSONS_MODEL', 'GAMES_MODEL', 'SIDEKICK_LESSONS_SUBJECTS', 'SIDEKICK_LESSON_BUILDS_PER_DAY', 'SIDEKICK_LESSONS_REVIEW', 'SIDEKICK_PROCESSING_MODE'):
+    for name in ('LESSONS_MODEL', 'GAMES_MODEL', 'SIDEKICK_LESSONS_SUBJECTS', 'SIDEKICK_LESSON_BUILDS_PER_DAY', 'SIDEKICK_LESSONS_REVIEW', 'SIDEKICK_PROCESSING_MODE',
+                 'DATABASE_URL', 'SIDEKICK_KIT_DIR'):   # a developer's own .env must not give these tests a kit folder to build pieces in
         monkeypatch.delenv(name, raising=False)
 
 
@@ -999,8 +1045,8 @@ def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family,
     adapter = stand_ins()
     all_right = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
     # Settled from what is stored: nothing is queued, so the page never says a lesson is coming.
-    assert ask(client, all_right).json() == {'queued': False, 'state': 'none'}
-    assert adapter.calls == [] and suggestion(client, all_right) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
+    assert ask(client, all_right).json() == {'queued': False, 'state': 'none', 'reason': 'nothing_to_teach'}
+    assert adapter.calls == [] and suggestion(client, all_right) == {'enabled': True, 'state': 'none', 'reason': 'nothing_to_teach', 'lesson': None, 'canRequest': False}
     # A reading page is not taught yet.
     reading = upload(security_context, child, [('Which word has a long vowel?', 'cat', 'incorrect', 'RF.1.2-1')])
     ask(client, reading)
@@ -1071,6 +1117,17 @@ def test_a_build_the_provider_dropped_is_tried_again_later_but_not_forever(famil
         assert json.loads(conn.execute('SELECT outcome_json FROM lesson_jobs WHERE upload_id=?', (other,)).fetchone()[0])['code'] == 'robot_unavailable'
 
 
+DAY = 24 * 3600
+
+
+def history_today(client, child):
+    """What the parent's Lessons page says about today, then back to the child."""
+    picker(client); unlock(client)
+    found = client.get(f"/api/lessons/parent/{child['id']}/history").json()['today']
+    select_child(client, child['id'])
+    return found
+
+
 def test_a_family_gets_a_few_lesson_builds_a_day(family, security_context, lessons_on, monkeypatch, clock):
     child, client = family
     monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
@@ -1078,11 +1135,26 @@ def test_a_family_gets_a_few_lesson_builds_a_day(family, security_context, lesso
     stand_ins(FakeAdapter([script(), script(), script()]))
     uploads = [upload(security_context, child) for _ in range(3)]
     free = upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])
-    assert ask(client, free).json() == {'queued': False, 'state': 'none'}   # nothing to teach: it costs nothing and is not counted
+    assert ask(client, free).json() == {'queued': False, 'state': 'none', 'reason': 'nothing_to_teach'}   # it costs nothing and is not counted
     assert ask(client, uploads[0]).json()['queued'] and ask(client, uploads[1]).json()['queued']
-    assert suggestion(client, uploads[2])['canRequest'] is False and ask(client, uploads[2]).json() == {'queued': False, 'state': 'none'}
-    clock.advance(service.DAY + 1)
-    assert ask(client, uploads[2]).json() == {'queued': True, 'state': 'building'}
+    # Two are made. The third is kept for tomorrow, and the child's page can say so: a different reply from "nothing to teach".
+    assert suggestion(client, uploads[2])['canRequest'] is True
+    assert ask(client, uploads[2]).json() == {'queued': False, 'state': 'none', 'reason': 'daily_limit'}
+    assert suggestion(client, uploads[2]) == {'enabled': True, 'state': 'none', 'reason': 'daily_limit', 'lesson': None, 'canRequest': False}
+    # A page with nothing to teach still says that, limit or no limit.
+    assert ask(client, upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])).json()['reason'] == 'nothing_to_teach'
+    with security_context.db.transaction() as conn:
+        family_id = conn.execute('SELECT account_id FROM kid_profiles').fetchone()['account_id']
+        assert library.today(conn, family_id, clock.now()) == (2, 2) and library.left_today(conn, family_id, clock.now()) == 0
+        assert library.claim_next(conn, clock.now()) is None   # nothing is built before its day
+    parent = history_today(client, child)
+    assert parent == {'limit': 2, 'made': 2, 'left': 0, 'tomorrow': True}
+    # The next day it is made by itself, and it counts for that day.
+    clock.advance(DAY)
+    assert suggestion(client, uploads[2])['state'] == 'building'
+    assert run(jobs.drain(security_context.db, clock, *(main.app.state._state[name] for name in ('lesson_adapter', 'lesson_voice', 'lesson_robot')))) == 1
+    assert suggestion(client, uploads[2])['state'] == 'ready'
+    assert history_today(client, child) == {'limit': 2, 'made': 1, 'left': 1, 'tomorrow': False}
 
 
 def test_a_build_left_running_by_a_dead_server_is_picked_up_again(family, security_context, lessons_on, clock):
@@ -1600,7 +1672,7 @@ def test_a_child_with_no_answers_on_their_page_still_gets_a_lesson(family, secur
     select_child(client, child['id'])
     calls = len(adapter.calls)
     another = upload(security_context, child, [('Area of a 2 by 4 rectangle =', None, 'ungraded', SKILL)])
-    assert ask(client, another).json() == {'queued': False, 'state': 'none'} and len(adapter.calls) == calls
+    assert ask(client, another).json() == {'queued': False, 'state': 'none', 'reason': 'nothing_to_teach'} and len(adapter.calls) == calls
 
 
 
@@ -1712,3 +1784,483 @@ def test_a_lesson_taken_one_step_further_is_marked_so_for_the_parent(family, sec
     picker(client); unlock(client)
     entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
     assert entry['fromRightAnswer'] is True
+
+
+# ------------------------------------------------------------------ what the lesson is about (backend/lessons/need.py)
+
+SOUP = ('Soup is shared equally: 8 pounds among 5 shelters. Then each shelter gets 1 1/4 pounds more. How much does each shelter have?', '4 1/4')
+SOUP_KEY = '8 ÷ 5 + 1 1/4 = 2 17/20'
+ADDING = '5.NF.A.2-1'    # "Solve add and subtract fraction word problems", what the question is sorted under
+SHARING = '5.NF.B.3-2'   # "Solve sharing problems with fraction answers", what the child needs
+
+
+def test_every_mistake_code_knows_has_words_a_child_can_read():
+    source = Path(intake.__file__).read_text(encoding='utf-8')
+    import re
+    slips = set(re.findall(r"\(?'([a-z]+(?:_[a-z]+)+)', f?'([a-z][^']+)'", source)) - {('', '')}
+    slips = {(name, words) for name, words in slips if ' ' in words}
+    assert len(slips) > 40
+    for name, words in sorted(slips):
+        label = need.label_for((name, words), 'How much does each one get?')
+        assert label and 5 < len(label) <= 40 and label[0].isupper() and not label.endswith('.'), (name, words, label)
+        for bad in [*catalog.RULES['never_say'], '—', '–', '_', '{', 'instead']:
+            assert bad not in label.lower(), label
+    # An operation swapped for another in a word problem, whichever two they are.
+    for used in intake.SIGN.values():
+        for needed in intake.SIGN.values():
+            if used != needed:
+                assert need.label_for((f'{used[0]}_instead', f'{used[0]} where the problem needs {needed[1]} (worked 8 - 5)'), '')
+    assert need.label_for(('subtracted_instead', 'subtracted where the problem needs dividing (x)'), 'How many bags of 5 can they fill?') == 'Dividing, not taking away'
+    halves = need.slips_in('1/2 + 1/4 =', '2/6')[0], need.slips_in('1/5 + 2/5 =', '3/10')[0]
+    assert need.label_for(halves[0], '1/2 + 1/4 =') == 'Make the pieces the same size first' and need.label_for(halves[1], '1/5 + 2/5 =') == 'Count the pieces, keep their size'
+
+
+def test_a_known_mistake_names_the_need_and_an_unknown_one_leaves_the_question_skill():
+    rows = intake.skill_rows()
+    slips = need.slips_in(*SOUP, '2 17/20', SOUP_KEY)
+    told = need.describe(rows[ADDING], slips, SOUP[0], SOUP_KEY)
+    assert told['label'] == 'Sharing equally, not taking away' and told['skillId'] == SHARING and told['slip'].startswith('subtracted where the problem needs dividing')
+    # A child who shares right but adds wrong is told about that instead, and an unknown mistake changes nothing.
+    assert need.describe(rows[ADDING], [], SOUP[0], SOUP_KEY) == {'skillId': ADDING, 'label': rows[ADDING]['subskill'], 'slip': None}
+    # A question already sorted under the operation it needed keeps its own skill.
+    whole = need.slips_in('24 stickers are shared by 4 friends. How many does each get?', '20', '6', '24 ÷ 4 = 6')
+    assert need.describe(rows['3.OA.A.3-1'], whole, '24 stickers are shared by 4 friends.', '24 ÷ 4 = 6')['skillId'] == '3.OA.A.3-1'
+    assert need.describe(rows['2.OA.A.1-1'], whole, '24 stickers are shared by 4 friends.', '24 ÷ 4 = 6')['skillId'] == '3.OA.A.2-1'
+    for skill in ('5.NF.B.7-3', '6.NS.A.1-3', '5.NBT.B.7-3', '5.NF.B.3-2', '3.OA.A.2-1', '3.OA.A.2-2', '5.NF.B.6-1', '5.NBT.B.7-2', '3.OA.A.3-1'):
+        assert skill in rows
+
+
+def test_a_lesson_beside_the_known_mistake_is_sent_back_and_one_with_no_known_mistake_is_not():
+    # 16 for a 5 by 3 rectangle is its edge, so code knows the mistake, and question 3 stops the lesson.
+    off = 'part 6: the trick is about counting, not about the space inside'
+    result, adapter = make(adapter=FakeAdapter([script(), script()], [must(off, question=3)]))
+    assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:review', 'review'] and adapter.told == [['must fix: ' + off]]
+    assert result.lesson['need'] == {'skillId': SKILL, 'label': 'The space inside, not the edge', 'slip': result.brief['slip']['confirmed_by_code'][0]}
+    assert adapter.sent[1]['brief']['need']['label'] == 'The space inside, not the edge'
+    # 14 is no mistake code knows: the same note is only polish, as before.
+    unknown = page(item('4', 'Area of a 5 by 3 rectangle =', '14', 'not right'))
+    result, adapter = make(unknown, adapter=FakeAdapter([script(), script()], [must(off, question=3)]))
+    assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:polish', 'review'] and result.lesson['need']['slip'] is None
+    # A lesson that starts from a right answer is about no mistake at all.
+    result, _ = make(page(item('5', 'Area of a 5 by 3 rectangle =', '15', 'right')), when_all_right=True)
+    assert result.ok and 'need' not in result.lesson
+
+
+def test_a_mistake_about_another_skill_brings_that_skills_pieces_to_the_writer():
+    found = page(item('3', *SOUP, 'not right', skill=ADDING))
+    result, adapter = make(found, adapter=FakeAdapter(answer='2 17/20', check=SOUP_KEY))
+    brief = adapter.sent[1]['brief']
+    assert brief['need'] == {'skillId': SHARING, 'label': 'Sharing equally, not taking away', 'slip': brief['slip']['confirmed_by_code'][0]}
+    first = coverage.suggest(intake.skill_rows()[SHARING])[0]
+    assert list(brief['pieces']['suggested'])[:len(first)] == first and brief['skill']['subskill_id'] == ADDING
+
+
+def keep_key(security, upload_id, answer, check, problem=0):
+    """Keep an answer key on one problem of an upload, as the background worker does while the page is checked."""
+    with security.db.transaction() as conn:
+        ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order LIMIT 1 OFFSET ?', (upload_id, problem)).fetchone()['id']
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': ref, 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), ref))
+    return ref
+
+
+def test_the_one_need_of_an_upload_follows_the_mistake_before_and_after_its_lesson(family, security_context, lessons_on, clock):
+    child, client = family
+
+    def asked(upload_id):
+        with security_context.db.transaction() as conn:
+            return service.need_for_upload(conn, upload_id, clock.now())
+
+    upload_id = upload(security_context, child, [('1/2 + 1/4 =', '3/4', 'correct', '5.NF.A.1-1'), (*SOUP, 'incorrect', ADDING)])
+    # Before any answer key: the missed question, and nothing known about why yet.
+    before = asked(upload_id)
+    assert before['skillId'] == ADDING and before['slip'] is None and before['settled'] is True
+    with security_context.db.transaction() as conn:
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'pending': clock.now()}), before['problemId']))
+    assert asked(upload_id)['settled'] is False   # a key is on its way: the mistake may still turn out to be known
+    ref = keep_key(security_context, upload_id, '2 17/20', SOUP_KEY, problem=1)
+    known = asked(upload_id)
+    assert known == {'skillId': SHARING, 'label': 'Sharing equally, not taking away', 'slip': known['slip'], 'problemId': ref, 'settled': True}
+    # The lesson says the same thing on its card, and the evidence stays on the question's own skill.
+    stand_ins(FakeAdapter(answer='2 17/20', check=SOUP_KEY))
+    ask(client, upload_id)
+    assert suggestion(client, upload_id)['lesson']['skill'] == 'Sharing equally, not taking away' and asked(upload_id) == known
+    with security_context.db.transaction() as conn:
+        stored = conn.execute('SELECT * FROM lessons').fetchone()
+        assert stored['subskill_id'] == ADDING
+        # A lesson stored before lessons kept their need is read the same way, from the problem it was made for.
+        old = json.loads(stored['lesson_json'])
+        old.pop('need')
+        conn.execute('UPDATE lessons SET lesson_json=?', (json.dumps(old),))
+    assert asked(upload_id) == known and suggestion(client, upload_id)['lesson']['skill'] == 'Sharing equally, not taking away'
+    # Nothing missed, not read yet, or not there at all: no need to follow.
+    assert asked(upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])) is None
+    assert asked(upload(security_context, child, state='processing')) is None and asked('not-an-upload') is None
+
+
+# ------------------------------------------------------------------ nothing on the screen but words for a child
+
+def test_words_meant_for_a_computer_never_reach_the_screen():
+    for lesson in SHIPPED.values():
+        assert checks.shown_errors(checks.normalise(copy.deepcopy(lesson))) == []
+    for change, said in (({'title': 'Number {n}, together'}, 'never see'), ({'trick': 'Fill it — then count.'}, 'dash'), ({'end': 'You did it!.'}, 'twice'), ({'sub': 'undefined'}, 'never see')):
+        assert any(said in line for line in checks.shown_errors(checks.normalise(script(**change)))), change
+    # The words on a turn card and on the board are read too, and a word that is really math is fine.
+    source = script()
+    turn = next(step['turn'] for part in source['parts'] for step in part['steps'] if step.get('turn', {}).get('type') == 'choose')
+    turn['ask'], turn['options'][0]['t'] = 'Is the slope undefined?', '${answer}'
+    assert [line for line in checks.shown_errors(checks.normalise(source))] == ['part 3: a word on the board has text a child should never see: "${answer}"']
+    # A lesson for a child is held to it, and an older title is tidied on its card.
+    brief = make()[0].brief
+    assert any('"title" has a dash' in line for line in build.check(script(title='Number 4 — together'), brief)[1])
+
+
+# ------------------------------------------------------------------ the family's lessons for today
+
+def used_today(security, clock):
+    with security.db.transaction() as conn:
+        account = conn.execute('SELECT account_id FROM kid_profiles').fetchone()['account_id']
+        return library.today(conn, account, clock.now()), library.left_today(conn, account, clock.now())
+
+
+def test_a_lesson_that_did_not_work_out_gives_its_place_back_but_not_without_end(family, security_context, lessons_on, monkeypatch, clock):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    stand_ins(FakeAdapter([script(facts=['2 + 2 = 5'])] * 40))   # never passes the checks
+    for made in range(1, 5):
+        assert ask(client, upload(security_context, child)).json()['queued'], made
+        assert used_today(security_context, clock)[0] == (0, made)
+    # Four tries for two lessons: enough for one day, however many pages come in.
+    assert used_today(security_context, clock)[1] == 0
+    assert ask(client, upload(security_context, child)).json() == {'queued': False, 'state': 'none', 'reason': 'daily_limit'}
+    clock.advance(DAY)
+    assert used_today(security_context, clock) == ((0, 0), 2)
+
+
+def test_one_lesson_waits_for_tomorrow_the_latest_one_asked_for(family, security_context, lessons_on, monkeypatch, clock):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '1')
+    stand_ins(FakeAdapter([script(), script()]))
+    first, second, third = (upload(security_context, child) for _ in range(3))
+    assert ask(client, first).json()['queued']
+    for page_id in (second, third, third):   # asked twice: still one
+        assert ask(client, page_id).json()['reason'] == 'daily_limit'
+    with security_context.db.transaction() as conn:
+        assert [row['upload_id'] for row in conn.execute("SELECT * FROM lesson_jobs WHERE status='queued'")] == [third]
+    # A lesson that was turned down is not one that waits, and asking about it never costs the waiting one its place.
+    turned_down = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        library.enqueue(conn, child['id'], turned_down, clock.now())
+        library.close_job(conn, library.job_for(conn, turned_down, clock.now())['id'], clock.now(), 'failed', outcome={'code': 'not_verified'})
+    assert ask(client, turned_down).json() == {'queued': False, 'state': 'none'} and suggestion(client, turned_down)['reason'] is None
+    assert suggestion(client, third)['reason'] == 'daily_limit'
+    # On the new day the child's home starts it when no separate worker is there to.
+    clock.advance(DAY)
+    assert client.get('/api/lessons/kid/practice').status_code == 200
+    assert suggestion(client, third)['state'] == 'ready'
+
+
+def test_the_day_is_the_familys_day_not_the_last_24_hours(family, security_context, lessons_on, monkeypatch, clock):
+    from backend.gap.config import CONFIG
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '1')
+    stand_ins(FakeAdapter([script(), script()]))
+    while CONFIG.date(clock.now() + 3600) == CONFIG.date(clock.now()):   # to the last hour of the day
+        clock.advance(3600)
+    assert ask(client, upload(security_context, child)).json()['queued'] and used_today(security_context, clock)[1] == 0
+    clock.advance(3600)
+    assert used_today(security_context, clock) == ((0, 0), 1)   # "tomorrow" is true the next morning
+
+
+def test_no_answer_key_is_made_once_todays_lessons_are_used_up(family, security_context, lessons_on, monkeypatch, clock):
+    from backend.lessons import earlykey
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '1')
+    stand_ins()
+    adapter = FakeAdapter()
+    page_id = upload(security_context, child)
+    with security_context.db.transaction() as conn:
+        ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order', (page_id,)).fetchone()['id']
+    ask(client, upload(security_context, child))
+    run(earlykey.work(security_context, child['id'], page_id, ref, make=lambda: adapter))
+    assert adapter.calls == []
+    clock.advance(DAY)
+    run(earlykey.work(security_context, child['id'], page_id, ref, make=lambda: adapter))
+    assert adapter.calls == ['key']
+
+
+# ------------------------------------------------------------------ a page a grown-up sent in (backend/lessons/after_upload.py)
+
+def sent_by(security, upload_id, who):
+    with security.db.transaction() as conn:
+        conn.execute('UPDATE homework_uploads SET sent_by=? WHERE id=?', (who, upload_id))
+    return upload_id
+
+
+def as_parent(client, child, path):
+    picker(client); unlock(client)
+    response = client.get(path)
+    select_child(client, child['id'])
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_a_page_a_grown_up_sent_gets_its_lesson_and_game_from_the_server_once(family, security_context, lessons_on, monkeypatch, clock):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'worker')
+    monkeypatch.setenv('SIDEKICK_GAMES_AUTOGENERATE', 'true')
+    monkeypatch.setenv('SIDEKICK_GAMES_REQUIRE_APPROVAL', 'false')
+    page_id = sent_by(security_context, upload(security_context, child), 'parent')
+    for _ in range(3):   # however often it is started
+        after_upload.start(security_context, child['id'], page_id)
+    with security_context.db.transaction() as conn:
+        assert [row['upload_id'] for row in conn.execute('SELECT * FROM lesson_jobs')] == [page_id]
+        assert [row['subskill_id'] for row in conn.execute('SELECT * FROM game_jobs')] == [SKILL]
+    path = f"/api/lessons/parent/{child['id']}/made/{page_id}"
+    assert client.get('/api/lessons/kid/added').json() == {'page': {'uploadId': page_id, 'state': 'making', 'lesson': None}}
+    assert as_parent(client, child, path) == {'name': 'Alex', 'lesson': {'state': 'making', 'id': None, 'title': None, 'watched': False}, 'game': {'state': 'making', 'title': None, 'played': False}}
+
+    run(jobs.drain(security_context.db, clock, FakeAdapter(), voice.SilentVoice(), FakeRobot()))
+    waiting = client.get('/api/lessons/kid/added').json()['page']
+    assert waiting['state'] == 'lesson' and waiting['lesson']['title'] == AREA['title'] and waiting['uploadId'] == page_id
+    # It is on the card, so the row under it does not offer the same lesson again.
+    assert client.get('/api/lessons/kid/practice').json()['items'] == []
+    parent = as_parent(client, child, path)
+    assert parent['lesson'] == {'state': 'ready', 'id': waiting['lesson']['id'], 'title': AREA['title'], 'watched': False}
+    # Watched to the end: the card has done its job (the game is still being made, so it says so), and the parent sees it.
+    view = client.get(f"/api/lessons/kid/{waiting['lesson']['id']}").json()
+    body = {'token': view['messageToken'], 'key': key(), 'result': {'turns': [], 'ms': 1000, 'whole': True}}
+    assert mutate(client, 'POST', f"/api/lessons/kid/{view['id']}/finish", json=body).status_code == 200
+    assert client.get('/api/lessons/kid/added').json()['page']['state'] == 'making'
+    assert [item['id'] for item in client.get('/api/lessons/kid/practice').json()['items']] == [view['id']]
+    assert as_parent(client, child, path)['lesson']['watched'] is True
+
+
+def test_a_server_without_a_worker_makes_the_lesson_and_the_game_itself(family, security_context, lessons_on, monkeypatch, clock):
+    """How the live app runs: one server, no separate worker, and nobody at the child's page."""
+    from types import SimpleNamespace
+    from backend.games import jobs as game_jobs
+    child, _ = family
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'inline')
+    monkeypatch.setenv('SIDEKICK_GAMES_AUTOGENERATE', 'true')
+    for name in ('SIDEKICK_UPLOADS_PER_DAY', 'SIDEKICK_MODEL_CALLS_PER_DAY', 'SIDEKICK_GAME_BUILDS_PER_DAY', 'SIDEKICK_STORAGE_MB_PER_FAMILY', 'SIDEKICK_PENDING_UPLOADS_PER_FAMILY'):
+        monkeypatch.delenv(name, raising=False)   # as they are on a server
+    monkeypatch.setenv('SIDEKICK_GAMES_REQUIRE_APPROVAL', 'false')
+    lessons, games, real = [], [], jobs.drain
+
+    async def make_lessons(db, clock):
+        lessons.append(await real(db, clock, FakeAdapter([script(), script()]), voice.SilentVoice(), FakeRobot()))
+
+    async def make_games(db, clock):
+        games.append(1)
+    monkeypatch.setattr(jobs, 'drain', make_lessons)
+    monkeypatch.setattr(game_jobs, 'drain', make_games)
+
+    async def send(page_id):
+        after_upload.start(security_context, child['id'], page_id)
+        while after_upload._TASKS:   # one may start another
+            await asyncio.gather(*after_upload._TASKS)
+    monkeypatch.setattr(after_upload, 'ASK_AGAIN_SECONDS', .01)
+    # In development and in tests the child's page starts them, so nothing calls a real model by surprise.
+    first = sent_by(security_context, upload(security_context, child), 'parent')
+    run(send(first))
+    assert not lessons and not games
+    monkeypatch.setattr(security_context, 'settings', SimpleNamespace(**{**vars(security_context.settings), 'app_env': 'production'}))
+    run(send(sent_by(security_context, upload(security_context, child), 'parent')))
+    assert lessons == [2] and games == [1]   # the one that was waiting is made too
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 2
+
+    # A lesson kept for the next day is made on the next day, also when no child is there to ask.
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    run(send(sent_by(security_context, upload(security_context, child), 'parent')))
+    monkeypatch.setattr(after_upload, 'LOOK_SECONDS', .01)
+
+    async def a_while():
+        task = asyncio.create_task(after_upload.tend(security_context))
+        await asyncio.sleep(.5)
+        task.cancel()
+    lessons.clear()
+    run(a_while())
+    assert lessons and not any(lessons)
+    clock.advance(DAY)
+    run(a_while())
+    assert sum(lessons) == 1
+
+
+def test_the_card_on_the_childs_home_is_only_for_a_grown_ups_page_and_never_stays_for_nothing(family, security_context, lessons_on, clock):
+    child, client = family
+    own = upload(security_context, child)
+    stand_ins()
+    ask(client, own)
+    assert client.get('/api/lessons/kid/added').json() == {'page': None}   # from before this was kept: nobody knows who sent it
+    sent_by(security_context, own, 'kid')
+    assert client.get('/api/lessons/kid/added').json() == {'page': None}
+    # Still being read: the child hears that it is there.
+    reading = sent_by(security_context, upload(security_context, child, state='processing'), 'parent')
+    assert client.get('/api/lessons/kid/added').json()['page']['state'] == 'making'
+    # Could not be read, or nothing came of it: no card, and never a reason.
+    sent_by(security_context, reading, 'kid')
+    clock.advance(1)
+    sent_by(security_context, upload(security_context, child, state='failed'), 'parent')
+    assert client.get('/api/lessons/kid/added').json() == {'page': None}
+    nothing = sent_by(security_context, upload(security_context, child, [('Which word has a long vowel?', 'cat', 'incorrect', 'RF.1.2-1')]), 'parent')
+    after_upload.start(security_context, child['id'], nothing)
+    assert client.get('/api/lessons/kid/added').json() == {'page': None}
+    assert as_parent(client, child, f"/api/lessons/parent/{child['id']}/made/{nothing}")['lesson']['state'] == 'none'
+    # A week later the page is no longer news.
+    clock.advance(1)
+    late = sent_by(security_context, upload(security_context, child), 'parent')
+    after_upload.start(security_context, child['id'], late)
+    assert client.get('/api/lessons/kid/added').json()['page']['uploadId'] == late
+    with security_context.db.transaction() as conn:
+        assert after_upload._added_page(conn, child['id'], clock.now() + (after_upload.SHOWN_DAYS + 1) * DAY) is None
+
+
+def test_the_daily_limit_holds_for_a_grown_ups_page_too(family, security_context, lessons_on, monkeypatch, clock):
+    child, client = family
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '1')
+    stand_ins(FakeAdapter([script(), script()]))
+    ask(client, upload(security_context, child))
+    page_id = sent_by(security_context, upload(security_context, child), 'parent')
+    after_upload.start(security_context, child['id'], page_id)
+    assert client.get('/api/lessons/kid/added').json()['page']['state'] == 'tomorrow'
+    assert as_parent(client, child, f"/api/lessons/parent/{child['id']}/made/{page_id}")['lesson']['state'] == 'tomorrow'
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 1
+
+
+def test_another_familys_page_is_never_shown_or_started(family, security_context, lessons_on, client_factory):
+    child, client = family
+    page_id = sent_by(security_context, upload(security_context, child), 'parent')
+    after_upload.start(security_context, 'someone-else', page_id)
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lesson_jobs').fetchone()[0] == 0
+    path = f"/api/lessons/parent/{child['id']}/made/{page_id}"
+    assert client.get(path).status_code == 403   # a child's session is not a parent's
+    other = client_factory()
+    signup(other, email='other@example.com'); setup_pin(other)
+    unlock(other)
+    sibling = create_child(other, name='Sam').json()
+    assert other.get(path).status_code == 404 and other.get(f"/api/lessons/parent/{sibling['id']}/made/{page_id}").status_code == 404
+
+
+# ------------------------------------------------------------------ the Sound button in the lesson bar
+
+def in_browser(script_name, page_file, *args, timeout=300):
+    """Run one of the browser scripts beside this file on a built lesson page, or skip where there is no Node or no browser."""
+    if not lesson_robot.available():
+        pytest.skip('Node.js is not available here')
+    done = subprocess.run(['node', str(Path(__file__).with_name(script_name)), str(page_file), *args], cwd=str(frame.ROOT), capture_output=True, text=True, timeout=timeout)
+    if done.returncode and 'Executable doesn' in done.stderr:
+        pytest.skip('no browser here')
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+def open_page(html, file):
+    """A built lesson page without its own policy tag, so a test script can look inside it."""
+    import re
+    file.write_text(re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', html), encoding='utf-8')
+    return file
+
+
+def test_sound_off_silences_a_lesson_shows_the_words_and_keeps_its_time(tmp_path):
+    lesson = checked()
+    sound = run(voice.voice_lesson(lesson, ToneVoice()))
+    lesson['voiced'] = True
+    html, _ = frame.build_document(lesson, frame.kit_bundle(lesson), sound)
+    for seen in in_browser('lesson_sound.mjs', open_page(html, tmp_path / 'voiced.html')):
+        on, off, later, mid, back = (seen[name] for name in ('on', 'off', 'later', 'mid', 'back'))
+        assert seen['errors'] == [] and seen['box']['height'] >= 44 and seen['box']['x'] >= 0, seen['name']
+        assert on['playing'] and not on['muted'] and on['button'] == 'true' and on['chimes'] == 3 and on['words'] == 'false'
+        # Off: no voice, no chimes, the words are up, the app is told, and the line keeps its place in time.
+        assert off['muted'] and off['button'] == 'false' and off['chimes'] == 0 and off['words'] == 'true' and off['shown'] == 'visible' and off['cap'] and later['sent'] == [False]
+        assert later['pos'] > off['pos'] or later['clip'] != off['clip']
+        assert mid['muted'] and mid['clip'] != off['clip']
+        # On again in the middle of a line: heard from there, and the words go back to how the child had them.
+        assert not back['muted'] and back['playing'] and back['clip'] == mid['clip'] and back['pos'] >= mid['pos'] and back['words'] == 'false' and seen['silent']['sent'] == [False, True] and back['chimes'] == 3
+        # A device that never let the voice start: the words carry the lesson, in plain words, and a tap on Sound tries again.
+        assert seen['lost']['sound'] is False and seen['lost']['button'] == 'false' and seen['lost']['words'] == 'true' and 'Tap Sound to try again' in seen['lost']['toast']
+        assert seen['silent']['pos'] > seen['lost']['pos'] and seen['again']['sound'] and seen['again']['playing'] and seen['again']['toastHidden']
+        # Yesterday's choice comes with the page.
+        assert seen['told']['muted'] and seen['told']['button'] == 'false' and seen['told']['sub'].endswith('Sound is off, so the words will show.') and 'Turn your sound on' not in seen['told']['sub']
+
+
+def test_stored_lessons_are_played_again_without_changing_anything(family, security_context, lessons_on, monkeypatch, capsys, clock):
+    from types import SimpleNamespace
+    from backend.lessons import __main__ as tools
+    child, client = family
+    stand_ins(FakeAdapter([script(), script()]))
+    for _ in range(2):
+        ask(client, upload(security_context, child))
+        clock.advance(1)
+    with security_context.db.transaction() as conn:
+        newest, older = (row['id'] for row in conn.execute('SELECT id FROM lessons ORDER BY created_at DESC'))
+        before = list(map(tuple, conn.execute('SELECT * FROM lessons')))
+    played = []
+
+    def play(html, nonce, *, modes=None):
+        played.append(modes)
+        off = [{'name': 'right_path_plays', 'ok': False, 'detail': 'turn 2 (tap): a child cannot finish it: there is nothing to tap'}] if len(played) == 1 else [{'name': 'help_path_fits', 'ok': False, 'detail': 'small words'}]
+        return {'passed': False, 'checks': off, 'runs': []}
+    monkeypatch.setattr(tools, '_security', lambda: security_context)
+    monkeypatch.setattr(lesson_robot, 'play', play)
+    assert tools._recheck(SimpleNamespace(only=None, limit=0, all=False)) == 1
+    said = capsys.readouterr().out
+    assert f'STUCK 1/2 {newest}' in said and 'a child cannot finish it' in said and f'ok    2/2 {older}' in said and '1 that a child cannot finish' in said
+    assert 'Alex' not in said and played == [('right', 'help')] * 2   # how a lesson looks is not what this is about
+    with security_context.db.transaction() as conn:
+        assert list(map(tuple, conn.execute('SELECT * FROM lessons'))) == before
+
+
+def test_the_server_asks_for_the_game_again_while_the_answer_key_is_being_worked_out(family, security_context, lessons_on, monkeypatch, capsys):
+    from backend.games import service as games
+    child, _ = family
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'worker')
+    monkeypatch.setattr(after_upload, 'ASK_AGAIN_SECONDS', .01)
+    looks, asked = [], []
+
+    def suggestion(security, kid_id, upload_id, active):
+        looks.append(active.mode)
+        return {'state': 'none', 'reason': 'analysis_pending' if len(looks) < 3 else None, 'canRequest': len(looks) >= 3}
+    monkeypatch.setattr(games, 'suggestion', suggestion)
+    monkeypatch.setattr(games, 'request_build', lambda *args: asked.append(args[2]) or {'queued': True, 'state': 'building'})
+    page_id = upload(security_context, child)
+
+    async def go():
+        after_upload.start(security_context, child['id'], page_id)
+        await asyncio.gather(*after_upload._TASKS)
+    run(go())
+    assert looks == ['kid'] * 3 and asked == [page_id]
+    # Whatever goes off here is never the page's trouble, and its text is not logged.
+    def broken(*args):
+        raise RuntimeError('secret words')
+    monkeypatch.setattr(games, 'suggestion', broken)
+    monkeypatch.setattr(service, 'ask_for_lesson', broken)
+    after_upload.start(security_context, child['id'], page_id)
+    said = capsys.readouterr().out
+    assert 'game=not_asked error=RuntimeError' in said and 'lesson=not_asked' in said and 'secret words' not in said
+
+
+def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_worker(family, security_context, lessons_on, monkeypatch):
+    from backend import main
+    child, client = family
+    cut_off, fine = upload(security_context, child, state='processing'), upload(security_context, child)
+    monkeypatch.setattr(after_upload, 'builds_here', lambda security: True)
+
+    async def start():
+        async with main.lifespan(main.app):
+            return any('tend' in str(task.get_coro()) for task in asyncio.all_tasks())
+    before = getattr(main.app.state, 'security', None)
+    main.app.state.security = security_context
+    try:
+        monkeypatch.setenv('APP_ENV', 'test')
+        assert run(start()) is False   # development and tests are left alone
+        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing'
+        monkeypatch.setenv('APP_ENV', 'production')
+        assert run(start()) is True
+    finally:
+        main.app.state.security = before
+    page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()
+    assert page['state'] == 'failed' and page['working'] is False and page['error']['canRetry'] is True and 'Try again' in page['error']['message']
+    assert client.get(f'/api/learning/kid/uploads/{fine}').json()['state'] == 'completed'

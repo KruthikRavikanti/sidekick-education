@@ -1,3 +1,5 @@
+import { FriendlyError } from "./account-api";
+
 // Broad image filters let the native Photos picker export its original format.
 // The client and server still validate the actual file after selection.
 export const PHOTO_ACCEPT = "image/*";
@@ -31,7 +33,7 @@ export function normalizeUploadFile(file: File): File {
     const extension = file.name.match(/\.([^.]+)$/)?.[1].toLowerCase();
     type = (extension && EXTENSION_TYPES[extension]) || "";
   }
-  if (!TYPES.has(type)) throw new Error(UPLOAD_FORMAT_MESSAGE);
+  if (!TYPES.has(type)) throw new FriendlyError(UPLOAD_FORMAT_MESSAGE);
   return type === file.type
     ? file
     : new File([file], file.name, { type, lastModified: file.lastModified });

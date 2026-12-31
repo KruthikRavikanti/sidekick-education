@@ -100,14 +100,14 @@
       trap: function (r, d) { return r.st === 'mirror' ? keyOf(d.cells) === r.slid : Math.abs(d.n - r.trap) < 1e-9; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X) { if (!X.demo) LIVE = X.memo; else if (LIVE) X.memo.kind = LIVE.kind; X.G.live = X.d; X.paint = function () { return menu[X.memo.kind % menu.length]; }; X.guest = GUESTS[X.index % 6]; return X.r.st === 'till' ? till(X) : canvas(X); }
     };
-    // a lesson plays a sister round this game never asks. The variant of the last round is chosen here for that
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], last = rounds.length - 1, used = rounds.slice(), alt = last >= 0 && rounds[last] && rounds[last].alt; if (Array.isArray(alt) && alt.length) { alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1)); }); used[last] = S.pick(alt); }
-    var one = menu.length === 1 ? { play: false } : {}, def = K.build('gallery', Object.assign({}, spec, one, { rounds: used }), cfg), def0 = def.demo, asked = rounds.concat(alt || []).map(function (q) { return String(q && q.station) + (q && q.block); });
+    // a lesson plays a sister round this game never asks
+    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], last = rounds.length - 1, alt = last >= 0 && rounds[last] && rounds[last].alt;
+    var one = menu.length === 1 ? { play: false } : {}, def = K.build('gallery', Object.assign({}, spec, one), cfg), used = def.used, def0 = def.demo, asked = rounds.concat(alt || []).map(function (q) { return String(q && q.station) + (q && q.block); });
     def.demo = function (i, easy) {
       EASY = !!easy; var o = used[i], b = o.block, v = null, n, D0; if (!b) return def0(i, easy);
       v = (o.station === 'till' ? [[4, 3], [2, 4], [4, 4], [6, 1]] : easy ? [[4, 2], [2, 3], [3, 3]] : [[4, 3], [3, 3], [5, 3], [2, 4]]).filter(function (l) { return asked.indexOf(o.station + l) < 0 && l[0] <= (o.cols || 9) && l[1] <= (o.rows || 6); })[0]; if (!v) return def0(i, easy);
       n = o.station === 'till' ? { station: 'till', block: v, coins: [10, 5, 5, 1, 1, 1], ask: v[0] + ' wide and ' + v[1] + ' tall. I pay 1' + (o.unit != null ? o.unit : '¢') + ' for every square!', ans: v[0] * v[1], trap: v[0] + v[1] } : { station: 'canvas', block: v, cols: o.cols, rows: o.rows, ask: 'My frame is ' + v[0] + ' wide and ' + v[1] + ' tall. Fill it!', ans: v[0] * v[1], trap: v[0] + v[1] }; if (o.unit != null && o.station === 'till') n.unit = o.unit; n.hint = 'Count one row, then all the rows.';
-      D0 = K.build('gallery', Object.assign({}, spec, one, { rounds: used.map(function () { return n; }) }), cfg).demo(Math.min(i, last - 1), easy); D0.same = false; return D0;
+      D0 = K.build('gallery', Object.assign({}, spec, one, { rounds: used.map(function () { return n; }), example: n }), cfg).demo(Math.min(i, last - 1), easy); D0.same = false; return D0;
     };
     return def;
   });

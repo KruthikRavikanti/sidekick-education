@@ -286,7 +286,48 @@ def test_find_my_spot_steps_back_after_a_miss_and_stays_at_ten(family, security_
     assert plan['back'] <= 4 and len(plan['topics']) == len(set(plan['topics'])) == 10
     done = results(client, test_id)
     first_missed = min(plan['topics'], key=lambda topic: bank.topics()[topic]['order'])
-    assert done['score'] == 0 and done['knows'] == [] and done['learnNext'] == bank.topics()[first_missed]['name'] and done['more'] is None and done['topic'] == 'Find my spot'
+    assert done['score'] == 0 and done['knows'] == [] and done['learnNext'] == bank.topics()[first_missed]['name'] and done['more']['topicId'] == first_missed and done['topic'] == 'Find my spot'
+
+
+def spot(client, grade='3'):
+    return mutate(client, 'POST', '/api/practice/kid/tests', json={'kind': 'spot', 'grade': grade}).json()['id']
+
+
+def test_one_slip_in_find_my_spot_is_asked_about_again_and_changes_nothing(family, security_context):
+    child, client = family
+    test_id, row = spot(client), bank.spot_rows()['notSure']['3']
+    slipped = []
+
+    def one_slip(q):
+        if q['topic'] == row[1] and not slipped:
+            slipped.append(q['id'])
+            return 'wrong'
+        return 'right'
+    play(client, security_context, test_id, one_slip)
+    plan, done = topics_of(security_context, test_id), results(client, test_id)
+    assert plan == {'topics': [row[0], row[1], row[1], *row[2:9]], 'back': 0}
+    with security_context.db.transaction() as conn:
+        asked = [r[0] for r in conn.execute('SELECT question_id FROM practice_answers WHERE test_id=? ORDER BY position', (test_id,))]
+    assert len(set(asked)) == 10   # the second look is a different puzzle
+    # Nothing to go back to: the next topic is the one after the last, not the one with the slip.
+    assert done['score'] == 9 and done['learnNext'] == bank.next_topic(row[8])['name'] and bank.topics()[row[1]]['name'] not in done['knows']
+    picker(client); unlock(client)
+    marks = {skill['status'] for skill in client.get(f"/api/parent/dashboard/{child['id']}").json()['skills']}
+    assert 'needs_support' not in marks
+
+
+def test_two_misses_on_a_topic_step_back_and_a_miss_on_the_last_puzzle_names_that_topic(family, security_context):
+    _, client = family
+    test_id, row = spot(client), bank.spot_rows()['notSure']['3']
+    play(client, security_context, test_id, lambda q: 'wrong' if q['topic'] == row[4] else 'right')
+    plan = topics_of(security_context, test_id)
+    assert plan['topics'][4:7] == [row[4], row[4], bank.topics()[row[4]]['stepBack']] and plan['back'] == 1
+    assert results(client, test_id)['learnNext'] == bank.topics()[row[4]]['name']
+    grade, row = next((grade, row) for grade, row in bank.spot_rows()['notSure'].items() if bank.spot_question(row[9], 1)['element'] in WRONG)
+    again = spot(client, grade)
+    play(client, security_context, again, lambda q: 'wrong' if q['topic'] == row[9] else 'right')
+    done = results(client, again)
+    assert done['learnNext'] == bank.topics()[row[9]]['name'] == done['more']['topic']
 
 
 def test_going_back_moves_up_a_topic_that_is_waiting_and_skips_ones_already_asked():
@@ -309,8 +350,8 @@ def test_find_my_spot_with_nothing_missed_names_the_next_topic(family, security_
     done, last = results(client, test_id), bank.spot_rows()['notSure']['7'][-1]
     after = bank.next_topic(last)
     assert done['score'] == 10 and len(done['knows']) == 10 and done['learnNext'] == (after['name'] if after else None) and done['lesson'] is None
-    if not after:
-        assert done['game'] is None
+    # Even at the very end of the bank there is something to do next: a topic of the grade it did not ask about.
+    assert done['more']['topicId'] == after['id'] if after else bank.topics()[done['more']['topicId']]['grade'] == '7' and done['more']['topic'] not in done['knows']
     again = mutate(client, 'POST', '/api/practice/kid/tests', json={'kind': 'spot', 'grade': '7'}).json()['id']
     with security_context.db.transaction() as conn:
         assert [row[0] for row in conn.execute('SELECT set_number FROM practice_tests ORDER BY created_at,rowid')] == [1, 2] and again
@@ -330,9 +371,10 @@ def test_a_miss_marks_the_skill_and_two_clean_days_close_it(family, security_con
     skill = skill_on_map(client, child)
     asked = sum(q['skill'] == SKILL for q in bank.practice_set(TOPIC, 1))
     assert skill['status'] == 'needs_support' and skill['basis'] == 'work'
-    assert skill['practiceTests'] == [{'testId': first, 'at': clock.now(), 'right': 0, 'asked': asked}] and skill['practiceNoticed']['testId'] == first
-    others = {q['skill'] for q in bank.practice_set(TOPIC, 1)} - {SKILL}
-    assert all(skill_on_map(client, child, other)['status'] == 'on_track' for other in others)
+    assert skill['practiceTests'] == [{'testId': first, 'at': clock.now(), 'right': 0, 'asked': asked, 'notLearned': 0}] and skill['practiceNoticed']['testId'] == first
+    others = [q['skill'] for q in bank.practice_set(TOPIC, 1) if q['skill'] != SKILL]
+    # One right answer is too little to call a skill on track.
+    assert others and all(skill_on_map(client, child, other)['status'] == ('on_track' if others.count(other) > 1 else 'unassessed') for other in others)
 
     select_child(client, child['id'])
     assert client.get('/api/practice/kid/home').json()['card'] == {'kind': 'start'}   # not on the same day
@@ -350,7 +392,7 @@ def test_a_miss_marks_the_skill_and_two_clean_days_close_it(family, security_con
     assert closed['status'] == 'on_track' and closed['closedGap'] is True and len(closed['practiceTests']) == 3
 
 
-def test_not_learned_yet_leaves_the_skill_map_alone_but_still_picks_the_focus(family, security_context):
+def test_not_learned_yet_shows_on_the_map_as_new_to_them_and_still_picks_the_focus(family, security_context):
     child, client = family
     test_id = begin(client)
     play(client, security_context, test_id, lambda q: 'new')
@@ -359,35 +401,61 @@ def test_not_learned_yet_leaves_the_skill_map_alone_but_still_picks_the_focus(fa
     mine = client.get(f'/api/practice/kid/tests/{test_id}/answers').json()['answers']
     assert all(row['result'] == 'not_learned' and row['said'] is None and row['answer'] for row in mine)
     picker(client); unlock(client)
-    for skill in {q['skill'] for q in bank.practice_set(TOPIC, 1)}:
-        assert skill_on_map(client, child, skill)['status'] == 'unassessed' and skill_on_map(client, child, skill)['practiceTests'] == []
+    for name in {q['skill'] for q in bank.practice_set(TOPIC, 1)}:
+        skill, asked = skill_on_map(client, child, name), sum(q['skill'] == name for q in bank.practice_set(TOPIC, 1))
+        assert skill['status'] == 'new_to_them'
+        assert [(one['right'], one['asked'], one['notLearned']) for one in skill['practiceTests']] == [(0, asked, asked)]
     seen = client.get(f"/api/practice/parent/{child['id']}/tests/{test_id}").json()
-    assert seen['doing']['skills'][0]['status'] == 'unassessed' and seen['doing']['checkAgainAt'] is None
+    assert seen['doing']['skills'][0]['status'] == 'new_to_them' and seen['doing']['checkAgainAt'] is None
 
 
-def test_a_question_counts_only_the_first_time(family, security_context, clock):
+def test_one_miss_is_checked_again_and_brings_the_topic_back_the_next_day(family, security_context, clock):
     child, client = family
-    play(client, security_context, begin(client), lambda q: 'right')
-    with security_context.db.transaction() as conn:   # as if every set had been done: the next one is set 1 again
-        conn.execute('UPDATE practice_tests SET topic_id=topic_id')
-    for _ in range(bank.practice_sets(TOPIC) - 1):
-        play(client, security_context, begin(client))
+    missed = []
+
+    def one_slip(q):
+        if q['skill'] == SKILL and not missed:
+            missed.append(q['id'])
+            return 'wrong'
+        return 'right'
+    test_id = begin(client)
+    play(client, security_context, test_id, one_slip)
+    assert results(client, test_id)['score'] == 9
+    picker(client); unlock(client)
+    assert skill_on_map(client, child)['status'] == 'check_again'
+    seen = client.get(f"/api/practice/parent/{child['id']}/tests/{test_id}").json()
+    assert seen['doing']['skills'][0]['status'] == 'check_again' and seen['doing']['checkAgainAt'] == clock.now() + DAY
+    select_child(client, child['id'])
     clock.advance(DAY)
-    repeat = begin(client)
-    assert question_now(security_context, repeat)['set'] == 1
-    play(client, security_context, repeat, miss())
+    assert client.get('/api/practice/kid/home').json()['card'] == {'kind': 'again', 'topicId': TOPIC, 'topic': bank.topics()[TOPIC]['name']}
+    play(client, security_context, begin(client), lambda q: 'right')
+    clock.advance(DAY)
+    assert client.get('/api/practice/kid/home').json()['card'] == {'kind': 'start'}
     picker(client); unlock(client)
     assert skill_on_map(client, child)['status'] == 'on_track'
 
 
-def test_one_number_decides_how_many_misses_mark_a_skill(monkeypatch):
+def test_a_puzzle_counts_once_a_day_and_again_when_its_set_comes_round_later(family, security_context, clock):
+    child, client = family
+    play(client, security_context, begin(client), miss())
+    for _ in range(bank.practice_sets(TOPIC) - 1):
+        play(client, security_context, begin(client), miss())
+    for _ in range(2):   # the same sets again, all right, on two later days
+        clock.advance(DAY)
+        repeat = begin(client)
+        play(client, security_context, repeat, lambda q: 'right')
+    picker(client); unlock(client)
+    assert skill_on_map(client, child)['status'] == 'on_track'
+
+
+def test_the_settings_decide_how_many_misses_mark_a_skill():
     from dataclasses import replace
     from backend.gap.config import CONFIG
     from backend.gap.reducer import reduce_state
     events = [dict(seq=1, source='practice_test', eligible=True, correctness='incorrect', fingerprint='a', group='t', created_at=1.0),
               dict(seq=2, source='practice_test', eligible=True, correctness='correct', fingerprint='b', group='t', created_at=1.0)]
-    assert reduce_state(None, events)[0]['status'] == 'needs_support'
-    assert reduce_state(None, events, config=replace(CONFIG, practice_errors_for_support=2))[0]['status'] == 'on_track'
+    assert reduce_state(None, events)[0]['status'] == 'check_again'
+    assert reduce_state(None, events, config=replace(CONFIG, misses_for_support=1))[0]['status'] == 'needs_support'
     assert reduce_state(None, [{**event, 'source': 'practice'} for event in events])[0]['status'] == 'unassessed'   # the retired activities still never count
 
 
@@ -494,19 +562,26 @@ def test_practice_gets_two_lessons_a_day_inside_the_familys_five(family, securit
         with security_context.db.transaction() as conn:
             row = conn.execute("SELECT id FROM lesson_jobs WHERE status='queued'").fetchone()
             if row:
-                library.close_job(conn, row['id'], clock.now(), 'failed', outcome={'code': 'not_verified'})
+                library.close_job(conn, row['id'], clock.now(), 'done', outcome={'code': 'built'})
             return conn.execute('SELECT COUNT(*) FROM lesson_jobs').fetchone()[0] == number
 
     for number, topic in enumerate((TOPIC, '3.NBT.A.2', '3.NBT.A.3'), 1):
         test_id = begin(client, topic)
         play(client, security_context, test_id, lambda q: 'new')
-        state = results(client, test_id)['lesson']
-        assert (state is not None) == (number <= 2), topic
-        assert finish_one(min(number, 2))
-    clock.advance(DAY + 1)
-    test_id = begin(client, '3.NBT.A.3')
-    play(client, security_context, test_id, lambda q: 'new')
+        # The third one is kept for the next day, and the child is told so instead of hearing nothing.
+        lesson = results(client, test_id)['lesson']
+        assert lesson['state'] == ('building' if number <= 2 else 'tomorrow') and lesson['id'] is None and lesson['topic'], topic
+        if number <= 2:
+            assert finish_one(number)
+    with security_context.db.transaction() as conn:
+        assert library.claim_next(conn, clock.now()) is None
+    picker(client); unlock(client)
+    assert client.get(f"/api/practice/parent/{child['id']}/tests/{test_id}").json()['doing']['lesson'] == {'state': 'tomorrow', 'id': None, 'watchedAt': None}
+    select_child(client, child['id'])
+    clock.advance(DAY)
     assert results(client, test_id)['lesson']['state'] == 'building'
+    with security_context.db.transaction() as conn:
+        assert library.claim_next(conn, clock.now())['practice_test_id'] == test_id
 
 
 def test_with_lessons_off_nothing_mentions_one(family, security_context):
@@ -539,7 +614,7 @@ def test_a_parent_sends_a_unit_takes_it_back_and_sees_every_answer(family, secur
     assert parent(client, child, '?grade=K').json()['units'][0]['id'] == 'K-1' and parent(client, child, '?grade=9').status_code == 404
     sent = give(client, child, units[0]).json()['id']
     assert give(client, child, units[0]).json()['id'] == sent   # already waiting
-    assert parent(client, child).json()['units'][0]['sentTestId'] == sent
+    assert parent(client, child).json()['units'][0]['sentTestId'] == sent and [unit['answered'] for unit in parent(client, child).json()['units']] == [0] * len(units)
     for unit in units[1:5]:
         assert give(client, child, unit).status_code == 200
     full = give(client, child, 'K-1')
@@ -553,6 +628,13 @@ def test_a_parent_sends_a_unit_takes_it_back_and_sees_every_answer(family, secur
     assert client.get(f'/api/practice/kid/tests/{back}').json()['error'] == {'code': 'practice_taken_back', 'message': 'These puzzles were taken back.'}
     # The child's own puzzles and a parent's wait separately.
     begin(client)
+    # The parent can see how far a test is while the child is still at it.
+    half = cards['sent'][0]['id']
+    for position in (1, 2, 3):
+        assert mutate(client, 'POST', f'/api/practice/kid/tests/{half}/answers', json={'position': position, 'answer': None, 'notLearned': True}).status_code == 200
+    picker(client); unlock(client)
+    assert {unit['sentTestId']: unit['answered'] for unit in parent(client, child).json()['units'] if unit['sentTestId']}[half] == 3
+    select_child(client, child['id'])
     play(client, security_context, sent, lambda q: 'new' if q['order'] == 1 else 'right')
     done = results(client, sent)
     assert done['kind'] == 'unit' and done['score'] == 9 and done['more'] is None

@@ -298,7 +298,7 @@
     // a day or a first-next-last story comes only once in a game. Its example and its lesson get a twin with other pictures, so the child's own answer is never shown first
     def.demo = function (i, first) {
       var me = rounds[i], k = me && (me.day ? 'day' : me.row ? 'row' : ''); if (!k || i >= last || rounds.slice(0, last).filter(function (o) { return o[k]; }).length > 1) return demo(i, first);
-      var twin = TWIN[k][me[k].indexOf(TWIN[k][0][k][0]) < 0 ? 0 : 1]; return K.build('cuckoo', Object.assign({}, spec, { rounds: [me, twin, rounds[last]] }), cfg).demo(0, first);
+      var twin = TWIN[k][me[k].indexOf(TWIN[k][0][k][0]) < 0 ? 0 : 1]; return K.build('cuckoo', Object.assign({}, spec, { rounds: [me, twin, rounds[last]], example: twin }), cfg).demo(0, first);
     };
     return def;
   });

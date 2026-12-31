@@ -575,7 +575,7 @@ class UnreadableReplies(FakeAdapter):
     def call(self,task,payload):
         super().call(task,payload)
         if self.calls[task] <= self.bad.get(task,0):
-            raise ExtractionError("invalid_extraction","The reading was incomplete. Please retry or take a clearer photo.")
+            raise ExtractionError("invalid_extraction","We couldn’t read all of that page. Try again, or take a clearer photo.")
 
 
 def mapped_skills(security,upload_id):
@@ -645,9 +645,9 @@ def test_problems_are_checked_several_at_a_time_and_one_failure_stops_the_rest_a
     asyncio.run(run_together([]))
 
 
-def review(verdict,own,*,reached=None,marks=("ok",),slip=None,confidence=.9,explanation="Worked out and compared."):
+def review(verdict,own,*,reached=None,marks=("ok",),slip=None,confidence=.9,explanation="Worked out and compared.",one_answer=True,seen=None):
     from backend.gap.homework_models import WorkCheck
-    return WorkCheck(working="Worked out in a few steps.",own_answer=own,step_marks=list(marks),verdict=verdict,reached=reached or ("finished" if verdict == "correct" else "some"),slip=slip,confidence=confidence,explanation=explanation)
+    return WorkCheck(working="Worked out in a few steps.",one_answer=one_answer,seen_answer=seen,own_answer=own,step_marks=list(marks),verdict=verdict,reached=reached or ("finished" if verdict == "correct" else "some"),slip=slip,confidence=confidence,explanation=explanation)
 
 
 class WorkChecker(UnreadableReplies):
@@ -731,6 +731,64 @@ def test_every_answer_that_can_be_read_gets_a_verdict_by_solving_and_comparing()
     tidy=_tidy(review("incorrect","3",reached="finished",marks=("ok","off","ok"),slip="x"),word)
     assert tidy.step_marks == [] and tidy.reached == "most"
     assert _tidy(review("correct","3",slip="x"),word).slip is None
+
+
+def test_a_question_with_many_right_answers_is_not_held_to_the_readers_own_example():
+    from backend.gap.grading import ungraded
+    from backend.gap.homework import settle
+    none=ungraded("This question needs a supported rubric or adult review.")
+    for question,answer,own in (("Write a number between 3 and 5.","4.5","4"),("Estimate 38 + 53.","90","100"),("Write a multiple of 6 greater than 20.","30","24")):
+        assert settle(none,review("correct",own,one_answer=False),problem(question,answer)).correctness == "correct", question
+    # Wrong is still wrong, and a problem with one answer is still never called right for a different number.
+    assert settle(none,review("incorrect","4",one_answer=False,slip="6 is past 5."),problem("Write a number between 3 and 5.","6")).correctness == "incorrect"
+    assert settle(none,review("correct","4"),problem("What is 9 - 5 apples?","3")).correctness == "incorrect"
+    # Checks saved before this was asked still load, and keep the stricter rule.
+    from backend.gap.homework_models import WorkCheck
+    old={key:value for key,value in review("correct","4").model_dump().items() if key not in ("one_answer","seen_answer")}
+    assert WorkCheck.model_validate(old).one_answer is True
+
+
+def test_an_answer_that_was_hard_to_read_is_never_marked_wrong():
+    from backend.gap.grading import ungraded
+    from backend.gap.homework import settle
+    none=ungraded("The response is blank, unreadable, uncertain, or incomplete.")
+    def unsure(question,answer):
+        item=problem(question,answer)
+        item["student_work"]["final_answer"]["uncertain"]=True
+        return item
+    kept=settle(none,review("incorrect","48",seen="40"),unsure("6 x 8 =","40"))
+    assert (kept.correctness,kept._why.split()[0]) == ("ungraded","hard_to_read")
+    # The photo settles a digit the first reading was unsure of.
+    assert settle(none,review("correct","48",seen="48"),unsure("6 x 8 =","43")).correctness == "correct"
+    # It still never calls a different number right.
+    assert settle(none,review("correct","48",seen="43"),unsure("6 x 8 =","43")).correctness == "ungraded"
+    # Two sure readings that disagree, with the verdict hanging on which is right: no verdict.
+    split=settle(none,review("correct","48",seen="48"),problem("How many eggs in 6 boxes of 8?","43"))
+    assert (split.correctness,split._why.split()[0]) == ("ungraded","readings_differ")
+
+
+def test_a_heading_for_lettered_parts_is_not_a_problem():
+    from backend.provider import drop_headings
+    def entry(label,question,answer=None,steps=()):
+        item=problem(question,answer,label,status="answered" if answer or steps else "blank")
+        item["label"]={"text":label,"uncertain":False}
+        item["student_work"]["steps"]=[{"text":step,"uncertain":False} for step in steps]
+        return item
+    order="Order each set of fractions from least to greatest."
+    parts=[entry("14a","1/2, 1/4","1/4, 1/2"),entry("14 b)","2/3, 1/3","1/3, 2/3"),entry("14(c)","3/5, 1/5",None)]
+    def read(*items):
+        page={"problems":[json.loads(json.dumps(item)) for item in items]}
+        return drop_headings(page),page["problems"]
+    for heading in (entry("14",order),entry("14.",order,"1/4, 1/2; 1/3, 2/3"),entry("Question 14",order,steps=("[three bars drawn]",))):
+        dropped,left=read(entry("13","1 + 1","2"),heading,*parts)
+        assert dropped == 1 and [item["label"]["text"] for item in left] == ["13","14a","14 b)","14(c)"]
+        assert all(item["question"]["text"].startswith(order) for item in left[1:])
+    # A part that already carries the instruction keeps its words as they were.
+    dropped,left=read(entry("14",order),entry("14a",order+" 1/2, 1/4","1/4, 1/2"),entry("14b",order+" 2/3, 1/3"))
+    assert dropped == 1 and left[0]["question"]["text"].count(order) == 1
+    # A numbered problem with an answer of its own stays, and so does one with a single part or none.
+    assert read(entry("14","What is 7 + 8?","15"),*parts)[0] == 0
+    assert read(entry("14",order),parts[0])[0] == 0 and read(entry("14",order),entry("15a","x"),entry("15b","y"))[0] == 0
 
 
 def test_the_work_check_can_be_switched_off_and_an_unreadable_reply_leaves_exact_math_alone(homework_context,monkeypatch):

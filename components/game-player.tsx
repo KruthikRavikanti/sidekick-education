@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
+import { keepTrying } from "@/lib/keep-trying";
 import { gamePage, uploadPage } from "@/lib/kid-links";
 import type { GameRun } from "@/lib/game-types";
 import { RequireMode } from "./account-session";
@@ -49,7 +50,7 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
     if (!run || !signal || signal.aborted) return;
     if (message.type === "done") {
       // Offer the next step here. Which other game to suggest comes from the practice list;
-      // if that cannot be read, playing again and going home still work.
+      // if that cannot be read, playing one more and going home still work.
       let other: NextGame | null = null;
       try {
         const practice = await loadPractice(signal);
@@ -68,13 +69,17 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
     saved.current = true;
     try {
       // The server checks the shape and keeps only the first result for a run.
-      await api<GameRun>(
-        `/api/games/kid/runs/${encodeURIComponent(run.id)}/finish`,
-        {
-          method: "POST",
-          body: { token: run.messageToken, result: message.result },
-          signal,
-        },
+      await keepTrying(
+        () =>
+          api<GameRun>(
+            `/api/games/kid/runs/${encodeURIComponent(run.id)}/finish`,
+            {
+              method: "POST",
+              body: { token: run.messageToken, result: message.result },
+              signal,
+            },
+          ),
+        signal,
       );
     } catch (caught) {
       saved.current = false;
@@ -136,7 +141,7 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
                     disabled={starting}
                     onClick={() => void playNext(run.targetSkill.id)}
                   >
-                    Play again
+                    Play one more
                   </button>
                   {next.other ? (
                     <button

@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse, Response
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
 from backend.processing import processing_mode
-from . import jobs, service
+from . import after_upload, jobs, service
 from .models import FinishRequest, UploadRef
 
 router = APIRouter(prefix='/api/lessons')
@@ -15,6 +15,14 @@ def kid_context(request):
     if active.mode != 'kid' or not active.active_kid_profile_id:
         raise AccountError('kid_required', 'Choose a child profile to continue.', 403)
     return get_security(request), active.active_kid_profile_id, active
+
+
+def push(request, background, wanted):
+    """With a separate worker, the worker picks queued lessons up by itself. Otherwise the build runs here, after the reply."""
+    security = get_security(request)
+    if wanted and processing_mode(security) != 'worker':
+        state = request.app.state
+        background.add_task(jobs.drain, security.db, security.clock, getattr(state, 'lesson_adapter', None), getattr(state, 'lesson_voice', None), getattr(state, 'lesson_robot', None))
 
 
 @router.get('/health')
@@ -32,18 +40,25 @@ def suggestion(uploadId: str, request: Request):
 def request_build(body: UploadRef, request: Request, background: BackgroundTasks):
     security, kid_id, active = kid_context(request)
     result = service.request_build(security, kid_id, body.uploadId, active)
-    # With a separate worker, the worker picks queued lessons up by itself. Otherwise the build runs here, after the reply.
-    if result.pop('kick') and processing_mode(security) != 'worker':
-        state = request.app.state
-        background.add_task(jobs.drain, security.db, security.clock, getattr(state, 'lesson_adapter', None), getattr(state, 'lesson_voice', None), getattr(state, 'lesson_robot', None))
+    push(request, background, result.pop('kick'))
     return result
 
 
 @router.get('/kid/practice')
-def practice(request: Request):
+def practice(request: Request, background: BackgroundTasks):
     # Declared before /kid/{lesson_id}, so "practice" is never read as a lesson id.
     security, kid_id, active = kid_context(request)
-    return service.practice(security, kid_id, active)
+    result = service.practice(security, kid_id, active)
+    push(request, background, result.pop('kick'))
+    return result
+
+
+@router.get('/kid/added')
+def added(request: Request, background: BackgroundTasks):
+    security, kid_id, active = kid_context(request)
+    result = after_upload.added(security, kid_id, active)
+    push(request, background, bool(result['page']) and result['page']['state'] == 'making')
+    return result
 
 
 @router.get('/kid/{lesson_id}')
@@ -68,6 +83,13 @@ def finish(lesson_id: str, body: FinishRequest, request: Request):
 @router.get('/parent/{kid_id}/history')
 def history(kid_id: str, request: Request):
     return service.history(get_security(request), kid_id, require_parent(request))
+
+
+@router.get('/parent/{kid_id}/made/{upload_id}')
+def made(kid_id: str, upload_id: str, request: Request, background: BackgroundTasks):
+    result = after_upload.made(get_security(request), kid_id, upload_id, require_parent(request))
+    push(request, background, result['lesson']['state'] == 'making')
+    return result
 
 
 @router.get('/parent/{kid_id}/{lesson_id}')

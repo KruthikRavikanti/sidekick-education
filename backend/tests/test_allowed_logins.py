@@ -26,7 +26,7 @@ def test_google_sign_in_outside_the_list_is_a_404_and_is_recorded(raw_client, go
     for _ in range(2):
         response = finish(raw_client, begin(raw_client))
         assert response.status_code == 404
-        assert '404 Not Found' in response.text and 'google-parent' not in response.text
+        assert 'open to this account yet' in response.text and 'google-parent' not in response.text and '404' not in response.text
         assert response.headers['cache-control'] == 'no-store'
         clock.advance(60)
     assert raw_client.get('/api/auth/session').status_code == 401
@@ -58,7 +58,7 @@ def test_password_sign_in_and_sign_up_follow_the_same_list(raw_client, client_fa
     other = client_factory()
     for response in (login(other), login(other, email='stranger@example.com', password='wrong'), signup(other, email='new@example.com')):
         assert response.status_code == 404
-        assert response.json()['error'] == {'code': 'not_found', 'message': '404 Not Found'}
+        assert response.json()['error'] == {'code': 'not_found', 'message': 'Sidekick isn’t open to this email yet. Try another email, or check back soon.'}
     assert other.get('/api/auth/session').status_code == 401
     assert blocked(security_context) == [('new@example.com', 'password', 1), ('parent@example.com', 'password', 1), ('stranger@example.com', 'password', 1)]
     closed('parent@example.com')

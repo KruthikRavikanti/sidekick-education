@@ -808,7 +808,7 @@
     if (shared.cast == null && spec.emoji && isIcon(spec.emoji)) shared.cast = spec.emoji;
     const last = spec.rounds.length - 1;
     return { title: spec.title, emoji: spec.emoji, premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale,
-      rounds: spec.rounds.map((r, i) => { let o = Object.assign({}, shared, r); if (isArr(o.alt)) { o = Object.assign(o, S.pick(o.alt)); } delete o.alt; return makeRound(o, i === last ? 'solo' : 'guided', i); }) };
+      rounds: spec.rounds.map((r, i) => { let o = Object.assign({}, shared, r); if (isArr(o.alt)) { o = Object.assign(o, S.deal(o.alt)); } delete o.alt; return makeRound(o, i === last ? 'solo' : 'guided', i); }) };
   }
   // One pattern round for a hand-written game: Sidekick.play.round({ kind: 'sort', phase: 'guided', ... })
   play.round = (o) => makeRound(o, o.phase === 'solo' ? 'solo' : 'guided', o.index || 0);

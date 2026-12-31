@@ -59,6 +59,7 @@
         if (r.mode === 'pack') { if (!slip) out.push({ tap: 'lift' }); (slip ? r.trap : r.box).forEach(function (n, i) { if (n > 1) out.push({ tap: ['wide', 'deep', 'tall'][i], times: n - 1 }); }); return out; } var v = (slip ? r.trap : r.ans) - (r.ans === 1 ? 2 : 1); return v > 0 ? [{ tap: 'more', times: v }] : v < 0 ? [{ tap: 'less', times: -v }] : [{ tap: 'more' }, { tap: 'less' }];
       },
       check: function (r, d) { return r.mode === 'shadow' ? sum(d.g) === r.v && looks(plan(unflat(d.g))) === r.look : r.mode === 'pack' ? d.b[0] * d.b[1] * d.b[2] === r.v : d.n === r.ans; },
+      tell: function (G, d) { var n = G.r.mode === 'shadow' ? sum(d.g) - G.r.v : 1; return n === 1 ? null : n > 1 ? n + ' cubes hide from both lamps. They still count!' : 'The shadows fit. Now put the rest where no lamp can see them.'; },
       trap: function (r, d) { return r.mode === 'shadow' ? looks(plan(unflat(d.g))) === r.look && sum(d.g) !== r.v : r.mode === 'pack' ? d.b[0] * d.b[1] * d.b[2] === r.trap[0] * r.trap[1] * r.trap[2] : d.n === r.trap; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, m = r.mode, V = K.view(X, 0, 26, 100, 72, 3, true), yaw = 36, tilt = 28, run = 0, stop = null, lifted = false, lift = 0, lamp = 0, adding = true, last = null, boxOf = m === 'shadow' ? null : [72, 76, 8.3], SC = m === 'shadow' ? [50, 77, 10.6] : [25.5, 76, 8.3], shelf = X.memo.shelf || (X.memo.shelf = []);
@@ -153,8 +154,8 @@
             if (m === 'pack') { if (d.b[0] * d.b[1] * d.b[2] === r.v) return null; for (i = 0; i < 3; i++) if (d.b[i] !== r.box[i]) return [16 + i * 24.7, 113]; return null; } return d.n === r.ans ? null : [d.n < r.ans ? 76 : 32, 113];
           },
           miss: function () {
-            var n, h, t; if (m === 'shadow') { h = plan(unflat(d.g)); n = sum(d.g); t = looks(h) === r.look ? (n > r.v ? 'Mole claps! But that is ' + n + ' cubes. One hides!' : 'Mole claps! But that is only ' + n + ' cubes.') : String(front(h)) !== String(r.F) && String(sideOf(h)) !== String(r.E) ? 'Mole squints. Both shadows look odd.' : 'One shadow fits! The other one looks odd.'; }
-            else if (m === 'pack') { n = d.b[0] * d.b[1] * d.b[2]; t = n < r.v ? 'Oh no! ' + (r.v - n) + ' cubes have no seat. They were hiding!' : (n - r.v) + ' seats stay empty. The box is too big!'; } else t = d.n < r.ans ? 'Full already! The rest must stay outside.' : 'There is still so much room in there!';
+            var n, h, t; if (m === 'shadow') { h = plan(unflat(d.g)); n = sum(d.g); t = looks(h) === r.look ? (n > r.v ? 'Mole claps! But that is ' + n + ' cubes, not ' + r.v + '.' : 'Mole claps! But that is only ' + n + (n === 1 ? ' cube.' : ' cubes.')) : String(front(h)) !== String(r.F) && String(sideOf(h)) !== String(r.E) ? 'Mole squints. Both shadows look odd.' : 'One shadow fits! The other one looks odd.'; }
+            else if (m === 'pack') { n = d.b[0] * d.b[1] * d.b[2]; t = n < r.v ? 'Oh no! ' + (r.v - n) + (r.v - n === 1 ? ' cube has' : ' cubes have') + ' no seat. Look at the back too!' : (n - r.v) + (n - r.v === 1 ? ' seat stays' : ' seats stay') + ' empty. The box is too big!'; } else t = d.n < r.ans ? 'Full already! The rest must stay outside.' : 'There is still so much room in there!';
             X.say(t); go(ms(), function () { fx.shake(st, 0.8); }); hops(); X.later(ms() + 4600, function () { settle(); X.say(X.askFor()); });
           },
           win: function () {

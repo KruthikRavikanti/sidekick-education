@@ -21,6 +21,8 @@ export interface SessionView {
 export interface PinGate {
   pinSetupRequired: boolean;
   lockedUntil: number | null;
+  // How many seconds that still is, by the server's clock.
+  lockedSeconds: number | null;
   hasPassword: boolean;
   googleConnected: boolean;
   googleReauthRequired: boolean;

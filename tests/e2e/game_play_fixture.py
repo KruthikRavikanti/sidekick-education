@@ -66,6 +66,14 @@ async def main():
         question = json.loads(upload['extraction_json'])['problems'][0]['question']['text']
         assert question in TARGETS
 
+    # Load the shipped game for that skill, before the page is read: once it is read, the open results page asks for a game
+    # right away, and it would find one that an earlier test left behind. The real robot is exercised by the backend tests and
+    # `games verify`; a stand-in report keeps this browser test quick.
+    skill = TARGETS[question]
+    game = next(item for item in pool if item['subskillId'] == skill)
+    seeded = library.seed_examples(security.db, time.time(), robot=lambda code, css: REPORT, only=[game['slug']], approve=status == 'approved')
+    assert [item['result'] for item in seeded] in (['added'], ['unchanged'])
+
     def no_transcription(_image):
         raise AssertionError('The actual browser upload must already have transcribed the page.')
 
@@ -76,12 +84,6 @@ async def main():
         evidence = conn.execute("SELECT correctness,eligible FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref IN (SELECT id FROM homework_problems WHERE upload_id=?)", (kid_id, upload_id)).fetchall()
         assert evidence and all(row['correctness'] == 'incorrect' and row['eligible'] == 1 for row in evidence)
 
-    # Load the shipped game for that skill. The real robot is exercised by the backend tests and
-    # `games verify`; a stand-in report keeps this browser test quick.
-    skill = TARGETS[question]
-    game = next(item for item in pool if item['subskillId'] == skill)
-    seeded = library.seed_examples(security.db, time.time(), robot=lambda code, css: REPORT, only=[game['slug']], approve=status == 'approved')
-    assert [item['result'] for item in seeded] in (['added'], ['unchanged'])
     with security.db.transaction() as conn:
         stored = conn.execute('SELECT status FROM game_versions WHERE subskill_id=?', (skill,)).fetchall()
     print(json.dumps({'id': result['id'], 'state': result['state'], 'skill': skill, 'title': game['title'], 'slug': game['slug'],

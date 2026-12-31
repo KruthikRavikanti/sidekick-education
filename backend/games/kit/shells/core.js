@@ -17,6 +17,19 @@
   var str = function (v) { return String(v == null ? '' : v); };
   var isNum = function (v) { return typeof v === 'number' || /^-?\d+(\.\d+)?$/.test(str(v).trim()); };
   var nice = function (x) { return Number(Number(x).toFixed(6)); };
+  // "1 rows" becomes "1 row", "1 more boxes" "1 more box" and "1 plates are full" "1 plate is full". A world writes a number and then the thing it counts, and the number can be 1.
+  // Only things that can be counted are on the list, so "1 lands on 8" and "The 1 means tens" stay as they are
+  var COUNTED = new RegExp('\\b1( more | whole | full | equal | empty | |\\u00a0)(acorns|ants|apples|babies|bags|balloons|balls|bands|barrels|bars|bats|beads|beams|beans|bears|beavers|bees|beetles|bells|berries|bikes|bins|birds|bits|blocks|boats|bobas|bolts|books|bottles|bowls|bows|boxes|branches|bricks|brooms|buckets|bugs|bulbs|bunnies|burgers|burritos|buses|cabs|cakes|candies|canisters|cans|capsules|cards|carrots|cars|carts|cases|cats|cells|centimeters|cents|chairs|chests|chicks|chutes|circles|clams|clips|clubs|coins|columns|cookies|copies|corners|cows|crabs|crates|crayons|crumbs|cubes|cups|days|degrees|dewdrops|digits|dimes|dogs|dollars|dominoes|doors|dots|drinks|drones|drummers|ducks|dumplings|edges|eggs|eighths|engines|eyes|faces|fans|feet|fifths|figs|fireflies|flags|flowers|folds|fourths|frames|friends|frogs|gallons|games|gems|glasses|goals|goats|grams|groups|gumballs|halves|hamsters|hats|hearts|hedgehogs|horses|hours|hundreds|hundredths|inches|jars|jobs|jugs|keys|kids|kilograms|kilometers|kites|kits|knots|lamps|laps|layers|lefties|lemons|lengths|letters|liters|lobsters|logs|mammoths|maps|marbles|meters|mice|miles|milliliters|millimeters|minutes|monkeys|nests|noodles|notches|notes|numbers|nuts|ones|ounces|packs|pads|pages|pairs|pancakes|panels|panes|parcels|parrots|parts|patches|peanuts|pearls|pebbles|pegs|pencils|penguins|pennies|people|pets|photos|pictures|pieces|pigs|pillows|pins|pipes|pirates|pixels|pizzas|planks|plants|plates|players|points|pots|pounds|puppets|pups|quarters|quarts|rabbits|rails|riders|righties|rings|robots|rockets|rods|rooms|ropes|rows|rungs|runners|sacks|samples|sandbags|scoops|scooters|seats|seconds|seeds|shapes|shards|sheets|shells|ships|shirts|shoes|shots|sides|singers|sixes|sixths|slabs|slices|slots|snails|snakes|socks|songs|spaces|spoons|spots|squares|stairs|stamps|stars|steps|stickers|sticks|stones|straws|strips|students|tacos|tanks|taps|tens|tenths|thirds|thousands|thousandths|tickets|tiles|tires|toads|tons|towers|toys|tracks|trains|trays|treats|triangles|trucks|trumpets|tubs|turtles|twirls|units|weeks|whales|wheels|wholes|windows|words|worms|yards|years|zeros)(?![\\w’-])(?: (are|were|have|fill|need|make|fit|hide|stay)\\b)?', 'g');
+  var ODD = { feet: 'foot', mice: 'mouse', people: 'person', halves: 'half', cookies: 'cookie', lefties: 'lefty', dominoes: 'domino' }, ONE_DOES = { are: 'is', were: 'was', have: 'has' };
+  var one1 = function (t) {
+    if (typeof t !== 'string') return t;
+    if (/\b[Aa] (?:8|1[18]\b)/.test(t)) t = t.replace(/(^|[^\w×÷+−=·\/] ?|[a-z] )([Aa]) (8\d{0,2}|1[18])(?=[ .,!?-])(?! ?[,.]\d)/g, '$1$2n $3');   // an 8, an 11, an 18, an 80
+    return t.indexOf('1') < 0 ? t : t.replace(COUNTED, function (all, gap, w, v, at) {
+      var before = t.slice(Math.max(0, at - 6), at); if (/[\d.,\/−-]$|\d,? $|\d (?:and|or|\+) $/.test(before)) return all;   // 0.1 tenths, 2/1 cups, 10, 5, 1 cents, 4 and 1 balls
+      return '1' + gap + (ODD[w] || (/ies$/.test(w) ? w.slice(0, -3) + 'y' : /(?:x|ch|sh|ss)es$/.test(w) || w === 'buses' ? w.slice(0, -2) : w.slice(0, -1))) + (v ? ' ' + (ONE_DOES[v] || v + 's') : '');
+    });
+  };
+  var tidy = function (l) { return typeof l === 'string' ? one1(l) : Array.isArray(l) ? l.map(tidy) : l && typeof l.say === 'string' ? Object.assign({}, l, { say: one1(l.say) }) : l; };
   // a stable shuffle for guided rounds, so a round looks the same every time it is played
   function mix(list, key) {
     var a = 2166136261, i, out = list.slice();
@@ -108,9 +121,10 @@
   // the solo last round with { alt: [...] }, first-try streaks, and the finale.
   //   cfg: picks, pickKey, pickLabel, lines [pick line, play line], intro, playTaps, ear, host, hostLabel, bg, done,
   //        read(o, name, spec) -> r,  data(G) -> start state,  scene(X) -> { draw, point, miss, win, begin, picked },
-  //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k)
+  //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k), tell(G, d)
+  //   `why` is said whenever `trap` is true, so it must fit every stage that `trap` lets through. When it cannot, `tell` makes the line from what the child built.
   //   The state lives in X.d, a plain object kept on a hidden sprite, so check and trap read exactly what the scene wrote.
-  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + s + '</text>'; };
+  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + one1(s) + '</text>'; };
   // lay word chips out in rows: returns [{x, y, w}] for each word, centered rows between x0 and x1
   function flow(words, o) {
     var x0 = o.x0 == null ? 6 : o.x0, x1 = o.x1 == null ? 94 : o.x1, k = o.k || 2.3, pad = o.pad == null ? 3.4 : o.pad, minW = o.minW || 10, gap = o.gap == null ? 1.6 : o.gap, rowH = o.rowH || 12.5, rows = [[]], wsum = 0, out = [], i, w;
@@ -127,9 +141,9 @@
     return { sprite: sp, set: function (svg) { if (svg === was) return; was = svg; sp.set({ html: '<svg viewBox="' + [x, y, w, h].join(' ') + '" style="width:100%;height:100%;overflow:visible">' + svg + '</svg>', w: w, h: h }); } };
   }
   // hot(X, id, x, y, w, h, label, fn): a see-through button over a part of the picture. fn runs with the usual guards, then the scene is drawn again.
-  function hot(X, id, x, y, w, h, label, fn, z) { return X.g(X.stage.sprite({ id: id, html: '<div class="lk-hot"></div>', w: Math.max(9.6, w), h: Math.max(9.6, h), x: x, y: y, z: z || 10, label: label, tap: X.act(fn) })); }
+  function hot(X, id, x, y, w, h, label, fn, z) { return X.g(X.stage.sprite({ id: id, html: '<div class="lk-hot"></div>', w: Math.max(9.6, w), h: Math.max(9.6, h), x: x, y: y, z: z || 10, label: one1(label), tap: X.act(fn) })); }
   // sign(text, sub, size): the face of the number sign, for a sprite's html
-  function sign(text, sub, size) { return '<div class="lk-num" style="font-size:' + (size || 5) + 'cqw"><span>' + text + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+  function sign(text, sub, size) { return '<div class="lk-num" style="font-size:' + (size || 5) + 'cqw"><span>' + one1(text) + '</span>' + (sub ? '<small>' + (String(text) === '1' ? one1('1 ' + sub).slice(2) : one1(sub)) + '</small>' : '') + '</div>'; }
   // readout(X, x, y, w, h): a number sign on the stage; .set(text, sub, size)
   function readout(X, x, y, w, h, z) { var sp = X.g(X.stage.sprite({ html: '', w: w, h: h, x: x, y: y, z: z || 6, label: 'What you made' })); sp.el.style.pointerEvents = 'none'; return { sprite: sp, set: function (t, sub, size) { sp.set({ html: sign(t, sub, size), w: w, h: h }); } }; }
   var fx2 = function (v) { return Math.round(v * 100) / 100; };
@@ -153,29 +167,87 @@
     // a number line from a to b; o: step (ticks), every (which ticks get a number), fmt(v), color, size, tick
     numline: function (x, y, w, a, b, o) { o = o || {}; var st = o.step || 1, n = Math.round((b - a) / st), c = o.color || (THEME ? THEME.ink : INK), s = D.line(x, y, x + w, y, c, 0.7), i, v, px; for (i = 0; i <= n; i++) { v = nice(a + i * st); px = x + w * i / n; var big = i % (o.every || 1) === 0; s += D.line(px, y - (big ? 1.8 : 1.1), px, y + (big ? 1.8 : 1.1), c, 0.5); if (big) s += txt(px, y + 3 + (o.size || 4), o.fmt ? o.fmt(v) : v, o.size || 4, c); } return s; }
   };
+  // ---- which puzzles one play is made of. See KIT.md, "Fresh puzzles".
+  // A game file has its guided rounds and a few puzzles for the last round (`alt`). A game whose `alt` has none like round 1 also has a spare puzzle
+  // in spares.json (frame.py sends it as __SK_SPARES), or brings its own as `spares`. deal() says which puzzles are played this time:
+  //   the first play     the rounds as written and one of `alt` at the end
+  //   a play after that  the next one of `alt` at the end, and the ones left over in the earlier rounds of the same kind
+  // What is left over is `spare`: the examples are taken from there, so an example never solves a puzzle the child is about to get.
+  //   kinds   functions that name the kind of a puzzle, the closest first. Two puzzles are alike when one of them gives both the same name.
+  var ALONG = /^(why|win|say|hint|hints|tag|teach|teachMe|trap)$/, face = function (o) { return JSON.stringify(Object.keys(o).filter(function (k) { return !ALONG.test(k); }).sort().map(function (k) { return [k, o[k]]; })); };
+  function alike(kinds, a, b) { for (var k = 0; k < kinds.length; k++) { var n = kinds[k](a); if (n != null && n === kinds[k](b)) return k; } return -1; }
+  // the puzzles in `pool` that are like `me`, the closest first. `not`: puzzles that must not be shown
+  function near(kinds, me, pool, not) { var no = (not || []).map(face), out = kinds.map(function () { return []; }); pool.forEach(function (o) { var k = no.indexOf(face(o)) < 0 ? alike(kinds, me, o) : -1; if (k >= 0) out[k].push(o); }); return [].concat.apply([], out); }
+  function draw(seed) { var a = (seed >>> 0) + 0x6D2B79F5 >>> 0, t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }   // the kit's first pick for a seed
+  // a puzzle written for the last round, told in the middle of a game: "Last ride! Which tower ..." is "Which tower ..." there. Null when it still speaks of the end
+  function midway(o) {
+    var out = Object.assign({}, o), late = false; ['ask', 'say', 'story', 'win'].forEach(function (k) {
+      if (typeof o[k] !== 'string') return; var t = o[k].replace(/^(?:Last (?:one: |ride! )|Closing time\. |The big finale! )/, '').replace(/^Last ([a-z]+)(?: of the (?:day|night)| on the shelf)?/, 'Next $1').replace(/\b([Oo])ne last\b/g, '$1ne more')
+        .replace(/\b([Tt])he (?:last|final) (one|two|three|song|dance|jump|track|star|train|scene|order|copy)\b/g, '$1he next $2'); if (t !== o[k]) out[k] = t.charAt(0).toUpperCase() + t.slice(1); if (/^(?:last|final)\b|\b(?:the|one) (?:last|final)\b|finale/i.test(t)) late = true; }); return late ? null : out;
+  }
+  function deal(spec, kinds) {
+    var all = spec.rounds, last = all.length - 1, end = all[last], alt = Array.isArray(end.alt) && end.alt.length ? end.alt : [end], mine = all.slice(0, last), init = root.__SK_INIT || {}, n = Math.max(0, Math.floor(+init.play) || 0), moved = [];
+    var has = all.concat(alt).map(face), extra = (spec.spares || root.__SK_SPARES || []).filter(function (o) { return has.indexOf(face(o)) < 0; });
+    var at = Math.floor((n && init.first != null ? draw(+init.first) : S.rand ? S.rand() : 0) * alt.length) % alt.length, order = alt.map(function (o, i) { return alt[(at + i) % alt.length]; });
+    // the puzzle for the opening example is set aside first, so it is not the one at the end, and it comes up last of all in later plays
+    var ex = extra.length ? null : near(kinds, all[0], order.slice(1), mine)[0] || (order.length > 1 && near(kinds, all[0], order.slice(0, 1), mine)[0]) || null;
+    if (ex) order = order.filter(function (o) { return o !== ex; }).concat([ex]);
+    order = order.filter(function (o, i) { return order.map(face).indexOf(face(o)) === i; });   // the same puzzle twice is one puzzle
+    var solo = order[n % order.length], rest = order.slice(n % order.length + 1).concat(order.slice(0, n % order.length));
+    if (n) {
+      var free = mine.map(function (o, i) { return i; }), hinted = spec.hint || (spec.hints || []).length, put = function (o, i) { moved.push(mine[i]); mine[i] = midway(o); free.splice(free.indexOf(i), 1); rest = rest.filter(function (q) { return q !== o; }); };
+      var fits = function (o) { return (hinted || o.hint || (o.hints || []).length) && !!midway(o); };   // a round in the middle needs a hint
+      if (n % 2 && extra.length && fits(extra[0]) && alike(kinds, mine[0], extra[0]) === 0) put(extra.shift(), 0);
+      rest.filter(fits).forEach(function (o) {
+        var way = [0].concat(free.filter(function (i) { return i; }).reverse()).filter(function (i) { return free.indexOf(i) >= 0; }), i = way.filter(function (j) { return alike(kinds, mine[j], o) === 0; })[0];
+        if (i == null) i = way.filter(function (j) { return j && alike(kinds, mine[j], o) > 0; })[0];
+        if (i != null) put(o, i);
+      });
+      if (!moved.length && last > 1) { var any = rest.filter(fits)[0]; if (any) put(any, last - 1); }
+    }
+    return { rounds: mine.concat([solo]), extra: extra, spare: extra.concat(moved, rest), kinds: kinds };
+  }
+  // the round a lesson plays in round i: like the child's, and either done already or not in this play at all. A round that would end on the very
+  // sentence of one still to come is passed over. `make(o, true)` builds one to be shown, `make(o)` a round for the child. `first`: the example that opens the game.
+  // With nothing to show there is no example (null), because the answer to a later round is worse than none. After two misses it is the child's own round.
+  function sister(T, i, first, make) {
+    var now = T.rounds, pool = first ? T.spare : now.slice(0, i).reverse().concat(T.spare), ahead = null, D = null, from = null, second = null;
+    (first ? T.extra : []).concat(near(T.kinds, now[i], pool, now.slice(i))).some(function (o) {   // `extra` was written to go before round 1
+      var P = make(o, true); ahead = ahead || now.slice(i).map(function (q) { return make(q.hint || q.hints ? q : Object.assign({ hint: '?' }, q)).win; });
+      if (ahead.indexOf(P.win) < 0) { D = P; from = o; return true; }
+      if (!second && !/\d/.test(P.win || '')) second = [P, o];   // the same general words, and no number in them: only if there is nothing else
+      return false;
+    });
+    if (!D && second) { D = second[0]; from = second[1]; } if (!D && first) return null; if (!D) D = make(now[i], true); D.same = !from; D.from = from || now[i]; return D;
+  }
   function build(name, spec, cfg) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail(name, 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, last = total - 1, tally = [], memo0 = { kind: 0, wins: 0 }, used = [];
+    var total = rounds.length, last = total - 1, tally = [], memo0 = { kind: 0, wins: 0 }, end = rounds[last];
+    if (Array.isArray(end.alt)) end.alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1), spec); });
+    var sig = function (o) { try { var r = cfg.read(o, 'a lesson', spec), k = cfg.like ? cfg.like(r, o) : r.kind || r.mode || r.type; return [typeof k === 'string' || typeof k === 'number' ? k + '|' : '', Object.keys(o).filter(function (q) { return !/^(why|win|say|hint|hints|ask|tag|teach|teachMe|trap)$/.test(q); }).sort().join()]; } catch (e) { return null; } };
+    var kinds = [function (o) { var q = sig(o); return q && q.join(''); }, function (o) { var q = sig(o); return q && q[0] || null; }];   // the same kind with the same keys, then the same kind
+    // `example`: a game (or a world) that brings its own puzzle for the lesson. Then the rounds are played as they are
+    var T = spec.example ? { rounds: rounds.slice(0, last).concat([Array.isArray(end.alt) && end.alt.length ? end.alt[0] : end]), extra: [], spare: [spec.example], kinds: kinds } : deal(spec, kinds);
+    if (!spec.example) { spec.rounds = T.rounds.slice(0, last).concat([end]); rounds = spec.rounds; }
     var PICKS = themed(spec[cfg.pickKey || 'picks'], cfg.picks), val = function (v, G) { return typeof v === 'function' ? v(G) : v; };
     // one round. `demo` is the same kind of round for "Let's do one together": full help, nothing it does is counted, and what the world keeps stays as it was
     var one = function (o0, index, demo) {
       var solo = !demo && index === last, nm = solo ? 'the last round' : 'round ' + (index + 1);
-      if (solo && Array.isArray(o0.alt)) o0.alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1), spec); });
-      var o = solo && Array.isArray(o0.alt) && o0.alt.length ? S.pick(o0.alt) : o0, r = cfg.read(o, nm, spec), again = false; if (!demo) used[index] = o; var memo = memo0; if (demo) { try { memo = JSON.parse(JSON.stringify(memo0)); } catch (e) { memo = Object.assign({}, memo0); } }
+      var o = o0, r = cfg.read(o, nm, spec), again = false, memo = memo0; if (demo) { try { memo = JSON.parse(JSON.stringify(memo0)); } catch (e) { memo = Object.assign({}, memo0); } }
       var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var gate = !demo && index === 0 && !solo && spec.play !== false && cfg.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail(name, nm + ' is a guided round with no hint');
       var G = { r: r, o: o, spec: spec, demo: !!demo, index: index, total: total, solo: solo, teach: teach, gate: gate, memo: memo, PICKS: PICKS, tally: tally };
       var pre = function () { return gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: cfg.playTaps || 3 }] : []; };
-      var askFor = function () { return str(o.ask || val(cfg.ask, G)); }, task = str(val(cfg.say, G)), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
+      var askFor = function () { return one1(str(o.ask || val(cfg.ask, G))); }, task = one1(str(val(cfg.say, G))), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
       return {
         id: name + (index + 1), phase: solo ? 'solo' : 'guided', action: val(cfg.action, G) || 'Check', scene: 'paper', height: val(cfg.height, G) || 124,
         say: o.say || (solo ? (cfg.last || 'Last one. You can do it!') : gate ? cfg.intro + ' Then ' + task.charAt(0).toLowerCase() + task.slice(1) : task),
-        hints: hints.slice(0, 3), win: solo ? '' : str(o.win || val(cfg.win, G)),
-        gated: gate, how: demo && cfg.how ? [].concat(cfg.how(G)) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
-        lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
+        hints: hints.slice(0, 3), win: solo ? '' : one1(str(o.win || val(cfg.win, G))),
+        gated: gate, how: demo && cfg.how ? tidy([].concat(cfg.how(G))) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
+        lines: demo && cfg.lesson ? tidy(cfg.lesson(G)) : null,   // the lesson's own words, made from the numbers on the screen
         askNow: function () { return X ? X.askFor() : task; },
         comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and after a miss the help stays on
         setup: function (stage, sk) {
@@ -196,12 +268,12 @@
           X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: again && !!(sk && sk.round && sk.round.attempts), demo: !!demo,   // help after a real try, not after the example that opens the game: some worlds write the answer out then
            
             started: function () { return step === 2; }, step: function () { return step; }, won: function () { return won; }, pick: function () { return PICKS[memo.kind]; },
-            ask: ask, say: function (t) { ask.set(t); }, askFor: askFor, feel: feel, host: host, hand: hand,
+            ask: ask, say: function (t) { ask.set(one1(t)); }, askFor: askFor, feel: feel, host: host, hand: hand,
             // a sprite that only shows once the play step is done
             g: function (sp) { gated.push(sp); if (step < 2) sp.hide(); return sp; },
             // a tap handler with the usual guards: nothing before the round starts or after a win; the ask line goes back to the question
             act: function (fn) { return function (sp) { if (won || step < 2 || X.busy) return; X.wave += 1; ask.set(askFor()); fn(sp); X.draw(); }; },
-            key: function (id, text, x, w, hot, label, fn, size, y, h) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: h || 12, x: x, y: y || 106, z: 9, label: label, tap: X.act(fn) }); return X.g(sp); },
+            key: function (id, text, x, w, hot, label, fn, size, y, h) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: h || 12, x: x, y: y || 106, z: 9, label: one1(label), tap: X.act(fn) }); return X.g(sp); },
             // the main button in the picture instead of under it, where the finger already is: go([x, y, w, h], 'All aboard!'), or go(null)
             go: function (at, text) { stage.main(at, text); },
             // the thing tapped in the play step of round 1. keep: true leaves it on the stage afterwards
@@ -241,7 +313,7 @@
         },
         check: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.check(r, s.data)); },
         solution: function () { return pre().concat(cfg.steps(G, false)); },
-        mistakes: [{ tag: str(o.tag || spec.tag || 'known_slip'), when: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.trap(r, s.data)); }, say: str(o.why || val(cfg.why, G)), steps: function () { return pre().concat(cfg.steps(G, true)); } }],
+        mistakes: [{ tag: str(o.tag || spec.tag || 'known_slip'), when: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.trap(r, s.data)); }, say: one1(str(o.why || val(cfg.why, G))), steps: function () { return pre().concat(cfg.steps(G, true)); } }],
         onWin: function () {
           if (!X) return; won = true; X.wave += 1; X.help = true; var firstTry = X.sk.round.attempts <= 1; X.mark(firstTry); if (firstTry) memo.wins += 1;
           X.feel('🎉'); sound('yes'); X.hand.hide(); if (demo) { if (hooks.win) hooks.win(); if (hooks.draw) hooks.draw(); X.hand.hide(); return; }
@@ -251,18 +323,18 @@
           if (index === total - 1) X.sk.after(cfg.finale || 2200, function () { var n1 = tally.filter(function (v) { return v === true; }).length; X.say((cfg.done || 'All done!') + ' ' + n1 + ' of ' + total + ' first try.'); X.stage.burst(72, 6, ['🎉', '⭐', '✨']); X.sk.confetti(); });
         },
         onMiss: function () { if (!X || won) return; X.wave += 1; X.help = true; X.mark(false); sound('no'); X.feel('🤔'); X.host.shake(); if (hooks.miss) hooks.miss(); X.draw(); },
+        tell: function (stage) { var s = stage.get('state'); return cfg.tell && s ? one1(cfg.tell(G, s.data)) : null; },   // a line about what the child really built. It comes before `why`
         ready: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && (cfg.ready ? cfg.ready(r, s.data) : s.data.moved)); }
       };
     };
-    var made = rounds.map(function (o0, i) { return one(o0, i); });
-    // a sister problem for a lesson in round i: the same kind of question with other numbers, one the child has already done or will not meet
-    var demo = function (i, easy) {   // easy: the example that opens the game, so a plain guided round comes before the ones kept for the end
-      var me = used[i], pool = [], sig = function (o) { try { var r = cfg.read(o, 'a lesson', spec), k = cfg.like ? cfg.like(r, o) : r.kind || r.mode || r.type; return (typeof k === 'string' || typeof k === 'number' ? k + '|' : '') + Object.keys(o).filter(function (q) { return !/^(why|win|say|hint|hints|ask|tag|teach|teachMe|trap)$/.test(q); }).sort().join(); } catch (e) { return null; } };
-      if (Array.isArray(rounds[last].alt)) pool = pool.concat(rounds[last].alt.filter(function (o) { return used.indexOf(o) < 0; })); for (var j = 0; j < last; j++) if (j !== i) pool.splice(j < i ? 0 : pool.length, 0, rounds[j]); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
-      var mine = sig(me), kind = mine && mine.split('|')[0], best = pool.filter(function (o) { return sig(o) === mine; })[0] || pool.filter(function (o) { var q = sig(o); return q && mine && mine.indexOf('|') > 0 && q.split('|')[0] === kind; })[0], o = best || me;
-      var D0 = one(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), true); D0.same = !best; D0.lines = o.teachMe || D0.lines || spec.teachMe || null; return D0;
+    var made = T.rounds.map(function (o, i) { return one(o, i); });
+    // a sister problem for a lesson in round i. easy: the example that opens the game
+    var demo = function (i, easy) {
+      var make = function (o, show) { return one(show ? Object.assign({}, o, { teach: 2 }) : o, Math.min(i, last - 1), !!show); }, D0;
+      if (spec.example) { D0 = make(spec.example, true); D0.same = false; D0.from = spec.example; } else D0 = sister(T, i, easy, make);
+      if (D0) D0.lines = D0.from.teachMe || D0.lines || spec.teachMe || null; return D0;
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made, used: T.rounds };
   }
   // ---- lesson helpers, for shells that teach an idea before the game
   // watch(X, caps): the play step of round 1 becomes a short picture lesson. There is one caption per picture; a fixed
@@ -369,7 +441,7 @@
     el.addEventListener('pointermove', function (e) { if (down && live()) grab(at(e), false); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; }); });
     var tick = 0, look = function () { if (tick && !el.isConnected) { clearInterval(tick); return; } el.style.pointerEvents = live() ? 'auto' : 'none'; }; tick = wake(X.stage.el, look); return f;
   }
-  S.shell.kit = { nope: nope, flock: flock, loupe: loupe, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
+  S.shell.kit = { deal: deal, sister: sister, nope: nope, flock: flock, loupe: loupe, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
     // look(name, o): this world's own look. See KIT.md, "The look". A sleek world also sets the theme that txt and D use.
     look: function (name, o) { THEME = S.shell.look.add(name, o) || null; S.shell.kit.T = THEME; return THEME; } };
 })();

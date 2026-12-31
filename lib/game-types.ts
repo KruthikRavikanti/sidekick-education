@@ -21,6 +21,8 @@ export type GameSuggestionData = {
   approval?: boolean;
   // True when the game on offer, or on its way, is written from this upload's own questions.
   forHomework?: boolean;
+  // Practice puzzles on the same skill, when there is no game now or on its way.
+  puzzles?: { topicId: string; topic: string } | null;
 };
 // Games to keep practicing, from earlier uploads. The child is shown the game, never a status.
 export type GamePractice = {

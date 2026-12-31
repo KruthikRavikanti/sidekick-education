@@ -4,7 +4,15 @@ let csrf: string | null = null;
 let csrfRequest: Promise<string> | null = null;
 const pending = new Set<AbortController>();
 
-export class APIError extends Error {
+export const CONNECTION_MESSAGE =
+  "Sidekick couldn’t connect. Check your connection and try again.";
+const OUR_SIDE =
+  "Something went wrong on our end. Please try again in a few minutes.";
+
+/** An error with words written for a family. Only these are ever shown as they are. */
+export class FriendlyError extends Error {}
+
+export class APIError extends FriendlyError {
   constructor(
     public status: number,
     public code: string,
@@ -12,6 +20,21 @@ export class APIError extends Error {
   ) {
     super(message);
   }
+}
+
+/** What to say about a reply that was not OK. The server's own sentence, when it sent one for families; never a
+    list, an object, a web page or a note meant for whoever runs the server. */
+export function serverMessage(
+  data: unknown,
+  status: number,
+  fallback = status >= 500 ? OUR_SIDE : "Something went wrong. Please try again.",
+): string {
+  const error = (data as { error?: { code?: unknown; message?: unknown } } | null)?.error;
+  const code = typeof error?.code === "string" ? error.code : "";
+  if (/config|origin_mismatch|^database_not_ready$/.test(code)) return OUR_SIDE;
+  const words = typeof error?.message === "string" ? error.message.trim() : "";
+  if (words && words.length <= 300 && !/[{}]|<[a-z!/]|\[object/i.test(words)) return words;
+  return fallback;
 }
 
 export function clearPrivateRequests() {
@@ -36,7 +59,7 @@ async function csrfToken() {
           throw new APIError(
             response.status,
             "csrf_unavailable",
-            "Sidekick couldn’t connect. Please try again.",
+            CONNECTION_MESSAGE,
           );
         const data = await response.json();
         csrf = data.csrfToken;
@@ -85,6 +108,7 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
 export async function api<T>(
   path: string,
   options: { method?: string; body?: unknown; signal?: AbortSignal } = {},
+  again = false,
 ): Promise<T> {
   const response = await apiFetch(path, {
     method: options.method,
@@ -98,6 +122,11 @@ export async function api<T>(
   });
   const data = await response.json().catch(() => null);
   if (!response.ok) {
+    if (data?.error?.code === "csrf_failed" && !again) {
+      // The server turned this down before doing anything with it, because the page's token was old. Ask with a new one.
+      clearCSRF();
+      return api<T>(path, options, true);
+    }
     if (
       path !== "/api/auth/session" &&
       [
@@ -111,15 +140,18 @@ export async function api<T>(
     }
     throw new APIError(
       response.status,
-      data?.error?.code || "request_failed",
-      data?.error?.message || "Something went wrong. Please try again.",
+      typeof data?.error?.code === "string" ? data.error.code : "request_failed",
+      serverMessage(data, response.status),
     );
   }
+  // A page of something else with a good status, such as a wifi sign-in page, is not our reply.
+  if (data === null) throw new TypeError("Not a Sidekick reply");
   return data as T;
 }
 
+/** What to show for anything that went wrong. Text from the browser or from code is never shown. */
 export function errorMessage(error: unknown) {
-  return error instanceof Error && error.name !== "AbortError"
-    ? error.message
-    : "Please try again.";
+  if (error instanceof FriendlyError) return error.message;
+  if (error instanceof Error && error.name === "AbortError") return "Please try again.";
+  return CONNECTION_MESSAGE;
 }

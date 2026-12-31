@@ -53,6 +53,36 @@ test("every element works by dragging, tapping and the keyboard, and never opens
   }
 });
 
+test("a kindergartner hears the card they tap, and never another card", async ({ page, context }) => {
+  // The words the page asks the voice for, whether or not this machine has one.
+  await page.addInitScript(() => {
+    const said: string[] = [];
+    Object.assign(window, { said });
+    window.speechSynthesis.speak = (line) => void said.push(line.text);
+  });
+  const heard = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+  /** What is said after a tap, on its own. */
+  const tap = async (target: string) => {
+    await page.evaluate(() => void (window as unknown as { said: string[] }).said.splice(0));
+    await page.locator(target).first().click();
+    return heard();
+  };
+  const family = await createFamily(context);
+  // Four pictures and then five numbers to match, and shapes to sort into bins with names.
+  const set = await bank<string>(family.kid.id, "start", "K.CC.A.3_set1_q03", "K.G.B.4_spot1", ...EACH.slice(0, 8));
+  await page.goto(`/kid/practice/test/${set}`);
+  await expect(page.locator(".px-question")).toBeVisible();
+  await expect.poll(heard).toContain("Count each group. Match it to its number.");
+  expect(await tap('[data-piece="L:c1"]')).toEqual([]);
+  await page.keyboard.press("Escape");
+  expect(await tap('[data-piece="R:m1"]')).toEqual(["4"]);
+  await page.getByRole("button", { name: "I haven’t learned this yet" }).click();
+  await onStone(page, 1);
+  await expect.poll(heard).toContain("Count the sides. Sort the shapes.");
+  expect(await tap('[data-piece="c1"]')).toEqual([]);
+  expect(await tap(".px-bin-name")).toEqual(["4 sides"]);
+});
+
 test("a child with nothing to upload practices, and what they miss reaches the parent, a game and the next day", async ({ page, context }) => {
   test.setTimeout(240_000);
   const family = await createFamily(context);
@@ -141,9 +171,9 @@ test("a child with nothing to upload practices, and what they miss reaches the p
   await expect(page.getByRole("heading", { name: "What Sidekick is doing about it", exact: true })).toBeVisible();
   await expect(page.locator(".px-answered")).toHaveCount(10);
   await page.locator(".px-doing dd button").first().click();
-  const skill = page.locator(".skill-card-needs_support").first();
+  const skill = page.locator(".skill-card-check_again, .skill-card-new_to_them").first();
   await expect(skill).toContainText("Alex got");
-  await skill.getByRole("button", { name: /^Practice test, .*: \d of \d right$/ }).click();
+  await skill.getByRole("button", { name: /^Practice test, .*: \d of \d right(, \d new to them)?$/ }).click();
   await expect(page.getByRole("heading", { name: /^Alex got 5 of 10 on / })).toBeVisible();
 });
 

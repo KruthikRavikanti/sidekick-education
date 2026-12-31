@@ -99,6 +99,7 @@
       return r;
     };
     var hr = function (r) { return r.h || 12; }, on = function (r) { return Math.floor(r.m / 5) || 12; }, fives = function (m) { var out = [], i; for (i = 5; i <= m; i += 5) out.push(i); return out.join(', '); };
+    var onShort = function (r) { return r.m ? 'It is past the ' + hr(r) + ', but not at the ' + (hr(r) % 12 + 1) + ' yet.' : 'It points right at the ' + hr(r) + '.'; };
     var onLong = function (m) { return m < 5 ? 'The long hand on the 12 means 0 minutes.' : 'Count by fives: ' + (m > 30 ? '5, 10, 15 ... ' + (m - m % 5) : fives(m)) + '. That is the ' + Math.floor(m / 5) + '.'; };
     var trip = function (G, goal) {
       var r = ready(G), h = Math.floor(goal / 60), m = goal % 60, at = r.start % 60, out = [], step = G.demo && Math.abs(m - at) <= 25 ? 5 : 15;
@@ -117,7 +118,7 @@
       how: function (G) { var r = ready(G); return r.read ? ['The short hand is the hour: ' + hr(r) + '.', { at: 3, say: 'Now the long hand. ' + onLong(r.m) }] : ['Pull the long hand round.', { at: Math.max(1, Math.round((r.m - r.start % 60) / 5)), say: 'The long hand on the ' + on(r) + ' is ' + r.m + ' minutes. Ring!' }]; },
       lesson: function (G) {
         var r = ready(G), k = r.both ? 1 : 0, n = trip(G, r.ans).length, w = r.read ? trip(G, r.ans).reduce(function (a, s) { return a + s.times; }, 0) : 0;
-        if (r.read) return ['The short hand is the hour. It is just past the ' + hr(r) + '.', { at: Math.min(w - 1, trip(G, r.ans)[0].times), say: 'Long hand: ' + onLong(r.m) }, { at: w, say: 'So it is ' + hm(r.ans) + ', not ' + hm(r.ans - r.m + on(r)) + '!' }];
+        if (r.read) return ['The short hand is the hour. ' + onShort(r), { at: Math.min(w - 1, trip(G, r.ans)[0].times), say: 'Long hand: ' + onLong(r.m) }, { at: w, say: 'So it is ' + hm(r.ans) + ', not ' + hm(r.ans - r.m + on(r)) + '!' }];
         return (k ? ['The short hand is the hour. It goes to the ' + hr(r) + '.', { at: 1, say: 'From one number to the next is 5 minutes.' }] : ['The long hand is the minutes. One number is 5 minutes.']).concat([{ at: n, say: onLong(r.m) }], r.both && r.m >= 30 ? [{ at: n, say: 'See? The short hand is on its way to the ' + (hr(r) % 12 + 1) + '.' }] : []);
       },
       win: function (G) { var r = ready(G); return 'Ding dong! It is ' + hm(r.ans) + '. The long hand is on the ' + on(r) + '.'; },
@@ -215,7 +216,7 @@
             var set = r.read ? d.rh * 60 + d.rt * 10 + d.ro : d.h * 60 + d.m, late = set > r.ans, f = folk(X.index);
             if (r.read) {   // the lamps run as far as the sign says. Do they get to the long hand?
               var m = set % 60, k = 0, roll = function () { if (!st.el.isConnected) return; run = Math.min(m, k); place(); if (k < m) { k += 1; if (k % 5 === 0) five(k / 5); else tock(); window.setTimeout(roll, 55); } }; if (fx.calm) { run = m; place(); } else { run = 0; roll(); }
-              X.say(m !== r.m ? 'You wrote ' + m + (m === 1 ? ' minute' : ' minutes') + '. Do the lamps get to the long hand?' : 'The minutes are right! Look at the short hand: the hour.'); X.later(4200, function () { X.say(X.solo ? X.askFor() : m !== r.m ? onLong(r.m) : 'It is just past the ' + hr(r) + '.'); }); X.later(9000, function () { X.say(X.askFor()); }); return;
+              X.say(m !== r.m ? 'You wrote ' + m + (m === 1 ? ' minute' : ' minutes') + '. Do the lamps get to the long hand?' : 'The minutes are right! Look at the short hand: the hour.'); X.later(4200, function () { X.say(X.solo ? X.askFor() : m !== r.m ? onLong(r.m) : onShort(r)); }); X.later(9000, function () { X.say(X.askFor()); }); return;
             }
             ev = { kind: late ? 'late' : 'early', big: true }; now.shake = 1; go(); if (late && X.index === 0) fx.boom(st, 'smoke', 24, 84, { n: 16, colors: ['#4a4454', '#6d6678', '#2f2a38'] });
             X.say(late ? 'Too late! ' + f[5] : 'Too early! Everybody is in pajamas.');

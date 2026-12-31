@@ -20,7 +20,7 @@ def setting_int(name, default, lower, upper):
             raise ValueError
         return value
     except ValueError:
-        raise ExtractionError("configuration_error", "Worksheet upload limits are not configured correctly.", 503) from None
+        raise ExtractionError("configuration_error", "Sidekick can’t read work right now. Please try again in a little while.", 503) from None
 
 
 def max_upload_bytes():
@@ -45,7 +45,7 @@ def private_root(security):
 
 def file_path(security, reference):
     if not re.fullmatch(r"[a-f0-9]{48}", str(reference)):
-        raise ExtractionError("invalid_file_reference", "That worksheet file was not found.", 404)
+        raise ExtractionError("invalid_file_reference", "We don’t have this file any more. Please upload it again.", 404)
     return private_root(security) / reference
 
 
@@ -63,7 +63,7 @@ def read_bytes(security, reference):
     try:
         return path.read_bytes()
     except FileNotFoundError:
-        raise ExtractionError("file_not_found", "That worksheet file was not found. Upload it again.", 404) from None
+        raise ExtractionError("file_not_found", "We don’t have this file any more. Please upload it again.", 404) from None
 
 
 def cleanup_references(security, references):
@@ -85,7 +85,7 @@ def mask_header(png):
         if not 0 <= fraction <= 0.2:
             raise ValueError
     except ValueError:
-        raise ExtractionError("configuration_error", "Worksheet privacy settings are not configured correctly.", 503) from None
+        raise ExtractionError("configuration_error", "Sidekick can’t read work right now. Please try again in a little while.", 503) from None
     if fraction == 0:
         return png
     with Image.open(io.BytesIO(png)) as image:
@@ -109,14 +109,14 @@ def check_picture(png, long_side=1600):
 
 def prepare_pages(data: bytes, mime: str):
     if not data:
-        raise ExtractionError("empty_file", "Choose a worksheet photo or PDF.", 400)
+        raise ExtractionError("empty_file", "Choose a photo or PDF of the work.", 400)
     if len(data) > max_upload_bytes():
-        raise ExtractionError("file_too_large", "This worksheet file is too large. Choose a smaller file.", 413)
+        raise ExtractionError("file_too_large", "This file is too big. Choose a smaller one, or take a photo of the page.", 413)
     if mime != "application/pdf":
         from backend.main import prepare_image
         return [prepare_image(data, mime)]
     if not data.startswith(b"%PDF-"):
-        raise ExtractionError("invalid_pdf", "Choose a readable PDF and try again.", 400)
+        raise ExtractionError("invalid_pdf", "This PDF couldn’t be opened. Try a photo of the page instead.", 400)
     timeout = setting_int("SIDEKICK_PDF_TIMEOUT_SECONDS",20,2,60)
     options = (setting_int("SIDEKICK_MAX_PDF_PAGES",6,1,12),setting_int("SIDEKICK_MAX_PAGE_PIXELS",24_000_000,4096,24_000_000),setting_int("SIDEKICK_MAX_TOTAL_PIXELS",72_000_000,4096,144_000_000),setting_int("SIDEKICK_PDF_MEMORY_MB",1024,256,2048),timeout)
     return _render_pdf_isolated(data,options,timeout)
@@ -127,11 +127,11 @@ def preview_pdf(data: bytes):
     memory, in the same isolated worker as reading, under the same limits; nothing is stored and no model is called.
     A PDF that reading would turn down (locked, too many pages, unreadable) is turned down here with the same message."""
     if not data:
-        raise ExtractionError("empty_file", "Choose a worksheet photo or PDF.", 400)
+        raise ExtractionError("empty_file", "Choose a photo or PDF of the work.", 400)
     if len(data) > max_upload_bytes():
-        raise ExtractionError("file_too_large", "This worksheet file is too large. Choose a smaller file.", 413)
+        raise ExtractionError("file_too_large", "This file is too big. Choose a smaller one, or take a photo of the page.", 413)
     if not data.startswith(b"%PDF-"):
-        raise ExtractionError("invalid_pdf", "Choose a readable PDF and try again.", 400)
+        raise ExtractionError("invalid_pdf", "This PDF couldn’t be opened. Try a photo of the page instead.", 400)
     timeout = setting_int("SIDEKICK_PDF_TIMEOUT_SECONDS",20,2,60)
     options = (setting_int("SIDEKICK_MAX_PDF_PAGES",6,1,12),setting_int("SIDEKICK_MAX_PAGE_PIXELS",24_000_000,4096,24_000_000),setting_int("SIDEKICK_MAX_TOTAL_PIXELS",72_000_000,4096,144_000_000),setting_int("SIDEKICK_PDF_MEMORY_MB",1024,256,2048),timeout)
     return _render_pdf_isolated(data,options,timeout,first_page=True)
@@ -145,11 +145,11 @@ def _render_pdf_isolated(data,options,timeout,first_page=False):
     worker.start(); send.close()
     try:
         if not receive.poll(timeout):
-            raise ExtractionError("pdf_timeout","This PDF took too long to render. Try a smaller PDF or a photo.",422)
+            raise ExtractionError("pdf_timeout","This PDF took too long to open. Try a smaller one, or a photo.",422)
         try:
             status,result=receive.recv()
         except (EOFError,OSError):
-            raise ExtractionError("invalid_pdf","This PDF could not be rendered safely. Try a photo.",400) from None
+            raise ExtractionError("invalid_pdf","This PDF didn’t open. Try a photo of the page instead.",400) from None
         if status != "ok":
             raise ExtractionError(*result)
         return result
@@ -183,7 +183,7 @@ def _pdf_worker(connection,data,options,first_page=False):
     except ExtractionError as exc:
         connection.send(("error",(exc.code,exc.message,exc.status)))
     except BaseException:
-        connection.send(("error",("invalid_pdf","This PDF could not be rendered safely. Try a photo.",400)))
+        connection.send(("error",("invalid_pdf","This PDF didn’t open. Try a photo of the page instead.",400)))
     finally:
         connection.close()
 
@@ -192,32 +192,32 @@ def _render_pdf(data,page_limit,pixel_limit,total_limit):
     try:
         import pymupdf as fitz
     except ImportError:
-        raise ExtractionError("pdf_not_configured","Install the backend requirements to enable PDF uploads.",503) from None
+        raise ExtractionError("pdf_not_configured","PDFs can’t be read right now. Try a photo of the page instead.",503) from None
     pages = []
     try:
         with fitz.open(stream=data, filetype="pdf") as document:
             if document.needs_pass:
-                raise ExtractionError("encrypted_pdf", "Unlock this PDF before uploading it.", 400)
+                raise ExtractionError("encrypted_pdf", "This PDF is locked with a password. Unlock it first, or take a photo of the page.", 400)
             if not 1 <= document.page_count <= page_limit:
                 raise ExtractionError("pdf_page_limit", f"Choose a PDF with no more than {page_limit} pages.", 413)
             total = 0
             for page in document:
                 width, height = page.rect.width, page.rect.height
                 if not 32 <= width <= 4000 or not 32 <= height <= 4000:
-                    raise ExtractionError("invalid_pdf", "This PDF has unsupported page dimensions.", 400)
+                    raise ExtractionError("invalid_pdf", "This PDF has an unusual page size. Try a photo of the page instead.", 400)
                 scale = min(2.0, (pixel_limit / (width * height)) ** 0.5)
                 pixels = int(width * scale + 1) * int(height * scale + 1)
                 total += pixels
                 if pixels > pixel_limit or total > total_limit:
-                    raise ExtractionError("pdf_pixel_limit", "This PDF has too much image detail. Upload fewer or smaller pages.", 413)
+                    raise ExtractionError("pdf_pixel_limit", "This PDF is too big. Send fewer pages at a time.", 413)
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
                 pages.append(pixmap.tobytes("png"))
                 if sum(len(value) for value in pages) > 128*1024*1024:
-                    raise ExtractionError("pdf_pixel_limit","This PDF renders too much image data. Upload fewer pages.",413)
+                    raise ExtractionError("pdf_pixel_limit","This PDF is too big. Send fewer pages at a time.",413)
     except ExtractionError:
         raise
     except Exception:
-        raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
+        raise ExtractionError("invalid_pdf", "This PDF didn’t open. Try a photo of the page instead.", 400) from None
     return pages
 
 
@@ -226,24 +226,24 @@ def _render_pdf_preview(data,page_limit,long_side=1400):
     try:
         import pymupdf as fitz
     except ImportError:
-        raise ExtractionError("pdf_not_configured","Install the backend requirements to enable PDF uploads.",503) from None
+        raise ExtractionError("pdf_not_configured","PDFs can’t be read right now. Try a photo of the page instead.",503) from None
     try:
         with fitz.open(stream=data, filetype="pdf") as document:
             if document.needs_pass:
-                raise ExtractionError("encrypted_pdf", "Unlock this PDF before uploading it.", 400)
+                raise ExtractionError("encrypted_pdf", "This PDF is locked with a password. Unlock it first, or take a photo of the page.", 400)
             if not 1 <= document.page_count <= page_limit:
                 raise ExtractionError("pdf_page_limit", f"Choose a PDF with no more than {page_limit} pages.", 413)
             page = document[0]
             width, height = page.rect.width, page.rect.height
             if not 32 <= width <= 4000 or not 32 <= height <= 4000:
-                raise ExtractionError("invalid_pdf", "This PDF has unsupported page dimensions.", 400)
+                raise ExtractionError("invalid_pdf", "This PDF has an unusual page size. Try a photo of the page instead.", 400)
             scale = min(2.0, long_side / max(width, height))
             pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
             return pixmap.tobytes("png"), document.page_count
     except ExtractionError:
         raise
     except Exception:
-        raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
+        raise ExtractionError("invalid_pdf", "This PDF didn’t open. Try a photo of the page instead.", 400) from None
 
 
 def content_hash(data):

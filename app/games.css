@@ -186,7 +186,7 @@
   width: auto;
 }
 
-/* After a game: play again, the next game, or done for today. */
+/* After a game: play one more, the next game, or done for today. */
 .game-next {
   text-align: center;
   padding: 40px 24px;

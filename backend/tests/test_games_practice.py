@@ -115,12 +115,10 @@ def test_needs_support_comes_first_then_least_practiced_then_newest_and_only_thr
     for skill in [FRACTIONS, *OTHERS]:
         store_for(security_context, skill)
     seen_only(security_context, child, OTHERS[2])           # oldest: seen, could not be graded
-    security_context.clock.advance(60)
-    upload(security_context, child, FRACTIONS)               # needs support
-    security_context.clock.advance(60)
-    upload(security_context, child, OTHERS[0])               # needs support
-    security_context.clock.advance(60)
-    upload(security_context, child, OTHERS[1])               # needs support, newest
+    for skill in (FRACTIONS, OTHERS[0], OTHERS[1]):          # need support, the last one newest
+        for _ in range(2):
+            security_context.clock.advance(30)
+            upload(security_context, child, skill)
     order = [item['targetSkill']['id'] for item in practice(client)['items']]
     assert order == [OTHERS[1], OTHERS[0], FRACTIONS]        # newest first; the seen-only skill waits for a place
 
@@ -142,6 +140,7 @@ def test_needs_support_comes_first_then_least_practiced_then_newest_and_only_thr
 def test_a_gap_closed_by_newer_work_leaves_the_list_and_switching_games_off_empties_it(family, security_context, games_on, monkeypatch):
     child, client = family
     upload(security_context, child)
+    upload(security_context, child)
     store(security_context, status='approved')
     assert len(practice(client)['items']) == 1
     security_context.clock.advance(DAY)
@@ -157,3 +156,29 @@ def test_a_gap_closed_by_newer_work_leaves_the_list_and_switching_games_off_empt
     monkeypatch.setenv('SIDEKICK_GAMES_ENABLED', 'false')
     assert practice(client) == {'enabled': False, 'items': []}
     assert start(client, FRACTIONS).status_code == 404
+
+
+def test_a_game_left_half_played_stays_on_the_list_until_it_is_finished(family, security_context, games_on):
+    child, client = family
+    upload(security_context, child)
+    store(security_context, status='approved')
+    run = start(client, FRACTIONS).json()
+    # Newer work puts the skill on track while the game is still open.
+    for _ in range(2):
+        security_context.clock.advance(DAY)
+        add_upload(security_context, child, ['correct', 'correct'], skill=FRACTIONS)
+    assert [item['game']['id'] for item in practice(client)['items']] == [run['game']['id']]
+    assert start(client, FRACTIONS).json()['id'] == run['id']
+    finish(client, run)
+    assert practice(client)['items'] == []
+
+
+def test_a_half_played_game_is_not_kept_for_good(family, security_context, games_on):
+    child, client = family
+    upload(security_context, child)
+    store(security_context, status='approved')
+    start(client, FRACTIONS)
+    for _ in range(4):
+        security_context.clock.advance(DAY)
+        add_upload(security_context, child, ['correct', 'correct'], skill=FRACTIONS)
+    assert practice(client)['items'] == []

@@ -58,7 +58,7 @@
         if (r.mode === 'hinge') return 'It only works at 90°. Any other angle spills or leaves bare wall.'; if (r.mode === 'third') return sq(v[0]) + ' + ' + sq(v[1]) + ' = ' + sq(r.ans) + ', so the corner is square.'; if (r.mode === 'sort') return 'Add the two small squares. If you get the big one, the corner is square.';
         var s = r.sets[0].map(function (i) { return v[i]; }).sort(function (a, b) { return a - b; }); return s[0] * s[0] + ' + ' + s[1] * s[1] + ' = ' + s[2] * s[2] + '. Square corner!';
       },
-      why: function (G) { return { cover: 'Paint may not go double, and not into the sky.', order: 'Split the wall into simple parts. Pay for each part once.', slide: 'One odd shape is still bare. You want two neat squares.', pour: 'Use the areas of the squares, not the sides.', hinge: 'The two small squares only match the big one when the corner is square.', third: 'Square both short sides and add. Which number squared gives that?', poles: 'In a row does not mean square. Test the squares of the sides.', sort: 'Square the two short sides and add. Is it the long side squared?' }[G.r.mode]; },
+      why: function (G) { return { cover: 'Paint may not go double, and not into the sky.', order: 'Split the wall into simple parts. Pay for each part once.', slide: 'The bare wall is not two neat squares yet. Slide the triangles again.', pour: 'Use the areas of the squares, not the sides.', hinge: 'The two small squares only match the big one when the corner is square.', third: 'Square both short sides and add. Which number squared gives that?', poles: 'In a row does not mean square. Test the squares of the sides.', sort: 'Square the two short sides and add. Is it the long side squared?' }[G.r.mode]; },
       lesson: function (G) {
         var r = G.r, v = r.v, sq = function (n) { return n + ' × ' + n + ' = ' + n * n; }, tri = wallTri(v), hole = r.mode === 'order' ? v.filter(function (p) { return p[0] === 'hole'; })[0] : null, p0 = v[0];
         if (r.mode === 'cover') return ['First the ' + p0[5] + ': ' + p0[3] + ' wide, ' + p0[4] + ' tall.', tri ? 'The ' + tri[5] + ' fits in a ' + tri[3] + ' by ' + tri[4] + ' paper.' : 'Now the ' + v[1][5] + '. Stop where the ' + p0[5] + ' begins.', tri ? 'It is only half of it, so cut.' : 'No spot gets two coats.'];
@@ -223,7 +223,7 @@
     // a frame with one loose side comes only once in a game. Its example and its lesson get a twin with other numbers, so the child's own answer is never shown first
     def.demo = function (i, first) {
       var me = rounds[i]; if (!me || !me.third || rounds.slice(0, last).filter(function (o) { return o.third; }).length > 1) return demo(i, first);
-      return K.build('muralwall', Object.assign({}, spec, { rounds: [me, me.third[0] === 3 ? { third: [5, 12], trap: 14 } : { third: [3, 4], trap: 6 }, rounds[last]] }), cfg).demo(0, first);
+      var twin = me.third[0] === 3 ? { third: [5, 12], trap: 14 } : { third: [3, 4], trap: 6 }; return K.build('muralwall', Object.assign({}, spec, { rounds: [me, twin, rounds[last]], example: twin }), cfg).demo(0, first);
     };
     return def;
   });

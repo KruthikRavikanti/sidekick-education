@@ -139,7 +139,9 @@ def _question(test, plan, position):
     """The full question at one place in the set, answers and all. Never sent as it is."""
     if test['kind'] == 'spot':
         topic_id = plan['topics'][position - 1]
-        return bank.spot_question(topic_id, test['set_number'])
+        # A second look at a topic is a different puzzle: the one the other set would have asked.
+        second = topic_id in plan['topics'][:position - 1]
+        return bank.spot_question(topic_id, 3 - test['set_number'] if second else test['set_number'])
     found = bank.question(plan['questions'][position - 1])
     if found:
         return found
@@ -175,8 +177,17 @@ def puzzle(security, kid_id, test_id, active):
         return _puzzle(conn, test)
 
 
+def _after_miss(plan, position, result):
+    """What Find my spot asks after a miss: first another puzzle on the same topic, because anyone can slip, and only
+    then an easier topic. A child who says they haven't learned it is not asked twice. The set stays at 10."""
+    asked, waiting = plan['topics'][:position], plan['topics'][position:]
+    if result == 'wrong' and position < SIZE and asked.count(asked[-1]) == 1:
+        return dict(plan, topics=[*asked, asked[-1], *waiting[:-1]])
+    return _go_back(plan, position)
+
+
 def _go_back(plan, position):
-    """After a miss in Find my spot, the next puzzle comes from the topic to go back to. The set stays at 10."""
+    """The next puzzle comes from the topic to go back to."""
     if plan['back'] >= STEPS_BACK or position >= SIZE:
         return plan
     asked, waiting = plan['topics'][:position], plan['topics'][position:]
@@ -223,7 +234,7 @@ def answer(security, kid_id, test_id, body, active):
         conn.execute('INSERT INTO practice_answers VALUES (?,?,?,?,?,?,?,?,?)', (test_id, body.position, question['id'], encode(question), question['topic'], question['skill'],
                      None if kept is None else encode(kept), result, now))
         if test['kind'] == 'spot' and result != 'right':
-            plan = _go_back(plan, body.position)
+            plan = _after_miss(plan, body.position, result)
         conn.execute("UPDATE practice_tests SET plan_json=?,state='open',started_at=COALESCE(started_at,?) WHERE id=?", (encode(plan), now, test_id))
         queued = _finish(conn, security, active.account_id, kid_id, test_id, now) if body.position == SIZE else False
         return _puzzle(conn, _owned(conn, kid_id, test_id)), queued
@@ -261,6 +272,9 @@ def results(security, kid_id, test_id, active):
         if test['kind'] == 'topic':
             pick = topics_by_id[easier] if easier and test['score'] < 5 else topics_by_id[test['topic_id']]
             more = dict(topicId=pick['id'], topic=pick['name'], easier=pick['id'] != test['topic_id'])
+        elif test['kind'] == 'spot':
+            pick = followup.topic_to_practice(conn, kid_id, test)
+            more = dict(topicId=pick['id'], topic=pick['name'], easier=False) if pick else None
         return dict(id=test['id'], kind=test['kind'], score=test['score'], total=SIZE, topic=_title(test),
                     knows=[topics_by_id[topic]['name'] for topic in result.get('knows') or []],
                     learnNext=topics_by_id[result['learnNext']]['name'] if result.get('learnNext') else None,
@@ -299,7 +313,7 @@ def parent_tests(security, kid_id, active, grade=None):
         waiting = {row['unit_id']: row['id'] for row in conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open')", (kid_id,))}
         finished = conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' ORDER BY finished_at DESC,id LIMIT 60", (kid_id,)).fetchall()
         return dict(name=kid['first_name'], grade=picked, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=len(waiting), mostWaiting=SENT_WAITING,
-                    units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id'])) for unit in found['units']],
+                    units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id']), answered=_answered(conn, waiting[unit['id']]) if unit['id'] in waiting else 0) for unit in found['units']],
                     finished=[dict(id=row['id'], title=_title(row, True), score=row['score'], total=SIZE, finishedAt=row['finished_at'], sentByParent=bool(row['sent_by_parent'])) for row in finished])
 
 
@@ -349,9 +363,9 @@ def parent_test(security, kid_id, test_id, active):
             play = followup.game(conn, test)
             played = conn.execute("SELECT MAX(completed_at) FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed' AND started_at>=?",
                                   (kid_id, play['skillId'], test['finished_at'])).fetchone()[0] if play else None
-            doing = dict(skills=[dict(id=skill, name=bank.skills()[skill]['name'], status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] == 'needs_support'],
+            doing = dict(skills=[dict(id=skill, name=bank.skills()[skill]['name'], status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] in ('needs_support', 'check_again', 'new_to_them')],
                          lesson=dict(state=made['state'], id=made['row']['id'] if made['row'] else None, watchedAt=watched) if made else None,
                          game=dict(title=play['title'], playedAt=played) if play else None,
-                         checkAgainAt=test['finished_at'] + followup.DAY if states[focus] == 'needs_support' else None)
+                         checkAgainAt=test['finished_at'] + followup.DAY if states[focus] in ('needs_support', 'check_again') else None)
         return dict(id=test_id, name=name, title=_title(test, True), kind=test['kind'], score=test['score'], total=SIZE, finishedAt=test['finished_at'],
                     sentByParent=bool(test['sent_by_parent']), topics=lines if test['kind'] != 'topic' else [], doing=doing, answers=_answer_rows(conn, test_id))

@@ -68,30 +68,38 @@ def filled(line, words):
     for w in words: line = line.replace('___', w, 1)
     return line
 
+def units(count, words):
+    """The words after a number: 1 inch and 5 inches, 1 square unit, 1 mile per hour. Less than one keeps the question's own words."""
+    each = lambda swap, ending: re.sub(r'(\w+)(?= per |$)', lambda m: swap.get(m[1]) or ending(m[1]), words, count=1)
+    if value(count) == 1: return each({'feet': 'foot', 'inches': 'inch', 'sandwiches': 'sandwich'}, lambda w: w.removesuffix('s'))
+    return each({'foot': 'feet', 'inch': 'inches', 'mile': 'miles', 'cup': 'cups', 'pizza': 'pizzas'}, str) if (value(count) or 0) > 1 else words
+
 def in_words(q, answer):
     e, s = q['element'], q['setup']
-    if e == 'number_tiles': return ', '.join(f"{b['before']}{'' if b['before'] in ('', '$') else ' '}{a}{'' if b['after'] in ('', '%') else ' '}{b['after']}".strip() for a, b in zip(answer, s['boxes']))
-    if e == 'coins': return f"${int(answer[0]) // 100}.{int(answer[0]) % 100:02d}"
+    if e == 'number_tiles': return ', '.join(f"{b['before']}{'' if b['before'] in ('', '$') else ' '}{a}{'' if b['after'] in ('', '%') else ' '}{units(a, b['after'])}".strip() for a, b in zip(answer, s['boxes']))
+    if e == 'coins': return f"${int(answer[0]) // 100}.{int(answer[0]) % 100:02d}" if int(answer[0]) >= 100 else f"{answer[0]} {units(answer[0], 'cents')}"
     if e == 'angle': return f'{answer[0]}°'
     if e == 'ruler': return f"{pretty(answer[0])} {s['unit'][:-1] if value(answer[0]) == 1 and s['unit'] != 'inches' else 'inch' if value(answer[0]) == 1 else s['unit']}"
-    if e == 'fill_to': return f"{pretty(answer[0], 'decimal' if s['look'] == 'hundred square' else 'plain')} {s['unit']}".strip()
+    if e == 'fill_to': return f"{pretty(answer[0], 'decimal' if s['look'] == 'hundred square' else 'plain')} {units(answer[0], s['unit'])}".strip()
     if e in NUMBER: return pretty(answer[0], s.get('show', 'plain'))
-    if e == 'fraction_bar': return f"{answer['colored']} colored, cut into {answer['cuts']} equal parts"
+    if e == 'fraction_bar': return f"{answer['colored']} colored, " + (f"cut into {answer['cuts']} equal parts" if answer['cuts'] > 1 else 'not cut')
     if e in ('card_drop', 'table_fill', 'bar_model'):
         by = cards(q, 'cards'); got = [by[i] for i in answer]
-        return filled(s['line'], got) if s.get('line') and not s.get('drawAs') else ', '.join(got)
+        if not s.get('line') or s.get('drawAs'): return ', '.join(got)
+        head, sign, end = filled(s['line'], got).rpartition(' = ')
+        return head + sign + (end.replace(' ', '') if sign and re.fullmatch(r'\d[\d ,]*', end) else end)   # digits put in one by one are one number: 56,961
     if e == 'number_sentence':
         by, line = cards(q, 'cards'), ' '.join(s['slots']); return filled(line, [by[i] for i in answer])
     if e == 'pattern_row': by = cards(q, 'pieces'); return ', '.join(by[i] for i in answer)
     if e == 'match_pairs': L, R = cards(q, 'left'), cards(q, 'right'); return '; '.join(f'{L[k]} → {R[v]}' for k, v in answer.items())
-    if e == 'sort_bins': by = cards(q, 'cards'); return '. '.join(f"{b['text']}: " + ('; '.join(by[k] for k, v in answer.items() if v == b['id']) or 'nothing') for b in s['bins'])
+    if e == 'sort_bins': by = cards(q, 'cards'); return '. '.join(f"{b['text']}: " + ('; '.join(by[k] for k, v in answer.items() if v == b['id']) or 'nothing') for b in s['bins']).replace('?. ', '? ')
     if e in ('put_in_order', 'tap_all'): by = cards(q, 'cards'); return '; '.join(by[i] for i in answer)
     if e == 'tap_digit':                                             # the 3, or the first 3 when the number has more than one
         t = s['number']; spots = [int(i[1:]) for i in answer]
         return ' and '.join('the ' + ('' if t.count(t[i]) == 1 else ['first ', 'second ', 'third ', 'fourth '][t[:i].count(t[i])]) + t[i] for i in spots) + f' in {t}'
     if e == 'hundred_chart': return ', '.join(map(str, sorted(answer)))
-    if e == 'one_each': return ', '.join(map(str, answer)) + f" for the {len(answer)} {s['who']}s" if not same(answer, [1] * len(answer)) else f"1 {s['thing']} for each {s['who']}"
-    if e == 'split': return f"{answer[0]} in {s['groups'][0]}, {answer[1]} in {s['groups'][1]}"
+    if e == 'one_each': return ', '.join(map(str, answer)) + f" for the {len(answer)} {'mice' if s['who'] == 'mouse' else s['who'] + 's'}" if not same(answer, [1] * len(answer)) else f"1 {s['thing']} for each {s['who']}"
+    if e == 'split': return f"{answer[0]} on the {s['groups'][0].lower()}, {answer[1]} on the {s['groups'][1].lower()}"
     if e == 'share':
         n, left = answer['each'], answer['left']; who = s['holder'] + ('' if len(n) == 1 else 's')
         return (f'{len(n)} {who} with {n[0]} each' if len(set(n)) == 1 else f'{len(n)} {who} with ' + ', '.join(map(str, n))) + (f', {left} left over' if left else '') if n else f'0 {who}'
@@ -105,7 +113,7 @@ def in_words(q, answer):
     if e == 'grid_points': return ', '.join(f'({a}, {b})'.replace('-', '−') for a, b in answer)
     if e == 'inequality_line': return 'x ' + {('open', 'left'): '<', ('open', 'right'): '>', ('filled', 'left'): '≤', ('filled', 'right'): '≥'}[answer['dot'], answer['side']] + f" {answer['at']}".replace('-', '−')
     if e == 'chance': return ', '.join(f'{v} {k}' for k, v in answer.items() if v)
-    if e == 'sticks': return f"{answer['sides']} sticks" + (', all joined up' if answer['closed'] else ', with a gap')
+    if e == 'sticks': return f"{answer['sides']} {units(answer['sides'], 'sticks')}" + (', all joined up' if answer['closed'] else ', with a gap')
     if e == 'place_it': return next(x['where'] for x in s['spots'] if x['id'] == answer).capitalize()
     raise ValueError(e)
 
@@ -115,7 +123,8 @@ def plain(t):
     return re.sub(r'(\d*)\{([^{}|]+)\|([^{}|]+)\}', lambda m: (m[1] + ' ' if m[1] else '') + f'{m[2]}/{m[3]}', str(t)).replace('___', '?').replace('−', '-')
 
 def missed(q, answer):
-    return {k: plain(v) for k, v in _missed(q, answer).items()}
+    """One mark is enough where a card or a blank already ends in "?"."""
+    return {k: re.sub(r'\?[.?]+', '?', plain(v)) for k, v in _missed(q, answer).items()}
 
 def _missed(q, answer):
     e, s, right = q['element'], q['setup'], q['right']

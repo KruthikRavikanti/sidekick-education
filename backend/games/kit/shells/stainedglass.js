@@ -10,7 +10,7 @@
      mosaic: 'Aabb/AAbc/cccc'     color the little panes so that every color covers the same area. Capital letters are there already, small ones are one answer.
                                   slip: 'Aabb/AAbb/cccc' one unequal try. shape: 'grid' or 'tri' (a square of 8 triangles, clockwise from the top left).
      name: 'hex', tiles: [6, 1, 5]     one pane is colored. Stamp copies until the window is full, then build its name from number tiles. trap: 6 on top.
-                                  windows: hex, pie8, bars8, uneven4 (3 panes, the colored one is 1/4), uneven6, uneven8.   slip: [1, 3] another name a child may build.
+                                  windows: hex, pie8, bars3, bars8, uneven4 (3 panes, the colored one is 1/4), uneven6, uneven8.   slip: [1, 3] another name a child may build.
    Round keys: one of the above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), hall ('night', 'rose', 'sea', 'forest', 'amber'), charms (six emoji), rounds. */
 (function () {
@@ -69,6 +69,7 @@
     hex: { n: 6, slots: [0, 1, 2, 3, 4, 5].map(function (i) { var q = function (k) { return [22 * Math.sin(k / 6 * TAU), -22 * Math.cos(k / 6 * TAU)]; }; return [[0, 0], q(i), q(i + 1)]; }), big: [] },
     pie8: { n: 8, slots: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return wedge(22, i / 8, (i + 1) / 8); }), big: [] },
     bars8: { n: 8, slots: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var c = i % 4, r = Math.floor(i / 4); return box(-22 + c * 11, -18 + r * 18, -11 + c * 11, r * 18); }), big: [] },
+    bars3: { n: 3, slots: [0, 1, 2].map(function (i) { return box(-22.5 + i * 15, -18, -7.5 + i * 15, 18); }), big: [] },
     uneven4: { n: 4, slots: [box(-21, -21, 0, 0), box(-21, 0, 0, 21), box(0, -21, 21, 0), box(0, 0, 21, 21)], big: [[2, 3]] },
     uneven6: { n: 6, slots: [0, 1, 2, 3, 4, 5].map(function (i) { var c = i % 3, r = Math.floor(i / 3); return box(-22.5 + c * 15, -17 + r * 17, -7.5 + c * 15, r * 17); }), big: [[1, 2], [4, 5]] },
     uneven8: { n: 8, slots: cellsOf(null, 'tri'), big: [[1, 2], [3, 4], [5, 6]] }

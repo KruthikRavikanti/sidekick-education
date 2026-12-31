@@ -203,7 +203,7 @@
   S.shell.add('beetlemuseum', function (spec) {
     NOW = VEL[spec.velvet] || VEL.green; DRINK = !!spec.drink;
     // fractions in the words look like the ones on the brass tags: one number above the other
-    var pile = function (t) { return typeof t === 'string' ? t.replace(/(\d+)\/(\d+)/g, '{$1/$2}') : Array.isArray(t) ? t.map(pile) : t && t.say ? Object.assign({}, t, { say: pile(t.say) }) : t; }, tidy = function (o) { ['hint', 'why', 'win'].forEach(function (k) { if (o[k] && String(o[k]).indexOf('{') < 0) o[k] = pile(o[k]); }); (o.alt || []).forEach(tidy); };
+    var pile = function (t) { return typeof t === 'string' ? t.replace(/\{?(\d+)\/(\d+)\}?/g, '{$1/$2}') : Array.isArray(t) ? t.map(pile) : t && t.say ? Object.assign({}, t, { say: pile(t.say) }) : t; }, tidy = function (o) { ['hint', 'why', 'win'].forEach(function (k) { if (o[k] && String(o[k]).indexOf('{') < 0) o[k] = pile(o[k]); }); (o.alt || []).forEach(tidy); };
     tidy(spec); (spec.rounds || []).forEach(tidy);
     var J = function (G) { return JOBS[G.r.job]; }, of = function (k) { return function (G) { var v = J(G)[k]; return pile(typeof v === 'function' ? v(G.r) : v); }; };
     return K.build('beetlemuseum', spec, {

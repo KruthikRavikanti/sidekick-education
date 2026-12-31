@@ -288,7 +288,7 @@ export const ruler = element<Slid>({
       const at_ = clamp(next, 0, most);
       if (at_ === at) return;
       set({ at: at_, moved: true });
-      tell(cubes ? `${at_} cubes.` : `The end is at mark ${at_ + offset}.`);
+      tell(cubes ? `${at_} ${at_ === 1 ? "cube" : "cubes"}.` : `The end is at mark ${at_ + offset}.`);
     };
     const slide = useSlide(({ x }) => go(Math.round(((x - X) / wide) * each) - offset));
     const [left, right] = [spot(offset), spot(offset + at)];
@@ -319,7 +319,7 @@ export const ruler = element<Slid>({
               <line x1={right} x2={right} y1="40" y2="97" stroke={FOREST} strokeWidth="2" strokeDasharray="4 5" />
             </>
           )}
-          <g {...sliderProps(cubes ? "The cube train" : "The end of the ribbon", at, most, cubes ? `${at} cubes` : `mark ${at + offset}`, go)}>
+          <g {...sliderProps(cubes ? "The cube train" : "The end of the ribbon", at, most, cubes ? `${at} ${at === 1 ? "cube" : "cubes"}` : `mark ${at + offset}`, go)}>
             <circle cx={right} cy={cubes ? 86 - wide / 2 : 62} r="30" fill="transparent" />
             <circle className="px-knob" cx={right} cy={cubes ? 86 - wide / 2 : 62} r="13" fill="#fff" stroke={FOREST} strokeWidth="4" />
           </g>

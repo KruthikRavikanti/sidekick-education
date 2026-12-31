@@ -57,7 +57,7 @@ test("email ownership gates family setup and verification links are single-use",
   expect(await status.text()).not.toContain(email);
   await page.goto(link);
   await page.getByRole("button", { name: "Verify email", exact: true }).click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("invalid or expired");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("too old or was already used");
 });
 
 test("password recovery revokes sessions, verifies ownership, and preserves the parent PIN", async ({ page, context, playwright }) => {
@@ -97,7 +97,7 @@ test("expired verification and malformed reset links show a recovery action", as
   expect((await mutate(context.request, "/api/test/clock")).ok()).toBeTruthy();
   await page.goto(link);
   await page.getByRole("button", { name:"Verify email", exact:true }).click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("invalid or expired");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("too old or was already used");
   await page.goto("/reset-password");
   await expect(page.getByRole("link", { name:"request a new link", exact:true })).toBeVisible();
 });

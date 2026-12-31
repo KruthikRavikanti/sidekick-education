@@ -9,12 +9,14 @@ import { parentLessons } from "@/lib/parent-links";
 import { RequireMode } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
 import { GameFrame } from "./game-frame";
+import { useLessonSound } from "./lesson-sound";
 
 function ParentLessonContent({ kidId, lessonId }: { kidId: string; lessonId: string }) {
   const [lesson, setLesson] = useState<ParentLessonView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stopped, setStopped] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  useLessonSound(lesson?.frameVersion);
   const base = `/api/lessons/parent/${encodeURIComponent(kidId)}/${encodeURIComponent(lessonId)}`;
   useEffect(() => {
     const request = new AbortController();

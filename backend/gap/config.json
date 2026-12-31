@@ -1,7 +1,8 @@
 {
   "timezone": "America/New_York",
-  "homework_errors_for_support": 1,
-  "practice_errors_for_support": 1,
+  "misses_for_support": 2,
+  "support_share": 0.2,
+  "correct_for_on_track": 2,
   "correct_to_close_gap": 2,
   "strong_plays_for_on_track": 2,
   "success_days_to_close_gap": 2,

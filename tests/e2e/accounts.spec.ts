@@ -18,9 +18,7 @@ async function addChild(
   grade: string,
   avatar: string,
 ) {
-  await page
-    .getByRole("button", { name: "Family and settings", exact: true })
-    .click();
+  // A family with no child yet starts here, and stays here after adding one.
   await page.getByRole("button", { name: "Add child", exact: true }).click();
   await page.getByLabel("First name or nickname").fill(name);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
@@ -35,6 +33,8 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
   test.setTimeout(90_000);
   const email = `journey-${Date.now()}@example.com`;
   await page.goto("/signup");
+  // This button comes once the page is ready. A cold dev server can load the page a second time before that.
+  await expect(page.getByRole("button", { name: "Continue with Google", exact: true })).toBeVisible({ timeout: 45_000 });
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page
@@ -265,13 +265,19 @@ test("refresh, back navigation, and shared tabs clear parent access", async ({
     .getByRole("button", { name: "Enter parent mode", exact: true })
     .click();
   await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+  // A second tab never gets in without the PIN, and does not throw the parent out of the first.
   const second = await context.newPage();
   await second.goto("/profiles");
+  await expect(second.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+  await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+  expect((await context.request.get("/api/parent/profiles")).status()).toBe(
+    200,
+  );
+  await second.getByRole("button", { name: "Back to profiles", exact: true }).click();
   await expect(page.getByText("Parent mode", { exact: true })).toHaveCount(0);
   expect((await context.request.get("/api/parent/profiles")).status()).toBe(
     403,
   );
-  await second.goto("/profiles");
   await expect(
     second.getByRole("heading", { name: "Who’s learning today?" }),
   ).toBeVisible();
@@ -302,11 +308,17 @@ test("PIN lockout can be recovered through account-password reset; password chan
       .getByRole("button", { name: "Enter parent mode", exact: true })
       .click();
     expect((await verification).status()).toBe(attempt === 4 ? 429 : 401);
-    await expect(page.locator("form").getByRole("alert")).toContainText(
-      attempt === 4 ? "five minutes" : "PIN is incorrect",
-    );
+    if (attempt < 4)
+      await expect(page.locator("form").getByRole("alert")).toContainText("PIN is incorrect");
   }
-  await page.getByRole("button", { name: "Forgot PIN?", exact: true }).click();
+  // Locked: it says how long the wait is, and the real parent has a way in that does not wait.
+  await expect(page.getByText(/You can try again in about [45] minutes, at \d+:\d\d/)).toBeVisible();
+  await expect(page.getByLabel("Parent PIN", { exact: true })).toHaveCount(0);
+  // It is still locked after a reload, and for the right PIN too.
+  await page.reload();
+  await expect(page.getByText("Too many wrong PINs.", { exact: true })).toBeVisible();
+  expect((await mutate(context.request, "/api/parent/pin/verify", { pin: PIN })).status()).toBe(429);
+  await page.getByRole("button", { name: "Use my password", exact: true }).click();
   await page.getByLabel("Account password", { exact: true }).fill(PASSWORD);
   await page.getByLabel("New PIN", { exact: true }).fill("0007");
   await page.getByLabel("Confirm PIN", { exact: true }).fill("0007");
@@ -329,6 +341,7 @@ test("PIN lockout can be recovered through account-password reset; password chan
   await expect(
     page.getByRole("heading", { name: "Who’s learning today?" }),
   ).toBeVisible();
+  await expect(page.getByText("Your new password is saved.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Log out", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.getByLabel("Email", { exact: true }).fill(family.email);
@@ -420,12 +433,11 @@ test("profile management enforces six children, edits names, and confirms deleti
     page.getByRole("heading", { name: "Al", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Delete Al", exact: true }).click();
-  await expect(page.getByRole("alertdialog")).toContainText(
-    "Delete Al’s profile?",
-  );
-  await page
-    .getByRole("button", { name: "Confirm delete", exact: true })
-    .click();
+  // The question opens inside Al's own row, and says everything that goes away.
+  const question = page.locator(".managed-profile", { has: page.getByRole("heading", { name: "Al", exact: true }) }).getByRole("alertdialog");
+  await expect(question).toContainText("Delete Al’s profile?");
+  await expect(question).toContainText("homework, lessons, games, practice tests and the skill map. You can’t undo this.");
+  await question.getByRole("button", { name: "Yes, delete it all", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Al", exact: true }),
   ).toHaveCount(0);
@@ -440,49 +452,95 @@ test("profile management enforces six children, edits names, and confirms deleti
   ).toBeFalsy();
 });
 
-// Another Sidekick tab follows when this one opens parent mode. It used to lock parent mode again on
-// the way, which threw the parent back to the profiles a moment after a correct PIN.
-for (const [where, address] of [["the PIN screen", "/parent/unlock"], ["the profiles", "/profiles"]])
-  for (const update of [false, true])
-    test(`the PIN opens parent mode and it stays open with another tab on ${where}${update ? ", even after an update" : ""}`, async ({
-      page,
-      context,
-    }) => {
-      await createFamily(context);
-      await mutate(context.request, "/api/session/picker");
-      const other = await context.newPage();
-      if (update)
-        // A tab from before an update can't use the new page's data, so Next.js loads the whole page instead.
-        await other.route("**/parent/dashboard*", (route) =>
-          route.request().headers().rsc
-            ? route.fulfill({ status: 200, contentType: "text/html", body: "<p>newer</p>" })
-            : route.continue(),
-        );
-      await other.goto(address);
-      await expect(
-        where === "the profiles"
+// Parent mode opens only in the tab where the PIN was entered. Any other tab may have a child at it, so it shows a calm
+// page instead. It must also leave parent mode alone: tabs used to lock it on the way, which threw the parent back to
+// the profiles a moment after a correct PIN.
+for (const [where, address] of [["the PIN screen", "/parent/unlock"], ["the profiles", "/profiles"], ["a child's page", "/kid"]])
+  test(`the PIN opens parent mode in its own tab only, and it stays open with another tab on ${where}`, async ({
+    page,
+    context,
+  }) => {
+    const family = await createFamily(context);
+    const other = await context.newPage();
+    if (address !== "/kid") await mutate(context.request, "/api/session/picker");
+    await other.goto(address);
+    await expect(
+      address === "/kid"
+        ? other.getByRole("heading", { name: "Hey, Alex!" })
+        : address === "/profiles"
           ? other.getByRole("heading", { name: "Who’s learning today?" })
           : other.getByLabel("Parent PIN", { exact: true }),
-      ).toBeVisible();
-      await page.goto("/profiles");
-      let locked = 0;
-      context.on("request", (request) => {
-        if (request.url().endsWith("/api/session/picker")) locked += 1;
-      });
-      await enterParent(page);
-      await expect(other).toHaveURL(/\/parent\/dashboard$/);
-      await expect(other.getByText("Parent mode", { exact: true })).toBeVisible();
-      await page.waitForTimeout(1500);
-      expect(locked).toBe(0);
-      await expect(page).toHaveURL(/\/parent\/dashboard$/);
-      await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
-      expect((await context.request.get("/api/parent/profiles")).status()).toBe(200);
-      // Refreshing still asks for the PIN again, in the tab that followed too.
-      await other.reload();
-      await expect(other).toHaveURL(/\/parent\/unlock$/);
-      expect((await context.request.get("/api/parent/profiles")).status()).toBe(403);
-      await other.close();
+    ).toBeVisible();
+    // The parent is at the PIN page in this tab.
+    await page.goto("/parent/unlock");
+    let locked = 0;
+    const count = (request: { url(): string }) => {
+      if (request.url().endsWith("/api/session/picker")) locked += 1;
+    };
+    context.on("request", count);
+    const parentData: string[] = [];
+    other.on("request", (request) => {
+      if (/\/api\/parent\//.test(request.url())) parentData.push(request.url());
     });
+    await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+    await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+    await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+    await expect(other.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+    await expect(other.getByText("Parent mode", { exact: true })).toHaveCount(0);
+    await expect(other).not.toHaveURL(/dashboard/);
+    // A check in either tab changes nothing: coming back to the window asks again.
+    for (const tab of [other, page]) await tab.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.waitForTimeout(1500);
+    expect(locked).toBe(0);
+    expect(parentData).toEqual([]);
+    await expect(page).toHaveURL(/\/parent\/dashboard$/);
+    await page.getByRole("button", { name: "Work", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
+    await expect(other.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+    context.off("request", count);
+    // The child refreshing their page changes nothing for the parent either.
+    await other.reload();
+    await expect(other.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+    expect(parentData).toEqual([]);
+    await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
+    // The way back is to the profiles, and it closes parent mode. The parent can pick up where they were.
+    await other.getByRole("button", { name: "Back to profiles", exact: true }).click();
+    await expect(other.getByRole("heading", { name: "Who’s learning today?" })).toBeVisible();
+    await expect(page.getByLabel("Parent PIN", { exact: true })).toBeVisible();
+    expect((await context.request.get("/api/parent/profiles")).status()).toBe(403);
+    await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+    await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`view=work&child=${family.kid.id}$`));
+    // A parent who wants a page in this tab gets it here, after the PIN.
+    await other.goto(`/parent/dashboard?view=tests&child=${family.kid.id}`);
+    await other.getByRole("button", { name: "Parents: use this tab instead", exact: true }).click();
+    await other.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+    await other.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+    await expect(other.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+    await other.close();
+  });
+
+test("a tab from before an update that follows into parent mode does not lock it", async ({ page, context }) => {
+  await createFamily(context);
+  await mutate(context.request, "/api/session/picker");
+  await page.goto("/profiles");
+  await enterParent(page);
+  let locked = 0;
+  context.on("request", (request) => {
+    if (request.url().endsWith("/api/session/picker")) locked += 1;
+  });
+  // The old page leaves a mark and loads the parent's address, as it did before parent mode kept to one tab.
+  const old = await context.newPage();
+  await old.addInitScript(() => sessionStorage.setItem("sidekick-follow-parent", String(Date.now())));
+  await old.goto("/parent/dashboard");
+  await expect(old.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(locked).toBe(0);
+  await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+  await old.close();
+});
 
 test("switching children in another tab clears the old photo and delayed results", async ({
   page,

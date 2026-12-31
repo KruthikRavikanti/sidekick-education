@@ -90,7 +90,7 @@ html[data-session-paused="true"] body {
 .account-card > h2 {
   font-size: 29px;
 }
-.account-card > p:not(.account-eyebrow) {
+.account-card > p:not(.account-eyebrow, .account-error, .account-success) {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
@@ -154,15 +154,15 @@ html[data-session-paused="true"] body {
   margin-top: 23px;
 }
 .field-help {
-  font-size: 11px !important;
-  line-height: 1.7 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
   color: var(--muted);
   margin-top: 9px !important;
 }
 .account-error {
-  font-size: 12px;
+  font-size: 14px;
   color: #82351c;
-  line-height: 1.7;
+  line-height: 1.5;
   background: #fff0e6;
   border: 1px solid #efc8a4;
   padding: 12px 14px;
@@ -171,7 +171,8 @@ html[data-session-paused="true"] body {
   overflow-wrap: anywhere;
 }
 .account-success {
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--forest);
   background: #eef4df;
   border: 1px solid #d2deb1;
@@ -181,7 +182,7 @@ html[data-session-paused="true"] body {
 }
 .account-link {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   text-underline-offset: 3px;
   margin-top: 20px;
@@ -348,7 +349,7 @@ html[data-session-paused="true"] body {
 }
 .profile-tile small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -432,6 +433,104 @@ html[data-session-paused="true"] body {
 }
 .pin-input {
   letter-spacing: 8px;
+}
+/* PIN entry is closed for a few minutes: how long, and the way in for the real parent. */
+.pin-wait {
+  margin-top: 22px;
+}
+.pin-wait > p {
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 20px 0 14px;
+}
+.pin-locked {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff0e6;
+  color: #82351c;
+}
+.pin-locked p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* One calm message in place of a whole page. */
+.quiet-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--forest);
+}
+.quiet-page h1 {
+  max-width: 560px;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.1;
+}
+.quiet-page p {
+  max-width: 420px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.quiet-page .button {
+  width: auto;
+  margin-top: 8px;
+  text-decoration: none;
+}
+.quiet-page small {
+  font-size: 14px;
+  font-weight: 700;
+}
+/* A small note while Sidekick gets its connection back. Taps go through it to whatever is under it. */
+.reconnecting {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  box-shadow: 0 0 0 3px var(--cream);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.reconnecting > span {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+  animation: reconnecting 1s ease-in-out infinite alternate;
+}
+@keyframes reconnecting {
+  from {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reconnecting > span {
+    animation: none;
+  }
 }
 .dashboard-section {
   padding: 6px 0 20px;
@@ -741,33 +840,6 @@ html[data-session-paused="true"] body {
   right: 30px;
   font-size: 28px;
 }
-.kid-chat-placeholder {
-  max-width: 650px;
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 13px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 24px;
-  margin: 34px auto 0;
-  background: #fafaf4;
-}
-.kid-chat-placeholder > svg {
-  margin-top: 3px;
-  flex-shrink: 0;
-}
-.kid-chat-placeholder h2 {
-  font-size: 22px;
-}
-.kid-chat-placeholder p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.kid-chat-placeholder input {
-  margin-top: 5px;
-}
 .shell-kid .account-main > .account-button-link {
   display: flex;
   width: fit-content;
@@ -790,6 +862,11 @@ html[data-session-paused="true"] body {
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
+}
+.kid-reader-error {
+  max-width: 1140px;
+  width: calc(100% - 40px);
+  margin: 0 auto;
 }
 .kid-reader-toolbar + .app-shell {
   min-height: calc(100dvh - 55px);
@@ -817,7 +894,7 @@ html[data-session-paused="true"] body {
 }
 @media (max-width: 700px) {
   .account-header {
-    min-height: 84px;
+    min-height: 72px;
     width: calc(100% - 36px);
   }
   .account-header img {
@@ -827,13 +904,18 @@ html[data-session-paused="true"] body {
   .account-header-actions {
     gap: 5px;
   }
+  .account-header-actions .text-button,
+  .parent-mode-label {
+    white-space: nowrap;
+  }
   .account-header-actions .text-button {
-    font-size: 10px;
+    padding-left: 6px;
+    font-size: 12px;
     padding-right: 0;
     gap: 5px;
   }
   .parent-mode-label {
-    font-size: 10px;
+    font-size: 11px;
     gap: 4px;
   }
   .parent-mode-label svg {
@@ -841,6 +923,10 @@ html[data-session-paused="true"] body {
   }
   .account-main {
     padding: 30px 18px 24px;
+  }
+  .shell-parent .account-main,
+  .shell-kid .account-main {
+    padding-top: 12px;
   }
   .account-eyebrow {
     font-size: 9px;
@@ -882,8 +968,8 @@ html[data-session-paused="true"] body {
   .account-card h2 {
     font-size: 26px;
   }
-  .account-card > p:not(.account-eyebrow) {
-    font-size: 12px;
+  .account-card > p:not(.account-eyebrow, .account-error, .account-success) {
+    font-size: 14px;
   }
   .account-shell input,
   .account-shell select {
@@ -893,7 +979,7 @@ html[data-session-paused="true"] body {
     font-size: 12px;
   }
   .auth-switch {
-    font-size: 11px !important;
+    font-size: 13px !important;
   }
   .picker-intro {
     margin: 7px auto 27px;
@@ -903,7 +989,7 @@ html[data-session-paused="true"] body {
     margin-top: 15px;
   }
   .picker-intro > p:last-child {
-    font-size: 13px;
+    font-size: 16px;
     max-width: 270px;
     margin: auto;
   }
@@ -921,7 +1007,7 @@ html[data-session-paused="true"] body {
     font-size: 23px;
   }
   .profile-tile small {
-    font-size: 9px;
+    font-size: 13px;
   }
   .avatar-large,
   .parent-avatar {
@@ -934,7 +1020,7 @@ html[data-session-paused="true"] body {
     width: 33px;
   }
   .empty-family {
-    font-size: 11px;
+    font-size: 14px;
     padding: 15px 16px;
     margin-top: 27px;
   }
@@ -950,7 +1036,7 @@ html[data-session-paused="true"] body {
     letter-spacing: 1px;
   }
   .account-back {
-    font-size: 11px;
+    font-size: 14px;
     margin-bottom: 23px;
   }
   .section-heading {
@@ -1000,10 +1086,6 @@ html[data-session-paused="true"] body {
     font-size: 25px;
     border-radius: 13px;
   }
-  .managed-profile .icon-button {
-    width: 28px;
-    height: 28px;
-  }
   .child-editor {
     padding: 21px 17px;
   }
@@ -1034,7 +1116,7 @@ html[data-session-paused="true"] body {
     font-size: 23px;
   }
   .settings-form > p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .form-actions {
     gap: 8px;
@@ -1050,7 +1132,7 @@ html[data-session-paused="true"] body {
     font-size: 22px;
   }
   .delete-confirmation p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .kid-welcome {
     margin: 4px 0 30px;
@@ -1085,25 +1167,13 @@ html[data-session-paused="true"] body {
   .kid-action-card p {
     font-size: 12px;
   }
-  .kid-chat-placeholder {
-    padding: 21px 17px;
-    margin-top: 28px;
-    gap: 9px;
-  }
-  .kid-chat-placeholder h2 {
-    font-size: 20px;
-    max-width: 270px;
-  }
-  .kid-chat-placeholder p {
-    font-size: 11px;
-  }
   .kid-reader-toolbar {
     width: calc(100% - 40px);
     padding-top: 9px;
   }
   .kid-reader-toolbar a,
   .kid-reader-toolbar .text-button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .kid-reader-toolbar .text-button {
     padding-right: 0;

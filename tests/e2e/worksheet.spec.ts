@@ -333,16 +333,16 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
   ).toBeVisible();
   await expect(detail.getByRole("listitem")).toContainText("3/");
   await expect(
-    detail.getByText("Unreadable text", { exact: true }),
+    detail.getByText("We couldn’t read this part", { exact: true }),
   ).toBeVisible();
   await expect(
-    detail.getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Hard to see", { exact: true }),
   ).toHaveCount(2);
-  await expect(detail.getByText("Some writing couldn’t be read. Legible text is kept above.", { exact: true })).toBeVisible();
+  await expect(detail.getByText("Some of this was hard to read. What we could read is above.", { exact: true })).toBeVisible();
   await tiles.nth(3).click();
-  await expect(
-    detail.getByText("Ingredient | Amount", { exact: false }),
-  ).toBeVisible();
+  // A table on the page is a table here too.
+  await expect(detail.locator(".context-table th")).toHaveText(["Ingredient", "Amount"]);
+  await expect(detail.locator(".context-table td")).toHaveText(["Flour", "3/4 cup", "Sugar", "1/4 cup"]);
   await expect(detail.locator("#context-recipe-table summary")).toContainText("Recipe table");
   await expect(
     detail.getByText("Selected choice", { exact: true }),
@@ -516,6 +516,28 @@ test("a lesson that is not coming leaves the row, and the results open with the 
   cards.game = "ready";
   await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
   await expect(page.locator(".lesson-suggestion")).toHaveCount(0);
+});
+
+test("when today's lessons are used up the child hears so, with something else to do", async ({ page }) => {
+  const { cards, game } = await pageBeingMade(page);
+  cards.game = "ready";
+  let held = false;
+  await page.route("**/api/lessons/kid/request", (route) => {
+    held = true;
+    return route.fulfill({ status: 200, json: { queued: false, state: "none", reason: "daily_limit" } });
+  });
+  await page.route("**/api/lessons/kid/suggestion?*", (route) => route.fulfill({ status: 200, json: {
+    enabled: true, state: "none", reason: held ? "daily_limit" : null, lesson: null, canRequest: !held } }));
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
+  const card = page.getByRole("region", { name: "Your next lesson", exact: true });
+  await expect(card.getByRole("heading", { name: "Your next lesson will be ready tomorrow.", exact: true })).toBeVisible({ timeout: 1 });
+  await expect(card.getByRole("link", { name: "Pick puzzles", exact: true })).toHaveAttribute("href", "/kid/practice");
+  await expect(page.getByText(/limit|daily_limit/i)).toHaveCount(0);
+  await assertNoHorizontalOverflow(page);
+  await page.screenshot({ path: path.join(screenshots, "lessons-used-up.png"), fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: path.join(screenshots, "lessons-used-up-laptop.png"), fullPage: true });
 });
 
 test("a lesson that never finishes does not keep the child waiting for good", async ({ page }) => {
@@ -730,14 +752,15 @@ test("a messy test page is shown with plain numbers and without the extra words 
   await assertNoHorizontalOverflow(page);
 });
 
-for (const state of ["building", "in_review", "build_failed"] as const) {
+for (const state of ["building", "in_review", "no_game"] as const) {
   test(`the results hero follows the ${state} game card while the page stays browsable`, async ({ page }) => {
     await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
       status: 200,
       json: {
         enabled: true,
-        state: state === "build_failed" ? "none" : state,
-        reason: state === "build_failed" ? "build_failed" : null,
+        state: state === "no_game" ? "none" : state,
+        reason: null,
+        puzzles: state === "no_game" ? { topicId: "4.NF.A.1", topic: "Equal fractions" } : null,
         forHomework: true,
         approval: false,
         targetSkill: { id: "4.NF.A.1-1", name: "Equivalent fractions", subject: "math" },
@@ -748,10 +771,16 @@ for (const state of ["building", "in_review", "build_failed"] as const) {
     }));
     await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
     await page.getByRole("button", { name: "Read my work", exact: true }).click();
-    const card = page.getByRole("region", { name: state === "build_failed" ? "No game this time" : "A game is on the way", exact: true });
+    const card = page.getByRole("region", { name: state === "no_game" ? "Puzzles for this skill" : "A game is on the way", exact: true });
     await expect(card).toBeVisible();
+    // With no game, there are puzzles to do instead, and nothing about a build that failed.
+    if (state === "no_game") {
+      await expect(card.getByRole("heading", { name: "Equal fractions", exact: true })).toBeVisible();
+      await expect(card.getByRole("button", { name: "Start", exact: true })).toBeEnabled();
+      await expect(page.getByText(/good enough|failed/i)).toHaveCount(0);
+    }
     await expect(page.locator(".kid-results-hero").getByText(
-      state !== "build_failed"
+      state !== "no_game"
         ? "Sidekick is making a game from your work. While you wait, peek at your page below."
         : "Here's your page, problem by problem.",
       { exact: true },
@@ -780,7 +809,7 @@ test("camera input reads ELA with passage, partial question, and selected answer
   await expect(
     page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   await expect(
     page.getByText("It was the first warm morning of spring.", {
       exact: false,
@@ -804,7 +833,7 @@ test("camera input reads ELA with passage, partial question, and selected answer
   ).toBeVisible();
   await expect(detail.getByRole("listitem")).toContainText("because she");
   await expect(
-    detail.getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Hard to see", { exact: true }),
   ).toHaveCount(3);
   await tiles.nth(3).click();
   await expect(
@@ -921,7 +950,7 @@ test("an unreadable HEIC photo shows an error and allows choosing a different im
   expect(response.status()).toBe(400);
   expect((await response.json()).error.code).toBe("invalid_image");
   await expect(page.getByRole("region", { name: "Upload work" }).getByRole("alert"))
-    .toContainText(/couldn’t|couldn't|Choose|could not/);
+    .toContainText(/couldn’t|couldn't|didn’t|Choose|could not/);
   await expect(page.getByText("Preparing your photo…", { exact: true })).toHaveCount(0);
   await input.setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await expect(page.getByRole("img", { name: "Preview of your selected work" })).toBeVisible();
@@ -983,7 +1012,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
         body: JSON.stringify({
           error: {
             code: "csrf_failed",
-            message: "This request could not be verified. Refresh the page and try again.",
+            message: "Something got out of step. Refresh the page and try again.",
           },
         }),
       });
@@ -998,7 +1027,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
 
   await expect(
     page.getByRole("region", { name: "Upload work" }).getByRole("alert"),
-  ).toContainText(/could not be verified|couldn’t verify|Refresh/);
+  ).toContainText("That didn’t go through. Tap Read my work again.");
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
   ).toBeVisible();
@@ -1119,10 +1148,10 @@ test("provider failure keeps the photo and retry reaches the real backend", asyn
   ).toBeVisible();
   const contextSummary = page.locator("#context-seed-passage summary");
   await expect(
-    contextSummary.getByText("Shared passage", { exact: true }),
+    contextSummary.getByText("Passage", { exact: true }),
   ).toBeVisible();
   await expect(
-    contextSummary.getByText("Partly unreadable", { exact: true }),
+    contextSummary.getByText("Hard to see", { exact: true }),
   ).toBeVisible();
 });
 
@@ -1258,10 +1287,10 @@ test("cancelled extraction cannot replace a later upload", async ({
   await expect(
     page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   releaseOldResponse();
   await pendingOldFinished;
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   await expect(page.getByText("Math · Grade 4", { exact: true })).toHaveCount(
     0,
   );

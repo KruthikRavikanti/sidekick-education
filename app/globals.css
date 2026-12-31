@@ -298,7 +298,7 @@ img {
   margin-top: 8px;
 }
 .file-types {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -342,10 +342,10 @@ img {
   margin-top: 2px;
 }
 .error-message strong {
-  font-size: 13px;
+  font-size: 16px;
 }
 .error-message p {
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 3px;
   line-height: 1.6;
 }
@@ -614,6 +614,22 @@ img {
   color: var(--night);
   line-height: 1.8;
   overflow-x: auto;
+}
+.context-table {
+  border-collapse: collapse;
+  font: inherit;
+}
+.context-table th,
+.context-table td {
+  padding: 6px 22px 6px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.context-table th {
+  font-weight: 800;
+}
+.context-table tbody tr {
+  border-top: 1px solid rgb(5 74 41 / 16%);
 }
 .problem-list {
   display: flex;

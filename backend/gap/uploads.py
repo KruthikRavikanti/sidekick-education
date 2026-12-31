@@ -30,10 +30,10 @@ async def upload(request,kid_id=None,background=None):
     try:
         form = await request.form(max_files=1,max_fields=0,max_part_size=max_upload_bytes()+65536)
     except Exception:
-        raise ExtractionError("invalid_upload","Choose one worksheet photo or PDF and try again.",400) from None
+        raise ExtractionError("invalid_upload","Choose one photo or PDF and try again.",400) from None
     files = list(form.multi_items())
     if len(files) != 1 or files[0][0] != "file" or not isinstance(files[0][1],UploadFile):
-        raise ExtractionError("invalid_upload","Choose one worksheet photo or PDF and try again.",400)
+        raise ExtractionError("invalid_upload","Choose one photo or PDF and try again.",400)
     file = files[0][1]
     try:
         data = await file.read(max_upload_bytes()+1)
@@ -54,7 +54,10 @@ async def upload(request,kid_id=None,background=None):
     durable = processing_mode(security) == 'worker'
     result = await persist_ingest(security,kid_id,data,file.content_type,extractor=extractor,expected_session=session,adapter=adapter,source=source,idempotency_key=request.headers.get("Idempotency-Key"),defer_processing=durable or background is not None)
     if durable and result["state"] != "completed":
-        enqueue_upload(security, kid_id, result['id'], expected_session=session)
+        # The same file sent again after trouble on our side is another try, not the old answer once more. A file that
+        # cannot be read stays that way, so it only gets its answer.
+        enqueue_upload(security, kid_id, result['id'], expected_session=session, retry=bool((result.get('error') or {}).get('canRetry')))
+        result = upload_view(security, kid_id, result['id'], expected_session=session)
     elif background is not None and result["state"] != "completed":
         background.add_task(background_resume,security,kid_id,result["id"],extractor=extractor,expected_session=session,adapter=adapter)
     if session.mode != "parent":
@@ -102,6 +105,18 @@ def parent_list(kid_id: str,request: Request):
 def kid_get(upload_id: str,request: Request):
     security,session,kid_id=scope(request)
     return upload_view(security,kid_id,upload_id,expected_session=session,include_analysis=False)
+
+
+@router.get('/kid/uploads/sent/{key}')
+def kid_sent(key: str,request: Request):
+    """The upload a child sent under this request key. A phone that lost its connection while a page was being read
+    asks here whether the page arrived, and picks up where it was."""
+    security,session,kid_id=scope(request)
+    with security.db.transaction() as connection:
+        row=connection.execute("SELECT upload_id FROM homework_upload_requests WHERE kid_id=? AND request_key=?",(kid_id,key)).fetchone()
+    if not row:
+        raise AccountError("not_found","That page has not arrived yet.",404)
+    return upload_view(security,kid_id,row["upload_id"],expected_session=session,include_analysis=False)
 
 
 @router.get('/parent/{kid_id}/uploads/{upload_id}')

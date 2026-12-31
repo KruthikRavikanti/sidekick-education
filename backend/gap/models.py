@@ -13,6 +13,7 @@ class SkillPractice(Input):
     at: float
     right: int
     asked: int
+    notLearned: int = 0
 
 
 class SkillLesson(Input):
@@ -27,16 +28,16 @@ class ParentSkill(Input):
     name: str
     subject: Literal['math', 'ela']
     commonCoreCode: str
-    status: Literal['unassessed', 'on_track', 'needs_support']
+    status: Literal['unassessed', 'on_track', 'needs_support', 'check_again', 'new_to_them']
     # The part of the grade this skill sits in, in a parent's words ("Fractions").
     area: str = ''
     # Where the status comes from: 'work' (uploaded work), 'play' (games done well without hints), or 'mixed' (both).
     basis: Literal['work', 'play', 'mixed'] | None = None
     # True when earlier work showed a gap and newer work or play has closed it.
     closedGap: bool = False
-    # Days with a game on this skill done well without hints, since the latest incorrect work.
+    # Days with a game on this skill done well without hints, since the latest miss that counted.
     strongPlays: int = 0
-    # Different days, since the latest incorrect work, that showed the skill (games done well or clean pages),
+    # Different days, since the work that marked a gap, that showed the skill (games done well or right work),
     # and how many it takes to close a gap.
     shownDays: int = 0
     shownDaysNeeded: int = 2

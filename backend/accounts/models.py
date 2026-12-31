@@ -31,6 +31,11 @@ class KidInput(Model):
         return name
 
 
+class NewKid(KidInput):
+    # Made once by each Add child form, so a form sent twice on a bad connection adds one child.
+    requestKey: str | None = Field(default=None, min_length=8, max_length=80)
+
+
 class KidView(KidInput):
     id: str
 
@@ -69,7 +74,7 @@ class Pin(Model):
     @classmethod
     def valid_pin(cls, value):
         if not re.fullmatch(r'[0-9]{4,6}', value):
-            raise ValueError('Use a 4–6 digit PIN')
+            raise ValueError('Use a 4 to 6 digit PIN')
         return value
 
 
@@ -93,6 +98,8 @@ class PasswordChange(Model):
 class GateView(Model):
     pinSetupRequired: bool
     lockedUntil: float | None
+    # How long the wait still is. A device with a wrong clock can use this and not lockedUntil.
+    lockedSeconds: int | None = None
     hasPassword: bool = True
     googleConnected: bool = False
     googleReauthRequired: bool = True

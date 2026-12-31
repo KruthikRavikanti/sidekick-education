@@ -68,7 +68,7 @@ class Refused(ExtractionError):
     """Claude turned the key down: a wrong key, no credits, no permission. The caller may go to the other provider."""
 
     def __init__(self):
-        super().__init__("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503)
+        super().__init__("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503)
 
 
 def _log(job, labels):
@@ -154,7 +154,7 @@ def picture(data):
     except Exception:
         if kind and len(data) <= IMAGE_BYTES:
             return kind, data
-        raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.") from None
+        raise ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.") from None
 
 
 def _json_text(text):
@@ -290,17 +290,17 @@ async def _reply(payload, settings, job):
             return await _send(payload, settings, job)
     except (TimeoutError, httpx.TimeoutException):
         _log(job, "timed out")
-        raise ExtractionError("provider_timeout", "Reading took too long. Please retry.", 504) from None
+        raise ExtractionError("provider_timeout", "That took too long. Please try again.", 504) from None
 
 
 def _error(failure):
     if failure.refused:
         return Refused()
     if failure.incomplete:
-        return ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+        return ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
     if failure.status and failure.status < 500 and failure.status != 429:
-        return ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 502)
-    return ExtractionError("provider_unavailable", "Sidekick couldn't connect to the reader. Please retry.", 503)
+        return ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 502)
+    return ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503)
 
 
 async def _content(text, images):
@@ -338,7 +338,7 @@ async def structured(response_model: type[BaseModel], *, task, system, user, ima
                 _log(task, "shape described in words from now on")
                 continue
             raise _error(failure) from None
-    incomplete = ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+    incomplete = ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
     if stopped != "end_turn":
         _log(task, f"stopped {_label(stopped)}")
         raise incomplete

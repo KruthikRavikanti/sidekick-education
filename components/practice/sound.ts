@@ -1,5 +1,7 @@
 "use client";
 
+import type { CardData, PracticeQuestion } from "@/lib/practice-types";
+
 /** Reading aloud and the soft pop. One button turns sound off, and it stays off on this device. */
 const KEY = "sidekick-puzzle-sound";
 
@@ -30,6 +32,16 @@ export function speak(text: string) {
   line.lang = "en-US";
   line.rate = 0.92;
   window.speechSynthesis.speak(line);
+}
+
+/**
+ * What a card says when it is tapped. `sayCards` has a line for each card with words, in the order they are listed, and
+ * then one for each bin. A picture has no line and stays quiet: naming what it shows would give its match away.
+ */
+export function cardLine({ setup, sayCards }: Pick<PracticeQuestion, "setup" | "sayCards">, id: string): string {
+  const cards: CardData[] = setup.left ? [...setup.left, ...setup.right] : (setup.cards ?? setup.pieces ?? []);
+  const spoken = [...cards, ...((setup.bins ?? []) as CardData[])].filter((item) => item.text);
+  return sayCards?.[spoken.findIndex((item) => item.id === id)] ?? "";
 }
 
 let audio: AudioContext | null = null;

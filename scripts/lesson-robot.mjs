@@ -2,13 +2,16 @@
 // Sidekick lesson robot.
 //
 // Plays one lesson page in a real headless browser, inside the same locked policy the app serves it with,
-// and reports whether it may be shown to a child. It plays the lesson three times, fast and with no sound: once
-// answering every turn the right way, once taking a slip first, and once the right way on a small upright phone.
-// It proves that every run reaches the end,
-// every turn accepts its own right answer, nothing throws, nothing asks the network for anything, every
-// piece stays on the board with words big enough to read, and the page tells the app when the lesson is done.
+// and reports whether it may be shown to a child. It plays the lesson four times, fast and with no sound: once
+// answering every turn the right way, once taking a slip first, once missing every turn until the lesson shows the
+// answer, and once the right way on a small upright phone.
+// It answers the way a child does: it presses what is on the screen, and on a board it only ever taps more things on.
+// A lesson that only works when somebody first undoes what the lesson itself did is a lesson a child cannot finish.
+// It proves that every run reaches the end, every turn accepts its own right answer and lets a child who keeps missing
+// move on, nothing throws, nothing asks the network for anything, every piece stays on the board with words big enough
+// to read, and the page tells the app when the lesson is done.
 //
-//   node scripts/lesson-robot.mjs --file lesson.html [--csp "<header>"] [--out dir]
+//   node scripts/lesson-robot.mjs --file lesson.html [--csp "<header>"] [--out dir] [--modes right,help]
 //
 // Prints one JSON report on stdout. Exit code 0 means a report was produced (read `passed`); any other
 // exit code means the robot itself could not run.
@@ -20,7 +23,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, value, index,
 if (!args.file) { console.error('usage: lesson-robot.mjs --file lesson.html [--csp "<header>"] [--out dir]'); process.exit(2); }
 const html = readFileSync(args.file, 'utf8');
 const outDir = args.out || null;
-const BUDGET_MS = Number(args.budget ?? 75000);   // for one play-through; two fit inside the caller's own limit
+const BUDGET_MS = Number(args.budget ?? 55000);   // for one play-through; four fit inside the caller's own limit
 const URL_ = 'https://lesson.sidekick.invalid/frame?fast=1';
 const DEFAULT_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; sandbox allow-scripts";
 const report = { passed: false, runs: [], checks: [], screenshots: [] };
@@ -54,7 +57,9 @@ async function shot(page, name) {
 
 async function playThrough(mode) {
   // 'phone' plays the right answers on a small upright phone, where the board becomes a stack.
+  // 'help' misses every turn three times and then presses Show me.
   const { context, page, trouble } = await (mode === 'phone' ? open(360, 740) : open(1280, 800));
+  const pictured = mode === 'right' || mode === 'phone';
   const run = { mode, ok: false, turns: 0, errors: [], fits: [], notes: [], smallestText: 99 };
   // What does not fit. On the phone, a piece's words coming out small is noted, not failed: the writer cannot give a piece
   // more room there (every zone is the full width), and the lesson is still fine on a tablet or a laptop.
@@ -77,21 +82,34 @@ async function playThrough(mode) {
       // A lesson that stopped with an error will never reach its end. Say so now instead of waiting.
       if (await page.evaluate(() => (window.__errors || []).some((line) => String(line).startsWith('lesson stopped')))) break;
       if (info.turn) {
-        await page.waitForTimeout(outDir && mode !== 'slip' ? 650 : 60);
+        await page.waitForTimeout(outDir && pictured ? 650 : 60);
         await measure();
-        if (mode !== 'slip') await shot(page, `${mode === 'phone' ? 'phone-' : ''}turn${run.turns + 1}`);
+        if (pictured) await shot(page, `${mode === 'phone' ? 'phone-' : ''}turn${run.turns + 1}`);
         // Only this same turn counts: a slip on a turn that takes any answer ends it, and the next turn may open at once.
         const open = () => page.evaluate((n) => !!S.turn && S.turnN === n, info.turn.n);
-        if (mode === 'slip') { await page.evaluate(() => { void __bot.wrong(); }); await page.waitForTimeout(120); }
-        if (await open()) { await page.evaluate(() => { void __bot.right(); }); await page.waitForTimeout(40); }
-        if ((await open()) && info.turn.type !== 'order') run.errors.push(`turn ${run.turns + 1} (${info.turn.type}) did not accept its own right answer`);
+        const closes = async () => { for (let i = 0; i < 40 && (await open()); i++) await page.waitForTimeout(40); return !(await open()); };
+        const which = `turn ${run.turns + 1} (${info.turn.type})`;
+        const slips = mode === 'slip' ? 1 : mode === 'help' ? 3 : 0;
+        for (let i = 0; i < slips && (await open()); i++) { await page.evaluate(() => { void __bot.wrong(); }); await page.waitForTimeout(120); }
+        if (await open()) {
+          if (mode === 'help' && info.turn.stops) {
+            if (!(await page.evaluate(() => __bot.help()))) run.errors.push(`${which} never offers to show the answer`);
+            else if (!(await closes())) run.errors.push(`${which} does not move on after showing the answer`);
+          }
+          if (await open()) {
+            const said = await page.evaluate(() => String(__bot.right() || ''));
+            if (said) run.errors.push(`${which}: a child cannot finish it: ${said}`);
+            else if (!(await closes())) run.errors.push(`${which} did not accept its own right answer from a child who only taps`);
+          }
+        }
+        if (await open()) break;   // nothing a child can do moves this lesson on
         run.turns += 1;
         await page.waitForTimeout(80);
       } else await page.waitForTimeout(50);
     }
-    if (!ended) run.errors.push('the lesson did not reach its end');
+    if (!ended && !run.errors.length) run.errors.push('the lesson did not reach its end');
     await measure();
-    if (mode !== 'slip') { await page.waitForTimeout(outDir ? 900 : 100); await shot(page, mode === 'phone' ? 'phone-end' : 'end'); }
+    if (pictured) { await page.waitForTimeout(outDir ? 900 : 100); await shot(page, mode === 'phone' ? 'phone-end' : 'end'); }
     if (ended && mode === 'right') {
       const finish = await page.evaluate(() => (window.__msgs || []).filter((m) => m.type === 'finish').pop() || null);
       if (!finish || !finish.result || !Array.isArray(finish.result.turns) || finish.result.turns.length !== run.turns) run.errors.push('the page did not tell the app the lesson was finished');
@@ -113,7 +131,7 @@ async function playThrough(mode) {
 }
 
 try {
-  for (const mode of ['right', 'slip', 'phone']) {
+  for (const mode of ['right', 'slip', 'help', 'phone'].filter((one) => !args.modes || args.modes.split(',').includes(one))) {
     const run = await playThrough(mode);
     report.runs.push(run);
     check(`${mode}_path_plays`, run.ok, run.errors.join(' | '));

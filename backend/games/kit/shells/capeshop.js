@@ -110,6 +110,14 @@
     badge: function () { var w = this.w, l = this.l, i = Math.floor(w / 2), j = Math.floor(l / 2), a = this.at(0, j), b = this.at(w, j), c = this.at(i, 0), e = this.at(i, l), g = w % 2 ? [(this.at(i, j)[0] + this.at(i + 1, j)[0]) / 2, (this.at(i, j)[1] + this.at(i + 1, j)[1]) / 2] : this.at(i, j), h = this.at(i, Math.min(l, j + 1)), y = l % 2 ? (g[1] + h[1]) / 2 : g[1], x = l % 2 ? (g[0] + h[0]) / 2 : g[0], u = this.u; return this.gone ? 'scale(0)' : 'matrix(' + [f((b[0] - a[0]) / w / u), f((b[1] - a[1]) / w / u), f((e[0] - c[0]) / l / u), f((e[1] - c[1]) / l / u), f(x), f(y)].join(' ') + ')'; }
   };
 
+  // why a cape does not beat the goose's, said about this very cape
+  var losing = function (r, c) {
+    var g = r.goose, area = function (q) { return q[0] * q[1]; }, edge = function (q) { return 2 * (q[0] + q[1]); };
+    if (c[0] === g[0] && c[1] === g[1]) return 'That is the same cape as his. Change it!';
+    if (c[0] === g[1] && c[1] === g[0]) return r.kind === 'race' ? 'That is his cape, turned around. Make it more like a square.' : 'That is his cape, turned around. It takes the same trim.';
+    return r.kind === 'race' ? 'Same trim, but only ' + area(c) + ' squares. He has ' + area(g) + '. Make it more like a square.' : 'Same cloth, but it takes ' + edge(c) + ' of trim. His takes ' + edge(g) + '. Make it more like a square.';
+  };
+
   S.shell.add('capeshop', function (spec) {
     sky = SKIES[spec.sky] ? spec.sky : 'peach'; bare = (spec.rounds || []).some(function (o) { return o && (o.race || o.thrift); }); var x4 = function (a, b) { return a + ' × ' + b; };
     return K.build('capeshop', spec, {
@@ -131,7 +139,7 @@
       ask: function (G) { var r = G.r; return r.kind === 'race' ? 'Same trim as the goose. Use more cloth than him!' : r.kind === 'thrift' ? 'Same cloth as the goose. Use less trim than him!' : r.kind === 'cloth' ? 'It takes ' + r.need + ' squares of cloth to fly.' : r.need + ' of gold trim must go all the way round.'; },
       action: 'Fly!',
       win: function (G) { var r = G.r, w = r.by === 'long' ? r.side : r.ans, l = r.by === 'long' ? r.ans : r.side, g = r.goose; return r.kind === 'race' ? 'The same trim, ' + r.have + '. But more squares of cloth!' : r.kind === 'thrift' ? 'The same ' + r.have + ' squares, and less trim.' : r.kind === 'cloth' ? x4(w, l) + ' = ' + r.need + ' squares.' : w + ' + ' + l + ' + ' + w + ' + ' + l + ' = ' + r.need + '. All the way round!'; },
-      why: function (G) { var r = G.r; return r.kind === 'race' ? 'That is his cape, turned around. Make it more like a square.' : r.kind === 'thrift' ? 'That is his cape, turned around. It takes the same trim.' : r.kind === 'cloth' ? 'Think in rows. Each ' + (r.by === 'long' ? 'row' : 'column') + ' has ' + r.side + ' squares.' : 'The trim goes on all 4 sides. ' + r.side + ' is there two times.'; },
+      why: function (G) { var r = G.r; return r.set ? losing(r, r.slip) : r.kind === 'cloth' ? 'Think in rows. Each ' + (r.by === 'long' ? 'row' : 'column') + ' has ' + r.side + ' squares.' : 'The trim goes on all 4 sides. ' + r.side + ' is there two times.'; },
       how: function (G) { var r = G.r; return r.set ? ['The gold edge is the trim. The squares are the cloth.', r.kind === 'race' ? 'Pull the corner. More squares, same trim!' : 'Pull the corner. Same squares, less trim!'] : [r.kind === 'cloth' ? 'The cape needs ' + r.need + ' squares to fly.' : 'The gold trim goes on every side: ' + r.need + ' in all.', 'Pull ' + (r.by === 'long' ? 'down. Each pull adds a row of ' : 'it wider. Each pull adds a column of ') + r.side + '.']; },
       lesson: function (G) {
         var r = G.r, g = r.goose, b = r.best; if (r.kind === 'race') return ['His cape: ' + x4(g[0], g[1]) + ' = ' + g[0] * g[1] + ' squares.', 'Long and thin has few squares. Pull it fatter.', x4(b[0], b[1]) + ' = ' + b[0] * b[1] + ' squares. The trim is still ' + r.have + '!'];
@@ -140,7 +148,7 @@
         return [(r.by === 'long' ? 'Top and bottom take ' : 'Both sides take ') + r.side + ' + ' + r.side + ' = ' + 2 * r.side + '.', r.need + ' − ' + 2 * r.side + ' = ' + 2 * r.ans + ' is left for ' + (r.by === 'long' ? 'the two sides.' : 'top and bottom.'), 'Half of ' + 2 * r.ans + ' is ' + r.ans + '. So ' + r.ans + ' ' + r.by + '.'];
       },
       steps: function (G, slip) { var r = G.r, v = r.set ? r.idx(slip ? r.slip : r.best) - r.start : (slip ? r.slip : r.ans) - 1; return !v ? [{ tap: 'more' }, { tap: 'less' }] : [{ tap: v > 0 ? 'more' : 'less', times: Math.abs(v) }]; },
-      check: function (r, d) { return r.set ? r.good(r.set[d.n]) : d.n === r.ans; }, trap: function (r, d) { return r.set ? !r.good(r.set[d.n]) : d.n === r.slip; },
+      check: function (r, d) { return r.set ? r.good(r.set[d.n]) : d.n === r.ans; }, trap: function (r, d) { return d.n === (r.set ? r.idx(r.slip) : r.slip); }, tell: function (G, d) { return G.r.set && d.n !== G.r.idx(G.r.slip) ? losing(G.r, G.r.set[d.n]) : null; },
       scene: function (X) { return scene(X); }
     });
   });

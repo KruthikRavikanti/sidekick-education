@@ -8,6 +8,7 @@ import json
 import os
 import warnings
 from pathlib import Path
+from types import SimpleNamespace
 
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, Request
@@ -29,6 +30,7 @@ load_dotenv(ROOT / "backend" / ".env")
 
 from .accounts.api import router as accounts_router, SessionSecurityMiddleware
 from .accounts.google import router as google_router
+from .accounts.pages import error_reply
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
@@ -70,7 +72,7 @@ class BoundedBodyMiddleware:
         try:
             too_large = int(headers.get(b"content-length", b"0")) > body_limit
         except ValueError:
-            return await error_response("invalid_upload", "Choose one worksheet image and try again.", 400)(scope, receive, send)
+            return await error_response("invalid_upload", "Choose one photo and try again.", 400)(scope, receive, send)
         body = bytearray()
         if not too_large:
             while True:
@@ -150,9 +152,21 @@ async def lifespan(_app):
             from .lessons import smoke
             await smoke.run_and_log(option)
 
-    task = asyncio.create_task(startup()) if voice_check or check or tier_check or smoke_wanted else None
+    tasks = [asyncio.create_task(startup())] if voice_check or check or tier_check or smoke_wanted else []
+    try:   # a server without a separate worker has a few things of its own to look after
+        if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
+            from .lessons import after_upload
+            security = get_security(SimpleNamespace(app=_app))
+            if after_upload.builds_here(security):
+                from .gap.homework import release_interrupted
+                stopped = release_interrupted(security)
+                if stopped:
+                    print(f"uploads stopped by a restart: {stopped}", flush=True)
+                tasks.append(asyncio.create_task(after_upload.tend(security)))
+    except Exception as error:   # it must never stop the server
+        print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)
     yield
-    if task and not task.done():
+    for task in tasks:
         task.cancel()
 
 
@@ -173,33 +187,33 @@ app.add_middleware(CORSMiddleware,
 
 
 @app.exception_handler(AccountError)
-async def account_error_handler(_request, exc):
-    return error_response(exc.code, exc.message, exc.status)
+async def account_error_handler(request, exc):
+    return error_reply(request, exc.code, exc.message, exc.status)
 
 
 @app.exception_handler(ExtractionError)
-async def extraction_error_handler(_request, exc):
-    return error_response(exc.code, exc.message, exc.status)
+async def extraction_error_handler(request, exc):
+    return error_reply(request, exc.code, exc.message, exc.status)
 
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request, _exc):
     if request.url.path in IMAGE_UPLOAD_PATHS:
-        return error_response("invalid_upload", "Choose one worksheet image and try again.", 400)
-    return error_response("invalid_request", "Check the information and try again.", 400)
+        return error_response("invalid_upload", "Choose one photo and try again.", 400)
+    return error_reply(request, "invalid_request", "Check the information and try again.", 400)
 
 
 @app.exception_handler(StarletteHTTPException)
 async def http_error_handler(request, exc):
     if request.url.path in IMAGE_UPLOAD_PATHS:
-        return error_response("invalid_upload", "Choose one worksheet image and try again.", exc.status_code)
-    return error_response("not_found" if exc.status_code == 404 else "invalid_request",
-                          "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
+        return error_response("invalid_upload", "Choose one photo and try again.", exc.status_code)
+    return error_reply(request, "not_found" if exc.status_code == 404 else "invalid_request",
+                       "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
 
 
 def prepare_image(data: bytes, mime: str) -> bytes:
     if not data:
-        raise ExtractionError("empty_file", "This image is empty. Please choose another photo.", 400)
+        raise ExtractionError("empty_file", "This photo didn’t open. Please choose another one.", 400)
     if len(data) > max_upload_bytes():
         raise ExtractionError("file_too_large", f"This file is too large. Choose a file under {max_upload_bytes() // (1024 * 1024)} MB.", 413)
     if mime not in MIME_FORMATS:
@@ -224,7 +238,7 @@ def prepare_image(data: bytes, mime: str) -> bytes:
                 normalized.save(out, format="PNG")
                 return out.getvalue()
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
-        raise ExtractionError("invalid_image", "We couldn't open this photo. Use a clear, single-page JPG, PNG, WebP, HEIC, or HEIF image (up to 24 megapixels).", 400) from None
+        raise ExtractionError("invalid_image", "This photo didn’t open. Try taking a new one.", 400) from None
 
 
 def fixture_mode() -> bool:
@@ -288,11 +302,11 @@ async def image_preview(request: Request):
 async def extract(request: Request, background_tasks: BackgroundTasks):
     kid_id, session_version = require_kid_context(request)
     if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):
-        raise ExtractionError("invalid_upload", "Choose one worksheet image and try again.", 400)
+        raise ExtractionError("invalid_upload", "Choose one photo and try again.", 400)
     async with request.form(max_files=1, max_fields=0, max_part_size=max_upload_bytes()) as form:
         entries = form.multi_items()
         if len(entries) != 1 or entries[0][0] != "file" or not isinstance(entries[0][1], UploadFile):
-            raise ExtractionError("invalid_upload", "Choose one worksheet image and try again.", 400)
+            raise ExtractionError("invalid_upload", "Choose one photo and try again.", 400)
         upload = entries[0][1]
         mime = (upload.content_type or "").lower()
         if mime not in MIME_FORMATS and mime != "application/pdf":
@@ -309,11 +323,11 @@ async def extract(request: Request, background_tasks: BackgroundTasks):
                 idempotency_key=request.headers.get("Idempotency-Key"), raise_extraction_errors=True)
         except ExtractionError as exc:
             if exc.code == "no_questions":
-                raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422) from None
+                raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422) from None
             raise
         result = stored.get("extraction")
         if not result or not result.get("problems"):
-            raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422)
+            raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
         response = ExtractionResponse.model_validate(result)
         assert_kid_context(request, kid_id, session_version)
         analysis_adapter = getattr(request.app.state, "gap_adapter", None)

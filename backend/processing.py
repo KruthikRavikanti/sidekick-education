@@ -20,14 +20,14 @@ def _number(name, default, minimum, maximum, *, integer=False):
             raise ValueError
         return value
     except (ValueError, TypeError):
-        raise AccountError('processing_configuration_error', 'Background processing is not configured correctly.', 503) from None
+        raise AccountError('processing_configuration_error', 'Sidekick can’t read work right now. Please try again in a little while.', 503) from None
 
 
 def processing_mode(security):
     default = 'inline' if security.settings.app_env in {'development', 'test'} else 'worker'
     mode = os.getenv('SIDEKICK_PROCESSING_MODE', default).strip().casefold()
     if mode not in {'inline', 'worker'}:
-        raise AccountError('processing_configuration_error', 'Background processing is not configured correctly.', 503)
+        raise AccountError('processing_configuration_error', 'Sidekick can’t read work right now. Please try again in a little while.', 503)
     return mode
 
 
@@ -158,7 +158,7 @@ class _LeasedDatabase:
             if self.job['kind'] == 'upload' and not conn.execute(
                     'SELECT 1 FROM kid_profiles WHERE id=? AND account_id=?',
                     (self.job['kid_id'], self.job['account_id'])).fetchone():
-                raise AccountError('not_found', 'The uploaded work is no longer available.', 404)
+                raise AccountError('not_found', 'That work is no longer here.', 404)
             yield conn
 
 
@@ -188,7 +188,7 @@ class _OwnedProcessingSecurity:
         if authority is not self.authority or not conn.execute(
                 'SELECT 1 FROM kid_profiles WHERE id=? AND account_id=?',
                 (authority.kid_id, authority.account_id)).fetchone():
-            raise AccountError('not_found', 'The uploaded work is no longer available.', 404)
+            raise AccountError('not_found', 'That work is no longer here.', 404)
         return {'mode': 'parent', 'active_kid_profile_id': None}
 
 
@@ -202,7 +202,7 @@ def heartbeat(security, worker_id, *, job=None):
             if job['kind'] == 'upload' and not conn.execute(
                     'SELECT 1 FROM kid_profiles WHERE id=? AND account_id=?',
                     (job['kid_id'], job['account_id'])).fetchone():
-                raise AccountError('not_found', 'The uploaded work is no longer available.', 404)
+                raise AccountError('not_found', 'That work is no longer here.', 404)
             until = now + lease_seconds()
             conn.execute('UPDATE processing_jobs SET lease_until=?,updated_at=? WHERE id=?', (until, now, job['id']))
             if job['kind'] == 'game':
@@ -239,7 +239,7 @@ async def _run_upload(security, job, extractor=None, adapter=None):
     with scoped.db.transaction() as conn:
         upload = conn.execute('SELECT source,file_ref FROM homework_uploads WHERE id=? AND kid_id=?', (job['upload_id'], job['kid_id'])).fetchone()
         if not upload:
-            raise AccountError('not_found', 'The uploaded work is no longer available.', 404)
+            raise AccountError('not_found', 'That work is no longer here.', 404)
     if extractor is None:
         if upload['source'] == 'fixture':
             from backend.main import extract_fixture

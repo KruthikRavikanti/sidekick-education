@@ -19,6 +19,7 @@ from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
 from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
+from .upload_status import upload_status
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -45,7 +46,7 @@ def _owned_upload(security, connection, kid_id, upload_id, expected_session=None
     assert_scope(security, connection, kid_id, expected_session)
     row = connection.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=?", (upload_id, kid_id)).fetchone()
     if not row:
-        raise AccountError("not_found", "That worksheet was not found.", 404)
+        raise AccountError("not_found", "That page was not found.", 404)
     return row
 
 
@@ -115,13 +116,19 @@ def _work(problem) -> dict | None:
     return {"reached": work.get("reached"), "steps": work.get("step_marks") or []}
 
 
+def _job_status(connection, upload_id):
+    """Where the background reader is with this upload, when there is one: queued, running, done or failed."""
+    job = connection.execute("SELECT status FROM processing_jobs WHERE upload_id=?", (upload_id,)).fetchone()
+    return job["status"] if job else None
+
+
 def upload_view(security, kid_id, upload_id, *, expected_session=None, include_analysis=True):
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         problems = connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id, kid_id)).fetchall()
         # How many pages have been read so far, for the "Page 3 of 6" on the reading screen.
         pages_read = connection.execute("SELECT COUNT(*) FROM homework_pages WHERE upload_id=?", (upload_id,)).fetchone()[0]
-        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "pagesRead": pages_read, "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems], "work": [_work(problem) for problem in problems]}
+        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "pagesRead": pages_read, "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], **upload_status(row, _job_status(connection, upload_id)), "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems], "work": [_work(problem) for problem in problems]}
         if include_analysis:
             result["problems"] = [{"id": problem["id"], "page": problem["page_number"], "order": problem["problem_order"], "extracted": json.loads(problem["extraction_json"]), "context": json.loads(problem["context_json"]), "teacherMarks": json.loads(problem["teacher_marks_json"]), "teacherConflict": bool(problem["teacher_conflict"]), "grading": json.loads(problem["grading_json"]) if problem["grading_json"] else None, "mapping": json.loads(problem["mapping_json"]) if problem["mapping_json"] else None, "signature": json.loads(problem["signature_json"]) if problem["signature_json"] else None} for problem in problems]
     return result
@@ -130,8 +137,8 @@ def upload_view(security, kid_id, upload_id, *, expected_session=None, include_a
 def list_uploads(security, kid_id, expected_session=None):
     with security.db.transaction() as connection:
         assert_scope(security, connection, kid_id, expected_session)
-        rows = connection.execute("SELECT id,state,stage,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
-        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None} for row in rows]
+        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
+        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]
 
 
 def _existing_upload(connection,kid_id,digest,idempotency_key):
@@ -139,7 +146,7 @@ def _existing_upload(connection,kid_id,digest,idempotency_key):
         request=connection.execute("SELECT upload_id,content_hash FROM homework_upload_requests WHERE kid_id=? AND request_key=?",(kid_id,idempotency_key)).fetchone()
         if request:
             if request["content_hash"] != digest:
-                raise AccountError("idempotency_conflict","That request key already belongs to another worksheet.",409)
+                raise AccountError("idempotency_conflict","Something got mixed up. Please choose your page again.",409)
             return connection.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=?",(request["upload_id"],kid_id)).fetchone()
     return connection.execute("SELECT * FROM homework_uploads WHERE kid_id=? AND content_hash=?",(kid_id,digest)).fetchone()
 
@@ -155,15 +162,15 @@ def _note_request(connection,kid_id,upload_id,digest,key,now):
 async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extractor: Callable, expected_session=None, adapter=None, source="live", filename=None, idempotency_key=None, prepared_image=None, raise_extraction_errors=False, defer_processing=False):
     """Validate/store once, then resume checkpoints. Ownership never follows a changed profile."""
     if idempotency_key is not None and (len(idempotency_key) > 120 or not idempotency_key.strip()):
-        raise AccountError("invalid_idempotency_key", "Use a shorter worksheet request key.", 400)
+        raise AccountError("invalid_idempotency_key", "Something got mixed up. Please choose your page again.", 400)
     digest = content_hash(data)
     with security.db.transaction() as connection:
         profile = assert_scope(security, connection, kid_id, expected_session)
         existing = _existing_upload(connection,kid_id,digest,idempotency_key)
         if existing and existing["content_hash"] != digest:
-            raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
+            raise AccountError("idempotency_conflict", "Something got mixed up. Please choose your page again.", 409)
         if existing and existing["mime"] != mime:
-            raise ExtractionError("invalid_image","The file contents do not match the selected file type.",400)
+            raise ExtractionError("invalid_image","This file didn’t open. Try another photo or PDF.",400)
         existing_id = existing["id"] if existing else None
         if existing_id:
             _note_request(connection,kid_id,existing_id,digest,idempotency_key,security.clock.now())
@@ -186,13 +193,13 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
             existing = _existing_upload(connection,kid_id,digest,idempotency_key)
             if existing:
                 if existing["content_hash"] != digest:
-                    raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
+                    raise AccountError("idempotency_conflict", "Something got mixed up. Please choose your page again.", 409)
                 upload_id = existing["id"]
             else:
                 stored_bytes = len(data) + sum(len(page) for page in pages)
                 check_upload(connection, security, profile['account_id'], stored_bytes, reserve=True)
                 connection.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,idempotency_key,file_ref,mime,pages_json,source,state,stage,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (upload_id,kid_id,digest,idempotency_key,references[0],mime,_json(references[1:]),source,"pending","extraction",now,now))
-                connection.execute('UPDATE homework_uploads SET stored_bytes=? WHERE id=?', (stored_bytes, upload_id))
+                connection.execute('UPDATE homework_uploads SET stored_bytes=?,sent_by=? WHERE id=?', (stored_bytes, getattr(expected_session, 'mode', None), upload_id))
             _note_request(connection,kid_id,upload_id,digest,idempotency_key,now)
         if existing:
             cleanup_references(security, references)
@@ -223,7 +230,7 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
     image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
     extracted = await _extract(extractor, image_for_model)
     if not extracted["problems"]:
-        raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422)
+        raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))
@@ -243,13 +250,13 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         if row["stage"] == "deleting":
-            raise AccountError("not_found","That worksheet is being deleted.",404)
+            raise AccountError("not_found","That page was deleted.",404)
         if row["state"] == "completed":
             completed = True
         else:
             completed = False
             if row["state"] == "processing" and row["lease_until"] and row["lease_until"] > security.clock.now():
-                raise AccountError("upload_busy", "This worksheet is already being read. Check it again shortly.", 409)
+                raise AccountError("upload_busy", "This page is already being read. Look again in a minute.", 409)
             connection.execute("UPDATE homework_uploads SET state='processing',lease_token=?,lease_until=?,retry_count=retry_count+?,error_code=NULL,updated_at=? WHERE id=?", (lease,security.clock.now()+600,1 if row["state"] == "failed" else 0,security.clock.now(),upload_id))
         references = [row["file_ref"], *json.loads(row["pages_json"])]
         source = row["source"]
@@ -336,13 +343,24 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         if not isinstance(exc,ExtractionError):
             # Unexpected exceptions remain a generic recoverable processing failure.
             pass
+    from backend.lessons import after_upload
+    after_upload.start(security,kid_id,upload_id)   # once checked: its lesson and its game, whoever sent the page in
     return upload_view(security,kid_id,upload_id,expected_session=expected_session)
+
+
+def release_interrupted(security):
+    """Pages that were still being read when the server stopped. A server without a separate worker has nobody to go on with
+    them, so when it starts they are marked as stopped, and the family is offered Try again instead of a page that is
+    "being read" for good. Returns how many there were."""
+    with security.db.transaction() as connection:
+        return connection.execute("""UPDATE homework_uploads SET state='failed',error_code='processing_failed',lease_token=NULL,lease_until=NULL,updated_at=?
+            WHERE stage!='deleting' AND (state='processing' OR (state='pending' AND source!='fixture'))""", (security.clock.now(),)).rowcount
 
 
 def _check_lease(security,connection,kid_id,upload_id,lease,expected_session):
     row = _owned_upload(security,connection,kid_id,upload_id,expected_session)
     if row["lease_token"] != lease:
-        raise AccountError("upload_busy", "This worksheet is being read in another request.", 409)
+        raise AccountError("upload_busy", "This page is already being read. Look again in a minute.", 409)
     connection.execute("UPDATE homework_uploads SET lease_until=? WHERE id=?", (security.clock.now()+600,upload_id))
 
 
@@ -461,11 +479,19 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
 
 
 def _numbers(review: WorkCheck, problem):
-    """The reader's own answer and the child's answer as plain numbers, when both are (units aside)."""
+    """Three plain numbers, or None for each that is not one (units aside): the reader's own answer, the child's answer
+    as the page was first read, and the child's answer as the reader sees it on the page now."""
     work = problem.get("student_work", {})
     if work.get("selected_choice", {}).get("text"):
-        return None, None
-    return split_quantity(review.own_answer or "")[0], split_quantity(work.get("final_answer", {}).get("text") or "")[0]
+        return None, None, None
+    number = lambda text: split_quantity(text or "")[0]
+    return number(review.own_answer), number(work.get("final_answer", {}).get("text")), number(review.seen_answer)
+
+
+def _in_doubt(problem) -> bool:
+    """Whether the page reader was unsure of the child's answer itself."""
+    work = problem.get("student_work", {})
+    return any(work.get(key, {}).get("uncertain") for key in ("final_answer", "selected_choice"))
 
 
 def _asks_for_form(problem, context) -> bool:
@@ -485,23 +511,35 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
 
     The answer to compare with is exact math's when the problem is plain arithmetic that code can work out (it cannot
     slip), and otherwise the reader's own. Every answer that can be read gets Correct or Not correct. "Not checked"
-    is left only for an answer, or a problem, the reader could not read. When both answers are plain numbers the
-    numbers decide: a different number is never called right, and the same number is right unless the page asks for
-    one form of it. The verdict carries a short label of how it was reached, for the log."""
+    is left only for an answer, or a problem, the reader could not read. An answer that was hard to read is never called
+    wrong: it is only right or not checked.
+
+    When the problem has one right answer and both answers are plain numbers, the numbers decide: a different number is
+    never called right, and the same number is right unless the page asks for one form of it. A problem with many right
+    answers ("a number between 3 and 5") is left to the reader. The child's number is what is on the page: when the first
+    reading was unsure, the check's own look at the photo settles it, and when two sure readings disagree and the verdict
+    hangs on which one is right, nobody is told anything. The verdict carries a short label of how it was reached, for the log."""
     def result(grade, why):
         grade._why = f"{why} exact={exact.correctness} reading={review.verdict}"
         return grade
     if exact.correctness != "ungraded":
         return result(ReviewedGrade(**exact.model_dump(), work=_fit(review, exact.correctness)), "exact")
+    def unchecked(explanation, why):
+        return result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=explanation, work=review), why)
     if review.verdict == "cannot_tell":
-        return result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=review.explanation or "The answer could not be read.", work=review), "cannot_read")
-    verdict, how = review.verdict, "reading"
-    own, child = _numbers(review, problem)
-    if own is not None and child is not None:
+        return unchecked(review.explanation or "The answer could not be read.", "cannot_read")
+    verdict, how, doubt = review.verdict, "reading", _in_doubt(problem)
+    own, read, seen = _numbers(review, problem)
+    child = seen if doubt and seen is not None else read
+    if review.one_answer and own is not None and child is not None:
         if own != child and verdict == "correct":
+            if seen == own and not doubt:
+                return unchecked("This answer was read two different ways.", "readings_differ")
             verdict, how = "incorrect", "numbers_differ"
         elif own == child and verdict == "incorrect" and not _asks_for_form(problem, context):
             verdict, how = "correct", "numbers_match"
+    if doubt and verdict == "incorrect":
+        return unchecked("This answer was hard to read.", "hard_to_read")
     return result(ReviewedGrade(correctness=verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Worked out and compared with the written answer.", work=_fit(review, verdict)), how)
 
 

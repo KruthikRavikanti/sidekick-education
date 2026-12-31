@@ -1,9 +1,10 @@
 """Runs the lesson robot (scripts/lesson-robot.mjs) against one lesson page and returns its report.
 
 The robot plays the page a child would get, in a real headless browser, under the same policy the app
-serves it with: once answering every turn the right way, once taking a slip first, and once the right way
-on a small upright phone. A lesson passes only when every run reaches the end with no error, no network
-request, nothing cut off or covered, and nothing too small to read.
+serves it with: once answering every turn the right way, once taking a slip first, once missing every turn until
+the lesson shows the answer, and once the right way on a small upright phone. It only does what a child would: it
+presses what is on the screen and never undoes what the lesson put on the board. A lesson passes only when every run
+reaches the end with no error, no network request, nothing cut off or covered, and nothing too small to read.
 """
 import json
 import os
@@ -24,8 +25,9 @@ def available():
     return bool(shutil.which('node')) and ROBOT_SCRIPT.exists()
 
 
-def play(html, nonce, *, shots_dir=None, timeout=ROBOT_TIMEOUT_SECONDS):
-    """Play one built page. Returns the report dict; raises RobotUnavailable when the robot cannot run at all."""
+def play(html, nonce, *, shots_dir=None, timeout=ROBOT_TIMEOUT_SECONDS, modes=None):
+    """Play one built page. Returns the report dict; raises RobotUnavailable when the robot cannot run at all.
+    `modes` keeps to some of the play-throughs (right, slip, help, phone); a new lesson always gets all of them."""
     node = shutil.which('node')
     if not node or not ROBOT_SCRIPT.exists():
         raise RobotUnavailable('Node.js and scripts/lesson-robot.mjs are required to check a lesson.')
@@ -35,6 +37,8 @@ def play(html, nonce, *, shots_dir=None, timeout=ROBOT_TIMEOUT_SECONDS):
         page = Path(work) / 'lesson.html'
         page.write_text(html, encoding='utf-8')
         command = [node, str(ROBOT_SCRIPT), '--file', str(page), '--csp', policy]
+        if modes:
+            command += ['--modes', ','.join(modes)]
         if shots_dir:
             Path(shots_dir).mkdir(parents=True, exist_ok=True)
             command += ['--out', str(shots_dir)]

@@ -1,6 +1,7 @@
 """Account/session primitives. All mutable security decisions use SQLite transactions."""
 import hashlib
 import hmac
+import math
 import secrets
 import sqlite3
 import time
@@ -89,7 +90,7 @@ class SecurityContext:
             now = self.clock.now()
             connection.execute('''INSERT INTO blocked_logins(email,method,first_at,last_at) VALUES (?,?,?,?)
                 ON CONFLICT(email,method) DO UPDATE SET attempts=attempts+1,last_at=excluded.last_at''', (email, method, now, now))
-        raise AccountError('not_found', '404 Not Found', 404)
+        raise AccountError('not_found', 'Sidekick isn’t open to this email yet. Try another email, or check back soon.', 404)
 
     def validate_password(self, value: str):
         if self.settings.password_policy == 'dev':
@@ -109,7 +110,8 @@ class SecurityContext:
             connection.execute('INSERT INTO rate_limits VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=1,window_start=excluded.window_start', (key, now))
             return
         if row['attempts'] >= limit:
-            raise AccountError('rate_limited', 'Too many attempts. Please try again in five minutes.', 429)
+            minutes = max(1, math.ceil((row['window_start'] + window - now) / 60))
+            raise AccountError('rate_limited', f"Too many tries. You can try again in {minutes} {'minute' if minutes == 1 else 'minutes'}.", 429)
         connection.execute('UPDATE rate_limits SET attempts=attempts+1 WHERE key=?', (key,))
 
     def session(self, request: Request) -> SessionRecord:
@@ -176,11 +178,11 @@ class SecurityContext:
     def validate_csrf(self, request: Request):
         origin = request.headers.get('origin', '')
         if origin not in self.settings.trusted_origins or request.headers.get('sec-fetch-site') == 'cross-site':
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
         token = request.headers.get('x-csrf-token', '')
         cookie = request.cookies.get(self.settings.csrf_cookie, '')
         if not token or len(token) > 200 or len(cookie) > 200 or not token.isascii() or not cookie.isascii() or not hmac.compare_digest(token, cookie):
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
         session_digest = None
         session_cookie = request.cookies.get(self.settings.session_cookie)
         if session_cookie:
@@ -189,7 +191,7 @@ class SecurityContext:
         with self.db.transaction() as connection:
             row = connection.execute('SELECT * FROM csrf_tokens WHERE token_digest=? AND expires_at>?', (digest(token), self.clock.now())).fetchone()
         if not row or row['session_digest'] != session_digest:
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
 
     def new_session(self, connection, account_id: str):
         token = secrets.token_urlsafe(32)
@@ -278,4 +280,4 @@ def require_kid_context(request: Request):
 def assert_kid_context(request: Request, kid_id: str, version: int):
     current_id, current_version = require_kid_context(request)
     if current_id != kid_id or current_version != version:
-        raise AccountError('profile_changed', 'Your profile changed. Choose a worksheet again.', 409)
+        raise AccountError('profile_changed', 'Your profile changed. Please choose your page again.', 409)

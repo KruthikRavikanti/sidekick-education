@@ -10,7 +10,8 @@ from backend.gap.config import CONFIG
 
 from . import bank, check
 
-# A lesson costs model calls and a voice, so practice gets at most this many a day, inside the family's own daily limit.
+# A lesson costs model calls and a voice, so practice gets at most this many a day, inside the family's own daily limit
+# (backend/lessons/library.py counts both).
 LESSONS_PER_DAY = 2
 DAY = 24 * 3600
 
@@ -35,16 +36,29 @@ def by_misses(rows):
     return sorted(count, key=lambda skill: (-count[skill], bank.skills()[skill]['order']))
 
 
+def _spot_topics(rows):
+    """What Find my spot says about each topic it asked: (known, to learn, unsure). A topic is only one to learn after a
+    second look: missed twice, or "I haven't learned this yet". One slip settles nothing."""
+    said = {}
+    for row in rows:
+        said.setdefault(row['topic_id'], []).append(row['result'])
+    learn = {topic for topic, how in said.items() if 'not_learned' in how or how.count('wrong') > 1}
+    known = {topic for topic, how in said.items() if set(how) == {'right'}}
+    return known, learn, set(said) - known - learn
+
+
 def outcome(test, rows):
     """What the ten answers say: {focus, missed, learnNext, knows}. `focus` is a skill id, or None at the very end of grade 7."""
     topics = bank.topics()
     missed = by_misses(rows)
     learn_next, knows = None, []
     if test['kind'] == 'spot':
-        off = {row['topic_id'] for row in rows if row['result'] != 'right'}
-        knows = sorted({row['topic_id'] for row in rows} - off, key=lambda topic: topics[topic]['order'])
-        if off:
-            learn_next = min(off, key=lambda topic: topics[topic]['order'])
+        known, learn, unsure = _spot_topics(rows)
+        knows = sorted(known, key=lambda topic: topics[topic]['order'])
+        if learn:
+            learn_next = min(learn, key=lambda topic: topics[topic]['order'])
+        elif rows[-1]['topic_id'] in unsure and [row['topic_id'] for row in rows].count(rows[-1]['topic_id']) == 1:
+            learn_next = rows[-1]['topic_id']   # the last puzzle was the first miss, with no room for a second look
         else:
             after = bank.next_topic(rows[-1]['topic_id'])
             learn_next = after['id'] if after else None
@@ -67,21 +81,22 @@ def outcome(test, rows):
 
 def events(conn, kid_id, subskill_id):
     """Answers from finished sets, as the skill rules read work: a set counts like one upload, on the day it was finished.
-    A question counts the first time it is answered, and "I haven't learned this yet" counts for nothing."""
-    return [dict(source='practice_test', eligible=True, correctness='correct' if row['result'] == 'right' else 'incorrect',
+    "I haven't learned this yet" is passed on as itself: it is never a wrong answer, and never nothing."""
+    said = dict(right='correct', wrong='incorrect')
+    return [dict(source='practice_test', eligible=True, correctness=said.get(row['result'], 'not_learned'),
                  fingerprint=f"practice:{row['question_id']}", group=f"practice:{row['test_id']}", created_at=row['finished_at'])
             for row in conn.execute("""SELECT a.question_id,a.result,a.test_id,t.finished_at FROM practice_answers a
-                JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=? AND a.result!='not_learned'
+                JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=?
                 ORDER BY t.finished_at,a.test_id,a.position""", (kid_id, subskill_id))]
 
 
 def evidence(conn, kid_id):
     """For the parent's skill map: every finished set that asked about a skill, newest first, by skill."""
     found = {}
-    for row in conn.execute("""SELECT a.skill_id,t.id,t.finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked FROM practice_answers a
-            JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.result!='not_learned'
+    for row in conn.execute("""SELECT a.skill_id,t.id,t.finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked,SUM(a.result='not_learned') AS unlearned FROM practice_answers a
+            JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished'
             GROUP BY a.skill_id,t.id ORDER BY t.finished_at DESC,t.id""", (kid_id,)):
-        found.setdefault(row['skill_id'], []).append(dict(testId=row['id'], at=row['finished_at'], right=row['got'], asked=row['asked']))
+        found.setdefault(row['skill_id'], []).append(dict(testId=row['id'], at=row['finished_at'], right=row['got'], asked=row['asked'], notLearned=row['unlearned']))
     return found
 
 
@@ -148,7 +163,6 @@ def _in_the_making(conn, kid_id, skill_id):
 def plan_lesson(conn, security, account_id, kid_id, test_id, missed):
     """Decide the lesson for a set that was just finished. Returns what to keep on the set, and queues a build if one is needed."""
     from backend.lessons import library
-    from backend.lessons.config import LessonSettings
     skill = lesson_skill(missed)
     if not skill or not lessons_on(making=True):
         return {}
@@ -158,18 +172,19 @@ def plan_lesson(conn, security, account_id, kid_id, test_id, missed):
     other = _in_the_making(conn, kid_id, skill)
     if other:
         return dict(lessonSkill=skill, lessonFrom=other)
-    now, settings = security.clock.now(), LessonSettings.from_env()
-    if settings.builds_per_day and library.builds_since(conn, account_id, now - DAY) >= settings.builds_per_day:
-        return {}
-    if library.builds_since(conn, account_id, now - DAY, practice=True) >= LESSONS_PER_DAY:
-        return {}
-    library.enqueue(conn, kid_id, None, now, practice_test_id=test_id)
+    now = security.clock.now()
+    if library.left_today(conn, account_id, now, practice=True) == 0:
+        # Today's lessons are used up: this one is kept and made when the next day starts (`lesson` says "tomorrow" until then).
+        library.hold(conn, kid_id, None, now, practice_test_id=test_id)
+    else:
+        library.enqueue(conn, kid_id, None, now, practice_test_id=test_id)
     return dict(lessonSkill=skill)
 
 
 def lesson(conn, security, test, retry=False, _again=True):
     """Where this set's lesson stands: None when none was planned, or {state, skill, topic, row}.
-    `state` is building, ready or failed, and `row` is the lesson once there is one. With `retry`, a build that only
+    `state` is building, ready, tomorrow (today's lessons are used up, and this one is kept for the next day) or failed, and
+    `row` is the lesson once there is one. With `retry`, a build that only
     failed because the model or the voice could not be reached is put back in line."""
     from backend.lessons import library
     result = decode(test['result_json'], {})
@@ -182,9 +197,21 @@ def lesson(conn, security, test, retry=False, _again=True):
         row = library.owned_lesson(conn, test['kid_id'], result['lessonId'])
     if row:
         return {**view, 'state': 'ready', 'row': row}
-    job = library.job_for(conn, None, security.clock.now(), practice_test_id=test['id'])
-    if retry and library.may_retry(job, security.clock.now()) and library.enqueue(conn, test['kid_id'], None, security.clock.now(), practice_test_id=test['id']):
+    now = security.clock.now()
+
+    def full():
+        family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (test['kid_id'],)).fetchone()['account_id']
+        return library.left_today(conn, family, now, practice=True) == 0
+
+    job = library.job_for(conn, None, now, practice_test_id=test['id'])
+    if retry and library.may_retry(job, now):
+        if full():
+            library.hold(conn, test['kid_id'], None, now, practice_test_id=test['id'])
+            return {**view, 'state': 'tomorrow'}
+        library.enqueue(conn, test['kid_id'], None, now, practice_test_id=test['id'])
         return {**view, 'state': 'building', 'queued': True}
+    if library.is_waiting(job) and full():
+        return {**view, 'state': 'tomorrow'}
     if job and job['status'] in {'queued', 'running'}:
         return {**view, 'state': 'building', 'queued': job['status'] == 'queued'}
     if result.get('lessonFrom') and _again:
@@ -225,12 +252,25 @@ def findings(conn, kid_id, test_id):
             'keys': {}, 'pending': {}, 'practice': True}
 
 
+def topic_to_practice(conn, kid_id, test):
+    """Ten puzzles to offer after Find my spot, so there is always something next: the topic to learn next, or once
+    everything asked was known, a topic of that grade the child has not practiced yet."""
+    topics, result = bank.topics(), decode(test['result_json'], {})
+    if result.get('learnNext') in topics:
+        return topics[result['learnNext']]
+    asked = {row['topic_id'] for row in answers(conn, test['id'])}
+    done = {row[0] for row in conn.execute("SELECT topic_id FROM practice_tests WHERE kid_id=? AND kind='topic' AND state='finished'", (kid_id,))}
+    mine = [topic for topic in topics.values() if topic['grade'] == test['grade']]
+    return next((topic for skip in (asked | done, done, set()) for topic in mine if topic['id'] not in skip), None)
+
+
 # ------------------------------------------------------------------ checking again
 
 def try_again(conn, security, kid_id):
-    """The topic to try again: from the day after a finished set, while its focus skill still needs support. The newest one."""
+    """The topic to try again, from the day after a finished set: one whose skill needs support, newest first, and after
+    those one with a lone miss to check again."""
     from backend.gap.service import skill_state
-    today, seen = CONFIG.date(security.clock.now()), set()
+    today, seen, later = CONFIG.date(security.clock.now()), set(), None
     for test in conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' AND focus_skill_id IS NOT NULL ORDER BY finished_at DESC,id LIMIT 60", (kid_id,)).fetchall():
         skill = test['focus_skill_id']
         if skill in seen or skill not in bank.skills():
@@ -240,6 +280,9 @@ def try_again(conn, security, kid_id):
             WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=?""", (kid_id, skill)).fetchone()[0]
         if last is None or CONFIG.date(last) >= today:
             continue
-        if skill_state(conn, kid_id, skill)['status'] == 'needs_support':
-            return bank.topics()[bank.skills()[skill]['topic']]
-    return None
+        status, topic = skill_state(conn, kid_id, skill)['status'], bank.topics()[bank.skills()[skill]['topic']]
+        if status == 'needs_support':
+            return topic
+        if status == 'check_again':
+            later = later or topic
+    return later

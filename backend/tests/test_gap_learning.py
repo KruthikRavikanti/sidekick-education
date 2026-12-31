@@ -36,12 +36,12 @@ def record(security, child, index, correctness='incorrect', *, eligible=True, co
         correctness, eligible, confidence, question=question or f'Distinct homework question {index}', fingerprint=fingerprint)
 
 
-def test_one_eligible_error_suggests_support_without_diagnostic_actions():
+def test_one_eligible_error_is_checked_again_and_a_second_suggests_support_without_diagnostic_actions():
     first, actions = reduce_state(None, [event(1)])
-    assert first['status'] == 'needs_support' and first['incorrect_count'] == 1 and not actions
+    assert first['status'] == 'check_again' and first['incorrect_count'] == 1 and not actions
     repeated, actions = reduce_state(first, [event(2, source_ref='p1')])
-    assert repeated['status'] == 'needs_support' and repeated['incorrect_count'] == 1 and not actions
-    supported, actions = reduce_state(repeated, [event(3)])
+    assert repeated['status'] == 'check_again' and repeated['incorrect_count'] == 1 and not actions
+    supported, actions = reduce_state(None, [event(1), event(3)])
     assert supported['status'] == 'needs_support' and supported['incorrect_count'] == 2 and not actions
     assert not any(key in supported for key in ('streak', 'streak_dates', 'next_recheck_date', 'episode'))
 
@@ -57,10 +57,10 @@ def test_only_usable_homework_contributes_and_correct_is_not_mastery():
     events = [event(1, correctness='ungraded'), event(2, eligible=False),
               event(3, correctness='correct'), event(4, correctness='incorrect', eligible=False)]
     state, actions = reduce_state(None, events)
-    assert state['status'] == 'on_track' and state['correct_count'] == 1
-    state, _ = reduce_state(state, [event(5)])
-    assert state['status'] == 'needs_support' and state['incorrect_count'] == 1
-    state, _ = reduce_state(state, [event(6, correctness='correct')])
+    assert state['status'] == 'unassessed' and state['correct_count'] == 1
+    state, _ = reduce_state(state, [event(5), event(6)])
+    assert state['status'] == 'needs_support' and state['incorrect_count'] == 2
+    state, _ = reduce_state(state, [event(7, correctness='correct')])
     assert state['status'] == 'needs_support' and not actions
 
 
@@ -75,7 +75,7 @@ def test_evidence_retries_duplicates_and_low_confidence_do_not_schedule_work(sec
     duplicate = record(security_context, child, 2, fingerprint='same-question')
     record(security_context, child, 3, confidence=.59)
     record(security_context, child, 4, correctness='ungraded')
-    assert first['state']['status'] == 'needs_support'
+    assert first['state']['status'] == 'check_again'
     assert first['evidenceId'] == same['evidenceId'] and not duplicate['eligible']
     assert record(security_context, child, 5)['state']['status'] == 'needs_support'
     with security_context.db.transaction() as conn:
@@ -93,7 +93,7 @@ def test_delete_homework_recomputes_observations_without_discarding_other_histor
         conn.execute("INSERT INTO learning_evidence(kid_id,subskill_id,source,source_ref,correctness,eligible,created_at) VALUES(?,?,'practice','historical','correct',1,?)", (child['id'], SUBSKILL, security_context.clock.now()))
     service.remove_homework_evidence(security_context, child['id'], ['p1'], expected_session=active)
     with security_context.db.transaction() as conn:
-        assert service._state(conn, child['id'], SUBSKILL)['status'] == 'needs_support'
+        assert service._state(conn, child['id'], SUBSKILL)['status'] == 'check_again'
         assert conn.execute("SELECT 1 FROM learning_evidence WHERE source='practice'").fetchone()
     service.remove_homework_evidence(security_context, child['id'], ['p2'], expected_session=active)
     with security_context.db.transaction() as conn:
@@ -104,9 +104,9 @@ def test_delete_homework_recomputes_observations_without_discarding_other_histor
 def test_parent_dashboard_is_read_only_and_homework_only(security_context, family, monkeypatch):
     child, active = family
     record(security_context, child, 1)
+    record(security_context, child, 2)
     with security_context.db.transaction() as conn:
-        # An existing cache from the former two-error threshold must not conceal
-        # the single retained incorrect observation or require a new upload.
+        # A stale cache must not conceal the retained incorrect observations or require a new upload.
         service._save_state(conn, child['id'], SUBSKILL, initial_state(), security_context.clock.now())
         conn.execute("INSERT INTO learning_evidence(kid_id,subskill_id,source,source_ref,correctness,eligible,created_at) VALUES(?,?,'practice','old-mastered','correct',1,?)", (child['id'], '3.OA.A.2-1', security_context.clock.now()))
     original_connect = security_context.db.connect
@@ -125,7 +125,7 @@ def test_parent_dashboard_is_read_only_and_homework_only(security_context, famil
     assert by_id[SUBSKILL]['status'] == 'needs_support'
     assert by_id['3.OA.A.2-1']['status'] == 'unassessed'
     assert all('traceback' not in skill and 'currentPracticeTarget' not in skill for skill in data['skills'])
-    assert set(skill['status'] for skill in data['skills']) <= {'unassessed', 'on_track', 'needs_support'}
+    assert set(skill['status'] for skill in data['skills']) <= {'unassessed', 'on_track', 'needs_support', 'check_again', 'new_to_them'}
     assert set(data['analytics']) == {'problemsAttempted', 'problemsCorrect', 'problemsUngraded'}
 
 

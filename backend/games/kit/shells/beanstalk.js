@@ -172,7 +172,7 @@
             if (r.kind === 'eq') { v = sum(); t = +d.q[0] !== r.t ? 'The first spot is for the tall bean: ' + r.t + '.' : v < r.t ? 'It only grew to ' + v + '! The cloud is at ' + r.t + '.' : v > r.t ? 'Whoa! It grew right past the cloud!' : 'True, but copy the words: ' + r.k + ' times ' + r.s + '.'; }
             else if (r.kind === 'cloud') t = r.ans > d.n ? 'Poof! The bean shot right through the cloud!' : 'The bean stopped too low. No cloud there!';
             else if (r.kind === 'times') t = d.n > 12 ? 'Whoa! That tower goes to the moon!' : d.n < r.ans ? 'Too short! It needs more copies.' : 'Too tall! That is too many copies.';
-            else { var bad = [0, 1].filter(function (i) { return d.c[i] * r.s + d.l[i] !== r.want[i]; }), nm = r.names[bad[0] + 1] || ['first', 'second'][bad[0]], isT = r.flip ? bad[0] === 0 : bad[0] === 1; t = bad.length > 1 ? 'Hmm. Read both beans again.' : isT ? nm + ' needs whole copies, not leaves!' : nm + ' needs one copy, then ' + r.m + ' leaves.'; }
+            else { var bad = [0, 1].filter(function (i) { return d.c[i] * r.s + d.l[i] !== r.want[i]; }), nm = r.names[bad[0] + 1] || ['first', 'second'][bad[0]], isT = r.flip ? bad[0] === 0 : bad[0] === 1; t = bad.length > 1 ? 'Hmm. Read both beans again.' : isT ? (d.l[bad[0]] ? nm + ' needs whole copies, not leaves!' : 'Count the copies on ' + nm + ' again.') : nm + ' needs one copy, then ' + r.m + ' leaves.'; }
             X.say(t); X.later(5200, function () { rest(); X.say(X.askFor()); });
           },
           win: function () {

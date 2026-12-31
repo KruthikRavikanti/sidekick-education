@@ -7,6 +7,7 @@
   python -m backend.lessons smoke               build one lesson from a made-up page with the real model and voice; saves nothing
   python -m backend.lessons status              what is switched on, and how many lessons and jobs there are
   python -m backend.lessons drain               work through queued lesson builds (what the worker does)
+  python -m backend.lessons recheck             play every stored lesson again and list the ones a child cannot finish; changes nothing
 """
 import argparse
 import asyncio
@@ -124,6 +125,38 @@ def _drain(args):
     return 0
 
 
+def _recheck(args):
+    """Play stored lessons the way a child gets them (today's player, the lesson's own script and kit) and say which ones a
+    child cannot finish. Reads the database and writes nothing to it. Says a lesson's id, day and title: no child, no page."""
+    from . import library
+    from .frame import build_document
+    from .robot import RobotUnavailable, failures, play
+    connection = _security().db.connect()
+    try:
+        connection.execute('PRAGMA query_only=ON')
+        ids = [row['id'] for row in connection.execute('SELECT id FROM lessons ORDER BY created_at DESC')]
+        ids = [found for found in ids if not args.only or found in args.only][:args.limit or None]
+        stuck = 0
+        for number, lesson_id in enumerate(ids, 1):
+            row = connection.execute('SELECT id,title,lesson_json,kit_js,created_at FROM lessons WHERE id=?', (lesson_id,)).fetchone()
+            if not row:
+                continue   # deleted since the list was read
+            html, nonce = build_document(library.decode(row['lesson_json'], {}), row['kit_js'], next_label='Keep going')
+            try:
+                report = play(html, nonce, modes=None if args.all else ('right', 'help'))
+            except RobotUnavailable as error:
+                print(f'the robot cannot run here: {error}')
+                return 2
+            # How a lesson looks is judged when it is built. Here only what stops a child counts, unless --all asks for the rest.
+            off = [line for line in failures(report) if args.all or '_fits' not in line.split(':')[0]] if not report['passed'] else []
+            stuck += bool(off)
+            print(f"{'STUCK' if off else 'ok   '} {number}/{len(ids)} {row['id']} {time.strftime('%Y-%m-%d', time.gmtime(row['created_at']))} {row['title']}", *['\n      ' + line for line in off[:4]], flush=True)
+        print(f'{len(ids)} stored lesson(s) played, {stuck} that a child cannot finish')
+        return 1 if stuck else 0
+    finally:
+        connection.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description='Guided lessons: kit, checks, robot and builds.')
     commands = parser.add_subparsers(dest='command', required=True)
@@ -147,6 +180,11 @@ def main():
     drain = commands.add_parser('drain')
     drain.add_argument('--limit', type=int, default=10)
     drain.set_defaults(run=_drain)
+    recheck = commands.add_parser('recheck')
+    recheck.add_argument('--only', nargs='*', help='lesson ids')
+    recheck.add_argument('--limit', type=int, default=0, help='only the newest this many')
+    recheck.add_argument('--all', action='store_true', help='every check a new lesson gets, looks included')
+    recheck.set_defaults(run=_recheck)
     args = parser.parse_args()
     load_dotenv(Path(__file__).resolve().parents[1] / '.env')
     sys.exit(args.run(args))

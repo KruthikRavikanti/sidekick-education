@@ -45,9 +45,13 @@ def _state(conn, kid_id, subskill_id):
     return initial_state() | (decode(row[0], {}) if row else {})
 
 
+# The three statuses the table's own check knows. The full state sits beside it, so an older version can still read the row.
+STORED_STATUSES = ('unassessed', 'on_track', 'needs_support')
+
+
 def _save_state(conn, kid_id, subskill_id, state, now):
     conn.execute('INSERT INTO skill_states VALUES (?,?,?,?,?) ON CONFLICT(kid_id,subskill_id) DO UPDATE SET status=excluded.status,state_json=excluded.state_json,updated_at=excluded.updated_at',
-                 (kid_id, subskill_id, state['status'], encode(state), now))
+                 (kid_id, subskill_id, state['status'] if state['status'] in STORED_STATUSES else 'unassessed', encode(state), now))
 
 
 def _strong_plays(conn, kid_id, subskill_id=None):
@@ -104,7 +108,7 @@ def record_homework_evidence(security, kid_id, problem_id, subskill_id, correctn
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session)
         if expected_upload_id is not None and not conn.execute("SELECT 1 FROM homework_problems p JOIN homework_uploads u ON u.id=p.upload_id WHERE p.id=? AND p.upload_id=? AND u.kid_id=? AND u.state='processing'", (problem_id, expected_upload_id, kid_id)).fetchone():
-            raise AccountError('not_found', 'That worksheet is no longer available.', 404)
+            raise AccountError('not_found', 'That work is no longer here.', 404)
         if correctness not in ('correct', 'incorrect', 'ungraded'):
             raise ValueError('Invalid correctness')
         valid_subskill = conn.execute('SELECT id FROM catalog_subskills WHERE id=? AND active=1', (subskill_id,)).fetchone() if subskill_id else None
@@ -182,6 +186,21 @@ def _lessons_by_skill(conn, kid_id):
     return found
 
 
+def _noticed(conn, event):
+    """What to tell a parent about one wrong answer, in a sentence that was written for a parent: where the work went
+    off, or the known mix-up it matches. None when Sidekick has nothing plain to say. The other notes kept with an answer
+    are about how the match was made, and are never shown."""
+    row = conn.execute('SELECT grading_json FROM homework_problems WHERE id=?', (event['source_ref'],)).fetchone()
+    work = (decode(row['grading_json'], None) or {}).get('work') if row else None
+    slip = str((work or {}).get('slip') or '').strip()
+    if slip:
+        return slip
+    signature = decode(event['signature_json'], None)
+    if isinstance(signature, dict) and signature.get('status') in ('matched', 'possible_slip'):
+        return str(signature.get('explanation') or '').strip() or None
+    return None
+
+
 def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session, 'parent' if expected_session else None)
@@ -193,7 +212,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
         rows = conn.execute(f"""SELECT s.* FROM catalog_subskills s WHERE (s.active=1 AND ((s.subject='Math' AND s.grade IN ({','.join('?' for _ in math)}))
             OR (s.subject='Reading/ELA' AND s.grade IN ({','.join('?' for _ in ela)}))))
             OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework')
-            OR s.id IN (SELECT a.skill_id FROM practice_answers a JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.result!='not_learned')
+            OR s.id IN (SELECT a.skill_id FROM practice_answers a JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished')
             ORDER BY s.subject,s.skill_id,s.subskill_order""", (*math, *ela, kid_id, kid_id)).fetchall()
         skills = []
         plays = _strong_plays(conn, kid_id)
@@ -204,11 +223,10 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
             state = _homework_state(conn, kid_id, row['id'], plays.get(row['id'], []))
             evidence, pattern, missed_at = [], None, None
             for event in conn.execute("SELECT * FROM learning_evidence WHERE kid_id=? AND subskill_id=? AND source='homework' ORDER BY id DESC LIMIT 10", (kid_id, row['id'])):
-                signature = decode(event['signature_json'])
                 if missed_at is None and event['eligible'] and event['correctness'] == 'incorrect':
                     missed_at = event['created_at']
-                if not pattern and event['eligible'] and event['correctness'] == 'incorrect' and isinstance(signature, dict):
-                    pattern = signature.get('explanation') or signature.get('status')
+                if not pattern and event['eligible'] and event['correctness'] == 'incorrect':
+                    pattern = _noticed(conn, event)
                 evidence.append(dict(id=str(event['id']), problemId=event['source_ref'], question=event['question'], correctness=event['correctness'], eligible=bool(event['eligible']), createdAt=event['created_at']))
             sets = practiced.get(row['id'], [])
             # The newest miss came from a practice test: the parent is told about that one.
@@ -219,7 +237,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,
                                parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
                                practiceTests=sets[:10], practiceNoticed=noticed, lessons=lessons.get(row['id'], [])))
-        priority = {'needs_support': 0, 'on_track': 1, 'unassessed': 2}
+        priority = {'needs_support': 0, 'check_again': 1, 'new_to_them': 2, 'on_track': 3, 'unassessed': 4}
         skills.sort(key=lambda skill: priority[skill['status']])
         analytics = _homework_metrics(conn, kid_id)
     return dict(profile=profile.model_dump(), skills=skills, analytics=analytics)

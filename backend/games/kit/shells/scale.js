@@ -106,7 +106,7 @@
       if (!easy || i) return base(i, easy); var kind = cfg.like(cfg.read(first, 'a lesson')), o = { one: { extra: 2, total: 6, trap: 8 }, 'one-many': { boxes: 2, extra: 1, total: 7, trap: 4 }, both: { boxes: 2, rboxes: 1, extra: 1, total: 4, trap: 1 }, 'both-many': { boxes: 3, rboxes: 1, extra: 1, total: 7, trap: 2 } }[kind], tale = !!(spec.story || first.story), fill = kind === 'one' ? { boxes: 2, rboxes: 1, extra: 1, total: 4, trap: 1 } : { extra: 2, total: 6, trap: 8 };
       if (tale && kind === 'one') o = { extra: 1, total: 3, trap: 4 };
       if (first.show) o.show = first.show; if (first.ask && /^one/.test(kind) && LETTER !== '?') o.ask = kind === 'one' ? 'Some coins and ' + o.extra + ' more make ' + o.total + '. How many is some?' : 'Two full chests and 1 loose coin make 7. How many in one?';
-      var D0 = K.build('scale', { rounds: [o, fill, fill], hint: 'Take the same off both sides.', play: false, letter: spec.letter, story: tale, cakes: spec.cakes }, cfg).demo(0, true); D0.same = false; return D0;
+      var D0 = K.build('scale', { rounds: [o, fill, fill], example: o, hint: 'Take the same off both sides.', play: false, letter: spec.letter, story: tale, cakes: spec.cakes }, cfg).demo(0, true); D0.same = false; return D0;
     };
     return def;
   });

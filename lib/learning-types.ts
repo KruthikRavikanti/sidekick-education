@@ -1,9 +1,12 @@
-export type LearningStatus = "unassessed" | "on_track" | "needs_support";
+// check_again: one lone miss. new_to_them: the child said "I haven't learned this yet".
+export type LearningStatus = "unassessed" | "on_track" | "needs_support" | "check_again" | "new_to_them";
 export interface SkillPractice {
   testId: string;
   at: number;
   right: number;
   asked: number;
+  // How many of them the child said they haven't learned yet.
+  notLearned?: number;
 }
 export interface LearningSkill {
   id: string;
@@ -19,7 +22,7 @@ export interface LearningSkill {
   // Earlier work showed a gap and newer work or play has closed it.
   closedGap?: boolean;
   strongPlays?: number;
-  // Since the latest wrong answer: different days that showed the skill, and how many a gap needs to close.
+  // Since the work that marked a gap: different days that showed the skill, and how many a gap needs to close.
   shownDays?: number;
   shownDaysNeeded?: number;
   parentExplanation?: string;
@@ -42,7 +45,10 @@ export interface UploadRecord {
   pageCount?: number;
   pages?: number;
   problemCount?: number;
-  error?: string | { code: string; message: string } | null;
+  // Reading or checking is still going on, or Sidekick is about to try again by itself.
+  working?: boolean;
+  // Why it stopped and what to do. canRetry: reading the same file again could help.
+  error?: { code: string; message: string; canRetry?: boolean } | null;
   extraction?: import("./extraction").Extraction | null;
   // Whether each answer was right, in page order: null while the check is still running.
   answers?: ("correct" | "incorrect" | "ungraded" | null)[];
@@ -71,4 +77,7 @@ export interface UploadRecord {
     signature?: unknown;
   }[];
   createdAt?: number;
+  updatedAt?: number;
+  // The page's printed title, in the list, once it has been read.
+  title?: string | null;
 }

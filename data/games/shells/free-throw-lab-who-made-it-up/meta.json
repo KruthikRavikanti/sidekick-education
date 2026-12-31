@@ -2,8 +2,8 @@
   "subskillId": "7.SP.C.6-2",
   "title": "Free Throw Lab: Who Made It Up?",
   "emoji": "🕵️",
-  "premise": "The robots had to flip a coin 24 times. One was lazy and just typed a list. Catch the faker.",
-  "idea": "Each robot hands in 24 coin flips and one list is made up. The child marks the longest streak on every sheet and stamps the faker. Real flips have streaks of 5, 6 or 7; the made-up list never goes past 2, because its writer thought the other side was due.",
+  "premise": "Every robot wrote down how often it scored. One stayed home and made its number up. Catch the faker.",
+  "idea": "Every robot had the same chance and the same number of tries, and hands in how often it scored. The child first fills crates with the number to expect: chance times tries, 0.3 of 100 shots is 30. Then the child stamps the report that luck cannot explain. The honest ones are close to the prediction but never right on it. Expecting half, because it goes in or it does not, is the known slip.",
   "author": "Claude (shell)",
   "shell": "freethrow"
 }
