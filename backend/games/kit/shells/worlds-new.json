@@ -3209,6 +3209,148 @@
    }
   }
  },
+ "hamsterfm": {
+  "name": "Hamster FM",
+  "oneLine": "An old radio runs on hamsters: ten jazz hamsters hop ten stations up, and two hamster wheels turn it ten down.",
+  "actions": [
+   "slide",
+   "turn",
+   "tap-each"
+  ],
+  "models": [
+   "number-line",
+   "place-value",
+   "counters"
+  ],
+  "topics": [
+   "place-value",
+   "addition",
+   "subtraction",
+   "counting"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "home",
+   "music-stage"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "hamster",
+   "seal",
+   "bear"
+  ],
+  "things": [
+   "radio",
+   "needle",
+   "hamster wheel",
+   "bench",
+   "light tube",
+   "bowl of soup",
+   "loudspeaker"
+  ],
+  "shows": "Ten more or ten less is one whole ten along, and the ones digit stays the same.",
+  "bestFor": "10 more and 10 less than a two-digit number",
+  "notFor": "numbers over 99, adding or taking more than one ten",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "more": {
+    "does": "Pull the radio's needle ten stations up, then ten hamsters hop onto the seats in between.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line",
+     "counters"
+    ],
+    "topics": [
+     "place-value",
+     "addition",
+     "counting"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "line": {
+    "does": "Slide a bench of ten hamsters so the first one sits right after the start.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "counters"
+    ],
+    "topics": [
+     "counting",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "less": {
+    "does": "Turn a tens wheel and a ones wheel to the number that is 10 less.",
+    "keys": [
+     "kind",
+     "n",
+     "off"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "lamps": {
+    "does": "Put out ten lights of a number shown in tubes of ten and single lights.",
+    "keys": [
+     "kind",
+     "n"
+    ],
+    "actions": [
+     "tap-each",
+     "swipe"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "hattrick": {
   "name": "Hat Trick",
   "oneLine": "Barnaby the badger pulls chains of rabbits out of a row of hats, or makes a whole crowd vanish.",
@@ -3986,6 +4128,115 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "llamacup": {
+  "name": "Llama Spit Cup",
+  "oneLine": "Pocket llamas spit cherry pits, frogs wait with open mouths, and every frog is one mark on a line plot.",
+  "actions": [
+   "drag",
+   "stack",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "dot-plot",
+   "number-line",
+   "open-jumps"
+  ],
+  "topics": [
+   "data-graphs",
+   "fractions",
+   "equivalent-fractions",
+   "addition",
+   "subtraction"
+  ],
+  "numbers": [
+   "fractions",
+   "mixed-numbers"
+  ],
+  "places": [
+   "mountain",
+   "animals"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "pocket llama",
+   "frog",
+   "frog king",
+   "mole mayor"
+  ],
+  "things": [
+   "score card",
+   "cherry pit",
+   "line of eighths",
+   "line plot",
+   "number bubble"
+  ],
+  "shows": "Every X on a line plot is one real length, at its true distance from 0.",
+  "bestFor": "making line plots in eighths, and adding lengths from a plot",
+  "notFor": "other bottom numbers than 2, 4 and 8, totals over 3",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "plot": {
+    "does": "Drag one frog for each score card, such as 3/4 yard, onto a line marked in eighths.",
+    "keys": [
+     "kind",
+     "set",
+     "bare"
+    ],
+    "actions": [
+     "drag",
+     "stack"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "data-graphs",
+     "fractions",
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "relay": {
+    "does": "Read a line plot, add every length on it (or take some away), and pull the frog king to the total.",
+    "keys": [
+     "kind",
+     "set",
+     "back",
+     "marks"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "data-graphs",
+     "fractions",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
     ]
    }
   }

@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.C.5-1",
+  "title": "Hamster FM: Ten on Tour",
+  "emoji": "📻",
+  "premise": "The Ten Hamsters always travel as ten. Find the station that is 10 more!",
+  "idea": "DJ Seal sits on station 47 of an old radio, and ten jazz hamsters wait on top of it. The child pulls the needle to the station that is 10 more. Then the band hops in, one on every seat after the seal. A child who counts his seat as number one stops at 56: there are only nine seats, and the tenth hamster lands in his soup. The seats come in blocks of ten in two colors, so 57 is the same place in the next block. Once the ten sit on a long bench, and the child slides it to where the first one belongs.",
+  "author": "Claude (shell)",
+  "shell": "hamsterfm",
+  "mistake": "counts_the_start_too"
+}

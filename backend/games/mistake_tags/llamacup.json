@@ -1,0 +1,118 @@
+{
+ "4.MD.B.4-1": [
+  {
+   "id": "spaces_fractions_evenly",
+   "about": "Fractions sit at their true distance from 0",
+   "belief": "Puts 1/8, 1/4, 1/2 and 3/4 one step apart, as if the steps were equal",
+   "from": "skill map",
+   "game": "beetle-museum-tiny-beetles",
+   "seenIn": "drawing",
+   "comesFrom": "3.NF.A.2-2",
+   "comesFromWhy": "A fraction has to be a distance from 0 before it can be a mark on a line."
+  },
+  {
+   "id": "top_number_counts_the_marks",
+   "about": "On a line in eighths, 3/4 is at 6/8",
+   "belief": "Counts as many marks as the top number says: 3/4 goes on the third mark, at 3/8",
+   "from": "picked by hand",
+   "newWorld": "Llama Spit Cup",
+   "seenIn": "answer",
+   "comesFrom": "3.NF.A.3-1",
+   "comesFromWhy": "3/4 has to be the same amount as 6/8.",
+   "examples": [
+    {
+     "problem": "A line plot is marked in eighths of an inch. Above which mark does 3/4 inch go?",
+     "child": "3/8",
+     "answer": "6/8",
+     "check": ""
+    },
+    {
+     "problem": "A ruler is cut in eighths. How many eighths is 1/2 inch?",
+     "child": "1",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "The number line for the plot goes up by eighths. Where do you put the X for 1/4?",
+     "child": "at 1/8",
+     "answer": "2/8",
+     "check": ""
+    },
+    {
+     "problem": "The bugs are {3|4}, {1|2}, {3|4}, 1 and {1|8} inch long. Put a dot for each one.",
+     "child": "2 at {3|8}, 2 at {1|8}, 1 at 1",
+     "answer": "1 at {1|8}, 1 at {1|2}, 2 at {3|4}, 1 at 1",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "4.MD.B.4-2": [
+  {
+   "id": "reads_the_plot_wrong",
+   "about": "Longest minus shortest gives the difference",
+   "belief": "Adds the two lengths when the question asks for the difference",
+   "from": "skill map",
+   "game": "beetle-museum-the-measuring-bench",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.B.3-4",
+   "comesFromWhy": "How much longer has to mean taking away.",
+   "examples": [
+    {
+     "problem": "The longest bug is 7/8 inch and the shortest is 3/8 inch. What is the difference?",
+     "child": "10/8",
+     "answer": "4/8",
+     "check": ""
+    },
+    {
+     "problem": "On the line plot the longest ribbon is 3/4 foot and the shortest is 1/8 foot. How much longer is the longest one?",
+     "child": "7/8",
+     "answer": "5/8",
+     "check": ""
+    },
+    {
+     "problem": "One worm is 5/8 inch, another is 1/4 inch. How much shorter is the second worm?",
+     "child": "7/8 inch",
+     "answer": "3/8 inch",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_each_place_once",
+   "about": "Every X on the plot is one length",
+   "belief": "Adds each number on the line only once, however many X stand above it",
+   "from": "picked by hand",
+   "newWorld": "Llama Spit Cup",
+   "seenIn": "answer",
+   "comesFrom": "3.MD.B.4-2",
+   "comesFromWhy": "Each X has to stand for one thing that was measured.",
+   "examples": [
+    {
+     "problem": "Two bugs are 1/4 inch each. What is their total length?",
+     "child": "1/4",
+     "answer": "2/4",
+     "check": ""
+    },
+    {
+     "problem": "A line plot shows 3 ribbons at 1/4 yard and 2 ribbons at 1/2 yard. How long are they all together?",
+     "child": "3/4",
+     "answer": "1 3/4",
+     "check": ""
+    },
+    {
+     "problem": "The plot has 2 X's above 1/8 and 3 X's above 3/8. What is the total length?",
+     "child": "4/8",
+     "answer": "11/8",
+     "check": ""
+    },
+    {
+     "problem": "Line plot of worms in inches. 1/2: XX, 3/4: XXX. Find the sum of all the lengths.",
+     "child": "1 1/4",
+     "answer": "3 1/4",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

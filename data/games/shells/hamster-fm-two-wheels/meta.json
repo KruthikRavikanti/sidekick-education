@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.C.5-2",
+  "title": "Hamster FM: Two Wheels",
+  "emoji": "🐹",
+  "premise": "Two hamsters run this radio: one for the tens, one for the ones. Turn it to 10 less!",
+  "idea": "The station 62 is made by two hamster wheels, one for the tens and one for the ones, and lights over them show 6 tubes of ten and 2 single lights. The child turns the radio to 10 less. A child who takes one from both digits gets 51, the Snoring Channel, and the whole family falls asleep: that was a ten and a one, 11 less. In two rounds there are no wheels. The child puts out lights, and sees that one tube is ten already.",
+  "author": "Claude (shell)",
+  "shell": "hamsterfm",
+  "mistake": "takes_one_from_both_digits"
+}

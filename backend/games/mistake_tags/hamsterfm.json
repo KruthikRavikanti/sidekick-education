@@ -1,0 +1,138 @@
+{
+ "1.NBT.C.5-1": [
+  {
+   "id": "adds_one_for_ten",
+   "about": "Ten more changes the tens",
+   "belief": "Adds 1 and not 10, so 10 more than 47 is 48",
+   "from": "skill map, Eedi 18398",
+   "game": "hotel-elevator-ten-more-ten-less",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The 4 in 47 has to be 4 tens before one more ten can make it 57.",
+   "examples": [
+    {
+     "problem": "What is 10 more than 47?",
+     "child": "48",
+     "answer": "57",
+     "check": ""
+    },
+    {
+     "problem": "83 + 10 =",
+     "child": "84",
+     "answer": "93",
+     "check": "83 + 10 = 93"
+    },
+    {
+     "problem": "Ben has 25 stickers. He gets 10 more. How many stickers does he have now?",
+     "child": "26",
+     "answer": "35",
+     "check": "25 + 10 = 35"
+    }
+   ]
+  },
+  {
+   "id": "counts_the_start_too",
+   "about": "Counting on starts with the next number",
+   "belief": "Counts ten numbers and takes the start as the first one, so 10 more than 47 is 56",
+   "from": "picked by hand",
+   "newWorld": "Hamster FM",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.C.5-1",
+   "comesFromWhy": "Counting on says the next number for one more. The start is already there.",
+   "examples": [
+    {
+     "problem": "What is 10 more than 47?",
+     "child": "56",
+     "answer": "57",
+     "check": ""
+    },
+    {
+     "problem": "83 + 10 =",
+     "child": "92",
+     "answer": "93",
+     "check": "83 + 10 = 93"
+    },
+    {
+     "problem": "Ben has 25 stickers. He gets 10 more. How many stickers does he have now?",
+     "child": "34",
+     "answer": "35",
+     "check": "25 + 10 = 35"
+    },
+    {
+     "problem": "Which number is ten more than 60?",
+     "child": "69",
+     "answer": "70",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "1.NBT.C.5-2": [
+  {
+   "id": "takes_one_from_the_ones",
+   "about": "Ten less changes the tens",
+   "belief": "Takes 1 from the ones and not one ten, so 10 less than 62 is 61",
+   "from": "skill map, Eedi 18401",
+   "game": "honey-hive-ten-to-hum",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The 6 in 62 has to be 6 tens before one ten can go.",
+   "examples": [
+    {
+     "problem": "What is 10 less than 62?",
+     "child": "61",
+     "answer": "52",
+     "check": ""
+    },
+    {
+     "problem": "35 - 10 = ?",
+     "child": "34",
+     "answer": "25",
+     "check": "35 - 10 = 25"
+    },
+    {
+     "problem": "There are 48 ducks. 10 ducks leave. How many ducks are still there?",
+     "child": "47",
+     "answer": "38",
+     "check": "48 - 10 = 38"
+    }
+   ]
+  },
+  {
+   "id": "takes_one_from_both_digits",
+   "about": "Ten less leaves the ones alone",
+   "belief": "Makes both digits one smaller, so 10 less than 62 is 51",
+   "from": "picked by hand",
+   "newWorld": "Hamster FM",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The two digits are worth different things. One from the tens is ten, one from the ones is just one.",
+   "examples": [
+    {
+     "problem": "What is 10 less than 62?",
+     "child": "51",
+     "answer": "52",
+     "check": ""
+    },
+    {
+     "problem": "35 - 10 = ?",
+     "child": "24",
+     "answer": "25",
+     "check": "35 - 10 = 25"
+    },
+    {
+     "problem": "There are 48 ducks. 10 ducks leave. How many ducks are still there?",
+     "child": "37",
+     "answer": "38",
+     "check": "48 - 10 = 38"
+    },
+    {
+     "problem": "Write the number that is ten less than 79.",
+     "child": "68",
+     "answer": "69",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

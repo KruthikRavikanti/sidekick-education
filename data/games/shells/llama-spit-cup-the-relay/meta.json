@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.B.4-2",
+  "title": "Llama Spit Cup: The Relay",
+  "emoji": "🏆",
+  "premise": "The team spits a relay. Each llama stands where the last pit fell. The frog king wants to catch the very last pit.",
+  "idea": "A line plot shows how far every llama spits. Now they spit in a relay, each one from where the last pit fell, and the child pulls the frog king to the place where the last pit will come down. A child who counts every place on the plot only once parks him at 3/4 instead of 1, and the pits fly on over his head into the mayor's tea. In one round some llamas face the wrong way and spit it back, so lengths are taken away. Later the plot has plain X marks like in a book.",
+  "author": "Claude (shell)",
+  "shell": "llamacup",
+  "mistake": "counts_each_place_once"
+}

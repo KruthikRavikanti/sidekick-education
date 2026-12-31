@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.B.4-1",
+  "title": "Llama Spit Cup: Catch the Pit",
+  "emoji": "🍒",
+  "premise": "Pocket llamas spit cherry pits, and frogs love to catch them. Put one frog where each pit will land.",
+  "idea": "Each llama has a score card, such as 3/4 of a yard. The child drags one open-mouthed frog for every card onto a line marked in eighths, and frogs at the same place pile up into a real line plot. Then the llamas spit, and the pits land where they really land. A child who puts 3/4 on the third mark sees the pit fly on to 6/8 and bonk the mayor, a mole who was having tea. After a miss, halves and fourths lie over the same line.",
+  "author": "Claude (shell)",
+  "shell": "llamacup",
+  "mistake": "top_number_counts_the_marks"
+}
