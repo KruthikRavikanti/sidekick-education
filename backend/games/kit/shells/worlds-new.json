@@ -3308,7 +3308,7 @@
   ],
   "shows": "The start happens once and the change repeats. A pit drawn to scale shows if an answer is far too big.",
   "bestFor": "stories with rational numbers across zero, rough guesses for decimals under 1",
-  "notFor": "fractions with thirds, answers beyond 30 m, more than 6 repeats, estimating sums",
+  "notFor": "fractions with thirds, answers beyond 30 m, a start over 15 with many repeats, more than 6 repeats, estimating sums",
   "swap": {
    "numbers": true,
    "story": true,
@@ -7474,7 +7474,7 @@
   ],
   "shows": "Equal towers stay equal when both lose the same, and part of x is a few slabs out of the whole.",
   "bestFor": "x on both sides, and equations with a fraction or decimal at x",
-  "notFor": "brackets, no or endless solutions, answers that are not whole, over 20 meters",
+  "notFor": "brackets, no or endless solutions, answers that are not whole, tower numbers over 20, one whole floor over 30 meters",
   "swap": {
    "numbers": true,
    "story": false,
@@ -11715,7 +11715,7 @@
     ]
    },
    "canoes": {
-    "does": "Three canoes are partly full. Bring an umbrella to the cat beside each one that will tip.",
+    "does": "Three canoes (four in the last round, two or more tip) are partly full. Bring an umbrella to the cat beside each one that will tip.",
     "keys": [
      "canoes"
     ],

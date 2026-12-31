@@ -7,7 +7,7 @@
                                 up to 20. The answer and the slip must be whole numbers up to 14
      kind: 'floor', eq: '2/3x + 1 = 5'          part of a floor is as long as a known wall. Pull the wall to 4 m, slice it in 2 equal slabs, crane 3 of them up: 6 m. Then the
                                 new tenant moves in, who never takes off his stilts. The trap makes itself: only times 3 (12 m, he gets lost in there) or only ÷ 2 (2 m)
-                                eq: p/qx, 0.4x or 1.5x, then ± a number, = a number up to 24. The top of the fraction is 2 to 6, the bottom 2 to 10, the answer up to 20
+                                eq: p/qx, 0.4x or 1.5x, then ± a number, = a number up to 24. The top of the fraction is 2 to 6, the bottom 2 to 10, the answer up to 30
    Round keys: kind, eq; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), soups (six emoji: what is for dinner), rounds (3 to 6). */
 (function () {
@@ -44,7 +44,7 @@
   // the sum on its sign, with real fractions. sz: size
   var sign = function (parts, x, y, sz, c) { var w = parts.map(function (q, i) { return (i === parts.length - 1 && i > 1 ? 2.200 : 0) + (Array.isArray(q) ? Math.max(String(q[0]).length, String(q[1]).length) * sz * 0.500 + 1 : String(q).length * sz * 0.560); }), all = w.reduce(function (a, b) { return a + b; }, 0), at = x - all / 2, s = ''; parts.forEach(function (q, i) { s += Array.isArray(q) ? D.frac(at + w[i] / 2, y - sz * 0.330, q[0], q[1], sz * 0.660, c) : K.txt(at + w[i] / 2, y, q, sz, c, 'middle', ' xml:space="preserve"'); at += w[i]; }); return s; };
 
-  var one = function (t, no) { var m = /^(-?\d*)x(?: ([+-]) (\d+))?$/.exec(t), n = /^(\d+) - (\d*)x$/.exec(t); if (m) return [m[1] === '' ? 1 : m[1] === '-' ? -1 : +m[1], m[3] ? (m[2] === '-' ? -1 : 1) * +m[3] : 0]; if (n) return [-(n[2] || 1), +n[1]]; if (/^\d+$/.test(t)) return [0, +t]; no('cannot read "' + t + '"'); };
+  var one = function (t, no) { var m = /^(-?\d*)x(?: ([+-]) (\d+))?$/.exec(t), n = /^(\d+) - (\d*)x$/.exec(t); if (m) return [m[1] === '' ? 1 : m[1] === '-' ? -1 : +m[1], m[3] ? (m[2] === '-' ? -1 : 1) * +m[3] : 0]; if (n) return [-(n[2] || 1), +n[1]]; var z = /^(\d+) \+ (\d*)x$/.exec(t); if (z) return [+(z[2] || 1), +z[1]]; if (/^\d+$/.test(t)) return [0, +t]; no('cannot read "' + t + '"'); };
   var KIND = {
     // ------------------------------------------------------------------ one table on two roofs
     level: {
@@ -69,7 +69,7 @@
     floor: {
       read: function (o, no) {
         var m = /^(?:(\d+)\/(\d+)|(\d+\.\d))x(?: ([+-]) (\d+))? = (\d+)$/.exec(String(o.eq || '').replace(/−/g, '-')); if (!m) no('needs `eq`, like "2/3x + 1 = 5" or "0.4x − 2 = 4"'); var p = +m[1], q = +m[2], dec = m[3], g = function (a, b) { return b ? g(b, a % b) : a; }, k; if (dec) { p = Math.round(+dec * 10); q = 10; k = g(p, q); p /= k; q /= k; }
-        var b = m[5] ? (m[4] === '-' ? -1 : 1) * +m[5] : 0, t = +m[6], w = t - b, ans = w / p * q; if (!int(p, 2, 6) || !int(q, 2, 10) || p === q || g(p, q) > 1) no('needs a fraction in lowest terms with 2 to 6 on top'); if (!int(t, 2, 24) || !int(w, 2, 24) || !int(ans, 1, 20) || w % p) no('must give a known wall up to 24 m, whole slabs and an answer up to 20');
+        var b = m[5] ? (m[4] === '-' ? -1 : 1) * +m[5] : 0, t = +m[6], w = t - b, ans = w / p * q; if (!int(p, 2, 6) || !int(q, 2, 10) || p === q || g(p, q) > 1) no('needs a fraction in lowest terms with 2 to 6 on top'); if (!int(t, 2, 24) || !int(w, 2, 24) || !int(ans, 1, 30) || w % p) no('must give a known wall up to 24 m, whole slabs and an answer up to 30');
         return { p: p, q: q, dec: dec || '', b: b, t: t, w: w, ans: ans, part: [dec ? dec : [p, q], 'x'], rest: (b ? (b < 0 ? '− ' : '+ ') + abs(b) + ' ' : '') + '= ' + t, name: dec ? dec + 'x' : '{' + p + '/' + q + '}x', sort: dec ? 'decimal' : b ? 'part' : 'bare' };
       },
       data: function (r) { return { w: r.t, k: 1, n: 0 }; }, action: 'Let him in',

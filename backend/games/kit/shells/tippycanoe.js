@@ -2,9 +2,10 @@
    A canoe tips over as soon as it is MORE than half full, no matter how many seats it has. Two jobs:
      seats: 12                        seat just enough otters to tip it, not one more: 7 of 12. Exactly half only wobbles.
                                       trap: 6, one more than 5, for a child who thinks half is always 5 (all the seats when there are fewer than 6)
-     canoes: [[5, 12], [4, 7], [7, 16]]   three canoes with otters in them already. Give an umbrella to the cat beside every canoe that will tip.
+     canoes: [[5, 12], [4, 7], [7, 16]]   three or four canoes with otters in them already. Give an umbrella to the cat beside every canoe that will tip.
                                       trap: an umbrella wherever there are more than 5 otters (made by itself)
-   Limits: seats 3 to 18, not 10 or 11 (there the slip would be right). canoes: three pairs [otters, seats], seats 3 to 16; at least one tips.
+   Limits: seats 3 to 18, not 10 or 11 (there the slip would be right). canoes: three or four pairs [otters, seats], seats 3 to 16; at least one tips.
+   In the last round it must be four canoes and two or more that tip, or luck wins it.
    Round keys: one of the two above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), charms (six emoji for the bow), rounds (3 to 6). */
 (function () {
@@ -110,7 +111,7 @@
     },
     /* -------------------------------------------------------------- which ones will tip? */
     watch: {
-      read: function (o, no) { var q = o.canoes, a = [], t = []; if (!Array.isArray(q) || q.length !== 3) no('needs `canoes`: three pairs [otters, seats]'); q.forEach(function (v, i) { if (!int(v[1], 3, 16) || !int(v[0], 1, v[1])) no('has a canoe that is not [otters, seats], seats 3 to 16'); if (v[0] * 2 > v[1]) a.push(i); if (v[0] > 5) t.push(i); }); if (!a.length || !t.length || a.join() === t.join()) no('needs a canoe that tips, and one with more than 5 otters that does not'); return { kind: 'watch', q: q, ans: a, trap: t }; },
+      read: function (o, no, last) { var q = o.canoes, a = [], t = []; if (!Array.isArray(q) || q.length < 3 || q.length > 4) no('needs `canoes`: three or four pairs [otters, seats]'); q.forEach(function (v, i) { if (!int(v[1], 3, 16) || !int(v[0], 1, v[1])) no('has a canoe that is not [otters, seats], seats 3 to 16'); if (v[0] * 2 > v[1]) a.push(i); if (v[0] > 5) t.push(i); }); if (!a.length || !t.length || a.join() === t.join()) no('needs a canoe that tips, and one with more than 5 otters that does not'); if (last && (q.length < 4 || a.length < 2)) no('needs four canoes here, and two or three of them tip, or luck wins it'); return { kind: 'watch', q: q, ans: a, trap: t }; },
       data: function () { return { up: [] }; },
       say: function () { return 'A canoe tips when it is MORE than half full. Cats need umbrellas!'; },
       ask: function () { return 'Which canoes will tip? Give those cats an umbrella!'; },
@@ -121,18 +122,18 @@
       lesson: function (r) { var v = r.q[r.ans[0]], z = r.q[r.trap[0]]; return ['Half of ' + v[1] + ' seats is ' + half(v[1]) + '. ' + v[0] + ' otters are more, so it tips.', { at: 1, say: 'Half of ' + z[1] + ' is ' + half(z[1]) + '. ' + z[0] + (z[0] * 2 === z[1] ? ' is exactly half. It stays up.' : z[0] * 2 > z[1] ? ' is more. It tips too.' : ' is less. It stays up.') }]; },
       steps: function (r, slip) { return (slip ? r.trap : r.ans).map(function (i) { return { tap: 'u' + i }; }); },
       check: function (r, d) { return d.up.slice().sort().join() === r.ans.join(); }, trap: function (r, d) { return d.up.slice().sort().join() === r.trap.join(); }, ready: function (r, d) { return d.up.length > 0; },
-      tell: function (r, d) { if (JOBS.watch.trap(r, d)) return null; var i = [0, 1, 2].filter(function (j) { return (d.up.indexOf(j) >= 0) !== (r.ans.indexOf(j) >= 0); })[0], v = r.q[i]; return v ? 'Look at ' + fr(v) + '. Half of ' + v[1] + ' is ' + half(v[1]) + ', and there are ' + v[0] + ' otters.' : null; },
+      tell: function (r, d) { if (JOBS.watch.trap(r, d)) return null; var i = r.q.map(function (v, j) { return j; }).filter(function (j) { return (d.up.indexOf(j) >= 0) !== (r.ans.indexOf(j) >= 0); })[0], v = r.q[i]; return v ? 'Look at ' + fr(v) + '. Half of ' + v[1] + ' is ' + half(v[1]) + ', and there are ' + v[0] + ' otters.' : null; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, L = 53, x0 = 19, Y = [44, 68, 92], h = 7, go = false, i;
+        var r = X.r, d = X.d, st = X.stage, L = 53, x0 = 19, many = r.q.length > 3, Y = many ? [40.5, 59, 77.5, 96] : [44, 68, 92], h = 7, go = false, i;
         var flip = function (i) { var k = d.up.indexOf(i); if (k < 0) { d.up.push(i); sound('pop'); fx.boom(st, 'star', 87, Y[i] - 8, { n: 8 }); } else { d.up.splice(k, 1); sound('tick'); } d.moved = d.up.length > 0; go = false; };
-        for (i = 0; i < 3; i++) (function (i) { K.hot(X, 'u' + i, 87.5, Y[i] - 4, 22, 21, 'The cat beside canoe ' + (i + 1), function () { flip(i); }); })(i);
+        for (i = 0; i < Y.length; i++) (function (i) { K.hot(X, 'u' + i, 87.5, Y[i] - 4, 22, many ? 18 : 21, 'The cat beside canoe ' + (i + 1), function () { flip(i); }); })(i);
         var dn = null, slid = false, um = X.g(st.sprite({ id: 'umbrella', html: '<svg viewBox="-8 -9 16 17" style="width:100%;height:100%;overflow:visible">' + brolly(0, 0, 1) + '</svg>', w: 16, h: 17, x: 87.5, y: 112, z: 14, drag: true, kind: 'umbrella', label: 'An umbrella', tap: function () { if (st.picked) st._pick(null); if (!slid && !X.won()) X.say('Carry it to a cat, or tap the cat!'); } })); um.el.addEventListener('pointerdown', function (e) { dn = [e.clientX, e.clientY]; slid = false; }); um.el.addEventListener('pointermove', function (e) { if (dn && Math.abs(e.clientX - dn[0]) + Math.abs(e.clientY - dn[1]) > 7) slid = true; });
-        for (i = 0; i < 3; i++) (function (i) { st.zone({ id: 'c' + i, x: 76, y: Y[i] - 15, w: 24, h: 21, look: 'ghost', layout: 'free', showLabel: false, z: 4, label: 'Cat ' + (i + 1), accepts: 'umbrella', onDrop: function (s) { s.home(); if (!X.won() && X.started() && d.up.indexOf(i) < 0) flip(i); X.draw(); } }); })(i);
+        for (i = 0; i < Y.length; i++) (function (i) { st.zone({ id: 'c' + i, x: 76, y: Y[i] - (many ? 13 : 15), w: 24, h: many ? 18 : 21, look: 'ghost', layout: 'free', showLabel: false, z: 4, label: 'Cat ' + (i + 1), accepts: 'umbrella', onDrop: function (s) { s.home(); if (!X.won() && X.started() && d.up.indexOf(i) < 0) flip(i); X.draw(); } }); })(i);
         return {
           draw: function () {
             var s = P.water(0, 30, 100, 95, '#2ba7c4'), calm = fx.calm, done = X.won(), out = go || done, show = X.demo || X.help || out;
             r.q.forEach(function (v, i) {
-              var k = v[0], n = v[1], w = L / n, y = Y[i], size = Math.min(0.92, w / 8), tip = k * 2 > n, um1 = d.up.indexOf(i) >= 0, j, wet = out && tip && !um1, pc = PAINT[(i * 2 + 1) % 5];
+              var k = v[0], n = v[1], w = L / n, y = Y[i], size = Math.min(many ? 0.84 : 0.92, w / 8), tip = k * 2 > n, um1 = d.up.indexOf(i) >= 0, j, wet = out && tip && !um1, pc = PAINT[(i * 2 + 1) % 5];
               s += D.rect(0.8, y - 13.500, 10.5, 15, '#ffffff', 2, 'stroke="#ffb347" stroke-width=".600"') + D.frac(6.05, y - 6.700, k, n, 5, INK);
               if (out && tip) { s += '<g ' + (calm ? '' : 'class="k-bob"') + '><g transform="rotate(180 ' + (x0 + L / 2) + ' ' + (y - 3) + ')">' + canoe(x0 + 6, y - 3, L - 12, h * 0.9, n, { paint: pc }) + '</g></g>'; for (j = 0; j < k; j++) s += otter(x0 + 2 + (j + 0.5) * (L - 4) / k, y + 5 + (j % 2) * 1.500, Math.min(0.8, 50 / k / 9), 'yay', { cap: CAPS[j % 6], arms: true }); s += drops(82, y - 8, 5, 6); }
               else { for (j = 0; j < n; j++) s += j < k ? otter(x0 + (j + 0.5) * w, y + 1.600, size, out ? 'bored' : 'happy', { cap: CAPS[j % 6] }) : D.circ(x0 + (j + 0.5) * w, y - size * 4.600, size * 2.700, 'rgba(255,255,255,.250)', 'stroke="#ffffff" stroke-width=".350" stroke-dasharray="1 .900"'); s += canoe(x0, y, L, h, n, { paint: pc, mark: show ? 9.500 : 0 }); }
@@ -143,7 +144,7 @@
             if (!out) s += K.txt(42, 113.500, 'Bring umbrellas', 4.800, '#ffffff') + D.arrow(62, 112, 76, 112, '#ffffff', 1);
             V.set(s + parade(X));
           },
-          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [90, 114] : null; var i; for (i = 0; i < 3; i++) if ((d.up.indexOf(i) >= 0) !== (r.ans.indexOf(i) >= 0)) return [90, Y[i] + 1]; return null; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 1 && !d.moved ? [90, 114] : null; var i; for (i = 0; i < Y.length; i++) if ((d.up.indexOf(i) >= 0) !== (r.ans.indexOf(i) >= 0)) return [90, Y[i] + 1]; return null; },
           miss: function () { var wet = r.ans.filter(function (i) { return d.up.indexOf(i) < 0; }); go = true; r.ans.forEach(function (i) { fx.boom(st, 'splash', 44, Y[i], { n: 26, size: 1.1 }); }); X.say(wet.length ? 'Eek! ' + (wet.length === 1 ? 'A cat' : wet.length + ' cats') + ' got soaked.' : 'An umbrella in the sunshine? Silly cat.'); soon(X, 6000, function () { go = false; }); },
           win: function () { if (st.sprites.umbrella) st.sprites.umbrella.hide(); r.ans.forEach(function (i, k) { X.sk.after(60 + k * 260, function () { fx.boom(st, 'splash', 44, Y[i], { n: 40, size: 1.4 }); }); }); X.say('Splash! And every cat is dry.'); if (X.index === X.total - 1) X.sk.after(900, function () { fx.finale(X, ['#ffd23f', '#ff5d73', '#ffffff']); }); }
         };
@@ -155,7 +156,7 @@
     var J = function (G) { return JOBS[G.r.kind]; }, via = function (k) { return function (G) { var v = J(G)[k]; return typeof v === 'function' ? v(G.r) : v; }; };
     return K.build('tippycanoe', spec, {
       picks: ['🦆', '🐸', '🐢', '⭐', '🍓', '🎈'], pickKey: 'charms', pickLabel: 'This rides on the bow', lines: ['Who rides on the bow?', 'Rock the boat 3 times!'], intro: 'Pick who rides on the bow. Then rock the boat!', host: '🦦', hostLabel: 'Captain Otto', emoji: '🛶', done: 'What a wet day!', last: 'Last canoe. You can do it!', askSize: 4.3, cheerAt: [50, 48],
-      read: function (o, name) { return JOBS[o.canoes ? 'watch' : 'tip'].read(o, function (m) { fail('tippycanoe', name + ' ' + m); }); },
+      read: function (o, name) { return JOBS[o.canoes ? 'watch' : 'tip'].read(o, function (m) { fail('tippycanoe', name + ' ' + m); }, /last/.test(name)); },
       data: function (G) { return J(G).data(G.r); }, say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), how: via('how'), lesson: via('lesson'),
       tell: function (G, d) { return J(G).tell(G.r, d); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.kind].check(r, d); }, trap: function (r, d) { return JOBS[r.kind].trap(r, d); }, ready: function (r, d) { return JOBS[r.kind].ready(r, d); },

@@ -8,7 +8,7 @@
      job: 'ladder', d: 14.7, h: 0.3, slip: -49    rungs of -0.3 m down to -14.7 m. A slip with a minus sign grows a ladder up into the sky.
      job: 'part', d: 19.8, h: 0.3, slip: 59.4     fill 0.3 of the pit with foam: how many meters of it?
                                             The slip in all three: times must make more and divided by must make less, always. So 9.6 ÷ 0.4 is about 4.
-   s, c, all / t and the answers go in steps of 0.5. mats and ladder: d / h a whole number from 12 to 60. part: d × h from 3 to 24. The traps make themselves.
+   s, c, all / t and the answers go in steps of 0.5. The whole picture of a fall, with the slip, is at most 90 m tall. mats and ladder: d / h a whole number from 12 to 60. part: d × h from 3 to 24. The traps make themselves.
    Round keys: job, s, c, t, all, d, h, slip; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), mugs (six emoji), rounds (3 to 6). */
 (function () {
@@ -65,7 +65,7 @@
   }; }
   var JOB = {
     fall: mix(DROP, {
-      read: function (o, no) { var s = o.s, c = o.c, t = o.t; if (!half(s) || !half(c) || !c || !s || !whole(t, 2, 6)) no('needs `s` and `c` in steps of 0.5 (not 0) and `t` from 2 to 6'); var ans = s + c * t, trap = (s + c) * t; if (trap === ans || !half(trap)) no('has a slip that is the answer'); return { s: s, c: c, t: t, ans: ans, trap: trap, up: c > 0, stops: [0, 1, 2, 3, 4, 5, 6].slice(0, t + 1).map(function (k) { return s + c * k; }), sort: c > 0 ? 'lift' : 'fall' }; },
+      read: function (o, no) { var s = o.s, c = o.c, t = o.t; if (!half(s) || !half(c) || !c || !s || !whole(t, 2, 6)) no('needs `s` and `c` in steps of 0.5 (not 0) and `t` from 2 to 6'); var ans = s + c * t, trap = (s + c) * t; if (trap === ans || !half(trap)) no('has a slip that is the answer'); if (Math.max(s, ans, trap, 0) - Math.min(s, ans, trap, 0) > 90) no('is too tall to see: the slip ends at ' + trap + '. Start closer to 0, or fewer times'); return { s: s, c: c, t: t, ans: ans, trap: trap, up: c > 0, stops: [0, 1, 2, 3, 4, 5, 6].slice(0, t + 1).map(function (k) { return s + c * k; }), sort: c > 0 ? 'lift' : 'fall' }; },
       ask: function (r) { return r.up ? 'From ' + N(r.s) + '\u00a0m, a crane lifts Dennis ' + N(r.c) + '\u00a0m, ' + r.t + ' times. Where is he now?' : 'Dennis starts at ' + N(r.s) + '\u00a0m and falls ' + N(-r.c) + '\u00a0m, ' + r.t + ' times. Where does he land?'; },
       win: function (r) { return N(r.s) + (r.up ? ' + ' : ' − ') + r.t + ' × ' + N(Math.abs(r.c)) + ' = ' + N(r.ans) + '. Dennis is fine.'; },
       why: function (r) { return 'You took ' + N(r.s) + ' along every time. He starts there only once! Only the ' + (r.up ? 'lift' : 'fall') + ' repeats.'; },

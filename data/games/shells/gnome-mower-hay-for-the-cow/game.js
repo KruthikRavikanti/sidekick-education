@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   title: "Gnome Mower: Hay for the Cow",
   emoji: "🐄",
   premise: "Mow the patch before the fog comes. How many hay boxes does the cow get, and out of how many?",
-  outro: "Tops tell how much is mowed, bottoms tell how many parts the whole lawn has. {3/4} by {1/2} covers {3/8}.",
+  outro: "Tops tell how much is mowed. Bottoms tell how many parts the lawn has. {3/4} by {1/2} covers {3/8}.",
   hint: "Rows meet columns. How many across, and how many down?",
   tag: "gives_the_uncovered_part",
   rounds: [
