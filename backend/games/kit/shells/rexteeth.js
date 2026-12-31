@@ -70,7 +70,7 @@
       say: function (G) { return G.r.job === 'order' ? 'Pull up boxes until all the popcorn fits.' : 'Pick a box and dab it on the bites it fits.'; },
       ask: function (G) { var r = G.r; return r.job === 'order' ? r.rows + ' rows of ' + r.per + ' kernels. ' + (r.given ? 'How many do the big teeth pop?' : 'Order boxes for both sets of teeth!') : r.given ? 'Which box holds one big square bite?' : 'A cob of ' + r.w + ' by ' + r.h + '. Give every bite a box!'; },
       action: 'Chomp!',
-      win: function (G) { var r = G.r; if (r.job === 'order') return r.big + ' + ' + r.small + ' = ' + comma(r.big + r.small) + '. So ' + r.rows + ' × ' + r.per + ' = ' + comma(r.big + r.small) + '.'; var q = r.z.map(function (p, i) { return r.n[i] * p.v; }); return q.join(' + ') + ' = ' + comma(r.w * r.h) + '. So ' + r.w + ' × ' + r.h + ' = ' + comma(r.w * r.h) + '.'; },
+      win: function (G) { var r = G.r; if (r.job === 'order') return comma(r.big) + ' + ' + r.small + ' = ' + comma(r.big + r.small) + '. So ' + r.rows + ' × ' + r.per + ' = ' + comma(r.big + r.small) + '.'; var q = r.z.map(function (p, i) { return r.n[i] * p.v; }); return q.map(comma).join(' + ') + ' = ' + comma(r.w * r.h) + '. So ' + r.w + ' × ' + r.h + ' = ' + comma(r.w * r.h) + '.'; },
       why: function (G) { var r = G.r; return r.job === 'order' ? 'The ' + tens(r.rows) + ' in ' + r.rows + ' means ' + tens(r.rows) * 10 + ' rows, not ' + tens(r.rows) + (tens(r.rows) === 1 ? ' row.' : ' rows.') : 'One big bite is 10 rows of 10. That is 100 kernels, not 10.'; },
       tell: function (G, d) {
         var r = G.r; if (this.trap(r, d)) return null;

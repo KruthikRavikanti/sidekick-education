@@ -165,7 +165,7 @@
 
   // ================================================================== a towel for the real one
   function towel(X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 90, 3), L = r.list, n = L.length - 1, X0 = 12, Y = 92, out = false, wide = function (i) { return 22 + 50 * i / n; }, cam = null, busy = false;
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 90, 3), L = r.list, n = L.length - 1, X0 = 12, Y = 92, out = false, wide = function (i) { return 22 + 50 * i / n; }, cam = null, busy = false, lay0 = 0;
     var goal = function () { var v = long(L[d.i]); if (!(out || X.won())) return wide(d.i) / v; return 70 / Math.max(v, Math.sqrt(r.th.len[0] * r.th.len[1])); };
     var run = function () { var z = goal(); if (cam == null || fx.calm) { cam = z; return; } if (busy) return; busy = true; window.requestAnimationFrame(function go() { if (!st.el.isConnected) { busy = false; return; } var z = goal(), k = Math.log(z / cam); if (Math.abs(k) < 0.004) { cam = z; busy = false; } else { cam *= Math.exp(k * 0.220); window.requestAnimationFrame(go); } paint(); }); };
     var tidy = function () { if (out) { out = false; X.say(X.askFor()); } }, put = function (i) { tidy(); if (i === d.i) return; sound(i > d.i ? 'tick' : 'pop'); d.i = i; d.moved = true; };
@@ -189,9 +189,10 @@
         for (i = 0; i < stripes; i += 2) s += D.poly([[X0 + tw * i / stripes, Y - 4], [X0 + tw * (i + 1) / stripes, Y - 4], [X0 + 2 + tw * (i + 1) / stripes, Y + 4], [X0 + 2 + tw * i / stripes, Y + 4]], '#ff7f9c');
         if (!show) s += D.rect(xr - 1, Y - 5.500, 4.600, 11, '#ff7f9c', 2.300, 'stroke="#c2476a" stroke-width=".6"') + D.oval(xr + 1.300, Y - 3.800, 1.500, 1.100, '#ffd9e2') + (d.moved ? '' : D.path('M' + (xr + 6) + ' ' + (Y - 3) + 'l3 3 -3 3' + (r.poster ? 'M' + (xr - 4) + ' ' + (Y - 3) + 'l-3 3 3 3' : ''), 'none', 'stroke="#ffffff" stroke-width="1.500" class="k-glow"'));
       }
-      if (show) {
+      if (!show) lay0 = 0;
+      if (show) { // the zoom paints many times: the fall goes on where it was
         var gw = real * u, gx = small ? 15 : gw > tw ? X0 : X0 + (tw - gw) / 2;
-        s += guest(r.towel, gx, Y + (small ? 4 : 1.500), gw, X.won() ? 'class="k-bob"' : 'class="k-fall"');
+        if (!lay0) lay0 = Date.now(); s += guest(r.towel, gx, Y + (small ? 4 : 1.500), gw, 'class="' + (X.won() ? 'k-bob' : 'k-fall') + '" style="animation-delay:-' + (Date.now() - lay0) / 1000 + 's"');
         if (small) { var hat = { couch: [0.5, 0.38], bed: [0.03, 0.38], car: [0.52, 0.39], bus: [0.5, 0.3], bathtub: [0.36, 0.47], guitar: [0.17, 0.28] }[r.towel] || [0.45, 0.13], hw = Math.max(3, tw), hy = Y + 4 - gw * hat[1], hx = gx + gw * hat[0]; s += '<g class="k-shake">' + D.rect(hx - hw / 2, hy - 1.200, hw, 2, '#ffffff', 0.500, 'stroke="#d85a78" stroke-width=".5"') + D.rect(hx - hw / 4, hy - 1.200, hw / 4, 2, '#ff7f9c') + '</g>' + D.path('M' + f2(hx + 3) + ' ' + f2(hy - 6) + 'l-1.500 3.500', 'none', 'stroke="' + INK + '" stroke-width=".6"') + D.text(hx + 6, hy - 7.500, 'my towel?', 4.600, '#c2372a', 'middle', '#fffaf0'); }
         if (v > r.hi) { s += D.text(Math.min(80, gx + gw + 12), Y - 12, 'Hello?', 5.500, '#c2372a', 'middle', '#fffaf0') + D.text(Math.min(88, gx + gw + 22), Y - 19, '...lo?', 4.200, '#c2372a', 'middle', '#fffaf0') + D.text(Math.min(92, gx + gw + 30), Y - 25, '...lo?', 3.200, '#c2372a', 'middle', '#fffaf0'); }
         if (X.won()) s += D.pic(X.pick(), Math.min(94, gx + gw + 5), Y - 5, 8, 'class="k-pop"');

@@ -70,6 +70,8 @@
   var lane = function (parts, u, w, top) { var x = 0, s = ''; parts.forEach(function (q) { s += '<g transform="translate(' + (x * u).toFixed(2) + ' 0)">' + noodle(q[0], u, w, q[1], top) + '</g>'; x += q[0]; }); return s; };
 
   var SHORT = { feet: 'ft', inches: 'in', yards: 'yd', meters: 'm', centimeters: 'cm' };
+  // a pull counts like a tap: who reads "Stretch the dough" pulls first
+  function pull(sp) { var from = null, seen = 0, el = sp && sp.el; if (!el) return; el.addEventListener('click', function () { seen = Date.now(); }); el.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; }); el.addEventListener('pointerup', function (e) { var far = from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 20, t = Date.now(); from = null; if (far) setTimeout(function () { if (seen < t && el.isConnected) el.click(); }, 30); }); }
   var MODES = {
     // ---------------------------------------------------------------- the bamboo mat, up to 20
     mat: {
@@ -219,7 +221,7 @@
     PLACE = { bar: 1, loft: 1, street: 1 }[spec.place] ? spec.place : 'bar';
     var by = function (k) { return function (G, slip) { var v = MODES[G.r.kind][k]; return typeof v === 'function' ? v(G, slip) : v; }; };
     return K.build('noodlebar', spec, {
-      picks: ['🍤', '🍥', '🥟', '🍄', '🌽', '🥚'], pickKey: 'toppings', pickLabel: 'Top your noodles with this', lines: ['Pick a topping for your bar!', 'Stretch the dough! Tap it 3 times!'], intro: 'Pick a topping. Then stretch the dough!',
+      picks: ['🍤', '🍥', '🥟', '🍄', '🌽', '🥚'], pickKey: 'toppings', pickLabel: 'Top your noodles with this', lines: ['Pick a topping for your bar!', 'Stretch the dough! 3 times!'], intro: 'Pick a topping. Then stretch the dough!',
       host: '🐙', hostLabel: 'Chef Octo', emoji: '🍜', done: 'The bar is full!', last: 'Last order. You can do it!', askSize: 4.2, cheerAt: [50, 30], height: 120,
       like: function (r) { return r.kind + r.lay; },
       read: function (o, name) {
@@ -234,7 +236,7 @@
       check: function (r, d) { return !!d.lay && d.n === r.ans; }, trap: function (r, d) { return !!d.lay && d.n === r.trap; }, ready: function (r, d) { return !!d.lay && d.n > 0; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 84, 3, true), dough = 0, h, draw, face = function (k) { return '<svg viewBox="0 0 60 26" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + D.oval(30, 22, 12 + k * 7, 2.4, 'rgba(40,10,10,.25)') + (k < 3 ? D.oval(30, 13, 11 + k * 7, 9 - k * 2.2, '#ffe2a6', 'stroke="#c98a3c" stroke-width=".8"') + D.oval(26 - k * 3, 10 + k * 0.6, 4 + k * 2, 1.8, '#ffffff', 'opacity=".7"') + P.face(30, 12, 1.2, ['happy', 'wow', 'wow'][k]) : '') + '</svg>'; };
-        X.play({ html: face(0), w: 60, h: 26, x: 50, y: 87, label: 'The dough', onTap: function (n, sp) { dough = n; sp.set({ html: face(Math.min(2, n)), w: 60, h: 26 }); fx.boom(st, 'dust', 50, 94, { n: 14 }); sound('chop'); } });
+        pull(X.play({ html: face(0), w: 60, h: 26, x: 50, y: 87, label: 'The dough', onTap: function (n, sp) { dough = n; sp.set({ html: face(Math.min(2, n)), w: 60, h: 26 }); fx.boom(st, 'dust', 50, 94, { n: 14 }); sound('chop'); } }));
         h = MODES[X.r.kind].scene(X); draw = h.draw; fx.weather(st, 'dust', { rate: 0.35, z: 2 });
         h.draw = function () { if (X.started()) V.set(draw()); else V.set(D.oval(50, 78, 34, 3, 'rgba(40,10,10,.2)') + chef(50, 78, 2.2, X.step() ? 'wow' : 'happy') + (X.step() ? '' : D.pic('🍜', 20, 72, 15, 'class="k-bob"') + D.pic('🥢', 82, 70, 15, 'class="k-bob"'))); h.fit(); };
         var win = h.win; h.win = function () { ['inc', 'dec', 'undo', 'ten', 'one'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); win(); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#ffd166', '#ff8f5a', '#8fd16a', '#ffffff']); }); };

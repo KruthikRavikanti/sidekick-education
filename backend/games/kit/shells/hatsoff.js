@@ -130,7 +130,7 @@
 
   // ================================================================ the rounds
   var carry1 = function (r) { for (var i = 0; i < r.w; i++) if (r.A[i] + r.B[i] > 9) return i; return -1; }, lender = function (r) { var l = plan(r).filter(function (e) { return e.t === 'open'; }); return l; };
-  var presses = function (i, n) { var o = []; for (; n > 4; n -= 5) o.push({ tap: 'f' + i }); for (; n > 0; n -= 1) o.push({ tap: 'd' + i }); return o; }, taps = function (n) { return Math.floor(n / 5) + n % 5; };   // one step for each press, because the button moves up with the door
+  var presses = function (i, n, demo) { var o = []; if (!demo) return n ? [{ tap: 'd' + i, times: n }] : o; for (; n > 4; n -= 5) o.push({ tap: 'f' + i }); for (; n > 0; n -= 1) o.push({ tap: 'd' + i }); return o; }, taps = function (n) { return Math.floor(n / 5) + n % 5; };   // one step for each press, because the button moves up with the door. Five at once only in the lesson: a finger's tap is always one step
   var KIND = {
     plus: { say: 'Push each door up. One hat needs one step.', action: 'Rain hats!',
       ask: function (r) { return r.done ? 'The goat set the doors for ' + com(r.a) + ' + ' + com(r.b) + '. Check every door!' : 'The wind drops ' + com(r.a) + ' hats, then ' + com(r.b) + '. How high is each door?'; },
@@ -166,7 +166,7 @@
       },
       data: function (G) { return { n: G.r.A.map(function (v, i) { return G.r.done && !G.demo ? G.r.S[i] || 0 : 0; }) }; }, like: function (r) { return r.kind; },
       say: on('say'), ask: on('ask'), action: on('action'), win: on('win'), why: on('why'), how: on('how'), lesson: on('lesson'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); },
-      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i, k; if (r.done && !G.demo) { for (i = 0; i < r.w; i++) for (k = ((l[i] || 0) - (r.S[i] || 0) + 10) % 10; k > 0; k--) out.push({ tap: 'd' + i }); if (!out.length) for (k = 0; k < 10; k++) out.push({ tap: 'd0' }); return out; } if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i])); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i])); return out; },
+      steps: function (G, bad) { var r = G.r, l = bad ? r.T : r.D, out = [], i, k; if (r.done && !G.demo) { for (i = 0; i < r.w; i++) { k = ((l[i] || 0) - (r.S[i] || 0) + 10) % 10; if (k) out.push({ tap: 'd' + i, times: k }); } if (!out.length) out.push({ tap: 'd0', times: 10 }); return out; } if (r.kind === 'lend') for (i = r.w - 1; i > 0; i--) out = out.concat(presses(i, l[i], G.demo)); else for (i = 0; i < r.w; i++) out = out.concat(presses(i, l[i], G.demo)); return out; },
       check: function (r, d) { return same(r, d.n, r.D) && (r.done !== 'right' || !!(d.moved || d.went)); }, trap: function (r, d) { return same(r, d.n, r.T); }, ready: function (r, d) { return d.moved || !!r.done; },
       scene: function (X) { if (X.r.done === 'right' && !X.demo) { var D0 = X.d, see = function (e) { if (!X.stage.el.isConnected) { document.removeEventListener('click', see, true); return; } if (e.target.closest && e.target.closest('.sk-check')) D0.went = true; }; document.addEventListener('click', see, true); } if ((X.r.done) && !X.demo) X.sk.after(80, function () { if (X.started() && !X.won()) X.stage.changed(); });
         var n = 0, E = play(X);

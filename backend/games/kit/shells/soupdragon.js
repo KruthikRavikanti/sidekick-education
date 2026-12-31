@@ -181,9 +181,9 @@
     var step = Math.min(11, 70 / r.w), jugs = times(r.w, function (i) { return X.g(st.sprite({ id: 'jug' + (i + 1), html: '', w: 10, h: 14, x: 4 + step * (i + 0.5), y: 36.500, z: 12, drag: true, kind: 'jug', value: i, label: 'One liter of soup' })); });
     X.key('back', '↩', 94, 10.500, false, 'Take the last jug back', function () { if (!d.log.length) { sound('no'); return; } jugs[d.who[d.who.length - 1]].used = false; d.log = d.log.slice(0, -1); d.who = d.who.slice(0, -1); d.moved = d.log.length > 0; sound('tick'); }, 5, 104);
     // the red line: the child says how much each one gets, before there is any soup to look at
-    var WL = r.w - (r.gulp || 0), ly = function (g) { return GB - 0.9 - g * uh / n; }, setLine = function (g) { if (d.log.length) { X.say('The soup is in already. Take it back first.'); sound('no'); return; } g = Math.max(0, Math.min(cap * n, g)); if (g === d.g) { sound('no'); return; } d.g = g; sound('tick'); };
+    var WL = r.w - (r.gulp || 0), ly = function (g) { return GB - 0.9 - g * uh / n; }, setLine = function (g) { if (d.log.length && !d.seen) { X.say('The soup is in already. Take it back first.'); sound('no'); return; } g = Math.max(0, Math.min(cap * n, g)); if (g === d.g) { sound('no'); return; } d.g = g; sound('tick'); };
     if (r.line) { X.key('gup', '▲', 94, 10.500, false, 'The red line one part up', function () { setLine(d.g + 1); }, 5, 74, 12); X.key('gdn', '▼', 94, 10.500, false, 'The red line one part down', function () { setLine(d.g - 1); }, 5, 88, 12);
-      K.touch(st, { x: 0.500, y: GT - 1, w: 87, h: GB - GT + 3, z: 8, dir: 'v', on: function () { return X.started() && !X.won() && !d.log.length; }, at: function () { return d.g ? null : [kx(0), GB - 3]; }, value: function () { return d.g; }, want: function (x, y) { return Math.max(0, Math.min(cap * n, Math.round((GB - 0.9 - y) * n / uh))); }, set: function (v) { setLine(v); X.say(X.askFor()); X.draw(); st.changed(); } }); }
+      K.touch(st, { x: 0.500, y: GT - 1, w: 87, h: GB - GT + 3, z: 8, dir: 'v', on: function () { return X.started() && !X.won() && (!d.log.length || d.seen); }, at: function () { return d.g ? null : [kx(0), GB - 3]; }, value: function () { return d.g; }, want: function (x, y) { return Math.max(0, Math.min(cap * n, Math.round((GB - 0.9 - y) * n / uh))); }, set: function (v) { setLine(v); X.say(X.askFor()); X.draw(); st.changed(); } }); }
     X.warm(st);
     return {
       draw: function () {
@@ -205,8 +205,8 @@
         if (done) f += fire(87, 42, X.index);
         V.set(s); F.set(f); pour(a);
       },
-      point: function () { var a = cups(r, d), left = leftOf(r, d), q = jugs.filter(function (j) { return !j.used; })[0]; if (r.line && d.g !== WL && (X.help || !d.g)) return d.log.length ? [94, 109] : X.help && d.g > WL ? [95, 92] : [95, 78]; if (good(r, d)) return null; if (!q || (r.kind !== 'left' && !even(a))) return [94, 109]; return [q.homeX + 3, 43]; },
-      miss: function () { fx.boom(st, 'smoke', 87, 40, { n: 8 }); fx.shake(st, 0.5); }, win: function () { party(X, 87, 44); }
+      point: function () { var a = cups(r, d), left = leftOf(r, d), q = jugs.filter(function (j) { return !j.used; })[0]; if (r.line && d.g !== WL && (X.help || !d.g || (d.seen && good(r, d)))) return d.log.length && !d.seen ? [94, 109] : (X.help || d.seen) && d.g > WL ? [95, 92] : [95, 78]; if (good(r, d)) return null; if (!q || (r.kind !== 'left' && !even(a))) return [94, 109]; return [q.homeX + 3, 43]; },
+      miss: function () { d.seen = true; fx.boom(st, 'smoke', 87, 40, { n: 8 }); fx.shake(st, 0.5); }, win: function () { party(X, 87, 44); }
     };
   }
   var good = function (r, d) { var a = cups(r, d), m = count(d, 'maw'), left = leftOf(r, d); return r.kind === 'left' ? !m && left === r.w - r.n * r.drinks && a.every(function (v) { return v === r.drinks * r.n; }) : m === (r.gulp || 0) && !left && even(a); };

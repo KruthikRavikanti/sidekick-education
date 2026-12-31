@@ -21,6 +21,7 @@
 
   // ---- the guests. (x, y) is where they stand, 30 tall. n: which one. o: cape, thing, only the top half (bust), sx: squashed
   var SKIN = ['#e8c39e', '#9a6a4b', '#c9e3b4', '#b9c6e8', '#c68a5e', '#e6b8d0'], SUIT = ['#3b2a4a', '#24404f', '#4a2230', '#2f3b2a', '#3a3550'], CAPE = ['#d93a52', '#7a4fd0', '#1f9b8a', '#e07b2c', '#3f6fd6', '#b83a90'];
+  var from = function (r, i) { return r.p[i] === 50 ? 80 : 50; };
   var cat = function (x, y, k, c, mood) { c = c || '#f3eee6'; var d = P.dark(c, 0.250); return P.at(x, y, k, D.path('M3 -1q3.500 0 3 -4', 'none', 'stroke="' + c + '" stroke-width="1.100"') + D.oval(0, -2, 3.200, 2.300, c) + D.path('M-2.500 -6.500l-.300 -2.500 1.900 1.200zM2.500 -6.500l.300 -2.500 -1.900 1.200z', c) + D.oval(0, -5.200, 2.900, 2.300, c) + (mood === 'smug' ? D.path('M-1.900 -5.400h1.400M.500 -5.400h1.400', 'none', 'stroke="' + INK + '" stroke-width=".5"') : D.circ(-1.100, -5.400, 0.450, INK) + D.circ(1.100, -5.400, 0.450, INK)) + D.path('M-.600 -4.400q.600 .500 1.200 0', 'none', 'stroke="' + INK + '" stroke-width=".3"') + D.path('M-1.200 -7.200v.900M0 -7.400v1M1.200 -7.200v.900', 'none', 'stroke="' + d + '" stroke-width=".4"')); };
   var hat = function (x, y, k) { return P.at(x, y, k, D.rect(-3, -6.500, 6, 6, '#241a30', 0.500, 'stroke="#594a70" stroke-width=".3"') + D.rect(-3, -2.200, 6, 1.200, '#d93a52') + D.oval(0, -0.500, 4.700, 1, '#241a30', 'stroke="#594a70" stroke-width=".3"')); };
   var CATS = ['#f3eee6', '#3a3340', '#e09a4a', '#a7adbd', '#d9c39a'];
@@ -129,7 +130,7 @@
       var n = r.n = [o.both + o.cape, o.cat + o.none], c = r.all = o.both + o.cat; r.p = [o.both * 100 / n[0], o.cat * 100 / n[1]]; r.q = [o.both * 100 / c, o.cat * 100 / c]; if (n[0] < 5 || n[0] > 80 || n[1] < 5 || n[1] > 80 || !r.p.concat(r.q).every(function (v) { return v % 5 === 0; }) || Math.abs(r.p[0] - r.q[0]) < 5 || Math.abs(r.p[1] - r.q[1]) < 5) no('needs groups of 5 to 80, percents that are multiples of 5, and a trap at least 5 away'); r.seats = [0, 1].map(function (i) { return n[i] > 20 ? [20, r.p[i] / 5] : [n[i], i ? o.cat : o.both]; });
       var way = function (v) { return v[0] > v[1] ? 1 : v[0] < v[1] ? 2 : 3; }; r.v = way(r.p); r.w = way(r.q); return r;
     },
-    data: function () { return { a: 50, b: 50, v: 0 }; },
+    data: function (r) { return { a: from(r, 0), b: from(r, 1), v: 0 }; },   // a wall that has to end at 50 starts at 80: the button waits for a move
     say: function () { return 'Pull the wall in each limo. Then tap the headline.'; },
     ask: function (r) { return 'What percent of each limo is for guests with a ' + THING[r.thing].one + '?'; },
     win: function (r) { return r.p[0] + '% with a cape, ' + r.p[1] + '% without. ' + (r.v === 3 ? 'No difference, no association.' : 'So there is an association.'); },
@@ -137,7 +138,7 @@
     tell: function (r, d) { if (d.a === r.q[0] && d.b === r.q[1]) return null; var U = THING[r.thing]; if (d.a !== r.p[0]) return 'Top limo: ' + r.both + ' of its ' + r.n[0] + ' guests have a ' + U.one + '. What percent is that?'; if (d.b !== r.p[1]) return 'Lower limo: ' + r.cat + ' of its ' + r.n[1] + ' guests have a ' + U.one + '. What percent is that?'; return 'The walls are perfect. Now compare ' + r.p[0] + '% and ' + r.p[1] + '% for the headline.'; },
     how: function (r) { return ['The left part of each limo is for guests with a ' + THING[r.thing].one + '. Pull the wall.', { at: 2, say: 'Then compare the two walls and tap the headline.' }]; },
     lesson: function (r) { return ['The whole limo is 100% of its own group: ' + r.n[0] + ' guests with a cape.', { at: 1, say: r.both + ' of these ' + r.n[0] + ' is ' + r.p[0] + '%. Below: ' + r.cat + ' of ' + r.n[1] + ' is ' + r.p[1] + '%.' }, { at: 2, say: 'Now compare the percents, not the counts: ' + r.p[0] + '% and ' + r.p[1] + '%.' }]; },
-    steps: function (r, slip) { var p = slip ? r.q : r.p, out = []; ['a', 'b'].forEach(function (k, i) { var n = (p[i] - 50) / 5; if (!n) out.push({ tap: k + 'up' }, { tap: k + 'dn' }); else out = out.concat(many(k + (n > 0 ? 'up' : 'dn'), Math.abs(n))); }); return out.concat(many('news', slip ? r.w : r.v)); },
+    steps: function (r, slip) { var p = slip ? r.q : r.p, out = []; ['a', 'b'].forEach(function (k, i) { var n = (p[i] - from(r, i)) / 5; if (!n) out.push({ tap: k + 'up' }, { tap: k + 'dn' }); else out = out.concat(many(k + (n > 0 ? 'up' : 'dn'), Math.abs(n))); }); return out.concat(many('news', slip ? r.w : r.v)); },
     check: function (r, d) { return d.a === r.p[0] && d.b === r.p[1] && d.v === r.v; }, trap: function (r, d) { return d.a === r.q[0] && d.b === r.q[1]; }, ready: function (r, d) { return !!(d.ma && d.mb && d.v); },
     scene: function (X, V) {
       var r = X.r, d = X.d, st = X.stage, U = THING[r.thing], end = null, dx = 0, hop = 0;

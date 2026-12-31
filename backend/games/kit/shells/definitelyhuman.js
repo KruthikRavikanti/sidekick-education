@@ -118,7 +118,7 @@
           tween(X, p.odd ? 800 : 950, function (k) { if (me === run && show) { show.k = k; paint(); } }, function () { if (me !== run) return; known[i] = p.odd ? 'wig' : 'real'; if (p.odd) { sound('ding'); fx.boom(st, 'star', BX, 48, { n: 12, colors: [LIME, PINK, '#ffffff'] }); X.say('“Hello. I am ' + NAMES[(i + X.index) % 6] + '. ' + LOVES[(i + X.index * 2) % 6] + '”'); } else { sound('no'); fx.shake(st, 0.9); X.say(i === r.top ? '“OW. It is real.” His name is Dave. He is just Dave.' : '“OW! That is attached to me!”'); } paint(); X.sk.after(fx.calm ? 10 : 1500, function () { step(j + 1); }); });
         }; step(0);
       };
-      hall(X); X.play({ html: warm(0), w: 60, h: 62, x: 50, y: 66, label: 'The first passenger of the night', hand: [58, 62], onTap: function (n, sp) { sp.set({ html: warm(n), w: 60, h: 62 }); sound(n > 2 ? 'ding' : 'chop'); if (n > 2) fx.boom(st, 'star', 50, 50, { n: 16, colors: [LIME, PINK, '#ffffff'] }); } });
+      hall(X); pull(X.play({ html: warm(0), w: 60, h: 62, x: 50, y: 66, label: 'The first passenger of the night', hand: [58, 62], onTap: function (n, sp) { sp.set({ html: warm(n), w: 60, h: 62 }); sound(n > 2 ? 'ding' : 'chop'); if (n > 2) fx.boom(st, 'star', 50, 50, { n: 16, colors: [LIME, PINK, '#ffffff'] }); } }));
       return {
         draw: function () { if (X.hall) X.hall(); paint(); }, picked: function () { if (X.hall) X.hall(); },
         point: function () { if (show) return null; if (X.help) { var w = r.ans.filter(function (i) { return !has(i); })[0]; if (w == null) { w = d.hooked.filter(function (i) { return !r.who[i].odd; })[0]; if (w == null) return null; } return d.who === w ? [84, 118] : [r.who[w].px + 2, r.who[w].py + 6]; } if (X.teach < 1 || d.moved) return null; if (touched) return X.teach >= 2 ? [84, 47] : null; var a = r.who.filter(function (p) { return !p.odd; })[1]; return [a.px + 2, a.py + 6]; },
@@ -128,6 +128,8 @@
     }
   };
   // three very normal passengers, while the snack is chosen
+  // a pull counts like a tap: who reads "Pull that hair" pulls first
+  function pull(sp) { var from = null, seen = 0, el = sp && sp.el; if (!el) return; el.addEventListener('click', function () { seen = Date.now(); }); el.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; }); el.addEventListener('pointerup', function (e) { var far = from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 20, t = Date.now(); from = null; if (far) setTimeout(function () { if (seen < t && el.isConnected) el.click(); }, 30); }); }
   function hall(X) { if (!X.gate) return; var V0 = K.view(X, 0, 24, 100, 90, 2, true), look = function () { V0.set(X.step() === 0 ? D.rect(0, 93, 100, 1.200, '#8fc9bb') + [[21, 3, 14, 0], [50, 0, 26, 3], [79, 7, 6, 5]].map(function (q) { return D.oval(q[0], 94, 11, 1.400, 'rgba(20,30,60,.2)') + P.at(q[0], 40, 1.120, body(q[1]) + headOf(q[1], '') + hairOf(q[2] * CM, HAIR[q[3]])); }).join('') : ''); }; look(); X.hall = look; }
   function warm(n) { var up = [0, 2, 4, 15][n]; return '<svg viewBox="-24 -20 48 50" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + D.rect(-21, 26, 42, 3, '#27306b', 1) + '<g>' + D.path('M-11 26q0 -9 8 -10h6q8 1 8 10z', '#e08a2e') + (n < 3 ? headOf(0, n ? 'ow' : '') : alienHead(true)) + '</g><g transform="translate(0 ' + -up + ') rotate(' + (n === 3 ? 14 : 0) + ')">' + hairOf(20, HAIR[2], n ? 2 + n : 0) + '</g></svg>'; }
 
@@ -211,7 +213,7 @@
         V.set(s);
       }
       var test = function (then) { var me = run += 1; k = 0; show = 0.001; sound('toot'); tween(X, 420, function (t) { if (me !== run) return; show = Math.max(0.001, ease(t)); paint(); }, function () { if (me !== run) return; show = 1; tween(X, 2300, function (t) { if (me !== run) return; k = t; paint(); }, function () { if (me !== run) return; k = 1; paint(); then(); }); }); };
-      hall(X); X.play({ html: hello(0), w: 60, h: 62, x: 50, y: 66, label: 'The next passenger', hand: [58, 62], onTap: function (n, sp) { sp.set({ html: hello(n), w: 60, h: 62 }); sound(n > 2 ? 'ding' : 'pop'); if (n > 2) fx.boom(st, 'star', 50, 50, { n: 16, colors: [LIME, PINK, '#ffffff'] }); } });
+      hall(X); pull(X.play({ html: hello(0), w: 60, h: 62, x: 50, y: 66, label: 'The next passenger', hand: [58, 62], onTap: function (n, sp) { sp.set({ html: hello(n), w: 60, h: 62 }); sound(n > 2 ? 'ding' : 'pop'); if (n > 2) fx.boom(st, 'star', 50, 50, { n: 16, colors: [LIME, PINK, '#ffffff'] }); } }));
       return {
         draw: function () { if (X.hall) X.hall(); paint(); }, picked: function () { if (X.hall) X.hall(); },
         point: function () { if (show) return null; var i, b; if (X.help) { for (i = 0; i < r.parts.length; i++) if (d.b[i] !== r.ans[i]) { b = BELT.indexOf(r.ans[i]); return [14 + b * 24.800, 122]; } return null; } return X.teach >= 2 && !d.moved ? [sx(0) + W * 0.6, 50] : null; },

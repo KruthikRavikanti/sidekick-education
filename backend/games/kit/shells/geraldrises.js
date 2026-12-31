@@ -50,7 +50,7 @@
       ask: function (r) { return r.f ? 'Gerald rented a square room. How many squares does he fill?' : 'The card says how many squares Gerald will be. Make room.'; },
       win: function (r) { var q = r.x * r.x; return r.l + '² is ' + r.x + ' · ' + r.x + ' = ' + q + '. ' + (r.k > 1 || r.p ? (r.k > 1 ? r.k + ' · ' + q : q) + (r.p ? ' + ' + r.p : '') + ' = ' + r.n + '.' : 'He fits.'); },
       why: function (r) { return r.l + '² is not ' + r.x + ' · 2. It is ' + r.x + ' rows of ' + r.x + '.'; },
-      tell: function (r, d) { var t = d.c * d.r + d.u; return t === r.slip ? null : t < r.n ? 'Not enough room yet. ' + r.l + '² is ' + r.x + ' rows of ' + r.x + '.' : 'Too much room. ' + r.l + '² is ' + r.x + ' rows of ' + r.x + '.'; },
+      tell: function (r, d) { var t = d.c * d.r + d.u; return t === r.slip ? null : r.k > 1 && d.c * d.r === r.k * r.x * r.k * r.x ? 'The ² sits on the ' + r.l + ' only, not on the ' + r.k + '. First ' + r.x + ' rows of ' + r.x + ', then that ' + r.k + ' times.' : t < r.n ? 'Not enough room yet. ' + r.l + '² is ' + r.x + ' rows of ' + r.x + '.' : 'Too much room. ' + r.l + '² is ' + r.x + ' rows of ' + r.x + '.'; },
       how: function () { return ['The recipe says how many squares of dough.', { at: 1, say: 'Make the tin wide and tall enough.' }]; },
       lesson: function (r) { return [r.l + '² means ' + r.l + ' · ' + r.l + ': ' + r.x + ' rows of ' + r.x + ' make ' + r.x * r.x + '.'].concat(r.k > 1 ? ['The ' + r.k + ' in front: that much, ' + r.k + ' times. ' + r.k * r.x * r.x + '.'] : ['Not ' + r.x + ' · 2. That would be 2 rows only.']).concat([r.p ? 'Then ' + r.p + ' more: ' + r.n + ' in all.' : 'So the tin needs ' + r.n + ' squares.']); },
       // a tin and cups that hold n: the most square tin with at most 9 loose ones
@@ -76,14 +76,14 @@
           // the tin
           s += m.def + D.rect(GX - 1.600, GY - 1.600, w + 3.200, h + 3.200, m.url, 1.600, 'stroke="#3c444b" stroke-width=".5"') + D.rect(GX, GY, w, h, '#39424a', 0.6); for (i = 1; i < d.c; i++) s += D.line(GX + i * C, GY + 0.5, GX + i * C, GY + h - 0.5, '#6d7881', 0.3); for (i = 1; i < d.r; i++) s += D.line(GX + 0.5, GY + i * C, GX + w - 0.5, GY + i * C, '#6d7881', 0.3);
           for (i = 0; i < 9; i++) { q = cup(i); s += i < d.u ? D.path('M' + (q[0] - 3.100) + ' ' + (q[1] - 2.400) + 'h6.200l-1 5h-4.200z', '#ff7a59', 'stroke="#b8432a" stroke-width=".4"') + (i < inCup ? D.oval(q[0], q[1] - 2.700, 3.300, 2, flat ? '#e0b76a' : DOUGH, 'stroke="' + EDGE + '" stroke-width=".4"') : D.oval(q[0], q[1] - 2.400, 3.100, 0.8, '#b8432a')) : D.oval(q[0], q[1] + 2.200, 2.100, 0.7, '#a9a290', 'opacity=".6"'); }
-          if (spill < 9) s += D.pic('💻', 85.500, 80, 17);
+          if (spill < 9 && (!help || X.won())) s += D.pic('💻', 85.500, 80, 17);
           if (go) {
             s += goo(f.tin.slice(0, inTin).concat(f.out.slice(0, spill)), flat ? '#e6bf74' : X.won() ? '#f2c777' : DOUGH, flat ? '#b98a42' : EDGE); if (flat) for (i = 0; i < inTin; i++) s += D.circ(GX + (f.tin[i][0] + 0.3) * C, GY + (f.tin[i][1] + 0.35) * C, 0.4, '#a87a38') + D.circ(GX + (f.tin[i][0] + 0.7) * C, GY + (f.tin[i][1] + 0.65) * C, 0.4, '#a87a38');
             s += D.rect(GX - 0.8, GY - 0.8, w + 1.600, h + 1.600, 'none', 1.200, 'stroke="#5b656e" stroke-width="1.300"' + (spill ? ' opacity=".75"' : ''));
             var all = f.tin.slice(0, inTin).concat(f.out.slice(0, spill)), cx = 0, cy = 0; all.forEach(function (c) { cx += c[0] + 0.5; cy += c[1] + 0.5; }); cx = GX + cx / Math.max(1, all.length) * C; cy = GY + cy / Math.max(1, all.length) * C; q = Math.min(2.200, 0.6 + Math.sqrt(n) * 0.19); s += '<g transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(1 ' + (flat ? 0.55 : 1) + ')">' + face(0, 0, q, X.won() ? 'yay' : flat ? 'flat' : spill ? 'wow' : mood, spill >= 9 ? '💻' : X.pick()) + '</g>';
           } else s += lump(GX + C / 2, GY + C / 2 - 0.4, 3.300) + face(GX + C / 2, GY + C / 2 - 0.6, 0.42, 'smug', null);
           // after a miss: how the dough really lies. k squares of x by x, and the loose ones
-          if (help && !X.won()) { for (i = 0; i < r.k; i++) s += D.rect(GX + (i % r.per) * r.x * C + 0.5, GY + Math.floor(i / r.per) * r.x * C + 0.5, r.x * C - 1, r.x * C - 1, 'none', 1, 'stroke="#e0341b" stroke-width=".9" stroke-dasharray="2 1.400"'); s += D.rect(GX - 4, 89.800, 74, 5.400, '#fffaf0', 1.200, 'opacity=".95"') + K.txt(GX + 33, 93.800, r.l + '²: ' + r.x + ' rows of ' + r.x + (r.k > 1 ? ', ' + r.k + ' times' : '') + (r.p ? ', and ' + r.p + ' loose' : ''), 3.500, '#b32c14'); }
+          if (help && !X.won()) { for (i = 0; i < r.k; i++) s += D.rect(GX + (i % r.per) * r.x * C + 0.5, GY + Math.floor(i / r.per) * r.x * C + 0.5, r.x * C - 1, r.x * C - 1, 'none', 1, 'stroke="#e0341b" stroke-width=".9" stroke-dasharray="2 1.400"'); var note = [r.l + '²:', r.x + ' rows of ' + r.x].concat(r.k > 1 ? [r.k + ' times'] : [], r.p ? ['and ' + r.p + ' loose'] : []); s += D.rect(74.300, 70.500, 24.200, note.length * 5 + 3, '#fffaf0', 1.400, 'opacity=".96"') + note.map(function (w, j) { return K.txt(86.400, 75.500 + j * 5, w, 3.700, '#b32c14'); }).join(''); }
           [[18, 'wide ' + d.c], [50, 'tall ' + d.r], [82, 'cups ' + d.u]].forEach(function (c) { s += K.txt(c[0], 99.200, c[1], 3.700, '#4a463a'); });
           V.set(s);
         };
@@ -106,7 +106,7 @@
       data: function (r) { return { on: r.tok.map(function () { return false; }), j: r.link.map(function () { return false; }) }; }, height: 113, action: 'Let go',
       say: function () { return 'Sweep a basket under everything that is one term. Then let go.'; },
       ask: function (r) { return 'Bedtime for the dough: ' + r.e + '. One basket for each term.'; },
-      win: function (r) { return some(r.n, 'term') + ': ' + (r.n === 2 ? r.terms.join(' and ') : r.terms.slice(0, -1).join(', ') + ' and ' + r.terms[r.n - 1]) + '.'; },
+      win: function (r) { var m = /−/.test(r.e) ? r.e.replace(/\s*−\s*/g, ' + −').split(' + ') : r.terms; return some(r.n, 'term') + ': ' + (r.n === 2 ? m.join(' and ') : m.slice(0, -1).join(', ') + ' and ' + m[r.n - 1]) + '.'; },
       why: function (r) { var t = r.terms.filter(function (q) { return !/^(\d+|[a-z]²?)$/.test(q); })[0]; return t + ' has no plus or minus inside. That means times. It sticks together: one term.'; },
       tell: function (r, d) { if (KIND.basket.trap(r, d)) return null; if (!d.on.every(Boolean)) return 'Every part needs a basket below it.'; return d.j.some(function (v, i) { return v && !r.link[i]; }) ? 'A plus or a minus starts a new term. New term, new basket.' : 'Some dough sticks together. No sign between means times.'; },
       how: function () { return ['Every basket holds one term.', { at: 1, say: 'Plus and minus hold the terms apart.' }]; },
