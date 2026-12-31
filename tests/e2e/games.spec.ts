@@ -378,7 +378,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(page).toHaveURL(new RegExp(`/kid/games/${secondRun}$`));
 });
 
-test("work with no reliably matched skill shows the reading and no game card", async ({ page, context }) => {
+test("work with no reliably matched skill shows the reading and something else to play, not a game for the page", async ({ page, context }) => {
   await createFamily(context);
   let asked = 0;
   await page.route("**/api/games/kid/suggestion?*", async (route) => {
@@ -400,7 +400,8 @@ test("work with no reliably matched skill shows the reading and no game card", a
   await uploadWork(page, "game-math-work.png");
   await expect(page.getByText("How many 1/4 pieces make 3/4?", { exact: true })).toBeVisible();
   await expect.poll(() => asked).toBeGreaterThan(0);
-  await expect(page.locator(".game-suggestion")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "A game for this skill" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Something to play" }).getByRole("link", { name: "10 puzzles", exact: true })).toBeVisible();
   // Nothing from the removed activity flow is requested or shown.
   await expect(page.getByRole("region", { name: "Suggested learning activity" })).toHaveCount(0);
 });
