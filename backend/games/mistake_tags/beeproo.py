@@ -46,6 +46,8 @@ def _way(text):
 def _(w):
     text, q = _clean(w), _jump(w)
     if q and _said(w) is not None: return q[1] < 0 and _said(w) == q[0] - q[1]
+    bare = re.fullmatch(r'[^\d+-]*(\d+) ?- ?(\d+) ?=? ?[_?. ]*', text)   # 40 - 10 = ___
+    if bare and w.right == int(bare[1]) - int(bare[2]): return int(bare[2]) > 0 and w.says(int(bare[1]) + int(bare[2]))
     minus = 'number line' in text and re.search(r'\b(?:which|what) (?:way|direction)\b', text) and re.findall(r'\d+ ?([-+]) ?\d+', text)   # which way for 45 - 12?
     return minus == ['-'] and _way(w.words) == 'right' and _way(w.answer.casefold()) == 'left'
 

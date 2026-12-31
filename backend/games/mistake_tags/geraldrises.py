@@ -67,6 +67,9 @@ def _(w):
 @rule('power_read_as_times')
 def _(w):
     q = _expression(w)
+    if not q and not _values(w):   # 7^2 with no letter in it
+        plain = [e for e in (p.split('=')[0].strip() for p in _pieces(w.raw, '')) if '^' in e and w.right is not None and _work_out(e, {}) == w.right]
+        q = (plain[0], {}) if len(plain) == 1 else None
     return bool(q) and '^' in q[0] and w.says(_work_out(q[0], q[1], power='times'))
 
 

@@ -10,6 +10,8 @@ def _sum(w):
     for first in (re.match(r'(\d+) ?\+ ?(\d+) ?=.*[?_]', text),):   # 7 + 8 = 7 + 3 + ___ = ___ : the last blank is the sum
         if first and w.right == int(first[1]) + int(first[2]) and (text.count('=') > 1 or re.search(rf'what is {first[1]} ?\+ ?{first[2]}\b', text)): return int(first[1]), '+', int(first[2])
     text = re.sub(r'\bmake (?:a )?(?:10|ten)\b(?: first)?(?: to (?:add|help|find))?', ' ', text)
+    told = re.search(r'\?\s*(\d+) ?([+-]) ?(\d+) ?= ?[?_]*\s*$', text)   # a story with its sum written under it, all from the same two numbers
+    if told and set(re.findall(r'\d+', text)) == {told[1], told[3]} and w.right == (int(told[1]) + int(told[3]) if told[2] == '+' else int(told[1]) - int(told[3])): return int(told[1]), told[2], int(told[3])
     if len(re.findall(r'\d+', text)) not in (2, 3): return None
     found = re.fullmatch(r'\D*?(\d+) ?([+-]) ?(\d+)(?: ?=? ?[?_.]*)?\s*', text)
     if found: return int(found[1]), found[2], int(found[3])
