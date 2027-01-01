@@ -213,7 +213,7 @@
     };
     var arrows = function (show) { [0, 1, 2].forEach(function (m) { var sp = st.sprites['way' + m]; if (sp && X.step() === 2) { if (show) sp.show(); else sp.hide(); } }); };
     // the two hot places for keyboards follow the ropes and the loose rings
-    var follow = function () { [['lessrope', 0], ['lessring', d.k]].forEach(function (q) { var sp = st.sprites[q[0]], y = rowY(q[1]); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(33, y, { jump: true }); }); };
+    var follow = function () { [['lessrope', 0], ['lessring', d.k]].forEach(function (q) { var sp = st.sprites[q[0]], y = Math.min(rowY(q[1]), 117); if (sp && Math.abs(sp.y - y) > 0.1) sp.moveTo(33, y, { jump: true }); }); };
     var paint = function () {
       follow(); if (X.step() < 2) { V.set(pals(X) + P.water(0, 92, 100, 40, SKIES[time].sea[0])); return; }
       var s = pals(X), t, i, k, out = ph !== 'set', won = X.won(), order = d.m >= 0 ? line(d.m) : line(0), has = {}, m = hover >= 0 ? hover : d.m, over = out ? Math.max(0, d.n - r.ans) : 0; arrows(!won); if (out) order.slice(0, served).forEach(function (v) { has[v.join()] = true; });
