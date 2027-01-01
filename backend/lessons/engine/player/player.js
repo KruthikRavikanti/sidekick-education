@@ -319,7 +319,7 @@ function resetBoard() {
   $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false); tg($('scene'), 'slipbig', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
   document.querySelectorAll('.bit').forEach((n) => n.remove()); $('toast').hidden = true; cardHide();
-  S.asking = false; S.findOn = false; S.stepNow = 0; S.stepsDone = false; drawPlan();
+  S.asking = false; S.findOn = false; S.stepNow = 0; S.stepsDone = false; tg($('plan'), 'away', false); drawPlan();
   if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); $('slipans').textContent = kidAnswer(S.L.source); }
   drawSaid();
 }
@@ -416,6 +416,7 @@ function lab(el, text) { const m = /^icon:(\w+)$/.exec(String(text)); if (m) { e
 function btn(cls, text, fn, label) { const b = document.createElement('button'); b.className = cls; b.textContent = text; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; }
 function cardShow(t) {
   const c = $('card'); c.innerHTML = ''; c.className = 'card on';
+  if (t.alone) tg($('plan'), 'away', true);   // the finished steps would give the new problem away
   const q = document.createElement('span'); q.className = 'q fk' + (t.type === 'sort' ? ' sr' : ''); q.textContent = t.ask || ''; c.appendChild(q); howLine(t, q);
   requestAnimationFrame(() => fitCard(q, c));
   if (t.type === 'choose') t.options.forEach((o) => { if (o.hear) { const h = btn('hear', '', () => { S.touched = true; sayExtra(o.hear); }, 'Hear it'); h.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3ecdb"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#f3ecdb" stroke-width="2" stroke-linecap="round"/></svg>'; c.appendChild(h); } const b = lab(btn('ans', '', () => choose(o.id)), o.t); b.dataset.o = o.id; c.appendChild(b); });
