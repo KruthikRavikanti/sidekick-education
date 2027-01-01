@@ -13,7 +13,7 @@ from backend.lessons.frame import build_document, kit_bundle
 from backend.lessons.writer import ColdLook, KeyItem, LessonKey, LessonReview, ReviewNote
 from backend.tests.account_helpers import create_child, mutate, picker, select_child, unlock
 from backend.tests.test_lessons import (PASSING, SHIPPED, SKILL, FakeAdapter, FakeRobot, ToneVoice, ask, checked, family, key, lessons_on, make, must,  # noqa: F401
-                                        no_stand_ins_left_behind, node_robot_or_skip, page, run, script, stand_ins, suggestion, upload)
+                                        in_browser, no_stand_ins_left_behind, node_robot_or_skip, page, run, script, stand_ins, suggestion, upload)
 
 HOMEWORK = SHIPPED['order-fractions']
 PROBLEM, FRACTIONS = '3/7 × 1/5 + 2/7 × 1/5', '7.NS.A.3-1'
@@ -459,3 +459,16 @@ def test_on_the_last_try_only_untrue_or_unkind_holds_another_way_back(watching):
     assert state(client, lesson, press().json()).json()['state'] == 'ready' and adapter.calls.count('another') == 3
     adapter.verdicts = [must('that is not true', question=1) for _ in range(6)]
     assert state(client, lesson, press(seen=1).json()).json()['state'] == 'none'
+
+
+def test_a_card_measured_the_moment_it_opens_is_fitted_first(tmp_path):
+    """The robot can look at a card before the player has fitted it. The help line under "3 × 5 = ?" was still there then, and a good
+    lesson was sent back again and again for words the writer had not even written."""
+    source = copy.deepcopy(SHIPPED['area-inside'])
+    turn = next(step['turn'] for part in source['parts'] for step in part['steps'] if step.get('turn', {}).get('ask') == 'How many squares inside?')
+    turn['ask'] = '3 × 5 = ?'
+    turn.pop('tiles', None)
+    lesson = checked(source)
+    (tmp_path / 'page.html').write_text(build_document(lesson, kit_bundle(lesson), next_label='Keep going')[0], encoding='utf-8')
+    found = in_browser('lesson_card.mjs', tmp_path / 'page.html', timeout=90)
+    assert found['help'] == 'Tap the numbers, then press Check.' and found['fits'] == [] and found['after'] == '3 × 5 = ?'

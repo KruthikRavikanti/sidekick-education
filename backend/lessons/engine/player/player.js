@@ -360,6 +360,7 @@ function layout() {
   Object.values(INST).forEach((i) => { if (i.pi.dataset.refit) WORDFIT.fit(i.pi); });
   Object.values(INST).forEach(fitInst);
   Object.values(INST).forEach((i) => flip(i, S.scale));
+  trimHow();
   // On a narrow screen the board is a stack, and it grows when a piece lands in a zone that was empty.
   // Keep the room under it in step, or the stack would slide under the friend who is talking.
   if ($('board').classList.contains('narrow')) { const h = Math.ceil($('scene').offsetHeight * (S.scale || 1)) + 'px', box = $('box'); if (box.style.height !== h) { box.style.height = h; post('resize', { height: Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height) }); } }
@@ -678,7 +679,13 @@ const HOW = { tap: 'Tap on the board, then press Check.', number: 'Tap the numbe
 function howLine(t, q) {
   const how = t.type === 'tap' && t.count ? 'Tap on the board.' : t.type === 'number' && t.tiles ? HOW.word : HOW[t.type]; if (!how || DIRECTS.test(String(t.ask || '').trim())) return;
   const e = document.createElement('small'); e.className = 'how'; e.textContent = how; q.appendChild(e);
-  requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('card'); if (e.isConnected && (q.classList.contains('sm') || c.classList.contains('tight') || q.scrollHeight > q.clientHeight + 1 || q.scrollWidth > q.clientWidth + 1)) { e.remove(); q.classList.remove('sm'); c.classList.remove('tight'); fitCard(q, c); } }));
+  requestAnimationFrame(() => requestAnimationFrame(trimHow));
+}
+/* The line above is only help, so it goes as soon as the card has no room for it: when the card opens, and when the board changes shape
+   or the letters arrive later. */
+function trimHow() {
+  const c = $('card'), q = c.querySelector('.q'), e = q && q.querySelector('.how'); if (!e) return;
+  if (q.classList.contains('sm') || c.classList.contains('tight') || q.scrollHeight > q.clientHeight + 1 || q.scrollWidth > q.clientWidth + 1) { e.remove(); q.classList.remove('sm'); c.classList.remove('tight'); fitCard(q, c); }
 }
 function fitCard(q, c) { if (q.scrollHeight > 58) q.classList.add('sm'); if (!q.classList.contains('sr') && (q.scrollWidth > q.clientWidth + 2 || q.scrollHeight > q.clientHeight + 3 || q.clientWidth < 104)) c.classList.add('tight'); }
 function stopTalking() { S.sayN++; S.clip = null; try { audio.pause(); } catch (e) {} $('head').classList.remove('talking'); mouthNow = 0; drawMouth('o', 0); drawMouth('l', 0); }
@@ -1120,7 +1127,8 @@ window.__bot = {
     } catch (e) { /* a piece that cannot be tapped this way is judged by the other checks */ }
     return out;
   },
-  fits() { const out = [], script = JSON.stringify(S.L); Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const words = i.pi.textContent || '', odd = /\bNaN\b|\[object |\bInfinity\b/.exec(words) || (/undefined/.test(words) && !/undefined/.test(script) ? ['undefined'] : null); if (odd) out.push(i.id + ' (' + i.type + ') shows "' + odd[0].trim() + '", which means a setting or an action was left out or has the wrong form'); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the words on the card do not fit: "' + q.innerText.replace(/\s+/g, ' ').trim().slice(0, 90) + '" (' + (S.turn ? S.turn.type + ' turn' : 'the last card, "end"') + '): use fewer words'); return out; }
+  /* A card is fitted a moment after it opens. Measured before that, a good lesson would be sent back for words that fit: so fit it first. */
+  fits() { const open = $('card').querySelector('.q'); if (open) fitCard(open, $('card')); trimHow(); const out = [], script = JSON.stringify(S.L); Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const words = i.pi.textContent || '', odd = /\bNaN\b|\[object |\bInfinity\b/.exec(words) || (/undefined/.test(words) && !/undefined/.test(script) ? ['undefined'] : null); if (odd) out.push(i.id + ' (' + i.type + ') shows "' + odd[0].trim() + '", which means a setting or an action was left out or has the wrong form'); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the words on the card do not fit: "' + q.innerText.replace(/\s+/g, ' ').trim().slice(0, 90) + '" (' + (S.turn ? S.turn.type + ' turn' : 'the last card, "end"') + '): use fewer words'); return out; }
 };
 requestAnimationFrame(ui);
 if (FRAME) {
