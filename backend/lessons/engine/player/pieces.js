@@ -2166,12 +2166,12 @@ KIT.piece('fracarea', {
   spec: { what: 'A square cut one way for the first fraction and the other way for the second. Where the two shadings overlap is their product.', use: 'Multiplying two fractions, a fraction of a fraction, area with fraction sides, the chance of two things both happening.', params: { a: 'first fraction, like "2/3" (shaded in columns)', b: 'second fraction, like "1/2" (shaded in rows)' }, ops: { show: 'what: a | b | both | none', label: 'show: write the product' }, taps: 'cells', parts: 'overlap, label', sample: { params: { a: '2/3', b: '1/2' }, ops: [{ op: 'show', what: 'a' }, { op: 'show', what: 'both' }, { op: 'label' }] }, group: 'Fractions, decimals, percent', version: 1 },
   fr(t) { const m = /^(\d+)\/(\d+)$/.exec(String(t)); need(m && +m[2] >= 1 && +m[2] <= 10 && +m[1] <= +m[2], 'fracarea: fractions like 2/3, with bottoms up to 10'); return [+m[1], +m[2]]; },
   init(p) { return { a: this.fr(p.a || '1/2'), b: this.fr(p.b || '1/2'), show: 'none', lab: false, x: {} }; },
-  width() { return 520; },
-  draw(s) { const S = 220, cw = S / s.a[1], rh = S / s.b[1], ox = 70, oy = 44, sa = s.show === 'a' || s.show === 'both', sb = s.show === 'b' || s.show === 'both'; let h = '';
+  width() { return 500; },
+  draw(s) { const S = 220, cw = S / s.a[1], rh = S / s.b[1], ox = 74, oy = 60, sa = s.show === 'a' || s.show === 'both', sb = s.show === 'b' || s.show === 'both'; let h = '';
     rng(s.b[1]).forEach((r) => rng(s.a[1]).forEach((c) => { const ina = sa && c < s.a[0], inb = sb && r < s.b[0], i = r * s.a[1] + c; h += `<rect data-tap="cells:${i}" x="${(ox + c * cw + 1.5).toFixed(1)}" y="${(oy + r * rh + 1.5).toFixed(1)}" width="${(cw - 3).toFixed(1)}" height="${(rh - 3).toFixed(1)}" rx="5" fill="${ina && inb ? C.lime : ina ? C.sun : inb ? C.orange : C.soft}" ${ina && inb ? 'data-part="overlap"' : ''} ${s.x[i] ? `stroke="${C.cream}" stroke-width="4"` : ''}/>`; }));
-    h += TX(ox + S / 2, 30, s.a[0] + '/' + s.a[1], 'sun') + TX(ox - 30, oy + S / 2 + 7, s.b[0] + '/' + s.b[1], 'or');
-    if (s.lab) h += TX(410, 150, `${s.a[0]}/${s.a[1]} × ${s.b[0]}/${s.b[1]}`, '', 'data-part="label"') + TX(410, 190, '= ' + s.a[0] * s.b[0] + '/' + s.a[1] * s.b[1], 'b lm');
-    return SVG(520, 280, h); },
+    h += TX(ox + S / 2, 34, s.a[0] + '/' + s.a[1], 'b sun') + TX(ox - 36, oy + S / 2 + 9, s.b[0] + '/' + s.b[1], 'b or');
+    if (s.lab) h += TX(398, 150, `${s.a[0]}/${s.a[1]} × ${s.b[0]}/${s.b[1]}`, 'b', 'data-part="label"') + TX(398, 206, '= ' + s.a[0] * s.b[0] + '/' + s.a[1] * s.b[1], 'b lm');
+    return SVG(500, 290, h); },
   ops: { show(s, a) { need(['a', 'b', 'both', 'none'].indexOf(a.what) >= 0, 'fracarea.show: a, b, both or none'); s.show = a.what; }, label(s, a) { s.lab = a.show !== false; } },
   tap: PICK.tap, picked: PICK.picked
 });
@@ -3834,12 +3834,12 @@ KIT.piece('probtree', {
   init(p) { const first = this.br(p.first || [{ t: 'heads', p: '1/2' }, { t: 'tails', p: '1/2' }], 'first'), sec = p.second || [{ t: 'heads', p: '1/2' }, { t: 'tails', p: '1/2' }], per = Array.isArray(sec[0]); if (per) need(sec.length === first.length, 'probtree: give a second list for every first branch'); return { first, second: first.map((_, i) => this.br(per ? sec[i] : sec, 'second')), hot: {}, ends: false, sum: null, x: {} }; },
   prod(s, a, b) { const p = s.first[a].p, q = s.second[a][b].p; return RAT.red(p[0] * q[0], p[1] * q[1]); },
   width() { return 640; },
-  draw(s) { const P = this, leaves = []; s.first.forEach((f, a) => s.second[a].forEach((q, b) => leaves.push([a, b]))); const gap = Math.min(40, 250 / leaves.length), y2 = (i) => 26 + i * gap, y1 = s.first.map((f, a) => { const ys = leaves.map((l, i) => l[0] === a ? y2(i) : null).filter((v) => v !== null); return (ys[0] + ys[ys.length - 1]) / 2; }), y0 = (y1[0] + y1[y1.length - 1]) / 2, T = (r) => RAT.text(r[0], r[1]), on = (a, b) => s.hot[a + '_' + b], H = 26 + (leaves.length - 1) * gap + 24;
+  draw(s) { const P = this, leaves = []; s.first.forEach((f, a) => s.second[a].forEach((q, b) => leaves.push([a, b]))); const gap = Math.min(58, 290 / leaves.length), y2 = (i) => 26 + i * gap, y1 = s.first.map((f, a) => { const ys = leaves.map((l, i) => l[0] === a ? y2(i) : null).filter((v) => v !== null); return (ys[0] + ys[ys.length - 1]) / 2; }), y0 = (y1[0] + y1[y1.length - 1]) / 2, T = (r) => RAT.text(r[0], r[1]), on = (a, b) => s.hot[a + '_' + b], H = 26 + (leaves.length - 1) * gap + 24;
     let h = `<circle cx="26" cy="${y0}" r="8" fill="${C.sand}"/>`;
-    s.first.forEach((f, a) => { const hot = s.second[a].some((q, b) => on(a, b)); h += `<g data-part="f${a}">${LN(34, y0, 176, y1[a], hot ? C.sun : C.sand, hot ? 5 : 3)}${TX(100, (y0 + y1[a]) / 2 - 8 + (y1[a] > y0 ? 22 : 0), T(f.p), 's' + (hot ? ' sun' : ''))}<text x="184" y="${y1[a] + 6}" class="kt l${hot ? ' sun' : ''}">${esc(f.t)}</text></g>`; });
-    leaves.forEach((l, i) => { const a = l[0], b = l[1], q = s.second[a][b], hot = on(a, b); h += `<g data-part="s${a}_${b}">${LN(262, y1[a], 400, y2(i), hot ? C.sun : C.sand, hot ? 5 : 3)}${TX(336, (y1[a] + y2(i)) / 2 - 6, T(q.p), 's' + (hot ? ' sun' : ''))}</g><g data-part="end${a}_${b}" data-tap="ends:${i}"><rect x="402" y="${y2(i) - 16}" width="236" height="32" rx="8" fill="${s.x[i] ? C.orange : 'transparent'}" fill-opacity="0.5"/><text x="408" y="${y2(i) + 6}" class="kt l${hot ? ' sun' : ''}">${esc(q.t)}</text>` + (s.ends || hot ? `<text x="632" y="${y2(i) + 6}" class="kt s r${hot ? ' sun' : ''}">${T(s.first[a].p)} × ${T(q.p)} = ${T(P.prod(s, a, b))}</text>` : '') + '</g>'; });
-    if (s.sum) { const ps = s.sum.map((l) => P.prod(s, l[0], l[1])), tot = ps.reduce((a, q) => RAT.red(a[0] * q[1] + q[0] * a[1], a[1] * q[1]), [0, 1]); h += `<g data-part="sum" data-k="sum">${TX(320, H + 22, ps.map(T).join(' + ') + ' = ' + T(tot), 'b sun')}</g>`; }
-    return SVG(640, H + (s.sum ? 36 : 0), h); },
+    s.first.forEach((f, a) => { const hot = s.second[a].some((q, b) => on(a, b)); h += `<g data-part="f${a}">${LN(34, y0, 176, y1[a], hot ? C.sun : C.sand, hot ? 5 : 3)}${TX(100, (y0 + y1[a]) / 2 + (y1[a] > y0 ? 26 : -12), T(f.p), 's' + (hot ? ' sun' : ''))}<text x="184" y="${y1[a] + 6}" class="kt l${hot ? ' sun' : ''}">${esc(f.t)}</text></g>`; });
+    leaves.forEach((l, i) => { const a = l[0], b = l[1], q = s.second[a][b], hot = on(a, b); h += `<g data-part="s${a}_${b}">${LN(262, y1[a], 400, y2(i), hot ? C.sun : C.sand, hot ? 5 : 3)}${TX(350, y1[a] + (y2(i) - y1[a]) * .64 + (y2(i) < y1[a] - 1 ? -Math.min(13, gap * .3) : y2(i) > y1[a] + 1 ? Math.min(25, gap * .55) : -8), T(q.p), 's' + (hot ? ' sun' : ''))}</g><g data-part="end${a}_${b}" data-tap="ends:${i}"><rect x="402" y="${y2(i) - 16}" width="236" height="32" rx="8" fill="${s.x[i] ? C.orange : 'transparent'}" fill-opacity="0.5"/><text x="408" y="${y2(i) + 6}" class="kt l${hot ? ' sun' : ''}">${esc(q.t)}</text>` + (s.ends || hot ? `<text x="632" y="${y2(i) + 6}" class="kt s r${hot ? ' sun' : ''}">${T(s.first[a].p)} × ${T(q.p)} = ${T(P.prod(s, a, b))}</text>` : '') + '</g>'; });
+    if (s.sum) { const ps = s.sum.map((l) => P.prod(s, l[0], l[1])), tot = ps.reduce((a, q) => RAT.red(a[0] * q[1] + q[0] * a[1], a[1] * q[1]), [0, 1]); h += `<g data-part="sum" data-k="sum">${TX(320, H + 36, ps.map(T).join(' + ') + ' = ' + T(tot), 'b sun')}</g>`; }
+    return SVG(640, H + (s.sum ? 56 : 0), h); },
   chk(s, a, b) { need(s.first[a] && s.second[a][b], 'probtree: no path ' + a + ', ' + b); },
   ops: { path(s, a) { PIECES.probtree.chk(s, a.a, a.b); s.hot = {}; s.hot[a.a + '_' + a.b] = true; s.sum = null; }, ends(s, a) { s.ends = a.show !== false; }, sum(s, a) { const L = a.paths || []; need(L.length >= 2 && L.length <= 6, 'probtree.sum: 2 to 6 paths'); s.hot = {}; L.forEach((l) => { PIECES.probtree.chk(s, l[0], l[1]); s.hot[l[0] + '_' + l[1]] = true; }); s.sum = L.map((l) => [l[0], l[1]]); }, clear(s) { s.hot = {}; s.sum = null; s.ends = false; s.x = {}; } },
   tap: PICK.tap, picked: PICK.picked
@@ -4807,20 +4807,136 @@ KIT.piece('similar', {
 });
 
 KIT.piece('simplify', {
-  spec: { what: 'An expression worked out one operation at a time, in the right order. The piece does the arithmetic itself.', use: 'Order of operations, brackets first, powers, then multiply and divide, then add and subtract; checking the value of an expression.', params: { expr: 'the expression with a space between every part, like "3 + 4 × ( 6 − 2 )"; [ ] and { } group too' }, ops: { hint: 'show: colour the part that is done next', next: 'n: do the next n operations (default 1), each on a new line', all: 'work it right down to one number', back: 'undo the newest line' }, taps: 'signs (the operation signs on the newest line; in a tap turn use "value": "next" for the one that is done next)', parts: 'row<index>', sample: { params: { expr: '3 + 4 × ( 6 − 2 )' }, ops: [{ op: 'hint' }, { op: 'next' }, { op: 'next' }, { op: 'next' }] }, group: 'Operations', version: 1 },
-  css: `.sf{display:flex;flex-direction:column;gap:6px;align-items:center}.sfr{display:flex;gap:10px;align-items:center;font:600 40px/1.3 Fredoka,sans-serif;color:var(--sand)}.sfr.old{font-size:26px}.sfr .hi{background:var(--sun);color:var(--forest);border-radius:10px;padding:0 6px}.sfr .nw{color:var(--sun)}.sfr button{font:inherit;color:var(--sun);background:none;padding:0 4px;border-radius:10px}.sfr button.kpick{background:var(--orange);color:var(--forest);outline:none}.sfr .sfpw{font-size:.6em;align-self:flex-start;margin-left:-9px;padding:0 3px;line-height:1.1}`,
+  spec: {
+    what: 'The problem worked out line by line, the way it is written on paper. Takes whole numbers, decimals, fractions, mixed numbers and negatives. The piece does the arithmetic itself.',
+    use: 'Order of operations, brackets, powers; adding, taking away, multiplying and dividing fractions in written steps; any sum with more than one step. The written problem stays on the top line and every step adds a line under it. The kid can tap the sign to do first and fill in the top and the bottom of the new number.',
+    params: { expr: 'the problem with a space between every part, like "3 + 4 × ( 6 − 2 )" or "3/7 × 1/5 + 2/7 × 1/5"; a mixed number is "2 3/4"; [ ] and { } group too' },
+    ops: {
+      hint: 'show: colour the part that is done next',
+      pair: 'show: colour the two numbers of the next step sun and orange, the same two colours fracarea uses for them',
+      start: 'write the next line with a blank where its new number goes, ready for the kid to fill in (answer slot "new")',
+      top: 'fill in the top of the new number, and light up the tops it came from (starts the line if it is not there yet)',
+      bottom: 'fill in the bottom of the new number, and light up the bottoms it came from',
+      next: 'n: do the next n steps (default 1), each on a new line. With fractions the steps are the ones done on paper: make the bottoms the same, add the tops, turn ÷ into × and flip, make it simpler',
+      by: 'show: on a step that makes the bottoms the same or makes a fraction simpler, write what the top and the bottom are both multiplied or divided by',
+      pull: 'pull out what is the same: 3/7 × 1/5 + 2/7 × 1/5 becomes ( 3/7 + 2/7 ) × 1/5',
+      share: 'share it out: ( 3 + 4 ) × 5 becomes 3 × 5 + 4 × 5',
+      mixed: 'write a top-heavy answer as a mixed number, on a new line',
+      all: 'work it right down to one number',
+      back: 'undo the newest line'
+    },
+    taps: 'signs (the operation signs on the newest line; in a tap turn use "value": "next" for the one that is done first. When two signs could both go first, as in two × with a + between them, either one is right)',
+    slots: 'new (the new number of the line that "start" wrote; a fraction gets a top box and a bottom box). When the line has two new numbers the second is new2',
+    parts: 'row<index>, new',
+    sample: { params: { expr: '3/7 × 1/5 + 2/7 × 1/5' }, ops: [{ op: 'hint' }, { op: 'top' }, { op: 'bottom' }, { op: 'next' }, { op: 'next' }, { op: 'next' }] }, group: 'Operations', version: 2
+  },
+  tall: 400,   // on a phone: how high the board may grow as the lines are written
+  css: `.sf{display:inline-grid;grid-template-columns:auto auto;gap:7px 14px;align-items:center}.sfe{font:600 34px/1 Fredoka,sans-serif;color:var(--sand);opacity:.75}.sfr{display:flex;gap:10px;align-items:center;min-height:44px;font:600 42px/1.2 Fredoka,sans-serif;color:var(--sand);white-space:nowrap}.sfr.old{font-size:31px;min-height:36px;gap:8px}.sfr>*{flex:none}.sfr .sfx{display:inline-flex;align-items:center;gap:.14em}.sfr .hi{background:var(--sun);color:var(--forest);border-radius:10px;padding:1px 6px}.sfr .sfpa{color:var(--sun)}.sfr .sfpb{color:var(--orange)}.sfr .sfpn{color:var(--lime)}.sfr .nw{color:var(--sun)}.sfr b.sflt{color:var(--sun)}.sfr button{font:inherit;color:inherit;background:none;padding:0 6px;border-radius:10px}.sfr button.hi{background:var(--sun);color:var(--forest)}.sfr button.kpick{background:var(--orange);color:var(--forest);outline:none}.sfr .sfpw{font-size:.6em;align-self:flex-start;margin-left:-9px;padding:0 3px;line-height:1.1}.sfb{display:inline-flex;flex-direction:column;align-items:center;gap:3px;color:var(--sun)}.sfb i{display:block;width:1.5em;height:3px;border-radius:2px;background:var(--sun)}.sfb u{text-decoration:none;min-width:1.5em;height:1.16em;padding:0 .2em;border-radius:8px;display:grid;place-items:center;font-size:.74em;line-height:1;outline:3px dashed var(--sun);outline-offset:-3px}.sfb u.set{outline:0;background:var(--sun);color:var(--forest)}.sfb.one u{font-size:1em}.sfby{display:inline-flex;flex-direction:column;gap:.12em;font-size:.5em;line-height:1.15;color:var(--lime)}`,
   OP: { '+': '+', '-': '−', '−': '−', '*': '×', 'x': '×', '×': '×', '/': '÷', '÷': '÷', '^': '^' },
-  isNum(t) { return /^[-−]?\d+(\.\d+)?$/.test(t); },
+  /* ---- numbers. A number on a line is text: "12", "3.5", "3/7", "2 3/4", with a real minus sign in front when it is negative. */
+  isNum(t) { return /^[-−]?\d+(\.\d+)?$/.test(t) || this.isFrac(t); },
+  isFrac(t) { return /^[-−]?(\d+ )?\d+\/\d+$/.test(t); },
+  isMixed(t) { return /^[-−]?\d+ \d+\/\d+$/.test(t); },
+  isOpen(t) { return t === '(' || t === '[' || t === '{'; },
   val(t) { return parseFloat(String(t).replace('−', '-')); },
-  init(p) { const P = this, row = TOK(p.expr || '2 + 3 × 4').map((t) => P.isNum(t) ? t.replace('-', '−') : '()[]{}'.indexOf(t) >= 0 && t.length === 1 ? t : P.OP[t]); need(row.every(Boolean), 'simplify: use numbers, + − × ÷ ^ and brackets, with spaces between'); const s = { rows: [row], news: [-1], hint: false, x: {} }; let r = row, n = 0; while (r.length > 1) { r = P.step(r).row; need(++n < 20, 'simplify: the expression is too long'); } return s; },
-  next(row) { let lo = 0, hi = row.length; const OPEN = '([{', CLOSE = ')]}', isO = (t) => t.length === 1 && OPEN.indexOf(t) >= 0, close = row.findIndex((t) => t.length === 1 && CLOSE.indexOf(t) >= 0); if (close >= 0) { hi = close; let o = -1; for (let j = close - 1; j >= 0; j--) if (isO(row[j])) { o = j; break; } need(o >= 0 && OPEN.indexOf(row[o]) === CLOSE.indexOf(row[close]), 'simplify: a bracket is not closed'); lo = o + 1; } else need(!row.some(isO), 'simplify: a bracket is not closed'); const find = (set) => { for (let i = lo; i < hi; i++) if (set.indexOf(row[i]) >= 0 && i > lo) return i; return -1; }; let i = find(['^']); if (i < 0) i = find(['×', '÷']); if (i < 0) i = find(['+', '−']); need(i > lo && i < hi - 1 && this.isNum(row[i - 1]) && this.isNum(row[i + 1]), 'simplify: the expression is not written properly'); return i; },
-  step(row) { const i = this.next(row), a = this.val(row[i - 1]), b = this.val(row[i + 1]), o = row[i]; need(o !== '÷' || b !== 0, 'simplify: it divides by zero'); const v = o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '÷' ? a / b : Math.pow(a, b), t = String(Number(v.toFixed(4))).replace('-', '−'); let out = row.slice(0, i - 1).concat([t], row.slice(i + 2)), at = i - 1; if (out[at - 1] !== undefined && out[at - 1].length === 1 && '([{'.indexOf(out[at - 1]) >= 0 && out[at + 1] === ')]}'['([{'.indexOf(out[at - 1])]) { out.splice(at + 1, 1); out.splice(at - 1, 1); at--; } return { row: out, at }; },
-  width(s) { return lim(s.rows[0].join(' ').length * 22 + 60, 280, 640); },
+  /* [top, bottom] exactly as written, never made simpler: 4/8 stays 4 over 8. */
+  tb(t) { const m = /^([-−]?)(?:(\d+) )?(\d+)(?:\/(\d+))?$/.exec(t); need(m, 'simplify: with fractions, use whole numbers and fractions, not decimals'); const d = m[4] === undefined ? 1 : +m[4]; need(d > 0, 'simplify: a fraction cannot have 0 underneath'); return [(m[1] ? -1 : 1) * ((+m[2] || 0) * d + +m[3]), d]; },
+  str(n, d) { const t = (n < 0 ? '−' : '') + Math.abs(n) + (d === 1 ? '' : '/' + d); need(Math.abs(n) < 10000 && d < 10000, 'simplify: the numbers get too big to read'); return t; },
+  init(p) {
+    const P = this, raw = TOK(p.expr || '2 + 3 × 4'), row = [];
+    raw.forEach((t, i) => {
+      const w = P.isNum(t) ? t.replace('-', '−') : '()[]{}'.indexOf(t) >= 0 && t.length === 1 ? t : P.OP[t];
+      need(w, 'simplify: use numbers, + − × ÷ ^ and brackets, with spaces between');
+      if (P.isFrac(w) && row.length && /^[−]?\d+$/.test(row[row.length - 1]) && !/^−/.test(w)) row[row.length - 1] += ' ' + w; else row.push(w);   // "2 3/4" is one number
+    });
+    const s = { rows: [row], news: [[]], why: [''], exact: row.some((t) => P.isFrac(t)), hint: false, pair: false, by: false, pend: null, x: {} };
+    let r = row, n = 0; for (let st = P.plan(s, r); st; st = P.plan(s, r)) { r = st.row; need(++n < 24, 'simplify: the problem is too long'); } return s;
+  },
+  /* Which sign is done next: inside the first brackets that close, then powers, then × and ÷ from the left, then + and −. */
+  next(row) {
+    let lo = 0, hi = row.length; const CLOSE = ')]}', isC = (t) => t.length === 1 && CLOSE.indexOf(t) >= 0, close = row.findIndex(isC);
+    if (close >= 0) { hi = close; let o = -1; for (let j = close - 1; j >= 0; j--) if (this.isOpen(row[j])) { o = j; break; } need(o >= 0 && '([{'.indexOf(row[o]) === CLOSE.indexOf(row[close]), 'simplify: a bracket is not closed'); lo = o + 1; } else need(!row.some((t) => this.isOpen(t)), 'simplify: a bracket is not closed');
+    const find = (set) => { for (let i = lo; i < hi; i++) if (set.indexOf(row[i]) >= 0 && i > lo) return i; return -1; };
+    let i = find(['^']); if (i < 0) i = find(['×', '÷']); if (i < 0) i = find(['+', '−']);
+    need(i > lo && i < hi - 1 && this.isNum(row[i - 1]) && this.isNum(row[i + 1]), 'simplify: the problem is not written properly'); return i;
+  },
+  /* Every sign that could just as well go first as the next one: two × with a + between them can be done in either order. */
+  ready(row) {
+    if (row.length < 2) return []; const rank = (t) => t === '^' ? 3 : t === '×' || t === '÷' ? 2 : t === '+' || t === '−' ? 1 : 0, nx = this.next(row), at = (i) => rank(row[i] || ''), inside = (i) => { let n = 0; for (let j = 0; j < i; j++) n += this.isOpen(row[j]) ? 1 : ')]}'.indexOf(row[j]) >= 0 && row[j].length === 1 ? -1 : 0; return n; };
+    return row.map((t, i) => i).filter((i) => i === nx || (at(i) === at(nx) && at(i) > 0 && inside(i) === inside(nx) && this.isNum(row[i - 1]) && this.isNum(row[i + 1]) && at(i - 2) < at(i) && at(i + 2) <= at(i)));
+  },
+  /* The next step on paper: { row, news: [where the new numbers are], from: [what it was made from], kind, by }, or null when it is down to one number. */
+  plan(s, row) {
+    const P = this; if (row.length === 1) {
+      if (!s.exact || P.isMixed(row[0])) return null; const q = P.tb(row[0]), g = gcd(Math.abs(q[0]), q[1]); return q[1] > 1 && g > 1 ? { kind: 'lower', row: [P.str(q[0] / g, q[1] / g)], news: [0], from: [0], by: [g] } : null;
+    }
+    const i = P.next(row), o = row[i], put = (from, n, L) => row.slice(0, from).concat(L, row.slice(from + n));
+    const bare = (out, at) => { if (at > 0 && P.isOpen(out[at - 1]) && out[at + 1] === ')]}'['([{'.indexOf(out[at - 1])] && !(out[at + 2] === '^' && P.isFrac(out[at]))) { out.splice(at + 1, 1); out.splice(at - 1, 1); at--; } return [out, at]; };   // brackets go once one number is left in them
+    if (!s.exact) {
+      const a = P.val(row[i - 1]), b = P.val(row[i + 1]); need(o !== '÷' || b !== 0, 'simplify: it divides by zero');
+      const v = o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '÷' ? a / b : Math.pow(a, b), r = bare(put(i - 1, 3, [String(Number(v.toFixed(4))).replace('-', '−')]), i - 1); return { kind: o, row: r[0], news: [r[1]], from: [i - 1, i, i + 1] };
+    }
+    const A = row[i - 1], B = row[i + 1], a = P.tb(A), b = P.tb(B), one = (n, d) => { const r = bare(put(i - 1, 3, [P.str(n, d)]), i - 1); return { kind: o, row: r[0], news: [r[1]], from: [i - 1, i, i + 1] }; };
+    if (P.isMixed(A) || P.isMixed(B)) return { kind: 'heavy', row: put(i - 1, 3, [P.isMixed(A) ? P.str(a[0], a[1]) : A, o, P.isMixed(B) ? P.str(b[0], b[1]) : B]), news: [i - 1, i + 1].filter((k) => P.isMixed(row[k])), from: [i - 1, i + 1].filter((k) => P.isMixed(row[k])) };
+    if (o === '^') { need(b[1] === 1 && b[0] >= 0 && b[0] <= 6, 'simplify: a small whole number for the power'); return one(Math.pow(a[0], b[0]), Math.pow(a[1], b[0])); }
+    if (o === '×') return one(a[0] * b[0], a[1] * b[1]);
+    if (o === '÷') { need(b[0] !== 0, 'simplify: it divides by zero'); if (a[1] === 1 && b[1] === 1) return a[0] % b[0] === 0 ? one(a[0] / b[0], 1) : one(b[0] < 0 ? -a[0] : a[0], Math.abs(b[0])); return { kind: 'flip', row: put(i, 2, ['×', P.str(b[0] < 0 ? -b[1] : b[1], Math.abs(b[0]))]), news: [i + 1], from: [i, i + 1] }; }
+    if (a[1] === b[1]) return one(o === '+' ? a[0] + b[0] : a[0] - b[0], a[1]);
+    const L = lcm(a[1], b[1]), fa = L / a[1], fb = L / b[1], both = [[i - 1, fa], [i + 1, fb]].filter((k) => k[1] > 1);
+    return { kind: 'same', row: put(i - 1, 3, [P.str(a[0] * fa, L), o, P.str(b[0] * fb, L)]), news: both.map((k) => k[0]), from: both.map((k) => k[0]), by: both.map((k) => k[1]) };
+  },
+  last(s) { return s.rows[s.rows.length - 1]; },
+  add(s, row, news, kind) { s.rows.push(row); s.news.push(news); s.why.push(kind || ''); s.pend = null; s.hint = s.pair = s.by = false; s.x = {}; need(s.rows.length <= 9, 'simplify: too many lines to show'); },
+  begin(s) { if (s.pend) return s.pend; const st = this.plan(s, this.last(s)); need(st, 'simplify: it is already one number, and as simple as it goes'); s.pend = { row: st.row, news: st.news, from: st.from, kind: st.kind, by: st.by || null, got: st.news.map(() => ({})), lit: '' }; s.hint = false; return s.pend; },
+  finish(s) { const p = s.pend, keep = s.pair; this.add(s, p.row, p.news, p.kind); s.pair = false; if (keep) s.news[s.news.length - 1].lime = true; },
+  /* The blank a step fills: its first new number that still has an empty box. */
+  part(s, which) { const P = this, p = P.begin(s), k = p.news.findIndex((at, i) => !p.got[i][which]); need(k >= 0, 'simplify.' + (which === 'n' ? 'top' : 'bottom') + ': it is filled in already'); need(P.isFrac(p.row[p.news[k]]), 'simplify: the new number here is a whole number, so use next or start'); p.got[k][which] = true; p.lit = which; if (p.got.every((g) => g.n && g.d)) { const row = s.rows.length - 1; P.finish(s); s.lit = { row, which, at: p.from }; } },
+  width(s) { const P = this, one = (t) => { if (!P.isNum(t)) return 28; const m = t.replace('−', '').split(' '), f = m.pop().split('/'); return (/^−/.test(t) ? 22 : 0) + (m.length ? m[0].length * 25 + 6 : 0) + (f.length > 1 ? Math.max(f[0].length, f[1].length) * 19 + 12 : f[0].length * 26); }, line = (r, old) => r.reduce((a, t) => a + (one(t) + 10) * (old ? .78 : 1), 0), rows = s.rows.map((r, i) => line(r, i < s.rows.length - 1 || s.pend)).concat(s.pend ? [line(s.pend.row) + 30 * s.pend.news.length] : []); return lim(Math.max.apply(null, rows) + 90, 280, 1000); },
   signs(row) { return row.map((t, i) => '+−×÷^'.indexOf(t) >= 0 && t.length === 1 ? i : -1).filter((i) => i >= 0); },
-  draw(s) { const last = s.rows.length - 1, P = this; return '<div class="sf">' + s.rows.map((r, li) => { const nx = li === last && r.length > 1 ? P.next(r) : -1, sg = P.signs(r); return `<div class="sfr${li < last ? ' old' : ''}" data-part="row${li}">` + r.map((t, i) => { if (i > 0 && r[i - 1] === '^') return ''; const hi = s.hint && nx >= 0 && Math.abs(i - nx) <= 1, si = sg.indexOf(i); if (t === '^') { const ex = esc(r[i + 1] === undefined ? '' : r[i + 1]); return li === last && si >= 0 ? `<button class="sfpw${hi ? ' hi' : ''}${s.x[si] ? ' kpick' : ''}" data-tap="signs:${si}">${ex}</button>` : `<span class="sfpw${hi ? ' hi' : ''}" data-k="t${li}_${i + 1}">${ex}</span>`; } return li === last && si >= 0 ? `<button class="${hi ? 'hi' : ''}${s.x[si] ? ' kpick' : ''}" data-tap="signs:${si}">${t}</button>` : `<span class="${hi ? 'hi' : i === s.news[li] ? 'nw' : ''}" data-k="t${li}_${i}">${esc(t)}</span>`; }).join('') + '</div>'; }).join('') + '</div>'; },
-  ops: { hint(s, a) { s.hint = a.show !== false; }, next(s, a) { rng(a.n || 1).forEach(() => { const r = s.rows[s.rows.length - 1]; need(r.length > 1, 'simplify.next: it is already one number'); const o = PIECES.simplify.step(r); s.rows.push(o.row); s.news.push(o.at); }); s.x = {}; }, all(s) { while (s.rows[s.rows.length - 1].length > 1) { const o = PIECES.simplify.step(s.rows[s.rows.length - 1]); s.rows.push(o.row); s.news.push(o.at); } s.x = {}; }, back(s) { need(s.rows.length > 1, 'simplify.back: nothing to undo'); s.rows.pop(); s.news.pop(); s.x = {}; } },
-  tap(s, g, i) { s.x = s.x[i] ? {} : { [i]: true }; }, picked: PICK.picked,
-  indexOf(s, v) { const r = s.rows[s.rows.length - 1]; need(v === 'next' && r.length > 1, 'simplify: in a tap turn use "value": "next"'); return this.signs(r).indexOf(this.next(r)); }
+  /* One number as it is drawn. `lit` lights its top ("n") or its bottom ("d"). */
+  shown(t, lit) { const m = /^([−]?)(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); if (!m) return esc(t); return (m[1] ? '−' : '') + (m[2] ? esc(m[2]) : '') + `<span class="fr"><b${lit === 'n' ? ' class="sflt"' : ''}>${m[3]}</b><b${lit === 'd' ? ' class="sflt"' : ''}>${m[4]}</b></span>`; },
+  blank(t, got, slot) { const m = /^([−]?)(?:(\d+) )?(\d+)\/(\d+)$/.exec(t), cell = (v, on) => `<u class="${on ? 'set' : ''}">${on ? esc(v) : ''}</u>`; return m && !m[2] ? `<span class="sfb" data-slot="${slot}" data-part="new">${cell(m[1] + m[3], got.n)}<i></i>${cell(m[4], got.d)}</span>` : `<span class="sfb one" data-slot="${slot}" data-part="new">${cell(t, false)}</span>`; },
+  draw(s) {
+    const P = this, last = s.rows.length - 1, pend = s.pend, rows = s.rows.map((r, li) => ({ r, li })).concat(pend ? [{ r: pend.row, li: last + 1, p: pend }] : []);
+    return '<div class="sf">' + rows.map(({ r, li, p }) => {
+      const now = li === last, st = now && !p ? (pend || ((s.hint || s.pair || s.by) ? P.plan(s, r) : null)) : null, sg = P.signs(r), from = st ? st.from : [], lit = (i) => pend && now && pend.lit && pend.from.indexOf(i) >= 0 && P.isFrac(r[i]) ? pend.lit : s.lit && s.lit.row === li && s.lit.at.indexOf(i) >= 0 && li === last - 1 && !pend ? s.lit.which : '';
+      const body = r.map((t, i) => {
+        if (i > 0 && r[i - 1] === '^') return ''; const si = sg.indexOf(i), hot = s.hint && from.indexOf(i) >= 0, key = `data-k="t${li}_${i}"`;
+        if (p && p.news.indexOf(i) >= 0) { const k = p.news.indexOf(i); return P.blank(t, p.got[k], k ? 'new' + (k + 1) : 'new'); }
+        if (t === '^') { const ex = esc(r[i + 1] === undefined ? '' : r[i + 1]); return now && !pend && si >= 0 ? `<button class="sfpw${hot ? ' hi' : ''}${s.x[si] ? ' kpick' : ''}" data-tap="signs:${si}">${ex}</button>` : `<span class="sfpw${hot ? ' hi' : ''}" data-k="t${li}_${i + 1}">${ex}</span>`; }
+        if (si >= 0) return now && !pend ? `<button class="${hot ? 'hi' : ''}${s.x[si] ? ' kpick' : ''}" data-tap="signs:${si}">${t}</button>` : `<span class="${hot ? 'hi' : ''}" ${key}>${t}</span>`;
+        const nums = from.filter((k) => P.isNum(r[k])), col = hot ? 'hi' : s.pair && nums.indexOf(i) === 0 ? 'sfpa' : s.pair && nums.indexOf(i) === 1 ? 'sfpb' : s.news[li] && s.news[li].indexOf(i) >= 0 && !p ? (s.news[li].lime ? 'sfpn' : 'nw') : '', bk = st && s.by && st.by && from.indexOf(i) >= 0 ? st.by[from.indexOf(i)] : 0, sign = st && st.kind === 'lower' ? '÷' : '×';
+        return `<span class="sfx ${col}" ${key}>${P.isNum(t) ? P.shown(t, lit(i)) : esc(t)}${bk ? `<span class="sfby"><span>${sign} ${bk}</span><span>${sign} ${bk}</span></span>` : ''}</span>`;
+      }).join('');
+      return `<span class="sfe">${li ? '=' : ''}</span><div class="sfr${li < rows.length - 1 ? ' old' : ''}" data-part="row${li}">${body}</div>`;
+    }).join('') + '</div>';
+  },
+  ops: {
+    hint(s, a) { s.hint = a.show !== false; if (s.hint) s.pair = false; s.lit = null; }, pair(s, a) { s.pair = a.show !== false; if (s.pair) s.hint = false; }, by(s, a) { const P = PIECES.simplify, st = s.pend || P.plan(s, P.last(s)); need(a.show === false || (st && st.by), 'simplify.by: the next step does not make the bottoms the same or the fraction simpler'); s.by = a.show !== false; },
+    start(s) { s.lit = null; PIECES.simplify.begin(s); }, top(s) { PIECES.simplify.part(s, 'n'); }, bottom(s) { PIECES.simplify.part(s, 'd'); },
+    next(s, a) { const P = PIECES.simplify; rng(a.n || 1).forEach(() => { P.begin(s); P.finish(s); }); s.lit = null; },
+    pull(s) {
+      const P = PIECES.simplify, r = P.last(s); need(!s.pend && r.length === 7 && r[1] === '×' && r[5] === '×' && (r[3] === '+' || r[3] === '−'), 'simplify.pull: it needs two × with + or − between them, like 3 × 5 + 4 × 5');
+      const same = r[2] === r[6] ? [r[0], r[4], r[2], false] : r[0] === r[4] ? [r[2], r[6], r[0], true] : r[2] === r[4] ? [r[0], r[6], r[2], false] : r[0] === r[6] ? [r[2], r[4], r[0], false] : null; need(same, 'simplify.pull: the two parts have no number that is the same');
+      P.add(s, same[3] ? [same[2], '×', '(', same[0], r[3], same[1], ')'] : ['(', same[0], r[3], same[1], ')', '×', same[2]], same[3] ? [0] : [6], 'pull'); s.lit = null;
+    },
+    share(s) {
+      const P = PIECES.simplify, r = P.last(s), L = r.length === 7 && P.isOpen(r[0]) && r[5] === '×' ? [r[1], r[2], r[3], r[6], false] : r.length === 7 && P.isOpen(r[2]) && r[1] === '×' ? [r[3], r[4], r[5], r[0], true] : null; need(!s.pend && L && (L[1] === '+' || L[1] === '−'), 'simplify.share: it needs brackets with + or − in them next to one ×, like ( 3 + 4 ) × 5');
+      P.add(s, L[4] ? [L[3], '×', L[0], L[1], L[3], '×', L[2]] : [L[0], '×', L[3], L[1], L[2], '×', L[3]], L[4] ? [0, 4] : [2, 6], 'share'); s.lit = null;
+    },
+    mixed(s) { const P = PIECES.simplify, r = P.last(s), q = s.exact && r.length === 1 && !s.pend && !P.isMixed(r[0]) ? P.tb(r[0]) : null; need(q && q[1] > 1 && Math.abs(q[0]) > q[1], 'simplify.mixed: the answer so far is not a top-heavy fraction'); const n = Math.abs(q[0]); P.add(s, [(q[0] < 0 ? '−' : '') + Math.floor(n / q[1]) + ' ' + (n % q[1]) + '/' + q[1]], [0], 'mixed'); s.lit = null; },
+    all(s) { const P = PIECES.simplify; let n = 0; while (s.pend || P.plan(s, P.last(s))) { P.begin(s); P.finish(s); need(++n < 24, 'simplify: the problem is too long'); } s.lit = null; },
+    back(s) { s.lit = null; if (s.pend) { s.pend = null; return; } need(s.rows.length > 1, 'simplify.back: nothing to undo'); s.rows.pop(); s.news.pop(); s.why.pop(); s.hint = s.pair = s.by = false; s.x = {}; }
+  },
+  tap(s, g, i) { const on = s.x[i]; s.x = {}; if (!on) s.x[i] = true; }, picked: PICK.picked,
+  indexOf(s, v) { const r = this.last(s); return v === 'next' && r.length > 1 ? this.signs(r).indexOf(this.next(r)) : -1; },
+  also(s, v) { const r = this.last(s), sg = this.signs(r); return v === 'next' ? this.ready(r).map((i) => sg.indexOf(i)) : []; },
+  /* The kid's answer lands in the blank. It has to be the number the line really comes to. */
+  fill(s, slot, v) {
+    const P = this, p = P.begin(s), k = slot === 'new' ? 0 : slot === 'new2' ? 1 : -1; need(k >= 0 && p.news[k] !== undefined, 'simplify: no blank called ' + slot);
+    const want = p.row[p.news[k]], said = String(v).trim().replace('-', '−').replace(/\s*\/\s*/, '/'); need(said === want || (!s.exact && P.val(said) === P.val(want)), 'simplify: this line comes to ' + want + ', not ' + said);
+    p.got[k] = { n: true, d: true, whole: true }; p.lit = ''; if (p.got.every((g) => g.n && g.d)) { P.finish(s); s.lit = null; }
+  }
 });
 
 KIT.piece('slice', {
@@ -6328,7 +6444,7 @@ KIT.piece('wordproblem', {
 
 KIT.piece('write', {
   css: `.wglue{display:inline-flex;align-items:center;gap:.04em}.ksup{font-size:.6em;line-height:0;vertical-align:.75em;margin-left:.03em}`,
-  spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
+  spec: {"what": "Lines of written math or words, with blanks to fill.", "use": "Number sentences, equations, steps of working, anything a teacher would write on the board. A token like [a] or ? is a blank. A token like 3/4 is drawn as a stacked fraction. At most 5 lines. Keep a line short: up to 18 letters at left, 36 at right, 46 at full. Longer words go to the speech, not the board.", "params": {"lines": "list of strings; put spaces between tokens", "size": "big | small", "empty": "true draws blanks as empty boxes with no ? inside (use when the answer is itself a ? mark)"}, "ops": {"line": {"text": "add a line"}, "fill": {"slot": "blank name", "value": ""}, "erase": {"line": "index"}, "set": {"lines": "replace everything"}}, "slots": "the name inside [ ], or q<line>_<token> for a bare ?. A named blank may sit inside a word or next to a mark, like b[a]l or [a].", "parts": "l<line>, l<line>.t<token>", "sample": {"params": {"lines": ["3 × 6 = [p]"]}, "ops": [{"op": "line", "text": "3 × 5 + 3 × 1 = [q]"}, {"op": "fill", "slot": "q", "value": 18}, {"op": "fill", "slot": "p", "value": 18}]}, "group": "General", "version": 1},
   init(p) { const s = { lines: (p.lines || []).map((t, i) => ({ k: i, t: String(t) })), fills: {}, nk: 100, size: p.size || 'big', empty: !!p.empty }; this.fits(s); return s; },
   /* a line longer than the board can hold runs off both edges, so refuse it */
   fits(s) { const max = s.size === 'small' ? 65 : 48; s.lines.forEach((l, li) => need(this.chars(s, l, li) <= max, 'write: the line "' + l.t.slice(0, 40) + '..." is too long to fit the board; split it into shorter lines')); },

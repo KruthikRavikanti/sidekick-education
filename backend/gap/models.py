@@ -8,6 +8,11 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
 
+class SkillName(Input):
+    id: str
+    name: str
+
+
 class SkillPractice(Input):
     testId: str
     at: float
@@ -49,6 +54,10 @@ class ParentSkill(Input):
     parentExplanation: str | None = None
     observedPattern: str | None = None
     homeTip: str | None = None
+    # The earlier skill the child works on before this one, because this one builds on it. And, when a game marked this skill, the
+    # later skill it was a check for.
+    workingOnFirst: SkillName | None = None
+    checkedFor: SkillName | None = None
     # Finished practice puzzles that asked about this skill, newest first, and the one the newest miss came from.
     practiceTests: list[SkillPractice] = Field(default_factory=list)
     practiceNoticed: SkillPractice | None = None

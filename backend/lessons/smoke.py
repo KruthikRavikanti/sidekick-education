@@ -15,9 +15,9 @@ from .config import LessonSettings
 from .frame import pieces_used
 
 
-def _item(n, problem, kid_answer, skill, marked, directions='Show your work.'):
+def _item(n, problem, kid_answer, skill, marked, directions='Show your work.', example='', work=''):
     ask = marked == 'not right'
-    return {'n': n, 'ref': f'smoke-{n}', 'problem': problem, 'choices': [], 'context': [directions], 'kid_answer': kid_answer, 'kid_work': '',
+    return {'n': n, 'ref': f'smoke-{n}', 'problem': problem, 'choices': [], 'context': [directions], 'kid_answer': kid_answer, 'kid_work': work, 'example': example,
             'answer': '', 'check': '', 'slip': '', 'subskill_id': skill, 'marked': marked, 'confidence': 'clear', 'unsure': '', 'ask': ask, 'hold': not ask}
 
 
@@ -44,7 +44,45 @@ PAGES = {
     'rates': _page('6', 'Ratio word problems',
                    _item('1', 'A 2-month gym membership costs $125. At the same rate, how much do 8 months cost?', '7.8', '6.RP.A.3-1', 'not right', 'Solve.')),
 }
+# The problem that confused a real child (issue #182), kept as a test for good: at two grades, with a method named in the directions,
+# with an example worked out on the page, and with no clue at all. Each should get its own lesson.
+_HOMEWORK = '3/7 × 1/5 + 2/7 × 1/5 ='
+PAGES |= {
+    'homework': _page('7', 'Order of operations with fractions', _item('4', _HOMEWORK, '5/70', '7.NS.A.3-1', 'not right', 'Find the value.')),
+    'homework-grade-4': _page('4', 'Order of operations with fractions', _item('4', _HOMEWORK, '5/70', '7.NS.A.3-1', 'not right', 'Find the value.')),
+    'homework-named': _page('7', 'Order of operations with fractions', _item('4', _HOMEWORK, '5/70', '7.NS.A.3-1', 'not right', 'Use the distributive property to find each value.')),
+    'homework-example': _page('7', 'Fractions', _item('4', _HOMEWORK, '5/70', '7.NS.A.3-1', 'not right', 'Find the value.',
+                                                    example='Example\n1/3 × 1/4 + 1/3 × 2/4\n= 1/3 × (1/4 + 2/4)\n= 1/3 × 3/4\n= 3/12\n= 1/4')),
+}
 PAGE = PAGES['subtraction']
+
+
+def outline(lesson):
+    """A lesson in plain words, for a person to read: its way, its steps, what is said, and what the child is asked to do."""
+    out = [f"{lesson.get('title')} | way: {(lesson.get('way') or {}).get('name', '-')} (from: {(lesson.get('way') or {}).get('from', '-')})", f"steps: {' > '.join(lesson.get('steps') or [])}", f"find: {(lesson.get('source') or {}).get('find')}"]
+    from .engine.checks import _events
+    for part in lesson.get('parts') or []:
+        out.append(f"[{part.get('name')}]")
+        for kind, item, _ in _events(lesson, part):
+            if kind == 'say':
+                out.append('  ' + item)
+            elif kind == 'turn':
+                choices = ' / '.join(str(option.get('t')) for option in item.get('options') or []) or ' / '.join(str(tile) for tile in item.get('tiles') or [])
+                out.append(f"  >> {item.get('type')}{' (alone)' if item.get('alone') else ''}: {item.get('ask')}" + (f' [{choices}]' if choices else '') + f" right: {item.get('right', item.get('value', item.get('count')))}")
+            else:
+                out.append('    . ' + ' '.join(f'{key}={value}' for key, value in item.items() if key != 'when'))
+    out.append(f"trick: {lesson.get('trick')}")
+    return '\n'.join(out)
+
+
+def packed(lesson, name, size=3000):
+    """The whole script as short lines of text, so it can be taken from a log and played somewhere else."""
+    import base64
+    import json
+    import zlib
+    text = base64.b64encode(zlib.compress(json.dumps(lesson, ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)).decode('ascii')
+    parts = [text[at:at + size] for at in range(0, len(text), size)]
+    return [f'lesson smoke-script {name} {index}/{len(parts)} {part}' for index, part in enumerate(parts, 1)]
 
 
 async def run(settings=None, adapter=None, voice=None, robot=None, page='subtraction', keep=None):
@@ -65,7 +103,7 @@ async def run(settings=None, adapter=None, voice=None, robot=None, page='subtrac
         out = {'page': page, 'status': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'voice': result.voice, 'model': str(getattr(adapter, 'model', ''))[:60],
                'clips': len(result.audio or {}), 'audioKb': round(sum(len(data) for data in (result.audio or {}).values()) / 1024),
                'spokenSeconds': round(sum(clip.get('d', 0) for clip in (result.lesson or {}).get('clips', {}).values())),
-               'pieces': pieces_used(result.lesson or {})[:8],
+               'pieces': pieces_used(result.lesson or {})[:8], 'way': (result.lesson or {}).get('way'),
                'tries': [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:4]]} for entry in result.history[-4:]]}
         if result.kit_request:
             out['kitRequest'] = {key: str(value)[:200] for key, value in result.kit_request.items()}
@@ -85,6 +123,27 @@ async def run(settings=None, adapter=None, voice=None, robot=None, page='subtrac
     return out
 
 
+async def another(lesson, page, settings=None, adapter=None, voice=None, turns=2):
+    """Write "Show me another way" for the first turns of a built lesson, every kind there is. Yields (summary, explanation or None)."""
+    from . import another as ways
+    settings = settings or LessonSettings.from_env()
+    if adapter is None:
+        from .writer import ModelLessonAdapter
+        adapter = ModelLessonAdapter(settings)
+    if voice is None:
+        from .voice import make_voice
+        voice = make_voice(settings)
+    places = [(part, step) for part, one in enumerate(lesson['parts']) for step, item in enumerate(one.get('steps') or [])
+              if 'turn' in item and not item['turn'].get('alone') and (item['turn'].get('type') != 'choose' or item['turn'].get('must'))]   # the steps that have the button
+    skill, grade = lesson['skill']['id'], PAGES[page]['kid']['grade']
+    for part, step in places[:turns]:
+        for kind in ways.kinds_for(lesson, part, step, skill):
+            started, row = time.time(), {'id': f'{page}-{part}-{step}-{kind}', 'part': part, 'step': step, 'kind': kind}
+            made, _, _, history = await ways.make(lesson, {'subskill_id': skill}, row, grade, adapter, voice)
+            yield {'page': page, 'turn': lesson['parts'][part]['steps'][step]['turn'].get('ask'), 'kind': kind, 'made': made is not None, 'seconds': round(time.time() - started),
+                   'pieces': pieces_used(made or {}), 'tries': [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:3]]} for entry in history]}, made
+
+
 async def run_and_log(option='true'):
     """The check the server runs at start when SIDEKICK_LESSONS_SMOKE is set.
 
@@ -92,9 +151,7 @@ async def run_and_log(option='true'):
     "all:show") also writes each built lesson's script to the log, packed, so it can be played back elsewhere.
     Every line is about a made-up page; nothing here touches a family's work.
     """
-    import base64
     import json
-    import zlib
     from . import service
     choice, _, extra = str(option).strip().casefold().partition(':')
     names = list(PAGES) if choice == 'all' else [choice] if choice in PAGES else ['subtraction']
@@ -107,10 +164,8 @@ async def run_and_log(option='true'):
         service.set_smoke({'status': 'running', 'pages': dict(done)})
         print('lesson smoke ' + json.dumps(result, ensure_ascii=False, separators=(',', ':')), flush=True)
         if extra == 'show' and keep.get('lesson'):
-            packed = base64.b64encode(zlib.compress(json.dumps(keep['lesson'], ensure_ascii=False, separators=(',', ':')).encode('utf-8'), 9)).decode('ascii')
-            parts = [packed[at:at + 3000] for at in range(0, len(packed), 3000)]
-            for index, part in enumerate(parts, 1):
-                print(f'lesson smoke-script {name} {index}/{len(parts)} {part}', flush=True)
+            for line in packed(keep['lesson'], name):
+                print(line, flush=True)
     summary = {'status': 'done', 'built': sum(1 for state in done.values() if state == 'built'), 'of': len(done), 'pages': done, 'seconds': round(time.time() - started)}
     service.set_smoke(summary)
     print('lesson smoke-done ' + json.dumps(summary, separators=(',', ':')), flush=True)

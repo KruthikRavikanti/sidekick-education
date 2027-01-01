@@ -10,6 +10,7 @@ Usage: lesson_fixture.py <database-url> <kid-id> <upload-id>
 """
 import asyncio
 import json
+import secrets
 import sys
 import tempfile
 from pathlib import Path
@@ -18,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from backend.accounts import SecurityContext, Settings
 from backend.gap.homework import resume_upload
-from backend.lessons import library
+from backend.lessons import another, library
 from backend.lessons.build import LessonResult
 from backend.lessons.engine import checks
 from backend.lessons.frame import kit_bundle
@@ -27,6 +28,25 @@ from backend.lessons.robot import failures, run_robot
 from game_play_fixture import SyntheticDecisions
 
 LESSON = Path(__file__).resolve().parents[2] / 'backend' / 'lessons' / 'engine' / 'lessons' / 'area-inside.json'
+
+
+# "Show me another way" for the last step of the lesson ("How many squares inside?"), written by hand: the way it is written on paper.
+ANOTHER = {'facts': ['2 × 4 = 8'], 'parts': [{'steps': [
+    {'do': [{'op': 'put', 'id': 'w', 'piece': 'write', 'at': 'full', 'lines': ['2 rows of 4'], 'size': 'big'}]},
+    {'say': ['Here is a smaller one.', 'It has 2 rows, with 4 squares in each row.', {'t': 'Write 2 times 4.', 'do': [{'op': 'line', 'id': 'w', 'text': '2 × 4 = 8', 'when': .5}]},
+             'That counts every square inside.', 'Now try yours the same way.']}]}]}
+
+
+def store_another(conn, security, lesson, lesson_id, kid_id):
+    """A ready explanation for that step, through the same checks as one a model writes."""
+    part, step = next((p, s) for p, one in enumerate(lesson['parts']) for s, item in enumerate(one['steps']) if (item.get('turn') or {}).get('ask') == 'How many squares inside?')
+    row = {'id': library.uid(), 'part': part, 'step': step, 'kind': another.kinds_for(lesson, part, step, lesson['skill']['id'])[0]}
+    made, problems = another.check(another.prepare(ANOTHER, row), lesson['parts'][part]['steps'][step]['turn'], ['grid'], {})
+    assert made, problems
+    checks.silent_timing(made)
+    now = security.clock.now()
+    conn.execute("INSERT INTO lesson_another(id,lesson_id,kid_id,part,step,kind,status,script_json,kit_js,message_token,created_at,updated_at) VALUES (?,?,?,?,?,?,'ready',?,?,?,?,?)",
+                 (row['id'], lesson_id, kid_id, part, step, row['kind'], library.encode(made), kit_bundle(made), secrets.token_urlsafe(24), now, now))
 
 
 async def main():
@@ -57,6 +77,7 @@ async def main():
         built = LessonResult(outcome='built', lesson=lesson, bundle=bundle, report=report, voice='silent',
                              brief={'item': {'ref': 'stand-in'}, 'skill': {'subskill_id': source['skill']['id']}})
         lesson_id = library.save_lesson(conn, security.clock.now(), kid_id, upload_id, built, lesson_id=library.uid(), model='explicit-synthetic-lesson-test')
+        store_another(conn, security, lesson, lesson_id, kid_id)
 
     def no_transcription(_image):
         raise AssertionError('The actual browser upload must already have transcribed the page.')

@@ -10,8 +10,10 @@ The script is the only part a writer (a person or a model) produces.
 """
 import json, re
 from fractions import Fraction
+from math import gcd, prod
 
 from .kit.catalog import CATALOG, ROOM
+from .say import aloud, with_fractions
 
 PIECES, TURNS, RULES = CATALOG['pieces'], CATALOG['turns'], CATALOG['rules']
 BOARD_OPS = set(CATALOG['board']['ops'])
@@ -31,14 +33,14 @@ GROUPED = re.compile(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)')
 def ungroup(text): return GROUPED.sub(lambda m: m.group().replace(',', ''), text)
 
 def spoken_numbers(text):
-    """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six').
+    """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six', 'three thirty-fifths').
     'one ten' is two numbers, not eleven."""
     out, cur, last = [], None, None
     def push():
         nonlocal cur, last
         if cur is not None: out.append(cur)
         cur, last = None, None
-    for w in re.findall(r"[a-z]+|\d+", ungroup(text.lower()).replace('-', ' ')):
+    for w in re.findall(r"[a-z]+|\d+", ungroup(with_fractions(text)).replace('-', ' ')):
         if w.isdigit(): push(); out.append(int(w))
         elif w in TENS:
             if last == 'hundred': cur += TENS[w]
@@ -73,14 +75,20 @@ def round_half_up(x, places):
     r = Fraction(int(n + Fraction(1, 2)), 1) / q
     return r if x >= 0 else -r
 
+_PERCENT_OF = re.compile(r'(\d+(?:\.\d+)?)\s*%\s+of\s+(?=[\d(])')
+_FRACTION_OF = re.compile(r'(?<![\d./])(\d+/\d+)\s+of\s+(?=[\d(])')
+
 def check_fact(fact):
     """True, False, or a string saying why it could not be read. Exact arithmetic only.
     Mixed numbers may be written the way a child writes them ("1 3/5 + 1 1/4 = 2 17/20"); write a division
     with ÷ or with spaces round the slash ("8 / 5"). A chain is allowed ("5/8 < 7/10 < 13/12"): every link must hold.
     A rounded answer is written with ≈: "37 × 0.4 ÷ 8 ≈ 1.9" holds when the left side, rounded to as many
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
-    s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
+    # "25% of 80 = 20", "10% + 15% = 25%" and "1/4 of 80 = 20" are number sentences too.
+    s = re.sub(r'(\d+(?:\.\d+)?)\s*%', r'(\1/100)', _FRACTION_OF.sub(r'(\1) × ', _PERCENT_OF.sub(r'(\1/100) × ', ungroup(fact))))
+    s = s.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
+    s = re.sub(r'(?<=[\d)])(?=\()', '*', s)   # 2(3 + 4) is 2 × (3 + 4)
     # A fraction is one number: dividing by 1/2 is not dividing by 1 and then by 2.
     s = FRACTION.sub(r'(\1/\2)', MIXED.sub(r'(\1+\2/\3)', s))
     m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
@@ -185,8 +193,8 @@ def validate(L):
         nums_in(f)
     nums_in(L.get('source') or {})
     nums_in(L.get('steps') or [])
-    kid_turns = 0
-    if not RULES['length']['parts'][0] <= len(L['parts']) <= RULES['length']['parts'][1]: errs.append(f'{len(L["parts"])} parts; the recipe allows {RULES["length"]["parts"]}')
+    kid_turns, small = 0, bool(L.get('another'))   # `small`: one more way to see one step (another.py), a single part with no turn
+    if not small and not RULES['length']['parts'][0] <= len(L['parts']) <= RULES['length']['parts'][1]: errs.append(f'{len(L["parts"])} parts; the recipe allows {RULES["length"]["parts"]}')
     for pi, part in enumerate(L['parts']):
         has_turn = False
         for si, st in enumerate(part['steps']):
@@ -254,7 +262,7 @@ def validate(L):
             else: errs.append(f'{where}: a step must be do, say, wait or turn')
         if part.get('kid') and not has_turn: errs.append(f'part {pi + 1} "{part["name"]}" is marked as a kid part but has no turn')
         if has_turn and not part.get('kid'): warns.append(f'part {pi + 1} "{part["name"]}" has a turn but is not marked kid')
-    if kid_turns < RULES['length']['kid_turns_min']: errs.append(f'only {kid_turns} kid turn(s); the recipe needs at least {RULES["length"]["kid_turns_min"]}')
+    if kid_turns < RULES['length']['kid_turns_min'] and not small: errs.append(f'only {kid_turns} kid turn(s); the recipe needs at least {RULES["length"]["kid_turns_min"]}')
     for cid, c in L['clips'].items():
         for sen in c['s']:
             for n in spoken_numbers(sen['t']):
@@ -447,6 +455,21 @@ def structure_errors(L):
             if yours is not None and not any(pi == yours for pi, _ in lit_steps): errs.append(f'part {yours + 1} "{parts[yours].get("name", "")}" is a step of the plan: light the step the child does there')
     return errs
 
+EASY_BOTTOMS = 40   # how big two bottoms may multiply to before a new fraction problem is a lot more work than the child's own
+
+def _harder_fractions(ask, problem):
+    """A new fraction problem is no harder than the child's own. 4/9 × 4/8 + 8/9 × 4/8 is the same kind as 3/7 × 1/5 + 2/7 × 1/5, and
+    far more work: a child who gets it wrong may have lost the way in 48/72, not in what the lesson was about."""
+    def fractions(text): return [(int(top), int(bottom)) for top, bottom in re.findall(r'(?<![\d/.])(\d+)/(\d+)(?![\d/])', str(text or '')) if int(bottom)]
+    theirs, new = fractions(problem), fractions(ask)
+    if not theirs or not new: return []
+    errs = []
+    simple = lambda pairs: all(gcd(top, bottom) == 1 for top, bottom in pairs)
+    if simple(theirs) and not simple(new): errs.append('in the problem the child does alone, write every fraction in its simplest form (1/2, not 4/8), as in their own problem')
+    size = lambda pairs: prod({bottom for _, bottom in pairs})
+    if size(new) > max(EASY_BOTTOMS, 1.5 * size(theirs)): errs.append('the fractions in the problem the child does alone are harder than theirs: use smaller bottoms, so it checks the idea and not big multiplying')
+    return errs
+
 def alone_errors(L):
     """A lesson ends with one new problem the child does alone: that is how anyone finds out whether it worked. Only the child's own
     problem taken a step further ("right") does without, because its last part is a new problem already."""
@@ -460,10 +483,11 @@ def alone_errors(L):
     if not any(entry[0] == part and entry[1] < at for entry in turns): errs.append('in the last part the child first finds the answer to their own problem, and only then gets the new one ("alone")')
     if turn.get('type') not in ('number', 'choose', 'word'): errs.append('the turn the child does alone is a number, choose or word turn: there is no picture left to work on')
     if turn.get('type') == 'choose' and not turn.get('must'): errs.append('the turn the child does alone needs "must": true, so only the right answer counts')
-    numbers = lambda text: re.findall(r'\d+(?:\.\d+)?', ungroup(str(text or '')))
+    numbers = lambda text: re.findall(r'\d+/\d+|\d+(?:\.\d+)?', ungroup(str(text or '')))   # 2/5 is a new number beside 2/7 and 1/5
     if not str(turn.get('ask') or '').strip(): errs.append('put the whole new problem in "ask" on the turn the child does alone')
     elif numbers(turn['ask']) and set(numbers(turn['ask'])) <= set(numbers(source.get('problem'))):
         errs.append('the problem the child does alone needs new numbers, not the ones from their own problem')
+    else: errs += _harder_fractions(turn['ask'], source.get('problem'))
     up = {}
     for pi, one in enumerate(parts):
         for kind, item, _ in _events({**L, 'parts': parts}, {**one, 'steps': one['steps'][:at]} if pi == part else one):
@@ -474,6 +498,89 @@ def alone_errors(L):
     if up: errs.append(f'clear the board before the problem the child does alone: put away {", ".join(sorted(str(key) for key in up))}')
     return errs
 
+# ---------------------------------------------------------------- is it clear, and is it for this child?
+# The words a direction starts with. "Now tap the sign" is a direction too.
+DIRECTION = re.compile(r"^(?:now|next|first|then|ok|okay|great|good)?,?\s*(?:you\s+)?(tap|pick|choose|select|find|drag|sort|match|put|type|write|fill|press|move|slide|circle|shade|color|colour|build|draw|group|mark|label|cross|count)\b", re.I)
+CLASS_CLAIM = re.compile(r"\b(?:your|the|his|her)\s+(?:teacher|class|classroom)(?:['\u2019]s)?\b|\b(?:in|from) class\b|\bthe way you (?:learned|learnt|were taught)\b", re.I)
+
+
+def _direction(text):
+    found = DIRECTION.match(str(text or '').strip())
+    return found[1].lower() if found else None
+
+
+def _content(text):
+    """The words that say what a direction is about."""
+    return {word.rstrip('s') for word in re.findall(r'[a-z]{3,}|\d+(?:/\d+)?', str(text).lower()) if not DIRECTION.match(word) and word not in {'the', 'and', 'that', 'this', 'with', 'for', 'you', 'your', 'one', 'are', 'all', 'then', 'now', 'from', 'each', 'every'}}
+
+
+def clear_errors(L):
+    """One direction at a time. The card tells the child what to do, and what the friend said last (it is still in the speech bubble
+    while the child works) never asks for something else. What a kid turn starts with is not lit up already."""
+    errs, clips = [], L.get('clips') or {}
+    for pi, part in enumerate(L.get('parts') or []):
+        where, heard, lit = f'part {pi + 1} "{part.get("name", "")}"', '', {}
+        for kind, item, _ in _events(L, part):
+            if kind == 'say': heard = item
+            elif kind == 'act' and item.get('op') == 'mark':
+                lit.pop(item.get('id'), None)
+                if item.get('style') in LIT: lit[item.get('id')] = str(item.get('part') or '')
+            elif kind == 'act' and item.get('op') in ('putaway', 'wipe'): lit = {} if item['op'] == 'wipe' else {k: v for k, v in lit.items() if k != item.get('id')}
+            elif kind == 'turn':
+                ask = str(item.get('ask') or '')
+                directions = [found for found in map(_direction, re.split(r'(?<=[.!?])\s+|,\s*(?:and\s+)?then\s+|\s+and then\s+', ask)) if found]
+                if len(directions) > 1: errs.append(f'{where}: the card gives two directions in "{ask}": ask for one thing, and give the next one its own turn')
+                card, bubble = directions[0] if directions else None, _direction(heard)
+                # "Fill every row." under "Tap the empty squares to fill every row." is one direction said twice. Two that share few words are two.
+                mine, theirs = _content(ask), _content(heard)
+                if card and bubble and card != bubble and len(mine & theirs) * 2 < len(mine):
+                    errs.append(f'{where}: the card says "{ask}" while the speech bubble still says "{heard}": both are on the screen together, so the last line before a turn says the same thing as the card, or asks a question about it')
+                heard = ''
+    return errs
+
+
+def level_errors(L, level):
+    """Sentences as long as this child can take in, by their grade (level.py). Counted as they are said out loud."""
+    if not level: return []
+    most, never = level['words'], level['never_over']
+    lines = [sen['t'] for clip in (L.get('clips') or {}).values() for sen in clip['s']]
+    count = lambda text: len(re.findall(r"[^\s]+", text))
+    over, far = [t for t in lines if count(t) > most], [t for t in lines if count(t) > never]
+    errs = [f'"{t}" is {count(t)} words: a child in grade {level["kid_grade"]} needs {most} at most. Say it in two sentences' for t in far[:6]]
+    if not far and len(over) * 4 > len(lines): errs.append(f'{len(over)} of {len(lines)} lines are longer than {most} words, which is too much for grade {level["kid_grade"]}: shorten them, like "{over[0]}"')
+    return errs
+
+
+def way_errors(L, way):
+    """A lesson only says "your teacher" or "your class" when the page itself shows how the class does it (method.py)."""
+    if way and way.get('class_way'): return []
+    texts = [sen['t'] for clip in (L.get('clips') or {}).values() for sen in clip['s']] + [str(L.get(k) or '') for k in ('title', 'sub', 'trick', 'end')]
+    return [f'"{t}" says how the class does it, and nothing on the page shows that: say "one way" or just do the step' for t in texts if CLASS_CLAIM.search(t)][:3]
+
+
+def another_errors(L, turn, avoid=()):
+    """One more way to see one step (another.py): one short part, no turn, one new picture, and never the answer the child is about to give."""
+    parts, errs, puts, said = L.get('parts') or [], [], [], 0
+    if len(parts) != 1: return ['return exactly one part']
+    texts = []
+    for kind, item, _ in _events(L, parts[0]):
+        if kind == 'turn': errs.append('no turn here: the child does their own step right after this')
+        elif kind == 'say': said += 1; texts.append(item)
+        elif item.get('op') in ('slip', 'trick', 'now', 'celebrate'): errs.append(f'leave out "{item["op"]}": this is only one step seen another way')
+        else:
+            if item.get('op') == 'put': puts.append(item.get('piece'))
+            texts.append(json.dumps({k: v for k, v in item.items() if k not in ('op', 'id', 'piece', 'at', 'when', 'style', 'part')}, ensure_ascii=False))
+    if not 4 <= said <= 9: errs.append(f'it says {said} sentence(s): use 4 to 8')
+    if not 1 <= len(puts) <= 2: errs.append(f'it puts up {len(puts)} pieces: use one, or two at most')
+    for piece in puts:
+        if piece in avoid: errs.append(f'the child has just seen "{piece}" and it did not help: use another kind of picture')
+    right = str(turn.get('right') if turn.get('type') in ('number', 'word') else next((o.get('t') for o in turn.get('options') or [] if o.get('id') == turn.get('right')), '') or '').strip()
+    if re.fullmatch(r'-?\d+(?:\.\d+)?|(?:\d+ )?\d+/\d+', right) and (not right.isdigit() or int(right) >= 10):
+        token = re.compile(r'(?<![\d./])' + re.escape(right) + r'(?![\d/]|\.\d)')
+        if any(token.search(with_fractions(t)) for t in texts): errs.append(f'it gives away {right}, the answer to the step the child is on: show the idea with other numbers, or stop one move short')
+    return list(dict.fromkeys(errs))
+
+
 # ---------------------------------------------------------------- timing without sound
 def silent_timing(L):
     """Give every clip the timing the player needs when there is no recorded voice: about 15 characters a second,
@@ -482,7 +589,7 @@ def silent_timing(L):
     for c in L['clips'].values():
         pos = .06
         for i, sen in enumerate(c['s']):
-            dur = max(.9, len(sen['t']) / 15)
+            dur = max(.9, len(aloud(sen['t'])) / 15)
             sen['a'], sen['b'] = round(pos, 2), round(pos + dur, 2); pos += dur
             if i < len(c['s']) - 1: pos += pause_after(sen['t'])
         c['d'] = round(pos + .15, 2); total += c['d']

@@ -668,6 +668,26 @@ test("the biggest need is first in an area", async ({ page, context }) => {
   await expect(page.locator(".skill-map-panel .skill-card h4")).toHaveText(["0 right, 3 wrong", "1 right, 1 wrong", "3 right, 1 wrong"]);
 });
 
+test("a skill card says which earlier skill comes first, and an earlier skill says why it is there", async ({ page, context }) => {
+  const family = await createFamily(context);
+  await page.route(`**/api/parent/dashboard/${family.kid.id}`, async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    const [later, earlier] = data.skills.filter((skill: { area: string }) => skill.area === "Fractions");
+    Object.assign(later, { status: "needs_support", name: "Add fractions", workingOnFirst: { id: earlier.id, name: "Equal fractions" } });
+    Object.assign(earlier, { status: "needs_support", basis: "play", name: "Equal fractions", checkedFor: { id: later.id, name: "Add fractions" } });
+    return route.fulfill({ response, json: data });
+  });
+  await openParent(page, context);
+  await page.getByRole("button", { name: /^Fractions/ }).click();
+  const card = (name: string) => page.locator(".skill-map-panel .skill-card").filter({ has: page.getByRole("heading", { name, exact: true }) });
+  await expect(card("Add fractions")).toContainText("Working on “Equal fractions” first, since “Add fractions” builds on it.");
+  await expect(card("Equal fractions")).toContainText("The last round of a game on this was hard for Alex. “Add fractions” builds on it, so this comes first.");
+  await expect(card("Equal fractions")).not.toContainText("Working on");
+  await card("Add fractions").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-skill-comes-first.png", fullPage: true });
+});
+
 test("a Google family that is locked out is offered Google, not a password it never had", async ({ page, context }) => {
   await createFamily(context);
   await mutate(context.request, "/api/session/picker");

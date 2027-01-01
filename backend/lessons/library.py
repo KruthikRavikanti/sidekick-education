@@ -205,6 +205,7 @@ def replace_lesson(conn, lesson_id, result, *, model):
         encode({**slim_report(result.report), 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'notes': [str(note)[:300] for note in result.notes][:20]}),
         encode(result.review) if result.review is not None else None, lesson_id))
     conn.execute('DELETE FROM lesson_audio WHERE lesson_id=?', (lesson_id,))
+    conn.execute('DELETE FROM lesson_another WHERE lesson_id=?', (lesson_id,))   # they explained steps of the version before
     conn.executemany('INSERT INTO lesson_audio VALUES (?,?,?)', [(lesson_id, clip, data) for clip, data in (result.audio or {}).items()])
 
 

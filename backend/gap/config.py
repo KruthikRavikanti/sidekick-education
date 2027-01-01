@@ -25,6 +25,8 @@ class LearningConfig:
     # A gap closes only after the skill is shown on this many different days after the work that marked it,
     # by a game done well without hints or by enough right answers.
     success_days_to_close_gap: int = 2
+    # When a skill needs support, how many steps back the earlier skills it builds on are checked and practiced first.
+    levels_back: int = 2
     mapping_confidence: float = .6
 
     def date(self, timestamp: float) -> str:

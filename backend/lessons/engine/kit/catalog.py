@@ -29,7 +29,7 @@ BOARD = {
 
 TURNS = {
  "choose": {"what": "Two or three buttons.", "fields": {"ask": "short words on the card", "options": "list of {id, t, hear}: t is a few words, or \"icon:name\" for a picture; give hear (a word or sentence) and the kid can tap to listen to that option", "right": "id of the right option", "must": "true if only the right option moves on; leave out for a think-first question where either answer moves on", "reply": "{option id: what Sidekick says back}"}},
- "number": {"what": "The kid gives a number, by dragging a tile or on a keypad.", "fields": {"ask": "", "right": "the number", "proof": "REQUIRED: the fact that makes it right, like '17 - 9 = 8'", "tiles": "list of numbers to offer (include the slip), or leave out for a keypad, which also takes a fraction (3/4), a mixed number, a decimal or a negative number", "commas": "true writes big tile numbers with commas, like 47,000 (leave out where the slip is a number written without them)", "keys": "extra keypad keys: / for fractions, . for decimals, - for negatives", "into": "{id, slot}: where the answer lands on the board", "slip": "the answer the known slip would give"}},
+ "number": {"what": "The kid gives a number, by dragging a tile or on a keypad.", "fields": {"ask": "", "right": "the number", "proof": "REQUIRED: the fact that makes it right, like '17 - 9 = 8'", "tiles": "list of numbers to offer (include the slip), or leave out for a keypad. When the answer is a fraction or a mixed number the card shows a top box and a bottom box (and one in front for the whole number), so never ask for a slash", "commas": "true writes big tile numbers with commas, like 47,000 (leave out where the slip is a number written without them)", "keys": "extra keypad keys: . for decimals, - for negatives", "into": "{id, slot}: where the answer lands on the board", "slip": "the answer the known slip would give"}},
  "tap": {"what": "The kid taps things on a piece.", "fields": {"ask": "", "on": "piece id", "group": "which tappable group, when the piece has more than one", "count": "tap this many new ones (any of them); what is already picked does not count", "right": "or the exact indexes to tap now; leave out what the lesson already picked, and never ask for something only a tap off can do", "value": "or the value to pick (numberline)", "match": "or the words to pick (text)"}},
  "order": {"what": "The kid taps cards in the right order.", "fields": {"ask": "", "items": "list of strings (\"icon:name\" for a picture)", "right": "list of indexes into items, in the right order", "into": "{id}: a tiles piece that takes the finished order"}},
  "sort": {"what": "The kid sends each waiting card to a box. Works on any piece that takes cards (the kit list marks them). A card written \"icon:name\" shows as a picture.", "fields": {"ask": "", "on": "the piece id", "right": "{card text: box index}"}},
@@ -51,7 +51,7 @@ RECIPE = [
 ]
 
 RULES = {
- "voice": ["Short sentences that flow. No fragments of three words in a row.", "One idea per sentence, at most 18 words.", "Say numbers as words in speech (forty-seven), digits on the board.", "Second grade reading level unless the skill is for older kids.", "Warm, never gushing. Praise what the kid did, not how smart they are."],
+ "voice": ["Short sentences that flow. No fragments of three words in a row.", "One idea per sentence. \"level\" in the brief says how many words this child can take in.", "Write numbers as digits everywhere, also in speech (\"3 times 1 is 3\"): the voice reads them as words.", "Write a fraction as 3/7 and a mixed number as 2 3/4, also in speech. The child always sees it stacked, top over bottom, and the voice says three sevenths. Never write \"over\" or spell a fraction out.", "Words for this child's own grade, not the grade of the skill.", "Warm, never gushing. Praise what the kid did, not how smart they are."],
  "never_say": ["wrong", "incorrect", "fail", "failed", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"],
  "never_use": ["em dashes", "emoji"],
  "math": ["Every equation or comparison the lesson relies on goes in \"facts\". Code checks each one.", "Every number above ten that is spoken must appear in a fact, the kid's problem, or a piece on the board.", "Every number turn carries a proof."],
@@ -82,12 +82,13 @@ def refresh():
     except (OSError, ValueError):
         return
     _EXTRA['stamp'] = stamp
+    for n in [n for n, p in PIECES.items() if p.get('built_on_server') and n not in (data.get('specs') or {})]: PIECES.pop(n); ROOM.pop(n, None)   # taken out of the kit (newpiece.retire)
     for n, spec in (data.get('specs') or {}).items():
         if n in _DATA['specs'] or n not in (data.get('code') or {}) or not (folder / 'pieces' / f'{n}.js').exists():
             continue   # a shipped piece always keeps its name
         if set(spec.get('ops', {})) & set(BOARD['ops']) or set(spec.get('params', {})) & {'op', 'id', 'piece', 'at', 'when'}:
             continue
-        PIECES[n] = {**spec, 'status': 'ready', 'code': data['code'][n], 'built_on_server': True}
+        PIECES[n] = {**spec, 'status': 'ready', 'code': data['code'][n], 'built_on_server': True, 'passed': n in (data.get('passed') or {})}   # passed: a lesson that uses it was found clear (newpiece.passed)
         if PIECES[n].get('group') not in GROUPS: PIECES[n]['group'] = 'General'
     for n, room in (data.get('room') or {}).items():
         if n in PIECES and PIECES[n].get('built_on_server'): ROOM[n] = room
@@ -110,9 +111,12 @@ def _entry(name):
     L.append("- example: `" + json.dumps({"op": "put", "id": "x", "piece": name, "at": "right", **p["sample"]["params"]}, ensure_ascii=False) + "`")
     return L
 
-def kit_md(only=None):
+READING_GROUPS = ('Words and sounds', 'Sentences and reading', 'Reading and writing organizers')
+
+def kit_md(only=None, subject=None, rest=True):
     """The whole kit reference, or (with a list of piece names) a slice for one lesson: those pieces in full,
-    every other piece as one line, then the same board actions, turns, recipe and rules."""
+    every other piece as one line, then the same board actions, turns, recipe and rules. A math lesson is not shown the
+    reading pieces, which are 4 in every 10. With `rest` off the one-line list is left out (one step seen another way)."""
     L = ["# The lesson kit", "", "Everything a lesson script may use. Anything not listed here does not exist.", ""]
     groups = {}
     for name, p in PIECES.items():
@@ -126,10 +130,11 @@ def kit_md(only=None):
         picked = [n for n in dict.fromkeys(list(only)) if n in PIECES and PIECES[n]["status"] == "ready"]
         L += ["## Pieces picked for this lesson", "", "These are written out in full. Start here."]
         for name in picked: L += _entry(name)
-        L += ["", "## Every other piece, one line each", "", "You may use any of these too, but only after reading its full entry. To get entries, reply with", "", '    {"need_entries": ["name", "name"]}', "", "instead of a script, and you will be sent this reference again with those pieces written out in full.", "Never guess a piece's settings or actions from its one line."]
+        if subject == 'Math': groups = {g: [n for n in names if n in picked] if g in READING_GROUPS else names for g, names in groups.items()}
+        if rest: L += ["", "## Every other piece, one line each", "", "You may use any of these too, but only after reading its full entry. To get entries, reply with", "", '    {"need_entries": ["name", "name"]}', "", "instead of a script, and you will be sent this reference again with those pieces written out in full.", "Never guess a piece's settings or actions from its one line."]
         for g, names in sorted(groups.items()):
-            rest = [n for n in sorted(names) if n not in picked]
-            if rest: L += ["", f"**{g}**"] + [f"- `{n}`: {PIECES[n]['what']}" for n in rest]
+            others = [n for n in sorted(names) if n not in picked]
+            if rest and others: L += ["", f"**{g}**"] + [f"- `{n}`: {PIECES[n]['what']}" for n in others]
     planned = [n for n, p in PIECES.items() if p["status"] != "ready"]
     if planned: L += ["", "## Planned, do not use yet", "", ", ".join(planned)]
     L += ["", "## Board actions", ""] + [f"- `{k}`: " + _args(v) for k, v in BOARD["ops"].items()]

@@ -16,7 +16,7 @@ class TranscribedField(StrictModel):
 
 class SharedContext(StrictModel):
     id: str
-    type: Literal["passage", "table", "diagram", "other"]
+    type: Literal["passage", "table", "diagram", "example", "other"]
     title: TranscribedField
     content: TranscribedField
 

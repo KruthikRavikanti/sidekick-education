@@ -243,7 +243,8 @@ def lesson_frame(security, kid_id, lesson_id, active):
     with security.db.transaction() as conn:
         lesson = _owned(conn, security, kid_id, lesson_id, active)
         sound, script = library.audio(conn, lesson_id), _script(conn, lesson)
-    html, nonce = build_document(script, lesson['kit_js'], sound, token=lesson['message_token'], next_label='Keep going')
+    from . import another
+    html, nonce = build_document(script, lesson['kit_js'], sound, token=lesson['message_token'], next_label='Keep going', another=another.available())
     return html, frame_headers(nonce)
 
 

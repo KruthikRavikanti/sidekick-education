@@ -56,7 +56,7 @@ function Transcription({
   );
 }
 
-const CONTEXT: Record<SharedContext["type"], string> = { passage: "Passage", table: "Table", diagram: "Picture", other: "From the page" };
+const CONTEXT: Record<SharedContext["type"], string> = { passage: "Passage", table: "Table", diagram: "Picture", example: "Example from the page", other: "From the page" };
 
 /** A table from the page as rows of cells, or null when the text is not one. The reader writes a row as "Flour | 3/4 cup". */
 export function tableRows(text: string | null): string[][] | null {

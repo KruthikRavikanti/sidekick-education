@@ -34,6 +34,10 @@ export interface LearningSkill {
   observedPattern?: string;
   homeTip?: string;
   evidence?: unknown[];
+  // The earlier skill the child works on before this one, because this one builds on it.
+  workingOnFirst?: { id: string; name: string } | null;
+  // When a game marked this skill: the later skill it was a check for.
+  checkedFor?: { id: string; name: string } | null;
   // Finished practice tests that asked about this skill, newest first, and the one the newest miss came from.
   practiceTests?: SkillPractice[];
   practiceNoticed?: SkillPractice | null;

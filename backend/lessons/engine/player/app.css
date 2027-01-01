@@ -4,7 +4,7 @@
 .chip{background:var(--sand);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:42px}
 .chip.none{display:none}.chip>b{display:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
 .chip.has>b{display:inline;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
-#chipans{font-style:normal;background:var(--orange);border-radius:8px;padding:0 8px}.chip.fixed #chipans{background:var(--lime)}#chipans,#slipans{white-space:nowrap}.chip.fixed #chipans{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#chipans{font-style:normal;background:var(--orange);border-radius:8px;padding:0 8px}.chip.fixed #chipans{background:var(--lime)}#chipans,#slipans{white-space:nowrap}#chipans:has(.fr),.slip .q b:has(.fr){display:inline-block;vertical-align:middle;padding-top:2px;padding-bottom:2px}.chip.fixed #chipans{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chip em,.slip .q em{font-style:normal;font-family:Nunito,sans-serif;font-weight:800;font-size:.72em;opacity:.8}button.chip{border:0;cursor:pointer;text-align:left}
 .bookpanel.which{left:0;right:auto;background:var(--cream);outline:3px solid var(--sand);width:min(420px,90vw);z-index:41}.which small{letter-spacing:0;font-size:14px}.which b{font-size:17px}
 .bookbtn b{display:inline-grid!important;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--sand);font-size:14px}
@@ -56,6 +56,9 @@
 .mk-glow{animation:glow .7s ease-in-out 3}@keyframes glow{50%{transform:scale(1.05);filter:brightness(1.3)}}.cdig.mk-glow,.chips span.mk-glow{animation-name:pulse}.mk-sun{color:var(--sun)!important}.mk-dim{opacity:.3}.mk-ring{outline:4px solid var(--sun);outline-offset:4px;border-radius:12px}
 .fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.74em}
 .fr b{font-weight:600;padding:0 .14em}.fr b:first-child{border-bottom:.1em solid currentColor;padding-bottom:.05em;margin-bottom:.05em}
+.fx{white-space:normal}.fx .fr{margin:0 .06em}.stackf text{white-space:pre}
+/* a fraction a child reads in a sentence is a little bigger than one on a board, so its numbers are never tiny */
+.cap .fr,.card .q .fr,.ans .fr,.ntile .fr,.plan .fr,.chip .fr,.look .fr,.bookpanel .fr,.pcap .fr{font-size:.82em}
 .chips{display:flex;gap:10px;justify-content:center}.chips span{background:var(--forest2);border-radius:999px;padding:4px 18px;font:600 20px Fredoka,sans-serif;color:var(--sand);white-space:nowrap}
 
 .col{position:relative;display:grid;column-gap:8px;row-gap:6px;justify-items:center;align-items:center;font:600 84px/1 Fredoka,sans-serif;color:var(--sand)}
@@ -149,6 +152,8 @@
 .card.tight{gap:6px;padding:0 12px}.card.tight .q,.card.tight .q.sm{font-size:17px;line-height:1.12}.card.tight .ans{padding:0 11px;font-size:16px;min-height:46px}.card.tight .tiles2{gap:5px}.card.tight .hint{padding:0 10px}
 .hint{flex:none;min-height:52px;padding:0 18px;border-radius:999px;background:var(--orange);font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
 .card .how{display:block;margin-top:3px;font:700 14.5px/1.15 Nunito,sans-serif}
+/* the signs of a written problem: big enough to tap, all looking the same until the kid taps one */
+.tapon .sfr button{background:var(--forest2);outline:3px solid var(--sand);outline-offset:-3px;min-width:54px;min-height:54px;cursor:pointer}.tapon .sfr button.kpick{background:var(--orange);color:var(--forest);outline:0}
 /* what a hint lights up, and what it takes away */
 .litup{animation:litup 1.1s ease-in-out infinite;position:relative;z-index:3}@keyframes litup{0%,100%{box-shadow:0 0 0 3px var(--sun)}50%{box-shadow:0 0 0 7px var(--sun)}}
 .card .litup{animation-name:litcard}@keyframes litcard{0%,100%{box-shadow:0 0 0 3px var(--forest)}50%{box-shadow:0 0 0 6px var(--forest)}}
@@ -158,11 +163,17 @@ svg .litup{stroke:var(--sun);animation-name:litsvg}@keyframes litsvg{0%,100%{str
 .tapper{position:absolute;z-index:40;pointer-events:none;animation:tapper 1.2s ease-in-out both}@keyframes tapper{0%{opacity:0;transform:translate(70px,60px)}45%{opacity:1;transform:none}55%{transform:scale(.8)}65%{transform:none}100%{opacity:0;transform:none}}
 .skipintro.over{background:var(--forest2);color:var(--sand);padding:0 20px 0 16px}
 .narrow .talk{flex-wrap:wrap}.narrow .skipintro.over{position:static;order:9;margin:0 auto;min-height:44px;font-size:16px;padding:0 18px 0 14px}
+.talk.two{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 14px}.talk.two .head{grid-area:1/1/3/2}.talk.two .cap{grid-area:1/2/3/3}.talk.two .over{grid-column:3;min-height:46px;font-size:17px;justify-content:center}.talk.two .over#another{background:var(--lime);color:var(--forest)}.talk.two .again{grid-area:1/4/3/5}
+.narrow .talk.two{display:flex}.narrow .talk.two .over{min-height:44px;font-size:16px}
+.mini .top,.mini .segs,.mini #plan{display:none}.mini .ctl{justify-content:flex-start}.mini .poster p:empty{display:none}
 .cnt{flex:none;font-size:28px;background:var(--cream);border-radius:16px;padding:6px 16px;min-width:64px;text-align:center}
 .tiles2{display:flex;gap:8px;flex:none;align-items:center}
 .ntile{min-width:58px;height:58px;border-radius:16px;background:var(--cream);font-size:34px;touch-action:none;position:relative;z-index:6;padding:0 10px}
 .ntile.word{font-size:24px;padding:0 16px}.ntile.shake{animation:shake .4s}.ntile.used{opacity:.5}.ntile.now{background:var(--forest);color:var(--sand);display:inline-grid;place-items:center}
 .ntile.used::after{content:attr(data-n);position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--forest);color:var(--sand);font-size:15px;display:grid;place-items:center}
+.fans{display:flex;align-items:center;gap:6px;flex:none}.fstack{display:flex;flex-direction:column;align-items:center;gap:3px}.fstack i{width:58px;height:4px;border-radius:2px;background:var(--forest)}
+.fbox{width:52px;height:34px;padding:0;border-radius:10px;background:var(--cream);color:var(--forest);font-size:22px;line-height:1;outline:2px dashed rgba(5,74,41,.45);outline-offset:-2px}.fbox.set{outline:0}.fbox.at{outline:3px solid var(--forest);outline-offset:-3px}.fans>.fbox{height:56px;width:46px;font-size:28px}
+.narrow .fbox{width:62px;height:46px;font-size:26px}.narrow .fans>.fbox{width:44px;height:64px}.narrow .fstack i{width:66px}.narrow #card.frac .pad{--cols:5!important;grid-template-columns:repeat(5,38px)}.narrow #card.frac.whole .pad{--cols:4!important;grid-template-columns:repeat(4,38px)}
 .pad{display:grid;grid-template-columns:repeat(var(--cols,6),40px);gap:4px;flex:none}.key{height:36px;border-radius:10px;background:var(--cream);font-size:20px;padding:0}.key.wide{grid-column:span 2;font-size:15px}.narrow .pad{--cols:6!important}
 
 .slip{position:absolute;z-index:8;left:50%;top:38%;transform:translate(40%,-190%) rotate(4deg) scale(.3);opacity:0;pointer-events:none;background:var(--cream);color:var(--forest);border-radius:20px;padding:22px 34px;display:flex;flex-direction:column;gap:8px;white-space:nowrap;transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .5s}

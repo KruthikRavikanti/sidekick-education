@@ -153,6 +153,54 @@
   margin: 0 auto;
   padding: 8px 16px 48px;
 }
+/* One step shown another way is laid over the lesson. The lesson keeps its size and its place underneath, out of sight and
+   out of reach, so the child comes back to the very same step. */
+.lesson-stage {
+  position: relative;
+}
+.lesson-under.waiting {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.another-wait {
+  min-height: 420px;
+  border-radius: 36px;
+  padding: 36px 24px;
+  background: #054a29;
+  color: #fff9f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.another-wait h2 {
+  color: #fff9f0;
+  outline: none;
+}
+.another-wait p {
+  max-width: 34ch;
+}
+.another-friend {
+  animation: another-think 1.6s ease-in-out infinite;
+}
+@keyframes another-think {
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .another-friend {
+    animation: none;
+  }
+}
+.another-back {
+  display: block;
+  margin: 10px auto 0;
+}
 .lesson-player .game-next,
 .lesson-player .game-stopped {
   max-width: 800px;

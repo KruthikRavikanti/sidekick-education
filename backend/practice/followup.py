@@ -112,8 +112,9 @@ def skill_pool(conn, kid_id):
 
 # ------------------------------------------------------------------ the game
 
-def game(conn, test):
-    """The game to play now: one for the focus skill, or for the next missed skill that has one. None when none has."""
+def game(conn, test, now):
+    """The game to play now: one for the focus skill, or for the next missed skill that has one, or first one for the earlier skill it
+    builds on (backend/gap/foundation.py). None when none has."""
     from backend.games import library
     from backend.games.config import GameSettings
     settings = GameSettings.from_env()
@@ -122,6 +123,10 @@ def game(conn, test):
     for skill in filter(None, dict.fromkeys([test['focus_skill_id'], *(decode(test['result_json'], {}).get('missed') or [])])):
         version = library.playable(conn, skill, settings.require_approval, settings.premade)
         if version:
+            from backend.games.service import first_today
+            earlier = first_today(conn, test['kid_id'], skill, settings, now)
+            if earlier and earlier[0]['subskill_id'] in bank.skills():
+                skill, version = earlier[0]['subskill_id'], earlier[1]
             return dict(skillId=skill, title=version['title'], topic=topic_name(skill))
     return None
 

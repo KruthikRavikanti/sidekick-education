@@ -71,3 +71,12 @@ export type ParentLessonView = LessonCard & {
   practiceTestId: string | null;
   frameVersion: string;
 };
+// One step of a lesson shown another way, after the child asked for it. "none": it could not be made, and the lesson goes on.
+export type AnotherWay = {
+  id: string | null;
+  state: "making" | "ready" | "none";
+  messageToken: string | null;
+  frameVersion: string;
+};
+// What the lesson page says about the step the child is on when they tap "Show me another way".
+export type AnotherAsk = { part: number; ask: string; piece: string; seen: number };

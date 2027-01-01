@@ -15,6 +15,7 @@ import re
 import httpx
 
 from .engine.checks import TENS, WORDNUM, pause_after, silent_timing
+from .engine.say import SIGN_WORDS, aloud, with_fractions
 
 SR = 24000
 STYLE = {
@@ -483,11 +484,12 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
     as one passage) keeps what was recorded, so a rewrite of the same lesson records only what changed."""
     import numpy as np
     clips = {clip_id: clip for clip_id, clip in lesson['clips'].items() if only is None or clip_id in only}
-    wanted = {(clip['who'], sentence['t']) for clip in clips.values() for sentence in clip['s']}
+    said = lambda sentence: aloud(sentence['t'])   # "3/7" on the screen is "three sevenths" to the voice (engine/say.py)
+    wanted = {(clip['who'], said(sentence)) for clip in clips.values() for sentence in clip['s']}
     # The sentences either side of each line in its clip, the first time it comes, for a voice that reads better with them.
     around = {}
     for clip in clips.values():
-        lines = [sentence['t'] for sentence in clip['s']]
+        lines = [said(sentence) for sentence in clip['s']]
         for index, text in enumerate(lines):
             around.setdefault((clip['who'], text), (' '.join(lines[max(0, index - 2):index]), lines[index + 1] if index + 1 < len(lines) else ''))
     context = getattr(voice, 'takes_context', False)
@@ -496,17 +498,17 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
     passages, by_clip = {}, getattr(voice, 'speak_clip', None)
     if by_clip is not None:
         async def passage(clip_id, clip):
-            key = ('passage', clip['who'], tuple(sentence['t'] for sentence in clip['s']))
+            key = ('passage', clip['who'], tuple(said(sentence) for sentence in clip['s']))
             got = cache.get(key) if cache is not None else None
             if got is None:
-                got = await by_clip([sentence['t'] for sentence in clip['s']], clip['who'])
+                got = await by_clip([said(sentence) for sentence in clip['s']], clip['who'])
                 if got is not None and cache is not None:
                     cache[key] = got
             if got is not None and len(got) == len(clip['s']):
                 passages[clip_id] = got
 
         await asyncio.gather(*(passage(clip_id, clip) for clip_id, clip in clips.items()))
-        wanted = {(clip['who'], sentence['t']) for clip_id, clip in clips.items() if clip_id not in passages for sentence in clip['s']}
+        wanted = {(clip['who'], said(sentence)) for clip_id, clip in clips.items() if clip_id not in passages for sentence in clip['s']}
 
     async def record(who, text):
         if cache is not None and cache.get((who, text)) is not None:
@@ -537,7 +539,7 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
     for clip_id, clip in clips.items():
         parts, position = [np.zeros(int(.06 * SR), dtype=np.float32)], .06
         for index, sentence in enumerate(clip['s']):
-            samples = passages[clip_id][index] if clip_id in passages else spoken[(clip['who'], sentence['t'])]
+            samples = passages[clip_id][index] if clip_id in passages else spoken[(clip['who'], said(sentence))]
             length = len(samples) / SR
             parts.append(samples)
             sentence['a'], sentence['b'] = round(position, 2), round(position + length, 2)
@@ -568,8 +570,10 @@ def _tokens(text):
             out.append(str((base or 0) + (value or 0)))
         value, base, last = None, None, None
 
-    text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', text.lower().replace('-', ' '))
+    text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', with_fractions(text).replace('-', ' '))   # "three thirty-fifths" and "3/35" are one number
     text = re.sub(r'(?<![\d.])\.(?=\d)', '0.', text)   # ".5" is 0.5
+    # A listener writes "three times one is three" as "3 × 1 = 3" too. "Equals" and "is" are the same word here.
+    text = re.sub(r'\bequals?\b|=', ' is ', re.sub(r'[×÷+]', lambda sign: f' {SIGN_WORDS[sign.group()]} ', text))
     for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+|[.,;:!?]", text):
         if word in '.,;:!?':
             push()   # a number never runs on across a full stop or a comma: "forty. One quarter" is 40 and 1, not 41
@@ -699,7 +703,9 @@ async def listen_back(lesson, audio, voice, *, threshold=.7):
     """Transcribe every clip and compare it with its script. Returns the clips that do not match:
     [(clip id, score, what was heard)]. An empty list also comes back when the voice cannot listen."""
     async def one(clip_id):
-        want = ' '.join(sentence['t'] for sentence in lesson['clips'][clip_id]['s'])
+        want = ' '.join(aloud(sentence['t']) for sentence in lesson['clips'][clip_id]['s'])
+        if not _tokens(want):
+            return None   # no word or number in it: nothing to compare
         heard = await voice.hear(audio[clip_id])
         if heard is None:
             return None

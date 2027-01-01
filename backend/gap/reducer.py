@@ -37,7 +37,7 @@ def _mostly_new(group, config):
 
 
 def reduce_state(current, events, completed_assignments=None,
-                 config: LearningConfig = CONFIG, now: float = 0, plays=()):
+                 config: LearningConfig = CONFIG, now: float = 0, plays=(), checks=()):
     """Work out one skill's status from uploaded work and from play. Nothing is scheduled.
 
     Uploaded work, one upload or finished practice set at a time, oldest first:
@@ -57,7 +57,9 @@ def reduce_state(current, events, completed_assignments=None,
     hints (see strong_play) or enough right answers. A lone slip along the way neither counts nor starts it over.
 
     Play. `plays` are the times of finished games on this skill that were done well without hints. With no gap open,
-    games done well on enough different days show the skill on_track. Play never marks needs_support.
+    games done well on enough different days show the skill on_track. Play marks needs_support in one case only. `checks` are the
+    times a game on this skill was played to find out whether a later skill fails because of it, and was not done well
+    (see foundation.py): homework never shows an earlier grade's skill, so nothing else could. It closes like any other gap.
 
     The same question counts once a day. On a later day it counts again: a practice puzzle because the bank has only a few sets
     for each topic, and a homework question because the same sheet is handed out again. Whether a page is a new copy or the same
@@ -93,9 +95,10 @@ def reduce_state(current, events, completed_assignments=None,
     state['correct_count'] = list(observations.values()).count('correct')
     state['incorrect_count'] = list(observations.values()).count('incorrect')
 
-    # One timeline: uploads (kind 0) and games done well (kind 1), oldest first.
+    # One timeline: uploads (kind 0), games done well (kind 1) and failed checks (kind 2), oldest first.
     timeline = [(group['at'], 0, group['seq'], group) for group in groups.values()]
     timeline += [(float(play['at']), 1, index, play) for index, play in enumerate(plays)]
+    timeline += [(float(check['at']), 2, index, check) for index, check in enumerate(checks)]
     status, basis, closed, days = state['status'], state.get('basis'), bool(state.get('closed_gap')), set()
     # Since the work that marked a gap: each day that showed the skill, and what showed it ('work', 'play').
     shown = {}
@@ -104,6 +107,11 @@ def reduce_state(current, events, completed_assignments=None,
     right_since = 0       # right answers since the latest miss, or since the last day that counted
     last_shown = None     # when it was last shown right
     for _, kind, _, item in sorted(timeline, key=lambda value: value[:3]):
+        if kind == 2:
+            status, basis, closed, right_since, tapped_last = 'needs_support', 'play', False, 0, False
+            days.clear()
+            shown.clear()
+            continue
         day = item.get('day') or config.date(float(item['at']))
         if kind == 1 or item['correct'] and not _under_support_line(item, config) and not _mostly_new(item, config):
             last_shown = float(item['at'])

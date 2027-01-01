@@ -7,7 +7,7 @@ from functools import lru_cache
 from backend.gap.catalog import get_subskill
 from backend.gap.targets import subject_for
 
-from .config import PROMPT_VERSION
+from .config import PROMPT_VERSION, GameSettings
 from .frame import KIT_VERSION
 from . import prompts, shelf
 from .robot import RobotUnavailable, failures, run_robot
@@ -195,6 +195,12 @@ def playable(conn, subskill_id, require_approval, premade=True, since=None):
     marks = ','.join('?' for _ in statuses)
     return conn.execute(f"SELECT * FROM game_versions WHERE subskill_id=? AND status IN ({marks}) AND created_at>=? AND origin!='{PREMADE_ORIGIN}' ORDER BY status='approved' DESC, created_at ASC, id LIMIT 1",
                         (subskill_id, *statuses, since)).fetchone()
+
+
+def offered(conn):
+    """A function that says whether a child could be given a game for a skill, under the settings in force."""
+    settings = GameSettings.from_env()
+    return lambda skill: settings.enabled and playable(conn, skill, settings.require_approval, settings.premade) is not None
 
 
 @lru_cache(maxsize=1)

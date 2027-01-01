@@ -1,0 +1,22 @@
+{"piece": "simplify", "cases": [
+ {"name": "the homework problem, first multiply", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/5"}, "ops": [{"op": "next"}], "has": ["= 3 35 + 2 7 × 1 5"]},
+ {"name": "both multiplies, then the add", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/5"}, "ops": [{"op": "next", "n": 3}], "has": ["= 3 35 + 2 35", "= 5 35"], "lacks": ["5 70", "1 7"]},
+ {"name": "right down to the simplest fraction", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/5"}, "ops": [{"op": "all"}], "has": ["= 5 35 = 1 7"]},
+ {"name": "the top first, the bottom still to come", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/5"}, "ops": [{"op": "top"}], "has": ["= 3 + 2 7 × 1 5"], "lacks": ["35"]},
+ {"name": "pull out what is the same", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/5"}, "ops": [{"op": "pull"}, {"op": "all"}], "has": ["= ( 3 7 + 2 7 ) × 1 5", "= 5 7 × 1 5", "= 5 35", "= 1 7"]},
+ {"name": "share it out", "params": {"expr": "( 3 + 4 ) × 5"}, "ops": [{"op": "share"}, {"op": "all"}], "has": ["= 3 × 5 + 4 × 5", "= 15 + 20", "= 35"]},
+ {"name": "different bottoms are made the same first", "params": {"expr": "1/2 + 1/3"}, "ops": [{"op": "next"}, {"op": "next"}], "has": ["= 3 6 + 2 6", "= 5 6"]},
+ {"name": "what each top and bottom is multiplied by", "params": {"expr": "1/2 + 1/3"}, "ops": [{"op": "by"}], "has": ["× 3 × 3", "× 2 × 2"]},
+ {"name": "what the top and bottom are both divided by", "params": {"expr": "5/35"}, "ops": [{"op": "by"}], "has": ["÷ 5 ÷ 5"]},
+ {"name": "dividing by a fraction flips it", "params": {"expr": "3/4 ÷ 2/3"}, "ops": [{"op": "next"}, {"op": "next"}], "has": ["= 3 4 × 3 2", "= 9 8"]},
+ {"name": "a top-heavy answer as a mixed number", "params": {"expr": "3/4 ÷ 2/3"}, "ops": [{"op": "all"}, {"op": "mixed"}], "has": ["= 9 8 = 1 1 8"]},
+ {"name": "mixed numbers go top-heavy first", "params": {"expr": "2 1/2 × 1 1/3"}, "ops": [{"op": "all"}], "has": ["= 5 2 × 4 3", "= 20 6", "= 10 3"]},
+ {"name": "a whole number times a fraction", "params": {"expr": "3 × 2/5"}, "ops": [{"op": "all"}], "has": ["= 6 5"]},
+ {"name": "below zero", "params": {"expr": "1/4 − 3/4"}, "ops": [{"op": "all"}], "has": ["= − 2 4", "= − 1 2"]},
+ {"name": "brackets with fractions", "params": {"expr": "( 1/2 + 1/4 ) × 2"}, "ops": [{"op": "all"}], "has": ["= ( 2 4 + 1 4 ) × 2", "= 3 4 × 2", "= 6 4", "= 3 2"]},
+ {"name": "whole numbers still work", "params": {"expr": "3 + 4 × ( 6 − 2 )"}, "ops": [{"op": "all"}], "has": ["= 3 + 4 × 4", "= 3 + 16", "= 19"]},
+ {"name": "decimals still work", "params": {"expr": "1.5 × 2 + 0.25"}, "ops": [{"op": "all"}], "has": ["= 3 + 0.25", "= 3.25"]},
+ {"name": "a decimal and a fraction do not mix", "params": {"expr": "0.5 + 1/2"}, "ops": [], "refused": true},
+ {"name": "nothing is the same, so nothing to pull out", "params": {"expr": "3/7 × 1/5 + 2/7 × 1/4"}, "ops": [{"op": "pull"}], "refused": true},
+ {"name": "already as simple as it goes", "params": {"expr": "1/7"}, "ops": [{"op": "next"}], "refused": true}
+]}

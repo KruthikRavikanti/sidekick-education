@@ -228,6 +228,10 @@ Extract title, directions, and shared passages/tables/diagram labels as shared_c
 stable ids and type. Transcribe table rows in order and preserve their labels in content.
 shared_context is only for a passage, table, diagram or set of data that problems refer to. A subtitle or unit name
 under the page's heading is not shared context: leave it out, or keep it in the title.
+A problem the page itself has already worked out to show how it is done (an example, "Watch me", notes from class with the
+steps written in) is not a problem for the student: give no problem entry for it. Put it in shared_context with
+type="example", its heading as the title, and every step of it in content, each on its own line, exactly as it is written.
+Problems do not need to reference it.
 The title is the page's main heading on one line. Directions are only instructions for the whole page or a
 whole section. An instruction printed for one numbered problem belongs in that problem's question and is not
 repeated in directions. Leave out of the title and the directions: learning targets (lines such as "I can ..."),
