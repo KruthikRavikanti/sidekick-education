@@ -11,7 +11,7 @@ With the tags here, the child's own answer decides.
 - `backend/tests/test_game_mistakes.py` runs every example, and checks that no right answer in the skill map or the question bank is ever called a mistake.
 
 ## Turn it on
-Nothing uses the tags yet. The wiring is ready as a patch, about 20 lines in three files, with its own tests:
+Nothing uses the tags yet. The wiring is ready as a patch, about 20 lines in three files, with its own tests. It was made for `main` at c4b723b (December 31, evening). If `main` has moved since, add `--3way`:
 
     git apply backend/games/mistakes-wiring.patch
     python -m pytest backend/tests/test_game_mistake_first.py
@@ -42,6 +42,8 @@ Until step 2 is done, `test_game_shelf.py` says that some worlds have no tags. T
 The three named slips are fair: 5/6 ÷ 1/3 = 5/18 really is multiplying where the problem divides.
 Three small rules were added after this was measured (7^2 = 14, 40 - 10 = 50, and a take-away story with its sum written under it).
 What it still misses is mostly wording: "Is Leo right?", choose A or B, true or false. It says nothing then.
+On `main` as it was that evening (c4b723b), with those three rules and the patch: 111 of 120 get the right game, 209 of 360 answers are named, and still no right answer is.
+With the rule that a new game is not set in a world the child was just in, a game written after the child played the one on offer comes from another world. That is meant to be so.
 The sheets came in as text, so this does not measure how well a photo is read.
 
 ## What it can not see

@@ -1,5 +1,5 @@
 diff --git a/backend/games/library.py b/backend/games/library.py
-index e33967f..616f007 100644
+index fdd6ed1..bf3694a 100644
 --- a/backend/games/library.py
 +++ b/backend/games/library.py
 @@ -9,7 +9,7 @@ from backend.gap.targets import subject_for
@@ -38,43 +38,37 @@ index e33967f..616f007 100644
  
  
 diff --git a/backend/games/prompts.py b/backend/games/prompts.py
-index b45f9cb..9fd5acd 100644
+index c25328e..2498cea 100644
 --- a/backend/games/prompts.py
 +++ b/backend/games/prompts.py
-@@ -261,6 +261,10 @@ def draft_user(subskill, context=None, homework=None):
+@@ -264,7 +264,12 @@ def draft_user(subskill, context=None, homework=None):
      payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
      used = {item.get('world') for item in context or [] if item.get('world')}
-     worlds = worlds_for(subskill, homework, avoid=used)
+     # Worlds the child was just in are left out too, unless nothing else fits.
+-    worlds = worlds_for(subskill, homework, avoid=used | set((homework or {}).get('worlds') or [])) or worlds_for(subskill, homework, avoid=used)
++    recent = set((homework or {}).get('worlds') or [])
++    worlds = worlds_for(subskill, homework, avoid=used | recent) or worlds_for(subskill, homework, avoid=used)
 +    slip = (homework or {}).get('mistake')
-+    if slip and not any(item['shell'] == slip['shell'] for item in worlds[:1]):
++    if slip and slip['shell'] not in recent and not any(item['shell'] == slip['shell'] for item in worlds[:1]):
 +        # The world that plays out the very mistake this child made goes first, when it is on the shelf.
 +        worlds = ([item for item in worlds_for(subskill, homework, count=12) if item['shell'] == slip['shell']] + [item for item in worlds if item['shell'] != slip['shell']])[:3]
      if used and not any('same standard' in item['why'] or 'made for this skill' in item['why'] for item in worlds):
          # The world made for this skill was used before and nothing else is close: offer it again, for a new story and another kind of round.
          worlds = ([{**item, 'usedBefore': True} for item in worlds_for(subskill, homework, count=1)] + worlds)[:3]
-@@ -279,6 +283,8 @@ def draft_user(subskill, context=None, homework=None):
-         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
-                             ' problem, and make the last round the same kind of problem with fresh numbers.')
-         payload['homework'] = homework_brief(homework)
-+    if slip:
-+        payload['task'] += f" What this child needs to see most: {slip['mistake']}. Let every round turn on that idea."
-     if context:
-         # Games that already exist for the skill. A new build is asked for to get a different one.
-         payload['task'] += (' Games for this skill already exist and are listed under `alreadyMade`.'
 diff --git a/backend/games/service.py b/backend/games/service.py
-index 1873bcb..af14162 100644
+index 422ecf5..b23ef31 100644
 --- a/backend/games/service.py
 +++ b/backend/games/service.py
-@@ -15,7 +15,7 @@ from backend.gap.service import authorize, refresh_after_play, skill_state
- 
+@@ -18,7 +18,7 @@ from backend.gap.service import authorize, refresh_after_play, skill_state
  from backend.gap.vision import redact
+ from backend.log import note
  
 -from . import library
 +from . import library, mistakes
  from .config import GameSettings
  from .frame import build_document, frame_headers
  
-@@ -45,9 +45,9 @@ def _can_write(conn, security, active, settings):
+@@ -48,9 +48,9 @@ def _can_write(conn, security, active, settings):
      return allows(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
  
  
@@ -86,16 +80,16 @@ index 1873bcb..af14162 100644
  
  
  def _page_skills(conn, upload_id):
-@@ -250,7 +250,7 @@ def suggestion(security, kid_id, upload_id, active):
+@@ -271,7 +271,7 @@ def suggestion(security, kid_id, upload_id, active):
          return off
      with security.db.transaction() as conn:
          target, version, reason, since = _pick(conn, security, kid_id, upload_id, active, settings)
 -        version = _fresh(conn, kid_id, version, settings, since)
 +        version = _fresh(conn, kid_id, version, settings, since, upload_id)
          if not target:
-             return {**off, 'enabled': True, 'state': 'none', 'reason': reason}
-         now, skill = security.clock.now(), target['subskill_id']
-@@ -297,10 +297,13 @@ def request_build(security, kid_id, upload_id, active):
+             if reason == 'no_supported_skill':
+                 note('page matched no skill')   # how often a child gets nothing made from their page
+@@ -320,6 +320,8 @@ def request_build(security, kid_id, upload_id, active):
              return dict(queued=False, state='none')
          from backend.lessons.service import need_for_upload
          need = need_for_upload(conn, upload_id, security.clock.now())
@@ -103,14 +97,18 @@ index 1873bcb..af14162 100644
 +        slip = mistakes.world(target['subskill_id'], mistakes.misses(conn, kid_id, target['subskill_id'], upload_id))
          # The job names the skill and carries the page's question wording (no answers, names or emails), so the
          # game builds toward the kind of problem the child actually brought. Nothing else about the child goes to the model.
-         job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since,
--                                 homework=homework_examples(conn, kid_id, upload_id, target['subskill_id'], problem_id=need['problemId'] if need and need['skillId'] == target['subskill_id'] else None))
-+                                 homework={**(homework_examples(conn, kid_id, upload_id, target['subskill_id'], problem_id=need['problemId'] if need and need['skillId'] == target['subskill_id'] else None) or {}),
-+                                           **({'mistake': slip} if slip else {})} or None)
+         needed = need if need and need['skillId'] == target['subskill_id'] else None
+@@ -328,6 +330,9 @@ def request_build(security, kid_id, upload_id, active):
+             # What to learn, in one of our own set phrases ("Carry the ten"), when code is sure of the mistake. Never the child's answer.
+             homework |= {'idea': needed['label']} if needed and needed['slip'] else {}
+             homework |= {'worlds': worlds} if (worlds := _recent_worlds(conn, kid_id)) else {}
++        if slip:
++            # The lesson's own words stay the idea, so the two say the same. Only when there are none, the mistake gives them.
++            homework = {'idea': slip['mistake'], **(homework or {}), 'mistake': slip}
+         job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since, homework=homework)
          if job_id:
              from backend.usage import Limits, consume
-             consume(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
-@@ -355,7 +358,7 @@ def start(security, kid_id, body, active):
+@@ -384,7 +389,7 @@ def start(security, kid_id, body, active):
              version, since = library.playable(conn, body.subskillId, settings.require_approval, settings.premade), None
          else:
              target, version, _, since = _pick(conn, security, kid_id, body.uploadId, active, settings)
@@ -121,7 +119,7 @@ index 1873bcb..af14162 100644
          return _start_selected(conn, security, kid_id, target, version, body.idempotencyKey,
 diff --git a/backend/tests/test_game_mistake_first.py b/backend/tests/test_game_mistake_first.py
 new file mode 100644
-index 0000000..b6eb708
+index 0000000..8965353
 --- /dev/null
 +++ b/backend/tests/test_game_mistake_first.py
 @@ -0,0 +1,72 @@
@@ -193,7 +191,7 @@ index 0000000..b6eb708
 +            assert request(client, upload_id)['queued'] is True
 +            told.append(writer.told[0])
 +        assert [each['worlds'][0]['shell'] for each in told] == ['slimelab', 'pizza']
-+        assert 'Sharing equally means dividing' in told[0]['task'] and 'Share the leftovers too' in told[1]['task']
++        assert 'Sharing equally' in told[0]['idea'] and 'Share the leftovers too' in told[1]['idea']
 +        assert all('remainder 3' not in json.dumps(each) for each in told)    # still no answers of the child's
 +    finally:
 +        mistakes.games.cache_clear()
