@@ -117,6 +117,8 @@ def _as_way(way_id, source, *, name='', on_page=''):
     if source in CLASS_WAYS:
         out['page_calls_it'] = name or (found['on_the_page'][0] if found else '')
         out['on_the_page'] = on_page[:900]
+    if found and found.get('trick'):
+        out['trick'] = found['trick']   # a trick that is true in general, where a short one easily isn't
     if found:
         out.update(steps=found['steps'], worked_example=found['example'], why=found['why'], child_does=found['kid_does'], leads='written work' if found['main'] == 'written work' else 'picture',
                    board=found['picture_note'], slips=found['slips'], simpler_first=found['simpler_first'])

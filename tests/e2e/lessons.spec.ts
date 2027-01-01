@@ -533,3 +533,63 @@ test("a lesson opens by looking back, its hints do something, and a step can sta
     await page.screenshot({ path: `/tmp/sidekick-screens/${name}-lesson-turn.png` });
   }
 });
+
+test("a stuck child sees another way, comes back to the very same step, and it is never a miss", async ({ page, context }) => {
+  test.setTimeout(150_000);
+  const family = await createFamily(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  // These tests have no model, so the button would be hidden and the first look would be too quick to see the wait.
+  await page.route(`**/api/lessons/kid/${stored.id}/frame`, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/"another":\s*false/, '"another": true');
+    await route.fulfill({ response, body });
+  });
+  const asked: { ask: string; seen: number }[] = [];
+  await page.route(`**/api/lessons/kid/${stored.id}/another`, async (route) => {
+    asked.push(route.request().postDataJSON());
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), state: "making", messageToken: null } });
+  });
+  await page.goto(`/kid/lessons/${stored.id}?from=home`);
+  const lesson = await lessonFrame(page, stored.id);
+  await lesson.locator("#go").click();
+  await lesson.locator("#segs .seg").last().click();
+  const button = lesson.getByRole("button", { name: "Show me another way" });
+  await expect(button).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-another-button.png", fullPage: true });
+  await button.click();
+
+  // A friendly wait, with a way back at any time.
+  const over = page.getByRole("region", { name: "Another way to see it", exact: true });
+  await expect(over.getByText("Your step is right where you left it.")).toBeVisible();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-another-wait.png", fullPage: true });
+  await over.getByRole("button", { name: "Back to my step", exact: true }).click();
+  await expect(over).toHaveCount(0);
+  await expect(lesson.locator("#card .q")).toContainText("How many squares inside?");
+
+  // This time the child watches it. The lesson waits underneath, on the same step.
+  await button.click();
+  await expect(over.locator("iframe")).toBeVisible({ timeout: 20_000 });
+  const way = () => page.frames().find((item) => item.url().includes("/another/"));
+  await expect.poll(() => Boolean(way())).toBe(true);
+  expect(await over.locator("iframe").getAttribute("sandbox")).toBe("allow-scripts");
+  const begin = way()!.locator("#go");
+  if (await begin.isVisible()) await begin.click();
+  await expect(way()!.locator("#board")).toContainText("2×4=8", { timeout: 30_000 });
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-another-way.png", fullPage: true });
+  await way()!.getByRole("button", { name: "Back to my step" }).click({ timeout: 60_000 });
+  await expect(over).toHaveCount(0);
+  await expect(lesson.locator("#card .q")).toContainText("How many squares inside?");
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-another-back.png", fullPage: true });
+  expect(asked.map((entry) => [entry.ask, entry.seen])).toEqual([["How many squares inside?", 0], ["How many squares inside?", 0]]);
+
+  // The same step is answered right with no miss before it. Asking is kept beside it, as what it is.
+  const finished = page.waitForRequest((request) => request.url().endsWith(`/${stored.id}/finish`));
+  await finishLesson(lesson);
+  const turns = (await finished).postDataJSON().result.turns as { ask?: string; tries: number; another?: number }[];
+  const step = turns.find((turn) => turn.another);
+  expect(step).toMatchObject({ another: 2, tries: 0 });
+});

@@ -41,14 +41,14 @@ WRITTEN = frozenset({'simplify', 'write', 'column', 'partials', 'longdiv', 'equa
 ASK = {
     'picture': 'Show why this step works with one plain picture, for a child who did not get it from the written lines. Keep a written line beside it only if it helps.',
     'written': 'Show this step the way it is written down on paper, one line under the other, for a child who did not get it from the picture.',
-    'smaller': 'Do exactly this step with tiny numbers a child can count, then say that theirs works just the same.',
+    'smaller': 'Do exactly this step with tiny numbers a child can count, one move at a time on the board, then say that theirs works just the same. The piece they were looking at is fine here, with the tiny numbers on it.',
     'method': 'Show a different way to get the same answer. Open with "Here is another way to get the same answer." Show it on a problem like theirs with smaller numbers.',
 }
 # A step that asks the child to choose (which sign, which number, which one first) and not to work out a number needs its "why" shown.
 CHOICE = {
     'picture': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs as theirs (for × beside +: 2 + 3 × 4), write it with "write", and show with one plain picture beside it why that choice is right: what the numbers mean when it goes first.',
     'written': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs as theirs, write it out, and say what to look for to choose, one thing at a time.',
-    'smaller': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs in the same order as theirs, make this choice on it, and say why it goes first. Then say that theirs works just the same.',
+    'smaller': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs in the same order as theirs, make this choice on it, and say why it goes first, with the board doing it. Then say that theirs works just the same. The piece they were looking at is fine here, with the tiny numbers on it.',
 }
 _LOCK = asyncio.Lock()
 
@@ -244,7 +244,9 @@ def pieces_for(script, lesson, row):
         names = [name for name in names if name not in WRITTEN][:5] + ['write']
     elif row['kind'] == 'written':
         names = ['simplify'] + [name for name in names if name in WRITTEN] + ['write']
-    return [name for name in dict.fromkeys(names) if name != main and catalog.PIECES.get(name, {}).get('status') == 'ready'][:6], ([] if row['kind'] in ('smaller', 'method') else [main])
+    elif main in WRITTEN and row['kind'] == 'smaller':
+        names = [main] + names   # the same lines with tiny numbers show the move best
+    return [name for name in dict.fromkeys(names) if (name != main or row['kind'] == 'smaller') and catalog.PIECES.get(name, {}).get('status') == 'ready'][:6], ([] if row['kind'] in ('smaller', 'method') else [main])
 
 
 def prepare(script, row):

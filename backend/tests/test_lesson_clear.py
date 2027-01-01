@@ -79,6 +79,7 @@ def test_the_same_homework_gets_the_way_its_own_page_shows():
     # Named in the directions, or worked out in an example: that way, with the page's own words along.
     assert named['way']['id'] == 'pull-out-same' and named['way']['from'] == 'directions' and named['way']['page_calls_it'] == 'distributive property' and named['way']['class_way']
     assert example['way']['id'] == 'pull-out-same' and example['way']['from'] == 'example' and '1/3 × (1/4 + 2/4)' in example['way']['on_the_page']
+    assert usual['way']['trick'].startswith('Brackets first') and 'trick' not in named['way']   # a short trick about × before + is easily untrue
     # The written steps lead, and the tool for them is offered first.
     assert usual['way']['leads'] == 'written work' and list(usual['pieces']['suggested'])[0] == 'simplify'
 
