@@ -27,8 +27,23 @@ It does two things:
 
 Until step 2 is done, `test_game_shelf.py` says that some worlds have no tags. That is expected.
 
+## How well it works (measured December 31, 2026)
+120 worksheets, 6 problems each, written by someone who saw neither the games nor the rules. Each page has 3 answers with the mistake, 2 right answers and 1 careless slip.
+
+| | before the repairs | now |
+|---|---|---|
+| The page is offered the game about its mistake | 94 of 120 | 110 of 120 |
+| The same, with the wiring switched off | 25 of 120 | 25 of 120 |
+| One answer with the mistake is named | 143 of 360 | 206 of 360 |
+| A right answer is called a mistake | 0 of 240 | 0 of 240 |
+| A careless slip is called a mistake | 1 of 120 | 1 of 120 |
+
+Three small rules were added after this was measured (7^2 = 14, 40 - 10 = 50, and a take-away story with its sum written under it).
+What it still misses is mostly wording: "Is Leo right?", choose A or B, true or false. It says nothing then.
+The sheets came in as text, so this does not measure how well a photo is read.
+
 ## What it can not see
-- 6 of the 396 mistakes only show in a drawing. Those games come as the second play.
+- 4 of the 396 mistakes only show in a drawing. Those games come as the second play.
 - 114 of the 396 mistakes were picked by hand, because the skill map's own slip already had a game or its Eedi note was about something else. `from` says which.
 - An answer that could come from two mistakes, such as 1 for "5 pizzas for 4 friends", names none.
 - The examples were written by hand. No real child's answers have been used yet.
