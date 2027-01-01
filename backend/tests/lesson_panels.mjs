@@ -41,5 +41,10 @@ if (JSON.stringify(twice) !== '[false,true,false]') off.push('two quick taps on 
 // 6/8 for 3/4 is worth the same: no miss, and the child writes it another way. 1/4 is a miss.
 const typed = await page.evaluate(() => { const t = { type: 'number', ask: 'What is 1/4 + 2/4 = ?', right: '3/4' }, out = []; ask(t, S.token).then(() => out.push('done'), () => {}); submitNumber('6/8'); out.push([t._tries || 0, t._empty || 0]); submitNumber('1/4'); out.push([t._tries || 0, t._empty || 0]); submitNumber('3/4'); return new Promise((r) => setTimeout(() => r(out), 300)); });
 if (JSON.stringify(typed) !== '[[0,1],[1,1],"done"]') off.push('typing an equal fraction: ' + JSON.stringify(typed));
+
+// The finished steps are put away when the new problem at the end opens, and come back with the next part.
+const steps = await page.evaluate(async () => { const seen = () => getComputedStyle(document.getElementById('plansteps')).visibility, nap = (ms) => new Promise((r) => setTimeout(r, ms)), out = []; resetBoard(); S.stepNow = 1; drawPlan(); await nap(600); out.push(seen());
+  ask({ type: 'number', alone: true, ask: 'Area of a 6 by 4 rectangle = ?', right: 24 }, S.token).then(() => {}, () => {}); await nap(600); out.push(seen()); submitNumber('24'); resetBoard(); S.stepNow = 1; drawPlan(); await nap(600); out.push(seen()); return out; });
+if (JSON.stringify(steps) !== '["visible","hidden","visible"]') off.push('the steps beside the last problem: ' + steps);
 await browser.close();
 console.log(JSON.stringify(off));

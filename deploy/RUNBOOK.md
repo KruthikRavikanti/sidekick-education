@@ -183,8 +183,8 @@ to a new isolated volume and test it before switching traffic.
 ## Release gates and monitoring
 
 Open feature PRs into `staging`, test there, then promote a reviewed PR into
-`main`. Require one approval, and the `Application checks`, `Browser journeys` and
-`Container smoke` CI jobs. Configure
+`main`. Require the `Application checks`, `Browser journeys` and `Container smoke`
+CI jobs. No approval is required (the owner's choice, Dec 31, 2026). Configure
 GitHub's `production` environment to require review and restrict its deployment
 branch to `main`; restrict `staging` to its matching branch. The release workflow
 checks the exact commit's successful CI conclusion before packaging it.
