@@ -286,6 +286,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     script = await ask(lambda kit: adapter.write(brief, kit))
     repairs = rewrites = fixes = fresh = 0
     piece_tried = False   # at most one new piece per lesson
+    asked_without = False   # asked once to write it with the pieces this kind of problem is usually taught with
     # A lesson the second reader found true, right and kind, kept (with its sound) while one rewrite polishes it. When
     # `ship` is given, it goes out at once and the polished one replaces it only if it passes everything too. If that
     # rewrite comes back worse in any way, this one is the lesson.
@@ -358,6 +359,16 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                     break
                 request = script['kit_request'] if isinstance(script['kit_request'], dict) else {'need': str(script['kit_request'])}
                 request = {str(k)[:40]: str(v)[:600] for k, v in list(request.items())[:8]}
+                ready = [name for name in method.pieces(brief.get('way')) if catalog.PIECES.get(name, {}).get('status') == 'ready']
+                if ready and not asked_without and not piece_tried:
+                    # The book names tested pieces for this very kind of problem. A new one is only built when the writer still can't do
+                    # without: the grid that confused a child (issue #182) was built for a problem that needed two written lines.
+                    asked_without = True
+                    result.history.append({'stage': 'kit_request', 'problems': [request.get('need', '')[:300]]})
+                    told = {**brief, 'use_what_is_there': f'You asked for a new piece ("{request.get("need", "")[:300]}"). This kind of problem is taught with {", ".join(ready)}: they are in the kit reference, tested, and children know them. Write the lesson with those. '
+                                                          'What they cannot show, say in one short sentence or write as a line. Ask again only when the idea itself cannot be taught without it.'}
+                    script = await ask(lambda kit: adapter.write(told, kit))
+                    continue
                 if new_pieces and not piece_tried:
                     # Build the piece the writer asked for, test it, add it to the kit, and ask the writer again with it.
                     piece_tried = True

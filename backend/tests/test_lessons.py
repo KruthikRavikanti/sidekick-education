@@ -12,7 +12,7 @@ import pytest
 from backend import main
 from backend.games.robot import RobotUnavailable
 from backend.gap.catalog import seed_catalog
-from backend.lessons import after_upload, build, findings, frame, jobs, library, need, robot as lesson_robot, service, smoke, voice, writer
+from backend.lessons import after_upload, build, findings, frame, jobs, library, method, need, robot as lesson_robot, service, smoke, voice, writer
 from backend.lessons.engine import checks, intake
 from backend.lessons.engine.kit import assemble, catalog, coverage
 from backend.lessons.writer import KeyItem, LessonKey, LessonReview, ReviewNote
@@ -795,8 +795,13 @@ def test_build_follows_piece_lookups_and_keeps_a_kit_request():
     result, adapter = make(adapter=FakeAdapter([{'need_entries': ['no-such-piece']}, script()]))
     assert result.ok and adapter.calls == ['key', 'write', 'repair:checks', 'review'] and 'parts' in adapter.told[0][0]
     wanted = {'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band round pegs', 'why_nothing_fits': 'grid cannot stretch'}}
-    result, adapter = make(adapter=FakeAdapter([wanted]))
-    assert result.outcome == 'kit_request' and result.kit_request['piece'] == 'geoboard' and adapter.calls == ['key', 'write'] and result.robot_runs == 0
+    result, adapter = make(adapter=FakeAdapter([wanted, wanted]))
+    assert result.outcome == 'kit_request' and result.kit_request['piece'] == 'geoboard' and adapter.calls == ['key', 'write', 'write'] and result.robot_runs == 0
+    # The book names tested pieces for this kind of problem, so the writer is asked once to teach it with those.
+    told = adapter.sent[-1]['brief']['use_what_is_there']
+    assert 'stretch a band round pegs' in told and all(name in told for name in ('grid', 'areabuilder') if name in method.pieces(method.settle({'subskill_id': SKILL})))
+    result, adapter = make(adapter=FakeAdapter([wanted, script()]))
+    assert result.ok and result.kit_request is None and adapter.calls == ['key', 'write', 'write', 'review'] and [entry['stage'] for entry in result.history] == ['kit_request']
 
 
 def test_build_drops_a_lesson_whose_voice_says_other_words():
@@ -1104,7 +1109,7 @@ def test_pages_with_nothing_sure_to_teach_get_no_lesson_and_cost_nothing(family,
 def test_a_kit_request_is_kept_and_a_turned_down_lesson_is_not_tried_again(family, security_context, lessons_on, clock, capsys):
     child, client = family
     first = upload(security_context, child)
-    stand_ins(FakeAdapter([{'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band'}}]))
+    stand_ins(FakeAdapter([{'kit_request': {'kind': 'new piece', 'piece': 'geoboard', 'need': 'stretch a band'}}] * 2))
     ask(client, first)
     assert suggestion(client, first) == {'enabled': True, 'state': 'none', 'reason': None, 'lesson': None, 'canRequest': False}
     second = upload(security_context, child)
@@ -1481,15 +1486,15 @@ class PieceAdapter(FakeAdapter):
 def test_a_kit_request_is_answered_with_a_new_piece_and_then_the_lesson(server_kit):
     wanted = {'kit_request': {'kind': 'new piece', 'piece': 'tape', 'need': 'cups to count', 'why_nothing_fits': 'no cups'}}
     broken = ('cupsrow', CUPSROW.replace("draw(s) {", "draw(s) { fetch('x');"), CUPS_CASES)
-    adapter = PieceAdapter([wanted, with_cups()], [broken, ('cupsrow', CUPSROW, CUPS_CASES)])
+    adapter = PieceAdapter([wanted, wanted, with_cups()], [broken, ('cupsrow', CUPSROW, CUPS_CASES)])
     result, adapter = make(adapter=adapter, new_pieces=True)
-    assert result.ok and result.new_piece == 'cupsrow' and adapter.calls == ['key', 'write', 'piece', 'piece', 'write', 'review']
+    assert result.ok and result.new_piece == 'cupsrow' and adapter.calls == ['key', 'write', 'write', 'piece', 'piece', 'write', 'review']
     # The gate's reasons went back to the builder, which was given the request, the helpers and a piece to copy from.
     first, second = adapter.piece_asks
     assert first['context']['request']['need'] == 'cups to count' and 'tape' in first['context']['copy_from'] and 'SVG(' in first['context']['helpers']
     assert 'cupsrow' not in first['context']['taken_names'] and 'tape' in first['context']['taken_names']
     assert second['previous']['name'] == 'cupsrow' and any('talks to the network' in problem for problem in second['problems'])
-    assert [entry['stage'] for entry in result.history] == ['piece']
+    assert [entry['stage'] for entry in result.history] == ['kit_request', 'piece']
     # The writer was asked again with the new piece in full and named in the brief.
     assert adapter.sent[-1]['brief']['new_piece']['name'] == 'cupsrow' and '### cupsrow' in adapter.sent[-1]['kit'].split('## Every other piece')[0]
     assert "KIT.piece('cupsrow'" in result.bundle and (server_kit / 'pieces' / 'cupsrow.js').exists()
@@ -1498,11 +1503,11 @@ def test_a_kit_request_is_answered_with_a_new_piece_and_then_the_lesson(server_k
 def test_a_kit_request_ends_the_build_when_the_new_piece_never_passes_or_is_switched_off(server_kit):
     wanted = {'kit_request': {'kind': 'new piece', 'piece': '', 'need': 'cups to count', 'why_nothing_fits': 'no cups'}}
     broken = ('cupsrow', CUPSROW.replace("draw(s) {", "draw(s) { fetch('x');"), CUPS_CASES)
-    result, adapter = make(adapter=PieceAdapter([wanted], [broken] * 3), new_pieces=True)
-    assert result.outcome == 'kit_request' and result.kit_request['need'] == 'cups to count' and adapter.calls == ['key', 'write', 'piece', 'piece', 'piece']
-    assert [entry['stage'] for entry in result.history] == ['piece'] * 3 and not (server_kit / 'pieces').exists()
-    result, adapter = make(adapter=PieceAdapter([wanted], [broken]), new_pieces=False)
-    assert result.outcome == 'kit_request' and adapter.calls == ['key', 'write']
+    result, adapter = make(adapter=PieceAdapter([wanted] * 2, [broken] * 3), new_pieces=True)
+    assert result.outcome == 'kit_request' and result.kit_request['need'] == 'cups to count' and adapter.calls == ['key', 'write', 'write', 'piece', 'piece', 'piece']
+    assert [entry['stage'] for entry in result.history] == ['kit_request'] + ['piece'] * 3 and not (server_kit / 'pieces').exists()
+    result, adapter = make(adapter=PieceAdapter([wanted] * 2, [broken]), new_pieces=False)
+    assert result.outcome == 'kit_request' and adapter.calls == ['key', 'write', 'write']
 
 
 def test_words_past_the_edge_of_a_drawing_with_no_viewbox_are_brought_back_in(server_kit):

@@ -449,3 +449,13 @@ def test_the_line_on_the_last_card_is_short_and_never_costs_a_lesson():
     assert end('You did it all on your own!') == 'You did it all on your own!'
     assert end('You counted every square. Then you wrote a number sentence for it, all by yourself.') == 'You counted every square.'
     assert end('You counted every square and then you wrote a number sentence for it, all by yourself') == ''
+
+
+def test_on_the_last_try_only_untrue_or_unkind_holds_another_way_back(watching):
+    """Whether it could help even more is worth two rewrites. After that a child who is waiting gets it."""
+    _, client, adapter, lesson, press = watching
+    could_help_more = lambda: must('show the groups too', question=2)
+    adapter.verdicts = [could_help_more(), could_help_more(), could_help_more()]
+    assert state(client, lesson, press().json()).json()['state'] == 'ready' and adapter.calls.count('another') == 3
+    adapter.verdicts = [must('that is not true', question=1) for _ in range(6)]
+    assert state(client, lesson, press(seen=1).json()).json()['state'] == 'none'

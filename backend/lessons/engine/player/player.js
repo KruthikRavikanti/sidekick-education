@@ -844,7 +844,7 @@ function askAnother() {
 function backFromAnother(how) {
   const t = S.turn; if (!t || !t._waiting) return; t._waiting = false; S.touched = true;
   if (how === 'seen') t._seen = (t._seen || 0) + 1;
-  tell(how === 'none' ? 'I couldn\u2019t make one this time. Try the Hint button.' : how === 'seen' ? 'Now try your step again. You\u2019ve got this!' : 'Back to your step. You\u2019ve got this!');
+  tell(how === 'none' ? 'I couldn\u2019t make one this time. Try the Hint button.' : how === 'seen' ? 'Now try your step. You\u2019ve got this!' : 'Back to your step. You\u2019ve got this!');
 }
 
 /* ---------- running a lesson ---------- */
@@ -881,7 +881,7 @@ async function go(n) {
 // The first part after the introduction (0 when the lesson has none: older lessons and the library).
 function afterIntro() { const P = (S.L && S.L.parts) || []; let i = 0; while (i < P.length && P[i].intro) i++; return i < P.length ? i : 0; }
 function skipIntro() { const n = afterIntro(); if (n && S.started && !S.ended && S.L.parts[S.beat] && S.L.parts[S.beat].intro) { post('event', { event: { kind: 'skip_intro' } }); go(n); } }
-function endCard() { const shown = S.helped, c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; words(q, S.L.another ? 'Ready to try your step again?' : shown ? 'All done! You stuck with it.' : S.L.end || 'You did it!'); c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); requestAnimationFrame(() => fitCard(q, c)); }
+function endCard() { const shown = S.helped, c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; words(q, S.L.another ? 'Ready for your step?' : shown ? 'All done! You stuck with it.' : S.L.end || 'You did it!'); c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); requestAnimationFrame(() => fitCard(q, c)); }
 function start(n) {
   if (S.started || !S.L) return; hushLook(); S.started = true; $('board').classList.add('started'); document.body.classList.remove('looking'); roomToLook();
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }

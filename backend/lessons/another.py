@@ -283,7 +283,7 @@ async def make(script, lesson, row, grade, adapter, voice, *, robot=None, review
     turn = script['parts'][row['part']]['steps'][row['step']]['turn']
     kit = catalog.kit_md(names, told['skill'].get('subject'), rest=False)
     history, last, problems = [], None, []
-    for _ in range(TRIES):
+    for attempt in range(1, TRIES + 1):
         answer = await adapter.another(told, kit, last, problems)
         made = prepare(answer, row)
         if made is None:
@@ -320,6 +320,9 @@ async def make(script, lesson, row, grade, adapter, voice, *, robot=None, review
                 return None
         voicing = asyncio.ensure_future(sound())
         verdict = await adapter.review_another(told, answer, pictures) if review else None
+        if verdict is not None and attempt == TRIES:
+            # It is true, kind and keeps the answer to itself, and a child is waiting: whether it could help even more no longer holds it back.
+            verdict = verdict.model_copy(update={'notes': [note for note in verdict.notes if note.question != 2]})
         stops = verdict.must_fix() if verdict is not None else []
         if stops:
             voicing.cancel()
