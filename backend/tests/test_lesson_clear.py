@@ -436,3 +436,11 @@ def test_a_step_that_is_a_choice_has_its_why_shown():
 def test_a_number_beside_brackets_is_multiplied():
     assert checks.check_fact('2(3 + 4) = 14') is True and checks.check_fact('2(3) = 6') is True and checks.check_fact('(1 + 2)(3) = 10') is False
     assert checks.check_fact('1/5 × (3/7 + 2/7) = 1/7') is True
+
+
+def test_the_line_on_the_last_card_is_short_and_never_costs_a_lesson():
+    brief = {'item': {'problem': '5 × 3', 'kid_answer': '16', 'answer': '15'}, 'slip': {}, 'skill': {}}
+    end = lambda text: build.prepare({**script(), 'end': text, 'id': 'x'}, {**brief, 'lesson_id': 'x'}).get('end')
+    assert end('You did it all on your own!') == 'You did it all on your own!'
+    assert end('You counted every square. Then you wrote a number sentence for it, all by yourself.') == 'You counted every square.'
+    assert end('You counted every square and then you wrote a number sentence for it, all by yourself') == ''

@@ -62,6 +62,8 @@ class LessonResult:
         return self.outcome == 'built'
 
 
+END_LETTERS = 50   # the line on a lesson's last card, beside its two buttons
+
 # Goes in the brief of a lesson made from practice puzzles, so the writer and the second reader know where the problem is from.
 PRACTICE_NOTE = ('This problem comes from a set of practice puzzles the child did on the screen, not from a page of schoolwork. Everything in the instructions '
                  'holds, but say "your puzzle" where they say "your page". Never mention a page, a worksheet, homework or paper.')
@@ -102,6 +104,11 @@ def prepare(script, brief):
     if brief['item'].get('check') and brief['item']['check'] not in facts:
         facts.insert(0, brief['item']['check'])
     lesson['facts'] = facts
+    # The last card has room for one short line. A long one is cut to its first sentence, or left to the player's own words.
+    end = str(lesson.get('end') or '').strip()
+    if len(end) > END_LETTERS:
+        first = re.match(r'[^.!?]+[.!?]', end)
+        lesson['end'] = first[0] if first and len(first[0]) <= END_LETTERS else ''
     lesson.pop('way', None)
     if brief.get('way'):
         lesson['way'] = method.kept(brief['way'])   # which way this lesson teaches and where that was found

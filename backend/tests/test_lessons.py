@@ -739,8 +739,9 @@ def test_only_untrue_wrong_or_discouraging_stops_a_lesson():
     stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 15)])
     assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q15'] and stops.polish() == [] and not stops.passed()
     # 3 to 9, 11 (the introduction), 12 (every step can be followed) and 13 and 14 (clear, and for this child) are polish.
-    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)] + [ReviewNote(question=4, fix='  ')])
-    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in (3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)] + ['question 4: no reason given']
+    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (3, 4, 5, 6, 7, 8, 9, 11, 13)] + [ReviewNote(question=4, fix='  ')])
+    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in (3, 4, 5, 6, 7, 8, 9, 11, 13)] + ['question 4: no reason given']
+    assert LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (12, 14)]).polish() == ['q12', 'q14']
     assert LessonReview(notes=[]).passed() and LessonReview.model_validate_json('{"notes": [{"question": 9, "fix": "part 2: tiny"}]}').polish() == ['part 2: tiny']
     # The reviewer is told which questions are which, and code holds the same list.
     told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'review.md').read_text()
