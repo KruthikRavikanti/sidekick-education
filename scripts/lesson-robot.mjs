@@ -73,6 +73,7 @@ async function playThrough(mode) {
     if (!loaded) { run.errors.push(trouble.errors[0] || 'the page never loaded its lesson'); return run; }
     await page.waitForTimeout(300);
     const parts = await page.evaluate(() => S.L.parts.length);
+    run.another = await page.evaluate(() => !!S.L.another);
     await page.evaluate(() => { void start(0); });
     const began = Date.now();
     let ended = false;
@@ -84,6 +85,8 @@ async function playThrough(mode) {
       if (info.turn) {
         await page.waitForTimeout(outDir && pictured ? 650 : 60);
         await measure();
+        // Looked at as the turn opens, on a laptop and on a phone: is it clear what to do?
+        if (pictured) for (const line of await page.evaluate(() => (__bot.clear ? __bot.clear() : []))) run.fits.push(line);
         if (pictured) await shot(page, `${mode === 'phone' ? 'phone-' : ''}turn${run.turns + 1}`);
         // Only this same turn counts: a slip on a turn that takes any answer ends it, and the next turn may open at once.
         const open = () => page.evaluate((n) => !!S.turn && S.turnN === n, info.turn.n);
@@ -137,7 +140,8 @@ try {
     check(`${mode}_path_plays`, run.ok, run.errors.join(' | '));
     check(`${mode}_path_fits`, run.fits.length === 0, run.fits.join(' | '));
   }
-  check('has_kid_turns', report.runs[0].turns >= 2, `${report.runs[0].turns} kid turn(s) were played; a lesson needs at least two`);
+  // One step shown another way has no turn of its own: the child goes straight back to theirs.
+  if (!report.runs[0].another) check('has_kid_turns', report.runs[0].turns >= 2, `${report.runs[0].turns} kid turn(s) were played; a lesson needs at least two`);
   report.passed = report.checks.every((item) => item.ok);
 } catch (error) {
   check('robot_ran', false, String(error && error.message).split('\n')[0]);

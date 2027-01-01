@@ -12,6 +12,7 @@ Built pieces live in the kit folder beside the database (engine/kit/assemble.ext
     pieces/<name>.js     the file             cases/<name>.json  its answer cases
     specs.json           what the gate read   photos/<name>.png  its sample, as a record
     CHANGELOG.json       when, why, and how many rounds it took
+    retired/             pieces taken out again (`retire`): the first lesson that used it was not clear, or a person took it out
 A built piece is always a new piece: nothing a lesson already uses can change under it. Only the names and the
 gate's reasons are logged, never the request, the file or the lesson.
 """
@@ -20,6 +21,7 @@ import datetime
 import fcntl
 import json
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -98,6 +100,68 @@ def keep(folder, name, text, cases, verdict, photo, *, why='', rounds=0, model='
                     'actions': sorted((verdict.spec or {}).get('ops', {})), 'room': verdict.room, 'notes': verdict.notes})
     _write(log_file, json.dumps(entries, indent=1, ensure_ascii=False))
     catalog.refresh()
+
+
+def unseen(names):
+    """Which of these pieces were built on the server and have not been in a lesson that was found clear yet."""
+    return [name for name in names if catalog.PIECES.get(name, {}).get('built_on_server') and not catalog.PIECES[name].get('passed')]
+
+
+def passed(names, *, folder=None):
+    """A lesson that uses these built pieces was found clear: from now on they are like any other piece."""
+    folder = Path(folder) if folder else assemble.extra_dir()
+    names = unseen(names)
+    if folder is None or not names:
+        return
+    with open(folder / '.gate.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            data = json.loads((folder / 'specs.json').read_text())
+            now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+            data.setdefault('passed', {}).update({name: now for name in names if name in (data.get('specs') or {})})
+            _write(folder / 'specs.json', json.dumps(data, ensure_ascii=False))
+        except (OSError, ValueError):
+            return
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+    catalog.refresh()
+
+
+def retire(name, why, *, folder=None, by='lesson check'):
+    """Take a built piece out of the kit, so no other lesson picks it. Its file is kept in retired/ for people to look at, and lessons
+    that already use it keep playing: every stored lesson carries its own copy. Returns whether there was one to take out.
+    A piece that came with the app is never touched."""
+    folder = Path(folder) if folder else assemble.extra_dir()
+    if folder is None or not re.fullmatch(r'[a-z][a-z0-9]{1,23}', str(name or '')) or not (folder / 'pieces' / f'{name}.js').exists():
+        return False
+    with open(folder / '.gate.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            specs_file, out = folder / 'specs.json', folder / 'retired'
+            try:
+                data = json.loads(specs_file.read_text()) if specs_file.exists() else {}
+            except ValueError:
+                data = {}
+            for part in ('specs', 'code', 'room', 'passed'):
+                (data.get(part) or {}).pop(name, None)
+            # Out of the list first, then the file: nothing is ever offered that is not there.
+            _write(specs_file, json.dumps(data, ensure_ascii=False))
+            out.mkdir(parents=True, exist_ok=True)
+            os.replace(folder / 'pieces' / f'{name}.js', out / f'{name}.js')
+            if (folder / 'cases' / f'{name}.json').exists():
+                os.replace(folder / 'cases' / f'{name}.json', out / f'{name}.json')
+            log_file = folder / 'CHANGELOG.json'
+            try:
+                entries = json.loads(log_file.read_text()) if log_file.exists() else []
+            except ValueError:
+                entries = []
+            entries.append({'when': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'piece': name, 'kind': 'retired', 'why': str(why)[:300], 'by': by})
+            _write(log_file, json.dumps(entries, indent=1, ensure_ascii=False))
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+    catalog.refresh()
+    _log(retired=name)
+    return True
 
 
 def check_and_keep(name, text, cases, folder, *, why='', rounds=0, model=''):

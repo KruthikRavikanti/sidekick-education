@@ -94,16 +94,17 @@ def kit_bundle(lesson):
     return assemble.bundle(pieces_used(lesson) or None)
 
 
-def build_document(lesson, bundle_js, audio=None, *, token=None, nonce=None, next_label=None):
+def build_document(lesson, bundle_js, audio=None, *, token=None, nonce=None, next_label=None, another=False):
     """Return (html, nonce) for a checked lesson. `audio` maps a clip id to its MP3 bytes; without it the
-    lesson plays with words only."""
+    lesson plays with words only. `another`: whether the page shows "Show me another way" (backend/lessons/another.py), which
+    only works where the app around it can make one."""
     template, fonts, css, player = _assets()
     nonce = nonce or secrets.token_urlsafe(18)
     token = token or secrets.token_urlsafe(24)
     if not all(ch.isalnum() or ch in '-_' for ch in token) or not all(ch.isalnum() or ch in '-_' for ch in nonce):
         raise ValueError('Invalid frame token')
     sound = {clip: 'data:audio/mpeg;base64,' + base64.b64encode(data).decode('ascii') for clip, data in (audio or {}).items()}
-    frame = {'kit': FRAME_VERSION, 'token': token, 'lesson': lesson, 'audio': sound, 'next': str(next_label)[:40] if next_label else None}
+    frame = {'kit': FRAME_VERSION, 'token': token, 'lesson': lesson, 'audio': sound, 'next': str(next_label)[:40] if next_label else None, 'another': bool(another)}
     title = ''.join(ch for ch in str(lesson.get('title') or 'Sidekick lesson') if ch.isalnum() or ch in " -:,!?'")[:80]
     html = template.replace('__TITLE__', title).replace('__CSP__', content_security_policy(nonce, header=False)).replace('__NONCE__', nonce)
     html = html.replace('/*FONTCSS*/', fonts).replace('/*PIECECSS*/', css)

@@ -1,8 +1,8 @@
 # Answer key: the right answer to each problem, in a form code can check
 
-You are given problems from one child's schoolwork, already copied from the page. Each has an id, the problem as printed, any directions or shared text it leans on, and what the child wrote. Work out the right answer to each problem. Do not judge the child's answer and do not teach.
+You are given problems from one child's schoolwork, already copied from the page. Each has an id, the problem as printed, any directions or shared text it leans on, and what the child wrote. Work out the right answer to each problem, and say whether the page shows how the class solves it. Do not judge the child's answer and do not teach.
 
-Return {"items": [{"id": "", "answer": "", "check": "", "slip": ""}]} with one entry for every problem you were given, in the same order, with the same ids.
+Return {"items": [{"id": "", "answer": "", "check": "", "slip": "", "way": "", "way_from": ""}]} with one entry for every problem you were given, in the same order, with the same ids.
 
 Rules
 - "answer" is the right answer, written the way the page asks for it: a number, a fraction, a mixed number like 2 17/20, a word, or a choice.
@@ -14,3 +14,8 @@ Rules
 - When a problem has no arithmetic to re-work (reading, grammar, an explanation in words), give "answer" and leave "check" empty.
 - When a problem cannot be answered from what you were given (it needs a picture you cannot see, or part of it is unreadable), leave both "answer" and "check" empty. Never guess.
 - Fill "slip" only when the child's written steps themselves show what happened, in a few plain words. Otherwise leave it empty. Code tests the common slips on its own.
+- "way" says how this class solves a problem like this, and only when something you were given shows it. "ways" lists the ways it is usually taught, each with its id and steps. Look in this order and stop at the first that shows one: "worked_example" (a problem the page worked out itself), then "directions", then boxes, blanks or a picture printed with the problem that lay out the steps, then "child_steps".
+  - Give the id of the way that is shown, and where in "way_from": "example", "directions", "layout" or "child_steps".
+  - When a worked example solves it in a way that is not in "ways", give "other" with "example".
+  - Use "child_steps" only when the child's own steps follow that way from start to end and the way works, even if a number in them went wrong.
+  - When nothing shows it, or you are not sure, leave both empty. An answer with no steps shows nothing. Never pick the way you would use.

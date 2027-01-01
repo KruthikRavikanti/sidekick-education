@@ -1,0 +1,46 @@
+{
+ "id": "order-fractions", "tag": "MATH · FRACTIONS", "title": "Number 4, together", "sub": "About 3 minutes. Turn your sound on.",
+ "skill": {"id": "7.NS.A.3-1", "name": "Order of operations with fractions", "slip": "added the bottoms"},
+ "source": {"label": "Number 4 from your math page", "title": "Order of operations", "problem": "3/7 × 1/5 + 2/7 × 1/5", "find": "What does it all come to?", "kid_answer": "5/70", "answer": "1/7"},
+ "steps": ["Multiply first", "Then add", "Make it simpler"],
+ "facts": ["3/7 × 1/5 = 3/35", "2/7 × 1/5 = 2/35", "3/35 + 2/35 = 5/35", "5/35 = 1/7", "3/7 × 1/5 + 2/7 × 1/5 = 1/7", "3 × 1 = 3", "7 × 5 = 35", "1/4 × 1/2 + 2/4 × 1/2 = 3/8"],
+ "trick": "Multiply first. When you add, the bottoms stay the same.", "end": "You did both problems!",
+ "parts": [
+  {"name": "What it asks", "kid": false, "intro": true, "steps": [
+   {"do": [{"op": "slip", "show": "ask"}]},
+   {"say": ["Hi! Here is a problem from your page.", "We want to find what it all comes to."]},
+   {"do": [{"op": "put", "id": "w", "piece": "simplify", "at": "full", "expr": "3/7 × 1/5 + 2/7 × 1/5"}, {"op": "slip", "show": "pin"}]},
+   {"say": ["It has two times signs and one plus sign.", "So the answer is one number, and it can be a fraction."]}
+  ]},
+  {"name": "Your page", "kid": false, "steps": [
+   {"do": [{"op": "slip", "show": "big"}]}, {"say": "Here is what you wrote. Let's work it out line by line."}, {"do": [{"op": "slip", "show": "pin"}]}
+  ]},
+  {"name": "You try", "kid": true, "steps": [
+   {"say": "Which sign do we do first?"},
+   {"turn": {"type": "tap", "ask": "Tap the sign to do first", "on": "w", "group": "signs", "value": "next", "hint": "Times comes before plus.", "not_yet": "Multiply comes before add. Find a times sign.", "after": "Yes. Times comes before plus."}}
+  ]},
+  {"name": "Watch", "kid": false, "steps": [
+   {"do": [{"op": "now", "step": 1}]},
+   {"say": [{"t": "Here is the first times.", "do": [{"op": "hint", "id": "w"}]}, {"t": "Tops: 3 times 1 is 3.", "do": [{"op": "top", "id": "w", "when": 0.6}]}, {"t": "Bottoms: 7 times 5 is 35.", "do": [{"op": "bottom", "id": "w", "when": 0.6}]}, "So that part is 3/35."]}
+  ]},
+  {"name": "Your turn", "kid": true, "steps": [
+   {"do": [{"op": "now", "step": 1}, {"op": "start", "id": "w"}]},
+   {"say": "Now you do the other times."},
+   {"turn": {"type": "number", "ask": "2/7 × 1/5 = ?", "right": "2/35", "proof": "2/7 × 1/5 = 2/35", "into": {"id": "w", "slot": "new"}, "slip": "2/12", "hint": "Tops times tops. Bottoms times bottoms.", "not_yet": "Multiply the tops, then multiply the bottoms.", "after": "Yes, 2/35. You multiplied the tops and the bottoms."}},
+   {"do": [{"op": "now", "step": 2}, {"op": "start", "id": "w"}]},
+   {"say": ["Now it is time to add.", "Both are cut into 35 parts, so the bottom stays 35."]},
+   {"turn": {"type": "choose", "ask": "3/35 + 2/35 = ?", "must": true, "options": [{"id": "a", "t": "5/70"}, {"id": "b", "t": "5/35"}, {"id": "c", "t": "6/35"}], "right": "b", "hint": "Add only the tops.", "not_yet": "The parts stay the same size, so the bottom stays 35.", "then": [{"op": "next", "id": "w"}], "after": "Yes. 3 parts and 2 parts make 5 parts."}}
+  ]},
+  {"name": "A trick", "kid": false, "steps": [
+   {"do": [{"op": "trick", "show": true}]}, {"say": {"who": "l", "s": ["Multiply first.", "When you add, the bottoms stay the same."]}}, {"do": [{"op": "trick", "show": "keep"}]}
+  ]},
+  {"name": "Finish it", "kid": true, "steps": [
+   {"do": [{"op": "now", "step": 3}, {"op": "start", "id": "w"}]},
+   {"say": ["Last step: make 5/35 simpler.", "What number goes into both 5 and 35?"]},
+   {"turn": {"type": "number", "ask": "5/35 = ?", "right": "1/7", "proof": "5/35 = 1/7", "into": {"id": "w", "slot": "new"}, "slip": "1/5", "hint": "Share the top and the bottom by 5.", "not_yet": "Divide the top by 5. Then divide the bottom by 5.", "then": [{"op": "celebrate"}, {"op": "slip", "show": "fixed"}], "after": "That is it! It all comes to 1/7."}},
+   {"do": [{"op": "wipe"}]},
+   {"say": "Now you try one, all by yourself."},
+   {"turn": {"type": "number", "alone": true, "ask": "1/4 × 1/2 + 2/4 × 1/2 = ?", "right": "3/8", "proof": "1/4 × 1/2 + 2/4 × 1/2 = 3/8", "slip": "3/16", "hint": "Multiply first. Then add the tops.", "not_yet": "Do both times first. Then add only the tops.", "after": "You did it all on your own!"}}
+  ]}
+ ]
+}

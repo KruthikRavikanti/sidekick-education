@@ -37,6 +37,8 @@ async def serve(security, *, once=False):
             from backend.lessons.config import LessonSettings
             if LessonSettings.from_env().enabled:
                 from backend.lessons import jobs as lesson_jobs
+                from backend.lessons import another
+                done = bool(await another.drain(security.db, security.clock, limit=2)) or done   # a child is waiting for these, so they go first
                 done = bool(await lesson_jobs.drain(security.db, security.clock, limit=1)) or done
         except Exception:
             note('Processing worker could not check the lesson queue; retrying.', 'error')

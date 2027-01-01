@@ -28,6 +28,8 @@ class KeyItem(_Strict):
     answer: str = Field(max_length=300)
     check: str = Field(max_length=300)
     slip: str = Field(max_length=300)
+    way: str = Field(default='', max_length=60)        # how the page or the child's own steps do it: an id from "ways", "other" or nothing
+    way_from: str = Field(default='', max_length=20)   # where that shows: example | directions | layout | child_steps
 
 
 class LessonKey(_Strict):
@@ -35,13 +37,17 @@ class LessonKey(_Strict):
 
 
 # The second reader's questions that stop a lesson: is everything it says true (1), is the answer key right (2), and
-# is anything discouraging to the child (10). Every other question (3 to 9, 11 and 12) is polish: worth one rewrite,
+# is anything discouraging to the child (10). Every other question (3 to 9 and 11 to 14) is polish: worth one rewrite,
 # never a reason to drop a lesson that is true, right and kind. Code sorts the notes by question number, not the model.
 # When code confirmed the child's mistake, question 3 (do the lesson and its trick teach that mistake?) stops a lesson
 # too: a lesson beside the point is no help, however true it is.
 MUST_FIX = frozenset({1, 2, 10})
 TEACHES_THE_MISTAKE = 3
-QUESTIONS = 12
+# A lesson with a piece built for it minutes ago has to be clear too: words for this grade (8), what to do on each turn (13), and
+# steps like the ones on the child's homework (14). For pieces that have been looked at, these stay polish: when every note could
+# stop a lesson, in December, every lesson was stopped.
+CLEAR = frozenset({8, 13, 14})
+QUESTIONS = 14
 
 
 class ReviewNote(_Strict):
@@ -60,15 +66,23 @@ class LessonReview(_Strict):
         return note.fix.strip()[:400] or f'question {note.question}: no reason given'
 
     @staticmethod
-    def _stops(note, mistake_known):
-        return note.question in MUST_FIX or not 1 <= note.question <= QUESTIONS or (mistake_known and note.question == TEACHES_THE_MISTAKE)
+    def _stops(note, mistake_known, new_piece=False):
+        return note.question in MUST_FIX or (new_piece and note.question in CLEAR) or not 1 <= note.question <= QUESTIONS or (mistake_known and note.question == TEACHES_THE_MISTAKE)
 
-    def must_fix(self, mistake_known=False):
+    def must_fix(self, mistake_known=False, new_piece=False):
         """Notes that stop the lesson. A question number that is not on the list counts here, on the safe side."""
-        return [self._line(note) for note in self.notes if self._stops(note, mistake_known)][:10]
+        return [self._line(note) for note in self.notes if self._stops(note, mistake_known, new_piece)][:10]
 
-    def polish(self, mistake_known=False):
-        return [self._line(note) for note in self.notes if not self._stops(note, mistake_known)][:10]
+    def polish(self, mistake_known=False, new_piece=False):
+        return [self._line(note) for note in self.notes if not self._stops(note, mistake_known, new_piece)][:10]
+
+
+class ColdLook(_Strict):
+    """What someone makes of one screen of a lesson when they see nothing but the picture."""
+    what_to_do: str = Field(max_length=300, description='What the child is supposed to do on this screen, in one sentence.')
+    how_it_helps: str = Field(max_length=300, description='How doing that helps to solve the problem at the top, in one sentence.')
+    clear: bool = Field(description='True only when a child could tell both from this screen alone, in about five seconds.')
+    why_not: str = Field(max_length=300, description='When not clear: what gets in the way. Empty when clear.')
 
 
 def prompt(name):
@@ -183,6 +197,20 @@ class ModelLessonAdapter:
             user.update({'your_last_try': previous, 'what_to_do': 'The gate sent your piece back. Fix exactly these problems and return the whole piece again, as the same JSON object.',
                          'problems': list(problems)[:12]})
         return await self._json(DATA_POLICY + '\n' + prompt('piece_builder'), user)
+
+    async def look(self, picture):
+        """One screen of a lesson and nothing else: what would a child do here?"""
+        return await self._structured(ColdLook, 'lesson_cold_look', DATA_POLICY + '\n' + prompt('look'), {'screen': 'the picture'}, images=[picture], settings=self.review_settings)
+
+    async def another(self, task, kit_md, previous=None, problems=()):
+        """One step of a lesson shown another way (another.py): {"facts", "parts"}. With `previous` and `problems`, why the last try came back."""
+        user = {'task': task}
+        if previous is not None:
+            user.update({'your_script': previous, 'what_to_do': 'This came back. Fix exactly these problems and return the whole object again.', 'problems': list(problems)[:14]})
+        return await self._json(DATA_POLICY + '\n' + prompt('another') + '\n\n# The kit reference\n\n' + kit_md, user)
+
+    async def review_another(self, task, script, images=None):
+        return await self._structured(LessonReview, 'lesson_another_review', DATA_POLICY + '\n' + prompt('another_review'), {'task': task, 'script': script}, images=images or None, settings=self.review_settings)
 
     async def review(self, brief, script, images=None):
         return await self._structured(LessonReview, 'lesson_review', DATA_POLICY + '\n' + prompt('review'), {'brief': brief, 'script': script},

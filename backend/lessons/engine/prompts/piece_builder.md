@@ -33,6 +33,7 @@ What the gate checks (a piece that fails comes back to you with the reasons)
 - Style names belong to one piece. Start every class with two or three letters of your own; every style rule starts with one of your own classes (`.abx text{...}`, never `svg text{...}`).
 - The kit is frozen and runs in strict mode. A piece cannot change a helper, another piece or the kit. `KIT` may only appear as `KIT.piece('name', ...)`. Keep everything that changes in the state `init()` returns.
 - A piece must draw at once. A loop that never ends, or a sample that takes more than a quarter of a second to draw, is rejected.
+- No directions and no counters inside the picture ("Tap the cells", "Selected: 0"). The lesson gives the one direction and keeps the count.
 - Every plain sum the piece writes on the board ("60 ÷ 4 = 15") is worked out again with exact arithmetic. An untrue one is rejected. If the piece works something out, the piece does the arithmetic with the kit's helpers (RAT keeps fractions exact), never the script, so a lesson cannot make the board say something false.
 - The words a piece writes never include wrong, incorrect, fail, stupid, dumb or bad job.
 - Bring at least one answer case. One case: {"name": "", "params": {}, "ops": [{"op": ""}], "taps": [["group", 0]], "has": ["words that must be drawn"], "lacks": ["words that must not be"], "picked": {"group": [0]}, "refused": false}. "has" and "lacks" are looked for in everything the piece draws, tags taken out (a stacked fraction 3/5 reads "3 5"). "refused": true means the piece must refuse those settings or actions. Write the cases from the request, before you think about what your code prints: a case copied from the piece's own output only proves the piece agrees with itself.
@@ -47,7 +48,13 @@ How it looks
 - Give moving things a stable `data-k`, markable things a `data-part`, tappable things `data-tap="group:index"`.
 - Use the helpers; read their entries before you call one and do not guess from a name. The main ones: rng, esc, need, num, frac, lim, list, fnum, COL, SVG, TX, LN, PT, CARD, UID, RAT, money, commas.
 
+- A fraction is always written as text like "3/7" in its own label: the player draws it stacked. Never draw the slash or the line yourself.
+- One color means one thing on this piece. What is not picked yet looks the same everywhere, so nothing looks picked, outlined or lit before the kid taps.
+- Anything to tap is at least 44 px wide and tall at natural size, with room round it.
+
 What makes a good piece
+- A kid who has never seen it knows what it shows at once. It looks like something on their homework or something they can hold. If it needs explaining, it is the wrong picture.
+- It leaves the thinking to the kid: it never points out what they are asked to find.
 - It shows one idea so clearly that the words can be short.
 - Its actions are the moves a teacher would make with the real thing: trade, split, slide, shade, sort.
 - A kid can do the key move on it with a tap or a knob, not only watch.

@@ -6,14 +6,18 @@ Nothing a model writes is trusted until code has checked it:
   - a robot plays the built page twice in a real browser, once the right way and once slipping first
   - a second model reads the finished lesson, with pictures of it, for what code cannot judge. Only something
     untrue, a wrong answer key, a discouraging word or (when code knows the child's mistake) a lesson or trick about
-    something else stops a lesson; polish notes get one rewrite, and a rewrite that comes back worse leaves the lesson
+    something else stops a lesson, and so does a piece built for this very lesson that is not clear; polish notes get one rewrite, and a rewrite that comes back worse leaves the lesson
     as it was before it
   - every spoken line is listened back to and compared with its script
 A lesson that fails any of these is not shown. The child's page then simply has no lesson card.
 
 When no kit piece can picture the idea, the writer sends a kit request. A new piece is then built for it, tested by
 the new-piece gate and added to the kit (newpiece.py), and the writer is asked again with it. Everything above
-still applies to the lesson that uses it.
+still applies to the lesson that uses it, and more: nobody has seen this piece yet, so the lesson also has to be clear
+(what to tap, words for this grade, steps like the homework), and someone who sees only the picture has to be able to say what
+to do. A piece whose first lesson never passes is taken out of the kit again.
+
+The writer is told how the class does it when the page shows that (method.py), and the child's own grade (level.py).
 """
 import asyncio
 import copy
@@ -24,11 +28,12 @@ from pathlib import Path
 
 from backend.games.robot import RobotUnavailable
 
-from . import findings as page, need, newpiece
+from . import findings as page, level, method, need, newpiece
 from .config import FRESH_STARTS, MAX_ENTRY_ROUNDS, MAX_FIXES, MAX_REPAIRS, MAX_REWRITES
 from .engine import checks, intake
+from .engine.say import aloud
 from .engine.kit import catalog, coverage
-from .frame import kit_bundle
+from .frame import kit_bundle, pieces_used
 from .robot import failures, run_robot
 from .voice import VoiceError, listen_back, voice_lesson
 
@@ -96,15 +101,19 @@ def prepare(script, brief):
     if brief['item'].get('check') and brief['item']['check'] not in facts:
         facts.insert(0, brief['item']['check'])
     lesson['facts'] = facts
+    lesson.pop('way', None)
+    if brief.get('way'):
+        lesson['way'] = method.kept(brief['way'])   # which way this lesson teaches and where that was found
     lesson.pop('shape', None)
     if brief.get('shape'):
         lesson['shape'] = brief['shape']['name']   # so the next lesson for this child can be told what the last ones were like
     return lesson
 
 
-def check(script, brief, alone=True):
+def check(script, brief, alone=True, clear=True):
     """Returns (lesson, problems). The lesson is the normalised script when there are no problems. `alone`: whether a lesson has to
-    end with a new problem the child does alone."""
+    end with a new problem the child does alone. `clear`: whether one direction at a time and short sentences for this grade are
+    asked for too. Both are let go after two tries, because a lesson that is right without them is better than none."""
     if not isinstance(script, dict) or not isinstance(script.get('parts'), list) or not script['parts']:
         return None, ['the script must be one JSON object with a "parts" list, as the shape in the instructions shows']
     try:
@@ -113,7 +122,9 @@ def check(script, brief, alone=True):
         errors += checks.intro_errors(lesson)
         errors += checks.structure_errors(lesson)
         errors += checks.shown_errors(lesson)
+        errors += checks.way_errors(lesson, brief.get('way'))
         errors += checks.alone_errors(lesson) if alone else []
+        errors += checks.clear_errors(lesson) + checks.level_errors(lesson, brief.get('level')) if clear else []
     except Exception as error:   # a script in the wrong shape can trip the checker anywhere
         return None, [f'the script is not in the shape the instructions show ({type(error).__name__}: {str(error)[:160]})']
     return (lesson if not errors else None), [str(item)[:400] for item in errors][:20]
@@ -126,6 +137,23 @@ def _shots(folder):
     phone = sorted(folder.glob('phone-turn*.png'), key=lambda file: (len(file.name), file.name))
     picked = wide[:1] + (wide[-1:] if len(wide) > 1 else []) + [file for file in (folder / 'end.png',) if file.exists()] + phone[len(phone) // 2:len(phone) // 2 + 1]
     return [file.read_bytes() for file in picked if file.stat().st_size < 3_000_000]
+
+
+async def _cold_look(adapter, result, folder, most=3):
+    """Show someone who knows nothing about the lesson only the pictures of its kid turns, and ask what the child is supposed to do and
+    how that helps. Returns [{picture, what_to_do, how_it_helps, problem}]; `problem` is there when they could not tell.
+    What they said also goes to the second reader, who knows what the turn is really for."""
+    look = getattr(adapter, 'look', None)
+    pictures = sorted(Path(folder).glob('turn*.png'), key=lambda file: (len(file.name), file.name))[:-1] or sorted(Path(folder).glob('turn*.png'))   # the last turn has no picture on the board
+    if look is None or not pictures:
+        return []
+    out = []
+    for answer in await asyncio.gather(*(look(file.read_bytes()) for file in pictures[:most])):
+        result.model_calls += 1
+        out.append({'turn': len(out) + 1, 'what_to_do': answer.what_to_do, 'how_it_helps': answer.how_it_helps})
+        if not answer.clear:
+            out[-1]['problem'] = f'kid turn {len(out)}: someone who saw only the screen could not tell what to do ({answer.why_not or "no reason given"}). Make it plain from the picture and the card alone, or use a simpler piece'
+    return out
 
 
 def _keep(result, lesson, bundle, report, verdict, audio=None):
@@ -194,7 +222,23 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         result.outcome = 'nothing_to_teach'
         return result
     brief, kit_md = picked['target'], picked['kit_md']
-    brief.pop('kid', None)   # the grade is in the skill; nothing else about the child is needed
+    source = next((one for one in found['items'] if one['ref'] == brief['item'].get('ref')), {})
+    brief['kid'] = {'grade': str(found['kid'].get('grade') or '')}   # the child's grade, and nothing else about the child
+    brief['level'] = level.level(found['kid'].get('grade'), brief['skill'].get('grade'))
+    if not brief['level']:
+        brief.pop('level')
+    # How the class does it, when the page shows it, else the usual way for the skill. The page's own words go along.
+    way = page.scrub(method.settle(source), found.get('private')) if source else None
+    shown_there = page.scrub({'directions': source.get('context') or [], 'worked_example': source.get('example') or '', 'choices': source.get('choices') or []}, found.get('private'))
+    brief['on_the_page'] = {name: value for name, value in shown_there.items() if value}
+    if way:
+        brief['way'] = way
+        front = [name for name in method.pieces(way) if catalog.PIECES.get(name, {}).get('status') == 'ready']
+        if re.search(r'\d+/\d+\s*[×x*]\s*\d+/\d+', str(brief['item'].get('problem') or '')) and 'fracarea' not in front:
+            front.append('fracarea')   # one fraction of another, for a look at why
+        pieces = list(dict.fromkeys([*front, *brief['pieces']['suggested']]))[:7]
+        brief['pieces']['suggested'] = {name: catalog.PIECES[name]['what'] for name in pieces}
+        kit_md = catalog.kit_md(['write'] + pieces, brief['skill'].get('subject'))
     if found.get('practice'):
         brief['practice'] = PRACTICE_NOTE + (PRACTICE_START if brief.get('mode') == 'from_start' else '')
     about = need.of_brief(brief)
@@ -208,7 +252,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
             ready, _ = coverage.suggest(intake.skill_rows()[about['skillId']])
             pieces = list(dict.fromkeys([*ready, *brief['pieces']['suggested']]))[:6]
             brief['pieces']['suggested'] = {name: catalog.PIECES[name]['what'] for name in pieces}
-            kit_md = catalog.kit_md(['write'] + pieces)
+            kit_md = catalog.kit_md(['write'] + pieces, brief['skill'].get('subject'))
     if found.get('recent'):
         brief['recent'] = found['recent']
     result.brief = brief
@@ -225,7 +269,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
             if not more:
                 break
             shown.extend(more[:6])
-            kit_md = catalog.kit_md(shown)
+            kit_md = catalog.kit_md(shown, brief['skill'].get('subject'))
             answer = await call(kit_md)
             result.model_calls += 1
             rounds += 1
@@ -274,9 +318,9 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         off = await listen_back(lesson, {clip: mp3 for clip, mp3 in audio.items() if sign(clip) not in heard}, voice)
         if off:
             for clip, _, _ in off:   # record those lines again, not from the cache
-                voiced.pop(('passage', clips[clip]['who'], tuple(sentence['t'] for sentence in clips[clip]['s'])), None)
+                voiced.pop(('passage', clips[clip]['who'], tuple(aloud(sentence['t']) for sentence in clips[clip]['s'])), None)
                 for sentence in clips[clip]['s']:
-                    voiced.pop((clips[clip]['who'], sentence['t']), None)
+                    voiced.pop((clips[clip]['who'], aloud(sentence['t'])), None)
             audio.update(await voice_lesson(lesson, voice, only={clip for clip, _, _ in off}, cache=voiced))
             off = await listen_back(lesson, {clip: audio[clip] for clip, _, _ in off}, voice)
         if off:
@@ -295,6 +339,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
             error.result = result   # what was done before the voice gave out, for the log
             raise
 
+    finished = False   # every try was used up on the lesson itself, not stopped by a service that was away
     try:
         while True:
             if isinstance(script, dict) and script.get('kit_request') and 'parts' not in script:
@@ -315,14 +360,15 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                         result.new_piece = made.name
                         result.notes.append(f'built a new kit piece "{made.name}" in {made.rounds} round(s) and {made.seconds:.0f} seconds')
                         shown.insert(1, made.name)
-                        kit_md = catalog.kit_md(shown)
+                        kit_md = catalog.kit_md(shown, brief['skill'].get('subject'))
                         brief['new_piece'] = {'name': made.name, 'built_for': request.get('need', '')}
                         script = await ask(lambda kit: adapter.write(brief, kit))
                         continue
                 result.outcome, result.kit_request = 'kit_request', request
                 return result
             # The new problem at the end is asked for twice. A lesson that is right without it is better than no lesson.
-            lesson, problems = check(script, brief, alone=repairs < 2 and not fresh)
+            early = repairs < 2 and not fresh
+            lesson, problems = check(script, brief, alone=early, clear=early)
             stage, report, verdict, voicing = 'checks', None, None, None
             if lesson:
                 checks.silent_timing(lesson)
@@ -335,10 +381,13 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                     if not problems and review:
                         # Most lessons pass the second reader, so the voice starts now, not after it.
                         voicing = speak(lesson)
-                        verdict = await adapter.review(brief, script, _shots(folder))
+                        unseen = bool(newpiece.unseen(pieces_used(lesson)))   # it uses a piece that no lesson has been found clear with yet
+                        cold = await _cold_look(adapter, result, folder) if unseen else []
+                        verdict = await adapter.review({**brief, 'cold_look': cold} if cold else brief, script, _shots(folder))
                         result.model_calls += 1
                         mistake_known = bool(brief['slip']['confirmed_by_code'])
-                        must, polish = verdict.must_fix(mistake_known), verdict.polish(mistake_known)
+                        must, polish = verdict.must_fix(mistake_known, unseen), verdict.polish(mistake_known, unseen)
+                        must = [look['problem'] for look in cold if look.get('problem')] + must
                         if must:
                             # Untrue, a wrong answer key, discouraging, or beside the child's known mistake: this never reaches a child.
                             stage, problems = 'review', ['must fix: ' + item for item in must]
@@ -375,6 +424,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
             used, most = {'review': (fixes, max_fixes), 'polish': (rewrites, max_rewrites)}.get(stage, (repairs, max_repairs))
             if used >= most:
                 if fresh >= fresh_starts:
+                    finished = True
                     return result
                 # Rewriting the same script has run its course. Start again from a blank page, told what went off.
                 fresh += 1
@@ -400,6 +450,13 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         result.outcome = 'built'
         return result
     finally:
+        used = pieces_used(result.lesson) if result.lesson and result.outcome in {'built', 'voice_failed'} else []
+        if used and review:
+            await asyncio.to_thread(newpiece.passed, used)
+        if result.new_piece and result.new_piece not in used and (used or (finished and result.outcome == 'not_verified')):
+            # The piece was built for this lesson, and the lesson never passed with it: no other family gets it. When the build stopped
+            # for another reason (no voice, no model), the piece stays, and the next lesson that uses it is looked at just as hard.
+            await asyncio.to_thread(newpiece.retire, result.new_piece, 'the lesson it was built for did not pass with it')
         for task in background:
             task.cancel()
         if background:

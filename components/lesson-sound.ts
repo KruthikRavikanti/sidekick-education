@@ -14,9 +14,12 @@ export function useLessonSound(kit: string | undefined, token?: string) {
   useEffect(() => {
     if (!kit) return;
     function receive(event: MessageEvent) {
-      const frame = document.querySelector<HTMLIFrameElement>("iframe.game-frame")?.contentWindow;
-      // Only this page's own lesson frame, which has an opaque origin the browser reports as "null".
-      if (!frame || event.source !== frame || event.origin !== "null") return;
+      // Only this page's own lesson frames (the lesson, and one step of it shown another way), which have an opaque
+      // origin the browser reports as "null".
+      const frame = [...document.querySelectorAll<HTMLIFrameElement>("iframe.game-frame")]
+        .map((item) => item.contentWindow)
+        .find((item) => item !== null && item === event.source);
+      if (!frame || event.origin !== "null") return;
       const data = event.data as Record<string, unknown> | null;
       if (!data || typeof data !== "object" || data.sidekick !== kit) return;
       if (token && data.token !== token) return;

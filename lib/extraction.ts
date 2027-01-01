@@ -5,7 +5,7 @@ export interface TextField {
 
 export interface SharedContext {
   id: string;
-  type: "passage" | "table" | "diagram" | "other";
+  type: "passage" | "table" | "diagram" | "example" | "other";
   title: TextField;
   content: TextField;
 }

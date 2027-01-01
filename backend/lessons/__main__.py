@@ -7,6 +7,8 @@
   python -m backend.lessons smoke               build one lesson from a made-up page with the real model and voice; saves nothing
   python -m backend.lessons status              what is switched on, and how many lessons and jobs there are
   python -m backend.lessons drain               work through queued lesson builds (what the worker does)
+  python -m backend.lessons ways                which pictures children ask to see another way most (counts only)
+  python -m backend.lessons retire <piece>      take a piece the AI built out of the kit; lessons that already use it keep their own copy
   python -m backend.lessons recheck             play every stored lesson again and list the ones a child cannot finish; changes nothing
 """
 import argparse
@@ -98,8 +100,11 @@ def _smoke(args):
     pages = list(smoke.PAGES) if args.page == 'all' else [args.page]
     bad = 0
     for page in pages:
-        result = asyncio.run(smoke.run(page=page))
-        print(json.dumps(result, ensure_ascii=False, indent=1))
+        keep = {}
+        result = asyncio.run(smoke.run(page=page, keep=keep))
+        print(json.dumps(result, ensure_ascii=False, indent=1), flush=True)
+        if keep.get('lesson') and args.show:
+            print('\n'.join(smoke.packed(keep['lesson'], page)) if args.show == 'packed' else smoke.outline(keep['lesson']), flush=True)
         bad += result.get('status') != 'built'
     return 1 if bad else 0
 
@@ -123,6 +128,38 @@ def _drain(args):
     done = asyncio.run(jobs.drain(security.db, security.clock, limit=args.limit))
     print(f'{done} lesson build(s) run')
     return 0
+
+
+def _ways(args):
+    from . import another
+    with _security().db.transaction() as conn:
+        rows = another.tally(conn, args.limit)
+        made = {row['status']: row['n'] for row in conn.execute('SELECT status,COUNT(*) AS n FROM lesson_another GROUP BY status')}
+    print('another way, by what became of it:', made or 'none asked for yet')
+    for row in rows:
+        print(f"{row['taps']:4} tap(s) in {row['lessons']} lesson(s)  {row['piece'] or '(no piece)':16} {row['skill']}")
+    return 0
+
+
+def _retire(args):
+    """Says what the piece is, how many stored lessons use it, and takes it out of the kit unless --look is given."""
+    from . import newpiece
+    from .engine.kit import assemble, catalog
+    catalog.refresh()
+    piece = catalog.PIECES.get(args.piece)
+    if not piece or not piece.get('built_on_server'):
+        print(f'{args.piece}: no piece of that name was built on this server')
+        return 1
+    with _security().db.transaction() as conn:
+        using = conn.execute('SELECT COUNT(*) FROM lessons WHERE lesson_json LIKE ?', (f'%"piece":"{args.piece}"%',)).fetchone()[0]
+    print(f"{args.piece}: {piece['what']}\n  used for: {piece['use']}\n  actions: {', '.join(piece.get('ops') or {}) or '-'}\n  {using} stored lesson(s) use it")
+    if args.file:
+        print(assemble.index()[args.piece].read_text(encoding='utf-8'))
+    if args.look:
+        return 0
+    done = newpiece.retire(args.piece, args.why or 'taken out by a person', by='person')
+    print('taken out of the kit' if done else 'it was not in the kit')
+    return 0 if done else 1
 
 
 def _recheck(args):
@@ -175,11 +212,21 @@ def main():
     smoke = commands.add_parser('smoke')
     smoke.add_argument('--voice', choices=['openai', 'silent'])
     smoke.add_argument('--page', default='subtraction', help='one of the made-up pages, or all')
+    smoke.add_argument('--show', choices=['words', 'packed'], help='also print the lesson: in plain words, or packed so it can be played somewhere else')
     smoke.set_defaults(run=_smoke)
     commands.add_parser('status').set_defaults(run=_status)
     drain = commands.add_parser('drain')
     drain.add_argument('--limit', type=int, default=10)
     drain.set_defaults(run=_drain)
+    ways = commands.add_parser('ways')
+    ways.add_argument('--limit', type=int, default=12)
+    ways.set_defaults(run=_ways)
+    retire = commands.add_parser('retire')
+    retire.add_argument('piece')
+    retire.add_argument('--why', default='')
+    retire.add_argument('--look', action='store_true', help='only say what it is and how many lessons use it')
+    retire.add_argument('--file', action='store_true', help='also print the piece file')
+    retire.set_defaults(run=_retire)
     recheck = commands.add_parser('recheck')
     recheck.add_argument('--only', nargs='*', help='lesson ids')
     recheck.add_argument('--limit', type=int, default=0, help='only the newest this many')

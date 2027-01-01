@@ -9,11 +9,26 @@ import { keepTrying } from "@/lib/keep-trying";
 import { gamePage, practiceDone, uploadPage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import type { PracticeResults } from "@/lib/practice-types";
-import type { LessonView } from "@/lib/lesson-types";
+import type { AnotherAsk, LessonView } from "@/lib/lesson-types";
 import { RequireMode } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
 import { GameFrame, type GameFrameMessage } from "./game-frame";
+import { LessonAnother } from "./lesson-another";
 import { useLessonSound } from "./lesson-sound";
+
+/** What the lesson says about the step the child is on, or null when it is not what a lesson sends. */
+function readAsk(value: unknown): AnotherAsk | null {
+  const said = value as Record<string, unknown> | null;
+  if (!said || typeof said !== "object" || typeof said.ask !== "string" || !said.ask) return null;
+  const whole = (item: unknown, most: number) =>
+    Number.isInteger(item) ? Math.min(Math.max(Number(item), 0), most) : 0;
+  return {
+    part: whole(said.part, 20),
+    ask: said.ask.slice(0, 200),
+    piece: typeof said.piece === "string" && /^[a-z0-9]{0,40}$/.test(said.piece) ? said.piece : "",
+    seen: whole(said.seen, 50),
+  };
+}
 
 /**
  * One lesson, played in the same locked frame games use: scripts only, its own
@@ -28,6 +43,9 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
   // Set when the child leaves the lesson's own last screen: what they can do next.
   const [next, setNext] = useState<{ game: boolean } | null>(null);
   const [starting, setStarting] = useState(false);
+  // The step the child asked to see another way, while that is up. The lesson waits underneath, on the same step.
+  const [other, setOther] = useState<AnotherAsk | null>(null);
+  const under = useRef<HTMLDivElement>(null);
   const controller = useRef<AbortController | null>(null);
   const startKey = useRef<string | null>(null);
   // The skill of the game that goes with a lesson made from practice puzzles.
@@ -69,6 +87,11 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
         () => api(`/api/lessons/kid/${encodeURIComponent(lesson.id)}/finish`, { method: "POST", body, signal }),
         signal,
       ).catch(() => undefined);
+      return;
+    }
+    if (message.type === "another") {
+      const step = readAsk(message.result);
+      if (step) setOther(step);
       return;
     }
     if (message.type !== "next") return;
@@ -119,8 +142,16 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
     }
   }
 
+  function backToStep(how: "seen" | "left" | "none") {
+    setOther(null);
+    const frame = under.current?.querySelector<HTMLIFrameElement>("iframe.game-frame");
+    frame?.contentWindow?.postMessage({ sidekick: lesson?.frameVersion, type: "back", how }, "*");
+    frame?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function watchAgain() {
     setNext(null);
+    setOther(null);
     setStopped(null);
     setAttempt((value) => value + 1);
   }
@@ -185,16 +216,21 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
               </div>
             </div>
           ) : (
-            <GameFrame
-              key={attempt}
-              src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
-              title={lesson.title}
-              what="lesson"
-              kit={lesson.frameVersion}
-              token={lesson.messageToken}
-              onMessage={(message) => void onMessage(message)}
-              onStopped={(reason) => setStopped(reason)}
-            />
+            <div className="lesson-stage">
+              {other ? <LessonAnother lesson={lesson} ask={other} onBack={backToStep} /> : null}
+              <div ref={under} className={other ? "lesson-under waiting" : "lesson-under"} inert={other ? true : undefined}>
+                <GameFrame
+                  key={attempt}
+                  src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
+                  title={lesson.title}
+                  what="lesson"
+                  kit={lesson.frameVersion}
+                  token={lesson.messageToken}
+                  onMessage={(message) => void onMessage(message)}
+                  onStopped={(reason) => setStopped(reason)}
+                />
+              </div>
+            </div>
           )
         ) : null}
         <FormError message={error} />

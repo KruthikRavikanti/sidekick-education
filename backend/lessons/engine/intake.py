@@ -413,7 +413,7 @@ def brief(F):
         out['slip'] = {'confirmed_by_code': [], 'reader_says': '', 'typical_for_skill': row.get('common_misconception', '')}
         out['same_skill_misses'] = 0
         out['item']['kid_answer'], out['item']['kid_work'] = '', ''
-    return {'target': out, 'notes': notes, 'kit_md': catalog.kit_md(['write'] + list(ready))}   # the kit slice: these pieces in full, the rest one line each
+    return {'target': out, 'notes': notes, 'kit_md': catalog.kit_md(['write'] + list(ready), row.get('subject'))}   # the kit slice: these pieces in full, the rest one line each
 
 def skill_list(grades, subject='Math'):
     """The skill list the reader is handed for one page: every skill for these grades and this subject, one per line."""

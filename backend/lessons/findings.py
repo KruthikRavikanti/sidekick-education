@@ -24,6 +24,7 @@ from backend.gap.homework import WORTH
 from backend.gap.targets import subject_for
 from backend.gap.vision import redact
 
+from . import method
 from .engine.intake import bare, num, rounding_answer, same, with_directions
 
 
@@ -88,8 +89,24 @@ def item_from_row(conn, row, index, private, subjects):
     item['hold'] = not item['ask']
     # What the page check says the answer is. Plain arithmetic is worked out by code, which can't slip.
     exact, work = extract_math_answer(_text(question)), grading.get('work') or {}
+    item['example'] = _example(conn, row)
     item['page_says'] = str(exact) if exact is not None else str(work.get('own_answer') or '') if work.get('one_answer', True) else ''
     return item
+
+
+def _example(conn, row):
+    """A problem the page worked out itself, as the class is taught to do it: on the same page first, then on any page of the same
+    upload that has been read (a photo of class notes sent with the homework). Empty when there is none."""
+    try:
+        pages = conn.execute('SELECT page_number,extraction_json FROM homework_pages WHERE upload_id=?', (row['upload_id'],)).fetchall()
+    except Exception:   # a problem stored without pages (tests, old rows)
+        return ''
+    found = []
+    for page in sorted(pages, key=lambda one: (one['page_number'] != row['page_number'], one['page_number'])):
+        for entry in ((_decode(page['extraction_json'], {}) or {}).get('worksheet') or {}).get('shared_context') or []:
+            if entry.get('type') == 'example' and not (entry.get('content') or {}).get('uncertain') and _text(entry.get('content')):
+                found.append('\n'.join(part for part in (_text(entry.get('title')), _text(entry.get('content'))) if part))
+    return '\n\n'.join(found[:2])[:1200]
 
 
 RIGHT_ANSWERS_ASKED = 8   # at most this many right answers get an answer key; one of them is picked
@@ -190,7 +207,7 @@ def scrub(value, private):
 def key_request(findings, refs=None):
     """The problems an answer key is wanted for (only those in `refs`, when given), with nothing about who the child is."""
     return scrub([{'id': item['ref'], 'problem': item['problem'], 'choices': item['choices'], 'directions': item['context'],
-                   'child_wrote': item['kid_answer'], 'child_steps': item['kid_work']} for item in findings['items']
+                   'child_wrote': item['kid_answer'], 'child_steps': item['kid_work'], 'worked_example': item.get('example') or '', 'ways': method.offered(item)} for item in findings['items']
                   if item['ask'] and (refs is None or item['ref'] in refs)], findings.get('private'))
 
 
@@ -236,6 +253,7 @@ def apply_key(findings, key_items, refs=None):
             continue
         get = (lambda name: str(entry.get(name) or '')) if isinstance(entry, dict) else (lambda name: str(getattr(entry, name, '') or ''))
         item['answer'], item['check'], item['slip'] = get('answer').strip()[:300], bare(get('check')).strip()[:300], get('slip').strip()[:300]
+        item['way'], item['way_from'] = get('way').strip()[:60], get('way_from').strip()[:20]   # which way the page or the child's steps show (method.py)
         rounded = rounding_answer(item['problem'])
         if rounded is not None:
             # "Round 347 to the nearest hundred" cannot be written as arithmetic, so code works it out from the problem
@@ -290,7 +308,7 @@ def apply_key(findings, key_items, refs=None):
 
 def engine_findings(findings):
     """The findings as the lesson engine reads them: no private values, no bookkeeping fields."""
-    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok', 'expected', 'page_says'}} for item in findings['items']]
+    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok', 'expected', 'page_says', 'example', 'way', 'way_from'}} for item in findings['items']]
     out = {'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}
     if findings.get('mode'):
         out['mode'] = findings['mode']

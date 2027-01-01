@@ -4,8 +4,8 @@ from fastapi.responses import JSONResponse, Response
 
 from backend.accounts.security import AccountError, get_security, require_parent, require_session
 from backend.processing import processing_mode
-from . import after_upload, jobs, service
-from .models import FinishRequest, UploadRef
+from . import after_upload, another, jobs, service
+from .models import AnotherRequest, FinishRequest, UploadRef
 
 router = APIRouter(prefix='/api/lessons')
 
@@ -23,6 +23,14 @@ def push(request, background, wanted):
     if wanted and processing_mode(security) != 'worker':
         state = request.app.state
         background.add_task(jobs.drain, security.db, security.clock, getattr(state, 'lesson_adapter', None), getattr(state, 'lesson_voice', None), getattr(state, 'lesson_robot', None))
+
+
+def make_another(request, background, wanted):
+    """The same for one step seen another way, in a line of its own: a child is waiting for it."""
+    security = get_security(request)
+    if wanted and processing_mode(security) != 'worker':
+        state = request.app.state
+        background.add_task(another.drain, security.db, security.clock, getattr(state, 'lesson_adapter', None), getattr(state, 'lesson_voice', None), getattr(state, 'another_robot', None))
 
 
 @router.get('/health')
@@ -83,6 +91,30 @@ def lesson_frame(lesson_id: str, request: Request):
 def finish(lesson_id: str, body: FinishRequest, request: Request):
     security, kid_id, active = kid_context(request)
     return service.finish(security, kid_id, lesson_id, body, active)
+
+
+@router.post('/kid/{lesson_id}/another')
+def ask_another(lesson_id: str, body: AnotherRequest, request: Request, background: BackgroundTasks):
+    """"Show me another way" on one step. The reply says whether it is ready or being made; the page asks again until it is."""
+    security, kid_id, active = kid_context(request)
+    result, make = another.ask(security, kid_id, lesson_id, body, active)
+    make_another(request, background, make)
+    return result
+
+
+@router.get('/kid/{lesson_id}/another/{another_id}')
+def another_state(lesson_id: str, another_id: str, request: Request, background: BackgroundTasks):
+    security, kid_id, active = kid_context(request)
+    result = another.view(security, kid_id, lesson_id, another_id, active)
+    make_another(request, background, result['state'] == 'making' and not another.busy())   # the server may have restarted since it was asked for
+    return result
+
+
+@router.get('/kid/{lesson_id}/another/{another_id}/frame')
+def another_frame(lesson_id: str, another_id: str, request: Request):
+    security, kid_id, active = kid_context(request)
+    html, headers = another.frame(security, kid_id, lesson_id, another_id, active)
+    return Response(content=html, headers=headers)
 
 
 @router.get('/parent/{kid_id}/history')
