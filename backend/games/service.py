@@ -9,10 +9,11 @@ import secrets
 
 from backend import provider
 from backend.accounts.security import AccountError
-from backend.gap import targets
+from backend.gap import foundation, targets
 from backend.gap.catalog import DEFAULT_CATALOG, get_subskill, grade_labels
 from backend.gap.config import CONFIG
 from backend.gap.names import shown
+from backend.gap.reducer import strong_play
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
 from backend.gap.vision import redact
@@ -194,11 +195,10 @@ PRACTICE_LIMIT = 3
 HALF_PLAYED_DAYS = 3   # how long a game left half played stays on the child's home when its skill is on track
 
 
-def _pool(conn, security, kid_id, active):
+def _own_skills(conn, security, kid_id, active):
     """Every skill the child's own uploads and finished practice puzzles reliably point at, newest first, as {skill id: skill}.
 
-    This is what a child may start a game for without a new upload. It uses the same rules as the
-    game offered after an upload, so nothing can be played that their work did not lead to.
+    It uses the same rules as the game offered after an upload, so nothing can be played that their work did not lead to.
     """
     authorize(security, conn, kid_id, active, 'kid')
     from backend.practice.followup import skill_pool
@@ -220,6 +220,44 @@ def _pool(conn, security, kid_id, active):
     return found
 
 
+class _Practice:
+    """What a child may practice without a new upload, and in what order: the skills their own work points at, and under each one that
+    needs support the earlier skills it builds on (backend/gap/foundation.py)."""
+
+    def __init__(self, conn, security, kid_id, active):
+        self.conn, self.kid_id, self._states, self.has_game = conn, kid_id, {}, library.offered(conn)
+        self.skills = _own_skills(conn, security, kid_id, active)
+        self.marks = foundation.marked(conn, kid_id)
+        for skill in self.marks:
+            # Marked by a check, and still to be worked on after the skill it was checked for is on track.
+            if skill not in self.skills and self.state(skill)['status'] == 'needs_support':
+                self.skills[skill] = get_subskill(conn, skill)
+        self.paths = {skill: foundation.steps(conn, skill, self.state, self.has_game, self.marks) for skill in self.skills}
+
+    def state(self, skill):
+        if skill not in self._states:
+            self._states[skill] = skill_state(self.conn, self.kid_id, skill)
+        return self._states[skill]
+
+    def waiting(self):
+        """Skills that come back once an earlier one is on track."""
+        return {step.skill for path in self.paths.values() for step in path[1:]}
+
+    def target(self, skill):
+        """The skill, when this child may start a game for it: their own work led to it, or to a skill that builds on it."""
+        if skill in self.skills:
+            return self.skills[skill]
+        return get_subskill(self.conn, skill) if any(step.skill == skill for path in self.paths.values() for step in path) else None
+
+    def check(self, skill):
+        """(the skill it is a check for, how many steps back it is) when a game on this skill is a check right now, or None."""
+        for start, path in self.paths.items():
+            if path[0] == foundation.Step(skill, check=True):
+                before = self.marks.get(start, 0) if self.state(start).get('basis') == 'play' else 0
+                return path[1].skill, before + len(path) - 1
+        return None
+
+
 def _played(conn, kid_id, subskill_id):
     """A skill whose game this child has finished, so "Play one more" works too after a game their grade gave them."""
     finished = conn.execute("SELECT 1 FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed'", (kid_id, subskill_id)).fetchone()
@@ -230,14 +268,16 @@ def _played(conn, kid_id, subskill_id):
 def practice(security, kid_id, active):
     """Up to three games to keep practicing, from earlier uploads, with no new upload needed.
 
-    Skills that need support come first, then ones with a lone miss, the least practiced first, then the most recent work.
+    Skills that need support come first, then ones with a lone miss, the least practiced first, then the most recent work. A skill
+    that builds on one the child hasn't got yet waits, and the earlier one takes its place.
     A skill that is on track drops off the list, once a game left half played on it is finished. The child is told the game, never the status.
     """
     settings = GameSettings.from_env()
     if not settings.enabled:
         return dict(enabled=False, items=[], next=False)
     with security.db.transaction() as conn:
-        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings, half_played=True), next=_next(conn, security, kid_id, active, settings) is not None)
+        mine = _Practice(conn, security, kid_id, active)
+        return dict(enabled=True, items=_practice_items(conn, mine, settings, security.clock.now(), half_played=True), next=_next(conn, security, mine, active, settings) is not None)
 
 
 def _half_played(conn, kid_id, version, now):
@@ -246,19 +286,32 @@ def _half_played(conn, kid_id, version, now):
                         (kid_id, version['id'], now - HALF_PLAYED_DAYS * 24 * 3600)).fetchone() is not None
 
 
-def _practice_items(conn, security, kid_id, active, settings, half_played=False, limit=PRACTICE_LIMIT):
+def _practice_items(conn, mine, settings, now, half_played=False, limit=PRACTICE_LIMIT):
     """Share the existing ranking within a caller's authorized transaction. `half_played`: also a game the child is in the
-    middle of, on a skill that has got on track since. The "next game" button always goes on to something new."""
-    ranked = []
-    for order, target in enumerate(_pool(conn, security, kid_id, active).values()):
-        state = skill_state(conn, kid_id, target['subskill_id'])
-        version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
-        if state['status'] == 'on_track' and not (half_played and version and _half_played(conn, kid_id, version, security.clock.now())):
-            continue
-        if version:
-            ranked.append(({'needs_support': 0, 'check_again': 1}.get(state['status'], 2), int(state.get('strong_plays') or 0), order, target, version))
-    ranked.sort(key=lambda item: item[:3])
-    return [dict(targetSkill=skill_view(target), game=game_view(version)) for *_, target, version in ranked[:limit]]
+    middle of, on a skill that has got on track since or waits for an earlier one. The "next game" button always goes on to
+    something new."""
+    ranked = {}
+    for order, (skill, path) in enumerate(mine.paths.items()):
+        state = mine.state(skill)
+        for step in dict.fromkeys((path[0].skill, skill)):
+            version = _fresh(conn, mine.kid_id, library.playable(conn, step, settings.require_approval, settings.premade), settings)
+            if not version or (step != path[0].skill or state['status'] == 'on_track') and not (half_played and _half_played(conn, mine.kid_id, version, now)):
+                continue
+            # An earlier skill takes the place of the one that needs it.
+            place = ({'needs_support': 0, 'check_again': 1}.get(state['status'], 2), int(mine.state(step).get('strong_plays') or 0), order)
+            if step not in ranked or place < ranked[step][0]:
+                ranked[step] = (place, mine.target(step), version)
+    return [dict(targetSkill=skill_view(target), game=game_view(version)) for _, target, version in sorted(ranked.values(), key=lambda item: item[0])[:limit]]
+
+
+def first_today(conn, kid_id, skill, settings, now):
+    """The earlier (skill, game) to play today before a game on this one, or None. Once it is finished for the day the child goes on, so
+    the game about today's homework is never kept from them."""
+    path = foundation.steps(conn, skill, lambda each: skill_state(conn, kid_id, each), library.offered(conn), foundation.marked(conn, kid_id))
+    earlier = path[0].skill
+    if earlier == skill or earlier in _finished_today(conn, kid_id, now):
+        return None
+    return get_subskill(conn, earlier), _fresh(conn, kid_id, library.playable(conn, earlier, settings.require_approval, settings.premade), settings)
 
 
 def suggestion(security, kid_id, upload_id, active):
@@ -277,9 +330,7 @@ def suggestion(security, kid_id, upload_id, active):
                 note('page matched no skill')   # how often a child gets nothing made from their page
             return {**off, 'enabled': True, 'state': 'none', 'reason': reason}
         now, skill = security.clock.now(), target['subskill_id']
-        # Only a run of the game on offer can be picked up again.
-        run = conn.execute("SELECT id FROM game_runs WHERE kid_id=? AND upload_id=? AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1",
-                           (kid_id, upload_id, version['id'])).fetchone() if version else None
+        run = _open_run(conn, kid_id, upload_id, version)
         if version:
             state = 'ready'
         elif library.open_job(conn, skill, now):
@@ -296,8 +347,19 @@ def suggestion(security, kid_id, upload_id, active):
         for_homework = _for_homework(version, since) if version else since is not None and (state != 'none' or can_request)
         # With no game now or on its way, the card offers puzzles on the same skill. A child is never told a build failed.
         puzzles = puzzles_for(skill) if state == 'none' and not can_request else None
+        # The earlier skill comes first, unless the child is in the middle of this one. `canRequest` stays as it is: the page's own
+        # game is written while they play.
+        if not run and (earlier := first_today(conn, kid_id, skill, settings, now)):
+            (target, version), state, for_homework, puzzles = earlier, 'ready', False, None
+            run = _open_run(conn, kid_id, upload_id, version)
         return dict(enabled=True, state=state, reason=None, puzzles=puzzles, targetSkill=skill_view(target), game=game_view(version) if version else None,
                     canRequest=can_request, runId=run['id'] if run else None, approval=settings.require_approval, forHomework=for_homework)
+
+
+def _open_run(conn, kid_id, upload_id, version):
+    """A game from this upload the child left half played. Only a run of the game on offer can be picked up again."""
+    return conn.execute("SELECT id FROM game_runs WHERE kid_id=? AND upload_id=? AND game_version_id=? AND status='in_progress' ORDER BY started_at DESC LIMIT 1",
+                        (kid_id, upload_id, version['id'])).fetchone() if version else None
 
 
 def request_build(security, kid_id, upload_id, active):
@@ -377,13 +439,15 @@ def start(security, kid_id, body, active):
             return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (earlier['run_id'],)).fetchone())
         if body.subskillId:
             # Straight from the practice list or "play again": the skill must come from this child's own uploads, practice
-            # puzzles or finished games.
-            target = _pool(conn, security, kid_id, active).get(body.subskillId) or _played(conn, kid_id, body.subskillId)
+            # puzzles or finished games, or be one that such a skill builds on.
+            target = _Practice(conn, security, kid_id, active).target(body.subskillId) or _played(conn, kid_id, body.subskillId)
             if not target:
                 raise AccountError('not_found', 'That game was not found.', 404)
             version, since = library.playable(conn, body.subskillId, settings.require_approval, settings.premade), None
         else:
             target, version, _, since = _pick(conn, security, kid_id, body.uploadId, active, settings)
+            if target and (earlier := first_today(conn, kid_id, target['subskill_id'], settings, security.clock.now())):
+                (target, version), since = earlier, None
         version = _fresh(conn, kid_id, version, settings, since)
         if not target or not version:
             raise AccountError('no_game_ready', 'No game is ready for this skill yet.', 409)
@@ -402,12 +466,13 @@ def _finished_today(conn, kid_id, now):
     return done
 
 
-def _next(conn, security, kid_id, active, settings):
+def _next(conn, security, mine, active, settings):
     """The (skill, game) "Play my next game" opens, or None: the child's practice ranking, then their grade's catalog order.
     What was finished today waits until everything else is. Each new day starts at the front again, because a skill gets on
-    track by games done well on two different days."""
-    done, again = _finished_today(conn, kid_id, security.clock.now()), None
-    for item in _practice_items(conn, security, kid_id, active, settings, limit=None):
+    track by games done well on two different days. A skill that builds on one the child hasn't got yet waits for it."""
+    kid_id, now = mine.kid_id, security.clock.now()
+    done, again, waiting = _finished_today(conn, kid_id, now), None, mine.waiting()
+    for item in _practice_items(conn, mine, settings, now, limit=None):
         target = get_subskill(conn, item['targetSkill']['id'])
         version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
         if target['subskill_id'] not in done:
@@ -427,7 +492,7 @@ def _next(conn, security, kid_id, active, settings):
                 target = get_subskill(conn, row['subskill_id'])
                 if not target or not target['active'] or target['subject'] != subject or str(target['grade']) not in labels[subject]:
                     continue
-                if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
+                if target['subskill_id'] in waiting or mine.state(target['subskill_id'])['status'] == 'on_track':
                     continue
                 version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
                 if version and target['subskill_id'] not in done:
@@ -456,7 +521,7 @@ def next_game(security, kid_id, body, active):
                 return _run_view(conn, earlier)
             return dict(ready=False)
 
-        picked = _next(conn, security, kid_id, active, settings)
+        picked = _next(conn, security, _Practice(conn, security, kid_id, active), active, settings)
         return _start_selected(conn, security, kid_id, *picked, request_key, resume=True) if picked else dict(ready=False)
 
 
@@ -485,10 +550,13 @@ def finish(security, kid_id, run_id, body, active):
         if not hmac.compare_digest(run['message_token'], body.token):
             raise AccountError('invalid_request', 'Check the information and try again.', 400)
         if run['status'] == 'in_progress':
+            check = _Practice(conn, security, kid_id, active).check(run['subskill_id'])   # before this game counts
             # First finish wins. A replay or a second tab cannot rewrite the record.
             conn.execute("UPDATE game_runs SET status='completed',result_json=?,completed_at=? WHERE id=? AND status='in_progress'",
                          (library.encode(body.result.model_dump()), security.clock.now(), run_id))
             run = conn.execute('SELECT * FROM game_runs WHERE id=?', (run_id,)).fetchone()
+            if check and not strong_play(body.result.model_dump()):
+                foundation.mark(conn, kid_id, run_id, run['subskill_id'], *check, security.clock.now())
             # A game done well without hints counts toward the skill's status, so bring it up to date.
             refresh_after_play(conn, kid_id, run['subskill_id'], security.clock.now())
         return _run_view(conn, run)

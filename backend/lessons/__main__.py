@@ -105,6 +105,13 @@ def _smoke(args):
         print(json.dumps(result, ensure_ascii=False, indent=1), flush=True)
         if keep.get('lesson') and args.show:
             print('\n'.join(smoke.packed(keep['lesson'], page)) if args.show == 'packed' else smoke.outline(keep['lesson']), flush=True)
+        if keep.get('lesson') and args.another:
+            async def ways():
+                async for told, made in smoke.another(keep['lesson'], page, turns=args.another):
+                    print(json.dumps(told, ensure_ascii=False), flush=True)
+                    if made and args.show:
+                        print('\n'.join(smoke.packed(made, made['id'])) if args.show == 'packed' else smoke.outline(made), flush=True)
+            asyncio.run(ways())
         bad += result.get('status') != 'built'
     return 1 if bad else 0
 
@@ -213,6 +220,7 @@ def main():
     smoke.add_argument('--voice', choices=['openai', 'silent'])
     smoke.add_argument('--page', default='subtraction', help='one of the made-up pages, or all')
     smoke.add_argument('--show', choices=['words', 'packed'], help='also print the lesson: in plain words, or packed so it can be played somewhere else')
+    smoke.add_argument('--another', type=int, default=0, metavar='TURNS', help='also write every "Show me another way" for this many of its turns')
     smoke.set_defaults(run=_smoke)
     commands.add_parser('status').set_defaults(run=_status)
     drain = commands.add_parser('drain')

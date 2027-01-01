@@ -10,6 +10,7 @@ The script is the only part a writer (a person or a model) produces.
 """
 import json, re
 from fractions import Fraction
+from math import gcd, prod
 
 from .kit.catalog import CATALOG, ROOM
 from .say import aloud, with_fractions
@@ -448,6 +449,21 @@ def structure_errors(L):
             if yours is not None and not any(pi == yours for pi, _ in lit_steps): errs.append(f'part {yours + 1} "{parts[yours].get("name", "")}" is a step of the plan: light the step the child does there')
     return errs
 
+EASY_BOTTOMS = 40   # how big two bottoms may multiply to before a new fraction problem is a lot more work than the child's own
+
+def _harder_fractions(ask, problem):
+    """A new fraction problem is no harder than the child's own. 4/9 × 4/8 + 8/9 × 4/8 is the same kind as 3/7 × 1/5 + 2/7 × 1/5, and
+    far more work: a child who gets it wrong may have lost the way in 48/72, not in what the lesson was about."""
+    def fractions(text): return [(int(top), int(bottom)) for top, bottom in re.findall(r'(?<![\d/.])(\d+)/(\d+)(?![\d/])', str(text or '')) if int(bottom)]
+    theirs, new = fractions(problem), fractions(ask)
+    if not theirs or not new: return []
+    errs = []
+    simple = lambda pairs: all(gcd(top, bottom) == 1 for top, bottom in pairs)
+    if simple(theirs) and not simple(new): errs.append('in the problem the child does alone, write every fraction in its simplest form (1/2, not 4/8), as in their own problem')
+    size = lambda pairs: prod({bottom for _, bottom in pairs})
+    if size(new) > max(EASY_BOTTOMS, 1.5 * size(theirs)): errs.append('the fractions in the problem the child does alone are harder than theirs: use smaller bottoms, so it checks the idea and not big multiplying')
+    return errs
+
 def alone_errors(L):
     """A lesson ends with one new problem the child does alone: that is how anyone finds out whether it worked. Only the child's own
     problem taken a step further ("right") does without, because its last part is a new problem already."""
@@ -465,6 +481,7 @@ def alone_errors(L):
     if not str(turn.get('ask') or '').strip(): errs.append('put the whole new problem in "ask" on the turn the child does alone')
     elif numbers(turn['ask']) and set(numbers(turn['ask'])) <= set(numbers(source.get('problem'))):
         errs.append('the problem the child does alone needs new numbers, not the ones from their own problem')
+    else: errs += _harder_fractions(turn['ask'], source.get('problem'))
     up = {}
     for pi, one in enumerate(parts):
         for kind, item, _ in _events({**L, 'parts': parts}, {**one, 'steps': one['steps'][:at]} if pi == part else one):

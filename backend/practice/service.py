@@ -280,7 +280,7 @@ def results(security, kid_id, test_id, active):
                     knows=[topics_by_id[topic]['name'] for topic in result.get('knows') or []],
                     learnNext=topics_by_id[result['learnNext']]['name'] if result.get('learnNext') else None,
                     lesson=dict(state=made['state'], topic=made['topic'], id=made['row']['id'] if made['row'] else None) if made and made['state'] != 'failed' else None,
-                    game=followup.game(conn, test), more=more), bool(made and made.get('queued'))
+                    game=followup.game(conn, test, security.clock.now()), more=more), bool(made and made.get('queued'))
 
 
 def _answer_rows(conn, test_id):
@@ -362,7 +362,7 @@ def parent_test(security, kid_id, test_id, active):
             focus = result['missed'][0]
             made = followup.lesson(conn, security, test)
             watched = conn.execute('SELECT MAX(created_at) FROM lesson_views WHERE lesson_id=? AND kid_id=?', (made['row']['id'], kid_id)).fetchone()[0] if made and made['row'] else None
-            play = followup.game(conn, test)
+            play = followup.game(conn, test, security.clock.now())
             played = conn.execute("SELECT MAX(completed_at) FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed' AND started_at>=?",
                                   (kid_id, play['skillId'], test['finished_at'])).fetchone()[0] if play else None
             doing = dict(skills=[dict(id=skill, name=shown(skill, bank.skills()[skill]['name']), status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] in ('needs_support', 'check_again', 'new_to_them')],

@@ -106,7 +106,7 @@ One more, alone
 The lesson is over when the child can do one without it. In the last part, after they have found their own answer and seen their problem fixed:
 - Clear the board ({"op": "wipe"}), so nothing on it gives the new problem away.
 - Say in one short line that the next one is theirs ("Now you try one, all by yourself.").
-- Give one turn marked "alone": true. It is the same kind of problem with new numbers of about the same size, and it can go off in the same way theirs did. The whole problem is in "ask" (under 46 characters, like "63 - 27 = ?" or "9 cups, 4 bowls. How much each?"). Use a number turn with a keypad when the answer is a number, else a choose turn with "must": true. Never the numbers or the answer of their own problem, and no new picture.
+- Give one turn marked "alone": true. It is the same kind of problem with new numbers of about the same size, and it can go off in the same way theirs did. With fractions, keep the bottoms as small as theirs and write each one in its simplest form (1/2, not 4/8). The whole problem is in "ask" (under 46 characters, like "63 - 27 = ?" or "9 cups, 4 bowls. How much each?"). Use a number turn with a keypad when the answer is a number, else a choose turn with "must": true. Never the numbers or the answer of their own problem, and no new picture.
 - Its number sentence goes in "facts" and in "proof" like every other. "hint" and "not_yet" point back to the trick, never to a picture that is gone.
 - After it, one short line of praise for what they did, and the lesson ends. Nothing new is taught here.
 In "mode": "got_it" the last part already gives the child a new problem, so leave this out.

@@ -5,10 +5,11 @@ import re
 import uuid
 
 from backend.accounts.security import AccountError, kid_view
+from . import foundation
 from .config import CONFIG
 from .reducer import initial_state, reduce_state, strong_play
 from .areas import area_for
-from .catalog import grade_labels
+from .catalog import get_subskill, grade_labels
 from .names import shown
 
 
@@ -68,7 +69,8 @@ def _strong_plays(conn, kid_id, subskill_id=None):
 
 
 def _homework_state(conn, kid_id, subskill_id, plays=None):
-    """One skill's status from retained uploaded work and finished practice sets, grouped by upload or set, and from play done well."""
+    """One skill's status from retained uploaded work and finished practice sets, grouped by upload or set, from play done well
+    and from a game on it that was played as a check and was not (foundation.py)."""
     events = [dict(row) | {'seq': row['id'], 'group': row['upload_id']} for row in conn.execute(
         """SELECT e.*, p.upload_id AS upload_id FROM learning_evidence e
            LEFT JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
@@ -81,7 +83,7 @@ def _homework_state(conn, kid_id, subskill_id, plays=None):
         events = [event | {'seq': index} for index, event in enumerate(sorted([*events, *practiced], key=lambda event: event['created_at']), 1)]
     if plays is None:
         plays = _strong_plays(conn, kid_id, subskill_id).get(subskill_id, [])
-    return reduce_state(None, events, config=CONFIG, plays=plays)[0]
+    return reduce_state(None, events, config=CONFIG, plays=plays, checks=foundation.failed_checks(conn, kid_id, subskill_id))[0]
 
 
 def _recompute(conn, kid_id, subskill_id, now):
@@ -244,6 +246,11 @@ def _noticed(conn, event):
     return None
 
 
+def _named(conn, subskill_id):
+    row = get_subskill(conn, subskill_id) if subskill_id else None
+    return dict(id=subskill_id, name=shown(subskill_id, row['subskill'])) if row else None
+
+
 def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session, 'parent' if expected_session else None)
@@ -256,14 +263,18 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
             OR (s.subject='Reading/ELA' AND s.grade IN ({','.join('?' for _ in ela)}))))
             OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework')
             OR s.id IN (SELECT a.skill_id FROM practice_answers a JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished')
-            ORDER BY s.subject,s.skill_id,s.subskill_order""", (*math, *ela, kid_id, kid_id)).fetchall()
+            OR s.id IN (SELECT subskill_id FROM root_checks WHERE kid_id=?)
+            ORDER BY s.subject,s.skill_id,s.subskill_order""", (*math, *ela, kid_id, kid_id, kid_id)).fetchall()
         skills = []
         plays = _strong_plays(conn, kid_id)
+        from backend.games.library import offered
+        has_game, marked = offered(conn), foundation.marked(conn, kid_id)
+        state_of = lambda skill: _homework_state(conn, kid_id, skill, plays.get(skill, []))
         from backend.practice.followup import evidence as practice_evidence
         practiced, lessons = practice_evidence(conn, kid_id), _lessons_by_skill(conn, kid_id)
         for row in rows:
             raw = decode(row['raw_json'], {})
-            state = _homework_state(conn, kid_id, row['id'], plays.get(row['id'], []))
+            state = state_of(row['id'])
             evidence, pattern, missed_at = [], None, None
             for event in conn.execute("SELECT * FROM learning_evidence WHERE kid_id=? AND subskill_id=? AND source='homework' ORDER BY id DESC LIMIT 10", (kid_id, row['id'])):
                 if missed_at is None and event['eligible'] and event['correctness'] == 'incorrect':
@@ -271,6 +282,9 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                 if not pattern and event['eligible'] and event['correctness'] == 'incorrect':
                     pattern = _noticed(conn, event)
                 evidence.append(dict(id=str(event['id']), problemId=event['source_ref'], question=event['question'], correctness=event['correctness'], eligible=bool(event['eligible']), createdAt=event['created_at']))
+            # The earlier skill the child works on first, and the later one a game on this skill was a check for.
+            first = foundation.steps(conn, row['id'], state_of, has_game, marked)[0].skill
+            checked = state['status'] == 'needs_support' and state.get('basis') == 'play'
             sets = practiced.get(row['id'], [])
             # The newest miss came from a practice test: the parent is told about that one.
             noticed = next((entry for entry in sets if entry['right'] < entry['asked'] and entry['at'] >= (missed_at or 0)), None)
@@ -280,6 +294,8 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,
                                missed=state['incorrect_count'], gotRight=state['correct_count'], lastShownAt=state.get('last_shown'),
                                parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
+                               workingOnFirst=_named(conn, first) if first != row['id'] else None,
+                               checkedFor=_named(conn, foundation.builds_up_to(conn, kid_id, row['id'])) if checked else None,
                                practiceTests=sets[:10], practiceNoticed=noticed, lessons=lessons.get(row['id'], [])))
         priority = {'needs_support': 0, 'check_again': 1, 'new_to_them': 2, 'on_track': 3, 'unassessed': 4}
         skills.sort(key=lambda skill: priority[skill['status']])

@@ -123,6 +123,26 @@ async def run(settings=None, adapter=None, voice=None, robot=None, page='subtrac
     return out
 
 
+async def another(lesson, page, settings=None, adapter=None, voice=None, turns=2):
+    """Write "Show me another way" for the first turns of a built lesson, every kind there is. Yields (summary, explanation or None)."""
+    from . import another as ways
+    settings = settings or LessonSettings.from_env()
+    if adapter is None:
+        from .writer import ModelLessonAdapter
+        adapter = ModelLessonAdapter(settings)
+    if voice is None:
+        from .voice import make_voice
+        voice = make_voice(settings)
+    places = [(part, step) for part, one in enumerate(lesson['parts']) for step, item in enumerate(one.get('steps') or []) if 'turn' in item and not item['turn'].get('alone')]
+    skill, grade = lesson['skill']['id'], PAGES[page]['kid']['grade']
+    for part, step in places[:turns]:
+        for kind in ways.kinds_for(lesson, part, skill):
+            started, row = time.time(), {'id': f'{page}-{part}-{step}-{kind}', 'part': part, 'step': step, 'kind': kind}
+            made, _, _, history = await ways.make(lesson, {'subskill_id': skill}, row, grade, adapter, voice)
+            yield {'page': page, 'turn': lesson['parts'][part]['steps'][step]['turn'].get('ask'), 'kind': kind, 'made': made is not None, 'seconds': round(time.time() - started),
+                   'pieces': pieces_used(made or {}), 'tries': [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:3]]} for entry in history]}, made
+
+
 async def run_and_log(option='true'):
     """The check the server runs at start when SIDEKICK_LESSONS_SMOKE is set.
 

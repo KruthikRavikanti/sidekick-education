@@ -6,7 +6,7 @@ from backend.tests.test_games import FROG, family, games_on, key, store, upload 
 from backend.tests.test_skill_progress import DAY, GOOD_RESULT, add_upload
 
 FRACTIONS = '3.NF.A.1-2'
-OTHERS = ['3.OA.A.1-1', '3.OA.A.2-1', '3.MD.C.5-1']
+OTHERS = ['3.OA.A.1-1', '3.NBT.A.1-1', '3.MD.C.5-1']   # none of them builds on another
 
 
 def store_for(security, skill):

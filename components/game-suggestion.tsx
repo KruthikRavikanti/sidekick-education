@@ -118,7 +118,8 @@ function GameSuggestionContent({ uploadId, initial, hardToRead = false }: GameSu
             "/api/games/kid/request",
             { method: "POST", body: { uploadId }, signal: request.signal },
           );
-          if (queued.state === "building")
+          // A game on an earlier skill can be ready first. It stays, and this one is written while they play it.
+          if (queued.state === "building" && result.state !== "ready")
             result = { ...result, state: "building", canRequest: false };
         }
         if (request.signal.aborted) return;

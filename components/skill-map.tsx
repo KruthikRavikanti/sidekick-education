@@ -126,7 +126,9 @@ function reason(skill: LearningSkill, name: string) {
     const shown = skill.shownDays ?? 0;
     return shown > 0
       ? `Shown right on ${shown} of the ${needed} different days it takes to be back on track.`
-      : null;
+      : skill.checkedFor
+        ? `The last round of a game on this was hard for ${name}. “${skill.checkedFor.name}” builds on it, so this comes first.`
+        : null;
   }
   if (skill.status !== "on_track") return null;
   const days = skill.closedGap ? (skill.shownDays ?? needed) : (skill.strongPlays ?? 0);
@@ -180,13 +182,19 @@ function SkillCard({
       )}
       {open && (
         <div className="skill-story">
+          {skill.workingOnFirst && (
+            <div className="skill-story-block skill-story-first">
+              <h5>What comes first</h5>
+              <p>Working on “{skill.workingOnFirst.name}” first, since “{skill.name}” builds on it.</p>
+            </div>
+          )}
           {why && (
             <div className="skill-story-block skill-story-why">
               <h5>
                 {skill.status === "on_track"
                   ? "Why it is on track"
                   : skill.status === "needs_support"
-                    ? "On the way back"
+                    ? (skill.shownDays ?? 0) > 0 ? "On the way back" : "How we know"
                     : "What this means"}
               </h5>
               <p>{why}</p>
