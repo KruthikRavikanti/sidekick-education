@@ -349,7 +349,9 @@ function layout() {
   const any = (z) => $(z).children.length > 0;
   tg($('scene'), 'full', any('zF')); tg($('scene'), 'noL', !any('zL') && !any('zF'));
   ['zL', 'zR', 'zF'].forEach((z) => {
-    const zone = $(z), L = Object.values(INST).filter((i) => i.el.parentNode === zone); if (!L.length) return;
+    const zone = $(z), L = Object.values(INST).filter((i) => i.el.parentNode === zone), narrow = $('board').classList.contains('narrow'); if (!L.length) return;
+    // Written work that gets longer line by line may use more of a phone's height, so its numbers don't shrink with every line.
+    const only = L.length === 1 && narrow && L[0].P.tall ? L[0].pi : null; zone.style.height = only ? Math.round(Math.max(290, Math.min(L[0].P.tall, 12 + only.offsetHeight * Math.min(1.25, zone.clientWidth / (only.offsetWidth || 1))))) + 'px' : '';
     const W = zone.clientWidth, H = zone.clientHeight, n = L.length, g = 12 * (n - 1);
     const col = Math.min.apply(null, L.map((i) => Math.min(W / i.pi.offsetWidth, (H - g) / n / i.pi.offsetHeight)));
     const row = Math.min.apply(null, L.map((i) => Math.min((W - g) / n / i.pi.offsetWidth, H / i.pi.offsetHeight)));

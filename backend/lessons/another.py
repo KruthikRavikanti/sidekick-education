@@ -133,16 +133,18 @@ def ask(security, kid_id, lesson_id, body, active):
         conn.execute('INSERT INTO lesson_another_taps VALUES (?,?,?,?,?,?,?,?,?)', (library.uid(), lesson_id, kid_id, part, step, lesson['subskill_id'], piece or body.piece or '', (script.get('way') or {}).get('id') or '', now))
         kinds = kinds_for(script, part, step, lesson['subskill_id'])
         rows = {row['kind']: row for row in conn.execute('SELECT * FROM lesson_another WHERE lesson_id=? AND part=? AND step=?', (lesson_id, part, step)).fetchall()}
-        # The next kind this child has not watched on this step. One that could not be made is passed over.
-        order = kinds[body.seen % len(kinds):] + kinds[:body.seen % len(kinds)]
+        # The next kind this child has not watched on this step. One that could not be made is passed over, unless a service was away.
+        again = lambda row: row['attempts'] < ATTEMPTS and (library.decode(row['outcome_json'], {}) or {}).get('away')
+        kinds = [kind for kind in kinds if kind not in rows or rows[kind]['status'] != 'failed' or again(rows[kind])]
+        order = kinds[body.seen % len(kinds):] + kinds[:body.seen % len(kinds)] if kinds else []
         for kind in order:
             row = rows.get(kind)
             if row is not None:
                 if row['status'] == 'failed':
-                    if row['attempts'] < ATTEMPTS and (library.decode(row['outcome_json'], {}) or {}).get('away') and available():
-                        conn.execute("UPDATE lesson_another SET status='queued',updated_at=? WHERE id=?", (now, row['id']))
-                        return _view(conn.execute('SELECT * FROM lesson_another WHERE id=?', (row['id'],)).fetchone(), now), True
-                    continue
+                    if not available():
+                        continue
+                    conn.execute("UPDATE lesson_another SET status='queued',updated_at=? WHERE id=?", (now, row['id']))
+                    return _view(conn.execute('SELECT * FROM lesson_another WHERE id=?', (row['id'],)).fetchone(), now), True
                 return _view(row, now), row['status'] == 'queued' or (row['status'] == 'running' and (row['lease_until'] or 0) < now)
             if not available() or _made_today(conn, active.account_id, now) >= PER_DAY:
                 continue
@@ -333,6 +335,13 @@ async def make(script, lesson, row, grade, adapter, voice, *, robot=None, review
     return None, None, None, history
 
 
+def _next_kind(db, script, lesson, row):
+    """The next kind of explanation nobody has asked for on this step yet, or None."""
+    with db.transaction() as conn:
+        had = {one['kind'] for one in conn.execute('SELECT kind FROM lesson_another WHERE lesson_id=? AND part=? AND step=?', (row['lesson_id'], row['part'], row['step']))}
+    return next((kind for kind in kinds_for(script, row['part'], row['step'], lesson['subskill_id']) if kind not in had), None)
+
+
 def _claim(conn, now):
     row = conn.execute("SELECT * FROM lesson_another WHERE status='queued' OR (status='running' AND COALESCE(lease_until,0)<?) ORDER BY created_at,id LIMIT 1", (now,)).fetchone()
     if row is None:
@@ -362,6 +371,7 @@ async def drain(db, clock, adapter=None, voice=None, robot=None, limit=6):
             if not row:
                 break
             done += 1
+            kinds = [row['kind']]
             outcome, small, bundle, audio, history = {'code': 'not_verified'}, None, None, None, []
             try:
                 if adapter is None:
@@ -370,7 +380,13 @@ async def drain(db, clock, adapter=None, voice=None, robot=None, limit=6):
                 if voice is None:
                     from .voice import make_voice
                     voice = make_voice(settings)
-                small, bundle, audio, history = await make(library.decode(lesson['lesson_json']), lesson, row, kid['grade'] if kid else '', adapter, voice, robot=robot, review=settings.review)
+                script = library.decode(lesson['lesson_json'])
+                small, bundle, audio, history = await make(script, lesson, row, kid['grade'] if kid else '', adapter, voice, robot=robot, review=settings.review)
+                if small is None and (other := _next_kind(db, script, lesson, row)):
+                    # A child is waiting. When one kind can't be made well, they get the next one and not a "sorry".
+                    kinds.append(other)
+                    small, bundle, audio, more = await make(script, lesson, {**dict(row), 'kind': other}, kid['grade'] if kid else '', adapter, voice, robot=robot, review=settings.review)
+                    history += more
             except ExtractionError as error:
                 outcome = {'code': error.code, 'away': True}
             except RobotUnavailable:
@@ -382,12 +398,18 @@ async def drain(db, clock, adapter=None, voice=None, robot=None, limit=6):
                 now = clock.now()
                 if conn.execute('SELECT 1 FROM lesson_another WHERE id=?', (row['id'],)).fetchone() is None:
                     continue   # the page was deleted meanwhile
+                if len(kinds) > 1:
+                    # The first kind is kept as one that could not be made, so it is passed over from now on.
+                    if conn.execute('SELECT 1 FROM lesson_another WHERE lesson_id=? AND part=? AND step=? AND kind=?', (row['lesson_id'], row['part'], row['step'], kinds[1])).fetchone() is None:
+                        conn.execute('UPDATE lesson_another SET kind=? WHERE id=?', (kinds[1], row['id']))
+                        conn.execute("INSERT INTO lesson_another(id,lesson_id,kid_id,part,step,kind,status,message_token,outcome_json,attempts,created_at,updated_at) VALUES (?,?,?,?,?,?,'failed',?,?,?,?,?)",
+                                     (library.uid(), row['lesson_id'], row['kid_id'], row['part'], row['step'], kinds[0], secrets.token_urlsafe(24), library.encode({'code': 'not_verified'}), ATTEMPTS, row['created_at'], now))
                 if small is not None:
                     conn.execute("UPDATE lesson_another SET status='ready',script_json=?,kit_js=?,outcome_json=?,lease_until=NULL,updated_at=? WHERE id=?",
                                  (library.encode(small), bundle, library.encode({'code': 'built', 'tries': len(history) + 1}), now, row['id']))
                     conn.executemany('INSERT INTO lesson_another_audio VALUES (?,?,?)', [(row['id'], clip, data) for clip, data in (audio or {}).items()])
                 else:
                     conn.execute("UPDATE lesson_another SET status='failed',outcome_json=?,lease_until=NULL,updated_at=? WHERE id=?", (library.encode({**outcome, 'history': history[-3:]}), now, row['id']))
-            _log('made' if small is not None else 'none', id=row['id'][:8], kind=row['kind'], seconds=round(now - row['updated_at']), stages=','.join(entry['stage'] for entry in history) or '-', **({'code': outcome['code']} if small is None else {}),
+            _log('made' if small is not None else 'none', id=row['id'][:8], kind='>'.join(kinds), seconds=round(now - row['updated_at']), stages=','.join(entry['stage'] for entry in history) or '-', **({'code': outcome['code']} if small is None else {}),
                  **({'kind_of_error': outcome['kind'], 'at': outcome['at']} if outcome.get('kind') else {}))
     return done

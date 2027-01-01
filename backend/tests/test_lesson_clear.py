@@ -348,13 +348,32 @@ def test_a_second_reader_can_send_it_back_and_a_child_is_told_plainly_when_there
     _, client, adapter, lesson, press = watching
     adapter.verdicts = [must('one part is not always 1 out of 6')]
     assert state(client, lesson, press().json()).json()['state'] == 'ready' and 'one part is not always' in adapter.told[-1][0]
+    # Nothing useful comes back for any kind that is left: the child is told, and comes back to the step.
     adapter.answers = [{'nothing': 'useful'}]
     gone = press(seen=1).json()
     assert state(client, lesson, gone).json()['state'] == 'none'
-    # That kind is passed over from now on.
-    adapter.answers = [small()]
-    other = press(seen=1).json()
-    assert other['id'] != gone['id'] and state(client, lesson, other).json()['state'] == 'ready'
+    assert [row['status'] for row in rows(security_context)] == ['ready', 'failed', 'failed'] and [row['kind'] for row in rows(security_context)] == ['picture', 'smaller', 'method']
+    # Both are passed over from now on. The one that worked is still there.
+    first = press(seen=1).json()
+    assert first['id'] != gone['id'] and first['state'] == 'ready'
+
+
+def rows(security):
+    with security.db.transaction() as conn:
+        return conn.execute("SELECT * FROM lesson_another ORDER BY CASE kind WHEN 'picture' THEN 0 WHEN 'smaller' THEN 1 ELSE 2 END").fetchall()
+
+
+def test_when_one_kind_cannot_be_made_a_waiting_child_gets_the_next_one(watching, security_context):
+    _, client, adapter, lesson, press = watching
+    bad = {'nothing': 'useful'}
+    adapter.answers = [bad, bad, bad, small()]
+    made = press().json()
+    assert state(client, lesson, made).json()['state'] == 'ready' and [task['wanted'] for task in adapter.tasks] == ['picture'] * 3 + ['smaller']
+    assert [(row['kind'], row['status']) for row in rows(security_context)] == [('picture', 'failed'), ('smaller', 'ready')]
+    # Watched: the next press gives another one, not this one again.
+    assert press().json()['id'] == made['id']
+    second = press(seen=1).json()
+    assert second['id'] != made['id'] and adapter.tasks[-1]['wanted'] == 'method' and state(client, lesson, second).json()['state'] == 'ready'
 
 
 def test_another_way_belongs_to_one_child_and_has_a_daily_limit(watching, security_context, monkeypatch):

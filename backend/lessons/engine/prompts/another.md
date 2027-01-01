@@ -8,6 +8,7 @@ What to do
 - "wanted" and "do_this" say what kind of explanation this is. It has to be a different kind, not the same thing in other words. "did_not_help" is the piece they were looking at, and "already_said" is what they have heard: do not say it again.
 - Only this one step. Do not go over the steps before it or after it.
 - Never give away the answer to their step ("answer_to_this_step_never_to_be_given_away"), not in words, not on the board and not as a number in a piece's settings. Show the idea with other, smaller numbers, or stop one move short.
+- Small numbers are best, and when a fraction in their step has a bottom over 12 they are a must: no picture shows 35 parts well. Show 1/5 + 2/5 for 3/35 + 2/35, or 2/6 for 5/35, and say that theirs works the same way.
 - Start from something the child is sure of. Then one small move at a time: one short sentence, and the board changes right as it is said.
 - Put up one piece. A second one only if it is the written line beside a picture.
 - 4 to 8 spoken sentences. The last one points back: "Now try yours the same way."
