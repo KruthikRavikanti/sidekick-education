@@ -43,7 +43,7 @@
     for (i = 0; i < (w > 15 ? 3 : 2); i++) s += D.oval(-hw + 2.300 + i * (w - 6.400) / (w > 15 ? 2 : 1), -0.100, 1.050, 0.560, '#4a2c42');
     var f = o.h ? 1.500 : 1.250, e = D.path('M-4.900 -.3q-.5 -3.700 2.300 -3.800q2.300 .2 2.900 2.500q.1 1.300 -1.300 1.400z', '#f6d3ae', 'stroke="' + P.dark(c, 0.350) + '" stroke-width=".25"') + D.circ(-4.200, -3.300, 0.850, c) + D.circ(-0.100, -1.700, 0.600, INK);
     e += o.flat || o.mood === 'yay' ? D.path('M-3.100 -2.200q.65 -1 1.300 0', 'none', 'stroke="' + INK + '" stroke-width=".45"') : D.circ(-2.300, -2.500, 0.620, INK) + D.circ(-2.100, -2.720, 0.220, '#ffffff'); s += P.at(hw, 0, f, e + D.path('M-1.900 -.95q.5 .4 1 0', 'none', 'stroke="' + INK + '" stroke-width=".3"') + D.circ(-3, -1.100, 0.500, '#ff9fae', 'opacity=".7"'));
-    return P.at(x, y, 1, '<g transform="scale(1 ' + (o.flat ? 0.800 : 1) + ')" ' + (o.more || '') + '>' + s + '</g>');
+    return P.at(x, y, 1, '<g ' + (o.more || '') + '><g transform="scale(1 ' + (o.flat ? 0.800 : 1) + ')">' + s + '</g></g>');
   };
   var bal = function (x, y, c, more) { return P.at(x, y, 1, '<g ' + (more || '') + '>' + D.oval(0, 0.100, 2.600, 0.600, 'rgba(40,20,20,.2)') + D.path('M0 -.9l-.8 .9h1.600z', P.dark(c, 0.200)) + D.oval(0, -4.300, 3.300, 3.700, c) + D.oval(-1.200, -5.700, 0.800, 1.200, '#ffffff', 'opacity=".7"') + '</g>'); };
   var BC = ['#ff5d73', '#ffc93c', '#3bceac', '#4d9de0', '#b388eb', '#ff9f43', '#ff7ac0', '#7bc950'];

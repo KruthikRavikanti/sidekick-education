@@ -36,8 +36,10 @@ Until step 2 is done, `test_game_shelf.py` says that some worlds have no tags. T
 | The same, with the wiring switched off | 25 of 120 | 25 of 120 |
 | One answer with the mistake is named | 143 of 360 | 206 of 360 |
 | A right answer is called a mistake | 0 of 240 | 0 of 240 |
-| A careless slip is called a mistake | 1 of 120 | 1 of 120 |
+| A careless slip gets a name | 3 of 120 | 3 of 120 |
+| The wrong mistake is named | 1 | 1 |
 
+The three named slips are fair: 5/6 ÷ 1/3 = 5/18 really is multiplying where the problem divides.
 Three small rules were added after this was measured (7^2 = 14, 40 - 10 = 50, and a take-away story with its sum written under it).
 What it still misses is mostly wording: "Is Leo right?", choose A or B, true or false. It says nothing then.
 The sheets came in as text, so this does not measure how well a photo is read.

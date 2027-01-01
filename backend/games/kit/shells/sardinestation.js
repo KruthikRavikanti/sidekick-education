@@ -53,7 +53,7 @@
     var T = p.T, t = p.top, g = P.grad(dark ? ['#141c46', '#24306a', '#1a2352'] : ['#2f9fae', '#79cfd0', '#4bb1ba']), s = g.def + D.rect(0, 0, 100, T, g.url), i, j, c = dark ? '#ffffff' : '#ffffff', o = dark ? '.05' : '.16';
     for (j = 0; j < T / 5; j++) for (i = -1; i < 11; i++) s += D.rect(i * 10 + (j % 2) * 5 + 0.300, j * 5 + 0.300, 9.400, 4.400, c, 0.500, 'opacity="' + o + '"');
     // round windows with the sea outside
-    [[12, 13, 9], [88, 13, 9], [50, 9, 7]].forEach(function (q, k) { var w = P.grad(dark ? ['#0b1436', '#1c3a72'] : ['#0f6fa8', '#57c2e6']); s += w.def + D.circ(q[0], q[1], q[2] + 1.600, dark ? '#59659c' : '#f3dfae') + D.circ(q[0], q[1], q[2], w.url) + P.fish(q[0] + (k ? -1 : 1), q[1] + 1, 0.500, ['#ff9f43', '#ff6f91', '#ffd23f'][k], k % 2) + D.path('M' + (q[0] - q[2] * 0.600) + ' ' + (q[1] - q[2] * 0.300) + 'q1.500 -3.500 5 -4', 'none', 'stroke="#ffffff" stroke-width=".8" opacity=".7"'); });
+    [[12, 13, 9], [88, 13, 9], [50, 9, 7]].forEach(function (q, k) { var w = P.grad(dark ? ['#0b1436', '#1c3a72'] : ['#0f6fa8', '#57c2e6']); s += w.def + D.circ(q[0], q[1], q[2] + 1.600, dark ? '#59659c' : '#f3dfae') + D.circ(q[0], q[1], q[2], w.url) + P.fish(q[0] + (k ? -1 : 1), q[1] + 1, 0.500, ['#ff9f43', '#ff6f91', '#ffd23f'][k], k % 2).replace('class="k-bob"', '') + D.path('M' + (q[0] - q[2] * 0.600) + ' ' + (q[1] - q[2] * 0.300) + 'q1.500 -3.500 5 -4', 'none', 'stroke="#ffffff" stroke-width=".8" opacity=".7"'); });
     s += D.rect(24, 1.500, 52, 1, dark ? '#59659c' : '#f3dfae') + D.rect(0, t + 21, 100, T, dark ? '#10183a' : '#1f5f70', 0, 'opacity=".55"');
     return s;
   } });
