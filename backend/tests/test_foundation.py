@@ -89,6 +89,11 @@ def test_an_earlier_skill_is_offered_first_and_done_well_goes_straight_to_the_or
 
     finish(client, run)
     assert listed(client) == [SHARING] and card(client, upload_id)['targetSkill']['id'] == SHARING
+    # The parent is told about the page's own game, and it has not been played yet.
+    picker(client); unlock(client)
+    made = client.get(f"/api/lessons/parent/{child['id']}/made/{upload_id}").json()
+    assert made['game']['state'] == 'ready' and made['game']['played'] is False
+    picker(client); select_child(client, child['id'])
     assert next_skill(client)['targetSkill']['id'] == SHARING
     # One game done well says it is fine. It marks nothing and is not on the parent's map as a gap.
     found = dashboard(client, child)

@@ -190,7 +190,9 @@ def _game(security, child, upload_id):
         _log(upload=str(upload_id)[:8], game='not_read', error=type(error).__name__)
         return dict(state='none', title=None, played=False)
     with security.db.transaction() as conn:
-        played = conn.execute("SELECT 1 FROM game_runs WHERE kid_id=? AND upload_id=? AND status='completed'", (child.active_kid_profile_id, upload_id)).fetchone()
+        # Played means the game this page has now: one on an earlier skill may have come first (backend/gap/foundation.py).
+        skill = (card.get('targetSkill') or {}).get('id')
+        played = conn.execute("SELECT 1 FROM game_runs WHERE kid_id=? AND upload_id=? AND status='completed' AND (? IS NULL OR subskill_id=?)", (child.active_kid_profile_id, upload_id, skill, skill)).fetchone()
     ready = card['state'] == 'ready' and card.get('game')
     return dict(state='ready' if ready else 'making' if card['state'] == 'building' else 'none', title=card['game']['title'] if ready else None, played=bool(played))
 
