@@ -75,13 +75,18 @@ def round_half_up(x, places):
     r = Fraction(int(n + Fraction(1, 2)), 1) / q
     return r if x >= 0 else -r
 
+_PERCENT_OF = re.compile(r'(\d+(?:\.\d+)?)\s*%\s+of\s+(?=[\d(])')
+_FRACTION_OF = re.compile(r'(?<![\d./])(\d+/\d+)\s+of\s+(?=[\d(])')
+
 def check_fact(fact):
     """True, False, or a string saying why it could not be read. Exact arithmetic only.
     Mixed numbers may be written the way a child writes them ("1 3/5 + 1 1/4 = 2 17/20"); write a division
     with ÷ or with spaces round the slash ("8 / 5"). A chain is allowed ("5/8 < 7/10 < 13/12"): every link must hold.
     A rounded answer is written with ≈: "37 × 0.4 ÷ 8 ≈ 1.9" holds when the left side, rounded to as many
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
-    s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
+    # "25% of 80 = 20", "10% + 15% = 25%" and "1/4 of 80 = 20" are number sentences too.
+    s = re.sub(r'(\d+(?:\.\d+)?)\s*%', r'(\1/100)', _FRACTION_OF.sub(r'(\1) × ', _PERCENT_OF.sub(r'(\1/100) × ', ungroup(fact))))
+    s = s.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
     s = re.sub(r'(?<=[\d)])(?=\()', '*', s)   # 2(3 + 4) is 2 × (3 + 4)
     # A fraction is one number: dividing by 1/2 is not dividing by 1 and then by 2.

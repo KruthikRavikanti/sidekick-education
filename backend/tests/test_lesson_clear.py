@@ -438,6 +438,11 @@ def test_a_number_beside_brackets_is_multiplied():
     assert checks.check_fact('1/5 × (3/7 + 2/7) = 1/7') is True
 
 
+@pytest.mark.parametrize('fact,holds', [('10% + 10% + 5% = 25%', True), ('25% of 80 = 20', True), ('25% of 80 = 30', False), ('1/4 of 80 = 20', True), ('2/3 of (9 + 3) = 8', True), ('0.5 = 50%', True), ('20% of 45 ≈ 9', True)])
+def test_percents_and_parts_of_a_number_are_worked_out_too(fact, holds):
+    assert checks.check_fact(fact) is holds
+
+
 def test_the_line_on_the_last_card_is_short_and_never_costs_a_lesson():
     brief = {'item': {'problem': '5 × 3', 'kid_answer': '16', 'answer': '15'}, 'slip': {}, 'skill': {}}
     end = lambda text: build.prepare({**script(), 'end': text, 'id': 'x'}, {**brief, 'lesson_id': 'x'}).get('end')
