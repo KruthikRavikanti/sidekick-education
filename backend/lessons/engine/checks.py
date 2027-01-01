@@ -83,6 +83,7 @@ def check_fact(fact):
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
     s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
+    s = re.sub(r'(?<=[\d)])(?=\()', '*', s)   # 2(3 + 4) is 2 × (3 + 4)
     # A fraction is one number: dividing by 1/2 is not dividing by 1 and then by 2.
     s = FRACTION.sub(r'(\1/\2)', MIXED.sub(r'(\1+\2/\3)', s))
     m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
@@ -477,7 +478,7 @@ def alone_errors(L):
     if not any(entry[0] == part and entry[1] < at for entry in turns): errs.append('in the last part the child first finds the answer to their own problem, and only then gets the new one ("alone")')
     if turn.get('type') not in ('number', 'choose', 'word'): errs.append('the turn the child does alone is a number, choose or word turn: there is no picture left to work on')
     if turn.get('type') == 'choose' and not turn.get('must'): errs.append('the turn the child does alone needs "must": true, so only the right answer counts')
-    numbers = lambda text: re.findall(r'\d+(?:\.\d+)?', ungroup(str(text or '')))
+    numbers = lambda text: re.findall(r'\d+/\d+|\d+(?:\.\d+)?', ungroup(str(text or '')))   # 2/5 is a new number beside 2/7 and 1/5
     if not str(turn.get('ask') or '').strip(): errs.append('put the whole new problem in "ask" on the turn the child does alone')
     elif numbers(turn['ask']) and set(numbers(turn['ask'])) <= set(numbers(source.get('problem'))):
         errs.append('the problem the child does alone needs new numbers, not the ones from their own problem')

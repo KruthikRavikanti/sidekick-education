@@ -52,6 +52,10 @@ def fraction_words(n, d):
 _FRACTION = re.compile(r'(?<![\w./])(?:(\d{1,3}) +)?(\d{1,4})/(\d{1,4})(?![\w/]|\.\d)')
 _SIGNS = ((re.compile(r'(?<=\S) × (?=\S)'), ' times '), (re.compile(r'(?<=\S) ÷ (?=\S)'), ' divided by '), (re.compile(r'(?<=\S) = (?=\S)'), ' is '),
           (re.compile(r'(?<=\S) \+ (?=\S)'), ' plus '), (re.compile(r'(?<=\S) [−-] (?=\d)'), ' minus '))
+# A sign that is talked about, or that is the whole line (an answer button that is just "×"), and not one between two numbers.
+SIGN_WORDS = {'×': 'times', '÷': 'divided by', '+': 'plus', '−': 'minus', '=': 'equals'}
+_TALKED_ABOUT = re.compile(r'(?i)\b(a|an|the|this|that|next|first|last|second|other|each|every|another|one|two|which) ([×÷+−=])(?!\s*[\d(]|\s+signs?\b)')
+_ALONE = re.compile(r'(?:(?<=^)|(?<=[\s(“"]))([×÷+−=])(?=$|[\s.,!?)”":;])')
 
 
 def aloud(text):
@@ -62,8 +66,10 @@ def aloud(text):
             return found.group()
         return (f'{number_words(whole)} and ' if whole else '') + fraction_words(int(top), int(bottom))
     out = _FRACTION.sub(fraction, str(text))
+    out = _TALKED_ABOUT.sub(lambda m: f'{m[1]} {dict(SIGN_WORDS, **{"÷": "division"})[m[2]]} sign', out)
     for sign, word in _SIGNS:
         out = sign.sub(word, out)
+    out = _ALONE.sub(lambda m: SIGN_WORDS[m[1]], out)
     # Whole numbers and decimals that stand by themselves. Money, times, dates, percents and big numbers with commas are read well as they are.
     out = re.sub(r'(?<![\w$.,:/−-])(\d{1,3})\.(\d{1,3})(?![\w%:/]|[.,]\d)', lambda m: f'{number_words(m[1])} point ' + ' '.join(ONES[int(c)] for c in m[2]), out)
     return re.sub(r'(?<![\w$.,:/−-])(\d{1,4})(?![\w%:/]|[.,:]\d)', lambda m: number_words(m[1]), out)

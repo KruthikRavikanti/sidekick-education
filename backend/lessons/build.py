@@ -49,6 +49,7 @@ class LessonResult:
     review: dict | None = None
     kit_request: dict | None = None
     new_piece: str | None = None     # a piece built for this lesson and added to the kit
+    doubted: set = field(default_factory=set)   # pieces built on the server that were found unclear in a try of this lesson
     shipped: dict | None = None      # the lesson handed to `ship` before its polish; result.lesson is it, or the polished one that replaces it
     notes: list = field(default_factory=list)
     history: list = field(default_factory=list)   # what went off on each try, for people looking into a failed build
@@ -391,6 +392,8 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                         if must:
                             # Untrue, a wrong answer key, discouraging, or beside the child's known mistake: this never reaches a child.
                             stage, problems = 'review', ['must fix: ' + item for item in must]
+                            if unseen and len(verdict.must_fix(mistake_known)) < len(must):   # some of it is only asked of a new piece
+                                result.doubted.update(newpiece.unseen(pieces_used(lesson)))
                         elif polish and good_enough is None and rewrites + fixes < max_rewrites:   # polish gets a rewrite only while none has been spent
                             stage, problems = 'polish', ['polish: ' + item for item in polish]
                             audio = await spoken(voicing)
@@ -453,10 +456,12 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         used = pieces_used(result.lesson) if result.lesson and result.outcome in {'built', 'voice_failed'} else []
         if used and review:
             await asyncio.to_thread(newpiece.passed, used)
-        if result.new_piece and result.new_piece not in used and (used or (finished and result.outcome == 'not_verified')):
-            # The piece was built for this lesson, and the lesson never passed with it: no other family gets it. When the build stopped
-            # for another reason (no voice, no model), the piece stays, and the next lesson that uses it is looked at just as hard.
-            await asyncio.to_thread(newpiece.retire, result.new_piece, 'the lesson it was built for did not pass with it')
+        if used or (finished and result.outcome == 'not_verified'):
+            # A piece built for this lesson that the lesson never passed with, or one from before that was found unclear here and left
+            # out: no other family gets it. When the build stopped for another reason (no voice, no model), the piece stays, and the next
+            # lesson that uses it is looked at just as hard.
+            for name in sorted((result.doubted | ({result.new_piece} if result.new_piece else set())) - set(used)):
+                await asyncio.to_thread(newpiece.retire, name, 'the lesson it was built for did not pass with it' if name == result.new_piece else 'a lesson was found unclear with it')
         for task in background:
             task.cancel()
         if background:

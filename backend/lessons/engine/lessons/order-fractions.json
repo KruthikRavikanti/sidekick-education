@@ -3,7 +3,7 @@
  "skill": {"id": "7.NS.A.3-1", "name": "Order of operations with fractions", "slip": "added the bottoms"},
  "source": {"label": "Number 4 from your math page", "title": "Order of operations", "problem": "3/7 × 1/5 + 2/7 × 1/5", "find": "What does it all come to?", "kid_answer": "5/70", "answer": "1/7"},
  "steps": ["Multiply first", "Then add", "Make it simpler"],
- "facts": ["3/7 × 1/5 = 3/35", "2/7 × 1/5 = 2/35", "3/35 + 2/35 = 5/35", "5/35 = 1/7", "3/7 × 1/5 + 2/7 × 1/5 = 1/7", "3 × 1 = 3", "7 × 5 = 35", "1/4 × 1/2 + 2/4 × 1/2 = 3/8"],
+ "facts": ["3/7 × 1/5 = 3/35", "2/7 × 1/5 = 2/35", "3/35 + 2/35 = 5/35", "5/35 = 1/7", "3/7 × 1/5 + 2/7 × 1/5 = 1/7", "3 × 1 = 3", "7 × 5 = 35", "1/5 × 1/2 + 2/5 × 1/2 = 3/10"],
  "trick": "Multiply first. When you add, the bottoms stay the same.", "end": "You did both problems!",
  "parts": [
   {"name": "What it asks", "kid": false, "intro": true, "steps": [
@@ -40,7 +40,7 @@
    {"turn": {"type": "number", "ask": "5/35 = ?", "right": "1/7", "proof": "5/35 = 1/7", "into": {"id": "w", "slot": "new"}, "slip": "1/5", "hint": "Share the top and the bottom by 5.", "not_yet": "Divide the top by 5. Then divide the bottom by 5.", "then": [{"op": "celebrate"}, {"op": "slip", "show": "fixed"}], "after": "That is it! It all comes to 1/7."}},
    {"do": [{"op": "wipe"}]},
    {"say": "Now you try one, all by yourself."},
-   {"turn": {"type": "number", "alone": true, "ask": "1/4 × 1/2 + 2/4 × 1/2 = ?", "right": "3/8", "proof": "1/4 × 1/2 + 2/4 × 1/2 = 3/8", "slip": "3/16", "hint": "Multiply first. Then add the tops.", "not_yet": "Do both times first. Then add only the tops.", "after": "You did it all on your own!"}}
+   {"turn": {"type": "number", "alone": true, "ask": "1/5 × 1/2 + 2/5 × 1/2 = ?", "right": "3/10", "proof": "1/5 × 1/2 + 2/5 × 1/2 = 3/10", "slip": "3/20", "hint": "Multiply first. Then add the tops.", "not_yet": "Do both times first. Then add only the tops.", "after": "You did it all on your own!"}}
   ]}
  ]
 }

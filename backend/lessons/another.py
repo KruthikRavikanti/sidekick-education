@@ -44,6 +44,12 @@ ASK = {
     'smaller': 'Do exactly this step with tiny numbers a child can count, then say that theirs works just the same.',
     'method': 'Show a different way to get the same answer. Open with "Here is another way to get the same answer." Show it on a problem like theirs with smaller numbers.',
 }
+# A step that asks the child to choose (which sign, which number, which one first) and not to work out a number needs its "why" shown.
+CHOICE = {
+    'picture': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs as theirs (for × beside +: 2 + 3 × 4), write it with "write", and show with one plain picture beside it why that choice is right: what the numbers mean when it goes first.',
+    'written': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs as theirs, write it out, and say what to look for to choose, one thing at a time.',
+    'smaller': 'On this step the child chooses, and does not work out a number. Take a tiny problem with the same signs in the same order as theirs, make this choice on it, and say why it goes first. Then say that theirs works just the same.',
+}
 _LOCK = asyncio.Lock()
 
 
@@ -75,6 +81,11 @@ def _main_piece(script, part):
     return (next(iter(up.values()), '') if up else ''), list(up.values())
 
 
+def _chooses(turn):
+    """Whether this step is a choice (which sign, which one first) and not a number to work out."""
+    return turn.get('type') in ('tap', 'choose') and not _pictures(turn)
+
+
 def find_step(script, part, ask):
     """(part, step, turn) for the turn the child is on. The lesson may have been polished since the child opened it, so the words on the
     card decide and the number of the part only says where to look first."""
@@ -83,11 +94,12 @@ def find_step(script, part, ask):
     return next((place for place in same if place[0] == part), same[0] if same else None)
 
 
-def kinds_for(script, part, skill_id):
+def kinds_for(script, part, step, skill_id):
     """The kinds of explanation for this step, in the order they are offered: the other sort of picture first, then tiny numbers, then another method."""
     main, _ = _main_piece(script, part)
-    way = (script.get('way') or {}).get('id') or ''
-    return ['picture' if main in WRITTEN else 'written', 'smaller'] + (['method'] if method.another(way, skill_id) else [])
+    way, turn = (script.get('way') or {}).get('id') or '', script['parts'][part]['steps'][step].get('turn') or {}
+    # Another method has its own steps, so it can't help with choosing what comes next in this one.
+    return ['picture' if main in WRITTEN else 'written', 'smaller'] + (['method'] if not _chooses(turn) and method.another(way, skill_id) else [])
 
 
 # ------------------------------------------------------------------ what a child's page asks for
@@ -119,7 +131,7 @@ def ask(security, kid_id, lesson_id, body, active):
         part, step, _ = place
         piece, _ = _main_piece(script, part)
         conn.execute('INSERT INTO lesson_another_taps VALUES (?,?,?,?,?,?,?,?,?)', (library.uid(), lesson_id, kid_id, part, step, lesson['subskill_id'], piece or body.piece or '', (script.get('way') or {}).get('id') or '', now))
-        kinds = kinds_for(script, part, lesson['subskill_id'])
+        kinds = kinds_for(script, part, step, lesson['subskill_id'])
         rows = {row['kind']: row for row in conn.execute('SELECT * FROM lesson_another WHERE lesson_id=? AND part=? AND step=?', (lesson_id, part, step)).fetchall()}
         # The next kind this child has not watched on this step. One that could not be made is passed over.
         order = kinds[body.seen % len(kinds):] + kinds[:body.seen % len(kinds)]
@@ -191,7 +203,7 @@ def task_for(script, lesson, row, grade):
     options = [option.get('t') for option in turn.get('options') or []]
     right = turn.get('right') if turn.get('type') in ('number', 'word') else next((option.get('t') for option in turn.get('options') or [] if option.get('id') == turn.get('right')), None)
     return {
-        'wanted': row['kind'], 'do_this': ASK[row['kind']],
+        'wanted': row['kind'], 'do_this': CHOICE.get(row['kind'], ASK[row['kind']]) if _chooses(turn) else ASK[row['kind']],
         'problem': source.get('problem') or '', 'finding': source.get('find') or '', 'plan': script.get('steps') or [],
         'step_the_child_is_on': {key: value for key, value in {'card': turn.get('ask'), 'choices': options, 'hint_they_had': said(turn.get('hint')), 'after_a_miss_they_heard': said(turn.get('not_yet'))}.items() if value},
         'answer_to_this_step_never_to_be_given_away': right if isinstance(right, (str, int, float)) else None,
@@ -224,9 +236,12 @@ def pieces_for(script, lesson, row):
     ready = list(coverage.suggest(skill)[0]) if skill else []
     way = (script.get('way') or {}).get('id') or ''
     cards = method.pieces({'id': way}) + (method.pieces(method.another(way, lesson['subskill_id']) or {}) if row['kind'] == 'method' else [])
-    names = list(dict.fromkeys([*(_pictures(turn) if row['kind'] != 'method' else []), *cards, *ready]))
+    fitting = _pictures(turn) if row['kind'] != 'method' else []
+    if row['kind'] != 'method' and _chooses(turn) and re.search('[×÷]', str((script.get('source') or {}).get('problem') or '')):
+        fitting = ['groups', 'grid']   # equal groups show why times goes before plus
+    names = list(dict.fromkeys([*fitting, *cards, *ready]))
     if row['kind'] == 'picture':
-        names = [name for name in names if name not in WRITTEN] + ['write']
+        names = [name for name in names if name not in WRITTEN][:5] + ['write']
     elif row['kind'] == 'written':
         names = ['simplify'] + [name for name in names if name in WRITTEN] + ['write']
     return [name for name in dict.fromkeys(names) if name != main and catalog.PIECES.get(name, {}).get('status') == 'ready'][:6], ([] if row['kind'] in ('smaller', 'method') else [main])
@@ -238,7 +253,7 @@ def prepare(script, row):
     if not isinstance(parts, list) or not parts or not isinstance(parts[0], dict) or not isinstance(parts[0].get('steps'), list):
         return None
     return {'id': row['id'], 'another': row['kind'], 'title': 'Another way to see it', 'sub': '', 'facts': [str(fact) for fact in script.get('facts') or [] if isinstance(fact, (str, int, float))],
-            'parts': [{'name': 'Another way', 'kid': False, 'steps': parts[0]['steps']}] + [part for part in parts[1:] if isinstance(part, dict)]}
+            'parts': [{'name': 'Another way', 'kid': False, 'steps': parts[0]['steps']}] + [{'name': 'More', 'kid': False, 'steps': [], **part} for part in parts[1:] if isinstance(part, dict)]}
 
 
 def check(script, turn, avoid, told):

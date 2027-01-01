@@ -133,10 +133,11 @@ async def another(lesson, page, settings=None, adapter=None, voice=None, turns=2
     if voice is None:
         from .voice import make_voice
         voice = make_voice(settings)
-    places = [(part, step) for part, one in enumerate(lesson['parts']) for step, item in enumerate(one.get('steps') or []) if 'turn' in item and not item['turn'].get('alone')]
+    places = [(part, step) for part, one in enumerate(lesson['parts']) for step, item in enumerate(one.get('steps') or [])
+              if 'turn' in item and not item['turn'].get('alone') and (item['turn'].get('type') != 'choose' or item['turn'].get('must'))]   # the steps that have the button
     skill, grade = lesson['skill']['id'], PAGES[page]['kid']['grade']
     for part, step in places[:turns]:
-        for kind in ways.kinds_for(lesson, part, skill):
+        for kind in ways.kinds_for(lesson, part, step, skill):
             started, row = time.time(), {'id': f'{page}-{part}-{step}-{kind}', 'part': part, 'step': step, 'kind': kind}
             made, _, _, history = await ways.make(lesson, {'subskill_id': skill}, row, grade, adapter, voice)
             yield {'page': page, 'turn': lesson['parts'][part]['steps'][step]['turn'].get('ask'), 'kind': kind, 'made': made is not None, 'seconds': round(time.time() - started),

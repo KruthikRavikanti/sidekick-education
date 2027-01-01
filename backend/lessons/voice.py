@@ -15,7 +15,7 @@ import re
 import httpx
 
 from .engine.checks import TENS, WORDNUM, pause_after, silent_timing
-from .engine.say import aloud, with_fractions
+from .engine.say import SIGN_WORDS, aloud, with_fractions
 
 SR = 24000
 STYLE = {
@@ -572,6 +572,8 @@ def _tokens(text):
 
     text = re.sub(r'(?<=\d),(?=\d{3}\b)', '', with_fractions(text).replace('-', ' '))   # "three thirty-fifths" and "3/35" are one number
     text = re.sub(r'(?<![\d.])\.(?=\d)', '0.', text)   # ".5" is 0.5
+    # A listener writes "three times one is three" as "3 × 1 = 3" too. "Equals" and "is" are the same word here.
+    text = re.sub(r'\bequals?\b|=', ' is ', re.sub(r'[×÷+]', lambda sign: f' {SIGN_WORDS[sign.group()]} ', text))
     for word in re.findall(r"\d+(?:\.\d+)?|[a-z']+|[.,;:!?]", text):
         if word in '.,;:!?':
             push()   # a number never runs on across a full stop or a comma: "forty. One quarter" is 40 and 1, not 41
@@ -702,6 +704,8 @@ async def listen_back(lesson, audio, voice, *, threshold=.7):
     [(clip id, score, what was heard)]. An empty list also comes back when the voice cannot listen."""
     async def one(clip_id):
         want = ' '.join(aloud(sentence['t']) for sentence in lesson['clips'][clip_id]['s'])
+        if not _tokens(want):
+            return None   # no word or number in it: nothing to compare
         heard = await voice.hear(audio[clip_id])
         if heard is None:
             return None

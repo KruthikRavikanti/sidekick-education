@@ -236,7 +236,7 @@ def test_a_script_that_jumps_between_problems_is_sent_back():
 
 def test_the_writer_and_the_player_know_the_plan():
     told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'writer.md').read_text()
-    assert 'One picture' in told and '"find"' in told and '"steps"' in told and '{"op": "now", "step": 1}' in told
+    assert 'The main piece' in told and '"find"' in told and '"steps"' in told and '{"op": "now", "step": 1}' in told
     assert 'now' in catalog.BOARD['ops'] and 'Watch' in [r['name'] for r in catalog.RECIPE]
     engine = Path(writer.__file__).parent / 'engine' / 'player'
     js, frame, css = (engine / 'player.js').read_text(), (engine / 'frame.template.html').read_text(), (engine / 'app.css').read_text()
@@ -666,7 +666,7 @@ def test_build_checks_the_key_writes_plays_reviews_and_voices():
     # Only the problem marked incorrect went for an answer key, and nothing about the child went with it.
     assert [problem['id'] for problem in adapter.sent[0]] == ['p4'] and 'Alex' not in json.dumps(adapter.sent)
     brief = adapter.sent[1]['brief']
-    assert 'kid' not in brief and brief['item']['answer'] == '15' and brief['slip']['confirmed_by_code']
+    assert brief['kid'] == {'grade': '3'} and brief['item']['answer'] == '15' and brief['slip']['confirmed_by_code']
     # Code owns the child's answer, the right answer and the lesson's id, whatever the writer returned.
     assert result.lesson['id'] == 'lesson1' and result.lesson['source']['kid_answer'] == '16' and result.lesson['source']['answer'] == '15'
     assert '5 × 3 = 15' in result.lesson['facts'] and 'kid' not in result.lesson and 'next' not in result.lesson
@@ -736,15 +736,15 @@ def test_build_repairs_then_gives_up_and_keeps_the_reasons():
 
 def test_only_untrue_wrong_or_discouraging_stops_a_lesson():
     # Questions 1 (true), 2 (answer key) and 10 (discouraging) stop a lesson, and so does a number off the list.
-    stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 13)])
-    assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q13'] and stops.polish() == [] and not stops.passed()
-    # 3 to 9, and 11 (the introduction) and 12 (every step can be followed), are polish.
-    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (3, 4, 5, 6, 7, 8, 9, 11, 12)] + [ReviewNote(question=4, fix='  ')])
-    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in (3, 4, 5, 6, 7, 8, 9, 11, 12)] + ['question 4: no reason given']
+    stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 15)])
+    assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q15'] and stops.polish() == [] and not stops.passed()
+    # 3 to 9, 11 (the introduction), 12 (every step can be followed) and 13 and 14 (clear, and for this child) are polish.
+    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)] + [ReviewNote(question=4, fix='  ')])
+    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in (3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)] + ['question 4: no reason given']
     assert LessonReview(notes=[]).passed() and LessonReview.model_validate_json('{"notes": [{"question": 9, "fix": "part 2: tiny"}]}').polish() == ['part 2: tiny']
     # The reviewer is told which questions are which, and code holds the same list.
     told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'review.md').read_text()
-    assert 'Questions 1, 2 and 10' in told and writer.MUST_FIX == {1, 2, 10} and '11. ' in told and '12. ' in told and '13. ' not in told
+    assert 'Questions 1, 2 and 10' in told and writer.MUST_FIX == {1, 2, 10} and '11. ' in told and '12. ' in told and '14. ' in told and '15. ' not in told
 
 
 def test_polish_gets_one_rewrite_and_never_costs_the_child_the_lesson():
