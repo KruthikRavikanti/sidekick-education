@@ -767,6 +767,8 @@ function fingerRoom(rects, k) {
   rects.forEach((o, j) => { if (j === k) return; if (o.top < r.bottom && o.bottom > r.top) { if (o.right <= r.left + 1) l = Math.min(l, r.left - o.right); if (o.left >= r.right - 1) rt = Math.min(rt, o.left - r.right); } if (o.left < r.right && o.right > r.left) { if (o.bottom <= r.top + 1) u = Math.min(u, r.top - o.bottom); if (o.top >= r.bottom - 1) d = Math.min(d, o.top - r.bottom); } });
   return Math.min(r.width + side(l) + side(rt), r.height + side(u) + side(d));
 }
+/* A sentence in a paragraph can't have room round it: it is as tall as a line of reading, and long enough to hit. */
+function running(el) { return !el.ownerSVGElement && /^inline/.test(getComputedStyle(el).display) && el.textContent.trim().split(/\s+/).length > 2; }
 document.addEventListener('click', (e) => {
   const el = (e.target.closest && e.target.closest('[data-tap]')) || nearTap(e); if (!el) return;
   const pc = el.closest('.pc'), t = S.turn;
@@ -1106,7 +1108,7 @@ window.__bot = {
     const out = [], t = S.turn, i = t && INST[t.on], LIT_UP = '.mk-glow,.mk-sun,.mk-ring'; STACK.slashes(document.querySelector('.wrap')).forEach((v) => out.push('a fraction is written with a slash where a child reads it: "' + v + '"'));
     if (!t || t._shown || t.type !== 'tap' || !i) return out;
     const g = grpOf(t, i), all = tapSpots(t, i), open = notIn(all, t._pre || []), at = (root, v) => root.querySelector('[data-tap="' + g + ':' + v + '"]'), small = [];
-    const rects = all.map((v) => at(i.pi, v).getBoundingClientRect()); all.forEach((v, k) => { if (open.indexOf(v) < 0) return; const px = fingerRoom(rects, k); if (px < 22) small.push(Math.round(px)); });
+    const rects = all.map((v) => at(i.pi, v).getBoundingClientRect()); all.forEach((v, k) => { if (open.indexOf(v) < 0) return; const px = fingerRoom(rects, k); if (px < (running(at(i.pi, v)) ? 12 : 22)) small.push(Math.round(px)); });
     if (small.length) out.push(small.length + ' of the things to tap on "' + t.on + '" are too small for a finger (' + Math.min(...small) + 'px): ask for it with buttons or a number turn instead, or use a piece with fewer parts');
     const lit = open.filter((v) => { const e = at(i.pi, v), m = e.closest(LIT_UP); return m && i.pi.contains(m) && open.some((w) => !m.contains(at(i.pi, w)) && !(at(i.pi, w).closest(LIT_UP))); });
     if (lit.length) out.push('something to tap on "' + t.on + '" is already lit up when the turn starts, so there is nothing to think about: turn that mark off before the turn');
