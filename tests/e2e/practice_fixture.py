@@ -7,6 +7,7 @@
     practice_fixture.py <database> <kid id> wrong <question id>
     practice_fixture.py <database> <kid id> age <days>
     practice_fixture.py <database> <kid id> lesson <set id> building|ready
+    practice_fixture.py <database> <kid id> checkup <grade> <parts> [topic to miss ...]     finishes that many parts, and prints the last one's id
 """
 import json
 import sqlite3
@@ -68,6 +69,29 @@ elif action == 'age':
     for column in ('created_at', 'started_at', 'finished_at'):
         conn.execute(f'UPDATE practice_tests SET {column}={column}-? WHERE kid_id=?', (back, kid_id))
     conn.execute('UPDATE practice_answers SET answered_at=answered_at-? WHERE test_id IN (SELECT id FROM practice_tests WHERE kid_id=?)', (back, kid_id))
+elif action == 'checkup':
+    # What the server does after the tenth answer, without clicking through every puzzle.
+    import types
+    from backend.gap.service import refresh_after_play
+    from backend.practice import checkup
+    conn.row_factory = sqlite3.Row
+    grade, parts, *missed = rest
+    security = types.SimpleNamespace(clock=types.SimpleNamespace(now=time.time))
+    for _ in range(int(parts)):
+        now = time.time()
+        going = checkup.current(conn, kid_id, grade, now) or checkup.begin(conn, kid_id, grade, now)
+        half = checkup.open_part(conn, going['id'])
+        test_id = half['id'] if half else checkup.next_part(conn, going, now)
+        plan = json.loads(conn.execute('SELECT plan_json FROM practice_tests WHERE id=?', (test_id,)).fetchone()[0])
+        done = conn.execute('SELECT COUNT(*) FROM practice_answers WHERE test_id=?', (test_id,)).fetchone()[0]
+        for position, (topic, name) in list(enumerate(zip(plan['topics'], plan['questions']), 1))[done:]:
+            question = bank.question(name)
+            conn.execute('INSERT INTO practice_answers VALUES (?,?,?,?,?,?,NULL,?,?)', (test_id, position, name, json.dumps(question), topic, question['skill'], 'wrong' if topic in missed else 'right', now))
+        family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()[0]
+        checkup.finish(conn, security, family, conn.execute('SELECT * FROM practice_tests WHERE id=?', (test_id,)).fetchone(), now)
+        for (skill,) in conn.execute('SELECT DISTINCT skill_id FROM practice_answers WHERE test_id=?', (test_id,)).fetchall():
+            refresh_after_play(conn, kid_id, skill, now)
+    print(json.dumps(test_id))
 elif action == 'lesson':
     # The model's part is synthetic: a hand-written lesson, stored the way a made one is.
     from backend.lessons import library

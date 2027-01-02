@@ -7,9 +7,9 @@ import { practiceTest } from "@/lib/kid-links";
 import type { PracticeHome } from "@/lib/practice-types";
 import { FormError } from "../account-ui";
 
-type Wanted = { kind: "topic" | "spot"; topicId?: string; grade?: string };
+type Wanted = { kind: "topic" | "spot" | "grade"; topicId?: string; grade?: string };
 
-/** Starts 10 puzzles. When others are half done, the child picks: finish those first, or start these. */
+/** Starts 10 puzzles: a topic, Find my spot, or the next part of a check-up over a whole grade. When others are half done, the child picks: finish those first, or start these. */
 export function useStartPuzzles() {
   const router = useRouter();
   const [busy, setBusy] = useState(false);

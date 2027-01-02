@@ -93,9 +93,10 @@ def events(conn, kid_id, subskill_id):
 def evidence(conn, kid_id):
     """For the parent's skill map: every finished set that asked about a skill, newest first, by skill."""
     found = {}
-    for row in conn.execute("""SELECT a.skill_id,t.id,t.finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked,SUM(a.result='not_learned') AS unlearned FROM practice_answers a
+    # The parts of one check-up are told as one.
+    for row in conn.execute("""SELECT a.skill_id,COALESCE(t.checkup_id,t.id) AS id,MAX(t.finished_at) AS finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked,SUM(a.result='not_learned') AS unlearned FROM practice_answers a
             JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished'
-            GROUP BY a.skill_id,t.id ORDER BY t.finished_at DESC,t.id""", (kid_id,)):
+            GROUP BY a.skill_id,COALESCE(t.checkup_id,t.id) ORDER BY finished_at DESC,id""", (kid_id,)):
         found.setdefault(row['skill_id'], []).append(dict(testId=row['id'], at=row['finished_at'], right=row['got'], asked=row['asked'], notLearned=row['unlearned']))
     return found
 

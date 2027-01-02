@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
 import { lessonPage, practiceAnswers, practiceDone } from "@/lib/kid-links";
-import type { PracticeAnswer, PracticeResults } from "@/lib/practice-types";
+import type { PracticeAnswer, PracticeResults, TopicState } from "@/lib/practice-types";
 import { RequireMode } from "../account-session";
 import { AccountShell, FormError } from "../account-ui";
 import { startGameForSkill } from "../keep-practicing";
 import { celebrate } from "./activity";
 import { MathText, Picture } from "./math";
-import { BackLink, useLoaded, Waiting } from "./pick";
+import { BackLink, knows, Parts, useLoaded, Waiting } from "./pick";
 import { useStartPuzzles } from "./start";
 
 const headline = (score: number) =>
@@ -24,6 +24,55 @@ const ended = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
 const listed = (names: string[]) =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 
+// What the child reads next to a topic. Nothing here says wrong: it says what comes next.
+const SHOWN: Record<NonNullable<TopicState>, string> = { know: "You know this", almost: "Almost", learn: "Learn this", new: "New to you" };
+type Whole = NonNullable<PracticeResults["checkUp"]>;
+
+/** Everything a check-up showed, unit by unit, like the topics on the grade's own page. A tap on a topic starts its puzzles. */
+function WhatYouShowed({ whole, busy, onTopic }: { whole: Whole; busy: boolean; onTopic: (id: string) => void }) {
+  // Topics that others build on come first. A child is never told that they are from an earlier grade.
+  const first = whole.earlier.filter((topic) => topic.state !== "know");
+  const units = [...(first.length ? [{ id: "first", name: "Start here", topics: first }] : []), ...whole.units];
+  const [opened, setOpened] = useState<string | null>(() => (units.find((unit) => unit.topics.some((topic) => topic.state === "learn")) ?? units.find((unit) => unit.topics.some((topic) => topic.state && topic.state !== "know")) ?? null)?.id ?? null);
+  return (
+    <div className="px-showed">
+      <h2>What you showed us</h2>
+      <div className="px-units">
+        {units.map((unit) => {
+          const asked = unit.topics.filter((topic) => topic.state);
+          const known = asked.filter((topic) => topic.state === "know").length;
+          const open = opened === unit.id;
+          return (
+            <section key={unit.id} className={`px-unit${open ? " px-open-unit" : ""}`}>
+              <h3>
+                <button type="button" aria-expanded={open} onClick={() => setOpened(open ? null : unit.id)}>
+                  <span>{unit.name}</span>
+                  <small>
+                    <span className="px-known-dots" aria-hidden="true">{unit.topics.map((topic) => <i key={topic.id} className={`px-known-${topic.state ?? "none"}`} />)}</span>
+                    {known ? `${known} of ${asked.length}` : asked.length ? `${asked.length} to learn` : "Later"}
+                  </small>
+                </button>
+              </h3>
+              {open ? (
+                <ul>
+                  {unit.topics.map((topic) => (
+                    <li key={topic.id}>
+                      <button type="button" className="px-topic" disabled={busy} onClick={() => onTopic(topic.id)}>
+                        <span><strong>{topic.name}</strong></span>
+                        {topic.state ? <em className={`px-says-${topic.state}`}>{SHOWN[topic.state]}</em> : null}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Results({ testId }: { testId: string }) {
   const path = `/api/practice/kid/tests/${encodeURIComponent(testId)}/results`;
   const { data, error, setData } = useLoaded<PracticeResults>(path);
@@ -33,7 +82,7 @@ function Results({ testId }: { testId: string }) {
   const [party, setParty] = useState(false);
   const router = useRouter();
   const alive = useRef(true);
-  const building = data?.lesson?.state === "building";
+  const building = data?.lesson?.state === "building" || !!data?.checkUp?.lessons.some((one) => one.state === "building");
 
   useEffect(() => {
     alive.current = true;
@@ -96,33 +145,59 @@ function Results({ testId }: { testId: string }) {
         ) : <Waiting />}
       </AccountShell>
     );
-  const { lesson, game, more, score } = data;
+  const { lesson, game, more, score, checkUp: whole } = data;
+  const confetti = party ? <div className="px-confetti" aria-hidden="true">{Array.from({ length: 26 }, (_, index) => <i key={index} style={{ ["--n" as string]: index }} />)}</div> : null;
+  if (whole && !whole.done)
+    return (
+      <AccountShell kind="kid">
+        <section className="px-results">
+          {confetti}
+          <div className="px-result-hero">
+            <h1>{whole.over ? "Nice work!" : `Part ${whole.part} is done!`}</h1>
+            <p>{whole.over ? "You’re finished with these puzzles." : `${whole.parts - whole.part} more to go. Take a break any time. We’ll keep your place.`}</p>
+            {whole.over ? null : <Parts done={whole.part} parts={whole.parts} />}
+          </div>
+          {dialog}
+          <div className="px-result-links">
+            {whole.over ? null : (
+              <button type="button" className="px-main" disabled={busy} onClick={() => void start({ kind: "grade", grade: whole.grade })}>Start part {whole.part + 1}</button>
+            )}
+            <Link className={whole.over ? "px-main" : "px-quiet"} href="/kid" prefetch={false}>Back to my page</Link>
+          </div>
+        </section>
+      </AccountShell>
+    );
+  const how = whole ? knows(score, data.total, whole.label) : data.kind === "spot" ? `You got ${score} of ${data.total}.` : ended(`You got ${score} of ${data.total} on ${data.topic}`);
+  // One topic can lead to one lesson, and a whole grade to a few.
+  const lessons = whole ? whole.lessons : lesson ? [lesson] : [];
+  const ready = lessons.filter((one) => one.state === "ready" && one.id);
+  const making = lessons.filter((one) => one.state === "building").length;
+  const tomorrow = lessons.some((one) => one.state === "tomorrow");
   // One big button: the lesson once it is ready, or else the game, or else more puzzles.
-  const main = lesson?.state === "ready" ? "lesson" : game ? "game" : more ? "more" : "home";
+  const main = ready.length ? "lesson" : game ? "game" : more ? "more" : "home";
   return (
     <AccountShell kind="kid">
       <section className="px-results">
-        {party ? <div className="px-confetti" aria-hidden="true">{Array.from({ length: 26 }, (_, index) => <i key={index} style={{ ["--n" as string]: index }} />)}</div> : null}
+        {confetti}
         <div className="px-result-hero">
-          <h1>{headline(score)}</h1>
-          <p>{data.kind === "spot" ? `You got ${score} of ${data.total}.` : ended(`You got ${score} of ${data.total} on ${data.topic}`)}</p>
+          <h1>{headline(whole ? (score / Math.max(1, data.total)) * 10 : score)}</h1>
+          {how ? <p>{how}</p> : null}
           {data.knows.length ? <p>You know: {listed(data.knows)}</p> : null}
           {data.learnNext ? <p>Learn next: {data.learnNext}</p> : null}
-          {data.kind === "spot" && !data.learnNext ? <p>You know all of this!</p> : null}
+          {(data.kind === "spot" || whole) && !data.learnNext ? <p>You know all of this!</p> : null}
         </div>
-        {lesson?.state === "tomorrow" ? (
-          <div className="px-result-block px-result-lesson" role="status">
-            <h2>Your next lesson will be ready tomorrow.</h2>
+        {ready.map((one, index) => (
+          <div key={one.id} className="px-result-block px-result-lesson" role="status">
+            <h2>Your lesson is ready: {one.topic}</h2>
+            <Link className={index ? "px-second" : "px-main"} href={lessonPage(one.id!)} prefetch={false}>Watch it</Link>
           </div>
-        ) : null}
-        {lesson && lesson.state !== "tomorrow" ? (
+        ))}
+        {making || tomorrow ? (
           <div className="px-result-block px-result-lesson" role="status">
             <h2>
-              {lesson.state === "ready"
-                ? `Your lesson is ready: ${lesson.topic}`
-                : "We’re making you a lesson. It’ll be here soon."}
+              {making > 1 ? `We’re making you ${making} lessons. They’ll be here soon.` : making ? "We’re making you a lesson. It’ll be here soon." : "Your next lesson will be ready tomorrow."}
+              {making && tomorrow ? " One more will be ready tomorrow." : ""}
             </h2>
-            {lesson.state === "ready" && lesson.id ? <Link className="px-main" href={lessonPage(lesson.id)} prefetch={false}>Watch it</Link> : null}
           </div>
         ) : null}
         {game ? (
@@ -135,10 +210,11 @@ function Results({ testId }: { testId: string }) {
         ) : null}
         <FormError message={trouble} />
         {dialog}
+        {whole ? <WhatYouShowed whole={whole} busy={busy} onTopic={(topicId) => void start({ kind: "topic", topicId })} /> : null}
         <div className="px-result-links">
           {more ? (
             <button type="button" className={main === "more" ? "px-main" : "px-second"} disabled={busy} onClick={() => void start({ kind: "topic", topicId: more.topicId })}>
-              {more.easier || data.kind === "spot" ? `Try ${more.topic}` : "Do 10 more"}
+              {more.easier || data.kind !== "topic" ? `Try ${more.topic}` : "Do 10 more"}
             </button>
           ) : null}
           <Link className="px-quiet" href={practiceAnswers(testId)} prefetch={false}>See my answers</Link>

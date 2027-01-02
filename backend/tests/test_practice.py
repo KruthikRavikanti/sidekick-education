@@ -189,7 +189,7 @@ def test_a_half_can_be_written_four_ways():
 
 def test_ten_puzzles_are_saved_one_by_one_and_nothing_gives_the_answer_away(family, security_context):
     child, client = family
-    assert client.get('/api/practice/kid/home').json() == {'card': {'kind': 'start'}, 'sent': []}
+    assert client.get('/api/practice/kid/home').json() == {'card': {'kind': 'start'}, 'sent': [], 'checkUp': {'grade': '3', 'label': 'Grade 3'}}
     grade = client.get('/api/practice/kid/topics?grade=3').json()
     assert client.get('/api/practice/kid/topics').json()['yourGrade'] == '3' and grade['label'] and grade['unfinished'] is None
     assert any(topic['id'] == TOPIC and topic['score'] is None for unit in grade['units'] for topic in unit['topics'])
@@ -263,7 +263,7 @@ def test_older_children_have_no_practice_card(family, security_context):
     child, client = family
     with security_context.db.transaction() as conn:
         conn.execute("UPDATE kid_profiles SET grade='9' WHERE id=?", (child['id'],))
-    assert client.get('/api/practice/kid/home').json() == {'card': None, 'sent': []}
+    assert client.get('/api/practice/kid/home').json() == {'card': None, 'sent': [], 'checkUp': None}
 
 
 def test_a_child_who_moves_to_grade_8_can_still_finish_the_puzzles_left_half_done(family, security_context):
