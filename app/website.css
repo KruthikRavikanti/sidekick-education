@@ -36,7 +36,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 :is(.kid-action-card, .profile-tile, .sample-pair > span, .making-piece, .reading-step, .px-card, .px-grades a) { isolation: isolate; }
 .piece-shape path { stroke: rgb(255 255 255 / 0.45); stroke-width: 1.5; }
 .piece-face { display: block; width: 74px; height: auto; flex: none; }
-.piece-wall { display: block; overflow: visible; }
 .lined-paper { background: linear-gradient(90deg, #0000 41px, #efa99d 41px 42px, #0000 42px), repeating-linear-gradient(#fffefa 0 35px, var(--rule, #e8e4d8) 35px 36px); }
 .handwriting { font-family: var(--hand); color: var(--pen); }
 
@@ -586,7 +585,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .lesson-history-mark { border-radius: 12px; background: #04150d; color: var(--sun); }
 .parent-lesson-head h1 { font: 500 clamp(32px, 4.6vw, 52px)/1.05 var(--display); color: var(--ink); }
 
-/* ---------- the skill map: a wall for each area, one piece for every skill ---------- */
+/* ---------- the skill map: a row of dots for each area, one dot for every skill ---------- */
 .skill-map { gap: 0; }
 .skill-wall { position: relative; margin-top: -34px; padding: 58px 0 60px; color: #fff; }
 /* The dark reaches both edges of the window and up behind the top bar. */
@@ -599,14 +598,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .skill-wall .learning-filter { flex: 0 1 330px; margin: 0; }
 .account-shell .skill-wall .learning-filter input { margin: 0; border: 1.5px solid rgb(255 255 255 / 0.22); background: rgb(255 255 255 / 0.1); color: #fff; }
 .skill-wall .learning-filter input::placeholder { color: #c3d2c6; opacity: 1; }
-.skill-wall-row { margin: 34px 0 30px; align-items: center; }
-.skill-wall .portal-stats { gap: 12px 34px; }
-.skill-wall .portal-stat { flex-direction: row-reverse; align-items: baseline; gap: 9px; }
-.skill-wall .portal-stat dd { color: #b9c9bd; font-size: 40px; }
+.skill-wall-row { margin: 34px 0 26px; align-items: center; }
+.skill-wall .portal-stats { gap: 10px 25px; margin: 0 0 22px; }
+.skill-wall .portal-stat { flex-direction: row-reverse; align-items: center; gap: 9px; }
+.skill-wall .portal-stat dd { display: flex; align-items: center; gap: 11px; color: #b9c9bd; font-size: 34px; }
+.skill-wall .portal-stat .skill-dot { width: 18px; height: 18px; }
 .skill-wall .portal-stat dt { max-width: none; margin: 0; color: #fff; font-size: 17px; }
-.skill-wall .portal-stat-needs dd { color: var(--orange); }
-.skill-wall .portal-stat-check dd { color: var(--gold); }
-.skill-wall .portal-stat-track dd { color: var(--sun); }
+.skill-wall .portal-stat-needs_support dd { color: var(--orange); }
+.skill-wall .portal-stat-check_again dd { color: var(--gold); }
+.skill-wall .portal-stat-new_to_them dd { color: #fff; }
+.skill-wall .portal-stat-on_track dd { color: var(--lime); }
 .skill-subjects { display: inline-flex; gap: 4px; padding: 5px; border-radius: 16px; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
 .skill-subjects button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: #fff; font: 500 16px/1 var(--text); }
 .skill-subjects button[aria-pressed="true"] { background: #fff; color: var(--ink); }
@@ -617,23 +618,22 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .skill-area-name { align-self: end; font: 500 19px/1.2 var(--text); }
 .skill-area:hover .skill-area-name, .skill-area[aria-pressed="true"] .skill-area-name { color: var(--sun); }
 .skill-area-note { grid-column: 1; align-self: start; color: #b9c9bd; font: 400 15px/1.35 var(--text); }
-.skill-dots { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; min-width: 0; }
-.skill-dot, .skill-dot-seen, .skill-dot-new_to_them { --tone: #1b5439; background: var(--tone); fill: var(--tone); box-shadow: none; }
-.piece-wall .skill-dot { stroke: #04150d; stroke-width: 1.6; transition: fill 0.15s; }
-.piece-wall .skill-dot:hover { stroke: #fff; }
-.skill-dot-needs_support { --tone: var(--orange); }
-.skill-dot-check_again { --tone: var(--gold); }
-.skill-dot-new_to_them { --tone: #f4f6ef; }
+.skill-dots { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-wrap: wrap; gap: 0; min-width: 0; margin: 0 -5px; }
+.skill-dot-spot { display: grid; place-items: center; width: 34px; height: 34px; }
+/* Empty, then half, then full: how much is known about a skill can be read without the colors. */
+.skill-dot { width: 22px; height: 22px; background: var(--tone); box-shadow: none; outline: 0 solid #0000; outline-offset: 2px; forced-color-adjust: none; }
+.skill-dot-unseen { background: none; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.42); }
+.skill-dot-seen { background: linear-gradient(90deg, #a9c9b1 50%, #0000 50%); box-shadow: inset 0 0 0 2px #a9c9b1; }
+.skill-dot-new_to_them { --tone: #fff; box-shadow: none; }
 .skill-dot-on_track { --tone: var(--lime); }
-.skill-dot-seen { --tone: #5b9071; }
-.skill-dot-unseen { --tone: #163f2b; }
-.piece-wall .skill-dot-open { stroke: #fff; stroke-width: 3.5; }
-.portal .skill-legend { gap: 8px 22px; margin: 22px 0 0; color: #dfe9dc; font: 400 16px/1.3 var(--text); }
-.skill-legend .skill-dot { width: 16px; height: 16px; border-radius: 5px; }
-.skill-legend .skill-dot-unseen { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
+.skill-dot-check_again { --tone: var(--gold); }
+/* A ring, so the ones that need support stand out first. */
+.skill-dot-needs_support { --tone: var(--orange); outline: 2px solid var(--orange); }
+@media (hover: hover) { .skill-dot-spot:hover .skill-dot { outline: 2px solid rgb(255 255 255 / 0.75); } }
+.skill-dots .skill-dot-spot .skill-dot-open { outline: 3px solid #fff; }
 .skill-map-body { display: block; }
 /* What a search found sits right under the box it was typed in, not under the whole wall. */
-.is-searching :is(.skill-wall-row, .skill-area-grid, .skill-legend) { display: none; }
+.is-searching :is(.skill-wall-row, .skill-wall .portal-stats, .skill-area-grid) { display: none; }
 .skill-map-panel { gap: 6px; padding: 52px 0 0; border-radius: 0; background: none; scroll-margin-top: 0; }
 .skill-map-panel > h3 { font-size: clamp(32px, 4.2vw, 50px); letter-spacing: -0.04em; }
 .skill-map-panel > p:not(.portal-eyebrow) { max-width: 640px; margin-top: 8px; color: var(--muted); font-size: 18px; }
@@ -662,6 +662,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
 .skill-rest summary { font-weight: 500; }
 .skill-rest ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; }
 .skill-rest li { border-radius: 12px; background: var(--sand); }
+.skill-rest .skill-rest-open { background: var(--sun); }
+.skill-rest-open code { color: var(--ink); }
 .skill-rest code { font: 400 14px var(--text); }
 
 /* ---------- narrower than a laptop ---------- */
@@ -814,14 +816,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.0
   .account-shell:has(.portal) .account-main { padding-top: 16px; }
 
   .skill-wall { margin-top: -16px; padding: 24px 0 34px; }
-  .skill-wall h1 { font-size: 38px; }
+  .skill-wall h1 { max-width: none; font-size: min(8.7vw, 38px); }
   .skill-wall-head { gap: 14px; }
-  .skill-wall-head p { display: none; }
+  .skill-wall-head p { margin-top: 8px; font-size: 16px; line-height: 1.35; }
   .skill-wall .learning-filter { flex: 1 1 100%; }
   .skill-wall-row { margin: 16px 0 14px; gap: 14px; }
-  .skill-wall .portal-stats { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 18px; }
-  .skill-wall .portal-stat { flex: none; gap: 6px; }
-  .skill-wall .portal-stat dd { font-size: 27px; }
+  .skill-wall .portal-stats { flex-wrap: wrap; gap: 4px 20px; margin-bottom: 14px; }
+  .skill-wall .portal-stat { flex: none; gap: 7px; }
+  .skill-wall .portal-stat dd { gap: 9px; font-size: 25px; }
+  .skill-wall .portal-stat .skill-dot { width: 15px; height: 15px; }
   .skill-wall .portal-stat dt { font-size: 15px; }
   .skill-subjects { width: 100%; }
   .skill-subjects button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; white-space: nowrap; }

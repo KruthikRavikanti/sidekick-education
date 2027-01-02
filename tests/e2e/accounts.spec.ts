@@ -81,13 +81,13 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
     "true",
   );
   await expect(
-    page.getByRole("heading", { name: "One piece for every skill", level: 1 }),
+    page.getByRole("heading", { name: "One dot for every skill", level: 1 }),
   ).toBeVisible();
-  // Nothing has been uploaded, so every piece is still waiting and nothing is called a strength or a gap.
+  // Nothing has been uploaded, so every dot is still empty and nothing is called a strength or a gap.
   const picture = page.getByLabel("Skill picture");
   await expect(picture.locator("dd").first()).toHaveText("0");
   await expect(picture.locator("dd").nth(1)).toHaveText("0");
-  // Math and reading each have a wall of their own, with a piece for every skill.
+  // Math and reading each have a map of their own, with a dot for every skill.
   let total = 0;
   for (const subject of ["Reading and writing", "Math"]) {
     await page.getByRole("group", { name: "Subject" }).getByRole("button", { name: subject, exact: true }).click();
@@ -100,11 +100,8 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
   await expect(
     page.getByRole("heading", { name: "Nothing has shown up yet." }),
   ).toBeVisible();
-  await expect(
-    page
-      .getByLabel("Skill status legend")
-      .getByText("Not seen yet", { exact: true }),
-  ).toBeVisible();
+  // The counts are the key to the dots too.
+  await expect(picture.getByText("not seen yet", { exact: true })).toBeVisible();
   // Tapping an area lists what is in it without calling anything a gap.
   const fractions = page.getByRole("button", { name: /^Fractions/ });
   await fractions.click();
@@ -116,6 +113,13 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
   await expect(panel.getByText("0 of 10 seen", { exact: false })).toBeVisible();
   await expect(panel.locator(".skill-rest li")).toHaveCount(10);
   await expect(page.locator(".skill-card")).toHaveCount(0);
+  // Tapping one dot says which skill it is, even when there is nothing to tell about it yet.
+  const spot = fractions.locator("[data-dot-of]").nth(6);
+  const named = await spot.getAttribute("title");
+  await spot.click();
+  await expect(spot.locator(".skill-dot-open")).toHaveCount(1);
+  await expect(panel.locator(".skill-rest-open")).toContainText(named!);
+  await expect(panel.locator(".skill-rest-open")).toBeInViewport();
   // The Work page carries the counts that used to sit under Analytics.
   await page.getByRole("button", { name: "Work", exact: true }).click();
   await expect(

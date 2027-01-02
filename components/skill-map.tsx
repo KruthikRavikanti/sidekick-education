@@ -9,9 +9,8 @@ import { parentLesson } from "@/lib/parent-links";
 import { byNeed, searchSkills } from "@/lib/skill-search";
 import { outcome } from "./game-history";
 import { testDay } from "./practice/parent-tests";
-import { PieceWall } from "./puzzle-piece";
 
-// How one piece is drawn. A skill that showed up in uploaded work but could not be judged yet
+// How one dot is drawn. A skill that showed up in uploaded work but could not be judged yet
 // ("seen") looks different from one that has not shown up at all.
 type Tone = Exclude<LearningStatus, "unassessed"> | "seen" | "unseen";
 const TONES: Tone[] = ["needs_support", "check_again", "new_to_them", "on_track", "seen", "unseen"];
@@ -20,9 +19,19 @@ const LEGEND: Record<Tone, string> = {
   check_again: "Check again",
   new_to_them: "New to them",
   on_track: "On track",
-  seen: "Seen, not enough to say yet",
+  seen: "Seen, too soon to say",
   unseen: "Not seen yet",
 };
+// The words after each count at the top of the map, which double as the key to the dots.
+const COUNTED: Record<Tone, string> = {
+  needs_support: "need support",
+  check_again: "to check again",
+  new_to_them: "new to them",
+  on_track: "on track",
+  seen: "seen, too soon to say",
+  unseen: "not seen yet",
+};
+const ALWAYS: Tone[] = ["needs_support", "on_track", "unseen"];
 const SUBJECTS = [
   { key: "math", label: "Math" },
   { key: "ela", label: "Reading and writing" },
@@ -294,8 +303,8 @@ export function SkillMap({
   );
   const [shownSubject, setShownSubject] = useState<LearningSkill["subject"] | null>(null);
   const [query, setQuery] = useState("");
-  // The piece that was tapped, outlined on the wall while its card is on show.
-  const [piece, setPiece] = useState<string | null>(focus ?? null);
+  // The dot that was tapped, ringed on the map while its card is on show.
+  const [dot, setDot] = useState<string | null>(focus ?? null);
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (focus) panel.current?.querySelector(`[data-skill="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: "center" });
@@ -303,44 +312,45 @@ export function SkillMap({
   function pick(key: string, tapped?: string) {
     setChosen(key);
     setQuery("");
-    setPiece(tapped ?? null);
+    setDot(tapped ?? null);
     setShownSubject(areas.find((area) => area.key === key)?.subject ?? null);
-    // The skills are listed under the wall, so bring them into view after a tap: the tapped piece's own card, if it has one.
+    // The skills are listed under the map, so bring them into view after a tap: the tapped dot's own card or line.
     requestAnimationFrame(() => {
       const card = tapped && panel.current?.querySelector(`[data-skill="${CSS.escape(tapped)}"]`);
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       (card || panel.current)?.scrollIntoView({ behavior: still ? "instant" : "smooth", block: card ? "center" : "start" });
     });
   }
-  /** The other wall comes up with its own area open under it, so the two never tell about different subjects. */
+  /** The other subject comes up with its own area open under it, so the two never tell about different subjects. */
   function turnTo(next: LearningSkill["subject"]) {
     setShownSubject(next);
     if (!picked || picked.subject === next) return;
     const there = areas.filter((area) => area.subject === next);
     setChosen(telling(there) ?? there[0].key);
-    setPiece(null);
+    setDot(null);
   }
   const pickedKey =
     chosen && areas.some((area) => area.key === chosen) ? chosen : first;
   const picked = areas.find((area) => area.key === pickedKey) || null;
-  // One wall at a time, math or reading: the one that was asked for, or else the one the open area is on.
+  // One subject at a time, math or reading: the one that was asked for, or else the one the open area is on.
   const subject = shownSubject ?? picked?.subject ?? areas[0]?.subject ?? "math";
   const wall = areas.filter((area) => area.subject === subject);
-  const totals = { needs_support: 0, check_again: 0, new_to_them: 0, on_track: 0, unassessed: 0 };
-  for (const area of wall) for (const skill of area.skills) totals[skill.status] += 1;
+  const totals = TONES.map((item) => ({ item, count: wall.reduce((sum, area) => sum + area.counts[item], 0) }));
   const search = query.trim();
   const found = useMemo(() => (search ? searchSkills(skills, search) : null), [skills, search]);
   const matches = found?.matches ?? [];
   const name = profile.firstName;
+  // A dot with nothing to tell yet has no card: the list of those skills opens on it instead.
+  const waiting = picked?.skills.find((skill) => skill.id === dot && tone(skill) === "unseen")?.id;
 
   return (
     <div className={`skill-map${search ? " is-searching" : ""}`}>
-      {/* The wall: a row of pieces for each area, one piece for every skill in it. */}
+      {/* The map: a row of dots for each area, one dot for every skill in it. */}
       <section className="skill-wall">
         <div className="skill-wall-head">
           <div>
-            <h1>One piece for every skill</h1>
-            <p>A piece fills in when {name}’s schoolwork or a practice test shows that skill.</p>
+            <h1>One dot for every skill</h1>
+            <p>A dot fills in when {name}’s schoolwork or a practice test shows that skill. Tap a dot to read about it.</p>
           </div>
           <label className="learning-filter">
             <span className="sr-only">Find a skill</span>
@@ -353,37 +363,9 @@ export function SkillMap({
           </label>
         </div>
         <div className="skill-wall-row">
-          <dl className="portal-stats" aria-label="Skill picture">
-            <div className="portal-stat portal-stat-needs">
-              <dt>
-                {totals.needs_support === 1 ? "needs support" : "need support"}
-              </dt>
-              <dd>{totals.needs_support}</dd>
-            </div>
-            {totals.check_again > 0 && (
-              <div className="portal-stat portal-stat-check">
-                <dt>to check again</dt>
-                <dd>{totals.check_again}</dd>
-              </div>
-            )}
-            {totals.new_to_them > 0 && (
-              <div className="portal-stat">
-                <dt>new to them</dt>
-                <dd>{totals.new_to_them}</dd>
-              </div>
-            )}
-            <div className="portal-stat portal-stat-track">
-              <dt>on track</dt>
-              <dd>{totals.on_track}</dd>
-            </div>
-            <div className="portal-stat">
-              <dt>not enough to say yet</dt>
-              <dd>{totals.unassessed}</dd>
-            </div>
-          </dl>
           <div className="skill-subjects" role="group" aria-label="Subject">
             {SUBJECTS.filter((item) => areas.some((area) => area.subject === item.key)).map((item) => {
-              // A need on the other wall is never out of sight.
+              // A need in the other subject is never out of sight.
               const needs = areas.reduce((sum, area) => sum + (area.subject === item.key ? area.counts.needs_support : 0), 0);
               return (
                 <button key={item.key} type="button" aria-pressed={subject === item.key} onClick={() => turnTo(item.key)}>
@@ -399,6 +381,18 @@ export function SkillMap({
             })}
           </div>
         </div>
+        {/* How many of each, right above the dots, so it is the key to them too. */}
+        <dl className="portal-stats" aria-label="Skill picture">
+          {totals.filter(({ item, count }) => count > 0 || ALWAYS.includes(item)).map(({ item, count }) => (
+            <div key={item} className={`portal-stat portal-stat-${item}`}>
+              <dt>{item === "needs_support" && count === 1 ? "needs support" : COUNTED[item]}</dt>
+              <dd>
+                <i className={`skill-dot skill-dot-${item}`} aria-hidden="true" />
+                {count}
+              </dd>
+            </div>
+          ))}
+        </dl>
         <div className="skill-area-grid">
           {wall.map((area) => (
             <button
@@ -406,35 +400,22 @@ export function SkillMap({
               key={area.key}
               className={`skill-area${area.counts.needs_support ? " skill-area-needs" : ""}`}
               aria-pressed={!search && picked?.key === area.key}
-              // A tap on one piece opens that skill. Anywhere else on the row, and from the keyboard, it opens the area.
-              onClick={(event) => pick(area.key, (event.target as Element).closest<SVGElement>("[data-piece-of]")?.dataset.pieceOf)}
+              // A tap on one dot opens that skill. Anywhere else on the row, and from the keyboard, it opens the area.
+              onClick={(event) => pick(area.key, (event.target as Element).closest<HTMLElement>("[data-dot-of]")?.dataset.dotOf)}
             >
               <span className="skill-area-name">{area.name}</span>
               <span className="skill-dots" aria-hidden="true">
-                <PieceWall
-                  size={42}
-                  pieces={area.skills.map((skill) => ({
-                    key: skill.id,
-                    name: skill.name,
-                    className: `skill-dot skill-dot-${tone(skill)}${piece === skill.id && picked?.key === area.key ? " skill-dot-open" : ""}`,
-                  }))}
-                />
+                {area.skills.map((skill) => (
+                  // The space around a dot belongs to it, so a small dot is still easy to hit.
+                  <span key={skill.id} className="skill-dot-spot" data-dot-of={skill.id} title={skill.name}>
+                    <i className={`skill-dot skill-dot-${tone(skill)}${dot === skill.id && picked?.key === area.key ? " skill-dot-open" : ""}`} />
+                  </span>
+                ))}
               </span>
               <span className="skill-area-note">{areaNote(area)}</span>
             </button>
           ))}
         </div>
-        <ul className="skill-legend" aria-label="Skill status legend">
-          {TONES.map((item) => (
-            <li key={item}>
-              <i
-                className={`skill-dot skill-dot-${item}`}
-                aria-hidden="true"
-              />
-              {LEGEND[item]}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <div className="skill-map-body">
@@ -490,7 +471,7 @@ export function SkillMap({
                 <p>
                   None of these has shown up in {name}’s schoolwork or practice
                   tests yet, so there is nothing to say either way. Upload a page
-                  that covers this area, or send a practice test, and the pieces
+                  that covers this area, or send a practice test, and the dots
                   will start to fill in.
                 </p>
               )}
@@ -504,8 +485,8 @@ export function SkillMap({
               {picked.counts.unseen > 0 && (
                 <details
                   className="skill-rest"
-                  key={picked.key}
-                  open={picked.counts.unseen === picked.skills.length}
+                  key={`${picked.key}:${waiting ?? ""}`}
+                  open={!!waiting || picked.counts.unseen === picked.skills.length}
                 >
                   <summary>
                     {plural(picked.counts.unseen, "skill", "skills")} not seen
@@ -515,7 +496,7 @@ export function SkillMap({
                     {picked.skills
                       .filter((skill) => tone(skill) === "unseen")
                       .map((skill) => (
-                        <li key={skill.id}>
+                        <li key={skill.id} data-skill={skill.id} className={waiting === skill.id ? "skill-rest-open" : undefined}>
                           {skill.name} <code>{skill.commonCoreCode}</code>
                         </li>
                       ))}
@@ -529,7 +510,7 @@ export function SkillMap({
               <h3>Nothing has shown up yet.</h3>
               <p>
                 Upload a worksheet, quiz or any schoolwork. Sidekick reads it,
-                finds the skills on the page, and fills in their pieces. Tap any
+                finds the skills on the page, and fills in their dots. Tap any
                 area to see the skills in it.
               </p>
               <button

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { piecePath, pieceWall, type Edges } from "@/lib/piece";
+import { piecePath, type Edges } from "@/lib/piece";
 
 /** The size of the box an element sits in, kept up to date. Zero until it is measured. */
 function useBox<T extends Element>() {
@@ -68,34 +68,6 @@ export function PieceShape({
       {width > 0 && (
         <path d={piecePath(width, height, edges, knob, radius)} style={{ fill: shade ? `url(#${id})` : "var(--piece, #fff)" }} />
       )}
-    </svg>
-  );
-}
-
-/** A wall of small pieces, one for each thing counted. As many as fit go in a row. */
-export function PieceWall({
-  pieces,
-  size,
-  className = "",
-}: {
-  pieces: { key: string; className: string; name?: string }[];
-  size: number;
-  className?: string;
-}) {
-  const [ref, { width }] = useBox<SVGSVGElement>();
-  // Whole pieces only, each a little wider or narrower than asked so a full row ends at the edge.
-  const columns = Math.max(1, Math.round(width / size));
-  const across = width ? Math.min(width / columns, size * 1.25) : size;
-  const down = size * 0.92;
-  const shapes = width ? pieceWall(pieces.length, columns, across, down, size * 0.27) : [];
-  const rows = Math.ceil(pieces.length / columns);
-  return (
-    <svg ref={ref} className={`piece-wall ${className}`} width={width || 1} height={width ? rows * down + 2 : 1} aria-hidden="true" focusable="false">
-      {shapes.map((d, index) => (
-        <path key={pieces[index].key} d={d} className={pieces[index].className} data-piece-of={pieces[index].key}>
-          {pieces[index].name ? <title>{pieces[index].name}</title> : null}
-        </path>
-      ))}
     </svg>
   );
 }
