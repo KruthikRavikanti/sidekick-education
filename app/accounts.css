@@ -568,12 +568,6 @@ html[data-session-paused="true"] body {
   min-height: 43px;
   font-size: 12px;
 }
-.skill-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 26px;
-}
 .skill-status {
   display: inline-flex;
   align-items: center;
@@ -1057,9 +1051,6 @@ html[data-session-paused="true"] body {
   }
   .skill-status {
     font-size: 9px;
-  }
-  .skill-legend {
-    gap: 5px;
   }
   .managed-profile {
     padding: 15px 12px;

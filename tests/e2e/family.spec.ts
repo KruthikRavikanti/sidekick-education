@@ -470,7 +470,7 @@ test("Back moves inside parent mode and locks it only on the way out", async ({ 
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("heading", { name: "One piece for every skill", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "One dot for every skill", level: 1 })).toBeVisible();
   expect((await context.request.get("/api/parent/profiles")).status()).toBe(200);
   await page.goForward();
   await expect(page.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();

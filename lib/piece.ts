@@ -48,10 +48,3 @@ export function wallEdges(index: number, count: number, columns: number): Edges 
     column > 0 ? -flip(row + 90, column - 1) : 0,
   ];
 }
-
-/** The outlines of such a wall. */
-export function pieceWall(count: number, columns: number, width: number, height: number, knob: number) {
-  return Array.from({ length: count }, (_, index) =>
-    piecePath(width, height, wallEdges(index, count, columns), knob, 0, (index % columns) * width, Math.floor(index / columns) * height),
-  );
-}
