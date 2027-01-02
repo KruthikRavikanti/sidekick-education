@@ -240,8 +240,20 @@ test("a child shows what they know over a whole grade, in parts, and it reaches 
 
   // Fractions are missed every time, and so is the one thing from the year before that they build on.
   const missed = ["3.NF.A.1", "3.NF.A.2", "2.G.A.3"];
-  const first = await bank<string>(family.kid.id, "checkup", "3", "1", ...missed);
-  await page.goto(`/kid/practice/test/${first}/done`);
+  const first = page.url().split("/").pop()!;
+  const { topics, questions } = await bank<{ topics: string[]; questions: string[] }>(family.kid.id, "plan", first);
+  for (const [index, id] of questions.entries()) {
+    if (index === 0) continue;
+    await onStone(page, index);
+    if (missed.includes(topics[index])) {
+      const wrong = await bank<{ answer: unknown }>(family.kid.id, "wrong", id);
+      expect((await mutate(context.request, `/api/practice/kid/tests/${first}/answers`, { position: index + 1, answer: wrong.answer })).ok()).toBeTruthy();
+      await page.reload();
+    } else {
+      await solve(page, await bank<Question>(family.kid.id, "question", id));
+      await next(page).click();
+    }
+  }
   await expect(page.getByRole("heading", { name: "Part 1 is done!", exact: true })).toBeVisible();
   await expect(page.getByText(/You know|You got/)).toHaveCount(0);   // nothing says how it is going yet
   await kidWords();

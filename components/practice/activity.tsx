@@ -177,7 +177,7 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
   const { Board } = element;
   return (
     <section className={`px-activity${young ? " px-young" : ""}`} aria-label="Puzzle">
-      {part ? <p className="px-part">Part {part} of {parts}</p> : null}
+      {part ? <p className="px-which-part">Part {part} of {parts}</p> : null}
       <h1 ref={heading} tabIndex={-1} className="px-question"><MathText text={question.prompt} /></h1>
       <PictureTrouble.Provider value={report}>
         <QuestionPicture key={`picture${round}`} question={question} />
