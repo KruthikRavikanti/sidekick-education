@@ -10,7 +10,7 @@ from backend.accounts.security import AccountError
 from backend.gap.names import shown
 from backend.gap.service import authorize, refresh_after_play, skill_state
 
-from . import answers as shapes, bank, check, followup
+from . import answers as shapes, bank, check, checkup, followup
 from .followup import decode
 
 SIZE = bank.SET_SIZE
@@ -42,6 +42,8 @@ def _count(conn, kid_id, kind, topic_id=None, unit_id=None):
 def _title(test, parent=False):
     if test['kind'] == 'spot':
         return 'Find my spot'
+    if test['kind'] == 'grade':
+        return checkup.title(test['grade']) if parent else checkup.TITLE
     if test['kind'] == 'unit':
         return bank.units()[test['unit_id']]['name']
     return bank.topics()[test['topic_id']]['teacherName' if parent else 'name']
@@ -62,17 +64,26 @@ def home(security, kid_id, active):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'kid')
         grade = conn.execute('SELECT grade FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['grade']
+        now = security.clock.now()
         sent = [dict(id=row['id'], unit=_title(row), left=SIZE - _answered(conn, row['id'])) for row in conn.execute(
-            "SELECT * FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open') ORDER BY created_at DESC,rowid DESC", (kid_id,)).fetchall()]
+            "SELECT * FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND checkup_id IS NULL AND state IN ('waiting','open') ORDER BY created_at DESC,rowid DESC", (kid_id,)).fetchall()]
+        # A check-up a parent sent comes first. It is started like any other, by its grade.
+        sent = [dict(id=row['id'], unit=checkup.label(row['grade']), grade=row['grade'], **{key: value for key, value in checkup.status(conn, kid_id, row['grade'], now).items() if key in ('left', 'part', 'parts')})
+                for row in checkup.sent(conn, kid_id, now)] + sent
+        offer = dict(grade=grade, label=checkup.label(grade)) if checkup.offered(conn, kid_id, grade, now) else None
         unfinished = _open(conn, kid_id)
         if unfinished:
-            return dict(card=dict(kind='resume', testId=unfinished['id'], topic=_title(unfinished), left=SIZE - _answered(conn, unfinished['id'])), sent=sent)
+            part = dict(part=unfinished['part'], parts=checkup.PARTS) if unfinished['checkup_id'] else {}
+            return dict(card=dict(kind='resume', testId=unfinished['id'], topic=_title(unfinished), left=SIZE - _answered(conn, unfinished['id']), **part), sent=sent, checkUp=None)
+        between = checkup.between_parts(conn, kid_id, now)
+        if between:
+            return dict(card=dict(kind='checkup', grade=between['grade'], topic=checkup.TITLE, part=checkup.parts_done(conn, between['id']) + 1, parts=checkup.PARTS), sent=sent, checkUp=None)
         if grade not in bank.GRADES:
-            return dict(card=None, sent=sent)   # no questions for grades 8 to 12 yet, but half done ones can be finished
+            return dict(card=None, sent=sent, checkUp=None)   # no questions for grades 8 to 12 yet, but half done ones can be finished
         again = followup.try_again(conn, security, kid_id)
         if again:
-            return dict(card=dict(kind='again', topicId=again['id'], topic=again['name']), sent=sent)
-        return dict(card=dict(kind='start'), sent=sent)
+            return dict(card=dict(kind='again', topicId=again['id'], topic=again['name']), sent=sent, checkUp=offer)
+        return dict(card=dict(kind='start'), sent=sent, checkUp=offer)
 
 
 def _unfinished(conn, kid_id):
@@ -93,6 +104,7 @@ def topics(security, kid_id, active, grade):
         latest = {row['topic_id']: row['score'] for row in conn.execute(
             "SELECT topic_id,score FROM practice_tests WHERE kid_id=? AND kind='topic' AND state='finished' ORDER BY finished_at", (kid_id,))}
         return dict(yourGrade=own, grade=found['key'], label=found['label'], unfinished=_unfinished(conn, kid_id),
+                    checkUp=checkup.status(conn, kid_id, found['key'], security.clock.now()),
                     units=[dict(id=unit['id'], name=unit['name'], topics=[dict(id=topic['id'], name=topic['name'], example=topic.get('example') or None, score=latest.get(topic['id']))
                                                                          for topic in unit['topics']]) for unit in found['units']])
 
@@ -120,12 +132,20 @@ def _insert(conn, kid_id, kind, now, *, state, sent=False, topic_id=None, unit_i
 
 def start(security, kid_id, body, active):
     """Start 10 puzzles. The same ones left half done are opened again. Others left half done are only dropped when the
-    child chose to (`replace`), and dropped ones count for nothing."""
+    child chose to (`replace`), and dropped ones count for nothing. For a check-up these are the 10 of its next part."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'kid')
         if body.topicId is not None and body.topicId not in bank.topics() or (body.topicId is None) == (body.grade is None) or body.kind == 'topic' and body.topicId is None:
             raise _missing()
-        unfinished = _open(conn, kid_id)
+        now, going = security.clock.now(), None
+        if body.kind == 'grade':
+            if body.topicId is not None:
+                raise _missing()
+            going = checkup.current(conn, kid_id, body.grade, now)
+            half = checkup.open_part(conn, going['id']) if going else None
+            if half:
+                return dict(id=half['id'])
+        unfinished = None if going and going['sent_by_parent'] else _open(conn, kid_id)   # what a parent sent waits beside the child's own
         if unfinished:
             same = unfinished['kind'] == body.kind and unfinished['topic_id'] == body.topicId and (body.topicId is not None or unfinished['grade'] == body.grade)
             if same:
@@ -133,6 +153,8 @@ def start(security, kid_id, body, active):
             if not body.replace:
                 raise AccountError('practice_unfinished', f'Finish {_title(unfinished)} first, or start this one?', 409)
             conn.execute("UPDATE practice_tests SET state='dropped' WHERE id=?", (unfinished['id'],))
+        if body.kind == 'grade':
+            return dict(id=checkup.next_part(conn, going or checkup.begin(conn, kid_id, body.grade, now), now))
         return dict(id=_insert(conn, kid_id, body.kind, security.clock.now(), state='open', topic_id=body.topicId, grade=body.grade))
 
 
@@ -147,6 +169,9 @@ def _question(test, plan, position):
     if found:
         return found
     # The question left the bank while this set was open: carry on with another from the same place.
+    if test['kind'] == 'grade':
+        topic_id = plan['topics'][position - 1]
+        return next(q for q in [bank.spot_question(topic_id, test['set_number']), bank.spot_question(topic_id, 3 - test['set_number']), *bank.practice_set(topic_id, 1)] if q['id'] not in plan['questions'])
     spare = bank.unit_set(test['unit_id'], test['set_number']) if test['unit_id'] else bank.practice_set(test['topic_id'], test['set_number'])
     return next((q for q in spare if q['id'] not in plan['questions']), spare[0])
 
@@ -164,7 +189,8 @@ def _puzzle(conn, test):
         return dict(id=test['id'], finished=True, position=SIZE, total=SIZE)
     position = _answered(conn, test['id']) + 1
     question = _question(test, decode(test['plan_json']), position)
-    return dict(id=test['id'], finished=False, position=position, total=SIZE, grade=question['grade'], question=bank.public(question))
+    part = dict(part=test['part'], parts=checkup.PARTS) if test['checkup_id'] else {}
+    return dict(id=test['id'], finished=False, position=position, total=SIZE, grade=question['grade'], question=bank.public(question), **part)
 
 
 def puzzle(security, kid_id, test_id, active):
@@ -243,6 +269,11 @@ def answer(security, kid_id, test_id, body, active):
 
 def _finish(conn, security, account_id, kid_id, test_id, now):
     rows, test = followup.answers(conn, test_id), _owned(conn, kid_id, test_id)
+    if test['checkup_id']:
+        queued = checkup.finish(conn, security, account_id, test, now)
+        for skill in dict.fromkeys(row['skill_id'] for row in rows):
+            refresh_after_play(conn, kid_id, skill, now)
+        return queued
     result = followup.outcome(test, rows)
     conn.execute("UPDATE practice_tests SET state='finished',finished_at=?,score=?,focus_skill_id=?,result_json=? WHERE id=?",
                  (now, sum(row['result'] == 'right' for row in rows), result['focus'], encode(result), test_id))
@@ -266,6 +297,8 @@ def results(security, kid_id, test_id, active):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'kid')
         test = _finished(conn, kid_id, test_id)
+        if test['checkup_id']:
+            return checkup.results(conn, security, test)
         result, topics_by_id = decode(test['result_json'], {}), bank.topics()
         made = followup.lesson(conn, security, test, retry=True)
         easier = topics_by_id[test['topic_id']].get('stepBack') if test['kind'] == 'topic' else None
@@ -283,12 +316,12 @@ def results(security, kid_id, test_id, active):
                     game=followup.game(conn, test, security.clock.now()), more=more), bool(made and made.get('queued'))
 
 
-def _answer_rows(conn, test_id):
+def _answer_rows(rows):
     out = []
-    for row in followup.answers(conn, test_id):
+    for position, row in enumerate(rows, 1):
         question = decode(row['question_json'], {})
         kept = decode(row['answer_json'])
-        out.append(dict(position=row['position'], prompt=question['prompt'], picture=question.get('picture'), pictureAlt=question.get('pictureNote') or question.get('pictureAlt'),
+        out.append(dict(position=position, prompt=question['prompt'], picture=question.get('picture'), pictureAlt=question.get('pictureNote') or question.get('pictureAlt'),
                         result=row['result'], said=check.in_words(question, kept) if kept is not None else None, answer=question['answerShown']))
     return out
 
@@ -297,7 +330,9 @@ def my_answers(security, kid_id, test_id, active):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'kid')
         test = _finished(conn, kid_id, test_id)
-        return dict(id=test_id, topic=_title(test), answers=_answer_rows(conn, test_id))
+        if test['checkup_id'] and checkup.owned(conn, kid_id, test['checkup_id'])['state'] != 'finished':
+            raise AccountError('practice_open', 'These puzzles are not finished yet.', 409)   # nothing says right or wrong before the end
+        return dict(id=test_id, topic=_title(test), answers=_answer_rows(checkup.rows_of(conn, test['checkup_id']) if test['checkup_id'] else followup.answers(conn, test_id)))
 
 
 # ------------------------------------------------------------------ the parent
@@ -311,37 +346,76 @@ def parent_tests(security, kid_id, active, grade=None, limit=60):
         found = next((g for g in bank.grades() if g['key'] == picked), None)
         if not found:
             raise AccountError('not_found', 'That grade was not found.', 404)
-        waiting = {row['unit_id']: row['id'] for row in conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open')", (kid_id,))}
-        finished = conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' ORDER BY finished_at DESC,id LIMIT ?", (kid_id, limit)).fetchall()
-        total = conn.execute("SELECT COUNT(*) FROM practice_tests WHERE kid_id=? AND state='finished'", (kid_id,)).fetchone()[0]
-        return dict(name=kid['first_name'], grade=picked, ownGrade=kid['grade'] in bank.GRADES, finishedTotal=total, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=len(waiting), mostWaiting=SENT_WAITING,
+        waiting = {row['unit_id']: row['id'] for row in _sent_sets(conn, kid_id)}
+        sent = len(waiting) + len(checkup.sent(conn, kid_id, security.clock.now()))
+        # A check-up is one line, from its first finished part on.
+        each = f"""SELECT id,finished_at AS at,0 AS whole FROM practice_tests WHERE kid_id=:kid AND state='finished' AND checkup_id IS NULL
+            UNION ALL SELECT c.id,(SELECT MAX(t.finished_at) FROM practice_tests t WHERE t.checkup_id=c.id AND t.state='finished') AS at,1 FROM practice_checkups c
+            WHERE c.kid_id=:kid AND EXISTS(SELECT 1 FROM practice_tests t WHERE t.checkup_id=c.id AND t.state='finished')"""
+        finished = conn.execute(each + ' ORDER BY at DESC,id LIMIT :most', dict(kid=kid_id, most=limit)).fetchall()
+        total = conn.execute(f'SELECT COUNT(*) FROM ({each})', dict(kid=kid_id)).fetchone()[0]
+        return dict(name=kid['first_name'], grade=picked, ownGrade=kid['grade'] in bank.GRADES, finishedTotal=total, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=sent, mostWaiting=SENT_WAITING,
+                    checkUp=_checkup_row(conn, kid_id, found, security.clock.now()),
                     units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id']), answered=_answered(conn, waiting[unit['id']]) if unit['id'] in waiting else 0) for unit in found['units']],
-                    finished=[dict(id=row['id'], title=_title(row, True), score=row['score'], total=SIZE, finishedAt=row['finished_at'], sentByParent=bool(row['sent_by_parent'])) for row in finished])
+                    finished=[_finished_line(conn, kid_id, row['id'], row['at'], row['whole']) for row in finished])
+
+
+def _sent_sets(conn, kid_id):
+    return conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND checkup_id IS NULL AND state IN ('waiting','open')", (kid_id,)).fetchall()
+
+
+def _checkup_row(conn, kid_id, grade, now):
+    """The whole grade's line above its units: whether its check-up was sent or started, and how many of its puzzles are done."""
+    found = checkup.current(conn, kid_id, grade['key'], now)
+    half = checkup.open_part(conn, found['id']) if found else None
+    done = checkup.parts_done(conn, found['id']) if found else 0
+    return dict(title=checkup.title(grade['key']), topics=sum(len(unit['topics']) for unit in grade['units']), parts=checkup.PARTS, total=checkup.PARTS * SIZE,
+                id=found['id'] if found else None, sentByParent=bool(found and found['sent_by_parent']), answered=done * SIZE + (_answered(conn, half['id']) if half else 0))
+
+
+def _finished_line(conn, kid_id, item, at, whole):
+    if not whole:
+        row = _owned(conn, kid_id, item)
+        return dict(id=item, title=_title(row, True), score=row['score'], total=SIZE, finishedAt=at, sentByParent=bool(row['sent_by_parent']), parts=None)
+    row = checkup.owned(conn, kid_id, item)
+    known, asked = checkup.known(checkup.picture(row['grade'], checkup.rows_of(conn, item))[0])
+    return dict(id=item, title=checkup.title(row['grade']), score=known, total=asked, finishedAt=at, sentByParent=bool(row['sent_by_parent']),
+                parts=dict(done=checkup.parts_done(conn, item), of=checkup.PARTS, over=row['state'] not in ('open', 'waiting')))
 
 
 def send(security, kid_id, body, active):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
-        if body.unitId not in bank.units():
+        if (body.unitId is None) == (body.grade is None) or body.unitId is not None and body.unitId not in bank.units():
             raise AccountError('not_found', 'That unit was not found.', 404)
-        waiting = conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open')", (kid_id,)).fetchall()
-        already = next((row['id'] for row in waiting if row['unit_id'] == body.unitId), None)
+        now = security.clock.now()
+        waiting, whole = _sent_sets(conn, kid_id), checkup.sent(conn, kid_id, now)
+        # One the child started by themselves is the same check-up, so there is nothing to send.
+        going = checkup.current(conn, kid_id, body.grade, now) if body.grade else None
+        already = going['id'] if going else next((row['id'] for row in waiting if row['unit_id'] == body.unitId), None)
         if already:
             return dict(id=already)
-        if len(waiting) >= SENT_WAITING:
+        if len(waiting) + len(whole) >= SENT_WAITING:
             name = conn.execute('SELECT first_name FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['first_name']
             raise AccountError('practice_waiting_limit', f'{name} has {SENT_WAITING} tests waiting.', 409)
+        if body.grade:
+            return dict(id=checkup.begin(conn, kid_id, body.grade, now, sent=True)['id'])
         return dict(id=_insert(conn, kid_id, 'unit', security.clock.now(), state='waiting', sent=True, unit_id=body.unitId))
 
 
 def take_back(security, kid_id, test_id, active):
-    """Allowed until the child finishes it. What they already answered counts for nothing."""
+    """Allowed until the child finishes it. What they already answered counts for nothing, except the finished parts of a check-up."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
-        test = _owned(conn, kid_id, test_id)
+        whole = checkup.owned(conn, kid_id, test_id)
+        test = whole or _owned(conn, kid_id, test_id)
         if not test['sent_by_parent'] or test['state'] not in ('waiting', 'open', 'taken_back'):
             raise AccountError('practice_finished', 'This practice test is already finished.', 409)
-        conn.execute("UPDATE practice_tests SET state='taken_back' WHERE id=?", (test_id,))
+        if whole:
+            conn.execute("UPDATE practice_checkups SET state='taken_back' WHERE id=?", (test_id,))
+            conn.execute("UPDATE practice_tests SET state='taken_back' WHERE checkup_id=? AND state='open'", (test_id,))
+        else:
+            conn.execute("UPDATE practice_tests SET state='taken_back' WHERE id=?", (test_id,))
         return dict(ok=True)
 
 
@@ -349,7 +423,12 @@ def parent_test(security, kid_id, test_id, active):
     """One finished practice test: the score, what Sidekick is doing about it, and every question."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, active, 'parent')
-        test = _finished(conn, kid_id, test_id)
+        whole = checkup.owned(conn, kid_id, test_id)
+        if not whole:
+            test = _finished(conn, kid_id, test_id)
+            whole = checkup.owned(conn, kid_id, test['checkup_id']) if test['checkup_id'] else None
+        if whole:
+            return _parent_checkup(conn, security, kid_id, whole)
         rows, result = followup.answers(conn, test_id), decode(test['result_json'], {})
         name = conn.execute('SELECT first_name FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['first_name']
         lines = []
@@ -370,4 +449,36 @@ def parent_test(security, kid_id, test_id, active):
                          game=dict(title=play['title'], playedAt=played) if play else None,
                          checkAgainAt=test['finished_at'] + followup.DAY if states[focus] in ('needs_support', 'check_again') else None)
         return dict(id=test_id, name=name, title=_title(test, True), kind=test['kind'], score=test['score'], total=SIZE, finishedAt=test['finished_at'],
-                    sentByParent=bool(test['sent_by_parent']), topics=lines if test['kind'] != 'topic' else [], doing=doing, answers=_answer_rows(conn, test_id))
+                    sentByParent=bool(test['sent_by_parent']), topics=lines if test['kind'] != 'topic' else [], doing=doing, answers=_answer_rows(rows), checkUp=None)
+
+
+def _parent_checkup(conn, security, kid_id, whole):
+    """A check-up, from its first finished part on: what the child knows of the grade, topic by topic, and what Sidekick is doing about the rest."""
+    rows, now = checkup.rows_of(conn, whole['id']), security.clock.now()
+    if not rows:
+        raise AccountError('practice_open', 'These puzzles are not finished yet.', 409)
+    name = conn.execute('SELECT first_name FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['first_name']
+    units, earlier = checkup.picture(whole['grade'], rows)
+    (known, asked), wanted = checkup.known(units), checkup.needs(rows)
+    lessons = {lesson['skill']: lesson for lesson in checkup.lessons(conn, security, whole['id'])}
+    marked = {need['skill']: skill_state(conn, kid_id, need['skill'])['status'] for need in wanted}
+
+    def one(need):
+        skill, lesson = need['skill'], lessons.get(need['skill'])
+        watched = conn.execute('SELECT MAX(created_at) FROM lesson_views WHERE lesson_id=? AND kid_id=?', (lesson['row']['id'], kid_id)).fetchone()[0] if lesson and lesson['row'] else None
+        return dict(id=skill, name=shown(skill, bank.skills()[skill]['name']), status=marked[skill],
+                    lesson=dict(state=lesson['state'], id=lesson['row']['id'] if lesson['row'] else None, watchedAt=watched) if lesson else None)
+
+    doing = None
+    if wanted:
+        play = followup.game(conn, {'kid_id': kid_id, 'focus_skill_id': wanted[0]['skill'], 'result_json': encode({'missed': [need['skill'] for need in wanted]})}, now)
+        last = max(row['finished_at'] for row in rows)
+        played = conn.execute("SELECT MAX(completed_at) FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed' AND started_at>=?", (kid_id, play['skillId'], last)).fetchone()[0] if play else None
+        still = [need for index, need in enumerate(wanted) if index == 0 or marked[need['skill']] in ('needs_support', 'check_again', 'new_to_them')]
+        doing = dict(skills=[one(need) for need in still], lesson=None, game=dict(title=play['title'], playedAt=played) if play else None,
+                     checkAgainAt=last + followup.DAY if marked[wanted[0]['skill']] in ('needs_support', 'check_again') else None)
+    line = lambda topic: dict(topic=topic['teacherName'], right=topic['right'], asked=topic['asked'], state=topic['state'], **({'grade': topic['grade']} if 'grade' in topic else {}))
+    return dict(id=whole['id'], name=name, title=checkup.title(whole['grade']), kind='grade', score=known, total=asked, finishedAt=max(row['finished_at'] for row in rows), sentByParent=bool(whole['sent_by_parent']),
+                topics=[], doing=doing, answers=_answer_rows(rows),
+                checkUp=dict(part=checkup.parts_done(conn, whole['id']), parts=checkup.PARTS, over=whole['state'] not in ('open', 'waiting'),
+                             units=[dict(name=unit['name'], topics=[line(topic) for topic in unit['topics']]) for unit in units], earlier=[line(topic) for topic in earlier]))

@@ -216,3 +216,104 @@ test("a parent sends a unit, takes one back, and the child finds the other on th
   await onStone(page, 0);
   await expect(page.locator(".px-question")).toBeVisible();
 });
+
+test("a child shows what they know over a whole grade, in parts, and it reaches the skill map", async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const family = await createFamily(context);
+  const kidWords = async () => expect(await page.locator("main").innerText()).not.toMatch(/\b(tests?|quiz(zes)?|gaps?|behind|failed|needs support|check-up|grade 2)\b/i);
+  const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  const how = page.getByText(/^You know \d+ of 29 topics in Grade 3\.$/);
+
+  await page.goto("/kid");
+  await page.getByRole("link", { name: "Show what you know", exact: true }).click();
+  await expect(page.getByText("4 parts, 10 puzzles each. Stop after any part.", { exact: true })).toBeVisible();
+  await kidWords();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await onStone(page, 0);
+  await expect(page.getByText("Part 1 of 4", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "I haven’t learned this yet", exact: true }).click();
+  await onStone(page, 1);
+  // Leaving in the middle of a part keeps the place.
+  await page.getByRole("link", { name: "Save and leave", exact: true }).click();
+  await page.getByRole("link", { name: /Keep going Show what you know Part 1 of 4, 9 puzzles left/ }).click();
+  await onStone(page, 1);
+
+  // Fractions are missed every time, and so is the one thing from the year before that they build on.
+  const missed = ["3.NF.A.1", "3.NF.A.2", "2.G.A.3"];
+  const first = await bank<string>(family.kid.id, "checkup", "3", "1", ...missed);
+  await page.goto(`/kid/practice/test/${first}/done`);
+  await expect(page.getByRole("heading", { name: "Part 1 is done!", exact: true })).toBeVisible();
+  await expect(page.getByText(/You know|You got/)).toHaveCount(0);   // nothing says how it is going yet
+  await kidWords();
+  await page.getByRole("link", { name: "Back to my page", exact: true }).click();
+  await page.getByRole("button", { name: /Keep going Show what you know Part 2 of 4, 10 puzzles/ }).click();
+  await expect(page.getByText("Part 2 of 4", { exact: true })).toBeVisible();
+  await onStone(page, 0);
+
+  const last = await bank<string>(family.kid.id, "checkup", "3", "3", ...missed);
+  await page.goto(`/kid/practice/test/${last}/done`);
+  await expect(how).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What you showed us", exact: true })).toBeVisible();
+  await kidWords();
+  await fits();
+  // Where to start is open already, and every unit opens like on the grade's own page.
+  await expect(page.locator(".px-open-unit .px-says-learn").first()).toBeVisible();
+  const fractions = page.getByRole("button", { name: /^Fractions/ });
+  if ((await fractions.getAttribute("aria-expanded")) === "false") await fractions.click();
+  await expect(page.locator(".px-open-unit")).toHaveCount(1);
+  await expect(page.locator(".px-open-unit .px-says-learn")).toHaveCount(2);
+  await page.getByRole("link", { name: "See my answers", exact: true }).click();
+  await expect(page.locator(".px-answered")).toHaveCount(40);
+  await page.getByRole("link", { name: "Results", exact: true }).click();
+  // A tap on a topic starts its puzzles.
+  await page.locator(".px-open-unit .px-topic").first().click();
+  await expect(page).toHaveURL(/\/kid\/practice\/test\/[0-9a-f]+$/);
+  await page.goto("/kid/practice/3");
+  await expect(how).toBeVisible();
+  await expect(page.getByRole("button", { name: "Do it again", exact: true })).toBeVisible();
+
+  await page.goto("/profiles");
+  await page.goto("/parent/unlock");
+  await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+  await page.getByRole("button", { name: /Enter parent mode/ }).click();
+  await expect(page.locator(".skill-dots .skill-dot-needs_support")).not.toHaveCount(0);
+  expect(await page.locator(".skill-dots .skill-dot:not(.skill-dot-unseen)").count()).toBeGreaterThan(20);
+  // From a skill on the map to the check-up it was seen in.
+  const skill = page.locator(".skill-card-needs_support").first();
+  await skill.getByRole("button", { name: /^Practice test, / }).click();
+  await expect(page.getByRole("heading", { name: /^Alex knows \d+ of 29 topics$/ })).toBeVisible();
+  await expect(page.getByText(/^Grade 3 check-up, .* Alex picked this\.$/)).toBeVisible();
+  await expect(page.locator(".px-whole-grade .px-says-learn")).not.toHaveCount(0);
+  await fits();
+  await page.getByRole("button", { name: "Tests", exact: true }).first().click();
+});
+
+test("a parent sends the check-up, sees how far it is, and takes it back without losing the finished part", async ({ page, context }) => {
+  const family = await createFamily(context);
+  const asParent = async () => {
+    expect((await mutate(context.request, "/api/session/picker")).ok()).toBeTruthy();
+    await page.goto("/parent/unlock");
+    await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+    await page.getByRole("button", { name: /Enter parent mode/ }).click();
+  };
+  await asParent();
+  // A child with nothing uploaded: the empty map points to it.
+  await page.getByRole("button", { name: "Send a check-up on the whole grade", exact: true }).click();
+  await page.getByRole("button", { name: "Send Grade 3 check-up", exact: true }).click();
+  await expect(page.getByText("Sent. Not started yet.")).toBeVisible();
+
+  expect((await mutate(context.request, "/api/session/kid", { profileId: family.kid.id })).ok()).toBeTruthy();
+  await page.goto("/kid");
+  await page.getByRole("button", { name: /^Show what you know Grade 3 Part 1 of 4, 10 puzzles\./ }).click();
+  await expect(page.getByText("Part 1 of 4", { exact: true })).toBeVisible();
+  await bank(family.kid.id, "checkup", "3", "1");
+
+  await asParent();
+  await page.getByRole("button", { name: "Tests", exact: true }).click();
+  await expect(page.getByText("Alex has done 10 of 40.")).toBeVisible();
+  await page.getByRole("button", { name: "Take back Grade 3 check-up", exact: true }).click();
+  await expect(page.getByText(/the parts they finished still count/)).toBeVisible();
+  await page.getByRole("button", { name: "Yes, take it back", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Send Grade 3 check-up", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Grade 3 check-up .*You sent this\. 1 of 4 parts done\. 10 of 10 topics/ })).toBeVisible();
+});

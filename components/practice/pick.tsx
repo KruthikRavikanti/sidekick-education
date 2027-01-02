@@ -4,13 +4,13 @@ import Link from "next/link";
 import { ChevronLeft, LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
-import { PRACTICE, practiceGrade, practiceSpot } from "@/lib/kid-links";
-import type { PracticeGrades, PracticeTopics } from "@/lib/practice-types";
+import { PRACTICE, practiceDone, practiceGrade, practiceSpot } from "@/lib/kid-links";
+import type { CheckUpStatus, PracticeGrades, PracticeTopics } from "@/lib/practice-types";
 import { RequireMode } from "../account-session";
 import { AccountShell, FormError } from "../account-ui";
 import { MathText } from "./math";
 import { wallEdges } from "@/lib/piece";
-import { PieceShape, useNarrow } from "../puzzle-piece";
+import { PieceShape, PieceStrip, useNarrow } from "../puzzle-piece";
 import { useStartPuzzles } from "./start";
 
 export function useLoaded<T>(path: string) {
@@ -73,6 +73,48 @@ function Grades() {
   );
 }
 
+/** How much of the grade they know. A small number out of a big one doesn't help a child, so they read only what they know, or nothing. */
+export const knows = (known: number, topics: number, label: string) =>
+  known * 3 >= topics ? `You know ${known} of ${topics} topics in ${label}.` : known ? `You know ${known} ${known === 1 ? "topic" : "topics"} in ${label} already.` : null;
+
+/** Four pieces that fit together, one for each part of a check-up. */
+export const Parts = ({ done, parts }: { done: number; parts: number }) => (
+  <PieceStrip total={parts} done={done} label={`${done} of ${parts} parts done`} className={(index) => (index < done ? "px-stone px-past" : index === done ? "px-stone px-now" : "px-stone")} />
+);
+
+/** "Show what you know": puzzles from the whole grade, in parts. It says where the child is, and the button goes on from there. */
+function CheckUp({ label, status, busy, onStart }: { label: string; status: CheckUpStatus; busy: boolean; onStart: () => void }) {
+  if (status.state === "done")
+    return (
+      <div className="px-spot-card px-whole-card">
+        <div>
+          <h2>Show what you know</h2>
+          <p>{knows(status.known, status.topics, label) ?? "See what to learn next."}</p>
+        </div>
+        <div className="px-whole-buttons">
+          <Link className="px-sun-button" href={practiceDone(status.testId)} prefetch={false}>See how it went</Link>
+          <button type="button" className="px-quiet" disabled={busy} onClick={onStart}>Do it again</button>
+        </div>
+      </div>
+    );
+  const half = status.left < 10;
+  return (
+    <div className="px-spot-card px-whole-card">
+      <div>
+        <h2>Show what you know</h2>
+        <p>{status.state === "start"
+          ? `Puzzles from all of ${label}. Find out what you know and what to learn next.`
+          : half ? `Part ${status.part} of ${status.parts}. ${status.left} ${status.left === 1 ? "puzzle" : "puzzles"} left.` : `Part ${status.part - 1} is done. ${status.parts - status.part + 1} to go.`}</p>
+        <Parts done={status.part - 1} parts={status.parts} />
+        {status.state === "start" ? <small>{status.parts} parts, 10 puzzles each. Stop after any part.</small> : null}
+      </div>
+      <div className="px-whole-buttons">
+        <button type="button" className="px-sun-button" disabled={busy} onClick={onStart}>{half ? "Keep going" : status.state === "start" ? "Start" : `Start part ${status.part}`}</button>
+      </div>
+    </div>
+  );
+}
+
 function Topics({ grade }: { grade: string }) {
   const { data, error } = useLoaded<PracticeTopics>(`/api/practice/kid/topics?grade=${encodeURIComponent(grade)}`);
   const [opened, setOpened] = useState<string | null | undefined>(undefined);
@@ -86,11 +128,9 @@ function Topics({ grade }: { grade: string }) {
         <FormError message={error} />
         {data ? (
           <>
-            <div className="px-spot-card">
-              <h2>Not sure where to start?</h2>
-              <Link className="px-sun-button" href={practiceSpot(grade)} prefetch={false}>Find my spot</Link>
-            </div>
+            <CheckUp label={data.label} status={data.checkUp} busy={busy} onStart={() => void start({ kind: "grade", grade })} />
             {dialog}
+            <p className="px-spot-line">Not sure which topic to pick? <Link href={practiceSpot(grade)} prefetch={false}>Find my spot</Link></p>
             <div className="px-units">
               {data.units.map((unit) => (
                 <section key={unit.id} className={`px-unit${open === unit.id ? " px-open-unit" : ""}`}>

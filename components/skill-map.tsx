@@ -285,6 +285,7 @@ export function SkillMap({
   skills,
   games,
   onUpload,
+  onCheckUp,
 }: {
   kidId: string;
   // A skill to open the map on, from a practice test.
@@ -294,6 +295,8 @@ export function SkillMap({
   skills: LearningSkill[];
   games: GameHistoryItem[];
   onUpload: () => void;
+  // Opens the page a check-up is sent from. Left out for a grade that has none.
+  onCheckUp?: () => void;
 }) {
   const areas = useMemo(() => buildAreas(skills), [skills]);
   // Open on the area that has something to say, if any does.
@@ -520,6 +523,11 @@ export function SkillMap({
               >
                 Upload {name}’s work
               </button>
+              {onCheckUp ? (
+                <p className="skill-start-other">
+                  Nothing to upload? <button type="button" className="skill-test-link" onClick={onCheckUp}>Send a check-up on the whole grade</button>
+                </p>
+              ) : null}
             </>
           )}
         </aside>

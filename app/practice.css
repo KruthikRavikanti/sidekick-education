@@ -580,3 +580,59 @@
   .px-table .px-hole { min-width: 46px; margin: 1px; }
   .px-table .px-card { min-width: 44px; font-size: 15px; padding: 4px 3px; }
 }
+
+/* ---------- Show what you know: a check-up over a whole grade, in four parts ---------- */
+.px-whole-card { gap: 22px 40px; }
+.px-whole-card > div:first-child { flex: 1 1 340px; display: grid; gap: 10px; justify-items: start; }
+.px-whole-card p, .px-whole-card small { margin: 0; color: var(--on-forest); font: 400 18px/1.45 var(--text); }
+.px-whole-card small { font-size: 16px; }
+.px-whole-card .piece-strip { width: 178px; margin: 6px 0 2px; }
+.px-whole-card .px-stone { fill: rgb(255 255 255 / 0.1); stroke: rgb(255 255 255 / 0.4); }
+.px-whole-card .px-past { fill: var(--lime); stroke: var(--lime); }
+.px-whole-card .px-now { stroke: #fff; stroke-width: 2; }
+.px-whole-buttons { display: grid; gap: 6px; justify-items: center; }
+.px-whole-buttons .px-sun-button { border: 0; cursor: pointer; }
+.px-whole-buttons .px-sun-button:disabled { opacity: 0.6; }
+.px-whole-card .px-quiet { color: #fff; }
+.px-spot-line { margin: 0; color: var(--muted); font: 400 17px/1.4 var(--text); }
+.px-spot-line a { color: var(--ink); font-weight: 500; text-underline-offset: 5px; }
+.px-part { margin: 0 0 6px; color: var(--muted); font: 500 16px/1.3 var(--text); text-align: center; }
+.px-sent-whole > button { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.px-result-hero .piece-strip { width: 210px; margin-top: 8px; }
+.px-showed { margin-top: 14px; }
+.px-showed ul { margin: 0; list-style: none; }
+/* The Practice piece with two buttons. The link to the topics reaches over the whole piece, and the other one lies on top of it. */
+.px-ways { display: grid; gap: 10px; }
+.px-ways .kid-action-go { text-decoration: none; }
+.px-way-all { position: relative; z-index: 1; }
+.px-way-topic { background: var(--sand) !important; color: var(--ink) !important; }
+.px-way-topic:hover, .px-two-ways:hover .px-way-topic { background: var(--sand-deep) !important; }
+.px-way-topic::after { content: ""; position: absolute; inset: 0; }
+.px-showed > h2 { margin: 0 0 14px; font-size: 32px; }
+.px-unit h3 { margin: 0; }
+.px-unit h3 button { width: 100%; min-height: 72px; padding: 10px 4px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border: 0; background: none; color: var(--ink); font: 500 24px/1.15 var(--display); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
+.px-unit h3 small { flex: none; display: flex; align-items: center; gap: 14px; color: var(--muted); font: 400 17px/1 var(--text); letter-spacing: 0; }
+/* One dot for each topic, drawn like the dots on the parent's skill map. */
+.px-known-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.px-known-dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--lime); }
+.px-known-dots .px-known-almost { background: var(--gold); }
+.px-known-dots .px-known-learn { background: var(--orange); }
+.px-known-dots .px-known-new { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.px-known-dots .px-known-none { background: none; box-shadow: inset 0 0 0 2px var(--line); }
+.px-topic .px-says-almost { background: var(--gold); }
+.px-topic .px-says-learn { background: var(--orange); }
+.px-topic .px-says-new { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.px-whole-grade b { flex: none; white-space: nowrap; }
+.px-later { margin: 12px 0 0; font-size: 16px; }
+.px-whole-grade h3 { margin: 22px 0 4px; font-size: 20px; }
+.px-by-topic .px-says-learn { color: #b4481a; }
+.px-by-topic .px-says-none { color: var(--muted); font-weight: 400; }
+.px-whole-row { margin-bottom: 6px; }
+.skill-start-other { margin-top: 14px; }
+@media (max-width: 760px) {
+  .px-whole-card .px-whole-buttons { flex: 1 1 100%; justify-items: stretch; text-align: center; }
+  .px-whole-card .px-quiet { justify-content: center; }
+  .px-unit h3 button { font-size: 20px; }
+  .px-known-dots { display: none; }
+  .px-showed > h2 { font-size: 27px; }
+}

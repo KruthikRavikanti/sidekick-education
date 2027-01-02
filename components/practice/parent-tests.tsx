@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
 import { parentLesson } from "@/lib/parent-links";
-import type { ParentTest, ParentTests } from "@/lib/practice-types";
+import type { ParentTest, ParentTests, TopicState } from "@/lib/practice-types";
 import { FormError, intoView } from "../account-ui";
 import { ShowMore } from "../show-more";
 import { MathText } from "./math";
@@ -14,6 +14,34 @@ import { AnswerRow } from "./results";
 export const testDay = (value: number) => new Date(value * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 const STATUS = { needs_support: "Needs support", check_again: "Check again", new_to_them: "New to them", on_track: "On track now", unassessed: "Not enough to say yet" };
+
+const KNOWS: Record<NonNullable<TopicState>, string> = { know: "Knows it", almost: "One miss", learn: "Needs work", new: "New to them" };
+
+/** What a check-up showed about the whole grade, unit by unit. */
+function WholeGrade({ whole }: { whole: NonNullable<ParentTest["checkUp"]> }) {
+  const before = [...new Set(whole.earlier.map((line) => line.grade))].map((grade) => ({ name: `From ${grade}, which this grade builds on`, topics: whole.earlier.filter((line) => line.grade === grade) }));
+  const back = [...new Set(whole.earlier.map((line) => line.grade))];
+  const skipped = whole.over && back.length > 0 && whole.units.some((unit) => unit.topics.some((line) => !line.state));
+  return (
+    <section className="px-panel px-whole-grade">
+      <h2>By topic</h2>
+      {skipped ? <p>Some topics were not asked. The puzzles went back to {back.join(" and ")} instead, to find where to start.</p> : null}
+      {[...before, ...whole.units].map((unit) => (
+        <div key={unit.name}>
+          <h3>{unit.name}</h3>
+          <ul className="px-by-topic">
+            {unit.topics.map((line) => (
+              <li key={line.topic}>
+                <span>{line.topic}</span>
+                <b className={`px-says-${line.state ?? "none"}`}>{line.state ? KNOWS[line.state] : whole.over ? "Not asked" : "Not asked yet"}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
   kidId: string;
@@ -48,45 +76,50 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
         {error ? null : <p className="dashboard-loading" role="status">Gathering the little details…</p>}
       </>
     );
-  const { doing, name } = data;
+  const { doing, name, checkUp: whole } = data;
+  // A whole grade can turn up many skills. The first few are what Sidekick works on now, and every topic is listed below.
+  const now = (doing?.skills ?? []).filter((skill, index) => !whole || index < 4 || skill.lesson);
+  const later = (doing?.skills.length ?? 0) - now.length;
   return (
     <>
       {back}
       <section className="portal-hero portal-hero-forest">
         <div>
-          <h1>{name} got {data.score} of {data.total} on {data.title}</h1>
-          <p>{testDay(data.finishedAt)}. {data.sentByParent ? "You sent this." : `${name} picked this.`}</p>
+          <h1>{whole ? `${name} knows ${data.score} of ${data.total} topics` : `${name} got ${data.score} of ${data.total} on ${data.title}`}</h1>
+          <p>{whole ? `${data.title}, ` : ""}{testDay(data.finishedAt)}. {data.sentByParent ? "You sent this." : `${name} picked this.`}{whole && whole.part < whole.parts ? ` ${whole.part} of ${whole.parts} parts done${whole.over ? "" : " so far"}.` : ""}</p>
         </div>
       </section>
       {doing ? (
         <section className="px-doing">
           <h2>What Sidekick is doing about it</h2>
           <dl>
-            {doing.skills.map((skill, index) => (
+            {now.map((skill, index) => {
+              const lesson = skill.lesson ?? (index === 0 ? doing.lesson : null);
+              return (
               <div key={skill.id}>
                 <dt>{STATUS[skill.status]}</dt>
                 <dd><button type="button" onClick={() => onSkill(skill.id)}>{skill.name}</button></dd>
-                {index === 0 ? (
+                {index === 0 || lesson ? (
                   <dl>
-                    {doing.lesson && doing.lesson.state !== "failed" ? (
+                    {lesson && lesson.state !== "failed" ? (
                       <div>
                         <dt>Lesson</dt>
                         <dd>
-                          {doing.lesson.state === "ready" && doing.lesson.id ? (
-                            <Link href={parentLesson(kidId, doing.lesson.id)} prefetch={false}>
-                              {doing.lesson.watchedAt ? `Watched ${testDay(doing.lesson.watchedAt)}` : "Ready"}
+                          {lesson.state === "ready" && lesson.id ? (
+                            <Link href={parentLesson(kidId, lesson.id)} prefetch={false}>
+                              {lesson.watchedAt ? `Watched ${testDay(lesson.watchedAt)}` : "Ready"}
                             </Link>
-                          ) : doing.lesson.state === "building" ? "Being made" : "Ready tomorrow"}
+                          ) : lesson.state === "building" ? "Being made" : "Ready tomorrow"}
                         </dd>
                       </div>
                     ) : null}
-                    {doing.game ? (
+                    {index === 0 && doing.game ? (
                       <div>
                         <dt>Game</dt>
                         <dd><button type="button" onClick={onGames}>{doing.game.playedAt ? `Played ${testDay(doing.game.playedAt)}` : "Ready"}</button></dd>
                       </div>
                     ) : null}
-                    {doing.checkAgainAt ? (
+                    {index === 0 && doing.checkAgainAt ? (
                       <div>
                         <dt>Next try</dt>
                         <dd>From {testDay(doing.checkAgainAt)}</dd>
@@ -95,10 +128,13 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
                   </dl>
                 ) : null}
               </div>
-            ))}
+              );
+            })}
           </dl>
+          {later > 0 ? <p className="px-later">{later} more {later === 1 ? "comes" : "come"} after these. They are on the Skill map.</p> : null}
         </section>
       ) : null}
+      {whole ? <WholeGrade whole={whole} /> : null}
       {data.topics.length ? (
         <section className="px-panel">
           <h2>By topic</h2>
@@ -127,7 +163,10 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
   );
 }
 
-/** The parent's Tests page: send 10 puzzles on a unit, take them back, and read every finished one. */
+/** The key of the whole grade's line, where a unit has its id. */
+const WHOLE = "whole";
+
+/** The parent's Tests page: send the check-up over a grade or 10 puzzles on a unit, take them back, and read every finished one. */
 export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
   kidId: string;
   test: string | null;
@@ -138,7 +177,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
   const [data, setData] = useState<ParentTests | null>(null);
   const [grade, setGrade] = useState<string | null>(null);
   const [limit, setLimit] = useState(60);
-  // `unit`: the row the message is about. null is the page itself.
+  // `unit`: the row the message is about (WHOLE for the whole grade). null is the page itself.
   const [error, setError] = useState<{ unit: string | null; text: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   // The unit whose test the child has started, while the parent decides about taking it back.
@@ -179,10 +218,11 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
     setBusy(unit);
     setError(null);
     try {
-      if (!sent) await api(base, { method: "POST", body: { unitId: unit } });
+      if (!sent) await api(base, { method: "POST", body: unit === WHOLE ? { grade: data?.grade } : { unitId: unit } });
       else {
         // Ask with the newest count: the child may have started since this page was opened.
-        const now = sure ? null : (await load()).units.find((item) => item.id === unit);
+        const next = sure ? null : await load();
+        const now = next && (unit === WHOLE ? { sentTestId: next.checkUp.id, answered: next.checkUp.answered } : next.units.find((item) => item.id === unit));
         if (now && now.sentTestId !== sent) {
           setBusy(null);   // finished meanwhile, and the list already says so
           return;
@@ -211,14 +251,26 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
         {error ? null : <p className="dashboard-loading" role="status">Gathering the little details…</p>}
       </>
     );
-  const { name } = data;
+  const { name, checkUp: whole } = data;
   const full = data.waiting >= data.mostWaiting;
+  const rows = [
+    // First the whole grade, then its units. One the child started alone is shown too, and is theirs to finish.
+    {
+      key: WHOLE, name: whole.title, about: `All ${whole.topics} topics in ${whole.total} puzzles, ${whole.parts} parts. It finds what to work on first.`,
+      sent: whole.id, answered: whole.answered, of: whole.total, mine: whole.sentByParent,
+      warning: `${name} has already done ${whole.answered} of ${whole.total}. If you take it back, the parts they finished still count. Take it back anyway?`,
+    },
+    ...data.units.map((unit) => ({
+      key: unit.id, name: unit.name, about: unit.topics.join(", "), sent: unit.sentTestId, answered: unit.answered, of: 10, mine: true,
+      warning: `${name} has already done ${unit.answered} of 10. If you take it back, those answers won’t count. Take it back anyway?`,
+    })),
+  ];
   return (
     <>
       <section className="portal-hero portal-hero-forest">
         <div>
           <h1>Practice tests</h1>
-          <p>Send {name} 10 puzzles on any unit.{data.ownGrade ? "" : " Practice tests go up to grade 7 for now."}</p>
+          <p>Send {name} a check-up on the whole grade, or 10 puzzles on any unit.{data.ownGrade ? "" : " Practice tests go up to grade 7 for now."}</p>
         </div>
       </section>
       <section className="px-panel">
@@ -230,33 +282,33 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
         </label>
         {full ? <p className="px-full-note" role="status">{name} has {data.mostWaiting} tests waiting.</p> : null}
         <ul className="px-unit-list">
-          {data.units.map((unit) => (
-            <li key={unit.id}>
+          {rows.map((unit) => (
+            <li key={unit.key} className={unit.key === WHOLE ? "px-whole-row" : undefined}>
               <div>
                 <h3>{unit.name}</h3>
-                <p>{unit.topics.join(", ")}</p>
+                <p>{unit.about}</p>
               </div>
-              {unit.sentTestId && asking === unit.id ? null : unit.sentTestId ? (
-                <span className="px-sent">{unit.answered > 0 ? `${name} has done ${unit.answered} of 10.` : "Sent. Not started yet."}{" "}
-                  <button type="button" disabled={busy !== null} aria-label={`Take back ${unit.name}`} onClick={() => void act(unit.id, unit.sentTestId)}>Take back</button>
+              {unit.sent && asking === unit.key ? null : unit.sent ? (
+                <span className="px-sent">{unit.answered > 0 ? `${name} has done ${unit.answered} of ${unit.of}.` : unit.mine ? "Sent. Not started yet." : `${name} just started it.`}{" "}
+                  {unit.mine ? <button type="button" disabled={busy !== null} aria-label={`Take back ${unit.name}`} onClick={() => void act(unit.key, unit.sent)}>Take back</button> : null}
                 </span>
               ) : (
-                <button type="button" className="button primary" disabled={busy !== null || full} aria-label={`Send ${unit.name}`} onClick={() => void act(unit.id, null)}>
-                  {busy === unit.id ? "Sending…" : "Send"}
+                <button type="button" className="button primary" disabled={busy !== null || full} aria-label={`Send ${unit.name}`} onClick={() => void act(unit.key, null)}>
+                  {busy === unit.key ? "Sending…" : "Send"}
                 </button>
               )}
-              {unit.sentTestId && asking === unit.id ? (
+              {unit.sent && asking === unit.key ? (
                 <div ref={intoView} className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
-                  <p>{name} has already done {unit.answered} of 10. If you take it back, those answers won’t count. Take it back anyway?</p>
+                  <p>{unit.warning}</p>
                   <div className="form-actions">
-                    <button type="button" className="button danger" disabled={busy !== null} onClick={() => void act(unit.id, unit.sentTestId, true)}>
-                      {busy === unit.id ? "Taking it back…" : "Yes, take it back"}
+                    <button type="button" className="button danger" disabled={busy !== null} onClick={() => void act(unit.key, unit.sent, true)}>
+                      {busy === unit.key ? "Taking it back…" : "Yes, take it back"}
                     </button>
                     <button type="button" className="text-button" disabled={busy !== null} onClick={() => setAsking(null)}>Let {name} finish</button>
                   </div>
                 </div>
               ) : null}
-              {error?.unit === unit.id ? <FormError message={error.text} /> : null}
+              {error?.unit === unit.key ? <FormError message={error.text} /> : null}
             </li>
           ))}
         </ul>
@@ -270,9 +322,9 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
                 <button type="button" onClick={() => onTest(item.id)}>
                   <span>
                     <strong>{item.title}</strong>
-                    <small>{testDay(item.finishedAt)}. {item.sentByParent ? "You sent this." : `${name} picked this.`}</small>
+                    <small>{testDay(item.finishedAt)}. {item.sentByParent ? "You sent this." : `${name} picked this.`}{item.parts && item.parts.done < item.parts.of ? ` ${item.parts.done} of ${item.parts.of} parts done.` : ""}</small>
                   </span>
-                  <b>{item.score} of {item.total}</b>
+                  <b>{item.score} of {item.total}{item.parts ? " topics" : ""}</b>
                 </button>
               </li>
             ))}

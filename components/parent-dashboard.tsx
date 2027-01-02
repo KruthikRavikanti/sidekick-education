@@ -30,6 +30,7 @@ import { HomeworkUploads } from "./homework-uploads";
 import { ParentGameHistory } from "./game-history";
 import { ParentLessonHistory } from "./lesson-history";
 import { ParentPracticeTests } from "./practice/parent-tests";
+import { PUZZLE_GRADES } from "@/lib/practice-types";
 import { SkillMap } from "./skill-map";
 import { GoogleAuthButton } from "./google-auth";
 import {
@@ -842,6 +843,7 @@ function ParentContent() {
               skills={data.skills}
               games={games}
               onUpload={() => go({ view: "work", child: selected })}
+              onCheckUp={PUZZLE_GRADES.includes(data.profile.grade) ? () => go({ view: "tests", child: selected }) : undefined}
             />
           ) : (
             loading

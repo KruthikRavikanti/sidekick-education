@@ -72,7 +72,7 @@ function QuestionPicture({ question }: { question: PracticeQuestion }) {
 }
 
 function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: PracticePuzzle) => void; onGone: (message: string) => void }) {
-  const { question, position, total, id } = puzzle;
+  const { question, position, total, id, part, parts } = puzzle;
   const { setup } = question;
   const young = YOUNG.has(puzzle.grade);
   const element = ELEMENTS[question.element];
@@ -177,6 +177,7 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
   const { Board } = element;
   return (
     <section className={`px-activity${young ? " px-young" : ""}`} aria-label="Puzzle">
+      {part ? <p className="px-part">Part {part} of {parts}</p> : null}
       <h1 ref={heading} tabIndex={-1} className="px-question"><MathText text={question.prompt} /></h1>
       <PictureTrouble.Provider value={report}>
         <QuestionPicture key={`picture${round}`} question={question} />

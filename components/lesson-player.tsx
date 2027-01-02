@@ -110,8 +110,10 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
           `/api/practice/kid/tests/${encodeURIComponent(lesson.practiceTestId)}/results`,
           { signal },
         );
-        game = !!results.game;
-        practiceSkill.current = results.game?.skillId ?? null;
+        // A check-up leads to several lessons: the game here is on the skill of this one.
+        const play = results.partGame ?? results.game;
+        game = !!play;
+        practiceSkill.current = play?.skillId ?? null;
       }
     } catch {
       game = false;
